@@ -1,52 +1,59 @@
-#include "rebuild_abi.h"
-#include <stdio.h>
-// NF451 (2026-11-25): the row now calls ~CBrainDef (??1CBrainDef@@UAE@XZ, 0x00459ABE) through engine/CBrainDef.h's destructor-only
-// opt-in; this test links the row object, names the class through the same header view (no local model) and stubs the destructor
-// under its PDB name with a fastcall stub (this in ecx, no stack arguments: the same calling convention as the __thiscall dtor).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CBRAINDEF_DTOR_DECL_ONLY
-#include "engine/CBrainDef.h"
+// behaviour test for 0x00459AA2: the deleting destructor of CBrainDef runs its destructor once on the right address, frees the object only
+// when bit 0 of the flags is set, and returns the object.
+// The test links the object of the row. The row's unit also holds the constructor and the class table, so the other functions they refer to
+// get one stub; the test counts its calls, and there must be none.
+#include <cstdio>
+static char g_object[0x400];
+static const void* g_calls[8];
+static int g_count = 0, g_freed = 0, g_other = 0;
+static void* g_freedObject = 0;
+static void Note(const void* object, int which) { if (g_count < 8) g_calls[g_count] = (const char*)object + which * 0x10000; ++g_count; }
+extern "C" void __fastcall Destroy0(void* object) { Note(object, 0); }
+#pragma comment(linker, "/alternatename:??1CBrainDef@@UAE@XZ=@Destroy0@4")
+extern "C" void __cdecl Unused() { ++g_other; }
+#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetSizeofClass@CBrainDef@@UAEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Copy@CBrainDef@@UAEXPBVCDefClassBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Transfer@CBrainDef@@UAEXAAVCPersistContext@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsParentDef@CParentDefClassBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CParentDefClassBase@@QAE@XZ=_Unused")
+void __cdecl operator delete(void* object) { ++g_freed; g_freedObject = object; }
+void* __cdecl operator new(unsigned int) { ++g_other; return g_object; }
+extern "C" void* __fastcall DeletingDestructor(void* object, int, unsigned int flags);   // __thiscall with one argument: the same registers and stack
+#pragma comment(linker, "/alternatename:@DeletingDestructor@12=??_GCBrainDef@@UAEPAXI@Z")
 
-static int g_dtor_called = 0;
-static int g_delete_called = 0;
-static void* g_dtor_this = 0;
 
-extern "C" void __fastcall CBrainDef_dtor_stub(void* thisptr) {
-    g_dtor_this = thisptr; g_dtor_called = 1;
-}
-#pragma comment(linker, "/alternatename:??1CBrainDef@@UAE@XZ=@CBrainDef_dtor_stub@4")
-void __cdecl operator delete(void* p)
+static bool Calls(int first)
 {
-    (void)p; g_delete_called = 1;
+    if (g_calls[first] != g_object) return false;
+    return g_count == first + 1;
 }
 
-// NF529 (2026-11-30): the row is now the compiler's ??_GCBrainDef@@UAEPAXI@Z (thiscall, `ret 4`): called here through a fastcall alias
-// (this in ecx, edx unused, the flags on the stack popped by the callee: the same convention). The row object's harness also needs
-// operator new (never called by this test): a stub.
-extern "C" void* __fastcall CBrainDef_sdd_alias(CBrainDef* thisptr, int edx, unsigned int flags);
-#pragma comment(linker, "/alternatename:@CBrainDef_sdd_alias@12=??_GCBrainDef@@UAEPAXI@Z")
-#define CBrainDef_vector_deleting_dtor CBrainDef_sdd_alias
-void* __cdecl operator new(unsigned int size)
+int main()
 {
-    static char block[0x100]; (void)size; return block;
-}
-
-int main() {
-    void* storage[0x20] = { 0 };
-    CBrainDef* obj = reinterpret_cast<CBrainDef*>(storage);
-
-    g_dtor_called = 0; g_delete_called = 0; g_dtor_this = 0;
-    void *r1 = CBrainDef_vector_deleting_dtor(obj, 0, 0);
-    int ok1 = (r1 == obj && g_dtor_called == 1 && g_dtor_this == obj && g_delete_called == 0);
-
-    g_dtor_called = 0; g_delete_called = 0; g_dtor_this = 0;
-    void *r2 = CBrainDef_vector_deleting_dtor(obj, 0, 1);
-    int ok2 = (r2 == obj && g_dtor_called == 1 && g_dtor_this == obj && g_delete_called == 1);
-
-    if (ok1 && ok2) {
-        printf("PASS_459aa2_OK\n");
-    } else {
-        printf("FAIL_459aa2\n");
-    }
+    if (DeletingDestructor(g_object, 0, 0) != g_object || !Calls(0) || g_freed != 0) { std::printf("00459aa2_TEST FAIL without the flag\n"); return 1; }
+    if (DeletingDestructor(g_object, 0, 2) != g_object || !Calls(1) || g_freed != 0) { std::printf("00459aa2_TEST FAIL with another flag\n"); return 1; }
+    if (DeletingDestructor(g_object, 0, 1) != g_object || !Calls(2) || g_freed != 1 || g_freedObject != g_object) { std::printf("00459aa2_TEST FAIL with the flag\n"); return 1; }
+    if (g_other != 0) { std::printf("00459aa2_TEST FAIL other calls %d\n", g_other); return 1; }
+    std::printf("PASS_459aa2_OK\n");
     return 0;
 }

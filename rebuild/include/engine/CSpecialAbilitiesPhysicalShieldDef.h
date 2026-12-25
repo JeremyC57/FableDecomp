@@ -65,6 +65,16 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ASSIGN_DECL
+    // Opt-in (row 0x0045FEDE, Copy, slot 19): the assignment 0x0045FEE3 ??4CSpecialAbilitiesPhysicalShieldDef@@QAEAAV0@ABV0@@Z (Ego_r.pdb 0x00477F6C, FableWin.pdb 0x01944453) is the target of its jump. Declaration only.
+    CSpecialAbilitiesPhysicalShieldDef& operator=(const CSpecialAbilitiesPhysicalShieldDef&);
+#endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DTOR_DECL
+    // Opt-in (row 0x00457776): the destructor ??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ 0x0045784B (Ego_r.pdb 0x0046199A, FableWin.pdb 0x019449EB) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSpecialAbilitiesPhysicalShieldDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(900,sizeof(CSpecialAbilitiesPhysicalShieldDef)==0x148);
 #else

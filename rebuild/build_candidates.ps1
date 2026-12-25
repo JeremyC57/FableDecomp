@@ -254567,7 +254567,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bdebf0'
-        Module = 'CQuadTreeElement'
+        Module = 'CLocalDetailCacheMap::CQuadTreeElement'
         Source = '00/bd/CQuadTreeElement_Update_00bdebf0.cpp'
         TestSource = '00/bd/CQuadTreeElement_Update_00bdebf0_test.cpp'
         PassPattern = '00bdebf0_TEST PASS'

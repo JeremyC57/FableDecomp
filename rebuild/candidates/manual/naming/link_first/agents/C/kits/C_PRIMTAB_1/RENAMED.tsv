@@ -1,0 +1,11 @@
+old_symbol	target
+?ScalarDeletingDestructor@CEngineStateBlocks@@QAEPAXI@Z	00b28cf0
+??1CEngineComponent@@QAE@XZ	00b59730
+?ScalarDeletingDestructor@CEngineEnvironment@@QAEPAXI@Z	00b8cfd0
+??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z	00b99d90
+?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ	00bdda50
+?CanRelocateData@CQuadTreeElement@@QBE_NJ@Z	00bddd10
+??1CQuadTreeElement@@UAE@XZ	00bddfb0
+?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020
+?Update@CQuadTreeElement@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@N@Z	00bdebf0
+?ScalarDeletingDestructor@CQuadTreeElement@CLocalDetailCacheMap@@QAEPAXI@Z	00bdfa10

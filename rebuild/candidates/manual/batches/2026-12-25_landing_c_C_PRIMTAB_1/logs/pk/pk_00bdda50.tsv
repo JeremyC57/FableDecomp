@@ -1,0 +1,3 @@
+# leaf ?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ  source_a=yes  
+EQ	EQ	00bddb90	b,c	strong	102	102	n	n	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+EQ	EQ	00bddc00	b,c	strong	127	127	n	n	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z

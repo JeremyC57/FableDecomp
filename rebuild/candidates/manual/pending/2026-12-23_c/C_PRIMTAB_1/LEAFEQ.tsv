@@ -1,0 +1,34 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b28bc0	??0CEngineStateBlocks@@QAE@XZ	??0CEngineStateBlocks@@QAE@XZ	??0CStateBlocksBase_00b59710@@QAE@XZ	??0CEngineComponent@@QAE@XZ
+00b28cf0	?ScalarDeletingDestructor@CEngineStateBlocks@@QAEPAXI@Z	??_GCEngineStateBlocks@@UAEPAXI@Z	?Dtor@CEngineStateBlocks@@QAEXXZ	??1CEngineComponent@@UAE@XZ
+00b59710	??0CEngineComponent@@QAE@XZ	??0CEngineComponent@@QAE@XZ
+00b59730	??1CEngineComponent@@QAE@XZ	??1CEngineComponent@@UAE@XZ	?FableVtbl_CEngineComponent_b59730@@3PAPAXA	??_7CEngineComponent@@6B@
+00b59780	??_GCEngineComponent@@UAEPAXI@Z	??_GCEngineComponent@@UAEPAXI@Z
+00b898d0	??1CEngineScreenEffectOutlineGlow@@UAE@XZ	??1CEngineScreenEffectOutlineGlow@@UAE@XZ	?g_pRenderStateManager@@3PAVCRenderStateManager@@A	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A
+00b8cee0	??0CEngineEnvironment@@QAE@XZ	??0CEngineEnvironment@@QAE@XZ	??0CEnvironmentBase@@QAE@XZ	??0CEngineComponent@@QAE@XZ
+00b8cfd0	?ScalarDeletingDestructor@CEngineEnvironment@@QAEPAXI@Z	??_GCEngineEnvironment@@UAEPAXI@Z	?Dtor@CEngineEnvironment@@QAEXXZ	??1CEngineComponent@@UAE@XZ
+00b90270	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	?GetVertexShader@CShaderResourceCallView@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z
+00b90270	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z
+00b90270	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	?MeshInfoAtIndex@CMeshDataBankCallView@@QAEPAVC3DMeshInfo_PDB@@K@Z	?PeekStaticMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z
+00b90270	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+00b99d90	??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z	??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveGroupManager@@QAE@PAUCEngineSceneArray@@@Z	??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00b9c6d0	??_GCEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAXI@Z	??_GCEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAXI@Z
+00babb50	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	?RegisterEnable@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCCharString@@@Z	?AddEnableConsoleVariable@CEnginePrimitiveManager@@QAEXABVCCharString@@@Z
+00bac970	??_GCEnginePrimitiveManagerRepeatedZSprites@@UAEPAXI@Z	??_GCEnginePrimitiveManagerRepeatedZSprites@@UAEPAXI@Z
+00bba480	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bbbbc0	??1CEnginePrimitiveManagerDecal@@UAE@XZ	??1CEnginePrimitiveManagerDecal@@UAE@XZ
+00bc5420	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	??_7CPixelShader_Retail@@6B@	??_7CPixelShader@@6B@
+00bc5420	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	??_7CShaderBase_Retail@@6B@	??_7CShaderBase@@6B@
+00bc5420	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	??_7CVertexShader_Retail@@6B@	??_7CVertexShader@@6B@
+00bdda50	?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+00bddb90	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bdde80	??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ	??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ
+00bddf30	??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z	??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
+00bddfb0	??1CQuadTreeElement@@UAE@XZ	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ	??_7CQuadTreeElement@@6B@	??_7CQuadTreeElement@CLocalDetailCacheMap@@6B@
+00bddfb0	??1CQuadTreeElement@@UAE@XZ	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ	?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+00bde390	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+00bdf9e0	??_GCObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEPAXI@Z	??_GCObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+00bdfa10	?ScalarDeletingDestructor@CQuadTreeElement@CLocalDetailCacheMap@@QAEPAXI@Z	??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+00b91460	??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z	??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z
+00bbbba0	??_GCEnginePrimitiveManagerDecal@@UAEPAXI@Z	??_GCEnginePrimitiveManagerDecal@@UAEPAXI@Z

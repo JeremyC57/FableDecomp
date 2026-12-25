@@ -1,0 +1,3 @@
+0045782f.obj ??_7CSpecialAbilitiesPhysicalShieldDef@@6B@ retail 0123439c slots 25 OK notes 0
+  0 OK 0045782f ??_ECSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

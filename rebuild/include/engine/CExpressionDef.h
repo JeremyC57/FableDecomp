@@ -127,6 +127,9 @@ public:
     bool          ReplaceHeldItemWhenDone;                           // +0x86
     unsigned long TextTag;                                           // +0x88
     EExpressionInventoryType ExpressionType;                         // +0x8c
+#ifdef FABLE_RETAIL_CEXPRESSIONDEF_CTOR_DECL
+    CExpressionDef();                                                // 0x00456964, opt-in (that row): ??0CExpressionDef@@QAE@XZ (both PDBs)
+#endif
 };
 FABLE_STATIC_ASSERT_AT(125, sizeof(CExpressionDef) == 0x90);
 FABLE_STATIC_ASSERT_AT(126, offsetof(CExpressionDef, ExpressionType) == 0x8c);

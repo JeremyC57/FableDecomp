@@ -1,0 +1,7 @@
+# leaf ??0CSoundDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCSoundBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCAtmosBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCMusicEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCMusicSetEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCReverbEnvironmentEntry@@@@QAE@XZ
+NEQ	NEQ	0045845a	b,c	pickany	30	28	n	y	??_GCSoundDef@@UAEPAXI@Z

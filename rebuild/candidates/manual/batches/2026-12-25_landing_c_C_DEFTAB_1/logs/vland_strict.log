@@ -1,0 +1,42 @@
+addr       parity           behav  name
+004554aa   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045791a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045845a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459550   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004600c6   MATCH            PASS   Copy
+00457ac8   WARN STANDIN_LEAF ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z (catalog CSpecialAbilitiesTurncoatSpellDef::`scalar_deleting_destructor'; names another function)
+00457ac8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  004554aa RELOCATION_MATCH CInventoryDef::??_GCInventoryDef@@UAEPAXI@Z
+  0045791a RELOCATION_MATCH CSpecialAbilitiesDrainLifeDef::??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z
+  0045845a RELOCATION_MATCH CSoundDef::??_GCSoundDef@@UAEPAXI@Z
+  00459550 RELOCATION_MATCH CThingGroupDef::??_GCThingGroupDef@@UAEPAXI@Z
+  004600c6 MATCH CSpecialAbilitiesDrainLifeDef::?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z
+  00457ac8 RELOCATION_MATCH CSpecialAbilitiesTurncoatSpellDef::??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z
+addr       parity           behav  name
+00457116   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457a83   RELOCATION_MATCH PASS   CSpecialAbilitiesTurncoatSpellDef
+00459471   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459aa2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00456cc5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00457116 RELOCATION_MATCH CSpecialAbilitiesBattleChargeDef::??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z
+  00457a83 RELOCATION_MATCH CSpecialAbilitiesTurncoatSpellDef::??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ
+  00459471 RELOCATION_MATCH CThingMarkerDef::??_GCThingMarkerDef@@UAEPAXI@Z
+  00459aa2 RELOCATION_MATCH CBrainDef::??_GCBrainDef@@UAEPAXI@Z
+  00456cc5 RELOCATION_MATCH CExpressionDef::??_GCExpressionDef@@UAEPAXI@Z
+addr       parity           behav  name
+00457829   MATCH            PASS   GetSizeofClass
+004582ba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045951b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045fede   MATCH            PASS   Copy
+00456f55   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00457829 MATCH CSpecialAbilitiesPhysicalShieldDef::?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ
+  004582ba RELOCATION_MATCH CSpecialAbilitiesUnholyPowerDef::??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z
+  0045951b RELOCATION_MATCH CThingPhysicalSwitchDef::??_GCThingPhysicalSwitchDef@@UAEPAXI@Z
+  0045fede MATCH CSpecialAbilitiesPhysicalShieldDef::?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z
+  00456f55 RELOCATION_MATCH CVillagerInteractionsDef::??_GCVillagerInteractionsDef@@UAEPAXI@Z

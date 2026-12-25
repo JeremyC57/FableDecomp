@@ -15,20 +15,9 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "fable_string.h"
-#include "engine/CParentDefClassBase.h"
+#include "engine/CThingGroupDef.h"
 #pragma optimize("s",on)
 // (the size pragma follows the includes, so the shared headers' inline COMDATs keep the command-line /O2, as retail's copies)
-class CPersistContext;
-class CThingGroupDef : public CParentDefClassBase {
-public:
-    static CDefClassBase* FABLE_FASTCALL Alloc();
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    bool Dummy;    // Ego_r +0x3D
-};
-FABLE_STATIC_ASSERT(sizeof(CThingGroupDef) == 0x3A);
-
 CDefClassBase* FABLE_FASTCALL CThingGroupDef::Alloc()
 {
     return new CThingGroupDef;

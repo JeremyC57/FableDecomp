@@ -1,0 +1,3 @@
+004581f8.obj ??_7CSpecialAbilitiesUnholyPowerDef@@6B@ retail 012348e4 slots 25 OK notes 0
+  0 OK 004582ba ??_ECSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

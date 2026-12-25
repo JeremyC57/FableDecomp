@@ -37,6 +37,16 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_ASSIGN_DECL
+    // Opt-in (row 0x004600C6, Copy, slot 19): the assignment 0x004600CB ??4CSpecialAbilitiesDrainLifeDef@@QAEAAV0@ABV0@@Z (Ego_r.pdb 0x0047819F, FableWin.pdb 0x01944CB0) is the target of its jump. Declaration only.
+    CSpecialAbilitiesDrainLifeDef& operator=(const CSpecialAbilitiesDrainLifeDef&);
+#endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DTOR_DECL
+    // Opt-in (row 0x004578DE): the destructor ??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ 0x00457936 (Ego_r.pdb 0x00461A51, FableWin.pdb 0x01944D76) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSpecialAbilitiesDrainLifeDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(15, offsetof(CSpecialAbilitiesDrainLifeDef,SpellRange)==0x54);
 FABLE_STATIC_ASSERT_AT(16, sizeof(CSpecialAbilitiesDrainLifeDef)==0x70);

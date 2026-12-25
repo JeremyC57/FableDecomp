@@ -1,0 +1,3 @@
+00458033.obj ??_7CSpecialAbilitiesDivineWrathDef@@6B@ retail 0123487c slots 25 OK notes 0
+  0 OK 004580f5 ??_ECSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

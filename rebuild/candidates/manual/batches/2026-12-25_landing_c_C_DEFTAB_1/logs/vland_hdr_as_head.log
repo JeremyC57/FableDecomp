@@ -1,0 +1,109 @@
+addr       parity           behav  name
+00454d9e   RELOCATION_MATCH PASS   CThingHolySiteDef
+00454f7c   RELOCATION_MATCH PASS   CThingPhysicalSwitchDef
+00455de3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00456964   RELOCATION_MATCH PASS   CExpressionDef
+00457178   WARN RELOC_NAME: ??0CDefString@@QAE@XZ -> 0042d9d0 labelled 'Field_SetToMinusOne'
+00457178   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00457178   RELOCATION_MATCH PASS   CSpecialAbilitiesMultiStrikeDef
+0045782f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004579a6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004581f8   RELOCATION_MATCH PASS   CSpecialAbilitiesUnholyPowerDef
+004585a1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045943c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459a6f   RELOCATION_MATCH PASS   CBrainDef
+006710e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f29dc0   RELOCATION_MATCH PASS   ~CCutsceneDef
+00456f55   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004582ba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045951b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 16
+  00454d9e RELOCATION_MATCH CThingHolySiteDef::??0CThingHolySiteDef@@QAE@XZ
+  00454f7c RELOCATION_MATCH CThingPhysicalSwitchDef::??0CThingPhysicalSwitchDef@@QAE@XZ
+  00455de3 RELOCATION_MATCH CCombatTypeDef::??_GCCombatTypeDef@@UAEPAXI@Z
+  00456964 RELOCATION_MATCH CExpressionDef::??0CExpressionDef@@QAE@XZ
+  00457178 RELOCATION_MATCH CSpecialAbilitiesMultiStrikeDef::??0CSpecialAbilitiesMultiStrikeDef@@QAE@XZ
+  0045782f RELOCATION_MATCH CSpecialAbilitiesPhysicalShieldDef::??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z
+  004579a6 RELOCATION_MATCH CSpecialAbilitiesHealLifeDef::??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z
+  004581f8 RELOCATION_MATCH CSpecialAbilitiesUnholyPowerDef::??0CSpecialAbilitiesUnholyPowerDef@@QAE@XZ
+  004585a1 RELOCATION_MATCH CArmourDef::??_GCArmourDef@@UAEPAXI@Z
+  0045943c RELOCATION_MATCH CThingHolySiteDef::??_GCThingHolySiteDef@@UAEPAXI@Z
+  00459a6f RELOCATION_MATCH CBrainDef::??0CBrainDef@@QAE@XZ
+  006710e0 RELOCATION_MATCH CThingCreatureDef::??_GCThingCreatureDef@@UAEPAXI@Z
+  00f29dc0 RELOCATION_MATCH CCutsceneDef::??1CCutsceneDef@@UAE@XZ
+  00456f55 RELOCATION_MATCH CVillagerInteractionsDef::??_GCVillagerInteractionsDef@@UAEPAXI@Z
+  004582ba RELOCATION_MATCH CSpecialAbilitiesUnholyPowerDef::??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z
+  0045951b RELOCATION_MATCH CThingPhysicalSwitchDef::??_GCThingPhysicalSwitchDef@@UAEPAXI@Z
+addr       parity           behav  name
+00454df4   RELOCATION_MATCH PASS   CThingMarkerDef
+004550ac   RELOCATION_MATCH PASS   CInventoryDef
+004560e1   RELOCATION_MATCH PASS   CHeroStatsDef
+00456f09   RELOCATION_MATCH PASS   CVillagerInteractionsDef
+004571ee   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004578de   RELOCATION_MATCH PASS   CSpecialAbilitiesDrainLifeDef
+00458033   RELOCATION_MATCH PASS   CSpecialAbilitiesDivineWrathDef
+00458413   RELOCATION_MATCH PASS   CSoundDef
+00459102   RELOCATION_MATCH PASS   CThingObjectDef
+004594e6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00462864   RELOCATION_MATCH PASS   Alloc
+00f29d00   RELOCATION_MATCH PASS   CCutsceneDef
+004554aa   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457116   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045845a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459550   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 16
+  00454df4 RELOCATION_MATCH CThingMarkerDef::??0CThingMarkerDef@@QAE@XZ
+  004550ac RELOCATION_MATCH CInventoryDef::??0CInventoryDef@@QAE@XZ
+  004560e1 RELOCATION_MATCH CHeroStatsDef::??0CHeroStatsDef@@QAE@XZ
+  00456f09 RELOCATION_MATCH CVillagerInteractionsDef::??0CVillagerInteractionsDef@@QAE@XZ
+  004571ee RELOCATION_MATCH CSpecialAbilitiesMultiStrikeDef::??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z
+  004578de RELOCATION_MATCH CSpecialAbilitiesDrainLifeDef::??0CSpecialAbilitiesDrainLifeDef@@QAE@XZ
+  00458033 RELOCATION_MATCH CSpecialAbilitiesDivineWrathDef::??0CSpecialAbilitiesDivineWrathDef@@QAE@XZ
+  00458413 RELOCATION_MATCH CSoundDef::??0CSoundDef@@QAE@XZ
+  00459102 RELOCATION_MATCH CThingObjectDef::??0CThingObjectDef@@QAE@XZ
+  004594e6 RELOCATION_MATCH CThingVillageDef::??_GCThingVillageDef@@UAEPAXI@Z
+  00462864 RELOCATION_MATCH CThingGroupDef::?Alloc@CThingGroupDef@@SIPAVCDefClassBase@@XZ
+  00f29d00 RELOCATION_MATCH CCutsceneDef::??0CCutsceneDef@@QAE@XZ
+  004554aa RELOCATION_MATCH CInventoryDef::??_GCInventoryDef@@UAEPAXI@Z
+  00457116 RELOCATION_MATCH CSpecialAbilitiesBattleChargeDef::??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z
+  0045845a RELOCATION_MATCH CSoundDef::??_GCSoundDef@@UAEPAXI@Z
+  00459550 RELOCATION_MATCH CThingGroupDef::??_GCThingGroupDef@@UAEPAXI@Z
+addr       parity           behav  name
+00454f32   RELOCATION_MATCH PASS   CThingVillageDef
+00455da3   RELOCATION_MATCH PASS   CCombatTypeDef
+00456182   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004570d3   RELOCATION_MATCH PASS   CSpecialAbilitiesBattleChargeDef
+00457776   WARN RELOC_NAME: ??0CDefString@@QAE@XZ -> 0042d9d0 labelled 'Field_SetToMinusOne'
+00457776   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00457776   RELOCATION_MATCH PASS   CSpecialAbilitiesPhysicalShieldDef
+00457973   RELOCATION_MATCH PASS   CSpecialAbilitiesHealLifeDef
+004580f5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00458573   RELOCATION_MATCH PASS   CArmourDef
+004592ec   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459537   RELOCATION_MATCH PASS   CThingGroupDef
+00670f70   RELOCATION_MATCH PASS   CThingCreatureDef
+00f29da0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00456cc5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045791a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459471   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459aa2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 16
+  00454f32 RELOCATION_MATCH CThingVillageDef::??0CThingVillageDef@@QAE@XZ
+  00455da3 RELOCATION_MATCH CCombatTypeDef::??0CCombatTypeDef@@QAE@XZ
+  00456182 RELOCATION_MATCH CHeroStatsDef::??_GCHeroStatsDef@@UAEPAXI@Z
+  004570d3 RELOCATION_MATCH CSpecialAbilitiesBattleChargeDef::??0CSpecialAbilitiesBattleChargeDef@@QAE@XZ
+  00457776 RELOCATION_MATCH CSpecialAbilitiesPhysicalShieldDef::??0CSpecialAbilitiesPhysicalShieldDef@@QAE@XZ
+  00457973 RELOCATION_MATCH CSpecialAbilitiesHealLifeDef::??0CSpecialAbilitiesHealLifeDef@@QAE@XZ
+  004580f5 RELOCATION_MATCH CSpecialAbilitiesDivineWrathDef::??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z
+  00458573 RELOCATION_MATCH CArmourDef::??0CArmourDef@@QAE@XZ
+  004592ec RELOCATION_MATCH CThingObjectDef::??_GCThingObjectDef@@UAEPAXI@Z
+  00459537 RELOCATION_MATCH CThingGroupDef::??0CThingGroupDef@@QAE@XZ
+  00670f70 RELOCATION_MATCH CThingCreatureDef::??0CThingCreatureDef@@QAE@XZ
+  00f29da0 RELOCATION_MATCH CCutsceneDef::??_GCCutsceneDef@@UAEPAXI@Z
+  00456cc5 RELOCATION_MATCH CExpressionDef::??_GCExpressionDef@@UAEPAXI@Z
+  0045791a RELOCATION_MATCH CSpecialAbilitiesDrainLifeDef::??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z
+  00459471 RELOCATION_MATCH CThingMarkerDef::??_GCThingMarkerDef@@UAEPAXI@Z
+  00459aa2 RELOCATION_MATCH CBrainDef::??_GCBrainDef@@UAEPAXI@Z

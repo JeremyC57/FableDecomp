@@ -1,0 +1,3 @@
+00459102.obj ??_7CThingObjectDef@@6B@ retail 01234e94 slots 25 OK notes 0
+  0 OK 004592ec ??_ECThingObjectDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

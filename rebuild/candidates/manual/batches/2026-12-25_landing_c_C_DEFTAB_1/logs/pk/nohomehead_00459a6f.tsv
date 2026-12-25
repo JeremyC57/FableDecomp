@@ -1,0 +1,12 @@
+??0?$_STLP_alloc_proxy@PAVCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAE@ABV?$allocator@VCBrainBehaviour@@@1@PAVCBrainBehaviour@@@Z
+??0?$_STLP_alloc_proxy@PAVCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAE@ABV?$allocator@VCBrainUpdateZone@@@1@PAVCBrainUpdateZone@@@Z
+??0?$_STLP_alloc_proxy@PAVCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAE@ABV?$allocator@VCDefString@@@1@PAVCDefString@@@Z
+??0?$_Vector_base@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAE@ABV?$allocator@VCBrainBehaviour@@@1@@Z
+??0?$_Vector_base@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAE@ABV?$allocator@VCBrainUpdateZone@@@1@@Z
+??0?$_Vector_base@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAE@ABV?$allocator@VCDefString@@@1@@Z
+??0?$allocator@VCBrainBehaviour@@@std@@QAE@XZ
+??0?$allocator@VCBrainUpdateZone@@@std@@QAE@XZ
+??0?$allocator@VCDefString@@@std@@QAE@XZ
+??0?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAE@ABV?$allocator@VCBrainBehaviour@@@1@@Z
+??0?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAE@ABV?$allocator@VCBrainUpdateZone@@@1@@Z
+??0?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAE@ABV?$allocator@VCDefString@@@1@@Z

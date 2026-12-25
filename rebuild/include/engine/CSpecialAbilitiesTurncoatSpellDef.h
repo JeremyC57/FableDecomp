@@ -54,5 +54,11 @@ public:
 public:
     CSpecialAbilitiesTurncoatSpellDef();
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_DTOR_DECL
+    // Opt-in (row 0x00457A83): the destructor ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ 0x00457AE4 (Ego_r.pdb 0x00461C6F, FableWin.pdb 0x0194558A) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSpecialAbilitiesTurncoatSpellDef();
+#endif
 };
 #endif

@@ -56,5 +56,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESDIVINEWRATHDEF_DTOR_DECL
+    // Opt-in (row 0x00458033): the destructor ??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ 0x00458111 (Ego_r.pdb 0x00462F61, FableWin.pdb 0x01947A01) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSpecialAbilitiesDivineWrathDef();
+#endif
 };
 #endif

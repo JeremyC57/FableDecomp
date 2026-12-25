@@ -87,6 +87,12 @@ public:
     CSoundDef();
     virtual void Transfer(CPersistContext&);
 #endif
+#ifdef FABLE_RETAIL_CSOUNDDEF_DTOR_DECL
+    // Opt-in (row 0x00458413): the destructor ??1CSoundDef@@UAE@XZ 0x00458476 (FableWin.pdb 0x01949860) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSoundDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CSoundBankEntry)==20);
 FABLE_STATIC_ASSERT_AT(31, sizeof(CAtmosBankEntry)==8);

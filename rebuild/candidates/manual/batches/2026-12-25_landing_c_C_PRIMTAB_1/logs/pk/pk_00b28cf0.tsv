@@ -1,0 +1,13 @@
+# leaf ??_GCEngineStateBlocks@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CStateBlockFunctionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockSolid@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockSolid2X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockAlpha@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockAlpha2X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockAdditiveAlpha@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockAddSmoothAlpha@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockAlpha2XTFactor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockDiffuseOnly@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockDiffuse2X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineStateBlockDiffuseEnv2X@@QAE@XZ
+EQ	EQ	00b28bc0	b,c	strong	88	88	n	n	??0CEngineStateBlocks@@QAE@XZ

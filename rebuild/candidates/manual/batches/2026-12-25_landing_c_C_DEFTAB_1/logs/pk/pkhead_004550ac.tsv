@@ -1,0 +1,6 @@
+# leaf ??0CInventoryDef@@QAE@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CEngineGraphic@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRetailVector@@QAE@XZ
+NEQ	NEQ	004554aa	b,c	pickany	31	28	n	y	??_GCInventoryDef@@UAEPAXI@Z

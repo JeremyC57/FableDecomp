@@ -1,0 +1,44 @@
+orphan check: 38 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13830 live self addresses added)
+orphan check: 38 symbols lose their last address
+orphan check: 2407 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: @CSoundDef_dtor@4 @CSpecialAbilitiesDrainLifeDef_Copy_base@8 @CSpecialAbilitiesHealLifeDef_dtor@4 @CSpecialAbilitiesPhysicalShieldDef_scalar_dtor@4
+orphan check: preprocessor cache 1326 hits, 1225 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2397 hits (144 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ?CArmourDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatTypeDef_dtor@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroStatsDef_dtor@@YIXPAVCHeroStatsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroStatsDef_scalar_deleting_destructor@@YIPAXPAVCHeroStatsDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesBattleChargeDef_dtor@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesBattleChargeDef_scalar_deleting_destructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDivineWrathDef_dtor@@YIXPAVCSpecialAbilitiesDivineWrathDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDivineWrathDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesDivineWrathDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDrainLifeDef_Copy@@YIXPAVCSpecialAbilitiesDrainLifeDef@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDrainLifeDef_dtor@@YIXPAVCSpecialAbilitiesDrainLifeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDrainLifeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesDrainLifeDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesHealLifeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesHealLifeDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesMultiStrikeDef_dtor@@YIXPAVCSpecialAbilitiesMultiStrikeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesMultiStrikeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesMultiStrikeDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesPhysicalShieldDef_Copy@@YIPAVCSpecialAbilitiesPhysicalShieldDef@@PAV1@PAXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesPhysicalShieldDef_Copy_impl@@YIPAVCSpecialAbilitiesPhysicalShieldDef@@PAV1@PAXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass@@YIKPBVCSpecialAbilitiesPhysicalShieldDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesPhysicalShieldDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesPhysicalShieldDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingCreatureDef_dtor@@YIXPAVCThingCreatureDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingCreatureDef_scalar_deleting_destructor@@YIPAXPAVCThingCreatureDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingGroupDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingMarkerDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingMarkerDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingPhysicalSwitchDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingPhysicalSwitchDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CThingHolySiteDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CThingObjectDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CThingVillageDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LandscapeBackgroundPatch_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingHolySiteDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingObjectDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingVillageDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?scalar_deleting_destructor@CCombatTypeDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  @CSoundDef_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @CSpecialAbilitiesDrainLifeDef_Copy_base@8: 0 landed objects define or reference it, 0 not cleared
+  @CSpecialAbilitiesHealLifeDef_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @CSpecialAbilitiesPhysicalShieldDef_scalar_dtor@4: 0 landed objects define or reference it, 0 not cleared

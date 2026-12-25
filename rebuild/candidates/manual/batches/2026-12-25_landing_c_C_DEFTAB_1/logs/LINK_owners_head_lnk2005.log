@@ -1,0 +1,5 @@
+00f29da0.obj : error LNK2005: "public: __thiscall CCutsceneDef::CCutsceneDef(void)" (??0CCutsceneDef@@QAE@XZ) already defined in 00f29d00.obj
+00f29dc0.obj : error LNK2005: "public: __thiscall CCutsceneDef::CCutsceneDef(void)" (??0CCutsceneDef@@QAE@XZ) already defined in 00f29d00.obj
+00456cc5.obj : error LNK2005: "public: __thiscall CExpressionDef::CExpressionDef(void)" (??0CExpressionDef@@QAE@XZ) already defined in 00456964.obj
+00456f55.obj : error LNK2005: "public: __thiscall CVillagerInteractionsDef::CVillagerInteractionsDef(void)" (??0CVillagerInteractionsDef@@QAE@XZ) already defined in 00456f09.obj
+00457ac8.obj : error LNK2005: "public: __thiscall CSpecialAbilitiesTurncoatSpellDef::CSpecialAbilitiesTurncoatSpellDef(void)" (??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ) already defined in 00457a83.obj

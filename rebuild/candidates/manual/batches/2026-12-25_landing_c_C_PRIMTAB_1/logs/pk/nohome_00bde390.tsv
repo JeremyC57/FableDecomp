@@ -1,0 +1,13 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0C3DBoundingSphere@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??0CMovableResource@@QAE@XZ
+??0CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE@PAV1@J@Z
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??1CMovableResource@@UAE@XZ
+??2CObjectCacheGroupCollection@CLocalDetailCacheMap@@SIPAXIPAVCMovableResource@@@Z
+??2CQuadTreeElement@CLocalDetailCacheMap@@SIPAXIPAVCMovableResource@@@Z
+?ClearLoadRequest@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ

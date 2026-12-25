@@ -39,18 +39,18 @@ void* CEngineLandscapeMemoryManager::AllocVirtual(long size, CMovableResource* o
     if (g_allocBudget-- <= 0) return 0;
     g_allocSizes[g_allocs] = size; g_allocOwner = owner; memset(g_heap[g_allocs], 0xCD, sizeof(g_heap[0])); return g_heap[g_allocs++];
 }
+static int g_frees;
+void CEngineLandscapeMemoryManager::FreeVirtual(void*) { ++g_frees; }   // called by the operator delete of both classes; no path of this test frees an object
 void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* buffer, long size) { ++g_overflow; memset(buffer, 0, size); buffer[0] = 1; StreamPos += size; }
 bool CMovableResource::CanRelocateData(long) const { return true; }
 unsigned long CMovableResource::Verify() const { return 0x7B; }
 Group::~CObjectCacheGroupCollection() {}
 void Group::RelocateData(long, void*, void*, long) {}
 bool Group::CanRelocateData(long) const { return true; }
-void __fastcall Group::operator delete(void*) {}
 void Group::LoadHeader(CMemoryDataInputStream& stream) { g_headerOrder[g_groupHeaders++] = this; stream.ReadSLONG(); }
 Element::CQuadTreeElement(CLocalDetailCacheMap* map, long x, long y, long w, long h)
 { ++g_ctors; g_childMap = map; g_childArgs[0] = x; g_childArgs[1] = y; g_childArgs[2] = w; g_childArgs[3] = h; ObjectCacheGroupCollections = 0; }
 Element::~CQuadTreeElement() {}
-void __fastcall Element::operator delete(void*) {}
 void Element::RelocateData(long, void*, void*, long) {}
 bool Element::CanRelocateData(long) const { return true; }
 void Element::LoadHeader(CDataInputStream& stream) { ++g_childHeaders; stream.ReadSLONG(); }
@@ -143,6 +143,7 @@ int main()
     memcpy(g_blockWords, w2, sizeof(w2));
     if (!e->LoadStaticContents(g_bm, *palette) || g_overflow != 2 || e->Children[3] == 0 || e->Children[0] || g_allocs != 1) return Fail(17);
 
+    if (g_frees) return Fail(18);
     printf("00bde390_TEST PASS\n");
     return 0;
 }

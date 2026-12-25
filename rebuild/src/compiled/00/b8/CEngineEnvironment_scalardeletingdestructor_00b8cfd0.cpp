@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class CEngineEnvironment { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CEngineEnvironment::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CEngineEnvironment::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCEngineEnvironment@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8CFD0, slot 0 of the class table 0x012A3C68.
+// TU: VC7.1 writes it with the class table, in the unit of 0x00B8CEE0, included below with no code of its own (Option S).
+#include "../src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp"

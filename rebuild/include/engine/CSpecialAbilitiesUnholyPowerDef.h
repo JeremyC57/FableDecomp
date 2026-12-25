@@ -82,6 +82,9 @@ public:
     //   ?Transfer@CSpecialAbilitiesUnholyPowerDef@@UAEXAAVCPersistContext@@@Z 0x00465B41 (Ego_r.pdb + FableWin.pdb)
 public:
     CSpecialAbilitiesUnholyPowerDef();
+#ifdef FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DTOR_DECL
+    virtual ~CSpecialAbilitiesUnholyPowerDef();          // opt-in (row 0x004581F8): 0x004582D6 stays a call in the deleting destructor 0x004582BA
+#endif
     virtual void Transfer(CPersistContext&);
 #endif
 };

@@ -1,0 +1,238 @@
+[gate_slot] slot 1 09:09:16 nice -n 10 bash $S/wt_gate/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_CTCTAB_4/land_check.sh $S/lanes/GATE/run_C_CTCTAB_4
+[step 0] 09:09:17 +1s
+[step 0b] 09:09:30 +14s
+[step 0e] 09:09:40 +24s
+header snapshot: 86 staged sources / tests (0 new); HDR_AS_HEAD 50 rows
+[step 1] 09:09:41 +25s
+include_gate: 86 changed path(s), 32 includer line(s) (0 not carried, 0 flags_differ); 32 src/compiled include(s) checked in 141 file(s)
+placeholder_gate: 105 staged files, 0 new placeholder identifiers
+[step 1e] 09:09:48 +32s
+header policy: 86 staged sources / tests, 0 gained warnings, 86 notes (HDR_GATE.txt)
+[step 1b] 09:09:49 +33s
+catalog edits 3
+oracle edits 5
+rows: 0; owners: 61
+[step 2] 09:09:49 +33s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 5 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 09:09:52 +36s
+strict headers: 61 rows, 50 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 61 owners, 0 the regrade refuses
+[step 3] 09:09:55 +39s
+table lines 23 to apply; 0 adds already in the table
+{'delete': 9, 'add': 14} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 3 replaced (in-place rows) 10
+descriptive lines added/replaced 3 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 735, now 735; widened or new 0
+respelt selves 13; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 09:09:56 +40s
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13821 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 7738 landed candidate objects
+orphan check: preprocessor cache 8172 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 7738 hits (434 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMessageClearPrimitives@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMessageOnMorphChanged@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMessageOnPickup@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyChanges@CTCHeroMorph_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CMessageOnMorphChanged_scalar_deleting_destructor@@YIPAXPAUCMessageOnMorphChanged@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAppearanceMorphBase_scalar_deleting_destructor@@YIPAXPAVCTCAppearanceMorphBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBulletTime_dtor@@YIXPAVCTCBulletTime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBulletTime_scalar_deleting_destructor@@YIPAXPAVCTCBulletTime@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroMorph_dtor@@YIXPAVCTCHeroMorph@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroMorph_scalar_deleting_destructor@@YIPAXPAVCTCHeroMorph@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendMessageW@CThing@@QAEXPAUCMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 09:10:07 +51s
+# residual binders: 0
+[step 4] 09:10:14 +58s
+regrade 71 / 71 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 09:11:00 +104s
+CALLTARGETS C_CTCTAB_4: 266 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 09:11:01 +105s
+ROWDATA C_CTCTAB_4: 61 rows read, 6 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 09:11:01 +105s
+header includers to check 159 via 14 headers
+header equivalence: 159 includers, 18 differ (kit rows only: yes)
+[step 4w] 09:11:07 +111s
+datum witnesses: none
+[step 4p] 09:11:08 +112s
+einit proc anchors: none; einit thunks: none
+[step 5] 09:11:08 +112s
+004c6fb0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+004c7000 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+004c7820 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+004c8cf0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+004cb750 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+004cb780 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+004daa54 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004daaa4 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004daaf4 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dab44 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dab94 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dac82 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+004dacd5 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+004dad2a no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+004dad7a no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+004dadcd no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+004dae81 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004db085 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+004db1c2 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004db265 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+004db366 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc082 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc0f4 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc166 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc1d8 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc24a no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc2f5 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc367 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc3d9 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc44b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc4bd no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc5ab no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dc805 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dcb79 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dcc44 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004dcd88 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+005d8c90 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005d8d50 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+005d9f50 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+006e27e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006e4690 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0071b800 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0071e130 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0071e180 no-home pick-any copies gained 37: booked and graded EQ 0, listed (unbooked, unreached) 37, stopping 0 (static / strong copies with no address, not graded: 0)
+0071ee30 no-home pick-any copies gained 40: booked and graded EQ 0, listed (unbooked, unreached) 40, stopping 0 (static / strong copies with no address, not graded: 0)
+0071ee50 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+007223b0 no-home pick-any copies gained 40: booked and graded EQ 0, listed (unbooked, unreached) 40, stopping 0 (static / strong copies with no address, not graded: 0)
+007223d0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00779ca0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00779cd0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0077ace0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0077be40 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0077be80 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0077c2a0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0079d110 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0079d360 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0079dc90 no-home pick-any copies gained 25: booked and graded EQ 0, listed (unbooked, unreached) 25, stopping 0 (static / strong copies with no address, not graded: 0)
+007edcd0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+007eddf0 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+007f5370 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007f5620 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 259 NOADDR 372 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 1; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 217 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 09:12:19 +183s
+vtgate2: 58 objects with a vftable, 58 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 09:13:11 +235s
+new-self definers (N4_TOOLS3): 4 landed objects outside the kit define 3 of the 14 new selves (orphan cache census)
+strong-definition pre-check: 61 row objects, 158 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 14 new selves (0 homes define no copy, 0 anonymous-namespace), 816 candidate objects read (9 landed compiled, 0 not compilable), 21 define the self: 21 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 09:13:30 +254s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 09:13:30 +254s
+[step 7d] 09:13:30 +254s
+SELECTION_CHANGE 004c6fb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageBase@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 004c7000 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 004cb750 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageClearPrimitives@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 004cb780 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 005d8c90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageOnPickup@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 005d9f50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 0071b800 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 0071ee30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCAppearanceMorphBase@@UAEPAXI@Z
+SELECTION_CHANGE 0071ee50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 007223b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroMorph@@UAEPAXI@Z
+SELECTION_CHANGE 0079dc90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCBulletTime@@UAEPAXI@Z
+SELECTION_CHANGE summary: 61 rows measured, 50 unchanged, 11 changed, 0 not measured
+HOME_CHANGE 004c6fb0 NODUPLICATES -> ANY, as measured (compiler-generated default constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); retail expands it in 0x0071E130 and calls it nowhere; no landed copy outside)
+HOME_CHANGE 0071b800 NODUPLICATES -> ANY, as measured (inline in the class; in line in 0x0071E130 (inline_places.py: FOUND), no reference to the address in Fable.exe; FableWin.pdb has it in tc_hero_appearance.obj directly behind its first user DoMorphUpdate, among the class's functions made on demand; Ego_r.pdb has no copy of it)
+HOME_CHANGE 004cb750 NODUPLICATES -> ANY, as measured (written in the class; in line in 0x004C8CF0 (inline_places.py: FOUND), no reference to the address in Fable.exe; FableWin.pdb has it in thing.obj directly behind its first user CThing::SetInLimbo, in front of the class's functions made on demand; Ego_r.pdb has no copy of it)
+HOME_CHANGE 005d8c90 NODUPLICATES -> ANY, as measured (written in the class; in line in 0x005D8D50 (inline_places.py: FOUND), no reference to the address in Fable.exe; FableWin.pdb has it in tc_inventory_item.obj directly behind its first user CTCInventoryItem::AddToInventory, in front of the class's functions made on demand; Ego_r.pdb has no copy of it)
+leaf equality 004c6fb0: LEAFEQ PASS (18 bytes, 2 relocations, map 1 lines)
+leaf equality 004c7000: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 004c7820: LEAFEQ PASS (73 bytes, 0 relocations, map 1 lines)
+leaf equality 004c8cf0: LEAFEQ PASS (173 bytes, 5 relocations, map 2 lines)
+leaf equality 004cb750: LEAFEQ PASS (18 bytes, 2 relocations, map 2 lines)
+leaf equality 004cb780: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 004daa54: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004daaa4: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004daaf4: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dab44: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dab94: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dac82: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dacd5: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dad2a: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dad7a: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dadcd: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004dae81: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004db085: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004db1c2: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004db265: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 004db366: LEAFEQ PASS (32 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc082: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc0f4: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc166: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc1d8: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc24a: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc2f5: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc367: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc3d9: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc44b: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc4bd: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc5ab: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dc805: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dcb79: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dcc44: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004dcd88: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 005d8c90: LEAFEQ PASS (18 bytes, 2 relocations, map 2 lines)
+leaf equality 005d8d50: LEAFEQ PASS (197 bytes, 8 relocations, map 2 lines)
+leaf equality 005d9f50: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 006e27e0: LEAFEQ PASS (95 bytes, 5 relocations, map 1 lines)
+leaf equality 006e4690: LEAFEQ PASS (48 bytes, 4 relocations, map 1 lines)
+leaf equality 0071b800: LEAFEQ PASS (18 bytes, 2 relocations, map 2 lines)
+leaf equality 0071e130: LEAFEQ PASS (77 bytes, 6 relocations, map 3 lines)
+leaf equality 0071e180: LEAFEQ PASS (220 bytes, 8 relocations, map 2 lines)
+leaf equality 0071ee30: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0071ee50: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 007223b0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 007223d0: LEAFEQ PASS (204 bytes, 11 relocations, map 1 lines)
+leaf equality 00779ca0: LEAFEQ PASS (46 bytes, 2 relocations, map 1 lines)
+leaf equality 00779cd0: LEAFEQ PASS (72 bytes, 2 relocations, map 1 lines)
+leaf equality 0077ace0: LEAFEQ PASS (93 bytes, 3 relocations, map 1 lines)
+leaf equality 0077be40: LEAFEQ PASS (59 bytes, 5 relocations, map 1 lines)
+leaf equality 0077be80: LEAFEQ PASS (55 bytes, 5 relocations, map 1 lines)
+leaf equality 0077c2a0: LEAFEQ PASS (76 bytes, 6 relocations, map 1 lines)
+leaf equality 0079d110: LEAFEQ PASS (444 bytes, 29 relocations, map 4 lines)
+leaf equality 0079d360: LEAFEQ PASS (1115 bytes, 66 relocations, map 5 lines)
+leaf equality 0079dc90: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 007edcd0: LEAFEQ PASS (139 bytes, 8 relocations, map 2 lines)
+leaf equality 007eddf0: LEAFEQ PASS (158 bytes, 7 relocations, map 2 lines)
+leaf equality 007f5370: LEAFEQ PASS (33 bytes, 2 relocations, map 1 lines)
+leaf equality 007f5620: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+[step 7b] 09:13:50 +274s
+owner link: 61 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=18; LNK2005 symbols or definers gained 0
+[step 8] 09:13:52 +276s
+moves 19 expected 19
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 09:14:05 +289s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 09:14:05 +289s
+[step end] 09:14:05 +289s
+steps (s): 0=13 0b=10 0e=1 1=7 1e=1 1b=0 2=3 2b=3 3=1 3d=11 3b=7 4=46 4c=1 4d=0 4b=6 4w=1 4p=0 5=71 6=52 6b=19 7=0 7c=0 7d=20 7b=2 8=13 9=0 10=0 total=289
+KIT_C_CTCTAB_4_GATES_PASS

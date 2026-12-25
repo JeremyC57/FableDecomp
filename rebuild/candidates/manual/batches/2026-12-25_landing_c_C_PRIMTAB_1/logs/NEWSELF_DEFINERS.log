@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 10311 landed candidate objects
+orphan check: preprocessor cache 10712 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10311 hits (401 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??1CEngineComponent@@UAE@XZ: 42 landed objects define or reference it, 42 not cleared
+  ??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineEnvironment@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineStateBlocks@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z: 0 landed objects define or reference it, 0 not cleared

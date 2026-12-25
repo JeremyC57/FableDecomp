@@ -1,0 +1,3 @@
+00458573.obj ??_7CArmourDef@@6B@ retail 01234aec slots 25 OK notes 0
+  0 OK 004585a1 ??_ECArmourDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

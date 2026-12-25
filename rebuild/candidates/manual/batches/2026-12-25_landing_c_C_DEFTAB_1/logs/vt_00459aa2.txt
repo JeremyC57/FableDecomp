@@ -1,0 +1,3 @@
+00459aa2.obj ??_7CBrainDef@@6B@ retail 0123520c slots 25 OK notes 0
+  0 OK 00459aa2 ??_ECBrainDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

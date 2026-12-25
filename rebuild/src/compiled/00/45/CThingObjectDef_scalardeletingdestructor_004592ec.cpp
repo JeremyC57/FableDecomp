@@ -1,10 +1,5 @@
-#pragma optimize("s",on)
-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
-class CThingObjectDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void operator delete(void*);
-void* CThingObjectDef::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) operator delete(this);
-    return this;
-}
+// CThingObjectDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01234E94: run the destructor 0x00454B4C, then free the object when flag bit 0 is set
+// Leaf: ??_GCThingObjectDef@@UAEPAXI@Z
+// Name: written by the compiler; FableWin.pdb 0x0191C87B has it, Ego_d.pdb has the ??_E form.
+// TU: VC7.1 writes it beside the class table, in the unit of 0x00459102, included below with no code of its own (Option S).
+#include "../src/compiled/00/45/CThingObjectDef_CThingObjectDef_00459102.cpp"

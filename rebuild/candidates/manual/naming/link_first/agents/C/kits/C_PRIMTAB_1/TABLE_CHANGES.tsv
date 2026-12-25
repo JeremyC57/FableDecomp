@@ -1,0 +1,30 @@
+action	symbol	target	witness	note
+delete	??0CEnginePrimitiveGroupManager@@QAE@PAUCEngineSceneArray@@@Z	00bebc30	00b99d90	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b99d90)
+delete	??0CEnvironmentBase@@QAE@XZ	00b59710	00b8cee0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b8cee0)
+delete	??0CStateBlocksBase_00b59710@@QAE@XZ	00b59710	00b28bc0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b28bc0)
+delete	??_7CPixelShader_Retail@@6B@	0129a054	00bc5420	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bc5420)
+delete	??_7CQuadTreeElement@@6B@	012a7df0	00bddfb0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bddfb0)
+delete	??_7CShaderBase_Retail@@6B@	0129a030	00bc5420	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bc5420)
+delete	??_7CVertexShader_Retail@@6B@	0129b3d0	00bc5420	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bc5420)
+delete	?Dtor@CEngineEnvironment@@QAEXXZ	00b59730	00b8cfd0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b8cfd0)
+delete	?Dtor@CEngineStateBlocks@@QAEXXZ	00b59730	00b28cf0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b28cf0)
+delete	?FableVtbl_CEngineComponent_b59730@@3PAPAXA	012a2544	00b59730	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b59730)
+delete	?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z	009ccdc0	00b90270	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b90270)
+delete	?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z	00a25e70	00b90270	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b90270)
+delete	?GetVertexShader@CShaderResourceCallView@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	00a5d5f0	00b90270	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b90270)
+delete	?LoadStaticContents@CQuadTreeElement@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@@Z	00bde390	00bdebf0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bdebf0)
+delete	?MeshInfoAtIndex@CMeshDataBankCallView@@QAEPAVC3DMeshInfo_PDB@@K@Z	00a24280	00b90270	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00b90270)
+delete	?RegisterEnable@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCCharString@@@Z	00bacd80	00babb50	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00babb50)
+delete	?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ	00bdda50	00bddfb0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bdda50,00bddfb0,00bde020)
+delete	?StaticUpdate@CObjectCacheGroupCollection@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@N@Z	00bdeb50	00bdebf0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bdebf0)
+delete	?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	00bdebf0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bde020,00bdebf0)
+delete	?UnloadStaticContents@CQuadTreeElementCalls@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	00bde160	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bde160)
+delete	?Update@CQuadTreeElement@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@N@Z	00bdebf0	00bdebf0	respell_batch C_PRIMTAB_1: every binder of this spelling is respelt (00bdebf0,00bded90)
+add	??_GCEngineStateBlocks@@UAEPAXI@Z	00b28cf0	00b28cf0	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00b28cf0
+add	??_GCEngineEnvironment@@UAEPAXI@Z	00b8cfd0	00b8cfd0	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00b8cfd0
+add	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	00bdda50	00bdda50	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00bdda50
+add	?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z	00bddd10	00bddd10	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00bddd10
+add	?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z	00bdebf0	00bdebf0	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00bdebf0
+add	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	00bde390	00bdebf0	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00bdebf0
+add	?StaticUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z	00bdeb50	00bdebf0	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00bdebf0
+add	??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z	00bdfa10	00bdfa10	respell_batch C_PRIMTAB_1: the PDB spelling, bound by 00bdfa10

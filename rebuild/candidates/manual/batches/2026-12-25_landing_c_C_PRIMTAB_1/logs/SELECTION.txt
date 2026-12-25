@@ -1,0 +1,5 @@
+SELECTION_CHANGE 00b28cf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineStateBlocks@@UAEPAXI@Z
+SELECTION_CHANGE 00b8cfd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineEnvironment@@UAEPAXI@Z
+SELECTION_CHANGE 00bc5420 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
+SELECTION_CHANGE 00bdfa10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+SELECTION_CHANGE summary: 32 rows measured, 28 unchanged, 4 changed, 0 not measured

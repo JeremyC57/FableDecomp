@@ -1,0 +1,1256 @@
+# C_PRIMTAB_1: every changed line against 99ac11addb: 30 source files, 1719 lines. X is the class the row declares.
+# lines	files	pattern
+105	23	- };
+55	18	- (empty line)
+40	14	- }
+29	18	+ (empty line)
+18	12	- {
+17	12	- virtual ~X(); // ...
+15	6	- virtual ~X();
+13	5	- public:
+11	11	+ #define FABLE_RETAIL_CMOVABLERESOURCE
+9	9	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+9	4	+ }
+8	8	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+8	5	- virtual void v00();
+7	7	+ #define FABLE_RETAIL_C3DVECTOR
+7	7	+ #include "engine/CEngineStaticMapFileBlockManager.h"
+7	7	+ #include "stlport/fable_containers.h"
+6	6	+ #define FABLE_RETAIL_CCHARSTRING
+6	6	+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+6	6	+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+6	6	+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+6	6	+ #include "engine/CLocalDetailCacheMap.h"
+6	6	- class CEngineScene;
+5	5	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+5	5	+ #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
+5	5	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+5	5	+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
+5	5	+ #include "fable_compiler.h"
+5	5	- #include "engine/CVertexShader.h"
+4	4	+ #define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+4	4	+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+4	4	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
+4	4	+ #define FABLE_RETAIL_CVERTEXSHADER
+4	4	+ #include "engine/CEngineLandscapeMemoryManager.h"
+4	4	+ #include "engine/CEngineLandscapeRenderer.h"
+4	4	- class CLocalDetailCacheMap;
+4	3	- protected:
+4	4	- struct IDirect3DVertexBuffer9;
+4	3	- virtual ~X() { }
+3	3	+ #define FABLE_RETAIL_CENGINECOMPONENT
+3	3	+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+3	3	+ #define FABLE_RETAIL_CINDEXBUFFER
+3	3	+ #define FABLE_RETAIL_CVERTEXBUFFERWIN32
+3	3	+ #include "fable_string.h"
+3	2	+ {
+3	3	- #include "engine/CLocalDetailCacheMap.h"
+3	3	- #include "engine/CPixelShader.h"
+3	3	- struct CEngineSceneArray;
+3	3	- virtual void VSlot1();
+2	2	+ #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
+2	2	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_UPDATE
+2	2	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+2	2	+ #include "../src/compiled/00/b5/CEngineComponent_CEngineComponent_00b59730.cpp"
+2	2	+ #include "../src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RemoveObjectCollections_00bdda50.cpp"
+2	2	- #define FABLE_RETAIL_C3DVECTOR
+2	2	- #define FABLE_RETAIL_CDATAINPUTSTREAM
+2	2	- #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER // ...
+2	2	- #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+2	2	- #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
+2	2	- #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+2	2	- #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+2	2	- #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+2	2	- #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+2	2	- #define FABLE_RETAIL_CMOVABLERESOURCE
+2	2	- #include "engine/CBaseClass.h" // ...
+2	2	- #include "engine/CEngineStaticMapFileBlockManager.h"
+2	2	- #include "engine/CMemoryDataInputStream.h"
+2	2	- #include "fable_compiler.h"
+2	2	- #include "stlport/fable_containers.h"
+2	2	- class CEngineMap;
+2	2	- private:
+2	2	- struct CQuadTreeElement;
+2	1	- virtual CCharString GetDebugName() const;
+2	1	- virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_GETMESH
+1	1	+ #define FABLE_RETAIL_CBANKFILE_ENTRIES
+1	1	+ #define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+1	1	+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER_PIXELSHADERVERSION
+1	1	+ #define FABLE_RETAIL_CENGINEENVIRONMENT
+1	1	+ #define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
+1	1	+ #define FABLE_RETAIL_CENGINEENVIRONMENT_WORLDFRAMEUPDATE_PASS26
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERDECAL_MEMBERS
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_TABLE
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_MEMBERS
+1	1	+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER_PEEKMESHBANK
+1	1	+ #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW
+1	1	+ #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS
+1	1	+ #define FABLE_RETAIL_CENGINESTATEBLOCKS
+1	1	+ #define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
+1	1	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
+1	1	+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK
+1	1	+ #define FABLE_RETAIL_CMESHDATABANKENTRY
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_BASES
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_PEEKSTATICANIMATED
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_TEXTUREBANK
+1	1	+ #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_DTOR
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST
+1	1	+ #define FABLE_RETAIL_CSURFACE
+1	1	+ #define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+1	1	+ #define FABLE_RETAIL_ENVIRONMENT_FRAMESTART_PASS30
+1	1	+ #define FABLE_RETAIL_PASS22_PARTICLE_LINE_RENDER
+1	1	+ #define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
+1	1	+ #include "../src/compiled/00/b2/CEngineStateBlocks_CEngineStateBlocks_00b28bc0.cpp"
+1	1	+ #include "../src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp"
+1	1	+ #include "../src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp"
+1	1	+ #include "../src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp"
+1	1	+ #include "../src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp"
+1	1	+ #include "../src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_CObjectCacheGroupCollection_00bdde80.cpp"
+1	1	+ #include "../src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CQuadTreeElement_00bddfb0.cpp"
+1	1	+ #include "engine/C3DMeshInfo.h"
+1	1	+ #include "engine/CDisplayManager.h"
+1	1	+ #include "engine/CEngineComponent.h"
+1	1	+ #include "engine/CEngineEnvironment.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerDecal.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerOcclusionBase.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
+1	1	+ #include "engine/CEngineScreenEffectOutlineGlow.h"
+1	1	+ #include "engine/CEngineStateBlocks.h"
+1	1	+ #include "engine/CMemoryDataInputStream.h"
+1	1	+ #include "engine/CMeshDataBank.h"
+1	1	+ #include "engine/CShaderResource.h"
+1	1	+ #include "engine/Direct3D9Types.h"
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
+1	1	- #define FABLE_RETAIL_CVERTEXSHADER
+1	1	- #define __cdecl
+1	1	- #include "engine/C3DMeshInfo.h"
+1	1	- #include "engine/CBankFile.h"
+1	1	- #include "engine/CBaseClassNonCopyable.h" // ...
+1	1	- #include "engine/CEngineLandscapeMemoryManager.h"
+1	1	- #include "engine/CEngineLandscapeRenderer.h"
+1	1	- #include "engine/CEngineLandscapeRenderer.h" // ...
+1	1	- #include "engine/CIndexBuffer.h"
+1	1	- #include "engine/CMeshDataBank.h"
+1	1	- #include "engine/CMovableResource.h"
+1	1	- #include "engine/CShaderDataBank.h"
+1	1	- #include "engine/CVertexBufferWin32.h"
+1	1	- #include "fable_string.h"
+1	1	- #include "rebuild_abi.h"
+1	1	- #undef C3DMeshInfo
+1	1	- #undef CBankFile
+1	1	- #undef CEngineLandscapeMemoryManager
+1	1	- #undef CEnginePrimitiveManagerParticleLineGroup
+1	1	- #undef CIndexBuffer
+1	1	- #undef CLocalDetailCacheMap
+1	1	- #undef CShaderDataBank
+1	1	- #undef CVertexBufferWin32
+1	1	- #undef CVertexShader
+1	1	- class C3DMesh2;
+1	1	- class C3DMeshInfo;
+1	1	- class C3DVector;
+1	1	- class CDisplayManager;
+1	1	- class CEngineInternalPrimitiveBase;
+1	1	- class CEngineInternalPrimitiveRepeatedZSprite;
+1	1	- class CEnginePrimitiveTypeList;
+1	1	- class CEngineStaticMapFileBlockManager;
+1	1	- class CEngineSubPrimitiveBase;
+1	1	- class CEngineSubPrimitiveChain;
+1	1	- class CLocalDetailObjectCollectionType;
+1	1	- class CQuadTreeElement; // ...
+1	1	- class CSourceObject;
+1	1	- class CTexture;
+1	1	- struct CObjectCacheGroupCollection;
+1	1	- struct CObjectTypeCollectionPalette;
+1	1	- struct CSIMDVariableBlock;
+1	1	- struct IDirect3DIndexBuffer9;
+1	1	- struct IDirect3DSurface9;
+1	1	- virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
+1	1	- virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
+1	1	- virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
+1	1	- virtual bool CanRelocateData(long)const; // ...
+1	1	- virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
+1	1	- virtual unsigned long CountReferences();
+1	1	- virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
+1	1	- virtual void FrameEnd();
+1	1	- virtual void FrameStart();
+1	1	- virtual void FrameStart(); // ...
+1	1	- virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
+1	1	- virtual void RelocateData(long,void*,void*,long); // ...
+1	1	- virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
+1	1	- virtual void RenderNonsortedPrimitives();
+1	1	- virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
+1	1	- virtual void VSlot0();
+1	1	- virtual void v001();
+1	1	- virtual void v002();
+1	1	- virtual void v003();
+1	1	- virtual ~X() {}
+
+# lines that fit no pattern, in full: 1060
+00b28bc0	- // CEngineStateBlocks::CEngineStateBlocks() -- the 12-byte primary base, this class's vtable, then the ten state-block members at +0xc..+0x30 (each a 4-byte polymorphic object: its vtable store is its whole inline constructor)
+00b28bc0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B28BC0, length 88 bytes.
+00b28bc0	- // Callees: the base constructor @ 0x00B59710 (the manifest label "CNavigationLayer" is propagated; the same 12-byte base as CEnginePrimitiveTypeInfo). Vtables:
+00b28bc0	- // 0x012A0ECC = CEngineStateBlocks and the ten block vtables 0x012A0E7C.. (rtti-vtables.tsv: Solid, Solid2X, Alpha, Alpha2X, AdditiveAlpha, AddSmoothAlpha,
+00b28bc0	- // Alpha2XTFactor, DiffuseOnly, Diffuse2X, DiffuseEnv2X). Shape: eleven vtable stores in order, `this` returned.
+00b28bc0	- struct CStateBlocksBase_00b59710 {                // 0xc bytes
+00b28bc0	-     unsigned char _pad[8];                         // +0x04 .. +0x0c
+00b28bc0	-     CStateBlocksBase_00b59710();                   // 0x00B59710
+00b28bc0	- struct CEngineStateBlock { virtual void v00(); };  // the shared block interface (no data)
+00b28bc0	- struct CEngineStateBlockSolid : CEngineStateBlock { virtual void v00(); CEngineStateBlockSolid() { } };   // vtable 0x012A0E7C
+00b28bc0	- struct CEngineStateBlockSolid2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockSolid2X() { } };   // vtable 0x012A0E84
+00b28bc0	- struct CEngineStateBlockAlpha : CEngineStateBlock { virtual void v00(); CEngineStateBlockAlpha() { } };   // vtable 0x012A0E8C
+00b28bc0	- struct CEngineStateBlockAlpha2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockAlpha2X() { } };   // vtable 0x012A0E94
+00b28bc0	- struct CEngineStateBlockAdditiveAlpha : CEngineStateBlock { virtual void v00(); CEngineStateBlockAdditiveAlpha() { } };   // vtable 0x012A0E9C
+00b28bc0	- struct CEngineStateBlockAddSmoothAlpha : CEngineStateBlock { virtual void v00(); CEngineStateBlockAddSmoothAlpha() { } };   // vtable 0x012A0EA4
+00b28bc0	- struct CEngineStateBlockAlpha2XTFactor : CEngineStateBlock { virtual void v00(); CEngineStateBlockAlpha2XTFactor() { } };   // vtable 0x012A0EAC
+00b28bc0	- struct CEngineStateBlockDiffuseOnly : CEngineStateBlock { virtual void v00(); CEngineStateBlockDiffuseOnly() { } };   // vtable 0x012A0EB4
+00b28bc0	- struct CEngineStateBlockDiffuse2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockDiffuse2X() { } };   // vtable 0x012A0EBC
+00b28bc0	- struct CEngineStateBlockDiffuseEnv2X : CEngineStateBlock { virtual void v00(); CEngineStateBlockDiffuseEnv2X() { } };   // vtable 0x012A0EC4
+00b28bc0	- class CEngineStateBlocks : public CStateBlocksBase_00b59710 { public:   // vtable 0x012A0ECC
+00b28bc0	-     CEngineStateBlockSolid             m_00;    // +0x0c
+00b28bc0	-     CEngineStateBlockSolid2X           m_01;    // +0x10
+00b28bc0	-     CEngineStateBlockAlpha             m_02;    // +0x14
+00b28bc0	-     CEngineStateBlockAlpha2X           m_03;    // +0x18
+00b28bc0	-     CEngineStateBlockAdditiveAlpha     m_04;    // +0x1c
+00b28bc0	-     CEngineStateBlockAddSmoothAlpha    m_05;    // +0x20
+00b28bc0	-     CEngineStateBlockAlpha2XTFactor    m_06;    // +0x24
+00b28bc0	-     CEngineStateBlockDiffuseOnly       m_07;    // +0x28
+00b28bc0	-     CEngineStateBlockDiffuse2X         m_08;    // +0x2c
+00b28bc0	-     CEngineStateBlockDiffuseEnv2X      m_09;    // +0x30
+00b28bc0	-     CEngineStateBlocks();
+00b28bc0	+ // CEngineStateBlocks::CEngineStateBlocks() -- the component base, then the ten state-block function objects held by value
+00b28bc0	+ // Leaf: ??0CEngineStateBlocks@@QAE@XZ
+00b28bc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B28BC0; stores the class table 0x012A0ECC and the ten tables of the state blocks from 0x012A0E7C on.
+00b28bc0	+ // Name: Ego_r.pdb 0x009B3BE0, FableWin.pdb 0x02C9A100. Callee: CEngineComponent::CEngineComponent 0x00B59710.
+00b28bc0	-     : CStateBlocksBase_00b59710()
+00b28bc0	-     , m_00()
+00b28bc0	-     , m_01()
+00b28bc0	-     , m_02()
+00b28bc0	-     , m_03()
+00b28bc0	-     , m_04()
+00b28bc0	-     , m_05()
+00b28bc0	-     , m_06()
+00b28bc0	-     , m_07()
+00b28bc0	-     , m_08()
+00b28bc0	-     , m_09()
+00b28cf0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00b28cf0	- class CEngineStateBlocks { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00b28cf0	- void __cdecl operator delete(void* p);
+00b28cf0	- void* CEngineStateBlocks::ScalarDeletingDestructor(unsigned flags) {
+00b28cf0	-     this->Dtor();
+00b28cf0	-     if (flags & 1) ::operator delete(this);
+00b28cf0	-     return this;
+00b28cf0	+ // CEngineStateBlocks::`scalar deleting destructor'(unsigned int)
+00b28cf0	+ // Leaf: ??_GCEngineStateBlocks@@UAEPAXI@Z
+00b28cf0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B28CF0, slot 0 of the class table 0x012A0ECC.
+00b28cf0	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00B28BC0, included below with no code of its own (Option S).
+00b59710	- // CEngineComponent::CEngineComponent() -- this class's vtable (0x012A2544), the dword at +4 cleared, the byte +8 set and +9 cleared
+00b59710	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B59710, length 32 bytes.
+00b59710	- // Vtable 0x012A2544 names the class; the chunk label is propagated. Shape: no frame, one zero register, `ret`.
+00b59710	- class CEngineComponent { public:                          // vtable 0x012A2544
+00b59710	-     long GlobalPointerAddress;                                      // +0x04
+00b59710	-     bool m_enabled;                                // +0x08
+00b59710	-     bool KeepAlive;                                      // +0x09
+00b59710	-     CEngineComponent();
+00b59710	+ // CEngineComponent::CEngineComponent() -- no global pointer yet, rendering enabled, not kept alive
+00b59710	+ // Leaf: ??0CEngineComponent@@QAE@XZ
+00b59710	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B59710, 32 bytes; stores the class table 0x012A2544.
+00b59710	+ // TU: written in the unit of 0x00B59730, included below with no code of its own (Option S).
+00b59710	- CEngineComponent::CEngineComponent()
+00b59710	-     : GlobalPointerAddress(0), m_enabled(true), KeepAlive(false)
+00b59730	- // CEngineComponent::~CEngineComponent @ 0x00b59730
+00b59730	- // mov [ecx],vtbl; ecx=[ecx+4]; if(ecx) [ecx]=0;
+00b59730	- extern void *FableVtbl_CEngineComponent_b59730[];
+00b59730	- class CEngineComponent { public: void *vptr; void **m_owner; ~CEngineComponent(); };
+00b59730	+ // CEngineComponent::~CEngineComponent() -- clear the global pointer that the component is registered under
+00b59730	+ // Leaf: ??1CEngineComponent@@UAE@XZ
+00b59730	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B59730, 20 bytes; stores the class table 0x012A2544.
+00b59730	+ // Name: Ego_r.pdb 0x009C59F0, FableWin.pdb 0x02CB6AA0 (virtual).
+00b59730	+ // The constructor 0x00B59710; its row includes this file, so that both functions of the class are written in one unit, as the inline destructor in the
+00b59730	+ // deleting destructor 0x00B59780 asks for.
+00b59730	+ CEngineComponent::CEngineComponent()
+00b59730	+     : GlobalPointerAddress(0), RenderEnabled(true), KeepAlive(false)
+00b59730	-     vptr = (void*)&FableVtbl_CEngineComponent_b59730;
+00b59730	-     if (m_owner)
+00b59730	-         *m_owner = 0;
+00b59730	+     if (GlobalPointerAddress)
+00b59730	+         *GlobalPointerAddress = 0;
+00b59780	+ // CEngineComponent::`scalar deleting destructor'(unsigned int)
+00b59780	- // CEngineComponent::`scalar deleting destructor'(unsigned int) -- clear the owner's back-pointer to this component (when registered), restore the vtable, optional delete
+00b59780	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B59780, length 41 bytes.
+00b59780	- // Callees: operator delete @ 0x00BFE9BC when bit 0 of the flag is set. Vtable 0x012A2544 = CEngineComponent (rtti-vtables.tsv). Shape: the back-pointer at +4
+00b59780	- // is loaded and tested around this class's vtable store (scheduling); `*m_ppSlot = 0` is an immediate store. PDB CEngineComponent is 12 bytes (vptr + two
+00b59780	- // words); the destructor is `__forceinline` so its body lands inside the `??_G`.
+00b59780	- void __cdecl operator delete(void* block);         // 0x00BFE9BC
+00b59780	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B59780, slot 0 of the class table 0x012A2544.
+00b59780	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00B59730, included below with no code of its own (Option S).
+00b59780	- class CEngineComponent { public:                          // vtable 0x012A2544
+00b59780	-     CEngineComponent** m_ppRegisteredSlot;         // +0x04 the engine's slot holding this component, or null
+00b59780	-     long               m_id;                       // +0x08
+00b59780	-     FABLE_FORCEINLINE virtual ~CEngineComponent()
+00b59780	-         if (m_ppRegisteredSlot != 0)
+00b59780	-             *m_ppRegisteredSlot = 0;
+00b59780	- // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+00b59780	- // unit that constructs the object; this helper is that construction, nothing more.
+00b59780	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00b59780	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00b59780	- namespace {
+00b59780	- void* MakeOne()
+00b59780	-     return new CEngineComponent;
+00b898d0	- // Leaf: ??1CEngineScreenEffectOutlineGlow
+00b898d0	+ // Leaf: ??1CEngineScreenEffectOutlineGlow@@UAE@XZ
+00b898d0	- // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+00b898d0	- // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
+00b898d0	- // (engine/CEngineResourceManager.h GetGPUScratchBufferTextureManager(), engine/CGPUScratchBufferTextureManager.h, Ego_r.pdb member
+00b898d0	- // spellings); were the address-named CEngineGlobal_01436e98 / g_pEngine_01436e98 and local scratch-manager stand-ins.
+00b898d0	- class CRenderStateManager { public:
+00b898d0	-     void RestoreCaptureBlock();                    // 0x00A05840
+00b898d0	- extern CRenderStateManager* g_pRenderStateManager;   // 0x013CB508
+00b898d0	- struct CRenderStateCaptureBlock {
+00b898d0	-     bool Open;
+00b898d0	-     FABLE_FORCEINLINE ~CRenderStateCaptureBlock()
+00b898d0	-         if (Open) {
+00b898d0	-             Open = false;
+00b898d0	-             g_pRenderStateManager->RestoreCaptureBlock();
+00b898d0	- struct CPixelShaderData {
+00b898d0	-     void* m_pShader;                               // +0x04
+00b898d0	-     long  m_refCount;                              // +0x08
+00b898d0	- struct CVertexShaderData {
+00b898d0	-     unsigned char _pad04[0xc];
+00b898d0	-     long  m_refCount;                              // +0x10
+00b898d0	- class CShaderBase { public:                               // vtable 0x0129A030
+00b898d0	- class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
+00b898d0	-     CPixelShaderData* Data;                        // +0x04
+00b898d0	-     FABLE_FORCEINLINE virtual ~CPixelShader()
+00b898d0	-         CPixelShaderData* data = Data;
+00b898d0	-         if (data) {
+00b898d0	-             if (--data->m_refCount == 0)
+00b898d0	-                 delete data;
+00b898d0	- class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
+00b898d0	-     CVertexShaderData* Data;                       // +0x04
+00b898d0	-     FABLE_FORCEINLINE virtual ~CVertexShader()
+00b898d0	-         CVertexShaderData* data = Data;
+00b898d0	-         if (data) {
+00b898d0	-             if (--data->m_refCount == 0)
+00b898d0	-                 delete data;
+00b898d0	- class CSurface { public:                                  // vtable 0x0122F84C, 0x10 bytes
+00b898d0	-     IDirect3DSurface9* PD3DSurface;                // +0x04
+00b898d0	-     unsigned long      AllocationSource;           // +0x08
+00b898d0	-     void*              PAllocatedMemory;           // +0x0c
+00b898d0	-     void Uninitialise();                           // 0x009F2E20
+00b898d0	-     FABLE_FORCEINLINE ~CSurface() { Uninitialise(); }
+00b898d0	- class CRenderTarget : public CBaseClass { public:                // 0x24 bytes, implicit destructor
+00b898d0	-     CSurface RenderToSurface;                      // +0x04
+00b898d0	-     CSurface ZBufferSurface;                       // +0x14
+00b898d0	- // NF44 (round 6): CEngineComponent is the shared engine/CEngineComponent.h class (pulled in by CEngineResourceManager.h); was a local model.
+00b898d0	- class CEngineScreenEffectOutlineGlow : public CEngineComponent { public:   // vtable 0x012A3B6C, 0x1e4 bytes
+00b898d0	-     // +0x08 active flag = CEngineComponent::RenderEnabled (shared base, 0xc bytes)
+00b898d0	-     CTexture*      OutlineTexture;                 // +0x0c
+00b898d0	-     CTexture*      Blur1Texture;                   // +0x10
+00b898d0	-     CTexture*      Blur2Texture;                   // +0x14
+00b898d0	-     long           OutlineTextureHandle;           // +0x18
+00b898d0	-     long           Blur1TextureHandle;             // +0x1c
+00b898d0	-     long           Blur2TextureHandle;             // +0x20
+00b898d0	-     long           DynamicTexturePageHandle;       // +0x24
+00b898d0	-     bool           HasContent;                     // +0x28
+00b898d0	-     unsigned char  _pad_0x29[0x3];
+00b898d0	-     unsigned char  OutlineToBlurVerts[0x60];       // +0x2c CTVertexColTex1[4]
+00b898d0	-     unsigned char  BlurToBlurVerts[0x60];          // +0x8c
+00b898d0	-     unsigned char  BlurToBackBufferVerts[0x60];    // +0xec
+00b898d0	-     CRenderTarget  OldRenderTarget;                // +0x14c
+00b898d0	-     long           OldViewport_TLX;                // +0x170 C2DBoxI
+00b898d0	-     long           OldViewport_TLY;                // +0x174
+00b898d0	-     long           OldViewport_BRX;                // +0x178
+00b898d0	-     long           OldViewport_BRY;                // +0x17c
+00b898d0	-     CVertexShader  OutlineToBlurVertexShader;      // +0x180
+00b898d0	-     CPixelShader   OutlineToBlurPixelShader;       // +0x188
+00b898d0	-     CVertexShader  BlurToBlurVertexShader;         // +0x190
+00b898d0	-     CPixelShader   BlurToBlurPixelShader;          // +0x198
+00b898d0	-     CVertexShader  BlurToBackBufferVertexShader;   // +0x1a0
+00b898d0	-     CPixelShader   BlurToBackBufferPixelShader;    // +0x1a8
+00b898d0	-     float          BlurFactor;                     // +0x1b0
+00b898d0	-     float          SharpenFactor;                  // +0x1b4
+00b898d0	-     float          OuterStencilExtraNormalExtrusion;   // +0x1b8
+00b898d0	-     float          OutlineGlowScaleFactor;         // +0x1bc
+00b898d0	-     bool           ParametersOverridden;           // +0x1c0
+00b898d0	-     float          OverriddenParamsWidthWorldSpace;    // +0x1c4
+00b898d0	-     float          OverriddenParamsWidthScreenSpace;   // +0x1c8
+00b898d0	-     unsigned long  OverriddenParamsColour;         // +0x1cc CRGBColour
+00b898d0	-     long           OverriddenParamsTextureAlphaRef;    // +0x1d0
+00b898d0	-     long           OverriddenParamsTextureAlphaBias;   // +0x1d4
+00b898d0	-     long           BlurStepCount;                  // +0x1d8
+00b898d0	-     float          DepthBufferBias;                // +0x1dc
+00b898d0	-     CRenderStateCaptureBlock OutlineRenderingCaptureBlock;   // +0x1e0
+00b898d0	-     bool           EnableDrawDebugTextures;        // +0x1e1
+00b898d0	-     ~CEngineScreenEffectOutlineGlow();
+00b8cee0	- // Leaf: ??0CEngineEnvironment
+00b8cee0	+ // Leaf: ??0CEngineEnvironment@@QAE@XZ
+00b8cee0	- struct CEnvironmentBase {                       // 12-byte base: vptr + two words
+00b8cee0	-     long m_base04;                              // +0x04
+00b8cee0	-     long m_base08;                              // +0x08
+00b8cee0	-     CEnvironmentBase();                         // 0x00B59710
+00b8cee0	- class CEngineEnvironment : public CEnvironmentBase { public:
+00b8cee0	-     float     CurrentInterpolation;             // +0x0C
+00b8cee0	-     float     BulletTimeInterpolation;          // +0x10
+00b8cee0	-     float     PausedInterpolation;              // +0x14
+00b8cee0	-     float     NonPausedInterpolation;           // +0x18
+00b8cee0	-     C3DVector WindSkewHistory[64];              // +0x1C
+00b8cee0	-     C3DVector InterpolatedWindSkewHistory[64];  // +0x31C
+00b8cee0	-     C3DVector CurrentWindVector;                // +0x61C
+00b8cee0	-     C3DVector NextWindVector;                   // +0x628
+00b8cee0	-     C3DVector PreviousWindVector;               // +0x634
+00b8cee0	-     float     CurrentWindSpeed;                 // +0x640
+00b8cee0	-     float     NextWindSpeed;                    // +0x644
+00b8cee0	-     float     PreviousWindSpeed;                // +0x648
+00b8cee0	-     long      CurrentRenderFrame;               // +0x64C
+00b8cee0	-     bool      EnvironmentalEffectsAlwaysUpdate; // +0x650
+00b8cee0	-     bool      ShowWindVector;                   // +0x651
+00b8cee0	-     CEngineEnvironment();
+00b8cfd0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00b8cfd0	- class CEngineEnvironment { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00b8cfd0	- void __cdecl operator delete(void* p);
+00b8cfd0	- void* CEngineEnvironment::ScalarDeletingDestructor(unsigned flags) {
+00b8cfd0	-     this->Dtor();
+00b8cfd0	-     if (flags & 1) ::operator delete(this);
+00b8cfd0	-     return this;
+00b8cfd0	+ // CEngineEnvironment::`scalar deleting destructor'(unsigned int)
+00b8cfd0	+ // Leaf: ??_GCEngineEnvironment@@UAEPAXI@Z
+00b8cfd0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B8CFD0, slot 0 of the class table 0x012A3C68.
+00b8cfd0	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00B8CEE0, included below with no code of its own (Option S).
+00b90270	- // Leaf: CEnginePrimitiveManagerOcclusionBase
+00b90270	+ // Leaf: ??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00b90270	- // NF46 (round 7): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+00b90270	- //   ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) on engine/CEngineResourceManager.h (its generated layout branch:
+00b90270	- //   MeshBanks +0x10); was NEngineInternal::GPResourceManager typed through a renaming macro over that header (CEngineResourceManager_PDB).
+00b90270	- #define CBankFile CBankFile_PDB
+00b90270	- #define C3DMeshInfo C3DMeshInfo_PDB
+00b90270	- #define CVertexShader CVertexShader_PDB
+00b90270	- #define CShaderDataBank CShaderDataBank_PDB
+00b90270	- #ifndef _MSC_VER
+00b90270	- #define __forceinline inline
+00b90270	- #endif
+00b90270	- template<class T> class CArray;
+00b90270	- namespace NEngineShadowRenderer { class CShadowSceneContext; }
+00b90270	- enum ERendered { ERenderedNativeView = 0 };
+00b90270	- enum EEngineRenderLayer { EEngineRenderLayerNativeView = 0 };
+00b90270	- enum EEnginePrimitiveType { EEnginePrimitiveTypeNativeView = 0 };
+00b90270	- enum ERenderPassType { ERenderPassTypeNativeView = 0 };
+00b90270	- enum ESubPrimitiveType { ESubPrimitiveTypeNativeView = 0 };
+00b90270	- struct CBaseClassNonCopyable : CBaseClass {
+00b90270	-     CBaseClassNonCopyable(); // native 0099A2F0
+00b90270	- struct CEnginePrimitiveRenderUtil : CBaseClassNonCopyable {
+00b90270	-     CEnginePrimitiveRenderUtil(); // native 00B8B5E0
+00b90270	- class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
+00b90270	-     CArray<CEngineScene*>* Scenes;
+00b90270	-     bool Enable;
+00b90270	-     CEnginePrimitiveManager(CArray<CEngineScene*>&); // native 00BACDB0
+00b90270	- class CShaderBase {
+00b90270	-     CShaderBase();
+00b90270	-     FABLE_FORCEINLINE virtual ~CShaderBase() { }
+00b90270	- struct CVertexShaderData {
+00b90270	-     void* VertexDeclaration;
+00b90270	-     void* VertexShader;
+00b90270	-     const void* FormatDecl;
+00b90270	-     unsigned long ReferenceCount;
+00b90270	-     void ReleaseReference() { if (--ReferenceCount == 0) delete this; }
+00b90270	- class CVertexShader : public CShaderBase { public:
+00b90270	-     CVertexShaderData* Data;
+00b90270	-     CVertexShader(); // native 00A62FB0
+00b90270	-     CVertexShader(const CVertexShader& other) : CShaderBase(other), Data(other.Data) {
+00b90270	-         if (Data) ++Data->ReferenceCount;
+00b90270	-     CVertexShader& operator=(const CVertexShader& other) {
+00b90270	-         if (Data) Data->ReleaseReference();
+00b90270	-         Data = other.Data;
+00b90270	-         ++Data->ReferenceCount;
+00b90270	-         return *this;
+00b90270	-     FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
+00b90270	- struct CShaderResourceCallView {
+00b90270	-     CVertexShader* GetVertexShader(CVertexShader* result, const CCharString&) const; // hidden result, native 00A5D5F0
+00b90270	- struct CEngineResourceManagerRetailAccess {
+00b90270	-     static FABLE_FORCEINLINE CShaderResourceCallView* ShaderResourceAt29C8(CEngineResourceManager* engine) {
+00b90270	-         return *reinterpret_cast<CShaderResourceCallView**>(reinterpret_cast<unsigned char*>(engine) + 0x29c8);
+00b90270	- // Native CCPPointerInfo evidence in the landed renderer and surface-composition
+00b90270	- // sources: 32-bit RefCount at +0, __fastcall DeleteFunc at +4, Data at +8.
+00b90270	- class CCPPointerInfo { public:
+00b90270	-     unsigned int RefCount;
+00b90270	-     void (FABLE_FASTCALL *DeleteFunc)(void*);
+00b90270	-     void* Data;
+00b90270	- #ifdef _MSC_VER
+00b90270	- typedef char CCPPointerInfoNativeSize[(sizeof(CCPPointerInfo) == 0x0c) ? 1 : -1];
+00b90270	- #endif
+00b90270	- template<class T> struct CCountedPointerRetail {
+00b90270	-     T* Object;
+00b90270	-     CCPPointerInfo* Info;
+00b90270	-     CCountedPointerRetail() : Object(0), Info(0) { }
+00b90270	-     CCountedPointerRetail(const CCountedPointerRetail& other)
+00b90270	-         : Object(other.Object), Info(other.Info) {
+00b90270	-         if (Info) ++Info->RefCount;
+00b90270	-     CCountedPointerRetail& operator=(const CCountedPointerRetail& other) {
+00b90270	-         if (this != &other) {
+00b90270	-             Release();
+00b90270	-             Object = other.Object;
+00b90270	-             Info = other.Info;
+00b90270	-             if (Info) ++Info->RefCount;
+00b90270	-         return *this;
+00b90270	-     ~CCountedPointerRetail() { Release(); }
+00b90270	-     void Release() {
+00b90270	-         if (Info) {
+00b90270	-             CCPPointerInfo* info = Info;
+00b90270	-             Object = 0;
+00b90270	-             Info = 0;
+00b90270	-             if (--info->RefCount == 0) {
+00b90270	-                 info->DeleteFunc(info->Data);
+00b90270	-                 delete info;
+00b90270	- struct CBankFileCallView : CBankFile_PDB {
+00b90270	-     unsigned long FindIndexBySymbol(const CCharString&) const; // native 009CCDC0; inherited at offset zero by CMeshDataBank
+00b90270	- struct CMeshDataBankCallView {
+00b90270	-     C3DMeshInfo_PDB* MeshInfoAtIndex(unsigned long); // native 00A24280 reads the pointer array at +0x380
+00b90270	- struct C3DMeshInfoCallView : C3DMeshInfo_PDB {
+00b90270	-     bool GetMesh(CCountedPointerRetail<const C3DMesh2>&, unsigned long, unsigned long) const; // PDB method 00A25E70
+00b90270	- struct CEnginePrimitiveManagerOcclusionBase : CEnginePrimitiveManager {
+00b90270	-     CVertexShader VertexShader; // +0x0c, PDB
+00b90270	-     CCountedPointerRetail<const C3DMesh2> UnitBox; // +0x14, PDB
+00b90270	-     float SilhouetteTreshold; // +0x1c, PDB spelling
+00b90270	-     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>&);
+00b90270	-     : CEnginePrimitiveManager(scenes), VertexShader(), UnitBox()
+00b90270	+     : CEnginePrimitiveManager(scenes)
+00b90270	-         CCharString name("VSHADER_STATIC_UNLIT", -1);
+00b90270	-         union ShaderReturnStorage {
+00b90270	-             unsigned char Bytes[sizeof(CVertexShader)];
+00b90270	-             void* Alignment;
+00b90270	-         } result;
+00b90270	-         CVertexShader* temporary = reinterpret_cast<CVertexShader*>(result.Bytes);
+00b90270	-         CShaderResourceCallView* resource = CEngineResourceManagerRetailAccess::ShaderResourceAt29C8(NEngineInternal::GPResourceManager);
+00b90270	-         CVertexShader* shader = resource->GetVertexShader(temporary, name);
+00b90270	-         VertexShader = *shader;
+00b90270	-         temporary->CVertexShader::~CVertexShader();
+00b90270	-     CMeshDataBank* meshBank = NEngineInternal::GPResourceManager->MeshBanks[2];
+00b90270	-     if (meshBank) {
+00b90270	-         CBankFileCallView* bankFile = reinterpret_cast<CBankFileCallView*>(meshBank);
+00b90270	-         unsigned long meshIndex;
+00b90270	-             CCharString name("MESH_ENGINE_UNIT_BOX", -1);
+00b90270	-             meshIndex = bankFile->FindIndexBySymbol(name);
+00b90270	-         if (meshIndex)
+00b90270	-             reinterpret_cast<C3DMeshInfoCallView*>(reinterpret_cast<CMeshDataBankCallView*>(meshBank)->MeshInfoAtIndex(meshIndex))->GetMesh(UnitBox, 0, 1);
+00b90270	+     VertexShader = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)1)->GetVertexShader("VSHADER_STATIC_UNLIT");
+00b90270	+     const CMeshDataBank* bank = NEngineInternal::GPResourceManager->PeekMeshBank((EMeshBankNo)2);
+00b90270	+     if (bank) {
+00b90270	+         unsigned long index = bank->FindIndexBySymbol("MESH_ENGINE_UNIT_BOX");
+00b90270	+         if (index)
+00b90270	+             bank->PeekStaticMesh(index)->GetMesh(UnitBox, 0, 1);
+00b90270	- #ifdef _MSC_VER
+00b90270	- typedef char CEnginePrimitiveManagerNativeSize[(sizeof(CEnginePrimitiveManager) == 0x0c) ? 1 : -1];
+00b90270	- typedef char CVertexShaderNativeSize[(sizeof(CVertexShader) == 8) ? 1 : -1];
+00b90270	- typedef char CEnginePrimitiveManagerOcclusionBaseNativeSize[(sizeof(CEnginePrimitiveManagerOcclusionBase) == 0x20) ? 1 : -1];
+00b90270	- #endif
+00b99d90	- // CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes) -- constructs the repeated static mesh manager: registers EnableRepeatedMeshes, looks up the plain / stipple / depth-shadowed shader pairs (and the colour-buffer-shadowed pairs when the texture quality allows), points the active shadowed shaders at the depth-buffer set and allocates the 16-aligned SIMD variable block
+00b99d90	- // Leaf: ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z
+00b99d90	+ // CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes) -- constructs the repeated static mesh manager: registers EnableRepeatedMeshes, looks up the plain / stipple / depth-shadowed shader pairs (and the colour-buffer-shadowed pairs when the texture quality allows), points the active shadowed shaders at the depth-buffer set and allocates the 16-aligned SIMD variable block
+00b99d90	+ // Leaf: ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00b99d90	- struct CBase {
+00b99d90	-     CBase();                                       // 0x0099A2F0
+00b99d90	- class CVertexCompressionParams { public:
+00b99d90	-     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+00b99d90	-     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+00b99d90	-     CVertexCompressionParams()
+00b99d90	-         : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+00b99d90	-           PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+00b99d90	- struct CVertexBufferBase : CBase {                 // 0x34 bytes
+00b99d90	-     IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+00b99d90	-     unsigned long            Length;               // +0x08
+00b99d90	-     long                     Type;                 // +0x0c
+00b99d90	-     unsigned char            Stride;               // +0x10
+00b99d90	-     CVertexCompressionParams CompressionParams;    // +0x14
+00b99d90	-     CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+00b99d90	- class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+00b99d90	-     CVertexBufferWin32()
+00b99d90	-         PVertexBuffer = 0;
+00b99d90	-         Stride = 0;
+00b99d90	- class CIndexBuffer { public:                              // 0x14 bytes
+00b99d90	-     void* _vtable;
+00b99d90	-     unsigned char _body[0x10];
+00b99d90	-     CIndexBuffer();                                // 0x00AC1EC0
+00b99d90	- // Naming (DEF76): 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb; was the row-local stand-in
+00b99d90	- //   ?g_pEngineDisplay@@3PAUCEngineDisplay@@A)
+00b99d90	+ class CMemoryAllocator { public: static void* __fastcall AllocateAligned(unsigned long, long); };   // 0x009F2BE0
+00b99d90	- class CEnginePrimitiveManager { public:                   // 0x0c bytes
+00b99d90	-     unsigned char _body[0x8];
+00b99d90	-     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80 (FableWin.pdb + Ego_r.pdb name sets)
+00b99d90	- class CEnginePrimitiveGroupManager : public CEnginePrimitiveManager { public:   // 0x20 bytes
+00b99d90	-     unsigned char _group[0x14];
+00b99d90	-     CEnginePrimitiveGroupManager(CEngineSceneArray* scenes);   // 0x00BEBC30
+00b99d90	- class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveGroupManager { public:   // vtable 0x012A3E9C, 0x94 bytes
+00b99d90	-     CPixelShader   PixelShader;                                    // +0x20
+00b99d90	-     CVertexShader  VertexShader;                                   // +0x28
+00b99d90	-     CPixelShader   PixelShaderStippleAlpha;                        // +0x30
+00b99d90	-     CVertexShader  VertexShaderStippleAlpha;                       // +0x38
+00b99d90	-     CPixelShader   PixelShaderDepthBufferShadowed;                 // +0x40
+00b99d90	-     CVertexShader  VertexShaderDepthBufferShadowed;                // +0x48
+00b99d90	-     CPixelShader   PixelShaderDepthBufferShadowedStippleAlpha;     // +0x50
+00b99d90	-     CVertexShader  VertexShaderDepthBufferShadowedStippleAlpha;    // +0x58
+00b99d90	-     CPixelShader   PixelShaderColourBufferShadowed;                // +0x60
+00b99d90	-     CVertexShader  VertexShaderColourBufferShadowed;               // +0x68
+00b99d90	-     CPixelShader   PixelShaderColourBufferShadowedStippleAlpha;    // +0x70
+00b99d90	-     CVertexShader  VertexShaderColourBufferShadowedStippleAlpha;   // +0x78
+00b99d90	-     CPixelShader*  PixelShaderShadowed;                            // +0x80
+00b99d90	-     CVertexShader* VertexShaderShadowed;                           // +0x84
+00b99d90	-     CPixelShader*  PixelShaderShadowedStippleAlpha;                // +0x88
+00b99d90	-     CVertexShader* VertexShaderShadowedStippleAlpha;               // +0x8c
+00b99d90	-     CSIMDVariableBlock* SIMDVariableBlock;                         // +0x90
+00b99d90	-     CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes);
+00b99d90	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00b99d90	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00b99d90	- //   0x009BEE00 ?GetPixelShaderVersion@CDisplayManager@@QBEKXZ (was ?CalculateTextureMemoryFromQuality@CEngineDisplay@@QAEKXZ)
+00b99d90	- class CDisplayManager { public: unsigned long GetPixelShaderVersion() const; };
+00b99d90	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00b99d90	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+00b99d90	- //   0x009F2BE0 ?AllocateAligned@CMemoryAllocator@@SIPAXKJ@Z (was ?AllocateAligned@@YIPAXKK@Z)
+00b99d90	- class CMemoryAllocator { public: static void* __fastcall AllocateAligned(unsigned long, long); };
+00b99d90	- CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes)
+00b99d90	-     : CEnginePrimitiveGroupManager(scenes)
+00b99d90	+ CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes)
+00b99d90	+     : CEnginePrimitiveManagerMeshBase(scenes)
+00b9c6d0	- // CEnginePrimitiveManagerRepeatedStaticMeshes::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
+00b9c6d0	+ // CEnginePrimitiveManagerRepeatedStaticMeshes::`scalar deleting destructor'(unsigned int)
+00b9c6d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00B9C6D0, 30 bytes, thiscall, `ret 4`.
+00b9c6d0	- // Identity (proven, chunk c681): slot 0 of RTTI vtable 0x012A3E9C (rtti-vtables.tsv); calls ??1 0x00B999F0.
+00b9c6d0	- // Callees: CEnginePrimitiveManagerRepeatedStaticMeshes::~CEnginePrimitiveManagerRepeatedStaticMeshes 0x00B999F0 (??1CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE@XZ), operator delete 0x00BFE9BC.
+00b9c6d0	- // Naming wave 17: landed as the free __fastcall CEnginePrimitiveManagerRepeatedStaticMeshes_scalar_deleting_destructor
+00b9c6d0	- //   calling CEnginePrimitiveManagerRepeatedStaticMeshes_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00b9c6d0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00b9c6d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B9C6D0, slot 0 of the class table 0x012A3E9C.
+00b9c6d0	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00B99D90, included below with no code of its own (Option S).
+00b9c6d0	- template <class T> class CArray;
+00b9c6d0	- class CEnginePrimitiveManagerRepeatedStaticMeshes {
+00b9c6d0	-     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>&);   // ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00b9c6d0	- // TU emitter: the PDB constructor (??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) defined with an empty body emits the vtable and with it this
+00b9c6d0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00b9c6d0	- CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>&) { }
+00babb50	- //   GetPixelShader @ 0x00A5D720, CEnginePrimitiveManager::RegisterEnable @ 0x00BACD80, BuildBuffers @ 0x00BAA6A0,
+00babb50	+ //   GetPixelShader @ 0x00A5D720, CEnginePrimitiveManager::AddEnableConsoleVariable @ 0x00BACD80, BuildBuffers @ 0x00BAA6A0,
+00babb50	- template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+00babb50	- class CBaseClassNonCopyable {
+00babb50	-     CBaseClassNonCopyable();                                       // 0x0099A2F0
+00babb50	- class CVertexCompressionParams { public:
+00babb50	-     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+00babb50	-     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+00babb50	-     CVertexCompressionParams()
+00babb50	-         : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+00babb50	-           PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+00babb50	- struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
+00babb50	-     IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+00babb50	-     unsigned long            Length;               // +0x08
+00babb50	-     long                     Type;                 // +0x0c
+00babb50	-     unsigned char            Stride;               // +0x10
+00babb50	-     CVertexCompressionParams CompressionParams;    // +0x14
+00babb50	-     CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+00babb50	- class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+00babb50	-     CVertexBufferWin32()
+00babb50	-         PVertexBuffer = 0;
+00babb50	-         Stride = 0;
+00babb50	- class CIndexBuffer { public:                              // 0x14 bytes
+00babb50	-     void* _vtable;
+00babb50	-     unsigned char _body[0x10];
+00babb50	-     CIndexBuffer();                                // 0x00AC1EC0
+00babb50	- template <class T> struct allocator { allocator() { } };
+00babb50	- template <class V, class A> struct _STLP_alloc_proxy : A {
+00babb50	-     V _M_data;
+00babb50	-     _STLP_alloc_proxy(const A& a, V v) : A(a), _M_data(v) { }
+00babb50	- template <class T> struct _Vector_base {
+00babb50	-     T* _M_start;
+00babb50	-     T* _M_finish;
+00babb50	-     _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+00babb50	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+00babb50	- template <class T> struct CPODArray : _Vector_base<T> {   // retail 12-byte STLport vector
+00babb50	-     CPODArray(const allocator<T>& a = allocator<T>()) : _Vector_base<T>(a) { }
+00babb50	- class CEngineBillboard { public:                          // 0x18 bytes
+00babb50	-     void* Texture;
+00babb50	-     void* Surface;
+00babb50	-     unsigned char _rest[0x10];
+00babb50	- struct CEnginePrimitiveManagerOcclusionBase {      // 0x20 bytes
+00babb50	-     unsigned char _body[0x1c];
+00babb50	-     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);   // 0x00B90270
+00babb50	-     void RegisterEnable(const CCharString& name);  // 0x00BACD80
+00babb50	- class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOcclusionBase { public:   // vtable 0x012A5314
+00babb50	-     CVertexShader      VertexShader;               // +0x20
+00babb50	-     CPixelShader       PixelShader;                // +0x28
+00babb50	-     CPixelShader       PixelShaderNoStipple;       // +0x30
+00babb50	-     CVertexBufferWin32 VertexBuffer;               // +0x38
+00babb50	-     CIndexBuffer       IndexBuffer;                // +0x6c
+00babb50	-     CPODArray<CEngineInternalPrimitiveRepeatedZSprite*> PrimitiveSortList;   // +0x80
+00babb50	-     CEngineBillboard   BillboardTexture;           // +0x8c
+00babb50	-     long               BillboardTextureHandle;     // +0xa4
+00babb50	-     long               ZBufferTextureHandle;       // +0xa8
+00babb50	-     long               DynamicTexturePageHandle;   // +0xac
+00babb50	-     float              NonStippleAlphaFactor;      // +0xb0
+00babb50	-     bool               EnableZSpriteAlpha;         // +0xb4
+00babb50	-     float              VerticalControlPointWeightingFactor;   // +0xb8
+00babb50	-     float              ControlPointWeightingPower; // +0xbc
+00babb50	-     C3DMeshInfo*       CurrentRenderedMesh;        // +0xc0
+00babb50	-     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes);
+00babb50	-     void BuildBuffers();                           // 0x00BAA6A0 (Ego_r.pdb + FableWin.pdb ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ, private)
+00babb50	-     RegisterEnable("EnableZSprites");
+00babb50	+     AddEnableConsoleVariable("EnableZSprites");
+00babb50	-     BillboardTexture.Surface = 0;
+00babb50	+     BillboardTexture.ZBuffer = 0;
+00bac970	- // CEnginePrimitiveManagerRepeatedZSprites::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
+00bac970	+ // CEnginePrimitiveManagerRepeatedZSprites::`scalar deleting destructor'(unsigned int)
+00bac970	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00BAC970, 30 bytes, thiscall, `ret 4`.
+00bac970	- // Identity (proven, chunk c672): slot 0 of RTTI vtable 0x012A5314; Ego_r lists this symbol.
+00bac970	- // Callees: CEnginePrimitiveManagerRepeatedZSprites::~CEnginePrimitiveManagerRepeatedZSprites 0x00BABE60 (??1CEnginePrimitiveManagerRepeatedZSprites@@UAE@XZ), operator delete 0x00BFE9BC.
+00bac970	- // Naming wave 16: landed as the free __fastcall CEnginePrimitiveManagerRepeatedZSprites_scalar_deleting_destructor
+00bac970	- //   calling CEnginePrimitiveManagerRepeatedZSprites_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00bac970	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00bac970	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BAC970, slot 0 of the class table 0x012A5314.
+00bac970	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00BABB50, included below with no code of its own (Option S).
+00bac970	- template <class T> class CArray;
+00bac970	- class CEnginePrimitiveManagerRepeatedZSprites {
+00bac970	-     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>&);   // ??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bac970	- // TU emitter: the PDB constructor (??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) defined with an empty body emits the vtable and with it this
+00bac970	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00bac970	- CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>&) { }
+00bba480	- template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+00bba480	- class CBaseClassNonCopyable {
+00bba480	-     CBaseClassNonCopyable();                                       // 0x0099A2F0
+00bba480	- class CVertexCompressionParams { public:
+00bba480	-     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+00bba480	-     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+00bba480	-     CVertexCompressionParams()
+00bba480	-         : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+00bba480	-           PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+00bba480	- struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
+00bba480	-     IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+00bba480	-     unsigned long            Length;               // +0x08
+00bba480	-     long                     Type;                 // +0x0c
+00bba480	-     unsigned char            Stride;               // +0x10
+00bba480	-     CVertexCompressionParams CompressionParams;    // +0x14
+00bba480	-     CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+00bba480	- class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+00bba480	-     CVertexBufferWin32()
+00bba480	-         PVertexBuffer = 0;
+00bba480	-         Stride = 0;
+00bba480	- class CIndexBuffer { public:                              // 0x14 bytes
+00bba480	-     void* _vtable;
+00bba480	-     unsigned char _body[0x10];
+00bba480	-     CIndexBuffer();                                // 0x00AC1EC0
+00bba480	- class CEnginePrimitiveManager { public:                   // 0x0c bytes
+00bba480	-     unsigned char _body[0x8];
+00bba480	-     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+00bba480	-     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
+00bba480	- class CEnginePrimitiveManagerDecal : public CEnginePrimitiveManager { public:   // vtable 0x012A5B6C, 0x124 bytes
+00bba480	-     CVertexBufferWin32 MeshDecalVertexBuffer;                   // +0x0c
+00bba480	-     CIndexBuffer       MeshDecalIndexBuffer;                    // +0x40
+00bba480	-     unsigned long      PointLightShaderIndex[6];                // +0x54
+00bba480	-     CVertexShader      LandscapeDecalVertexShader[3];           // +0x6c
+00bba480	-     CVertexShader      MeshDecalVertexShader[3];                // +0x84
+00bba480	-     CVertexShader      MeshDecalTwoPassStencilVertexShader;     // +0x9c
+00bba480	-     CVertexShader      MeshDecalOnePassStencilVertexShader;     // +0xa4
+00bba480	-     CVertexShader      MeshDecalStencilClearVertexShader;       // +0xac
+00bba480	-     CPixelShader       LandscapeDecalPixelShader;               // +0xb4
+00bba480	-     CPixelShader       MeshDecalPixelShader;                    // +0xbc
+00bba480	-     CPixelShader       MeshDecalTwoPassStencilPixelShader;      // +0xc4
+00bba480	-     CPixelShader       MeshDecalOnePassStencilPixelShader;      // +0xcc
+00bba480	-     CPixelShader       MeshDecalStencilClearPixelShader;        // +0xd4
+00bba480	-     CVertexBufferWin32 LandscapeDecalVertexBuffer;              // +0xdc
+00bba480	-     CIndexBuffer       LandscapeDecalIndexBuffer;               // +0x110
+00bba480	-     CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes);
+00bbbbc0	- // CEnginePrimitiveManagerDecal::~CEnginePrimitiveManagerDecal() -- implicit decal primitive-manager destructor: destroys the landscape decal index / vertex buffers, the five pixel shaders, the three stencil vertex shaders, the two CVertexShader[3] tables and the mesh decal buffers in reverse declaration order, then ~CBaseClassNonCopyable
+00bbbbc0	- // Leaf: ??1CEnginePrimitiveManagerDecal
+00bbbbc0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00BBBBC0, 488 bytes, thiscall, tail jump to ~CBaseClassNonCopyable 0x0099A300.
+00bbbbc0	- // Identity (proven): the sole caller 0x00BBBBA3 is the scalar deleting destructor 0x00BBBBA0 (landed; slot 0 of vtable 0x012A5B6C,
+00bbbbc0	- //   RTTI .?AVCEnginePrimitiveManagerDecal@@ : CEnginePrimitiveManager : CEnginePrimitiveRenderUtil : CBaseClassNonCopyable :
+00bbbbc0	- //   CBaseClass); Ego_r.pdb ??1CEnginePrimitiveManagerDecal@@UAE@XZ; the member offsets are Ego_r.pdb's (0x124) as the landed ctor
+00bbbbc0	- //   0x00BBA480 lays them out. The body stores no vtable of its own (and none for the two intermediate bases, which the PDBs give
+00bbbbc0	- //   no destructor): compiler-generated destructors all the way down to CBaseClassNonCopyable. The landed ??_G 0x00BBBBA0 bound this
+00bbbbc0	- //   address as `CEnginePrimitiveManagerDecal_dtor` (NAME_FIXES.tsv).
+00bbbbc0	- // Callees: CIndexBuffer::Uninitialise 0x00AC1EE0, CVertexBufferWin32::Uninitialise 0x00A63200, ~CBaseClassNonCopyable 0x0099A300
+00bbbbc0	- //   (after each vertex buffer, through the implicit ~CVertexBufferBase, and as the tail), the shader data objects' virtual deleting
+00bbbbc0	- //   destructors (CPixelShaderData refcount +0x08, CVertexShaderData refcount +0x10).
+00bbbbc0	- // Shape: no user destructor; the PDB constructor is defined with an empty body (retail's TU defines it, 0x00BBA480) so that the
+00bbbbc0	- //   vtable, the scalar deleting destructor and this implicit destructor are emitted; only the destructor is graded. The CVertexShader[3]
+00bbbbc0	- //   arrays destroy as the compiler's counted-down element loops (`mov ebx,3 ; sub edi,8`).
+00bbbbc0	- // Layout: engine/CEngineComponent.h is unrelated; there is no engine/CEnginePrimitiveManagerDecal.h / CEnginePrimitiveManager.h /
+00bbbbc0	- //   CEnginePrimitiveRenderUtil.h: the chain is modelled from the RTTI and Ego_r.pdb (CEnginePrimitiveManager 0xc: SceneList, Enable).
+00bbbbc0	- // Layout: engine/CVertexShader.h, engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CMovableResource.h flatten the base
+00bbbbc0	- //   chains (no CShaderBase / CMovableResource / CVertexBufferBase bases, no inline destructors), so the shader and buffer members are
+00bbbbc0	- //   restated here with their RTTI chains and the inline destructors retail expands (the landed 0x00BBA480 / 0x00B52250 models).
+00bbbbc0	- class CVertexShaderData { public:                          // Ego_r.pdb, 0x14: ReferenceCount +0x10
+00bbbbc0	-     void*       VertexDeclaration;                         // IDirect3DVertexDeclaration9*
+00bbbbc0	-     void*       VertexShader;                              // IDirect3DVertexShader9*
+00bbbbc0	-     const void* FormatDecl;                                // _D3DVERTEXELEMENT9*
+00bbbbc0	-     unsigned long ReferenceCount;                          // +0x10
+00bbbbc0	-     unsigned long RemoveReference() { return --ReferenceCount; }
+00bbbbc0	- class CPixelShaderData { public:                           // Ego_r.pdb, 0x14: ReferenceCount +0x08
+00bbbbc0	-     void*         PixelShader;                             // IDirect3DPixelShader9*
+00bbbbc0	-     unsigned long ReferenceCount;                          // +0x08
+00bbbbc0	-     unsigned long ConstCount;
+00bbbbc0	-     long*         ConstIndices;
+00bbbbc0	-     unsigned long RemoveReference() { return --ReferenceCount; }
+00bbbbc0	- class CShaderBase { public:                                // vtable 0x0129A030
+00bbbbc0	- class CVertexShader : public CShaderBase { public:         // vtable 0x0129B3D0, 8 bytes
+00bbbbc0	-     CVertexShader();                                       // 0x00A62FB0
+00bbbbc0	-     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+00bbbbc0	-     CVertexShaderData* Data;                               // +0x04
+00bbbbc0	- class CPixelShader : public CShaderBase { public:          // vtable 0x0129A054, 8 bytes
+00bbbbc0	-     CPixelShader();                                        // 0x00A5EC00
+00bbbbc0	-     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+00bbbbc0	-     CPixelShaderData* Data;                                // +0x04
+00bbbbc0	- class CVertexCompressionParams { public:
+00bbbbc0	-     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+00bbbbc0	-     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+00bbbbc0	- class CVertexBufferBase : public CBaseClassNonCopyable { public:   // 0x34 bytes, implicit destructor (no vtable store)
+00bbbbc0	-     IDirect3DVertexBuffer9*  PVertexBuffer;                // +0x04
+00bbbbc0	-     unsigned long            Length;                       // +0x08
+00bbbbc0	-     long                     Type;                         // +0x0c EVertexType
+00bbbbc0	-     unsigned char            Stride;                       // +0x10
+00bbbbc0	-     CVertexCompressionParams CompressionParams;            // +0x14
+00bbbbc0	- class CVertexBufferWin32 : public CVertexBufferBase { public:      // vtable 0x0129BA20
+00bbbbc0	-     CVertexBufferWin32();
+00bbbbc0	-     virtual ~CVertexBufferWin32() { Uninitialise(); }
+00bbbbc0	-     void Uninitialise();                                   // 0x00A63200 (?Uninitialise@CVertexBufferWin32@@QAEXXZ)
+00bbbbc0	- class CMovableResource { public:                           // vtable 0x0129B860 (only FableWin has an out-of-line ??1)
+00bbbbc0	- class CIndexBuffer : public CMovableResource { public:     // vtable 0x0129EF2C, 0x14 bytes
+00bbbbc0	-     CIndexBuffer();                                        // 0x00AC1EC0
+00bbbbc0	-     virtual ~CIndexBuffer() { Uninitialise(); }
+00bbbbc0	-     void Uninitialise();                                   // 0x00AC1EE0 (?Uninitialise@CIndexBuffer@@QAEXXZ)
+00bbbbc0	-     IDirect3DIndexBuffer9* PD3DIndexBuffer;                // +0x04
+00bbbbc0	-     unsigned long          ByteLength;                     // +0x08
+00bbbbc0	-     long                   PrimitiveType;                  // +0x0c EPrimitiveType
+00bbbbc0	-     void*                  PAllocatedBuffer;               // +0x10
+00bbbbc0	- template <class T> class CArray;
+00bbbbc0	- class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { };    // RTTI base, no members, implicit destructor
+00bbbbc0	- class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:   // Ego_r.pdb 0xc, implicit destructor
+00bbbbc0	-     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);                   // 0x00BACDB0 (??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z)
+00bbbbc0	-     CArray<CEngineScene*>* SceneList;                                         // +0x04
+00bbbbc0	-     bool                   Enable;                                            // +0x08
+00bbbbc0	- class CEnginePrimitiveManagerDecal : public CEnginePrimitiveManager { public:   // vtable 0x012A5B6C, 0x124 bytes
+00bbbbc0	-     CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes);                // 0x00BBA480 (landed)
+00bbbbc0	-     CVertexBufferWin32 MeshDecalVertexBuffer;                   // +0x0c
+00bbbbc0	-     CIndexBuffer       MeshDecalIndexBuffer;                    // +0x40
+00bbbbc0	-     unsigned long      PointLightShaderIndex[6];                // +0x54
+00bbbbc0	-     CVertexShader      LandscapeDecalVertexShader[3];           // +0x6c
+00bbbbc0	-     CVertexShader      MeshDecalVertexShader[3];                // +0x84
+00bbbbc0	-     CVertexShader      MeshDecalTwoPassStencilVertexShader;     // +0x9c
+00bbbbc0	-     CVertexShader      MeshDecalOnePassStencilVertexShader;     // +0xa4
+00bbbbc0	-     CVertexShader      MeshDecalStencilClearVertexShader;       // +0xac
+00bbbbc0	-     CPixelShader       LandscapeDecalPixelShader;               // +0xb4
+00bbbbc0	-     CPixelShader       MeshDecalPixelShader;                    // +0xbc
+00bbbbc0	-     CPixelShader       MeshDecalTwoPassStencilPixelShader;      // +0xc4
+00bbbbc0	-     CPixelShader       MeshDecalOnePassStencilPixelShader;      // +0xcc
+00bbbbc0	-     CPixelShader       MeshDecalStencilClearPixelShader;        // +0xd4
+00bbbbc0	-     CVertexBufferWin32 LandscapeDecalVertexBuffer;              // +0xdc
+00bbbbc0	-     CIndexBuffer       LandscapeDecalIndexBuffer;               // +0x110
+00bbbbc0	- FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveManagerDecal) == 0x124);
+00bbbbc0	+ // CEnginePrimitiveManagerDecal::~CEnginePrimitiveManagerDecal()
+00bbbbc0	+ // Leaf: ??1CEnginePrimitiveManagerDecal@@UAE@XZ
+00bbbbc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BBBBC0, the implicit destructor of 488 bytes; its only caller is the deleting destructor 0x00BBBBA0, slot 0 of the class table 0x012A5B6C.
+00bbbbc0	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00BBA480, included below with no code of its own (Option S).
+00bbbbc0	- CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes)   // the real body is the landed 0x00BBA480
+00bbbbc0	-     : CEnginePrimitiveManager(scenes)
+00bc5420	- //   classes CIndexBuffer / CVertexBufferWin32 / CMovableResource (were the stand-ins CIndexBuffer_Retail::Release, CVertexBufferWin32_Retail,
+00bc5420	- //   CMovableResource_Retail; their vtables are the ones 0x00AC2010 / 0x00BB63A0 / 0x009D5110 bind), and the row's own class is the PDB
+00bc5420	- //   CEnginePrimitiveManagerParticleLineGroup (was ..._Retail); the engine layout headers are included under a layout alias.
+00bc5420	+ //   classes are the shared ones: engine/CEnginePrimitiveManagerParticleLineGroup.h with its typed members; the destructor is the implicit one.
+00bc5420	- #include <stddef.h>
+00bc5420	- #ifdef _MSC_VER
+00bc5420	- #define CEnginePrimitiveManagerParticleLineGroup CEnginePrimitiveManagerParticleLineGroupLayout
+00bc5420	- #define CIndexBuffer CIndexBufferLayout
+00bc5420	- #define CVertexBufferWin32 CVertexBufferWin32Layout
+00bc5420	- #else
+00bc5420	- #define __declspec(x)
+00bc5420	- #define __forceinline inline
+00bc5420	- #endif
+00bc5420	- #include <stdlib.h>
+00bc5420	- class CBaseClassNonCopyable { public: protected: virtual ~CBaseClassNonCopyable(); public: };   // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBase_Retail, naming wave 15)
+00bc5420	- class CMovableResource { public: virtual ~CMovableResource(){} };
+00bc5420	- class CIndexBuffer : public CMovableResource { public: void* PD3DIndexBuffer;unsigned long ByteLength;unsigned long PrimitiveType;void* PAllocatedBuffer; void Uninitialise(); FABLE_FORCEINLINE ~CIndexBuffer(){Uninitialise();} };
+00bc5420	- struct CVertexCompressionParams_Retail {float PosScaleX,PosScaleY,PosScaleZ,PosScaleW;float PosBiasX,PosBiasY,PosBiasZ,PosBiasW;};
+00bc5420	- class CVertexBufferWin32 : public CBaseClassNonCopyable { public: void* PVertexBuffer;unsigned long Length;long Type;unsigned char Stride;CVertexCompressionParams_Retail CompressionParams; void Uninitialise(); FABLE_FORCEINLINE ~CVertexBufferWin32(){Uninitialise();} };
+00bc5420	- struct CShaderBase_Retail { virtual ~CShaderBase_Retail(){} };
+00bc5420	- struct CPixelShaderData_Retail { virtual ~CPixelShaderData_Retail(); void* PixelShader; long ReferenceCount; };
+00bc5420	- struct CVertexShaderData_Retail { virtual ~CVertexShaderData_Retail(); void* VertexDeclaration;void* VertexShader;const void* FormatDecl;long ReferenceCount; };
+00bc5420	- struct CPixelShader_Retail : CShaderBase_Retail { CPixelShaderData_Retail* Data; FABLE_FORCEINLINE ~CPixelShader_Retail(){CPixelShaderData_Retail* p=Data;if(p && --p->ReferenceCount==0)delete p;} };
+00bc5420	- struct CVertexShader_Retail : CShaderBase_Retail { CVertexShaderData_Retail* Data; FABLE_FORCEINLINE ~CVertexShader_Retail(){CVertexShaderData_Retail* p=Data;if(p && --p->ReferenceCount==0)delete p;} };
+00bc5420	- struct CShaderArray_Retail { CVertexShader_Retail* Start;CVertexShader_Retail* Finish;CVertexShader_Retail* End; FABLE_FORCEINLINE ~CShaderArray_Retail(){CVertexShader_Retail* last=Finish; for(CVertexShader_Retail* p=Start;p!=last;++p)p->~CVertexShader_Retail();if(Start)free(Start);} };
+00bc5420	- class __declspec(novtable) CEnginePrimitiveManagerParticleLineGroup : public CBaseClassNonCopyable { public:
+00bc5420	-  unsigned long Type; bool Enabled;
+00bc5420	-  CShaderArray_Retail VertexShadersLinePointLights;
+00bc5420	-  CVertexShader_Retail VertexShaderDisplacement;
+00bc5420	-  CPixelShader_Retail PixelShader,PixelShaderStipple,PixelShaderDisplacement;
+00bc5420	-  CVertexBufferWin32 VertexBuffer;
+00bc5420	-  CIndexBuffer IndexBuffer;
+00bc5420	-  unsigned char ConstantBlock[0x1e0];
+00bc5420	-  ~CEnginePrimitiveManagerParticleLineGroup();
+00bc5420	- CEnginePrimitiveManagerParticleLineGroup::~CEnginePrimitiveManagerParticleLineGroup(){}
+00bc5420	- #ifdef _MSC_VER
+00bc5420	- FABLE_STATIC_ASSERT(sizeof(CIndexBuffer)==sizeof(CIndexBufferLayout));
+00bc5420	- FABLE_STATIC_ASSERT(sizeof(CVertexBufferWin32)==sizeof(CVertexBufferWin32Layout));
+00bc5420	- FABLE_STATIC_ASSERT(sizeof(CVertexShader_Retail)==sizeof(CVertexShader));
+00bc5420	- #endif
+00bc5420	+ namespace {
+00bc5420	+ // Scaffolding, not retail: the destructor is the implicit one; a use of it makes VC7.1 write it.
+00bc5420	+ void DestroyOne(CEnginePrimitiveManagerParticleLineGroup* manager) { manager->CEnginePrimitiveManagerParticleLineGroup::~CEnginePrimitiveManagerParticleLineGroup(); }
+00bdda50	- // Leaf: ?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ
+00bdda50	+ // Leaf: ?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+00bdda50	+ // Unit: also ClearCache 0x00BDDB90 and Clear 0x00BDDC00, thin rows of this file, in the order of Fable.exe. All three stand in Engine_Local_Detail_Cache.obj; VC7.1 expands this plain function in the two later ones.
+00bdda50	- struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
+00bdda50	-     CObjectCacheGroupCollection* Next;             // +0x04
+00bdda50	- class CEngineStaticMapFileBlockManager { public:
+00bdda50	-     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+00bdda50	- // Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)
+00bdda50	- //   declaration was removed; this function does not read it.
+00bdda50	- struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes)
+00bdda50	-     CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+00bdda50	-     CQuadTreeElement*  Children[4];                // +0x08
+00bdda50	-     unsigned char      BoundingSphere[0x10];       // +0x18 C3DBoundingSphere
+00bdda50	-     CLocalDetailCacheMap* Map;                     // +0x28
+00bdda50	-     float              MaxFadeDistance;            // +0x2c
+00bdda50	-     unsigned long      PrimitiveTypeMask;          // +0x30
+00bdda50	-     long               FileBlockPos;               // +0x34
+00bdda50	-     long               FileBlockSize;              // +0x38
+00bdda50	-     long               OffsetIntoFileBlock;        // +0x3c
+00bdda50	-     unsigned short     MapX;                       // +0x40
+00bdda50	-     unsigned short     MapY;                       // +0x42
+00bdda50	-     unsigned short     Width;                      // +0x44
+00bdda50	-     unsigned short     Height;                     // +0x46
+00bdda50	-     bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+00bdda50	-     bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+00bdda50	-     bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+00bdda50	-     bool               Loading : 1;                // +0x48 bit 3
+00bdda50	-     void RemoveObjectCollections();
+00bdda50	- void CQuadTreeElement::RemoveObjectCollections()
+00bdda50	+ void CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections()
+00bdda50	+ void CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* block_manager)
+00bdda50	+     if (Loading) {
+00bdda50	+         block_manager->ReleaseRequest(FileBlockPos);
+00bdda50	+         Loading = false;
+00bdda50	+     for (long i = 0; i < 4; ++i) {
+00bdda50	+         delete Children[i];
+00bdda50	+         Children[i] = 0;
+00bdda50	+     RemoveObjectCollections();
+00bdda50	+     HasDynamicAreasFlag = false;
+00bdda50	+     StaticContentsLoaded = false;
+00bdda50	+ void CLocalDetailCacheMap::CQuadTreeElement::Clear(CEngineStaticMapFileBlockManager* block_manager)
+00bdda50	+     if (Loading) {
+00bdda50	+         block_manager->ReleaseRequest(FileBlockPos);
+00bdda50	+         Loading = false;
+00bdda50	+     for (long i = 0; i < 4; ++i) {
+00bdda50	+         delete Children[i];
+00bdda50	+         Children[i] = 0;
+00bdda50	+     RemoveObjectCollections();
+00bdda50	+     FileBlockPos = 0;
+00bdda50	+     FileBlockSize = 0;
+00bdda50	+     OffsetIntoFileBlock = 0;
+00bdda50	+     HasDynamicAreasFlag = false;
+00bdda50	+     RenderUpdateNeeded = false;
+00bdda50	+     StaticContentsLoaded = false;
+00bddb90	+ // Thin row: the function stands in the unit of 0x00BDDA50; no code of its own here.
+00bddb90	- inline void CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections()   // out of line at 0x00BDDA50; expanded here
+00bddb90	-     while (ObjectCacheGroupCollections) {
+00bddb90	-         CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
+00bddb90	-         delete ObjectCacheGroupCollections;
+00bddb90	-         ObjectCacheGroupCollections = next;
+00bddb90	- void CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* block_manager)
+00bddb90	-     if (Loading) {
+00bddb90	-         block_manager->ReleaseRequest(FileBlockPos);
+00bddb90	-         Loading = false;
+00bddb90	-     for (long i = 0; i < 4; ++i) {
+00bddb90	-         delete Children[i];
+00bddb90	-         Children[i] = 0;
+00bddb90	-     RemoveObjectCollections();
+00bddb90	-     HasDynamicAreasFlag = false;
+00bddb90	-     StaticContentsLoaded = false;
+00bddc00	+ // Thin row: the function stands in the unit of 0x00BDDA50; no code of its own here.
+00bddc00	- inline void CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections()   // out of line at 0x00BDDA50; expanded here
+00bddc00	-     while (ObjectCacheGroupCollections) {
+00bddc00	-         CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
+00bddc00	-         delete ObjectCacheGroupCollections;
+00bddc00	-         ObjectCacheGroupCollections = next;
+00bddc00	- void CLocalDetailCacheMap::CQuadTreeElement::Clear(CEngineStaticMapFileBlockManager* block_manager)
+00bddc00	-     if (Loading) {
+00bddc00	-         block_manager->ReleaseRequest(FileBlockPos);
+00bddc00	-         Loading = false;
+00bddc00	-     for (long i = 0; i < 4; ++i) {
+00bddc00	-         delete Children[i];
+00bddc00	-         Children[i] = 0;
+00bddc00	-     RemoveObjectCollections();
+00bddc00	-     FileBlockPos = 0;
+00bddc00	-     FileBlockSize = 0;
+00bddc00	-     OffsetIntoFileBlock = 0;
+00bddc00	-     HasDynamicAreasFlag = false;
+00bddc00	-     RenderUpdateNeeded = false;
+00bddc00	-     StaticContentsLoaded = false;
+00bddd10	- // Leaf: CanRelocateData
+00bddd10	+ // Leaf: ?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+00bddd10	- struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement (76 bytes)
+00bddd10	-     CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+00bddd10	-     CQuadTreeElement*     Children[4];             // +0x08
+00bddd10	-     unsigned char         BoundingSphere[0x10];    // +0x18 C3DBoundingSphere
+00bddd10	-     CLocalDetailCacheMap* Map;                     // +0x28
+00bddd10	-     bool CanRelocateData(long blockType) const;
+00bddd10	- bool CQuadTreeElement::CanRelocateData(long blockType) const
+00bddd10	+ bool CLocalDetailCacheMap::CQuadTreeElement::CanRelocateData(long blockType) const
+00bdde80	- // Leaf: ??1CObjectCacheGroupCollection
+00bdde80	- class CEngineStaticMapFileBlockManager {
+00bdde80	-     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+00bdde80	+ // Leaf: ??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ
+00bdde80	+ inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void* p, CMovableResource* owner) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }
+00bdde80	+ inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // both PDBs / FableWin.pdb; expanded in the deleting destructor
+00bdde80	- class CMovableResource {                           // vtable 0x0129B860
+00bdde80	- class CLocalDetailPrimitiveBase {
+00bdde80	-     CLocalDetailPrimitiveBase* Next;               // +0x04
+00bdde80	- class CLocalDetailCacheMap {
+00bdde80	-     bool                              LockedFromMemoryRelocation;   // +0x00
+00bdde80	-     CEngineStaticMapFileBlockManager* FileBlockManager;             // +0x04
+00bdde80	-     CEngineMap*                       Map;                          // +0x08
+00bdde80	-     class CObjectTypeCollection : public CMovableResource {         // vtable 0x012A7D9C
+00bdde80	-         CLocalDetailObjectCollectionType* Type;                     // +0x04
+00bdde80	-         CLocalDetailPrimitiveBase*        Primitives;               // +0x08
+00bdde80	-         CObjectTypeCollection*            Next;                     // +0x0C
+00bdde80	-         CLocalDetailCacheMap*             Map;                      // +0x10
+00bdde80	-         CSourceObject*                    SourceObjects;            // +0x14
+00bdde80	-         bool                              RenderUpdateNeeded;       // +0x18
+00bdde80	-     class CObjectCacheGroupCollection : public CMovableResource {   // vtable 0x012A7DDC
+00bdde80	-         CObjectCacheGroupCollection* Next;                          // +0x04
+00bdde80	-         float                        BoundingSphere[4];             // +0x08 C3DBoundingSphere
+00bdde80	-         float                        MaxFadeDistance;               // +0x18
+00bdde80	-         unsigned long                PrimitiveTypeMask;             // +0x1C
+00bdde80	-         CObjectTypeCollection*       ObjectTypeCollections;         // +0x20
+00bdde80	-         CLocalDetailCacheMap*        Map;                           // +0x24
+00bdde80	-         long                         FileBlockPos;                  // +0x28
+00bdde80	-         long                         FileBlockSize;                 // +0x2C
+00bdde80	-         long                         OffsetIntoFileBlock;           // +0x30
+00bdde80	-         unsigned short               CacheGroupIndex;               // +0x34
+00bdde80	-         bool                         RenderUpdateNeeded : 1;        // +0x36 bit 0
+00bdde80	-         bool                         Loading : 1;                   // +0x36 bit 1
+00bdde80	-         long                         SourceObjectCount;             // +0x38
+00bdde80	-         void ClearLoadRequest(CEngineStaticMapFileBlockManager* manager)
+00bdde80	-             if (Loading) {
+00bdde80	-                 manager->ReleaseRequest(FileBlockPos);
+00bdde80	-                 Loading = false;
+00bdde80	-         void UnloadContents(CEngineStaticMapFileBlockManager* manager);
+00bdde80	-     ClearLoadRequest(Map->FileBlockManager);
+00bdde80	+     if (Loading) {
+00bdde80	+         Map->FileBlockManager->ReleaseRequest(FileBlockPos);
+00bdde80	+         Loading = false;
+00bddf30	+ inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p, CMovableResource* owner) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }
+00bddf30	+ inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // both PDBs / FableWin.pdb; expanded in the deleting destructor
+00bddfb0	- // Leaf: ??1CQuadTreeElement
+00bddfb0	+ // Leaf: ??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
+00bddfb0	- struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
+00bddfb0	-     CObjectCacheGroupCollection* Next;             // +0x04
+00bddfb0	- class CEngineStaticMapFileBlockManager { public:
+00bddfb0	-     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+00bddfb0	- class C3DBoundingSphere { public:                         // centre + radius (16 bytes)
+00bddfb0	-     float X, Y, Z, Radius;
+00bddfb0	-     C3DBoundingSphere() : X(0.0f), Y(0.0f), Z(0.0f), Radius(0.0f) { }
+00bddfb0	-     void Reset() { X = 0.0f; Y = 0.0f; Z = 0.0f; Radius = 0.0f; }
+00bddfb0	- class CMovableResource { public:                          // vtable 0x0129B860
+00bddfb0	- class CLocalDetailCacheMap { public:
+00bddfb0	-     unsigned char                     _pad00[4];
+00bddfb0	-     CEngineStaticMapFileBlockManager* FileBlockManager;   // +0x04
+00bddfb0	- struct CQuadTreeElement : CMovableResource {       // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes), vtable 0x012A7DF0
+00bddfb0	-     CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+00bddfb0	-     CQuadTreeElement*  Children[4];                // +0x08
+00bddfb0	-     C3DBoundingSphere  BoundingSphere;             // +0x18
+00bddfb0	-     CLocalDetailCacheMap* Map;                     // +0x28
+00bddfb0	-     float              MaxFadeDistance;            // +0x2c
+00bddfb0	-     unsigned long      PrimitiveTypeMask;          // +0x30
+00bddfb0	-     long               FileBlockPos;               // +0x34
+00bddfb0	-     long               FileBlockSize;              // +0x38
+00bddfb0	-     long               OffsetIntoFileBlock;        // +0x3c
+00bddfb0	-     unsigned short     MapX;                       // +0x40
+00bddfb0	-     unsigned short     MapY;                       // +0x42
+00bddfb0	-     unsigned short     Width;                      // +0x44
+00bddfb0	-     unsigned short     Height;                     // +0x46
+00bddfb0	-     bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+00bddfb0	-     bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+00bddfb0	-     bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+00bddfb0	-     bool               Loading : 1;                // +0x48 bit 3
+00bddfb0	-     void RemoveObjectCollections();                // 0x00BDDA50 (landed)
+00bddfb0	- CQuadTreeElement::~CQuadTreeElement()
+00bddfb0	+ inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p, CMovableResource* owner) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }
+00bddfb0	+ inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // both PDBs / FableWin.pdb; expanded in the deleting destructor
+00bddfb0	+ CLocalDetailCacheMap::CQuadTreeElement::~CQuadTreeElement()
+00bde020	- // Leaf: ?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bde020	+ // Leaf: ?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bde020	- // Identity: FableWin.pdb names ?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z;
+00bde020	+ // Identity: Ego_r.pdb and FableWin.pdb name ?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z;
+00bde020	- struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
+00bde020	-     CObjectCacheGroupCollection* Next;             // +0x04
+00bde020	- class CEngineStaticMapFileBlockManager { public:
+00bde020	-     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+00bde020	- // Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)
+00bde020	- //   declaration was removed; this function does not read it.
+00bde020	- struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes)
+00bde020	-     CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+00bde020	-     CQuadTreeElement*  Children[4];                // +0x08
+00bde020	-     unsigned char      BoundingSphere[0x10];       // +0x18 C3DBoundingSphere
+00bde020	-     CLocalDetailCacheMap* Map;                     // +0x28
+00bde020	-     float              MaxFadeDistance;            // +0x2c
+00bde020	-     unsigned long      PrimitiveTypeMask;          // +0x30
+00bde020	-     long               FileBlockPos;               // +0x34
+00bde020	-     long               FileBlockSize;              // +0x38
+00bde020	-     long               OffsetIntoFileBlock;        // +0x3c
+00bde020	-     unsigned short     MapX;                       // +0x40
+00bde020	-     unsigned short     MapY;                       // +0x42
+00bde020	-     unsigned short     Width;                      // +0x44
+00bde020	-     unsigned short     Height;                     // +0x46
+00bde020	-     bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+00bde020	-     bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+00bde020	-     bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+00bde020	-     bool               Loading : 1;                // +0x48 bit 3
+00bde020	-     void RemoveObjectCollections();                // 0x00BDDA50
+00bde020	-     void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager);
+00bde020	- void CQuadTreeElement::UnloadStaticContents(CEngineStaticMapFileBlockManager* manager)
+00bde020	+ void CLocalDetailCacheMap::CQuadTreeElement::UnloadStaticContents(CEngineStaticMapFileBlockManager* block_manager)
+00bde020	-         manager->ReleaseRequest(FileBlockPos);
+00bde020	+         block_manager->ReleaseRequest(FileBlockPos);
+00bde160	- struct CQuadTreeElementCalls {
+00bde160	-     void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager);   // 0x00BDE020
+00bde160	- struct CFileBlockManagerCalls {
+00bde160	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00bde160	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+00bde160	- //   0x00BE04F0 ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (was ?RemoveFinishedBlocks@CFileBlockManagerCalls@@QAEXXZ)
+00bde160	- class CEngineStaticMapFileBlockManager { public: void DeleteUnusedBlocks(); };
+00bde160	-         reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->UnloadStaticContents(this->FileBlockManager);
+00bde160	-         CFileBlockManagerCalls* manager = reinterpret_cast<CFileBlockManagerCalls*>(this->FileBlockManager);
+00bde160	-         if (manager)
+00bde160	-             reinterpret_cast<CEngineStaticMapFileBlockManager*>(manager)->DeleteUnusedBlocks();
+00bde160	+         QuadTree.UnloadStaticContents(FileBlockManager);
+00bde160	+         if (FileBlockManager)
+00bde160	+             FileBlockManager->DeleteUnusedBlocks();
+00bde390	- inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void*, CMovableResource*)
+00bde390	+ inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void* p, CMovableResource*)
+00bde390	+     NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p);
+00bde390	+ inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // expanded in the deleting destructor 0x00BDF9E0
+00bde390	- inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void*, CMovableResource*)
+00bde390	+ inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p, CMovableResource*)
+00bde390	+     NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p);
+00bde390	+ inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // expanded in the deleting destructor 0x00BDFA10
+00bdebf0	- // CQuadTreeElement::Update(CEngineStaticMapFileBlockManager*, const CObjectTypeCollectionPalette&, double) -- stream this local-detail quadtree node in/out by camera distance, recurse into loaded children and its cache groups, and gather their render-update flags
+00bdebf0	- // Leaf: ?Update@CQuadTreeElement
+00bdebf0	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLength respelled GetMagnitude (the header / FableWin.pdb method, same computation).
+00bdebf0	+ // CLocalDetailCacheMap::CQuadTreeElement::Update(CEngineStaticMapFileBlockManager*, const CObjectTypeCollectionPalette&, double) -- stream this local-detail quadtree node in/out by camera distance, recurse into loaded children and its cache groups, and gather their render-update flags
+00bdebf0	+ // Leaf: ?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+00bdebf0	- class C3DBoundingSphere { public:
+00bdebf0	-     C3DVector Centre;
+00bdebf0	-     float     Radius;
+00bdebf0	- struct CObjectCacheGroupCollection {
+00bdebf0	-     CObjectCacheGroupCollection* Next;                      // +0x04
+00bdebf0	-     unsigned char                _pad08[0x36 - 0x08];
+00bdebf0	-     bool                         RenderUpdateNeeded : 1;    // +0x36 bit 0
+00bdebf0	-     bool                         Loading : 1;
+00bdebf0	-     bool StaticUpdate(CEngineStaticMapFileBlockManager* blocks, const CObjectTypeCollectionPalette& palette, double deadline);   // 0x00BDEB50
+00bdebf0	- struct CQuadTreeElement {
+00bdebf0	-     CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+00bdebf0	-     CQuadTreeElement*            Children[4];                   // +0x08
+00bdebf0	-     C3DBoundingSphere            BoundingSphere;                // +0x18
+00bdebf0	-     CLocalDetailCacheMap*        Map;                           // +0x28
+00bdebf0	-     float                        MaxFadeDistance;               // +0x2c
+00bdebf0	-     unsigned long                PrimitiveTypeMask;             // +0x30
+00bdebf0	-     long                         FileBlockPos;                  // +0x34
+00bdebf0	-     long                         FileBlockSize;                 // +0x38
+00bdebf0	-     long                         OffsetIntoFileBlock;           // +0x3c
+00bdebf0	-     unsigned short               MapX, MapY, Width, Height;     // +0x40
+00bdebf0	-     bool                         HasDynamicAreasFlag : 1;       // +0x48 bit 0
+00bdebf0	-     bool                         RenderUpdateNeeded : 1;        // bit 1
+00bdebf0	-     bool                         StaticContentsLoaded : 1;      // bit 2
+00bdebf0	-     bool                         Loading : 1;                   // bit 3
+00bdebf0	-     bool LoadStaticContents(CEngineStaticMapFileBlockManager* blocks, const CObjectTypeCollectionPalette& palette);   // 0x00BDE390
+00bdebf0	-     void UnloadStaticContents(CEngineStaticMapFileBlockManager* blocks);                                            // 0x00BDE020
+00bdebf0	-     bool Update(CEngineStaticMapFileBlockManager* blocks, const CObjectTypeCollectionPalette& palette, double deadline);
+00bdebf0	- bool CQuadTreeElement::Update(CEngineStaticMapFileBlockManager* blocks, const CObjectTypeCollectionPalette& palette, double deadline)
+00bdebf0	+ bool CLocalDetailCacheMap::CQuadTreeElement::Update(CEngineStaticMapFileBlockManager* blocks, const CObjectTypeCollectionPalette& palette, double deadline)
+00bdebf0	-         C3DVector centre(BoundingSphere.Centre.X, BoundingSphere.Centre.Y, BoundingSphere.Centre.Z);
+00bdebf0	+         C3DVector centre(BoundingSphere.Center.X, BoundingSphere.Center.Y, BoundingSphere.Center.Z);
+00bded90	- // Identity: Ego_r.pdb ?Update@CLocalDetailCacheMap@@QAE_NN@Z; members from struct_layouts_egor CLocalDetailCacheMap
+00bded90	- //   (LockedFromMemoryRelocation +0, FileBlockManager +4, Map +8, QuadTree +0xC, AreaUpdateList +0x58, then
+00bded90	- //   CollectionTypePalette at retail +0x64: Ego_r +0x68 less 4 for the 12-byte retail vector, so engine/CLocalDetailCacheMap.h
+00bded90	- //   (Ego_r offsets) cannot be used here).
+00bded90	- // Callees: CQuadTreeElement::Update @ 0x00BDEBF0 (landed; Ego_r.pdb ?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAV
+00bded90	- //   CEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z, declared as the landed 0x00BDEBF0 declares it),
+00bded90	- //   CEngineStaticMapFileBlockManager::DeleteUnusedBlocks @ 0x00BE04F0 (landed; Ego_r.pdb
+00bded90	- //   ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ). Shape: the double re-pushed through the FPU, the result
+00bded90	- //   kept in bl across the second call, `ret 8`.
+00bded90	- class CEngineStaticMapFileBlockManager { public:
+00bded90	-     void DeleteUnusedBlocks();                     // 0x00BE04F0
+00bded90	- struct CObjectTypeCollectionPalette { unsigned char Entries[0xc]; };   // CArray<const CLocalDetailObjectCollectionType*>
+00bded90	- struct CQuadTreeElement {
+00bded90	-     unsigned char _body[0x4c];
+00bded90	-     bool Update(CEngineStaticMapFileBlockManager* blocks, const CObjectTypeCollectionPalette& palette, double deadline);   // 0x00BDEBF0
+00bded90	- class CLocalDetailCacheMap { public:
+00bded90	-     bool                              LockedFromMemoryRelocation; // +0x00
+00bded90	-     CEngineStaticMapFileBlockManager* FileBlockManager;       // +0x04
+00bded90	-     CEngineMap*                       Map;                    // +0x08
+00bded90	-     CQuadTreeElement                  QuadTree;               // +0x0c
+00bded90	-     unsigned char                     AreaUpdateList[0xc];    // +0x58 vector<C2DBoxI> (12-byte retail STLport vector)
+00bded90	-     CObjectTypeCollectionPalette      CollectionTypePalette;  // +0x64
+00bded90	-     bool Update(double time);
+00bded90	+ // Identity: Ego_r.pdb / FableWin.pdb ?Update@CLocalDetailCacheMap@@QAE_NN@Z; class and members: engine/CLocalDetailCacheMap.h (retail sizes, CollectionTypePalette +0x64).
+00bded90	+ // Callees: CQuadTreeElement::Update @ 0x00BDEBF0, CEngineStaticMapFileBlockManager::DeleteUnusedBlocks @ 0x00BE04F0. Shape: the double re-pushed through
+00bded90	+ //   the FPU, the result kept in bl across the second call, `ret 8`.
+00bdf9e0	- // CLocalDetailCacheMap::CObjectCacheGroupCollection::`scalar deleting destructor'(unsigned int flags) -- the virtual destructor, then (bit 0) the class operator delete: the block goes back to the landscape memory manager
+00bdf9e0	+ // CLocalDetailCacheMap::CObjectCacheGroupCollection::`scalar deleting destructor'(unsigned int)
+00bdf9e0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00BDF9E0, 38 bytes, thiscall, `ret 4`, returns this.
+00bdf9e0	- // Identity (proven): slot 0 of vtable 0x012A7DDC (rtti-vtables: CLocalDetailCacheMap::CObjectCacheGroupCollection; RTTI bases CMovableResource); the destructor it calls,
+00bdf9e0	- //   0x00BDDE80, is the landed ~CObjectCacheGroupCollection; FableWin.pdb ??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ (virtual) and the class's own
+00bdf9e0	- //   ??3CObjectCacheGroupCollection@CLocalDetailCacheMap@@SIXPAX@Z (static __fastcall operator delete).
+00bdf9e0	- // Callees: CLocalDetailCacheMap::CObjectCacheGroupCollection::~CObjectCacheGroupCollection() 0x00BDDE80, CEngineLandscapeMemoryManager::FreeVirtual(void*) 0x00BD9B90 on the manager at +0x6B0
+00bdf9e0	- //   of the engine global 0x01436EA8.
+00bdf9e0	- // Shape (family K057, representative 0x00BDF9B0): the landed CLandscapeBackgroundSubNodeSplitBranch ??_G 0x00BF8D10 with the
+00bdf9e0	- //   destructor out of line; the class operator delete inlines to `mov eax,[global] ; mov ecx,[eax+6B0h] ; push esi ; call`.
+00bdf9e0	- //   The engine global keeps the landed name and stand-in type g_pLandscapeRenderer (was the stand-in g_pEngine_01436ea8 / SEngine_01436ea8) (descriptive).
+00bdf9e0	- class CEngineLandscapeMemoryManager {
+00bdf9e0	-     void FreeVirtual(void* block);                       // 0x00BD9B90
+00bdf9e0	- // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+00bdf9e0	- //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+00bdf9e0	- class CMovableResource {                                 // vtable 0x0129B860
+00bdf9e0	-     CMovableResource();
+00bdf9e0	- class CLocalDetailCacheMap {
+00bdf9e0	- class CObjectCacheGroupCollection : public CMovableResource {
+00bdf9e0	-     CObjectCacheGroupCollection() { }                                          // model device: emits the vtable (and ??_G) in this file
+00bdf9e0	-     static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+00bdf9e0	- inline void* operator new(unsigned int, void* where) { return where; }
+00bdf9e0	- CLocalDetailCacheMap::CObjectCacheGroupCollection* Construct_00bdf9e0(void* where) { return new (where) CLocalDetailCacheMap::CObjectCacheGroupCollection; }   // not part of the retail body
+00bdf9e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BDF9E0, slot 0 of the class table 0x012A7DDC; the class's own operator delete is expanded (FreeVirtual 0x00BD9B90).
+00bdf9e0	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00BDDE80, included below with no code of its own (Option S).
+00bdfa10	- // CLocalDetailCacheMap::CQuadTreeElement::ScalarDeletingDestructor(unsigned) -- destroy then conditionally return storage.
+00bdfa10	- // Leaf: ScalarDeletingDestructor
+00bdfa10	- // Naming wave 28 (family c697): the destructor 0x00BDDFB0 is ??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ (chunk 697: vtable
+00bdfa10	- //   0x012A7DF0 RTTI .?AVCQuadTreeElement@CLocalDetailCacheMap@@; Ego_r.pdb + FableWin.pdb), the class nested in CLocalDetailCacheMap.
+00bdfa10	- //   Was a global QuadTreeElement (??1QuadTreeElement@@UAE@XZ).
+00bdfa10	- // Native0x00bdfa10 corrected length38; rtti VT012a7df0 slot0, actual destructor00bddfb0; not landscape patch.
+00bdfa10	- // Manager Deallocate00bd9b90 and engine global01436ea8 manager+6b0 independently audited.
+00bdfa10	- #define CEngineLandscapeMemoryManager CEngineLandscapeMemoryManagerLayout
+00bdfa10	+ // CLocalDetailCacheMap::CQuadTreeElement::`scalar deleting destructor'(unsigned int)
+00bdfa10	+ // Leaf: ??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+00bdfa10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BDFA10, slot 0 of the class table 0x012A7DF0; the class's own operator delete is expanded (FreeVirtual 0x00BD9B90).
+00bdfa10	+ // TU: VC7.1 writes it with the class table, in the unit of 0x00BDDFB0, included below with no code of its own (Option S).
+00bdfa10	- class CEngineLandscapeMemoryManager : public CEngineLandscapeMemoryManagerLayout
+00bdfa10	-     void FreeVirtual(void*);   // 0x00BD9B90
+00bdfa10	- #define CLocalDetailCacheMap CLocalDetailCacheMapDonor
+00bdfa10	- // NF262: the engine global 0x01436EA8 is NEngineInternal::GPLandscapeRenderer (both PDBs; MemoryManager +0x6B0 of the shared
+00bdfa10	- // CEngineLandscapeRenderer); was the EngineGlobal / LandscapeMemory stand-ins.
+00bdfa10	- class CLocalDetailCacheMap { public:
+00bdfa10	- // Native RTTI: CLocalDetailCacheMap::CQuadTreeElement -> CMovableResource; four genuine slots.
+00bdfa10	- struct MovableNative {virtual ~MovableNative(){} virtual void RelocateData(long,void*,void*,long)=0;virtual bool CanRelocateData(long)const;virtual unsigned long Verify()const;};
+00bdfa10	- class CLocalDetailCacheMap::CQuadTreeElement:public MovableNative { public:
+00bdfa10	-  CQuadTreeElement(CLocalDetailCacheMap*,long,long,long,long); // PDB00a8f6f0 donor signature
+00bdfa10	-  unsigned char QuadTreeState[0x48]; // PDB total0x4c; no members accessed by this thunk
+00bdfa10	-  void* ScalarDeletingDestructor(unsigned);
+00bdfa10	- void* CLocalDetailCacheMap::CQuadTreeElement::ScalarDeletingDestructor(unsigned flags) {
+00bdfa10	-  this->CLocalDetailCacheMap::CQuadTreeElement::~CQuadTreeElement();
+00bdfa10	-  if(flags&1) NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(this);
+00bdfa10	-  return this;
+CEnginePrimitiveManagerDecal.h	(header) see README
+CEnginePrimitiveManagerRepeatedStaticMeshes.h	(header) see README
+CEnginePrimitiveManagerRepeatedZSprites.h	(header) see README
+CLocalDetailCacheMap.h	(header) see README

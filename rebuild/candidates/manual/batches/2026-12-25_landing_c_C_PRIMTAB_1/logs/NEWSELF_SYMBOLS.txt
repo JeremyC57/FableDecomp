@@ -1,0 +1,11 @@
+??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+??1CEngineComponent@@UAE@XZ
+??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
+??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
+??_GCEngineEnvironment@@UAEPAXI@Z
+??_GCEngineStateBlocks@@UAEPAXI@Z
+??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z

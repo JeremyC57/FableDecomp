@@ -1,4 +1,4 @@
-// Leaf: ?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ
+// Leaf: ?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
 // CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections() -- delete every object-cache group collection chained from ObjectCacheGroupCollections, leaving the chain empty
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDA50, length 44 bytes.
 // Callees: CObjectCacheGroupCollection's deleting destructor (virtual slot 0, with 1).
@@ -8,48 +8,59 @@
 // flag byte +0x48): ObjectCacheGroupCollections +0x04, the collection's Next at +0x04.
 // Shape: the head is tested once on entry, the rotated loop re-reads it, loads Next BEFORE delete's own null test,
 // deletes through the vtable and stores Next back (tested through eax).
-class CLocalDetailCacheMap;
-struct CQuadTreeElement;
+// Unit: also ClearCache 0x00BDDB90 and Clear 0x00BDDC00, thin rows of this file, in the order of Fable.exe. All three stand in Engine_Local_Detail_Cache.obj; VC7.1 expands this plain function in the two later ones.
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CLocalDetailCacheMap.h"
+#include "engine/CEngineStaticMapFileBlockManager.h"
 
-struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
-    virtual ~CObjectCacheGroupCollection();        // slot 0: the deleting destructor
-    CObjectCacheGroupCollection* Next;             // +0x04
-};
-
-class CEngineStaticMapFileBlockManager { public:
-    void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
-};
-
-// Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)
-//   declaration was removed; this function does not read it.
-
-struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes)
-    virtual ~CQuadTreeElement();                   // slot 0: the deleting destructor
-    CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
-    CQuadTreeElement*  Children[4];                // +0x08
-    unsigned char      BoundingSphere[0x10];       // +0x18 C3DBoundingSphere
-    CLocalDetailCacheMap* Map;                     // +0x28
-    float              MaxFadeDistance;            // +0x2c
-    unsigned long      PrimitiveTypeMask;          // +0x30
-    long               FileBlockPos;               // +0x34
-    long               FileBlockSize;              // +0x38
-    long               OffsetIntoFileBlock;        // +0x3c
-    unsigned short     MapX;                       // +0x40
-    unsigned short     MapY;                       // +0x42
-    unsigned short     Width;                      // +0x44
-    unsigned short     Height;                     // +0x46
-    bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
-    bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
-    bool               StaticContentsLoaded : 1;   // +0x48 bit 2
-    bool               Loading : 1;                // +0x48 bit 3
-    void RemoveObjectCollections();
-};
-
-void CQuadTreeElement::RemoveObjectCollections()
+void CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections()
 {
     while (ObjectCacheGroupCollections) {
         CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
         delete ObjectCacheGroupCollections;
         ObjectCacheGroupCollections = next;
     }
+}
+
+void CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* block_manager)
+{
+    if (Loading) {
+        block_manager->ReleaseRequest(FileBlockPos);
+        Loading = false;
+    }
+    for (long i = 0; i < 4; ++i) {
+        delete Children[i];
+        Children[i] = 0;
+    }
+    RemoveObjectCollections();
+    HasDynamicAreasFlag = false;
+    StaticContentsLoaded = false;
+}
+
+void CLocalDetailCacheMap::CQuadTreeElement::Clear(CEngineStaticMapFileBlockManager* block_manager)
+{
+    if (Loading) {
+        block_manager->ReleaseRequest(FileBlockPos);
+        Loading = false;
+    }
+    for (long i = 0; i < 4; ++i) {
+        delete Children[i];
+        Children[i] = 0;
+    }
+    RemoveObjectCollections();
+    FileBlockPos = 0;
+    FileBlockSize = 0;
+    OffsetIntoFileBlock = 0;
+    HasDynamicAreasFlag = false;
+    RenderUpdateNeeded = false;
+    StaticContentsLoaded = false;
 }
