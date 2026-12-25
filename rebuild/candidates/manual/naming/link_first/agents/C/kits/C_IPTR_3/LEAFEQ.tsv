@@ -1,0 +1,26 @@
+address	head_leaf	new_leaf	map_old	map_new
+005ea9b0	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z
+0066aef0	?CreatePAttachedEmitter@CTCSoundPlayer@@AAEPAVCThingSoundEmitter@@_N@Z	?CreatePAttachedEmitter@CTCSoundPlayer@@AAEPAVCThingSoundEmitter@@_N@Z
+006ca4e0	?OnInitialActivate@CTCHero@@UAEXXZ	?OnInitialActivate@CTCHero@@UAEXXZ
+006d5180	?RemoveFollower@CTCFollowed@@QAEXAAVCThing@@@Z	?RemoveFollower@CTCFollowed@@QAEXAAVCThing@@@Z
+006f83c0	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z
+006f84a0	?CCombatAction_GenericStrikeResponseBase_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z
+00730070	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	?OnInitialActivate@CTCDummyVillager@@UAEXXZ
+0076cc00	?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z
+0078c4c0	?CreateStartingEffect@CTCBerserk@@QAEXXZ	?CreateStartingEffect@CTCBerserk@@QAEXXZ
+007cc2b0	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+007df130	?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z	?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z
+007f8890	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	?GetNoDummyObjects@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z
+007f8890	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	?GetNoHelperPoints@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z
+007f8890	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+0080ca20	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+0085aa90	?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z	?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z
+008678b0	??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	??_7CIntelligentPointer_CThingConst@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+00867950	??0CCombatAction_GenericStrikeResponseBase@@QAE@XZ	??0CCombatAction_GenericStrikeResponseBase@@QAE@XZ
+00867990	??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z
+00868330	?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z	??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z
+00868500	?Clone@CCombatAction_GenericStrikeResponse@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ	?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ
+00883a30	??0CIntelligentPointer_01238c6c@@QAE@J@Z	??0CIntelligentPointer_01238c6c@@QAE@J@Z	??_7CIntelligentPointer_01238c6c@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008840b0	??0CIntelligentPointer_01238c6c@@QAE@XZ	??0CIntelligentPointer_01238c6c@@QAE@XZ	??_7CIntelligentPointer_01238c6c@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008f5490	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ
+0097fbe0	?AIAction_RunAwayFrom@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@UCIntelligentPointerConstThing@@PAVCCreatureActionBase@@@Z	?AIAction_RunAwayFrom@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCreatureActionBase@@@Z	??_7CIntelligentPointerConstCreature@@6B@	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
