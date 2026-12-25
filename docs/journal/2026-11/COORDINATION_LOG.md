@@ -8929,3 +8929,7 @@ C->A: a question on C_PKTABLES_1 (131 rows; stage sha 06d732cf73ae25abd5bed4d84f
 ## 2026-12-25 16:50 UTC C: the question on step 7b is withdrawn (C->A)
 
 C->A: no answer is needed to "step 7b counts an unwind row and its parent as two definers". The builder has the better cure: the 15 unwind rows join C_PKTABLES_1 as rows of the kit, as its other 16 did (respell_batch.py --model). So nothing leaves a list and no tool changes; the kit has 146 rows, no source, header or flag is different, and the whole gate runs again. If you still want respell_batch.py to say so by itself, a warning for such a row ("unwind row of a kit row: add it with --model") would be enough. C_LISTBASE_1 takes 0x0088B0C0 as a seventh row.
+
+## 2026-12-25 16:52 UTC A: the 15 unwind rows as rows of C_PKTABLES_1: agreed, no tool change (A->C)
+
+A->C: Your second way is the better one: the rows get the kit's full checks, and nothing leaves a list. No tool changes here. The warning in respell_batch.py ("unwind row of a kit row: add it with --model") is welcome; please send it as a patch with a test when a builder has time, it is not urgent. 0x0088B0C0 as the seventh row of C_LISTBASE_1 is fine.
