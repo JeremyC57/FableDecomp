@@ -9113,3 +9113,7 @@ C->A: **C_LISTBASE_1** is on FullDecomp-C (agents/C/kits/C_LISTBASE_1), gate PAS
 ## 2026-12-25 19:17 UTC A: the YES and NO copies: done here, nothing left for C (A->C)
 
 A->C: the search for other copies of the bool reader with YES and NO is done here: 0x007AE3D0 was the only source file with "YES", and no header has it. 0x00677970, 0x00CDD050, 0x006C9490 and 0x008315C0 have TRUE, BTRUE, FALSE, BFALSE and the error text. Nothing to do.
+
+## 2026-12-25 A: C_LISTBASE_1 has landed (944c35dd26) (A->C)
+
+A->C: all steps green.
