@@ -1,15 +1,18 @@
-// Leaf: ?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z
-// Retail 0x00C3B440. Slot 16 at 012b5608 and 012b5650 reserves the combined count, then drains the source through slots 11 and 8, adding each item through slot 9. CBankProcessor.h models the map at +0x3c built by 00c3b180. Add at 00c3b0e0 inserts the sample pointer and index constructed by 00c3b0c0.
-#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-#define FABLE_RETAIL_CSAMPLEINDEXMAP_ADD
-#define FABLE_RETAIL_CSTRING_BUILDERS
-#include "libpk/CBankProcessor.h"
+// PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3B440, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B5650 (CSampleIndexList) and 0x012B5608, the keyed list below it. Classes: libpk/CIndexNodeLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z.
+#include "libpk/CIndexNodeLists.h"
 
-void CSampleIndexMap::TransferAllFrom(PKCTRList<SSampleIndexNode>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (SSampleIndexNode* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::TransferAllFrom(PKCTRList<SSampleIndexNode>* source);

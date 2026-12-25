@@ -1,8 +1,24 @@
-// CEventCriteriaComparator::EqualKey(const void*,const void*) -- Compare two stored strings through original CString comparison.
-// Leaf: ?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z
-// Descriptive. Slot 2 at 012b4b00 and 012b4bd8 tests a probe for equality with a value. CBankData at 00c2eed0 builds the CBankRecordList<CEventRecord> in CBankProcessor.h at +0x20 through 00c306d0, which installs 012b4bd8. AddEvent 00c2e8d0 reads its leading criteria CString, compared through 00c0bce0.
-// The existing local CString declaration supplies Compare, absent from engine/CString.h.
-class CString{public:char* m_pchData;int Compare(const char*)const;operator const char*()const{return m_pchData;}};
-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){}};
-class CEventCriteriaComparator:public CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);};
-int CEventCriteriaComparator::EqualKey(const void* left,const void* right){const CString* first=(const CString*)left;const CString* second=(const CString*)right;bool result=first->Compare(*second)==0;return result;}
+// PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::IsKeyEqual -- whether the event record has the name given as the key
+// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C30250, 28 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B4BD8 (CEventRecordList) and 0x012B4B00, the keyed list below it. Classes: libpk/CBankRecordLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z.
+#define FABLE_RETAIL_CSTRING_COMPARE
+#include "libpk/CBankRecordLists.h"
+
+inline bool operator==(const CString& s1, const CString& s2)     // MFC's inline operators over CString::Compare
+{
+    return s1.Compare(s2) == 0;
+}
+inline bool operator<(const CString& s1, const CString& s2)
+{
+    return s1.Compare(s2) < 0;
+}
+
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
+{
+    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
+}
+
+template int PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::IsKeyEqual(const void* key, const void* item) const;

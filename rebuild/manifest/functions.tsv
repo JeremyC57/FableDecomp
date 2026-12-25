@@ -44843,81 +44843,81 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c22ed0	SetMemberConst_00c22ed0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22ed0.cpp
 00c22ee0	SetMemberConst_00c22ee0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22ee0.cpp
 00c22ef0	~CVtable_012b3860	CVtable_012b3860	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c22f40	MorphToArray	PKCTRList<class_CUnprovenListItem_012b3a38>	unknown	undefined	0		0			discovered	gapscan							
-00c22f50	MorphToTree	PKCTRList<class_CUnprovenListItem_012b3a38>	unknown	undefined	0		0			discovered	gapscan							
-00c22f60	Find	PKCTRList<class_CUnprovenListItem_012b3a38>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f60.cpp
-00c22f80	Remove	PKCTRList<class_CUnprovenListItem_012b3a38>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f80.cpp
-00c22fa0	Add	PKCTRList<class_CUnprovenListItem_012b3a38>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22fa0.cpp
-00c22fc0	sub_00c22fc0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c22fd0	GetLast	PKCTRList<CUnprovenListItem_012b3a38>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c22fe0	GetItemByIndex	PKCTRList<CUnprovenListItem_012b3a38>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c22ff0	Reserve	PKCTRList<CUnprovenListItem_012b3a38>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23000	GetCount	PKCTRList<CUnprovenListItem_012b3a38>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23010	TransferAllFrom	CVtable_012b3860	unknown	undefined	0		0	yes	accepted									
-00c23080	FindByKey	CVtable_012b3860	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23080.cpp
-00c230a0	IsEqual	CVtable_012b3860	unknown	undefined	0		0			discovered	gapscan							
-00c230c0	IsLess	CVtable_012b3860	unknown	undefined	0		0			discovered	gapscan							
-00c230e0	IsKeyEqual	CVtable_012b3860	unknown	undefined	0		0			discovered	gapscan							
-00c23100	IsKeyLess	CVtable_012b3860	unknown	undefined	0		0			discovered	gapscan							
+00c22f40	MorphToArray	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan							
+00c22f50	MorphToTree	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan							
+00c22f60	Find	PKCTRList<CStreamBuffer>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f60.cpp
+00c22f80	Remove	PKCTRList<CStreamBuffer>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f80.cpp
+00c22fa0	Add	PKCTRList<CStreamBuffer>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22fa0.cpp
+00c22fc0	GetFirst	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan							
+00c22fd0	GetLast	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c22fe0	GetItemByIndex	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c22ff0	Reserve	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23000	GetCount	PKCTRList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23010	TransferAllFrom	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>	unknown	undefined	0		0	yes	accepted									
+00c23080	FindByKey	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23080.cpp
+00c230a0	IsEqual	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>	unknown	undefined	0		0			discovered	gapscan							
+00c230c0	IsLess	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>	unknown	undefined	0		0			discovered	gapscan							
+00c230e0	IsKeyEqual	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>	unknown	undefined	0		0			discovered	gapscan							
+00c23100	IsKeyLess	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>	unknown	undefined	0		0			discovered	gapscan							
 00c23120	~CVtable_012b38a8	CVtable_012b38a8	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c23170	TransferAllFrom	CVtable_012b38a8	unknown	undefined	0		0	yes	accepted									
-00c231e0	FindByKey	CVtable_012b38a8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c231e0.cpp
-00c23200	sub_00c23200	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23220	LessByKeyThenAddress_00c23220	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c23240	sub_00c23240	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23260	sub_00c23260	_global	unknown	undefined	0		0			discovered	gapscan							
+00c23170	TransferAllFrom	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>	unknown	undefined	0		0	yes	accepted									
+00c231e0	FindByKey	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c231e0.cpp
+00c23200	IsEqual	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>	unknown	undefined	0		0			discovered	gapscan							
+00c23220	IsLess	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>	unknown	undefined	0		0			discovered	gapscan							
+00c23240	IsKeyEqual	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>	unknown	undefined	0		0			discovered	gapscan							
+00c23260	IsKeyLess	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>	unknown	undefined	0		0			discovered	gapscan							
 00c23280	~CVtable_012b38f0	CVtable_012b38f0	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c232d0	TransferAllFrom_CItemCollectionOwner_00c232d0	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c23340	sub_00c23340	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23360	sub_00c23360	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23370	Script_ThrowKeyAccessError_00c23370	_global	unknown	undefined	0		0	yes	accepted									
-00c23420	Script_ThrowKeyAccessError_00c23420	_global	unknown	undefined	0		0	yes	accepted									
+00c232d0	TransferAllFrom	PKCTRUnkeyedList<CStreamBuffer>	unknown	undefined	0		0	yes	accepted									
+00c23340	IsEqual	PKCTRUnkeyedList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan							
+00c23360	IsLess	PKCTRUnkeyedList<CStreamBuffer>	unknown	undefined	0		0			discovered	gapscan							
+00c23370	IsKeyEqual	PKCTRUnkeyedList<CStreamBuffer>	unknown	undefined	0		0	yes	accepted									
+00c23420	IsKeyLess	PKCTRUnkeyedList<CStreamBuffer>	unknown	undefined	0		0	yes	accepted									
 00c234d0	`scalar deleting destructor'	CVtable_012b3860	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp
 00c234f0	`scalar deleting destructor'	CVtable_012b38a8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c234f0.cpp
 00c23510	`scalar deleting destructor'	CVtable_012b38f0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c23510.cpp
-00c23550	sub_00c23550	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23560	sub_00c23560	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23570	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23570.cpp
+00c23550	MorphToArray	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan							
+00c23560	MorphToTree	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan							
+00c23570	Find	PKCTRList<CPooledResource>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23570.cpp
 00c23590	vfunc_8	CVtable_012b3938	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23590.cpp
-00c235b0	vfunc_9	CVtable_012b3938	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c235b0.cpp
-00c235d0	sub_00c235d0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c235e0	GetLast	PKCTRList<CUnprovenListItem_012b3938>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c235f0	GetItemByIndex	PKCTRList<CUnprovenListItem_012b3938>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23600	Reserve	PKCTRList<CUnprovenListItem_012b3938>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23610	GetCount	PKCTRList<CUnprovenListItem_012b3938>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c235b0	Add	PKCTRList<CPooledResource>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c235b0.cpp
+00c235d0	GetFirst	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan							
+00c235e0	GetLast	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c235f0	GetItemByIndex	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23600	Reserve	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23610	GetCount	PKCTRList<CPooledResource>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c23620	`scalar deleting destructor'	CVtable_012b3938	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp
-00c23660	sub_00c23660	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23670	sub_00c23670	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23680	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23680.cpp
+00c23660	MorphToArray	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan							
+00c23670	MorphToTree	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan							
+00c23680	Find	PKCTRList<CSoundControl>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23680.cpp
 00c236a0	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236a0.cpp
-00c236c0	vfunc_9	CVtable_012b3978	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236c0.cpp
-00c236e0	sub_00c236e0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c236f0	GetLast	PKCTRList<CUnprovenListItem_012b3978>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23700	GetItemByIndex	PKCTRList<CUnprovenListItem_012b3978>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23710	Reserve	PKCTRList<CUnprovenListItem_012b3978>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23720	GetCount	PKCTRList<CUnprovenListItem_012b3978>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c236c0	Add	PKCTRList<CSoundControl>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236c0.cpp
+00c236e0	GetFirst	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan							
+00c236f0	GetLast	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23700	GetItemByIndex	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23710	Reserve	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23720	GetCount	PKCTRList<CSoundControl>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c23730	`scalar deleting destructor'	CVtable_012b3978	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp
-00c23770	sub_00c23770	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23780	sub_00c23780	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23790	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23790.cpp
+00c23770	MorphToArray	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan							
+00c23780	MorphToTree	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan							
+00c23790	Find	PKCTRList<CSoundEvent>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23790.cpp
 00c237b0	vfunc_8	CVtable_012b39b8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237b0.cpp
-00c237d0	vfunc_9	CVtable_012b39b8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237d0.cpp
-00c237f0	sub_00c237f0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c23800	GetLast	PKCTRList<CUnprovenListItem_012b39b8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23810	GetItemByIndex	PKCTRList<CUnprovenListItem_012b39b8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23820	Reserve	PKCTRList<CUnprovenListItem_012b39b8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23830	GetCount	PKCTRList<CUnprovenListItem_012b39b8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c237d0	Add	PKCTRList<CSoundEvent>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237d0.cpp
+00c237f0	GetFirst	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan							
+00c23800	GetLast	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23810	GetItemByIndex	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23820	Reserve	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23830	GetCount	PKCTRList<CSoundEvent>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c23840	`scalar deleting destructor'	CVtable_012b39b8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp
-00c23880	sub_00c23880	_global	unknown	undefined	0		0			discovered	gapscan							
-00c23890	sub_00c23890	_global	unknown	undefined	0		0			discovered	gapscan							
-00c238a0	vfunc_7	CVtable_012b39f8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238a0.cpp
-00c238c0	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238c0.cpp
-00c238e0	vfunc_9	CVtable_012b39f8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238e0.cpp
-00c23900	sub_00c23900	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c23910	GetLast	PKCTRList<CUnprovenListItem_012b39f8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23920	GetItemByIndex	PKCTRList<CUnprovenListItem_012b39f8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23930	Reserve	PKCTRList<CUnprovenListItem_012b39f8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c23940	GetCount	PKCTRList<CUnprovenListItem_012b39f8>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23880	MorphToArray	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan							
+00c23890	MorphToTree	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan							
+00c238a0	Find	PKCTRList<CCodaPlayback>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238a0.cpp
+00c238c0	Remove	PKCTRList<CCodaPlayback>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238c0.cpp
+00c238e0	Add	PKCTRList<CCodaPlayback>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238e0.cpp
+00c23900	GetFirst	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan							
+00c23910	GetLast	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23920	GetItemByIndex	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23930	Reserve	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c23940	GetCount	PKCTRList<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c23950	`scalar deleting destructor'	CVtable_012b39f8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp
 00c23990	`scalar deleting destructor'	CVtable_012b3a38	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp
 00c239b0	NScript_CEvent_InitializeSubscriptions	_global	unknown	undefined	0		0	yes	accepted									
@@ -44954,37 +44954,37 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c244e0	sub_00c244e0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c24500	Slot7_ScalarDeletingDestructor	CVtable_012b3aa4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c24500.cpp
 00c24520	~CVtable_012b3ac8	CVtable_012b3ac8	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c24570	TransferAllFrom_CItemCollectionOwner_00c24570	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c245e0	vfunc_17	CVtable_012b3ac8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c245e0.cpp
-00c24600	sub_00c24600	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24620	LessByKeyThenAddress_00c24620	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c24640	sub_00c24640	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24660	sub_00c24660	_global	unknown	undefined	0		0			discovered	gapscan							
+00c24570	TransferAllFrom	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>	unknown	undefined	0		0	yes	accepted									
+00c245e0	FindByKey	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c245e0.cpp
+00c24600	IsEqual	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c24620	IsLess	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c24640	IsKeyEqual	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c24660	IsKeyLess	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
 00c24680	~CVtable_012b3b10	CVtable_012b3b10	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c246d0	TransferAllFrom_CItemCollectionOwner_00c246d0	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c24740	vfunc_17	CVtable_012b3b10	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp
-00c24760	IsEqual	CUnprovenKeyedList_00c24760	unknown	undefined	0		0			discovered	gapscan							
-00c24780	IsLess	CUnprovenKeyedList_00c24760	unknown	undefined	0		0			discovered	gapscan							
-00c247a0	IsKeyEqual	CUnprovenKeyedList_00c24760	unknown	undefined	0		0			discovered	gapscan							
-00c247c0	IsKeyLess	CUnprovenKeyedList_00c24760	unknown	undefined	0		0			discovered	gapscan							
+00c246d0	TransferAllFrom	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>	unknown	undefined	0		0	yes	accepted									
+00c24740	FindByKey	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp
+00c24760	IsEqual	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>	unknown	undefined	0		0			discovered	gapscan							
+00c24780	IsLess	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>	unknown	undefined	0		0			discovered	gapscan							
+00c247a0	IsKeyEqual	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>	unknown	undefined	0		0			discovered	gapscan							
+00c247c0	IsKeyLess	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>	unknown	undefined	0		0			discovered	gapscan							
 00c247e0	~CVtable_012b3b58	CVtable_012b3b58	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c24830	TransferAllFrom_CItemCollectionOwner_00c24830	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c248a0	vfunc_17	CVtable_012b3b58	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp
-00c248c0	sub_00c248c0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c248e0	LessByKeyThenAddress_00c248e0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c24900	sub_00c24900	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24920	sub_00c24920	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24940	Call_00c24940	_unattributed	__thiscall	ulong	1	CIndexBuffer *	1	yes	accepted									
-00c24990	SetMemberConst_00c24990	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c24990.cpp
-00c249a0	sub_00c249a0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c249c0	Slot19_ScalarDeletingDestructor	CVtable_012b3b58	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp
+00c24830	TransferAllFrom	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>	unknown	undefined	0		0	yes	accepted									
+00c248a0	FindByKey	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp
+00c248c0	IsEqual	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c248e0	IsLess	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c24900	IsKeyEqual	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c24920	IsKeyLess	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>	unknown	undefined	0		0			discovered	gapscan							
+00c24940	ForEach	PKCTRList<CCodaPlayback>	__thiscall	ulong	1	CIndexBuffer *	1	yes	accepted									
+00c24990	~PKCTRItemAdapter	PKCTRItemAdapter<CCodaPlayback>	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c24990.cpp
+00c249a0	Visit	PKCTRItemAdapter<CCodaPlayback>	unknown	undefined	0		0			discovered	gapscan							
+00c249c0	`scalar_deleting_destructor'	PKCTRItemAdapter<CCodaPlayback>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp
 00c249e0	~CVtable_012b3ba8	CVtable_012b3ba8	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c24a30	TransferAllFrom_CItemCollectionOwner_00c24a30	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c24aa0	vfunc_17	CVtable_012b3ba8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp
-00c24ac0	sub_00c24ac0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24ae0	sub_00c24ae0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24b00	sub_00c24b00	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24b20	sub_00c24b20	_global	unknown	undefined	0		0			discovered	gapscan							
+00c24a30	TransferAllFrom	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>	unknown	undefined	0		0	yes	accepted									
+00c24aa0	FindByKey	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp
+00c24ac0	IsEqual	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>	unknown	undefined	0		0			discovered	gapscan							
+00c24ae0	IsLess	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>	unknown	undefined	0		0			discovered	gapscan							
+00c24b00	IsKeyEqual	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>	unknown	undefined	0		0			discovered	gapscan							
+00c24b20	IsKeyLess	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>	unknown	undefined	0		0			discovered	gapscan							
 00c24b40	Call_00c24b40	_unattributed	__thiscall	ulong	1	CIndexBuffer *	1	yes	accepted									
 00c24b90	SetMemberConst_00c24b90	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c24b90.cpp
 00c24ba0	sub_00c24ba0	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -44993,26 +44993,26 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c24c00	`scalar deleting destructor'	CVtable_012b3b10	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp
 00c24c20	`scalar deleting destructor'	CVtable_012b3b58	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp
 00c24c40	`scalar deleting destructor'	CVtable_012b3ba8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40.cpp
-00c24c80	TransferAllFrom_CItemCollectionOwner_00c24c80	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c24cf0	vfunc_17	CVtable_012b3bf8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp
-00c24d10	Equal	CUnprovenCompare_00c24d10	unknown	undefined	0		0			discovered	gapscan							
-00c24d40	Less	CUnprovenCompare_00c24d10	unknown	undefined	0		0			discovered	gapscan							
-00c24d60	EqualToValue	CUnprovenCompare_00c24d10	unknown	undefined	0		0			discovered	gapscan							
-00c24d80	IsKeyLess	CUnprovenKeyedList_00c24d80	unknown	undefined	0		0			discovered	gapscan							
+00c24c80	TransferAllFrom	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>	unknown	undefined	0		0	yes	accepted									
+00c24cf0	FindByKey	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp
+00c24d10	IsEqual	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
+00c24d40	IsLess	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
+00c24d60	IsKeyEqual	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
+00c24d80	IsKeyLess	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
 00c24da0	`scalar deleting destructor'	CVtable_012b3bf8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0.cpp
-00c24de0	TransferAllFrom_CItemCollectionOwner_00c24de0	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c24e50	vfunc_17	CVtable_012b3c40	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp
-00c24e70	Equal	CUnprovenCompare_00c24e70	unknown	undefined	0		0			discovered	gapscan							
-00c24ea0	Less	CUnprovenCompare_00c24e70	unknown	undefined	0		0			discovered	gapscan							
-00c24ec0	EqualToValue	CUnprovenCompare_00c24e70	unknown	undefined	0		0			discovered	gapscan							
-00c24ee0	IsKeyLess	CUnprovenKeyedList_00c24ee0	unknown	undefined	0		0			discovered	gapscan							
+00c24de0	TransferAllFrom	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>	unknown	undefined	0		0	yes	accepted									
+00c24e50	FindByKey	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp
+00c24e70	IsEqual	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
+00c24ea0	IsLess	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
+00c24ec0	IsKeyEqual	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
+00c24ee0	IsKeyLess	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>	unknown	undefined	0		0			discovered	gapscan							
 00c24f00	`scalar deleting destructor'	CVtable_012b3c40	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00.cpp
-00c24f40	TransferAllFrom_CItemCollectionOwner_00c24f40	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c24fb0	vfunc_17	CVtable_012b3c88	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp
-00c24fd0	sub_00c24fd0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c24ff0	LessByKeyThenAddress_00c24ff0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c25010	sub_00c25010	_global	unknown	undefined	0		0			discovered	gapscan							
-00c25030	sub_00c25030	_global	unknown	undefined	0		0			discovered	gapscan							
+00c24f40	TransferAllFrom	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>	unknown	undefined	0		0	yes	accepted									
+00c24fb0	FindByKey	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp
+00c24fd0	IsEqual	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>	unknown	undefined	0		0			discovered	gapscan							
+00c24ff0	IsLess	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>	unknown	undefined	0		0			discovered	gapscan							
+00c25010	IsKeyEqual	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>	unknown	undefined	0		0			discovered	gapscan							
+00c25030	IsKeyLess	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>	unknown	undefined	0		0			discovered	gapscan							
 00c25050	`scalar deleting destructor'	CVtable_012b3c88	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050.cpp
 00c25090	`scalar deleting destructor'	CVtable_012b3cd0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090.cpp
 00c250d0	`scalar deleting destructor'	CVtable_012b3d18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0.cpp
@@ -45058,8 +45058,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c25c70	Bind	CSampleRef	__thiscall	void	3	CAnimateThing *,C3DAnimationBlendState * *,C3DAnimationBlendState * *	1	yes	accepted									
 00c25ca0	~CSampleRef	CSampleRef	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\E2_E2_00c25ca0.cpp
 00c25cb0	Release	CSampleRef	__thiscall	void	1	CTCStealth *	1	yes	accepted									
-00c25ce0	CompareEvents	CInputEvent	unknown	undefined	0		0	yes	accepted									
-00c25d50	LessThanComparator	CInputEvent	unknown	undefined	0		0	yes	accepted									
+00c25ce0	operator==	global	unknown	undefined	0		0	yes	accepted									
+00c25d50	operator<	global	unknown	undefined	0		0	yes	accepted									
 00c25de0	IsAngry	CTCOnHeroPush	__thiscall	bool	1	CTCOnHeroPush *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCOnHeroPush_IsAngry_00c25de0.cpp
 00c25e00	FreeBuffer	CBankFileAsyncData	__thiscall	void	1	CBankFileAsyncData *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBankFileAsyncData_FreeBuffer_00c25e00.cpp
 00c25e20	SetFadeInTime	CFader	unknown	undefined	0		0	yes	accepted									
@@ -45625,19 +45625,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2ffb0	sub_00c2ffb0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2ffd0	sub_00c2ffd0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2fff0	`scalar deleting destructor'	CVtable_012b4a70	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2fff0.cpp
-00c30030	TransferAllFrom_CItemCollectionOwner_00c30030	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c300a0	vfunc_17	CVtable_012b4ab8	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c300a0.cpp
-00c300c0	sub_00c300c0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c300e0	sub_00c300e0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c30100	sub_00c30100	_global	unknown	undefined	0		0			discovered	gapscan							
-00c30120	sub_00c30120	_global	unknown	undefined	0		0			discovered	gapscan							
+00c30030	TransferAllFrom	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	unknown	undefined	0		0	yes	accepted									
+00c300a0	FindByKey	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c300a0.cpp
+00c300c0	IsEqual	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	unknown	undefined	0		0			discovered	gapscan							
+00c300e0	IsLess	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	unknown	undefined	0		0			discovered	gapscan							
+00c30100	IsKeyEqual	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	unknown	undefined	0		0			discovered	gapscan							
+00c30120	IsKeyLess	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	unknown	undefined	0		0			discovered	gapscan							
 00c30140	`scalar deleting destructor'	CVtable_012b4ab8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c30140.cpp
-00c30180	TransferAllFrom_CItemCollectionOwner_00c30180	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c301f0	vfunc_17	CVtable_012b4b00	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c301f0.cpp
-00c30210	EqualValue	CUnprovenCStringComparisons	unknown	undefined	0		0			discovered	gapscan							
-00c30230	LessValue	CUnprovenCStringComparisons	unknown	undefined	0		0			discovered	gapscan							
-00c30250	EqualKey	CUnprovenCStringComparisons	unknown	undefined	0		0			discovered	gapscan							
-00c30270	LessKey	CUnprovenCStringComparisons	unknown	undefined	0		0			discovered	gapscan							
+00c30180	TransferAllFrom	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	unknown	undefined	0		0	yes	accepted									
+00c301f0	FindByKey	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c301f0.cpp
+00c30210	IsEqual	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	unknown	undefined	0		0			discovered	gapscan							
+00c30230	IsLess	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	unknown	undefined	0		0			discovered	gapscan							
+00c30250	IsKeyEqual	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	unknown	undefined	0		0			discovered	gapscan							
+00c30270	IsKeyLess	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	unknown	undefined	0		0			discovered	gapscan							
 00c30290	`scalar deleting destructor'	CVtable_012b4b00	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c30290.cpp
 00c302b0	~CVtable_012b4b48	CVtable_012b4b48	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00c30300	~CVtable_012b4b90	CVtable_012b4b90	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
@@ -46208,12 +46208,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3b3d0	SetMemberConst_00c3b3d0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c3b3d0.cpp
 00c3b3e0	sub_00c3b3e0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c3b400	Slot17_ScalarDeletingDestructor	CVtable_012b55c0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b400.cpp
-00c3b440	TransferAllFrom_CItemCollectionOwner_00c3b440	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c3b4b0	vfunc_17	CVtable_012b5608	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3b4b0.cpp
-00c3b4d0	EqualValue	CSampleIndexComparator	unknown	undefined	0		0			discovered	gapscan							
-00c3b500	LessValue	CSampleIndexComparator	unknown	undefined	0		0			discovered	gapscan							
-00c3b520	EqualKey	CSampleIndexComparator	unknown	undefined	0		0			discovered	gapscan							
-00c3b540	IsKeyLess	CUnprovenKeyedList_00c3b540<CUnprovenItem_00c3b540, unsigned long, &CUnprovenItem_00c3b540::GetKey(void) const>	unknown	undefined	0		0			discovered	gapscan							
+00c3b440	TransferAllFrom	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>	unknown	undefined	0		0	yes	accepted									
+00c3b4b0	FindByKey	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3b4b0.cpp
+00c3b4d0	IsEqual	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>	unknown	undefined	0		0			discovered	gapscan							
+00c3b500	IsLess	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>	unknown	undefined	0		0			discovered	gapscan							
+00c3b520	IsKeyEqual	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>	unknown	undefined	0		0			discovered	gapscan							
+00c3b540	IsKeyLess	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>	unknown	undefined	0		0			discovered	gapscan							
 00c3b560	`scalar deleting destructor'	CVtable_012b5608	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b560.cpp
 00c3b580	CVtable_012b5650	CVtable_012b5650	__thiscall	undefined	2	CActionParamString *,CWideString *	0	yes	accepted									
 00c3b5d0	~CVtable_012b5650	CVtable_012b5650	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									

@@ -1,20 +1,14 @@
-// Leaf: ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBKPAVCPooledResource@@@Z
-// Retail 0x00C24D80. Descriptive keyed comparator, getter selected through the vcall thunk.
-// 012b3bf8 and 012b3ec8 slot 3 perform unsigned probe ordering against an item key. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
-#include "libpk/CPooledResource.h"
+// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyLess -- whether the key is below the pooled resource's index
+// Leaf: ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24D80, 24 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBKPAVCPooledResource@@@Z.
+#include "libpk/CSoundEventLists.h"
 
-template <class T, class K, long* (T::*GetKeyFn)()> class PKCTRKeyedList {
-public:
-    virtual int IsEqual(T* a, T* b) const;                  // 0x00C24D10
-    virtual int IsLess(T* a, T* b) const;                   // 0x00C24D40
-    virtual int IsKeyEqual(const K* key, T* item) const;    // 0x00C24D60
-    virtual int IsKeyLess(const K* key, T* item) const;     // 0x00C24D80
-};
-
-template <class T, class K, long* (T::*GetKeyFn)()>
-int PKCTRKeyedList<T, K, GetKeyFn>::IsKeyLess(const K* key, T* item) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
 {
-    return *key < static_cast<unsigned long>(*(item->*GetKeyFn)());
+    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
 }
 
-template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;
+template int PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyLess(const void* key, const void* item) const;

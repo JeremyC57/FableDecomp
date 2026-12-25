@@ -16,7 +16,11 @@ struct SPlayProgress {
     float m_fraction;
     long m_loopsLeft;
 };
+#ifdef FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 #endif
 struct CCodaPlayback {                          // vtable 0x012B4034 (landed rows 0x00C275E0 / 0x00C27670 / 0x00C27760 name it CCodaPlayback_<addr>)
     virtual void SetSourceProperty20(float value);                        // slot 0 (0x00C275E0, landed)
@@ -33,7 +37,12 @@ struct CCodaPlayback {                          // vtable 0x012B4034 (landed row
     long          m_loopsLeft;                  // +0x10 -1 forever, 0 last pass
     unsigned long m_loopPoint;                  // +0x14 play position that ends one pass
     long          m_bArmed;                     // +0x18 position went back below the loop point
+#ifdef FABLE_RETAIL_LIBPK_LIST_KEYS
+    const unsigned long& GetPriority() const { return m_priority; }        // the key of CPlaybackPriorityList (libpk/CSoundEventLists.h)
+    unsigned long m_priority;                   // +0x1C of the event it plays: CSoundEventManager::GetPhysicalPlayer 0x00C10C90 takes the first one below the priority it is given
+#else
     unsigned char _pad1c[4];
+#endif
     unsigned long m_length;                     // +0x20 source length (landed 0x00C27760)
     bool          m_bLooping;                   // +0x24
     bool          m_b3D;                        // +0x25

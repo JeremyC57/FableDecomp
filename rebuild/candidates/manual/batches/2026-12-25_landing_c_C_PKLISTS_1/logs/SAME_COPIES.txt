@@ -1,0 +1,6 @@
+SAME	0x00C24990 new self (pickany) v 0x00C24940 (pickany): ??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C24990 new self (pickany) v 0x00C249C0 (pickany): ??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C24990 new self (pickany) v 0x01213050 (pickany): ??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C249C0 new self (pickany) v 0x00C24940 (pickany): ??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C249C0 new self (pickany) v 0x00C24990 (pickany): ??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C249C0 new self (pickany) v 0x01213050 (pickany): ??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]

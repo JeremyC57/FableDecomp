@@ -1,18 +1,18 @@
-// Leaf: ?LessByPriorityThenAddress@CEventPriorityList@@SG_NPBUSKeyed@@0@Z
-// Retail 0x00C24620. Slot 1 at 012b3ac8 and 012b3cd0 compares unsigned keys and breaks ties by address. CSoundEventSet 00c222d0 uses this list for three event queues. Initialise 00c21c20 adds the event to +0x198. Slot 1 orders the Priority at event +0x14.
-struct SKeyed {
-    unsigned char _pad[0x14];
-    unsigned long m_key;                   // +0x14
-};
+// PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::IsLess -- the order of two of the sound events: by priority, then by their own addresses
+// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24620, 29 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3AC8 (CEventPriorityList) and 0x012B3CD0, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?LessByPriorityThenAddress@CEventPriorityList@@SG_NPBUSKeyed@@0@Z.
+#include "libpk/CSoundEventLists.h"
 
-class CEventPriorityList {
-public:
-    static bool __stdcall LessByPriorityThenAddress(const SKeyed* a, const SKeyed* b);
-};
-
-bool __stdcall CEventPriorityList::LessByPriorityThenAddress(const SKeyed* a, const SKeyed* b)
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    if (a->m_key != b->m_key)
-        return a->m_key < b->m_key;
-    return a < b;
+    const T* x = static_cast<const T*>(a);
+    const T* y = static_cast<const T*>(b);
+    if ((x->*Getter)() == (y->*Getter)())
+        return x < y;
+    return (x->*Getter)() < (y->*Getter)();
 }
+
+template int PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::IsLess(const void* a, const void* b) const;

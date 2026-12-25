@@ -1,0 +1,24 @@
+00c25d50.obj : error LNK2005: "public: struct SEventBlock * __thiscall SEventKey::GetBlock(void)const " (?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ) already defined in 00c25ce0.obj
+00c3b4d0.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+01212ea0.obj : error LNK2005: "long __stdcall Script_ThrowKeyAccessError_00c23370(void *,void *)" (?Script_ThrowKeyAccessError_00c23370@@YGJPAX0@Z) already defined in 00c23370.obj
+01212ec0.obj : error LNK2005: "long __stdcall Script_ThrowKeyAccessError_00c23420(void *,void *)" (?Script_ThrowKeyAccessError_00c23420@@YGJPAX0@Z) already defined in 00c23420.obj
+01213050.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CSoundEventEntry>::ForEach(void *)" (?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z) already defined in 00c24940.obj

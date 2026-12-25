@@ -22,6 +22,9 @@ class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool
 // length, data offset, the WAVEFORMATEX channels / format tag / sample rate, the loop points in samples, negative = none). Descriptive
 // member names (libpk has no PDB). The first two members and their offsets are unchanged.
 struct SSampleHeader {unsigned long m_number;CString m_fileName;
+#ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
+ const unsigned long& GetNumber() const {return m_number;}
+#endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  SSampleHeader();~SSampleHeader();bool Serialise(PKSerialiseCParser& parser); // 0x00C3B930, 0x00C3B840, 0x00C3B850
 #endif
@@ -31,6 +34,9 @@ struct SSampleHeader {unsigned long m_number;CString m_fileName;};
 #endif
 #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
 struct SDriverRecord {
+#ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
+ const unsigned long& GetNumber() const {return m_number;}
+#endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
 #endif
@@ -50,6 +56,9 @@ struct SDriverRecord {unsigned long m_number,m_sample;};
 #endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
 struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
+#ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
+ const CString& GetName() const {return m_name;}
+#endif
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
  CEventRecord(const CEventRecord& other);                            // 0x00C3B710
 #endif

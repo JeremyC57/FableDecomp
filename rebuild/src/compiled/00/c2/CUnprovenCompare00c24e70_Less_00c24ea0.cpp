@@ -1,21 +1,16 @@
-// Leaf: ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
-// Retail 0x00C24EA0. Descriptive keyed comparator, getter selected through the vcall thunk.
-// 012b3c40 and 012b3f10 slot 1 perform unsigned ordering of two stored keys. CSoundEventSet.h places 012b3f10 at +0xd8. Both CSoundEvent::Initialise 00c21c20 and CSoundEventGroup::Initialise 00c29f70 insert there. CSoundControl describes their shared GetIndexSlot protocol.
-class CSoundControl {
-public:
-    virtual const unsigned long& GetIndexSlot() const;
-};
+// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsLess -- whether the index of the first sound control is below that of the second
+// Leaf: ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24EA0, 31 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z.
+#include "libpk/CSoundEventLists.h"
 
 template <class T, class V, const V& (T::*Getter)() const>
-class PKCTRKeyedList {
-public:
-    virtual int IsEqual(const T* a, const T* b) const;     // slot 0 (family L118)
-    virtual int IsLess(const T* a, const T* b) const;      // slot 1
-};
-template <class T, class V, const V& (T::*Getter)() const>
-int PKCTRKeyedList<T, V, Getter>::IsLess(const T* a, const T* b) const
+int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    V x = (a->*Getter)();
-    return x < (b->*Getter)();
+    V x = (static_cast<const T*>(a)->*Getter)();      // the getter is virtual: both keys are copied before the comparison
+    V y = (static_cast<const T*>(b)->*Getter)();
+    return x < y;
 }
-template class PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>;
+
+template int PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsLess(const void* a, const void* b) const;

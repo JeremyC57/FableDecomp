@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C24990 (PKCTRItemAdapter<CSoundEventEntry>, the adapter of PKCTRList<CSoundEventEntry>::ForEach): one destructor run, no free
+// Behaviour test for 0x00C24990 (PKCTRItemAdapter<CCodaPlayback>, the adapter of PKCTRList<CCodaPlayback>::ForEach): one destructor run, no free
 #include <cstdio>
 #include <cstdlib>
 #include <new>

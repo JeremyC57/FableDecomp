@@ -1,15 +1,18 @@
-// Leaf: ?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
-// Retail 0x00C30180. Slot 16 at 012b4b00 and 012b4bd8 reserves the combined count, then drains the source through slots 11 and 8, adding each item through slot 9. CBankData at 00c2eed0 builds the CBankRecordList<CEventRecord> in CBankProcessor.h at +0x20 through 00c306d0, which installs 012b4bd8. AddEvent 00c2e8d0 reads its leading criteria CString, compared through 00c0bce0.
-#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-#define FABLE_RETAIL_CSTRING_BUILDERS
-#include "libpk/CBankProcessor.h"
+// PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C30180, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B4BD8 (CEventRecordList) and 0x012B4B00, the keyed list below it. Classes: libpk/CBankRecordLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z.
+#include "libpk/CBankRecordLists.h"
 
-template<>
-void CBankRecordList<CEventRecord>::TransferAllFrom(PKCTRList<CEventRecord>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CEventRecord* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::TransferAllFrom(PKCTRList<CEventRecord>* source);

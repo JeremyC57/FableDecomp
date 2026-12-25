@@ -1,7 +1,7 @@
 #ifndef FABLE_LIBPK_CSOUNDEVENTLIST_H
 #define FABLE_LIBPK_CSOUNDEVENTLIST_H
 #include "libpk/PKCTRList.h"
-#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT) || defined(FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG)
 // P50STREAM opt-in: the libpk event record keeps the struct key its landed spellings carry (0x00C12CD0 self
 // ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@...; 9 of 11 table spellings are U).
 struct CSoundEvent;

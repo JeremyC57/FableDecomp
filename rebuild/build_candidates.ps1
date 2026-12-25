@@ -42103,14 +42103,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22f60'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f60.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f60_test.cpp'
         PassPattern = 'OK_00c22f60'
     }
     [pscustomobject]@{
         Address = '00c22f80'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f80.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f80_test.cpp'
         PassPattern = 'OK_00c22f80'
@@ -42131,14 +42131,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c238a0'
-        Module = 'CVtable_012b39f8'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238a0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238a0_test.cpp'
         PassPattern = 'OK_00c238a0'
     }
     [pscustomobject]@{
         Address = '00c238c0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238c0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238c0_test.cpp'
         PassPattern = 'OK_00c238c0'
@@ -55379,7 +55379,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c249c0'
-        Module = 'CVtable_012b3b58'
+        Module = 'PKCTRItemAdapter<CCodaPlayback>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -93739,21 +93739,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23570'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23570.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23570_test.cpp'
         PassPattern = 'PASS_00c23570'
     }
     [pscustomobject]@{
         Address = '00c23680'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23680.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23680_test.cpp'
         PassPattern = 'PASS_00c23680'
     }
     [pscustomobject]@{
         Address = '00c23790'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23790.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23790_test.cpp'
         PassPattern = 'PASS_00c23790'
@@ -116353,91 +116353,91 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22f40'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c22f40_00c22f40.cpp'
         TestSource = '00/c2/gapscan_sub00c22f40_00c22f40_test.cpp'
         PassPattern = 'PASS_00c22f40'
     }
     [pscustomobject]@{
         Address = '00c22f50'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c22f50_00c22f50.cpp'
         TestSource = '00/c2/gapscan_sub00c22f50_00c22f50_test.cpp'
         PassPattern = 'PASS_00c22f50'
     }
     [pscustomobject]@{
         Address = '00c230a0'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c230a0_00c230a0.cpp'
         TestSource = '00/c2/gapscan_sub00c230a0_00c230a0_test.cpp'
         PassPattern = 'PASS_00c230a0'
     }
     [pscustomobject]@{
         Address = '00c23200'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/gapscan_sub00c23200_00c23200.cpp'
         TestSource = '00/c2/gapscan_sub00c23200_00c23200_test.cpp'
         PassPattern = 'PASS_00c23200'
     }
     [pscustomobject]@{
         Address = '00c23340'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c23340_00c23340.cpp'
         TestSource = '00/c2/gapscan_sub00c23340_00c23340_test.cpp'
         PassPattern = 'PASS_00c23340'
     }
     [pscustomobject]@{
         Address = '00c23550'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/gapscan_sub00c23550_00c23550.cpp'
         TestSource = '00/c2/gapscan_sub00c23550_00c23550_test.cpp'
         PassPattern = 'PASS_00c23550'
     }
     [pscustomobject]@{
         Address = '00c23560'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/gapscan_sub00c23560_00c23560.cpp'
         TestSource = '00/c2/gapscan_sub00c23560_00c23560_test.cpp'
         PassPattern = 'PASS_00c23560'
     }
     [pscustomobject]@{
         Address = '00c23660'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/gapscan_sub00c23660_00c23660.cpp'
         TestSource = '00/c2/gapscan_sub00c23660_00c23660_test.cpp'
         PassPattern = 'PASS_00c23660'
     }
     [pscustomobject]@{
         Address = '00c23670'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/gapscan_sub00c23670_00c23670.cpp'
         TestSource = '00/c2/gapscan_sub00c23670_00c23670_test.cpp'
         PassPattern = 'PASS_00c23670'
     }
     [pscustomobject]@{
         Address = '00c23770'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/gapscan_sub00c23770_00c23770.cpp'
         TestSource = '00/c2/gapscan_sub00c23770_00c23770_test.cpp'
         PassPattern = 'PASS_00c23770'
     }
     [pscustomobject]@{
         Address = '00c23780'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/gapscan_sub00c23780_00c23780.cpp'
         TestSource = '00/c2/gapscan_sub00c23780_00c23780_test.cpp'
         PassPattern = 'PASS_00c23780'
     }
     [pscustomobject]@{
         Address = '00c23880'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/gapscan_sub00c23880_00c23880.cpp'
         TestSource = '00/c2/gapscan_sub00c23880_00c23880_test.cpp'
         PassPattern = 'PASS_00c23880'
     }
     [pscustomobject]@{
         Address = '00c23890'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/gapscan_sub00c23890_00c23890.cpp'
         TestSource = '00/c2/gapscan_sub00c23890_00c23890_test.cpp'
         PassPattern = 'PASS_00c23890'
@@ -116465,35 +116465,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24600'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/gapscan_sub00c24600_00c24600.cpp'
         TestSource = '00/c2/gapscan_sub00c24600_00c24600_test.cpp'
         PassPattern = 'PASS_00c24600'
     }
     [pscustomobject]@{
         Address = '00c248c0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/gapscan_sub00c248c0_00c248c0.cpp'
         TestSource = '00/c2/gapscan_sub00c248c0_00c248c0_test.cpp'
         PassPattern = 'PASS_00c248c0'
     }
     [pscustomobject]@{
         Address = '00c249a0'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CCodaPlayback>'
         Source = '00/c2/gapscan_sub00c249a0_00c249a0.cpp'
         TestSource = '00/c2/gapscan_sub00c249a0_00c249a0_test.cpp'
         PassPattern = 'PASS_00c249a0'
     }
     [pscustomobject]@{
         Address = '00c24ac0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24ac0_00c24ac0.cpp'
         TestSource = '00/c2/gapscan_sub00c24ac0_00c24ac0_test.cpp'
         PassPattern = 'PASS_00c24ac0'
     }
     [pscustomobject]@{
         Address = '00c24b00'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24b00_00c24b00.cpp'
         TestSource = '00/c2/gapscan_sub00c24b00_00c24b00_test.cpp'
         PassPattern = 'PASS_00c24b00'
@@ -116507,14 +116507,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24fd0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/gapscan_sub00c24fd0_00c24fd0.cpp'
         TestSource = '00/c2/gapscan_sub00c24fd0_00c24fd0_test.cpp'
         PassPattern = 'PASS_00c24fd0'
     }
     [pscustomobject]@{
         Address = '00c25c60'
-        Module = '_global'
+        Module = 'CSampleRef'
         Source = '00/c2/CInputEvent_GetKey_00c25c60.cpp'
         TestSource = '00/c2/CInputEvent_GetKey_00c25c60_test.cpp'
         PassPattern = 'PASS_00c25c60'
@@ -116724,14 +116724,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c300c0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c300c0_00c300c0.cpp'
         TestSource = '00/c3/gapscan_sub00c300c0_00c300c0_test.cpp'
         PassPattern = 'PASS_00c300c0'
     }
     [pscustomobject]@{
         Address = '00c30100'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c30100_00c30100.cpp'
         TestSource = '00/c3/gapscan_sub00c30100_00c30100_test.cpp'
         PassPattern = 'PASS_00c30100'
@@ -117452,28 +117452,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c230c0'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c230c0_00c230c0.cpp'
         TestSource = '00/c2/gapscan_sub00c230c0_00c230c0_test.cpp'
         PassPattern = 'PASS_00c230c0'
     }
     [pscustomobject]@{
         Address = '00c23360'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c23360_00c23360.cpp'
         TestSource = '00/c2/gapscan_sub00c23360_00c23360_test.cpp'
         PassPattern = 'PASS_00c23360'
     }
     [pscustomobject]@{
         Address = '00c24ae0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24ae0_00c24ae0.cpp'
         TestSource = '00/c2/gapscan_sub00c24ae0_00c24ae0_test.cpp'
         PassPattern = 'PASS_00c24ae0'
     }
     [pscustomobject]@{
         Address = '00c24b20'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24b20_00c24b20.cpp'
         TestSource = '00/c2/gapscan_sub00c24b20_00c24b20_test.cpp'
         PassPattern = 'PASS_00c24b20'
@@ -117515,14 +117515,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c300e0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c300e0_00c300e0.cpp'
         TestSource = '00/c3/gapscan_sub00c300e0_00c300e0_test.cpp'
         PassPattern = 'PASS_00c300e0'
     }
     [pscustomobject]@{
         Address = '00c30120'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c30120_00c30120.cpp'
         TestSource = '00/c3/gapscan_sub00c30120_00c30120_test.cpp'
         PassPattern = 'PASS_00c30120'
@@ -117837,70 +117837,70 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c230e0'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c230e0_00c230e0.cpp'
         TestSource = '00/c2/gapscan_sub00c230e0_00c230e0_test.cpp'
         PassPattern = 'PASS_00c230e0'
     }
     [pscustomobject]@{
         Address = '00c23100'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c23100_00c23100.cpp'
         TestSource = '00/c2/gapscan_sub00c23100_00c23100_test.cpp'
         PassPattern = 'PASS_00c23100'
     }
     [pscustomobject]@{
         Address = '00c23240'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/gapscan_sub00c23240_00c23240.cpp'
         TestSource = '00/c2/gapscan_sub00c23240_00c23240_test.cpp'
         PassPattern = 'PASS_00c23240'
     }
     [pscustomobject]@{
         Address = '00c23260'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/gapscan_sub00c23260_00c23260.cpp'
         TestSource = '00/c2/gapscan_sub00c23260_00c23260_test.cpp'
         PassPattern = 'PASS_00c23260'
     }
     [pscustomobject]@{
         Address = '00c24640'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/gapscan_sub00c24640_00c24640.cpp'
         TestSource = '00/c2/gapscan_sub00c24640_00c24640_test.cpp'
         PassPattern = 'PASS_00c24640'
     }
     [pscustomobject]@{
         Address = '00c24660'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/gapscan_sub00c24660_00c24660.cpp'
         TestSource = '00/c2/gapscan_sub00c24660_00c24660_test.cpp'
         PassPattern = 'PASS_00c24660'
     }
     [pscustomobject]@{
         Address = '00c24900'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/gapscan_sub00c24900_00c24900.cpp'
         TestSource = '00/c2/gapscan_sub00c24900_00c24900_test.cpp'
         PassPattern = 'PASS_00c24900'
     }
     [pscustomobject]@{
         Address = '00c24920'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/gapscan_sub00c24920_00c24920.cpp'
         TestSource = '00/c2/gapscan_sub00c24920_00c24920_test.cpp'
         PassPattern = 'PASS_00c24920'
     }
     [pscustomobject]@{
         Address = '00c25010'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/gapscan_sub00c25010_00c25010.cpp'
         TestSource = '00/c2/gapscan_sub00c25010_00c25010_test.cpp'
         PassPattern = 'PASS_00c25010'
     }
     [pscustomobject]@{
         Address = '00c25030'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/gapscan_sub00c25030_00c25030.cpp'
         TestSource = '00/c2/gapscan_sub00c25030_00c25030_test.cpp'
         PassPattern = 'PASS_00c25030'
@@ -118880,98 +118880,98 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22fa0'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22fa0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22fa0_test.cpp'
         PassPattern = 'PASS_00c22fa0'
     }
     [pscustomobject]@{
         Address = '00c23080'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23080.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23080_test.cpp'
         PassPattern = 'PASS_00c23080'
     }
     [pscustomobject]@{
         Address = '00c231e0'
-        Module = 'CVtable_012b38a8'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c231e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c231e0_test.cpp'
         PassPattern = 'PASS_00c231e0'
     }
     [pscustomobject]@{
         Address = '00c235b0'
-        Module = 'CVtable_012b3938'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c235b0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c235b0_test.cpp'
         PassPattern = 'PASS_00c235b0'
     }
     [pscustomobject]@{
         Address = '00c236c0'
-        Module = 'CVtable_012b3978'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236c0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236c0_test.cpp'
         PassPattern = 'PASS_00c236c0'
     }
     [pscustomobject]@{
         Address = '00c237d0'
-        Module = 'CVtable_012b39b8'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237d0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237d0_test.cpp'
         PassPattern = 'PASS_00c237d0'
     }
     [pscustomobject]@{
         Address = '00c238e0'
-        Module = 'CVtable_012b39f8'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238e0_test.cpp'
         PassPattern = 'PASS_00c238e0'
     }
     [pscustomobject]@{
         Address = '00c245e0'
-        Module = 'CVtable_012b3ac8'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c245e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c245e0_test.cpp'
         PassPattern = 'PASS_00c245e0'
     }
     [pscustomobject]@{
         Address = '00c24740'
-        Module = 'CVtable_012b3b10'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740_test.cpp'
         PassPattern = 'PASS_00c24740'
     }
     [pscustomobject]@{
         Address = '00c248a0'
-        Module = 'CVtable_012b3b58'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0_test.cpp'
         PassPattern = 'PASS_00c248a0'
     }
     [pscustomobject]@{
         Address = '00c24aa0'
-        Module = 'CVtable_012b3ba8'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0_test.cpp'
         PassPattern = 'PASS_00c24aa0'
     }
     [pscustomobject]@{
         Address = '00c24cf0'
-        Module = 'CVtable_012b3bf8'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0_test.cpp'
         PassPattern = 'PASS_00c24cf0'
     }
     [pscustomobject]@{
         Address = '00c24e50'
-        Module = 'CVtable_012b3c40'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50_test.cpp'
         PassPattern = 'PASS_00c24e50'
     }
     [pscustomobject]@{
         Address = '00c24fb0'
-        Module = 'CVtable_012b3c88'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0_test.cpp'
         PassPattern = 'PASS_00c24fb0'
@@ -119090,14 +119090,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c300a0'
-        Module = 'CVtable_012b4ab8'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c300a0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c300a0_test.cpp'
         PassPattern = 'PASS_00c300a0'
     }
     [pscustomobject]@{
         Address = '00c301f0'
-        Module = 'CVtable_012b4b00'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c301f0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c301f0_test.cpp'
         PassPattern = 'PASS_00c301f0'
@@ -119167,7 +119167,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b4b0'
-        Module = 'CVtable_012b5608'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3b4b0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3b4b0_test.cpp'
         PassPattern = 'PASS_00c3b4b0'
@@ -121976,7 +121976,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24990'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CCodaPlayback>'
         Source = '00/c2/CBase_CBase_00c24990.cpp'
         TestSource = '00/c2/CBase_CBase_00c24990_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157880,7 +157880,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24940'
-        Module = '_unattributed'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/unattributed_Call00c24940_00c24940.cpp'
         TestSource = '00/c2/unattributed_Call00c24940_00c24940_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -167129,28 +167129,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23220'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c23220_00c23220.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c23220_00c23220_test.cpp'
         PassPattern = '00c23220_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24620'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c24620_00c24620.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c24620_00c24620_test.cpp'
         PassPattern = '00c24620_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c248e0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0_test.cpp'
         PassPattern = '00c248e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ff0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0_test.cpp'
         PassPattern = '00c24ff0_TEST PASS'
@@ -170117,70 +170117,70 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23010'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23010_00c23010.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23010_00c23010_test.cpp'
         PassPattern = '00c23010_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23170'
-        Module = 'CVtable_012b38a8'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23170_00c23170.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23170_00c23170_test.cpp'
         PassPattern = '00c23170_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c232d0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c232d0_00c232d0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c232d0_00c232d0_test.cpp'
         PassPattern = '00c232d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24570'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24570_00c24570.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24570_00c24570_test.cpp'
         PassPattern = '00c24570_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c246d0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c246d0_00c246d0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c246d0_00c246d0_test.cpp'
         PassPattern = '00c246d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24830'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830_test.cpp'
         PassPattern = '00c24830_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24a30'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30_test.cpp'
         PassPattern = '00c24a30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24c80'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80_test.cpp'
         PassPattern = '00c24c80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24de0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0_test.cpp'
         PassPattern = '00c24de0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24f40'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40_test.cpp'
         PassPattern = '00c24f40_TEST PASS'
@@ -170250,14 +170250,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30030'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30030_00c30030.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30030_00c30030_test.cpp'
         PassPattern = '00c30030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30180'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30180_00c30180.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30180_00c30180_test.cpp'
         PassPattern = '00c30180_TEST PASS'
@@ -170299,7 +170299,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b440'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c3b440_00c3b440.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c3b440_00c3b440_test.cpp'
         PassPattern = '00c3b440_TEST PASS'
@@ -182387,7 +182387,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23370'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/global_ScriptThrowKeyAccessError00c23370_00c23370.cpp'
         TestSource = '00/c2/global_ScriptThrowKeyAccessError00c23370_00c23370_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182395,7 +182395,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23420'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/global_ScriptThrowKeyAccessError00c23420_00c23420.cpp'
         TestSource = '00/c2/global_ScriptThrowKeyAccessError00c23420_00c23420_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -227860,14 +227860,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25ce0'
-        Module = 'CInputEvent'
+        Module = 'global'
         Source = '00/c2/CInputEvent_CompareEvents_00c25ce0.cpp'
         TestSource = '00/c2/CInputEvent_CompareEvents_00c25ce0_test.cpp'
         PassPattern = '00c25ce0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c25d50'
-        Module = 'CInputEvent'
+        Module = 'global'
         Source = '00/c2/CInputEvent_LessThanComparator_00c25d50.cpp'
         TestSource = '00/c2/CInputEvent_LessThanComparator_00c25d50_test.cpp'
         PassPattern = '00c25d50_TEST PASS'
@@ -334036,42 +334036,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24760'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760_test.cpp'
         PassPattern = '00c24760_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24780'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780_test.cpp'
         PassPattern = '00c24780_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c247a0'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0_test.cpp'
         PassPattern = '00c247a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c247c0'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0_test.cpp'
         PassPattern = '00c247c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24d80'
-        Module = 'CUnprovenKeyedList_00c24d80'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80_test.cpp'
         PassPattern = '00c24d80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ee0'
-        Module = 'CUnprovenKeyedList_00c24ee0'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0_test.cpp'
         PassPattern = '00c24ee0_TEST PASS'
@@ -334113,7 +334113,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b540'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenKeyedList00c3b540_IsKeyLess_00c3b540.cpp'
         TestSource = '00/c3/CUnprovenKeyedList00c3b540_IsKeyLess_00c3b540_test.cpp'
         PassPattern = '00c3b540_TEST PASS'
@@ -342194,42 +342194,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24d10'
-        Module = 'CUnprovenCompare_00c24d10'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24d10_Equal_00c24d10.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24d10_Equal_00c24d10_test.cpp'
         PassPattern = '00c24d10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24d40'
-        Module = 'CUnprovenCompare_00c24d10'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24d10_Less_00c24d40.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24d10_Less_00c24d40_test.cpp'
         PassPattern = '00c24d40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24d60'
-        Module = 'CUnprovenCompare_00c24d10'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60_test.cpp'
         PassPattern = '00c24d60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24e70'
-        Module = 'CUnprovenCompare_00c24e70'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24e70_Equal_00c24e70.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24e70_Equal_00c24e70_test.cpp'
         PassPattern = '00c24e70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ea0'
-        Module = 'CUnprovenCompare_00c24e70'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24e70_Less_00c24ea0.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24e70_Less_00c24ea0_test.cpp'
         PassPattern = '00c24ea0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ec0'
-        Module = 'CUnprovenCompare_00c24e70'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0_test.cpp'
         PassPattern = '00c24ec0_TEST PASS'
@@ -360454,28 +360454,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30210'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_EqualValue_00c30210.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_EqualValue_00c30210_test.cpp'
         PassPattern = '00c30210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30250'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_EqualKey_00c30250.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_EqualKey_00c30250_test.cpp'
         PassPattern = '00c30250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30230'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_LessValue_00c30230.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_LessValue_00c30230_test.cpp'
         PassPattern = '00c30230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30270'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_LessKey_00c30270.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_LessKey_00c30270_test.cpp'
         PassPattern = '00c30270_TEST PASS'
@@ -360598,7 +360598,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b4d0'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualValue_00c3b4d0.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualValue_00c3b4d0_test.cpp'
         PassPattern = '00c3b4d0_TEST PASS'
@@ -360612,7 +360612,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b500'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_LessValue_00c3b500.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_LessValue_00c3b500_test.cpp'
         PassPattern = '00c3b500_TEST PASS'
@@ -360626,7 +360626,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b520'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualKey_00c3b520.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualKey_00c3b520_test.cpp'
         PassPattern = '00c3b520_TEST PASS'
@@ -390380,175 +390380,175 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22fc0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetFirst_00c22fc0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetFirst_00c22fc0_test.cpp'
         PassPattern = '00c22fc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c22fd0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetLast_00c22fd0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetLast_00c22fd0_test.cpp'
         PassPattern = '00c22fd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c22fe0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetItemByIndex_00c22fe0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetItemByIndex_00c22fe0_test.cpp'
         PassPattern = '00c22fe0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c22ff0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_Reserve_00c22ff0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_Reserve_00c22ff0_test.cpp'
         PassPattern = '00c22ff0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23000'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetCount_00c23000.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetCount_00c23000_test.cpp'
         PassPattern = '00c23000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c235d0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetFirst_00c235d0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetFirst_00c235d0_test.cpp'
         PassPattern = '00c235d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c235e0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetLast_00c235e0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetLast_00c235e0_test.cpp'
         PassPattern = '00c235e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c235f0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetItemByIndex_00c235f0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetItemByIndex_00c235f0_test.cpp'
         PassPattern = '00c235f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23600'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_Reserve_00c23600.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_Reserve_00c23600_test.cpp'
         PassPattern = '00c23600_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23610'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetCount_00c23610.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetCount_00c23610_test.cpp'
         PassPattern = '00c23610_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c236e0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetFirst_00c236e0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetFirst_00c236e0_test.cpp'
         PassPattern = '00c236e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c236f0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetLast_00c236f0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetLast_00c236f0_test.cpp'
         PassPattern = '00c236f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23700'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetItemByIndex_00c23700.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetItemByIndex_00c23700_test.cpp'
         PassPattern = '00c23700_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23710'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_Reserve_00c23710.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_Reserve_00c23710_test.cpp'
         PassPattern = '00c23710_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23720'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetCount_00c23720.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetCount_00c23720_test.cpp'
         PassPattern = '00c23720_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c237f0'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetFirst_00c237f0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetFirst_00c237f0_test.cpp'
         PassPattern = '00c237f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23800'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetLast_00c23800.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetLast_00c23800_test.cpp'
         PassPattern = '00c23800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23810'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetItemByIndex_00c23810.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetItemByIndex_00c23810_test.cpp'
         PassPattern = '00c23810_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23820'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_Reserve_00c23820.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_Reserve_00c23820_test.cpp'
         PassPattern = '00c23820_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23830'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetCount_00c23830.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetCount_00c23830_test.cpp'
         PassPattern = '00c23830_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23900'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetFirst_00c23900.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetFirst_00c23900_test.cpp'
         PassPattern = '00c23900_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23910'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetLast_00c23910.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetLast_00c23910_test.cpp'
         PassPattern = '00c23910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23920'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetItemByIndex_00c23920.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetItemByIndex_00c23920_test.cpp'
         PassPattern = '00c23920_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23930'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_Reserve_00c23930.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_Reserve_00c23930_test.cpp'
         PassPattern = '00c23930_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23940'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetCount_00c23940.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetCount_00c23940_test.cpp'
         PassPattern = '00c23940_TEST PASS'

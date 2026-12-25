@@ -1,0 +1,13 @@
+00c230a0,00c230c0,00c230e0,00c23100	?GetLastUse@CStreamBuffer@@QBEABKXZ	listed: unbooked, unreached
+00c23220,00c23240,00c23260	?GetUsers@CStreamBuffer@@QBEABKXZ	listed: unbooked, unreached
+00c23370,00c23420,01212ea0,01212ec0	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c24620,00c24640,00c24660	?GetPriority@CSoundEvent@@QBEABKXZ	listed: unbooked, unreached
+00c24760,00c24780,00c247a0,00c247c0	?GetSampleRef@CSoundEvent@@QBEABVCSampleRef@@XZ	listed: unbooked, unreached
+00c248e0,00c24900,00c24920	?GetPriority@CCodaPlayback@@QBEABKXZ	listed: unbooked, unreached
+00c24940,00c24990,00c249c0,01213050	??0?$PKCTRItemAdapter@UCCodaPlayback@@@@QAE@PAX@Z	listed: unbooked, unreached
+00c24ac0,00c24ae0,00c24b00,00c24b20	?GetSample@CStreamBuffer@@QBEABQAUCSample@@XZ	listed: unbooked, unreached
+00c24ff0,00c25010,00c25030	?GetSample@CSoundEvent@@QBEABQAVCSoundSample@@XZ	listed: unbooked, unreached
+00c300c0,00c300e0,00c30100,00c30120	?GetNumber@SDriverRecord@@QBEABKXZ	listed: unbooked, unreached
+00c30210,00c30250	??8@YA_NABVCString@@0@Z	listed: unbooked, unreached
+00c30210,00c30230,00c30250,00c30270	?GetName@CEventRecord@@QBEABVCString@@XZ	listed: unbooked, unreached
+00c30230,00c30270	??M@YA_NABVCString@@0@Z	listed: unbooked, unreached

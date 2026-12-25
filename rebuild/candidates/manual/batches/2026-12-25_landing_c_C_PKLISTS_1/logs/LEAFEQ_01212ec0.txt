@@ -1,0 +1,7 @@
+LEAFEQ_EH HOME_CHANGE 00c23420 NODUPLICATES -> ANY (member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25))
+LEAFEQ_EH funclet: label $L328 in HEAD, $L2994 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Script_ThrowKeyAccessError_00c23420@@YGJPAX0@Z -> ?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z
+LEAFEQ_EH map line used: ?g_pfnErrorReport@@3P6IXPBD@ZA -> ?g_pfnAssertHook@@3P6IXPBD@ZA
+LEAFEQ_EH map line used: __ehhandler$?Script_ThrowKeyAccessError_00c23420@@YGJPAX0@Z -> __ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 175 bytes, 2 tied and 0 named sections, 54 bytes, 24 relocations, 3 map lines used)

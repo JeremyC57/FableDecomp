@@ -30,7 +30,7 @@ struct CWaitingForDataList : PKCTRList<CSoundEvent> {
 #endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
 #include "libpk/PKCFrallocStatic.h"
-#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT) || defined(FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG)
 struct CSoundEvent;
 #else
 class CSoundEvent;
@@ -39,7 +39,7 @@ class CSoundEvent;
 #include "libpk/PKCHandleBasedMemoryPool.h"
 class CPooledResource;
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
-#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT) || defined(FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG)
 struct CSoundEvent;
 #else
 class CSoundEvent;
@@ -78,7 +78,11 @@ struct CStreamBufferQueue : PKCTRList<CStreamBuffer> {
 #ifdef FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
 #include "libpk/PKCTRRedblackTree.h"
 #include "libpk/PKCFrallocStatic.h"
+#ifdef FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 class CUnprovenListItem_012b3938;
 struct CVtable_012b3ec8 : PKCTRList<CUnprovenListItem_012b3938> {
     virtual int IsEqual(const void*, const void*) const;
@@ -234,12 +238,12 @@ struct CSoundEventSet {
 };
 
 
-FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,List)==0);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,m_events)==0x30);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,m_playbacks)==0x1f8);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,m_eventGroups)==0x318);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Pool)==0x334);
-FABLE_STATIC_ASSERT(sizeof(CSoundEventSet)==0x788);
+FABLE_STATIC_ASSERT_AT(237, offsetof(CSoundEventSet,List)==0);
+FABLE_STATIC_ASSERT_AT(238, offsetof(CSoundEventSet,m_events)==0x30);
+FABLE_STATIC_ASSERT_AT(239, offsetof(CSoundEventSet,m_playbacks)==0x1f8);
+FABLE_STATIC_ASSERT_AT(240, offsetof(CSoundEventSet,m_eventGroups)==0x318);
+FABLE_STATIC_ASSERT_AT(241, offsetof(CSoundEventSet,Pool)==0x334);
+FABLE_STATIC_ASSERT_AT(242, sizeof(CSoundEventSet)==0x788);
 #else
 struct CVtable_012b3ec8:public PKCTRList<CPooledResource> {   // 0x30 bytes, vtable 0x012B3EC8
 #ifdef FABLE_RETAIL_SOUND_LIST_CONSTRUCTION_PASS33

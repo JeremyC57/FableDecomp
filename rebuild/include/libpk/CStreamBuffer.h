@@ -10,6 +10,13 @@ struct CSoundSample;
 // Descriptive shared libpk type; see NAMING_EVIDENCE.md for the exhausted name search.
 // Layout: native00C262A0 constructs44bytes;00C262E0 attaches sample+00,handle+04.
 struct CStreamBuffer {
+#if defined(FABLE_RETAIL_LIBPK_LIST_KEYS) && defined(FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33)
+    // The keys of the four buffer lists (libpk/CSoundEventLists.h). Retail compares both counters as unsigned numbers (0x00C230C0, 0x00C23220: sbb); the members are long for the rows
+    // that count with them.
+    struct CSample* const& GetSample() const { return m_pSample; }
+    const unsigned long& GetLastUse() const { return reinterpret_cast<const unsigned long&>(m_lastUse); }
+    const unsigned long& GetUsers() const { return reinterpret_cast<const unsigned long&>(m_users); }
+#endif
 #ifdef FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
     struct CSample* m_pSample;
 #else

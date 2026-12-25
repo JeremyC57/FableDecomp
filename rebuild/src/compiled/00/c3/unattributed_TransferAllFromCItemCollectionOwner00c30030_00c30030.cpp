@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@?$CRecordList@USDriverRecord@@@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z
-// Retail 0x00C30030. Slot 16 at 012b4ab8 and 012b4b90 reserves the combined count and moves each item using list slots 11, 8 and 9. CBankData 00c2eed0 builds the driver list at +0x10 through 00c305e0. AddDrivers 00c2e480 iterates its SDriverRecord records.
-#include "libpk/PKCTRList.h"
-struct SDriverRecord;
+// PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C30030, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B4B90 (CDriverRecordList) and 0x012B4AB8, the keyed list below it. Classes: libpk/CBankRecordLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?TransferAllFrom@?$CRecordList@USDriverRecord@@@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z.
+#include "libpk/CBankRecordLists.h"
 
-template<class Record>
-struct CRecordList : PKCTRList<Record> {
-    virtual void TransferAllFrom(PKCTRList<Record>* source);
-};
-
-template<> void CRecordList<SDriverRecord>::TransferAllFrom(PKCTRList<SDriverRecord>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (SDriverRecord* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::TransferAllFrom(PKCTRList<SDriverRecord>* source);

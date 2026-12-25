@@ -225,7 +225,11 @@ struct CSoundSystem {
 struct CDriver;
 struct CSoundEvent;
 #else
+#ifdef FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 #endif
 // First15native virtual entries012B2748..012B2780; later unused entries omitted.
 // Slots +08 and +24 match the LHA::CEngine interface in both original PDBs.

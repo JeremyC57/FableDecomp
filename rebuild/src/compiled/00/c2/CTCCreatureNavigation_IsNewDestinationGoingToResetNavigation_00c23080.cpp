@@ -1,19 +1,14 @@
-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
-// `this` and the stack argument. __fastcall this=ecx (ret 4).
-//
-// Body ported onto the shared headers from the Codex pass 33 unit respell/00c23080 (naming pass, 2026-12-14). The comments above are the landed
-// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
-// Leaf: ?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
-// Flags: /O2 /Oy /W3
-// Descriptive: libpk list slot 17 of the sound event set at 012b3860.
-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
-#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
-#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
-#define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
-#define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
-#include "libpk/CSoundEventSet.h"
+// PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::FindByKey -- asks the container (+4, its slot 8) for the first stream buffer with this last use
+// Leaf: ?FindByKey@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAUCStreamBuffer@@ABK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23080, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B3860 (CIdleBufferList) and 0x012B3DF0, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z.
+#include "libpk/CSoundEventLists.h"
 
-CUnprovenListItem_012b3a38* CVtable_012b3860::FindByKey(const void* key)
+template <class T, class V, const V& (T::*Getter)() const>
+T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
 {
-    return static_cast<CUnprovenListItem_012b3a38*>(m_pImpl->FindByKey(this, key));
+    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
 }
+
+template CStreamBuffer* PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::FindByKey(const unsigned long& key);

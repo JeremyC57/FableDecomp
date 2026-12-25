@@ -2958,7 +2958,7 @@ va	section	kind	evidence
 0x012B3AC8	.rdata	bound	??_7CVtable_012b3ac8@@6B@ (witness 00c24520)
 0x012B3B10	.rdata	bound	??_7CVtable_012b3b10@@6B@ (witness 00c24680)
 0x012B3B58	.rdata	bound	??_7CVtable_012b3b58@@6B@ (witness 00c247e0)
-0x012B3BA0	.rdata	bound	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@ (witness 00c24940)
+0x012B3BA0	.rdata	bound	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@ (witness 00c24940)
 0x012B3BA8	.rdata	bound	??_7CVtable_012b3ba8@@6B@ (witness 00c249e0)
 0x012B3BF0	.rdata	bound	??_7?$PKCTRItemAdapter@UCStreamBuffer@@@@6B@ (witness 00c24b40)
 0x012B3EC8	.rdata	bound	??_7CVtable_012b3ec8@@6B@ (witness 00c25230)

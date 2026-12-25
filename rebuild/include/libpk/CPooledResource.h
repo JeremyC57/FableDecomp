@@ -8,7 +8,11 @@ class CStreamSoundBank;
 // DestructorC26550 is NONvirtual; slot0 C26740 returns the id address, not a deleting dtor.
 class CPooledResource {
 public:
+#ifdef FABLE_RETAIL_LIBPK_LIST_KEYS
+ virtual const unsigned long& GetIndexSlot() const;               // the key of CPooledResourceList, as the list compares it (unsigned); same slot
+#else
  virtual long* GetIndexSlot();
+#endif
  virtual void EventStop(CSoundEventManager*);
  virtual void SetUserGain(CSoundEventManager*,float);
  virtual void SetUserPitch(CSoundEventManager*,float);
