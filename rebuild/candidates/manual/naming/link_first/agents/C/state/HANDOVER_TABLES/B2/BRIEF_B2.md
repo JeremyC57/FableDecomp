@@ -1,6 +1,6 @@
 # Brief for the two builders of the second machine (D1, D2)
 
-You are a builder. Your coordinator is the session that started you ("B2"). `S` = the coordinator's scratchpad (given in your start message); the scripts reach it as `/tmp/claude-0/s/912842151751/scratchpad`, a link.
+You are a builder. Your coordinator is the session that started you ("B2"). `S` = the coordinator's scratchpad (given in your start message); the scripts reach it as `$S`, a link.
 
 ## Read first, in this order
 1. `CLAUDE.md`; `docs/pipeline/ASM_RULES.md`; `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md` from "2026-12-19 night owner decision" to the end.

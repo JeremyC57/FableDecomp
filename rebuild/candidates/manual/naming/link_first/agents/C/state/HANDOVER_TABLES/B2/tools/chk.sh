@@ -1,5 +1,5 @@
 # chk.sh KIT: the checks before the build that need the full census, on the trial objects of vtpre.sh: newdef.py, premiss.py, testinc.py, clash (own copy), names (mk.py chk). Removes nothing: links are laid over.
-source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/ht.sh; cd $W; K=$1; I=$L/in/$K; C=$L/d1/chk/$K; mkdir -p $C/objs $C/nd $L/qk/$K/c; export ORPHAN_CACHE=$L/d1/orphan_cache
+source $S/lanes/CB3/ht.sh; cd $W; K=$1; I=$L/in/$K; C=$L/d1/chk/$K; mkdir -p $C/objs $C/nd $L/qk/$K/c; export ORPHAN_CACHE=$L/d1/orphan_cache
 for r in $(cat $I/rows.txt); do ln -sfn $L/nv/vtp/$K/n/$r.obj $C/objs/$r.new.obj; ln -sfn $L/nv/vtp/$K/h/$r.obj $C/objs/$r.head.obj; ln -sfn $L/nv/vtp/$K/n/$r.obj $L/qk/$K/c/$r.n.obj; ln -sfn $L/nv/vtp/$K/h/$r.obj $L/qk/$K/c/$r.h.obj; done
 awk -F'\t' 'NR>1&&$1==$4{print $1"="$3}' $I/HAND.tsv > $C/ren.txt; awk -F'\t' 'NR>1&&$1!=$4{print $1"\t"$2"\t"$3"\t"$4}' $I/HAND.tsv > $C/pairs.tsv
 echo "== newdef"; python3 $L/tools/newdef_census.py --objs $C/objs --rows $I/rows.txt --src $I/src --out $C/nd2 --tree $W 2>&1 | cut -c1-330

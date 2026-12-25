@@ -45,3 +45,10 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - Before every build (C, 2026-12-25): `strongdef_check.py` on ALL trial objects (also rows without a self_symbols line); each table a row stops writing needs a row that writes it whole; no landed row keeps a retired name; constructors and destructors from strong to pick-any go in one list with their proof, and C asks A once.
 - A call through the class table on a local object can mean an expanded member that calls the virtual through `this`: `!x.IsDead()` gives a call of slot 75 (IsAlive) in retail (00e1bc70).
 - Owner, 2026-12-25: finish C_SCRIPTSLOTS_1 and C_CTCTAB_6, then end all work on this machine. No new kit is started here.
+
+## At the end of the work here (2026-12-25)
+- **What is left:** `REMAINING.tsv` (made by `tools/left.py` from `ROWS.tsv`: 190 tables, 231 rows without a kit of this machine). It does not know kits of other machines: 0x0125BE0C landed with C_CTCBASE_1. By group: CTC order 1: 4 tables (C_CTCLIST_1 and landed ones); CTC order 2: 57, all too short, 14 of them shot definitions; CTC order 3: 28; CTC order 4: 2; SCRIPT order 2: 1; SCRIPT order 3: 98.
+- **What was tried and failed, per group:** `closing/D1/OPEN.md` and `closing/D2/OPEN.md`.
+- **Claims to release or move:** `RELEASE.tsv` (766 lines: item, kit, action). 753 of them belong to drafts that rest in `state/RESCUE/CB3/in` and go with those drafts.
+- **Drafts:** `closing/D1/drafts` (tools), `closing/D2/drafts` (C_CTCLIST_1, shot definitions, test tools), `drafts_later`.
+- **SCRIPT order 3** (98 tables) has the same cure as C_SCRIPTSLOTS_1: rows on the shared script header, the constructor behind a `_CTOR` switch, the deleting destructor as a thin row of `Alloc`.

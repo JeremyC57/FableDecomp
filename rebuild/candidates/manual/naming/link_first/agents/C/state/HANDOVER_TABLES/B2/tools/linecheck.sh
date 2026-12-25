@@ -1,5 +1,5 @@
 # linecheck.sh: every file that the build line names, looked up in the trees of CB3 (read only)
-source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/cb.sh; K=${1:-C_CTCPHYS_1}; D=$W/rebuild/candidates/manual/naming/link_first/agents/C/kits/$K
+source $S/lanes/CB3/cb.sh; K=${1:-C_CTCPHYS_1}; D=$W/rebuild/candidates/manual/naming/link_first/agents/C/kits/$K
 echo "W=$W RS=$RS N=$N S=$S EXE=$FABLE_EXE FC=$FC KITS=$KITS"
 O=$(git show origin/FullDecomp-C --no-patch --format=%h); echo "origin/FullDecomp-C $O, wt_cb3 $(git rev-parse --short=10 HEAD), wt_cb3_t $(git -C ${W}_t rev-parse --short=10 HEAD)"
 cd $L/tools; seen=" "; todo="chain_hdr.sh mk.sh preb.sh sd_cb.sh finkit.sh"

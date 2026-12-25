@@ -2,7 +2,6 @@ import glob,collections,sys
 H='rebuild/candidates/manual/naming/link_first/agents/C/state/HANDOVER_TABLES/'; B=H+'B2/'
 R=[l.rstrip('\n').split('\t') for l in open(H+'ROWS.tsv')][1:]; done=set()
 for f in glob.glob(B+'kits/*/rows.txt')+glob.glob(B+'in/*/rows.txt'): done|=set(open(f).read().split())
-done|={'004ddaed','004ded6f','004e0122','004e1261'}   # C_CTCLIST_1
 T=[]
 for r in R:
     w=[x for x in r[8].split(',') if x and x not in done]

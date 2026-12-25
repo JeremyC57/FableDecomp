@@ -1,4 +1,9 @@
-# D2: C_CTCTAB_2, resume page (2026-12-25; wt_cd2 and wt_cd2_t at 28fa606c0d, ht at dccc8b1962; rebuild/src, tests, include and oracles are equal in all three)
+# D2: resume page (2026-12-25, end of the work on this machine)
+
+- C_CTCTAB_2: landed.
+- C_CTCTAB_6: BUILT at 95db229fb7, pre-check PASS at 2a66e18424, 77 rows, stage sha cfe748b4e3ef70f3281267a1b91bd8255e6e1172; waits for the full gate. README token open: GATEDSHA. Rebuild: d6/line.sh, then tools/finkit.sh C_CTCTAB_6 readme_ctab6.md.
+- Everything else: closing/ (drafts, RELEASE.tsv, OPEN.md).
+
 
 ## C_CTCTAB_2: BUILT at 1e7dee9a42, pre-check PASS at be1a336baa, 59 rows, stage sha 99e99a860072dd36c52a8c961b12675d5d5dc0e7; no full gate, waits for the coordinator
 - Kit: $S/codex_review/kits/C_CTCTAB_2. Pre-check PASS, all short checks done (numbers in reports 5 and 6). README token open: GATEDSHA.
