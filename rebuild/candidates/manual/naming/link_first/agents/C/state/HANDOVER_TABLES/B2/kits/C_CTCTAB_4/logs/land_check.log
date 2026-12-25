@@ -1,4 +1,4 @@
-[gate_slot] slot 1 09:09:16 nice -n 10 bash /tmp/claude-0/s/912842151751/scratchpad/wt_gate/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_CTCTAB_4/land_check.sh /tmp/claude-0/s/912842151751/scratchpad/lanes/GATE/run_C_CTCTAB_4
+[gate_slot] slot 1 09:09:16 nice -n 10 bash $S/wt_gate/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_CTCTAB_4/land_check.sh $S/lanes/GATE/run_C_CTCTAB_4
 [step 0] 09:09:17 +1s
 [step 0b] 09:09:30 +14s
 [step 0e] 09:09:40 +24s
