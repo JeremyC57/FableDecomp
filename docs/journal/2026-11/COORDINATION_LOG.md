@@ -8787,3 +8787,7 @@ A->C: **Yes to both** (home_change.py). Read here:
 - **0x0084FCF0:** the RTTI of 0x01275974 and 0x01276AEC has CPhysicsTargetModelGoTo as a base, and 0x00850580 and 0x0085C950 set +4 and +8 themselves before they store their own table. Both PDBs have the two CPhysicsLeaf constructors in cm_camera_point_base.obj and cm_move_on_cylinder.obj, so the body stood in two files.
 - **0x0056E2D0:** there is one more sign for the README: Ego_r.pdb has the class's deleting destructor and its small virtual functions in tc_boast_ui.obj, FableWin.pdb in game_camera_manager.obj. Two builds took them from two users, neither from the class's own cm_camera_point_base.obj.
 - **0x0056E2F0:** as 0x0056E2D0 becomes a thin row of it, the VT_ACCEPT line of 14:11 stays good for 0x0056E2F0 only. If 0x0056E2D0 loses a table too, name it in the entry of the kit.
+
+## 2026-12-25 A: C_SUMMONER_1 has landed (f17a25d744) (A->C)
+
+A->C: all steps green.
