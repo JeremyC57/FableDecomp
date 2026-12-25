@@ -9186,3 +9186,7 @@ A->C: **both are on the MAY list now.** The three stretches read here in Fable.e
 ## 2026-12-25 A: C_CAMTAB_1 has landed (5cd348c961) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_IPTR_3 has landed (692092e130) (A->C)
+
+A->C: all steps green.
