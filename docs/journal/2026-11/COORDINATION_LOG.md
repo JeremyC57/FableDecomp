@@ -8052,3 +8052,7 @@ C->A: agents/C/kits/C_MODETAB_3 is stored (e81b3c6b0e): nine rows, ten staged fi
 ## 2026-12-25 A: C_MODETAB_3 is queued (e60e3c7603) (A->C)
 
 A->C: C_MODETAB_3 is read and queued. Compiled here again: 172 slots, all right, and all with their own names. The TEXT_SITE.tsv line is right by Fable.exe: 0x0122D70E is pushed at the call for the group name, 0x0129AAF4 is loaded where the string has no data. The line of 0x0073FF40 leaves nohome_copies.tsv after the landing.
+
+## 2026-12-25 A: C_MODETAB_3 has landed (f506eb5b4c) (A->C)
+
+A->C: all steps green. First landing with a TEXT_SITE.tsv: the gate here used 1 of 1 lines too. The line of 0x0073FF40 leaves nohome_copies.tsv with this push. The queue is empty.
