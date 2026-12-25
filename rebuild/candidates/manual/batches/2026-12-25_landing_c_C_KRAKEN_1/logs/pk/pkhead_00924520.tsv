@@ -1,0 +1,12 @@
+# leaf ?FinishAction@CCreatureAction_KrakenLowAttackLoop@?A0x7ce05c33@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_KrakenLowAttackLoop@?A0x7ce05c33@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_KrakenLowAttackOutOf@?A0x7ce05c33@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??$GetTC@VCTCKraken@@@CThing@@QAE_NPAPAVCTCKraken@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?KrakenLowAttackLoop_FinishAction_Use@@YAXPAX@Z

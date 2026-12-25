@@ -1,0 +1,27 @@
+00925b70.obj ??_7CCreatureAction_KrakenHighAttackInto@?A0x45c8f72c@@6B@ retail 01290f1c slots 81 OK notes 0
+  0 OK 00925b50 ??_ECCreatureAction_KrakenHighAttackInto@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenHighAttackLoop@?A0x45c8f72c@@6B@ retail 0129107c slots 81 OK notes 0
+  0 OK 00925b70 ??_ECCreatureAction_KrakenHighAttackLoop@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenHighAttackOutOf@?A0x45c8f72c@@6B@ retail 012911dc slots 81 OK notes 0
+  0 OK 00925b90 ??_ECCreatureAction_KrakenHighAttackOutOf@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenLowAttackInto@?A0x45c8f72c@@6B@ retail 01290b0c slots 81 OK notes 0
+  0 OK 00925af0 ??_ECCreatureAction_KrakenLowAttackInto@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenLowAttackLoop@?A0x45c8f72c@@6B@ retail 01290c64 slots 81 OK notes 0
+  0 OK 00925b10 ??_ECCreatureAction_KrakenLowAttackLoop@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenLowAttackOutOf@?A0x45c8f72c@@6B@ retail 01290dbc slots 81 OK notes 0
+  0 OK 00925b30 ??_ECCreatureAction_KrakenLowAttackOutOf@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenLowChargeLoop@?A0x45c8f72c@@6B@ retail 012909c4 slots 81 OK notes 0
+  0 OK 00925ad0 ??_ECCreatureAction_KrakenLowChargeLoop@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenLowPoseInto@?A0x45c8f72c@@6B@ retail 01290854 slots 81 OK notes 0
+  0 OK 00925ab0 ??_ECCreatureAction_KrakenLowPoseInto@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenReturnToWater@?A0x45c8f72c@@6B@ retail 012906f4 slots 81 OK notes 0
+  0 OK 00925a90 ??_ECCreatureAction_KrakenReturnToWater@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenRiseUp@?A0x45c8f72c@@6B@ retail 01290594 slots 81 OK notes 0
+  0 OK 00925a70 ??_ECCreatureAction_KrakenRiseUp@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenRoarInto@?A0x45c8f72c@@6B@ retail 0129133c slots 81 OK notes 0
+  0 OK 00925bb0 ??_ECCreatureAction_KrakenRoarInto@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenRoarLoop@?A0x45c8f72c@@6B@ retail 01291494 slots 81 OK notes 0
+  0 OK 00925bd0 ??_ECCreatureAction_KrakenRoarLoop@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+00925b70.obj ??_7CCreatureAction_KrakenRoarOutOf@?A0x45c8f72c@@6B@ retail 012915ec slots 81 OK notes 0
+  0 OK 00925bf0 ??_ECCreatureAction_KrakenRoarOutOf@?A0x45c8f72c@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

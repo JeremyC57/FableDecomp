@@ -1,0 +1,7 @@
+# leaf ?FinishAction@CCreatureAction_KrakenHighAttackInto@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_KrakenHighAttackLoop@?A0x39167f84@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_KrakenHighAttackOutOf@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Creature@CCombatActionBase@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?IsTargetAlive@CCombatActionBase@@QBE_NXZ

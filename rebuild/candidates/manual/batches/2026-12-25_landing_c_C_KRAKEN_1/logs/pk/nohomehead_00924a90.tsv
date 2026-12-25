@@ -1,0 +1,6 @@
+??1CCreatureAction_KrakenHighAttackLoop@?A0x39167f84@@UAE@XZ
+??1CCreatureAction_KrakenHighAttackOutOf@@UAE@XZ
+?Creature@CCombatActionBase@@QBEAAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?IsTargetAlive@CCombatActionBase@@QBE_NXZ

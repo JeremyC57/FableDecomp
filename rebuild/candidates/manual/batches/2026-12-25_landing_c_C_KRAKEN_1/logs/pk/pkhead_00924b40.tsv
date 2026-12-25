@@ -1,0 +1,4 @@
+# leaf ?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_KrakenRoarLoop@?A0xb2cd0155@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Creature@CCreatureActionBase@@QBEAAVCThingCreatureBase@@XZ

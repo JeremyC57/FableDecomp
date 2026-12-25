@@ -1,0 +1,14 @@
+SELECTION_CHANGE 00925a70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRiseUp@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925a90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925ab0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925ad0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925af0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925bb0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRoarInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925bd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925bf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRoarOutOf@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE summary: 78 rows measured, 65 unchanged, 13 changed, 0 not measured

@@ -1,0 +1,5 @@
+??1CCreatureAction_KrakenLowAttackOutOf@@UAE@XZ
+??1CCreatureAction_KrakenLowChargeLoop@@UAE@XZ
+?Creature@CCombatActionBase@@QBEAAVCThingCreatureBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?IsTargetAlive@CCombatActionBase@@QBE_NXZ

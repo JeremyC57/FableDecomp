@@ -27,14 +27,26 @@ public:
  virtual bool HasFrameUpdate() const;
  void IncrementTentacleStrikeCounter();
  long GetTentacleStrikeCounter() const;
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ CThing * GetPTarget() const { return PTarget.Get(); }
+#else
  CThing * GetPTarget() const;
+#endif
  CThing * GetPCentreMarker() const;
  bool HaveAllTentaclesBeenHit() const;
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ bool IsTriggered() const { return Phase != (CTCKraken::EKrakenBossPhase)0; }
+#else
  bool IsTriggered() const;
+#endif
  long SetLastStrikeTick() const;
  bool HasTargetBeenHitByKraken();
  void RaiseSunkenTentacles();
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ void StartHeadAttackPhase() { SetMode((CTCKraken::EKrakenMode)3); }
+#else
  void StartHeadAttackPhase();
+#endif
 #ifdef FABLE_RETAIL_CTCKRAKEN_SETHEADTRACKING_INLINE
  // NF98 opt-in (round 8, q11262, row 0x00924930 CCreatureAction_KrakenHighAttackLoop::FinishAction): FableWin.pdb 0x02C5B750
  // ?SetHeadTracking@CTCKraken@@QAEX_N@Z is debug only (no Ego_r.pdb copy): inline in release, 0x009249FC stores the bool into
@@ -44,17 +56,36 @@ public:
  void SetHeadTracking(bool p0);
 #endif
  bool HeadReadyToStrike();
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ // Opt-in (account C, 2026-12-25), off by default: FableWin.pdb and Ego_d.pdb have these three members in the debug builds only; Fable.exe has them expanded
+ // in the Kraken actions (0x00923EC0, 0x00924180, 0x00924720).
+ void SetReturnHeadToWater(bool p0) { ReturnHeadToWater = p0; }
+#else
  void SetReturnHeadToWater(bool p0);
+#endif
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ bool ShouldReturnHeadToWater() const { return ReturnHeadToWater; }
+#else
  bool ShouldReturnHeadToWater() const;
+#endif
  void StartLowAttackBeam();
  void StartHighAttackBeam();
  void EndAttackBeam();
  void StartHeadEffects();
  void DoDieEffects();
  void EndHeadEffects();
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ bool DoesHighAttackAfterHit() const { return Phase == (CTCKraken::EKrakenBossPhase)2; }
+ void SetHeadHasBeenHit(bool p0) { HeadHasBeenHit = p0; }
+#else
  bool DoesHighAttackAfterHit() const;
  void SetHeadHasBeenHit(bool p0);
+#endif
+#ifdef FABLE_RETAIL_CTCKRAKEN_PHASE_ACCESSORS_INLINE
+ bool GetHeadHasBeenHit() const { return HeadHasBeenHit; }
+#else
  bool GetHeadHasBeenHit() const;
+#endif
  const CKrakenDef & GetKrakenDef() const {return *PKrakenDef;}
  void AddStrikeExplosion(CThing * p0);
 private:
