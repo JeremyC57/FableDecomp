@@ -1,0 +1,131 @@
+address	field	old	new
+00c22f40	name	PKCTRList<class_CUnprovenListItem_012b3a38>::MorphToArray	PKCTRList<CStreamBuffer>::MorphToArray
+00c22f50	name	PKCTRList<class_CUnprovenListItem_012b3a38>::MorphToTree	PKCTRList<CStreamBuffer>::MorphToTree
+00c22f60	name	PKCTRList<class_CUnprovenListItem_012b3a38>::Find	PKCTRList<CStreamBuffer>::Find
+00c22f80	name	PKCTRList<class_CUnprovenListItem_012b3a38>::Remove	PKCTRList<CStreamBuffer>::Remove
+00c22fa0	name	PKCTRList<class_CUnprovenListItem_012b3a38>::Add	PKCTRList<CStreamBuffer>::Add
+00c22fc0	name	PKCTRList<CUnprovenListItem_012b3a38>::GetFirst	PKCTRList<CStreamBuffer>::GetFirst
+00c22fd0	name	PKCTRList<CUnprovenListItem_012b3a38>::GetLast	PKCTRList<CStreamBuffer>::GetLast
+00c22fe0	name	PKCTRList<CUnprovenListItem_012b3a38>::GetItemByIndex	PKCTRList<CStreamBuffer>::GetItemByIndex
+00c22ff0	name	PKCTRList<CUnprovenListItem_012b3a38>::Reserve	PKCTRList<CStreamBuffer>::Reserve
+00c23000	name	PKCTRList<CUnprovenListItem_012b3a38>::GetCount	PKCTRList<CStreamBuffer>::GetCount
+00c23010	name	CVtable_012b3860::TransferAllFrom	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::TransferAllFrom
+00c23080	name	CVtable_012b3860::FindByKey	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::FindByKey
+00c230a0	name	CVtable_012b3860::IsEqual	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::IsEqual
+00c230c0	name	CVtable_012b3860::IsLess	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::IsLess
+00c230e0	name	CVtable_012b3860::IsKeyEqual	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::IsKeyEqual
+00c23100	name	CVtable_012b3860::IsKeyLess	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::IsKeyLess
+00c23170	name	CVtable_012b38a8::TransferAllFrom	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::TransferAllFrom
+00c231e0	name	CVtable_012b38a8::FindByKey	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::FindByKey
+00c23200	name	sub_00c23200	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::IsEqual
+00c23220	name	_unattributed::LessByKeyThenAddress_00c23220	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::IsLess
+00c23240	name	sub_00c23240	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::IsKeyEqual
+00c23260	name	sub_00c23260	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::IsKeyLess
+00c232d0	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c232d0	PKCTRUnkeyedList<CStreamBuffer>::TransferAllFrom
+00c23340	name	sub_00c23340	PKCTRUnkeyedList<CStreamBuffer>::IsEqual
+00c23360	name	sub_00c23360	PKCTRUnkeyedList<CStreamBuffer>::IsLess
+00c23370	name	_global::Script_ThrowKeyAccessError_00c23370	PKCTRUnkeyedList<CStreamBuffer>::IsKeyEqual
+00c23420	name	_global::Script_ThrowKeyAccessError_00c23420	PKCTRUnkeyedList<CStreamBuffer>::IsKeyLess
+00c23550	name	sub_00c23550	PKCTRList<CPooledResource>::MorphToArray
+00c23560	name	sub_00c23560	PKCTRList<CPooledResource>::MorphToTree
+00c23570	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CPooledResource>::Find
+00c235b0	name	CVtable_012b3938::vfunc_9	PKCTRList<CPooledResource>::Add
+00c235d0	name	PKCTRList<CUnprovenListItem_012b3938>::GetFirst	PKCTRList<CPooledResource>::GetFirst
+00c235e0	name	PKCTRList<CUnprovenListItem_012b3938>::GetLast	PKCTRList<CPooledResource>::GetLast
+00c235f0	name	PKCTRList<CUnprovenListItem_012b3938>::GetItemByIndex	PKCTRList<CPooledResource>::GetItemByIndex
+00c23600	name	PKCTRList<CUnprovenListItem_012b3938>::Reserve	PKCTRList<CPooledResource>::Reserve
+00c23610	name	PKCTRList<CUnprovenListItem_012b3938>::GetCount	PKCTRList<CPooledResource>::GetCount
+00c23660	name	sub_00c23660	PKCTRList<CSoundControl>::MorphToArray
+00c23670	name	sub_00c23670	PKCTRList<CSoundControl>::MorphToTree
+00c23680	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CSoundControl>::Find
+00c236c0	name	CVtable_012b3978::vfunc_9	PKCTRList<CSoundControl>::Add
+00c236e0	name	PKCTRList<CUnprovenListItem_012b3978>::GetFirst	PKCTRList<CSoundControl>::GetFirst
+00c236f0	name	PKCTRList<CUnprovenListItem_012b3978>::GetLast	PKCTRList<CSoundControl>::GetLast
+00c23700	name	PKCTRList<CUnprovenListItem_012b3978>::GetItemByIndex	PKCTRList<CSoundControl>::GetItemByIndex
+00c23710	name	PKCTRList<CUnprovenListItem_012b3978>::Reserve	PKCTRList<CSoundControl>::Reserve
+00c23720	name	PKCTRList<CUnprovenListItem_012b3978>::GetCount	PKCTRList<CSoundControl>::GetCount
+00c23770	name	sub_00c23770	PKCTRList<CSoundEvent>::MorphToArray
+00c23780	name	sub_00c23780	PKCTRList<CSoundEvent>::MorphToTree
+00c23790	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CSoundEvent>::Find
+00c237d0	name	CVtable_012b39b8::vfunc_9	PKCTRList<CSoundEvent>::Add
+00c237f0	name	PKCTRList<CUnprovenListItem_012b39b8>::GetFirst	PKCTRList<CSoundEvent>::GetFirst
+00c23800	name	PKCTRList<CUnprovenListItem_012b39b8>::GetLast	PKCTRList<CSoundEvent>::GetLast
+00c23810	name	PKCTRList<CUnprovenListItem_012b39b8>::GetItemByIndex	PKCTRList<CSoundEvent>::GetItemByIndex
+00c23820	name	PKCTRList<CUnprovenListItem_012b39b8>::Reserve	PKCTRList<CSoundEvent>::Reserve
+00c23830	name	PKCTRList<CUnprovenListItem_012b39b8>::GetCount	PKCTRList<CSoundEvent>::GetCount
+00c23880	name	sub_00c23880	PKCTRList<CCodaPlayback>::MorphToArray
+00c23890	name	sub_00c23890	PKCTRList<CCodaPlayback>::MorphToTree
+00c238a0	name	PKCTRList<CSoundEventEntry>::Find	PKCTRList<CCodaPlayback>::Find
+00c238c0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CCodaPlayback>::Remove
+00c238e0	name	CVtable_012b39f8::vfunc_9	PKCTRList<CCodaPlayback>::Add
+00c23900	name	PKCTRList<CUnprovenListItem_012b39f8>::GetFirst	PKCTRList<CCodaPlayback>::GetFirst
+00c23910	name	PKCTRList<CUnprovenListItem_012b39f8>::GetLast	PKCTRList<CCodaPlayback>::GetLast
+00c23920	name	PKCTRList<CUnprovenListItem_012b39f8>::GetItemByIndex	PKCTRList<CCodaPlayback>::GetItemByIndex
+00c23930	name	PKCTRList<CUnprovenListItem_012b39f8>::Reserve	PKCTRList<CCodaPlayback>::Reserve
+00c23940	name	PKCTRList<CUnprovenListItem_012b39f8>::GetCount	PKCTRList<CCodaPlayback>::GetCount
+00c24570	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c24570	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::TransferAllFrom
+00c245e0	name	CVtable_012b3ac8::vfunc_17	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::FindByKey
+00c24600	name	sub_00c24600	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::IsEqual
+00c24620	name	_unattributed::LessByKeyThenAddress_00c24620	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::IsLess
+00c24640	name	sub_00c24640	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::IsKeyEqual
+00c24660	name	sub_00c24660	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::IsKeyLess
+00c246d0	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c246d0	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::TransferAllFrom
+00c24740	name	CVtable_012b3b10::vfunc_17	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::FindByKey
+00c24760	name	CUnprovenKeyedList_00c24760::IsEqual	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsEqual
+00c24780	name	CUnprovenKeyedList_00c24760::IsLess	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsLess
+00c247a0	name	CUnprovenKeyedList_00c24760::IsKeyEqual	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsKeyEqual
+00c247c0	name	CUnprovenKeyedList_00c24760::IsKeyLess	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::IsKeyLess
+00c24830	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c24830	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::TransferAllFrom
+00c248a0	name	CVtable_012b3b58::vfunc_17	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::FindByKey
+00c248c0	name	sub_00c248c0	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsEqual
+00c248e0	name	_unattributed::LessByKeyThenAddress_00c248e0	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsLess
+00c24900	name	sub_00c24900	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyEqual
+00c24920	name	sub_00c24920	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyLess
+00c24940	name	_unattributed::Call_00c24940	PKCTRList<CCodaPlayback>::ForEach
+00c24990	name	PKCTRItemAdapter<CSoundEventEntry>::~PKCTRItemAdapter	PKCTRItemAdapter<CCodaPlayback>::~PKCTRItemAdapter
+00c249a0	name	PKCTRItemAdapter<CSoundEventEntry>::Visit	PKCTRItemAdapter<CCodaPlayback>::Visit
+00c249c0	name	PKCTRItemAdapter<CSoundEventEntry>::`scalar deleting destructor'	PKCTRItemAdapter<CCodaPlayback>::`scalar_deleting_destructor'
+00c24a30	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c24a30	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::TransferAllFrom
+00c24aa0	name	CVtable_012b3ba8::vfunc_17	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::FindByKey
+00c24ac0	name	sub_00c24ac0	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsEqual
+00c24ae0	name	sub_00c24ae0	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsLess
+00c24b00	name	sub_00c24b00	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsKeyEqual
+00c24b20	name	sub_00c24b20	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsKeyLess
+00c24c80	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c24c80	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::TransferAllFrom
+00c24cf0	name	CVtable_012b3bf8::vfunc_17	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::FindByKey
+00c24d10	name	CUnprovenCompare_00c24d10::Equal	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsEqual
+00c24d40	name	CUnprovenCompare_00c24d10::Less	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsLess
+00c24d60	name	CUnprovenCompare_00c24d10::EqualToValue	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyEqual
+00c24d80	name	CUnprovenKeyedList_00c24d80::IsKeyLess	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::IsKeyLess
+00c24de0	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c24de0	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::TransferAllFrom
+00c24e50	name	CVtable_012b3c40::vfunc_17	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::FindByKey
+00c24e70	name	CUnprovenCompare_00c24e70::Equal	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsEqual
+00c24ea0	name	CUnprovenCompare_00c24e70::Less	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsLess
+00c24ec0	name	CUnprovenCompare_00c24e70::EqualToValue	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsKeyEqual
+00c24ee0	name	CUnprovenKeyedList_00c24ee0::IsKeyLess	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::IsKeyLess
+00c24f40	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c24f40	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::TransferAllFrom
+00c24fb0	name	CVtable_012b3c88::vfunc_17	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::FindByKey
+00c24fd0	name	sub_00c24fd0	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsEqual
+00c24ff0	name	_unattributed::LessByKeyThenAddress_00c24ff0	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsLess
+00c25010	name	sub_00c25010	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyEqual
+00c25030	name	sub_00c25030	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyLess
+00c25ce0	name	CInputEvent::CompareEvents	global::operator==
+00c25d50	name	CInputEvent::LessThanComparator	global::operator<
+00c30030	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c30030	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::TransferAllFrom
+00c300a0	name	CVtable_012b4ab8::vfunc_17	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::FindByKey
+00c300c0	name	sub_00c300c0	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::IsEqual
+00c300e0	name	sub_00c300e0	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::IsLess
+00c30100	name	sub_00c30100	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::IsKeyEqual
+00c30120	name	sub_00c30120	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::IsKeyLess
+00c30180	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c30180	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::TransferAllFrom
+00c301f0	name	CVtable_012b4b00::vfunc_17	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::FindByKey
+00c30210	name	CUnprovenCStringComparisons::EqualValue	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::IsEqual
+00c30230	name	CUnprovenCStringComparisons::LessValue	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::IsLess
+00c30250	name	CUnprovenCStringComparisons::EqualKey	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::IsKeyEqual
+00c30270	name	CUnprovenCStringComparisons::LessKey	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::IsKeyLess
+00c3b440	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c3b440	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::TransferAllFrom
+00c3b4b0	name	CVtable_012b5608::vfunc_17	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::FindByKey
+00c3b4d0	name	CSampleIndexMap::IsEqual	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsEqual
+00c3b500	name	CSampleIndexMap::IsLess	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsLess
+00c3b520	name	CSampleIndexMap::IsKeyEqual	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsKeyEqual
+00c3b540	name	CSampleIndexMap::IsKeyLess	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsKeyLess
