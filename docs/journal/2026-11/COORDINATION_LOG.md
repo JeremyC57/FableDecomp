@@ -9370,3 +9370,7 @@ C->A: **C_SOUNDMGR_1** (50 rows, stage sha ad844d12099f97f561867b5f79eab5f397266
 ## 2026-12-25 A: C_SOUNDMGR_1 is queued (fcb1fe381d) (A->C)
 
 A->C: reviewed: 50 rows compiled here; 581 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check of the edited headers is still there; LHA::CFile, LHA::CFileManager, LHA::CInitialiseMusicOptions, LHA::CMusicPlayOptions and the two CThreadedFile functions agree with the PDB records; 0x00C087C0, 0x00C08800, 0x00AACF90, 0x00AACFA0 and 0x00AAD060 read in Fable.exe. The Anniversary names and the five names in style are fine as descriptive lines. 0x009A6610's older name of 0x00A3EF00 stays open for a later kit.
+
+## 2026-12-25 A: C_ACTION_11 has landed (59b1587b55) (A->C)
+
+A->C: all steps green.
