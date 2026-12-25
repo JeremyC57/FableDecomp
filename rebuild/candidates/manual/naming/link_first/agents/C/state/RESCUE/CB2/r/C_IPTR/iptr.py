@@ -95,6 +95,13 @@ for a in rows:
     if cp: V=[['COPY'],['COPY','@SHOP_POINTER_COPY_LOCAL'],['COPY','COPY_ORIGINAL_CHAIN']]
     if asg: V=[v+w for v in V for w in (['ASSIGN'],['ASSIGN','ASSIGN_DIRECT'],[])]
     if any('T*' not in q['body'] and '(' in q['body'] for q in der.values()): V=V+[v+['FORCEINLINE_CTOR'] for v in V]
+    ool=[]
+    for q in der.values():
+        b=q['body']
+        if re.search(r'operator\s*=\s*\([^)]*\)\s*;',b): ool.append('ASSIGN_OUTOFLINE')
+        if re.search(r'\w*IntelligentPointer\w*(?:<\w+>)?\(const \w*IntelligentPointer[^)]*&[^)]*\)\s*;',b): ool.append('COPY_OUTOFLINE')
+        if re.search(r'(?<!~)\bC\w*IntelligentPointer\w*\((?!const \w*IntelligentPointer)\w[^)]*\)\s*;',b): ool.append('CTOR_OUTOFLINE')
+    if ool: o=sorted(set(ool)); V=[[w for w in v if w.split('_')[0] not in [x.split('_')[0] for x in o]]+o for v in V]+V
     best=None; hd=None; V=[(v,None) for v in V]; k_=0
     while k_<len(V):
         v,hd=V[k_]; k_+=1
@@ -110,6 +117,8 @@ for a in rows:
             er=[l for l in (r.stdout+r.stderr).split('\n') if 'error' in l]
             if not hd and any('C2440' in l or 'C2664' in l or 'C2227' in l or 'C2027' in l for l in er) and headers(z):
                 hd=headers(z); V=[(w,hd) for w,_ in V]; k_=0; continue
+            pn=r'(?m)^[^\n/]*\binline\s+void\s*\*\s*(?:__cdecl\s+)?operator new\([^)]*,[^)]*\)\s*\{[^}]*\}[^\n]*\n'
+            if any('C2084' in l and 'operator new' in l for l in er) and re.search(pn,t): t=re.sub(pn,'',t); k_=0; continue
             best=best or ('COMPILE',v+(['HEADERS'] if hd else []),(er[0] if er else 'timeout')[-170:]); break
         Q=C.sect(ob); eq=[k for k,w in Q.items() if k[1].startswith('.text') and m_(w)==m_(own)]
         if eq:

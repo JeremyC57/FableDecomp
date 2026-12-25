@@ -8,5 +8,5 @@ for a in sys.argv[2:]:
     r=V.cl(['/nologo','/c','/Od','/W3',f'/Fo{o}',str(tp)],e)
     if not o.exists(): print(a,'CC',(r.stdout+r.stderr)[-900:]); continue
     n=L+f'qk/{K}/c/{a}.n.obj'; r=V.run_tool(V.VC/'bin'/'link.exe',['/nologo',f'/out:{x}',n,str(o)],V.toolset_env(e))
-    if not x.exists(): print(a,'LINK',(r.stdout+r.stderr)[-1800:]); continue
+    if not x.exists(): print(a,'LINK',(r.stdout+r.stderr)[-9000:]); continue
     r=subprocess.run(([V.WINE] if V.WINE else [])+[str(x)],capture_output=True,text=True,errors='replace',env=e); print(a,r.returncode,r.stdout.strip())

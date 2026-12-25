@@ -1,4 +1,14 @@
+// NPlayerGui::CStatBase::CStatBase(const CPlayerGuiDef&) -- stat-bar base constructor: stores the GUI def, clears the value/max/fade state, sets the GUI
+//   mode to 1 and constructs the two empty handle/effect vectors.
 // Leaf: ??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064CC11, 84 bytes. No callees. Vtable 0x0125A4E4 (NPlayerGui::CStatBase).
+// Layout: PDB CStatBase (Ego_r 0x50) with retail's 12-byte vectors (retail 0x48): GuiDef +0x4, ValueInitialised +0x8, CurrentValue..OldRecentMaxValue
+//   +0xC..+0x1C (floats), FrameCurrentValueLastMoved +0x20, FrameFullyOpenedOn +0x24, GuiMode +0x28, FadeInTimer +0x2C, PrimitiveHandles +0x30, Effects
+//   +0x3C.
+// Shape: an odd-address /Os constructor (the derived CStatBar constructor 0x0065431D calls it): under #pragma optimize("s", on) every float zero is
+//   `fldz ; fstp` while the integer zeros share ecx; the vectors are member objects with inline constructors zeroing their three words.
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL

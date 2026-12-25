@@ -1,0 +1,174 @@
+diff --git a/rebuild/include/engine/CEngineClothRenderer.h b/rebuild/include/engine/CEngineClothRenderer.h
+index 6d28868..c1df202 100644
+--- a/rebuild/include/engine/CEngineClothRenderer.h
++++ b/rebuild/include/engine/CEngineClothRenderer.h
+@@ -33,7 +33,9 @@ public:
+  bool GetEnable()const{return EnableCloth;}
+ #endif
+     CEngineClothRenderer();
++#ifndef FABLE_RETAIL_CENGINECLOTHRENDERER_IMPLICIT_DTOR   // opt-in (unit 0x00BB5040): both PDBs flag the destructor 0x00BB6730 compiler-generated
+     virtual ~CEngineClothRenderer();
++#endif
+     virtual void FrameStart();
+     CArray<CVertexShader> TriVertexShaders;
+     CArray<CVertexShader> TriVertexShadersDepthBufferShadow;
+diff --git b/rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h b/rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h
+new file mode 100644
+index 0000000..6c9cb0a
+--- /dev/null
++++ b/rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h
+@@ -0,0 +1,28 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATION2DANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINECLOTHSIMULATION2DANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINECLOTHSIMULATION2DANIMATEDMESH_H
++#include "rebuild_abi.h"
++class C3DAnimationBlendState;
++class C3DMesh2;
++class C3DPrimitive2;
++class CEngineSubPrimitiveAnimatedMesh;
++class CMatrix3x4;
++enum ERenderPassType;
++#ifndef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#endif
++#include "engine/CEngineClothSimulationAnimatedMesh.h"
++class C3DMeshInfo;
++class CEngineInternalPrimitiveAnimatedMesh;
++class CEngineClothSimulation2DAnimatedMesh : public CEngineClothSimulationAnimatedMesh {
++public:
++    CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveAnimatedMesh* owner);
++protected:
++    virtual bool CalcAndSetRunState();                                                                                       // slot 8 0x00B80780
++public:
++    virtual void Render(const C3DPrimitive2&, const CEngineSubPrimitiveAnimatedMesh&, const C3DMesh2&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, const CMatrix3x4&, ERenderPassType); // slot 9 0x00B81640
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git b/rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h b/rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h
+new file mode 100644
+index 0000000..f9ded48
+--- /dev/null
++++ b/rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h
+@@ -0,0 +1,29 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINECLOTHSIMULATIONANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINECLOTHSIMULATIONANIMATEDMESH_H
++#include "rebuild_abi.h"
++class C3DAnimationBlendState;
++class C3DMesh2;
++class C3DPrimitive2;
++class CEngineSubPrimitiveAnimatedMesh;
++class CMatrix3x4;
++enum ERenderPassType;
++#ifndef FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#endif
++#include "engine/CEngineClothSimulationMeshBase.h"
++class C3DMeshInfo;
++class CEngineInternalPrimitiveAnimatedMesh;
++class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase {
++public:
++    CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveAnimatedMesh* owner);
++    virtual void RunSimulation();                                                                                            // slot 6 0x00B82100
++protected:
++    virtual bool CalcAndSetRunState();                                                                                       // slot 8 0x00B81230
++public:
++    virtual void Render(const C3DPrimitive2&, const CEngineSubPrimitiveAnimatedMesh&, const C3DMesh2&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, const CMatrix3x4&, ERenderPassType); // slot 9 0x00B814B0
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git b/rebuild/include/engine/CEngineClothSimulationStaticMesh.h b/rebuild/include/engine/CEngineClothSimulationStaticMesh.h
+new file mode 100644
+index 0000000..27067d5
+--- /dev/null
++++ b/rebuild/include/engine/CEngineClothSimulationStaticMesh.h
+@@ -0,0 +1,21 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONSTATICMESH
++#ifndef FABLE_ENGINE_CENGINECLOTHSIMULATIONSTATICMESH_H
++#define FABLE_ENGINE_CENGINECLOTHSIMULATIONSTATICMESH_H
++#include "rebuild_abi.h"
++#ifndef FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#endif
++#include "engine/CEngineClothSimulationMeshBase.h"
++class C3DMeshInfo;
++class CEngineInternalPrimitiveStaticMesh;
++class CEngineClothSimulationStaticMesh : public CEngineClothSimulationMeshBase {
++public:
++    CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveStaticMesh* owner);
++    virtual void RunSimulation();                                                                                            // slot 6 0x00B81F30
++protected:
++    virtual bool CalcAndSetRunState();                                                                                       // slot 8 0x00B81180
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h
+index 2aa2cd7..d8ffe9d 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h
+@@ -24,6 +24,10 @@ class CVertexBufferWin32;
+ #endif
+ class CEnginePrimitiveManagerFlareSprites : public CEnginePrimitiveManagerSprites {
+ public:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS_CTOR
++    // Opt-in (row 0x00BCE070): Ego_r.pdb / FableWin.pdb ??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z. Declaration only.
++    CEnginePrimitiveManagerFlareSprites(CArray<CEngineScene*>& scenes);
++#endif
+     virtual ~CEnginePrimitiveManagerFlareSprites();                                                                          // slot 0 0x00BCE630
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BCDF50
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BCE030
+diff --git a/rebuild/include/engine/CEngineSimulationBase.h b/rebuild/include/engine/CEngineSimulationBase.h
+index f3d62b8..13b6350 100644
+--- a/rebuild/include/engine/CEngineSimulationBase.h
++++ b/rebuild/include/engine/CEngineSimulationBase.h
+@@ -9,6 +9,9 @@
+ #include "engine/CParticleContext.h"
+ class CEngineSimulationBase : public CParticleContext {
+ public:
++#ifdef FABLE_RETAIL_CENGINESIMULATIONBASE_CTOR
++    CEngineSimulationBase();                                             // 0x00B80900 (Ego_r.pdb / FableWin.pdb ??0CEngineSimulationBase@@QAE@XZ)
++#endif
+     enum ERunState { RUNSTATE_RUNNING = 0, RUNSTATE_STOPPED = 1, RUNSTATE_MAX = 2 };   // Ego_d LF_ENUM 0x65CE7 (field list 0x65CE6)
+     virtual long GetMaximumIterations() const;                           // slot 4  0x00B806C0
+     virtual float GetMaximumDistanceError() const;                       // slot 5  0x00B806D0
+diff --git a/rebuild/include/engine/CEngineSimulationManager.h b/rebuild/include/engine/CEngineSimulationManager.h
+index f8970da..558b60e 100644
+--- a/rebuild/include/engine/CEngineSimulationManager.h
++++ b/rebuild/include/engine/CEngineSimulationManager.h
+@@ -44,6 +44,10 @@ private:
+ public:
+     CEngineSimulationManager();                // 0x00B81BC0 ??0CEngineSimulationManager@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
++#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETNEXTSIMSTEPOFFSET
++    // Opt-in (row 0x00B81AD0): a public member in Ego_r.pdb and FableWin.pdb, expanded in retail (0x00B80915..0x00B80922, 0x00B81AE5..0x00B81AF2).
++    unsigned char GetNextSimStepOffset() { return NextSimStepOffset++; }
++#endif
+ #ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
+     // Nested opt-in (egod e03, row 0x00B81820 FrameStart): the own members in Ego_r.pdb order, names and types (struct_layouts_egor.tsv;
+     // the three lists are retail STLport lists, one head-node pointer each; CPerlinNoise kept opaque) and the FrameStart override
+diff --git a/rebuild/include/engine/CParticleContext.h b/rebuild/include/engine/CParticleContext.h
+index b59a2f8..2011c77 100644
+--- a/rebuild/include/engine/CParticleContext.h
++++ b/rebuild/include/engine/CParticleContext.h
+@@ -12,11 +12,14 @@
+ class CMatrix3x4;
+ class CParticleContext : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CPARTICLECONTEXT_CTOR_BODY
++    CParticleContext() { }                                               // 0x00B80660: the constructor that the compiler makes, written out (rule for default constructors, EXTRA_RULES.md)
++#endif
+     virtual C3DVector GetGravityVector() const = 0;                      // slot 1
+     virtual C3DVector GetWindVector() const = 0;                         // slot 2
+     virtual void GetDeltaTransform(CMatrix3x4& transform) const = 0;     // slot 3
+     virtual long GetMaximumIterations() const = 0;                       // slot 4
+     virtual float GetMaximumDistanceError() const = 0;                   // slot 5
+ };
+-FABLE_STATIC_ASSERT(sizeof(CParticleContext) == 4);
++FABLE_STATIC_ASSERT_AT(21, sizeof(CParticleContext) == 4);
+ #endif

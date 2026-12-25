@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp
++++ b/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp
+@@ -7,33 +7,19 @@
+ //   wrapper with __uninitialized_fill_n(__false_type) inlined; its ret-8 sibling 0x00B6B700 is that __uninitialized_fill_n
+ //   (called by _M_insert_overflow 0x00B6C120). The landed name and the manifest carried the Dinkumware `_Uninit_fill_n`.
+ //   The element is CVertexShader {vptr 0x0129B3D0 (RTTI CVertexShader; slot 2 CountReferences 0x009BE210, slot 0 the
+-//   deleting dtor 0x009C1AE0), Data} (engine/CVertexShader.h is a flattened data-only record, so the polymorphic copy needs
+-//   this local virtual view, as the landed CVertexShader ctor 0x00A63020); the copy constructor shares the
++//   deleting dtor 0x009C1AE0), Data}, on engine/CVertexShader.h; the copy constructor shares the
+ //   CVertexShaderData block and bumps its ReferenceCount (+0x10, Ego_r CVertexShaderData).
+ // Shape: STLport 4.6 `return __uninitialized_fill_n(__first, __n, __x, _IS_POD_ITER(__first, _Tp));` with the loop
+ //   `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);` inline (unsigned count: `test edx,edx ; jbe`); VC7.1
+ //   keeps the inner helper out of line unless it is __forceinline (it then emits a 23-byte forwarder).
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_compiler.h"
+ #include <new>
+ 
+-struct CVertexShaderData {
+-    void* __vftable;                              // +0
+-    void* VertexDeclaration;                      // +4
+-    void* VertexShader;                           // +8
+-    const void* FormatDecl;                       // +0xc
+-    unsigned long ReferenceCount;                 // +0x10
+-};
+-
+-class CVertexShader { public:                            // vtable 0x0129B3D0
+-    virtual void v00();
+-    CVertexShaderData* Data;                      // +4
+-    CVertexShader(const CVertexShader& other) : Data(other.Data)
+-    {
+-        if (Data)
+-            ++Data->ReferenceCount;
+-    }
+-};
+-
++#include "engine/CVertexShader.h"
+ struct __false_type { __false_type() {} };
+ 
+ namespace std {

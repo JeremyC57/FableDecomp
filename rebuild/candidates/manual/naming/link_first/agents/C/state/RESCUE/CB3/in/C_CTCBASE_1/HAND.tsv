@@ -1,4 +1,0 @@
-owner	old	new	target
-004e160c	??1CThingPointerVector@@QAE@XZ	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004406d0
-00731bf0	?CTCSpotLight_FrameUpdate@@YIXPAVCTCSpotLight@@@Z	?FrameUpdate@CTCSpotLight@@UAEXXZ	00731bf0
-00731bf0	?GetPLocalSeed@CTCBase@@QAEPAKXZ	?GetPLocalSeed@CTCBase@@IBEPAKXZ	00686db0

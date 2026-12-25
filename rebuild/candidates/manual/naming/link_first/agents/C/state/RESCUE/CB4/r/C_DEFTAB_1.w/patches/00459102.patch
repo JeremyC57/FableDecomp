@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/45/CThingObjectDef_CThingObjectDef_00459102.cpp
 +++ b/rebuild/src/compiled/00/45/CThingObjectDef_CThingObjectDef_00459102.cpp
-@@ -1,94 +1,28 @@
+@@ -1,94 +1,29 @@
  // CThingObjectDef::CThingObjectDef() -- default constructor of a def whose only constructed member is its CEngineGraphic: the CThingBaseDef base out of line, this class's vtable, then Graphic zeroed (bank index, animation step, render size, additive-alpha flag, type)
  // Leaf: ??0CThingObjectDef@@QAE@XZ
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
@@ -93,6 +93,7 @@
 +#define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
 +#define FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
 +#define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
++#define FABLE_RETAIL_CTHINGOBJECTDEF_IMPLICIT_DTOR
 +#include "fable_string.h"
 +#include "engine/CThingObjectDef.h"
 +#pragma optimize("s", on)

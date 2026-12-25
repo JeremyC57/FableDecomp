@@ -1,1 +1,0 @@
-GO C_ACTION_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3

@@ -1,0 +1,201 @@
+===== 0041a8d0
+
+===== 0041ab40
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+weak The catalog label `CSprite::~CSprite` and the landed 0x0055C510 binding `??1CSprite@@QAE@XZ` drop the namespace.
+weak Callees: ~CBaseClass 0x0099A2E0 (the handle's base, out of line), operator delete 0x00BFE9BC (the counted pointer's info block), NUISystem::CChangingStateComponent::~CChangingStateComponent 0x0052CCF0 (tail jump); virtual calls: the primitive's NotifyReleased 
+DROP Layout: Ego_r.pdb CSprite: Handle (CEnginePrimitiveHandle) +0x15C, Angle +0x164, Width +0x168, Height +0x16C, NoRenderNextFrame +0x170, Sprite2DFlag +0x174, GraphicIndex +0x178, PTexture (CCountedPointer<CTexture>) +0x17C/+0x180 -- the same offsets as the generated engine/CSprite.h, which is flattened (global `struct CSprite`, v
+DROP Shape: the landed NUISystem::CText::~CText 0x0054F6E0 model: the user body is `Handle.Clear();` (null-safe GetReferenceCount() == 1 test, NotifyReleased(*this), `Data.Reset(0)` = release plus the unconditional null store); the implicit member dtors follow in reverse order: ~CCountedPointer<CTexture> (ReleaseData, then Data = 0, 
+===== 0041b800
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+===== 0041b870
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+DROP Identity (proven): stores CSprite's three vtables 0x0122F5D4 / 0x0122F5AC / 0x0122F5A4 (RTTI NUISystem::CSprite) after calling CChangingStateComponent's copy constructor 0x0052CCA0 (it stores the CChangingStateComponent vtables 0x01245DE4 / 0x01245DBC); Ego_r.pdb / FableWin.pdb hold exactly two CSprite constructors, (long) = 0x0
+DROP Layout: retail CChangingStateComponent is 0x15C bytes (RTTI bases CUIInterface @0, CObserver @4, CActionParam @0x18); CSprite members at Ego_r.pdb offset - 0x30 (STLport containers in the bases): Handle +0x15C, Angle +0x164, Width +0x168, Height +0x16C, NoRenderNextFrame +0x170, Sprite2DFlag +0x174, GraphicIndex +0x178, PTexture
+===== 0052cc50
+weak NUISystem::CChangingStateComponent::CChangingStateComponent(long owner) -- CComponent(owner), the three vtables of this class (primary, +4, +0x18), then the state list at +0x13c: one self-linked sentinel node
+weak Vtables 0x01245DE4 / 0x01245DBC / 0x01245DB4 (rtti-vtables.tsv: NUISystem::CChangingStateComponent): the class overrides virtuals of its primary base and of the two interface bases at +4 and +0x18, so its constructor stores three vtables right after the base c
+DROP The bases' sizes are not in the PDB; the base is modelled as an opaque block up to the first own member
+===== 0052cca0
+DROP Identity: the body stores NUISystem::CChangingStateComponent's own vtables (RTTI 0x01245DE4 +0, 0x01245DBC +4, 0x01245DB4 +0x18) after calling CComponent's copy constructor ??0CComponent@NUISystem@@QAE@ABV01@@Z (landed 0x00533720) with the argument, so it is Ego_r.pdb ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z. 21 caller
+DROP The landed 0x00533720 calls this row "the CDraggableInto copy-style constructor"; the stored vtables say otherwise.
+weak Callees: CComponent::CComponent(const CComponent&) 0x00533720; malloc 0x00BFEA0E (the STLport list header node, 0x0C).
+DROP No engine header for the class.
+weak Shape: STLport 4.6 `_List_base()`: `_M_node(0)` (the `mov [esi+13Ch],0` dead store before the call), then a LOCAL node self-linked before it is stored (as landed 0x00533720).
+===== 0052ccf0
+weak Identity (proven): it stores the three CChangingStateComponent vtables 0x01245DE4 (+0x00), 0x01245DBC (+0x04), 0x01245DB4 (+0x18) (RTTI .?AVCChangingStateComponent@NUISystem@@ over CComponent : CUIInterface, CObserver +4, CActionParam +0x18); the class's own ?
+DROP No engine header exists for these NUISystem classes.
+===== 0052d770
+DROP Naming wave 30 (family stl): StatesToDo is the one-word STLport std::list<EChangingStateComponentState> (Ego_r.pdb; the landed own row 0x0052CCF0 model): its out-of-line destructor 0x0052D5C0 is ??1?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@... (was the invented ??1CStateList@NUISystem@@QAE@XZ
+DROP Local model: the three CComponent bases are descriptive.
+DROP Shape: a user-declared inline virtual destructor (it stores all three vtables, unlike a generated one), the member destroyed before the out-of-line base destructor; `new` with an inline constructor pulls the vtable and the `??_G` into the TU.
+===== 0052d9e0
+weak Body: vptr; STLport set<EEvent> EventsToObserve: _Rb_tree_base header = 0, then header = malloc(0x14) (0x00BFEA0E), node count 0, _M_empty_initialize (colour red, root 0, leftmost = rightmost = header); PreventObservation = false.
+DROP Layout: retail STLport set is 12 bytes (header +4, count +8, compare +0xc), so PreventObservation is at +0x10; engine/CObserver.h carries the Ego_r.pdb 16-byte set and +0x14, so the class is modelled locally.
+===== 0053e950
+DROP Header: engine/NUISystem_CScrollingViewport.h (new, PDB layout with the retail offsets: CViewport 0x174, this 0x19C).
+weak PRIORITY def8 (DEF18, 0x013B8AAC campaign run 2): the listening viewport is the Ego_d protected static ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set; FableWin.pdb accessors Get/SetPViewportListeningToMouse) through engine/NUISy
+===== 0053f120
+weak NUISystem::CScrollingViewport::CScrollingViewport(long def) -- the CViewport base (0x0054EA00 with the def), the three vtables of this class (0x012468D4 at +0, 0x012468AC at +4, 0x012468A4 at +0x18: the primary and two secondary bases), the dwords +0x188 / +0x
+===== 0053fe50
+DROP Layout: Ego_r.pdb CEditBox members sit 0x40 lower in retail (Text +0x164 for the PDB's +0x1a4; CursorPos +0x168, DisallowSpaceAsFirstChar +0x17b, DeleteAllOnKeyPress +0x17c, MaxLength +0x180, AllowedCharacters +0x184, ForbiddenCharacters +0x188) -- modelled locally.
+===== 00540120
+DROP NUISystem::CEditBox::ProcessEvent(EEventType event) -- while the edit box is active, a character event types the manager's last key into it (AddCharacter) and a key event passes it to KeyPressed
+===== 005401b0
+DROP No generated namespace CEditBox/CIME headers
+===== 005402c0
+weak Shape: the VC6 vector {first, last} at +0xb0 holds 8-byte entries whose first word is the component; the count is `(last - first) / 8` re-derived from the members every iteration (`sar eax,3`), the empty test is `test eax,0FFFFFFF8h` on the raw byte difference
+DROP No PDB layout for CEditBox; member names are descriptive.
+===== 005408f0
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+weak Callees: NUISystem::CManager::GetInstance 0x0041E5F2 (static __fastcall, Ego_r.pdb `?GetInstance@CManager@NUISystem@@SIPAV12@XZ`, landed), CObservable::RemoveObserver (virtual slot 5, +0x14: the CObservable virtuals in Ego_r declaration order SetEvent, SetOwne
+DROP Layout: Ego_r.pdb CEditBox (0x1CC): ActionsOnEnter +0x18C, ActionsOnEscape +0x198 (Dinkumware lists), Text +0x1A4, ..., MaxLength +0x1C0, AllowedCharacters +0x1C4, ForbiddenCharacters +0x1C8
+weak Shape: user body `CManager::GetInstance()->RemoveObserver(this);` (the CObserver subobject, this+4, computed before the vtable stores); the members are destroyed in reverse order: the strings out of line, each list through the inline STLport ~_List_base (out-o
+===== 00544c10
+weak Shape: the three vtable stores, the observer base (+4) handed to RemoveObserver, then `CCountedPointer<CAction> action(new CAction)` with every constructor inline (`__forceinline`: CAction, its two list heads built in a local node, the count block; the block r
+===== 00548350
+DROP Name fix (NF380): the base at 0x0052CCA0 is NUISystem::CChangingStateComponent (retail RTTI base list (ghidra_out/rtti_bases.tsv) and the FableWin (debug) caller agree; was CDraggableInto, which retail RTTI puts under CHoverable).
+weak Vtables 0x0124881C / 0x012487F4 / 0x012487EC (CMovie at +0, +4, +0x18), CEnginePrimitiveHandle 0x0122F598; the engine reference is kept in the class static PEngine 0x013B8AB8 (as FreeTextures 0x00547B90).
+weak Shape: three vtable stores, then the members in declaration order: the Playing flag, the handle (out-of-line CBaseClass ctor, its own vtable and the null Data), the string and playback ctors, the AttempToPlay flag; the body only re-reads the def (the user copy
+===== 005483c0
+weak NUISystem::CMovie::~CMovie() -- movie component dtor: clear the primitive handle, let the parent viewport drop its handle, and if this is the playing movie stop it, free the movie texture and delete the shared video system; then the member and base destructors
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+weak Callees: CVideoSys::Close 0x00A3B380 and ~CVideoSys 0x00A3BC20 (Ego_r.pdb `?Close@CVideoSys@@QAEXXZ` / `??1CVideoSys@@QAE@XZ`, bound so), operator delete 0x00BFE9BC, ~CWideString 0x0099B510 (Movie), ~CBaseClass 0x0099A2E0 (the handle's base), NUISystem::CChang
+weak Data: the class statics keep their bound spellings (no PDB data symbols): PlayingMovie 0x013B8AB4, PEngine 0x013B8AB8 (as the landed FreeTextures 0x00547B90), MovieTexture 0x013B8AC0; the video system pointer g_pVideoSys 0x013B8ABC.
+DROP CComponent::PParentViewport is Ego_r +0xF4, retail +0xDC (the STLport set/map/vector/list members of CObserver/CComponent are 4-8 bytes shorter). engine/CMovie.h is a flattened global struct, not the polymorphic NUISystem::CMovie (header debt), so the class is modelled here.
+===== 0054a5d0
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8)
+DROP Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+DROP Callees: CSprite::Initialise @ 0x0041A8D0 (base call), CCountedPointer<CComponent>::CCountedPointer(CComponent*) @ 0x00429C15, operator delete (MSVCR71 import thunk 0x00BFE9BC); component virtual slots 43 Initialise (+0xAC), 51 (+0xCC, re-parent, descriptive SetParent), 52 (+0xD0, descriptive GetParent) and 59 AddChild(const CCo
+===== 0054c3a0
+weak Shape: the base constructor, then the class's three vptrs (primary +0, CObserver +4, CActionParam +0x18); the class adds no members.
+weak Layout: retail RTTI bases CUIInterface @0, CObserver @4 (vptr, the 12-byte STLport EventsToObserve set, PreventObservation: engine/CObserver.h's 0x14 bytes), CActionParam @0x18 (vptr, ActionParamType)
+DROP Local polymorphic partial views (the engine headers for this chain are flattened data-only structs); the component bodies past the bases are not modelled.
+===== 0054c420
+
+===== 0054da70
+DROP Shape (family M125, representative 0x005465D0): the compiler-generated virtual `??_G` with CFrontEndList's empty inline destructor (the three vptr stores, then the base destructor); MakeOne's `new` emits the vtable and with it this function (not part of the retail body).
+DROP Header debt: the NUISystem control hierarchy is modelled by its three polymorphic bases and the base class's retail size.
+===== 0054ea00
+weak Callees: NUISystem::CChangingStateComponent::CChangingStateComponent(long) @ 0x0052CC50 (the landed CParticleEffect constructor's base), CBaseClass::CBaseClass @ 0x0099A2D0 (the handle's base), the body call @ 0x0054E5D0 (manifest "CParticleEffect::GetDataFrom
+DROP Vtables 0x01249A5C / 0x01249A38 / 0x01249A30 = NUISystem::CViewport (primary + the interface bases at +4 and +0x18, as the landed 0x00544010 model), 0x0122F598 = CEnginePrimitiveHandle (rtti-vtables.tsv).
+===== 0054ea60
+DROP Identity (proven): stores CViewport's three vtables 0x01249A5C / 0x01249A38 / 0x01249A30 (RTTI NUISystem::CViewport) after calling CChangingStateComponent's copy constructor 0x0052CCA0; Ego_r.pdb holds exactly two CViewport constructors, (long) = 0x0054EA00 (landed; same body over CChangingStateComponent(long) 0x0052CC50) and th
+DROP No engine header for CViewport (local polymorphic partial view as the landed CSprite rows).
+===== 00550190
+weak NUISystem::CMesh::CMesh(long def) -- the CChangingStateComponent base (0x0052CC50 with the def), the three vtables of this class (0x01249F9C at +0, 0x01249F74 at +4, 0x01249F6C at +0x18), the CBase-derived record at +0x164 constructed (CBaseClass @ 0x0099A2D0,
+weak Callees: CChangingStateComponent::CChangingStateComponent @ 0x0052CC50, CBaseClass::CBaseClass @ 0x0099A2D0, 0x005500B0 (labelled CScrollingViewport::GetDataFromDef)
+===== 00550230
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+DROP Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+weak Callees: ~CBaseClass 0x0099A2E0 (the handle's base, out of line), NUISystem::CChangingStateComponent::~CChangingStateComponent 0x0052CCF0 (tail jump); virtual calls: the primitive's NotifyReleased (slot 3) and CIVCountedPointeeBase::Delete (slot 1).
+DROP No engine header exists for NUISystem::CMesh (header debt), so the polymorphic class is modelled here.
+DROP Shape: the landed NUISystem::CSprite::~CSprite 0x0041AB40 model: the user body is `Handle.Clear();` (null-safe GetReferenceCount() == 1 test, NotifyReleased(*this), `Data.Reset(0)`), then the inline ~CEnginePrimitiveHandle (handle vtable 0x0122F598, Clear() again, the CIVCountedPointer destructor, ~CBaseClass) and the out-of-lin
+===== 005540f0
+
+===== 005541e0
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+weak Callees: free 0x00BFEA14 (list nodes, tree header), std::_Rb_tree<unsigned long, pair<const unsigned long, unsigned long>, ...> ::_M_erase 0x0042FE07 (private; the out-of-line clear 0x00430046 of the same map type calls it too), NUISystem::CSprite::~CSprite 0x
+weak Layout: engine/CMorphingSprite.h (retail STLport sizes): RenderCount +0x184, Handles (list<CEnginePrimitiveHandle*>) +0x188, GraphicIndices (map<unsigned long, unsigned long>) +0x18C, SpriteGraphicIndex +0x198
+DROP The header is a flattened global struct (vptr as data, no NUISystem namespace, no CSprite base), so the polymorphic class is modelled here (header debt).
+weak Shape: user body `for (it = Handles.begin(); it != Handles.end(); ++it) delete *it; Handles.clear();` (end() re-read each pass; the STLport clear inlined); then the implicit member dtors: the map's ~_Rb_tree (clear: `_M_erase(root)` out of line and the header 
+===== 005545d0
+weak Callees: CSprite::CSprite(long) @ 0x0041B800, malloc @ 0x00BFEA0E (list node 0x0c, tree header 0x18; one `add esp,8`),
+DROP Layout: engine/CMorphingSprite.h (Ego_r.pdb, 0x1d8) has RenderCount +0x1b4, Handles +0x1b8, GraphicIndices +0x1c4; retail CSprite is 0x30 bytes smaller and the STLport list is one word, so `this` is modelled locally: RenderCount +0x184, Handles +0x188 (node pointer), GraphicIndices +0x18c (header, node count, compare).
+DROP Shape: the CSprite model of the landed NUISystem::CMouseCursor ctor (0x0055C650); the list ctor builds its sentinel through a local, the tree ctor re-reads the header member for each store.
+===== 00556350
+DROP The base has three vptrs (+0, +4, +0x18): a primary polymorphic base plus two secondary ones (wave 24o rule).
+===== 00557360
+DROP Layout: three polymorphic bases (vptrs at +0x00, +0x04 and +0x18: the destructor stores CRedefinerList's three vtables 0x0124A994 / 0x0124A970 / 0x0124A968 first); the active-list global is 0x013B8AC4.
+===== 00558bc0
+DROP Unreferenced in retail; both PDB name sets hold ??0CNavButton@NUISystem@@QAE@ABV01@@Z.
+weak Shape: the base constructor, then the class's three vptrs (primary +0, CObserver +4, CActionParam +0x18); the class adds no members.
+weak Layout: retail RTTI bases CUIInterface @0, CObserver @4 (vptr, the 12-byte STLport EventsToObserve set, PreventObservation: engine/CObserver.h's 0x14 bytes), CActionParam @0x18 (vptr, ActionParamType)
+DROP Local polymorphic partial views (the engine headers for this chain are flattened data-only structs); the component bodies past the bases are not modelled.
+===== 00558d30
+DROP Shape (family M125, representative 0x005465D0): the compiler-generated virtual `??_G` with CNavButton's empty inline destructor (the three vptr stores, then the base destructor); MakeOne's `new` emits the vtable and with it this function (not part of the retail body).
+DROP Header debt: the NUISystem control hierarchy is modelled by its three polymorphic bases and the base class's retail size.
+===== 0055aef0
+DROP Retail NUISystem component model (Ego_r.pdb minus 0x30: the retail CHoverable is 0x16c bytes, the PDB's 0x19c; engine/CHoverable.h and engine/CObserver.h therefore disagree with the bytes, hence the `_Retail` names)
+===== 0055b460
+DROP Retail NUISystem component model (Ego_r.pdb minus 0x30: the retail CHoverable is 0x16c bytes, the PDB's 0x19c; engine/CHoverable.h and engine/CObserver.h therefore disagree with the bytes, hence the local models (retail names in NUISystem, the bytes' sizes)
+===== 0055b4c0
+DROP Identity (proven): stores CClickable's three vtables 0x0124BD2C / 0x0124BD08 / 0x0124BD00 (RTTI NUISystem::CClickable, direct base CHoverable) after CHoverable's copy constructor 0x0055BA80; Ego_r.pdb holds exactly two CClickable constructors, (long) = 0x0055B460 (landed, over CHoverable(long) 0x0055BA20) and this one; the CDrag
+DROP Callees: CHoverable(const CHoverable&) 0x0055BA80, CClickable::GetDataFromDef() 0x0055B040 (Ego_r.pdb ?GetDataFromDef@CClickable@NUISystem@@QAEXXZ: called only by the two constructors, reads the def through virtual slot 0x1B0 and copies its input delay into InputDelay +0x18C; reloc_bindings' InitialiseInputDelay@CClickable_Retai
+===== 0055b760
+DROP Header debt: engine/CHoverable.h / CObserver.h are flattened (vptr words + pads); the NUISystem chain is a local polymorphic model with the RTTI base order (only the subobject offsets +4 / +0x18 and the CClickable members matter here).
+===== 0055ba20
+
+===== 0055ba80
+DROP Layout: retail CChangingStateComponent is 0x15C bytes; CHoverable members at Ego_r.pdb offset - 0x30: StateBeforeHovered +0x15C, WasHovered +0x160, PActionsOnHovered +0x164, PActionsOnUnhovered +0x168 (size 0x16C). engine/CHoverable.h is a flattened all-padding header (no vptrs, no names): local polymorphic partial view.
+===== 0055bc30
+DROP Layout: the three-base CChangingStateComponent model of the landed 0x00547AB0 (root vptr +0, observer interface +4, second interface +0x18); engine/CHoverable.h is the flattened PDB blob (0x19c bytes, every member a pad up to StateBeforeHovered), so the polymorphic bases are modelled locally.
+weak Shape: `remove` written as an inline find then `if (it != end) erase(it)` (the redundant `cmp eax,ecx` after the hit); the scan for a remaining type-0x23/0x29 hoverable is a bool in bl re-reading the list sentinel each pass (the virtual calls may change it); t
+===== 0055c560
+
+===== 005953e2
+
+===== 0059a238
+DROP A same-TU noinline map::operator[] stand-in lets every screen-key temporary share the dead parameter word [ebp+8] (declared-only, each key gets its own slot: frame 0x74)
+weak CWideString::operator== is the forced-inline PData test + Compare_Unsigned16Array (0x0040F0A0, bool); the game component of 0x0F is a local; the 0xD7 parameter is a CActionParamString* (its &Value is a spilled CSE, as retail).
+DROP Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+DROP NF83 (round 7, q11038 binder): the local CTBaseSingleton<T> model (static PInstance) replaced by engine/CTBaseSingleton.h (ISALLOCATED + GET_DECL, the NF76 0x00599E3F set): the installer test reads the private static PClass (0x013CA818) through the inline IsAllocated()
+DROP Side effect: engine/CCountedPointer.h is now included at global scope first, so the later include inside namespace NUISystem is a no-op and the own leaf spells the global ?$CCountedPointer@VCAction@NUISystem@@@@ (NF81's "second fault" gone)
+DROP Still open (q11014 / q11037): the virtual non-const PDB leaf (needs the CObserver base, engine/CFrontEndManager.h) and the CScreenStack::top stand-in of deque::back 0x0059B039 (needs the local std models replaced by stlport).
+===== 0059b5c2
+
+===== 0064a4e9
+DROP Layout: as the landed AddTimer / CQuestInfoElementBar (0x0064A450) models: retail CQuestInfoElement is 0x1c bytes (vptr, ID, ScriptID, Scale, a 12-byte STLport vector); Ego_r.pdb CQuestInfoElementTimer TimerIndex +0x20 / Graphic +0x24 sit 4 bytes lower in retail (+0x1c / +0x20); CTimer is one long (TimerIndex).
+===== 0064a515
+DROP Layout (PDB, retail 4 lower after the base's 12-byte handle vector, as in the landed CDrawQuestInfo models): base CQuestInfoElement {ID +4, ScriptID +8, Scale +0xc, PrimitiveHandles +0x10}; Type +0x1c, Percentage +0x20, Colour +0x24, FadeColour +0x28, Updatable +0x2c, Graphic +0x30, ExtraElements (vector<long>) +0x34.
+DROP Shape: a size-optimised TU (unaligned entry, `pop ecx`); the loop compares an unsigned index against `(last - first) >> 2` re-read after every call; the retail vector destructor frees the block when non-null (no clearing stores); the base destructor is inline and its only work is the member vector's destructor -- retail stores n
+===== 0064cc11
+weak Layout: PDB CStatBase (Ego_r 0x50) with retail's 12-byte VC6 vectors (retail 0x48): GuiDef +0x4, ValueInitialised +0x8, CurrentValue..OldRecentMaxValue +0xC..+0x1C (floats), FrameCurrentValueLastMoved +0x20, FrameFullyOpenedOn +0x24, GuiMode +0x28, FadeInTimer
+===== 0064e1be
+DROP Local classes -- Review at landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+===== 0064e2a6
+DROP Local classes -- Review at landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+===== 0064e8dc
+DROP Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds 0x00443F90 as ?resize@?$vector@VCEnginePrimit
+===== 0064e906
+DROP Local classes -- Review at landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+===== 0064e92c
+DROP Local classes -- Review at landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+===== 0064e952
+DROP Local classes -- Review at landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+===== 0064ed06
+DROP NF56 (round 7, queue q10427): the handle vector is STLport 4.6.2 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; engine/CEnginePrimitiveHandle.h), so the call binds 0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@
+DROP Was the local stand-in CRetailHandleVector
+DROP Other local models are pre-existing.
+===== 00651904
+DROP Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds 0x00443F90 as ?resize@?$vector@VCEnginePrimit
+===== 00651a7e
+
+===== 006542f7
+DROP Local classes -- Review at landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+===== 0065431d
+DROP Layout: Ego_r.pdb CStatBar (0x78) over CStatBase (0x50, retail 0x48: PrimitiveHandles +0x30, Effects +0x3C, the landed 0x0064CC11 model): GraphicFrame +0x48, OldGraphicFrame +0x4C, GraphicIndex +0x50, BorderGraphicIndex +0x54, EffectIndex +0x58, OldEffectIndex +0x5C, FontBank +0x60, ChangeTexts +0x64 (4-byte STLport list)
+DROP Retail keeps `def` in edx across the CStatBase call (caller-saved): that needs the landed CStatBase constructor body as a same-TU noinline stand-in (GOTCHAS: same-TU callee register knowledge).
+DROP Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds 0x00443F90 as ?resize@?$vector@VCEnginePrimit
+===== 00654392
+weak PDB CCrimeStatBar (128 bytes) puts NormalisedTimeLeft at +0x7c; retail stores it at +0x6c (the base is 0x10 bytes smaller in the shipped build), so the layout is local.
+===== 006543af
+
+===== 006543ff
+
+===== 00656795
+
+===== 00656c3c
+
+===== 00656c77
+
+===== 00656caa
+weak Under "s" VC7.1 passes the float literal 2.0f as `fld [pool] ; push ecx ; fstp [esp]` and stores 0.0f as `fldz ; fstp` (the speed build folds both into `push 40000000h` and the shared zero register; /Op does not change that).
+===== 006579b0
+DROP No PDB layout for the PC subclass; the member is named descriptively.
+===== 00658020
+weak Naming wave 31 (family dgp): GetPlayer is the non-const NPlayerGui::CDrawBase member ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0x00643D7C (Ego_r.pdb / FableWin.pdb; returns CPlayer&) on a CDrawBase base; was the invented ?GetPlayer@CDrawAbilityButtons
+DROP Modelled locally.
+weak Shape: one nested-if body (the early exits after the vector share retail's free tail); the def pointer's operator= and dtor are __forceinline, the dtor releases through `if (--count == 0) Destroy()` and nulls; the definition manager is read into a named local 
+===== 00658240
+DROP Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds 0x00443F90 as ?resize@?$vector@VCEnginePrimit

@@ -1,0 +1,4 @@
+address	field	old	new
+0053fe50	Module	CEditBox	NUISystem::CEditBox
+00542330	Module	CIconText	NUISystem::CIconText
+0055aef0	Module	CClickable	NUISystem::CClickable

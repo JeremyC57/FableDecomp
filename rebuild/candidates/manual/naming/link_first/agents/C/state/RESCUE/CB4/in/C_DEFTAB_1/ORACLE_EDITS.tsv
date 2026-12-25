@@ -17,4 +17,5 @@ address	field	old	new
 0045951b	name	CThingPhysicalSwitchDef::`scalar_deleting_destructor'	CThingPhysicalSwitchDef::`scalar deleting destructor'
 00459550	name	CThingGroupDef::`scalar_deleting_destructor'	CThingGroupDef::`scalar deleting destructor'
 0047200d	name	COpinionDeedReactionDef::`scalar_deleting_destructor'	COpinionDeedReactionDef::`scalar deleting destructor'
+00472033	name	_global::TailJmp_OnReadFinished_00472033	std::vector<EOpinionAttitudeType>::~vector<EOpinionAttitudeType>
 006710e0	name	CThingCreatureDef::`scalar_deleting_destructor'	CThingCreatureDef::`scalar deleting destructor'

@@ -1,0 +1,407 @@
+00c08d20 GATE2 BAD
+    ??_7IDataStream@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b4e00
+00c09380 GATE2 OK
+00c094a0 GATE2 BAD
+    00c094a0.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+      0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+      RETAIL_LONGER next dword 00c09110 is a manifest function start
+    ??_7CSoundSystemBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c09b40 GATE2 BAD
+    00c09b40.obj ??_7CStreamSoundBankVisitor@@6B@ retail 012b1aa8 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECStreamSoundBankVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c09b40 is a manifest function start
+00c0a100 GATE2 BAD
+    00c0a100.obj ??_7PKCTRVisitor@@6B@ retail 012b1c90 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_EPKCTRVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c0a100 is a manifest function start
+00c0a160 GATE2 OK
+00c0a660 GATE2 OK
+00c0a9a0 GATE2 BAD
+    00c0a9a0.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+      0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+      RETAIL_LONGER next dword 00c0af90 is a manifest function start
+00c0b200 GATE2 BAD
+    00c0b200.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+      0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+      RETAIL_LONGER next dword 00c0af90 is a manifest function start
+00c0ea70 GATE2 OK
+00c0ece0 GATE2 OK
+00c0edf0 GATE2 OK
+00c0f010 GATE2 BAD
+    ??_7CAnyDriverVisitor@?A0x537dab3b@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c11d00 GATE2 BAD
+    00c11d00.obj ??_7CSoundEventManager@@6B@ retail 012b2748 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c10b00 is a manifest function start
+00c13470 GATE2 BAD
+    00c13470.obj ??_7CSoundEventManager@@6B@ retail 012b2748 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c10b00 is a manifest function start
+00c147b0 GATE2 OK
+00c14d80 GATE2 OK
+00c14e40 GATE2 OK
+00c14f90 GATE2 OK
+00c15130 GATE2 OK
+00c154f0 GATE2 OK
+00c15900 GATE2 OK
+00c15950 GATE2 OK
+00c159a0 GATE2 OK
+00c16050 GATE2 BAD
+    ??_7CMeshBase_00c16050@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    00c16050.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 1 BAD notes 0
+      0 BAD 00c162c0 ?v00@CMeshBase_00c16050@@UAEXXZ want ??_GCSoundPlayer@@UAEPAXI@Z;?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c161a0 is a manifest function start
+00c16130 GATE2 BAD
+    00c16130.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00bfea08 is a manifest function start
+    00c16130.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c161a0 is a manifest function start
+00c166f0 GATE2 BAD
+    00c166f0.obj ??_7CDefaultAllocator@@6B@ retail 012b2ab8 slots 1 BAD notes 0
+      0 BAD 00c16730 ?v00@CDefaultAllocator@@UAEXXZ want ??_GCDefaultAllocator@@UAEPAXI@Z;?ScalarDeletingDestructor_00c16730@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c16700 is a manifest function start
+00c19d90 GATE2 OK
+00c19e40 GATE2 BAD
+    00c19e40.obj ??_7PKCEventTriggers@@6B@ retail 012b2f98 slots 1 BAD notes 0
+      0 BAD 00c19970 ?v00@PKCEventTriggers@@UAEXXZ want ?GetHashCode@PKCEventTriggers@@UAEIPBD@Z;?Hash@CVtable_012b2f98@@UAEKPBD@Z
+      RETAIL_LONGER next dword 00c19ad0 is a manifest function start
+00c1a230 GATE2 BAD
+    00c1a230.obj ??_7PKCDefaultFileManager@@6B@ retail 012b30e4 slots 1 BAD notes 0
+      0 BAD 00c1abb0 ??_EPKCDefaultFileManager@@UAEPAXI@Z want ?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCDefaultAudioFile@@PAX@Z
+      RETAIL_LONGER next dword 00c1b6b0 is a manifest function start
+    00c1a230.obj ??_7PKCFileManager@@6B@ retail 012b2fb8 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_EPKCFileManager@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c19f70 is a manifest function start
+00c1ac40 GATE2 BAD
+    00c1ac40.obj ??_7PKCDefaultFileManager@@6B@ retail 012b30e4 slots 1 BAD notes 0
+      0 BAD 00c1abb0 ??_EPKCDefaultFileManager@@UAEPAXI@Z want ?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCDefaultAudioFile@@PAX@Z
+      RETAIL_LONGER next dword 00c1b6b0 is a manifest function start
+    00c1ac40.obj ??_7PKCFileManager@@6B@ retail 012b2fb8 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_EPKCFileManager@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c19f70 is a manifest function start
+00c1b950 GATE2 OK
+00c1d880 GATE2 OK
+00c1d8b0 GATE2 OK
+00c1e110 GATE2 OK
+00c1e180 GATE2 OK
+00c1f550 GATE2 OK
+00c1f5a0 GATE2 OK
+00c1f5f0 GATE2 OK
+00c1f640 GATE2 BAD
+    00c1f640.obj ??_7CNamedItem@@6B@ retail 012b3600 slots 9 BAD notes 0
+      2 BAD 00c202b0 ?GetName@CNamedItem@@UAEABVCString@@XZ want ?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ
+      4 BAD 00c202a0 ?GetKeyType@CNamedItem@@UAEKXZ want ?GetIntMember_00c202a0@T@@QAEHXZ
+00c1f720 GATE2 OK
+00c1f7e0 GATE2 OK
+00c1f8a0 GATE2 OK
+00c1f960 GATE2 OK
+00c1fa20 GATE2 OK
+00c1fb00 GATE2 OK
+00c1fbe0 GATE2 OK
+00c1fcc0 GATE2 OK
+00c1fd60 GATE2 OK
+00c1fe00 GATE2 OK
+00c1ff20 GATE2 OK
+00c1ff90 GATE2 OK
+00c20000 GATE2 OK
+00c20230 GATE2 BAD
+    00c20230.obj ??_7CNamedItem@@6B@ retail 012b3600 slots 9 BAD notes 0
+      2 BAD 00c202b0 ?GetName@CNamedItem@@UAEABVCString@@XZ want ?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ
+      4 BAD 00c202a0 ?GetKeyType@CNamedItem@@UAEKXZ want ?GetIntMember_00c202a0@T@@QAEHXZ
+00c21ba0 GATE2 BAD
+    00c21ba0.obj ??_7CListener_00c21ba0@@6B@ retail 012b37dc slots 1 BAD notes 0
+      0 BAD 00c35290 ?v00@CListener_00c21ba0@@UAEXXZ want ?SetPitch@CVirtualPlayer@@UAEXM@Z
+      RETAIL_LONGER next dword 00c35470 is a manifest function start
+00c222d0 GATE2 OK
+00c22520 GATE2 OK
+00c22e00 GATE2 BAD
+    00c22e00.obj ??_7CPooledResourceVisitor@@6B@ retail 012b3804 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECPooledResourceVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c22e00 is a manifest function start
+00c22e60 GATE2 BAD
+    00c22e60.obj ??_7CStreamBufferVisitor@@6B@ retail 012b380c slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECStreamBufferVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c22e60 is a manifest function start
+00c22ef0 GATE2 OK
+00c23120 GATE2 OK
+00c23280 GATE2 OK
+00c24520 GATE2 OK
+00c24680 GATE2 OK
+00c247e0 GATE2 OK
+00c249e0 GATE2 OK
+00c25230 GATE2 OK
+00c25280 GATE2 OK
+00c252d0 GATE2 OK
+00c25320 GATE2 OK
+00c25370 GATE2 OK
+00c253c0 GATE2 OK
+00c25410 GATE2 OK
+00c25460 GATE2 OK
+00c254b0 GATE2 OK
+00c25500 GATE2 OK
+00c25550 GATE2 OK
+00c255a0 GATE2 OK
+00c255f0 GATE2 OK
+00c26550 GATE2 BAD
+    00c26550.obj ??_7CPooledResource@@6B@ retail 012b3fdc slots 9 BAD notes 0
+      0 BAD 00c26740 ?GetIndexSlot@CPooledResource@@UAEPAJXZ want ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ
+      2 BAD 00c26600 ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z
+      3 BAD 00c26620 ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z
+      5 BAD 00c26650 ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z want ?SetRecord54@CPooledResource@@UAEXJABUSUnprovenRecord_00c26650@@@Z
+      6 BAD 00c26680 ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z want ?SetStateValues@CPooledResource@@UAEXJII@Z
+      7 BAD 00c266a0 ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z
+      RETAIL_LONGER next dword 00c266b0 is a manifest function start
+00c266e0 GATE2 BAD
+    00c266e0.obj ??_7CPooledResource@@6B@ retail 012b3fdc slots 9 BAD notes 0
+      0 BAD 00c26740 ?GetIndexSlot@CPooledResource@@UAEPAJXZ want ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ
+      2 BAD 00c26600 ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z
+      3 BAD 00c26620 ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z
+      5 BAD 00c26650 ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z want ?SetRecord54@CPooledResource@@UAEXJABUSUnprovenRecord_00c26650@@@Z
+      6 BAD 00c26680 ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z want ?SetStateValues@CPooledResource@@UAEXJII@Z
+      7 BAD 00c266a0 ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z
+      RETAIL_LONGER next dword 00c266b0 is a manifest function start
+00c26c10 GATE2 BAD
+    ??_7CAsyncThreadLauncher@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b4010,012b4024
+00c27070 GATE2 BAD
+    ??_7CAsyncThreadLauncher@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b4010,012b4024
+00c2a230 GATE2 BAD
+    00c2a230.obj ??_7PKCThread@@6B@ retail 012b4148 slots 1 BAD notes 0
+      0 BAD 00c2a2e0 ?v00@PKCThread@@UAEXXZ want ??_GPKCThread@@UAEPAXI@Z
+      RETAIL_LONGER next dword 00c2a260 is a manifest function start
+00c2a8c0 GATE2 OK
+00c2a9b0 GATE2 OK
+00c2ab70 GATE2 BAD
+    00c2ab70.obj ??_7CSoundResourceVisitor@@6B@ retail 012b4150 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECSoundResourceVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c2ab70 is a manifest function start
+00c2ac00 GATE2 BAD
+    ??_7CGridCursorVisitor@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b4158,012b4160
+00c2b220 GATE2 OK
+00c2b380 GATE2 OK
+00c2b4e0 GATE2 OK
+00c2b8f0 GATE2 OK
+00c2b940 GATE2 OK
+00c2b990 GATE2 OK
+00c2b9e0 GATE2 OK
+00c2ba30 GATE2 OK
+00c2bc60 GATE2 OK
+00c2bc80 GATE2 OK
+00c2bca0 GATE2 OK
+00c2bcf0 GATE2 OK
+00c2bd40 GATE2 OK
+00c2bd90 GATE2 OK
+00c2be10 GATE2 OK
+00c2bf10 GATE2 OK
+00c2c170 GATE2 OK
+00c2c480 GATE2 OK
+00c2c4d0 GATE2 OK
+00c2c520 GATE2 OK
+00c2c6b0 GATE2 OK
+00c2c710 GATE2 OK
+00c2cb80 GATE2 OK
+00c2cc60 GATE2 OK
+00c2cd70 GATE2 BAD
+    00c2cd70.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECVtable_012b465c@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c2cd70 is a manifest function start
+00c2cfe0 GATE2 OK
+00c2f440 GATE2 OK
+00c2f460 GATE2 OK
+00c2f480 GATE2 OK
+00c302b0 GATE2 OK
+00c30300 GATE2 OK
+00c30350 GATE2 OK
+00c30400 GATE2 OK
+00c30450 GATE2 OK
+00c304a0 GATE2 OK
+00c304f0 GATE2 OK
+00c30550 GATE2 OK
+00c305e0 GATE2 OK
+00c30640 GATE2 OK
+00c306d0 GATE2 OK
+00c30730 GATE2 OK
+00c308f0 GATE2 OK
+00c30940 GATE2 OK
+00c30a70 GATE2 BAD
+    00c30a70.obj ??_7CLoadLogVisitor@@6B@ retail 012b4c20 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECLoadLogVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c30a70 is a manifest function start
+00c30dd0 GATE2 OK
+00c30e20 GATE2 OK
+00c31e90 GATE2 BAD
+    ??_7IDataStream@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b4e00
+00c32fc0 GATE2 OK
+00c33000 GATE2 BAD
+    00c33000.obj ??_7CAudioFile@@6B@ retail 012b4f38 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECAudioFile@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c330a0 GATE2 OK
+00c33120 GATE2 OK
+00c34710 GATE2 OK
+00c347b0 GATE2 BAD
+    00c347b0.obj ??_7CPKRiffReader@@6B@ retail 012b4fac slots 5 BAD notes 0
+      BAD another table starts at slot 4 (012b4fbc): ours is longer than retail
+      4 BAD 00c34af0 ?GetBlockAlign@CPKRiffReader@@UAEKXZ want ?GetType@CSingleRowTable@@UAEKXZ
+      RETAIL_LONGER next dword 00c1edc0 is a manifest function start
+00c362d0 GATE2 OK
+00c36340 GATE2 BAD
+    00c36340.obj ??_7CAmbientEmitterUpdateVisitor@@6B@ retail 012b50d8 slots 2 BAD notes 0
+      BAD no instruction stores 012b50d8: no table starts there
+      BAD another table starts at slot 1 (012b50dc): ours is longer than retail
+      0 BAD 00c366e0 ?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z want ??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z;?ScalarDeletingDestructor_00c366e0@T@@QAEPAXI@Z
+      1 BAD 00c36240 ??_ECAmbientEmitterUpdateVisitor@@UAEPAXI@Z want ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+      RETAIL_LONGER next dword 00c36740 is a manifest function start
+00c36390 GATE2 BAD
+    00c36390.obj ??_7CEmitterClearCellsVisitor@@6B@ retail 012b50e0 slots 2 BAD notes 0
+      BAD no instruction stores 012b50e0: no table starts there
+      BAD another table starts at slot 1 (012b50e4): ours is longer than retail
+      0 BAD 00c36740 ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z want ??_GCEmitterClearCellsVisitor@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      1 BAD 00c36250 ??_ECEmitterClearCellsVisitor@@UAEPAXI@Z want ?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z
+      RETAIL_LONGER next dword 00c36770 is a manifest function start
+00c363e0 GATE2 OK
+00c364a0 GATE2 OK
+00c36590 GATE2 OK
+00c36700 GATE2 OK
+00c36ab0 GATE2 OK
+00c36b00 GATE2 OK
+00c36d60 GATE2 OK
+00c36db0 GATE2 BAD
+    00c36db0.obj ??_7CGridRestartVisitor@@6B@ retail 012b51cc slots 2 BAD notes 0
+      BAD no instruction stores 012b51cc: no table starts there
+      BAD another table starts at slot 1 (012b51d0): ours is longer than retail
+      0 BAD 00c37370 ?Visit@CGridRestartVisitor@@UAEXPAUCResourceEntry@@@Z want ??_GCGridRestartVisitor@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      1 BAD 00c36c90 ??_ECGridRestartVisitor@@UAEPAXI@Z want ?Visit@CGridBeginVisitor@@UAEXPAUCResourceEntry@@@Z;?Visit@CGridBeginVisitor@@UAEXPAX@Z
+      RETAIL_LONGER next dword 00c373a0 is a manifest function start
+00c36e00 GATE2 OK
+00c36e50 GATE2 BAD
+    00c36e50.obj ??_7CGridEndVisitor@@6B@ retail 012b51dc slots 2 BAD notes 0
+      BAD no instruction stores 012b51dc: no table starts there
+      BAD another table starts at slot 1 (012b51e0): ours is longer than retail
+      0 BAD 00c373e0 ?Visit@CGridEndVisitor@@UAEXPAUCResourceEntry@@@Z want ??_GCGridEndVisitor@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      1 BAD 00c36cb0 ??_ECGridEndVisitor@@UAEPAXI@Z want ?Visit@CGridFractionVisitor@@UAEXPAUCResourceEntry@@@Z;?Visit@CGridFractionVisitor@@UAEXPAX@Z
+      RETAIL_LONGER next dword 00c37410 is a manifest function start
+00c37130 GATE2 OK
+00c372c0 GATE2 OK
+00c37470 GATE2 OK
+00c37720 GATE2 OK
+00c37bd0 GATE2 OK
+00c37bf0 GATE2 BAD
+    00c37bf0.obj ??_7CAmbientSourceUpdateVisitor@@6B@ retail 012b5288 slots 2 BAD notes 0
+      BAD no instruction stores 012b5288: no table starts there
+      BAD another table starts at slot 1 (012b528c): ours is longer than retail
+      0 BAD 00c37ed0 ?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z want ??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z;?ScalarDeletingDestructor_00c37ed0@T@@QAEPAXI@Z
+      1 BAD 00c379f0 ??_ECAmbientSourceUpdateVisitor@@UAEPAXI@Z want ?ForwardToMember_00c379f0@T@@QAEXXZ;?Visit@CCreateEntryVisitor@@UAEXPAX@Z
+      RETAIL_LONGER next dword 00c37f20 is a manifest function start
+00c37c90 GATE2 BAD
+    00c37c90.obj ??_7CSoundEmitter@@6B@ retail 012b5370 slots 6 BAD notes 0
+      0 BAD 00c38320 ?v00@CSoundEmitter@@UAEPAXXZ want ?GetMemberAddress_00c38320@T@@QAEPAUSub@@XZ
+      3 BAD 00c37a20 ?v03@CSoundEmitter@@UAEXJJ@Z want ?DoNothing_00c37a20@T@@QAEXHH@Z
+      RETAIL_LONGER next dword 00c37a70 is a manifest function start
+00c37da0 GATE2 BAD
+    00c37da0.obj ??_7CSoundEmitter@@6B@ retail 012b5370 slots 6 BAD notes 0
+      0 BAD 00c38320 ?v00@CSoundEmitter@@UAEPAXXZ want ?GetMemberAddress_00c38320@T@@QAEPAUSub@@XZ
+      3 BAD 00c37a20 ?v03@CSoundEmitter@@UAEXJJ@Z want ?DoNothing_00c37a20@T@@QAEXHH@Z
+      RETAIL_LONGER next dword 00c37a70 is a manifest function start
+00c37ef0 GATE2 OK
+00c38260 GATE2 OK
+00c382b0 GATE2 OK
+00c38470 GATE2 OK
+00c39d30 GATE2 OK
+00c39f10 GATE2 OK
+00c3a110 GATE2 OK
+00c3a310 GATE2 BAD
+    00c3a310.obj ??_7?$PKCOneShotQueue@USInstanceStartMessage@@@@6B@ retail 012b54b4 slots 4 BAD notes 0
+      0 BAD 00c3a330 ?Take@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAE?AUSInstanceStartMessage@@XZ want ?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z
+      1 BAD 00c3a420 ?Put@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXABUSInstanceStartMessage@@@Z want ?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z
+00c3a520 GATE2 OK
+00c3abf0 GATE2 OK
+00c3ac40 GATE2 OK
+00c3aff0 GATE2 OK
+00c3b040 GATE2 OK
+00c3b180 GATE2 OK
+00c3b1d0 GATE2 OK
+00c3b580 GATE2 OK
+00c3b5d0 GATE2 OK
+00c3c3b0 GATE2 OK
+00c3c590 GATE2 BAD
+    00c3c590.obj ??_7CCodaRefCounter@@6B@ retail 012b5860 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c3c5b0 is a manifest function start
+00c3c5c0 GATE2 BAD
+    00c3c5c0.obj ??_7CCodaRefCounter@@6B@ retail 012b5860 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c3c5b0 is a manifest function start
+00c3c660 GATE2 OK
+00c3db80 GATE2 BAD
+    00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 4 BAD notes 0
+      1 BAD 00c3d990 ?Is3D@CCoda3DSource@@UBE_NXZ want ?ReturnTrue_00c3d990@T@@QAE_NXZ
+      RETAIL_LONGER next dword 00c44170 is a manifest function start
+00c3efa0 GATE2 OK
+00c3f030 GATE2 OK
+00c44eb0 GATE2 OK
+00c44f80 GATE2 OK
+00c450d0 GATE2 BAD
+    00c450d0.obj ??_7CPKVoiceHandleVisitor@@6B@ retail 012b7bac slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECPKVoiceHandleVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c450d0 is a manifest function start
+00c45660 GATE2 OK
+00c456b0 GATE2 OK
+00c45700 GATE2 OK
+00c45750 GATE2 OK
+00c46860 GATE2 OK
+00c46ce0 GATE2 BAD
+    00c46ce0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+      0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+    00c46ce0.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+      BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+00c46d30 GATE2 BAD
+    00c46d30.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+      0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+    00c46d30.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+      BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+00c47340 GATE2 OK
+00c473f0 GATE2 OK
+00c47540 GATE2 BAD
+    00c47540.obj ??_7CAmbientChannelVisitor@@6B@ retail 012b7e40 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECAmbientChannelVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c47540 is a manifest function start
+00c47590 GATE2 BAD
+    00c47590.obj ??_7CAmbientTriggerVisitor@@6B@ retail 012b7e48 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECAmbientTriggerVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c47590 is a manifest function start
+00c47d10 GATE2 OK
+00c47d60 GATE2 OK
+00c47db0 GATE2 OK
+00c47e00 GATE2 OK
+00c57410 GATE2 BAD
+    00c57410.obj ??_7CVtable_012b8e20@@6B@ retail 012b8e20 slots 1 BAD notes 0
+      0 BAD 00c57440 ??_ECVtable_012b8e20@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c57460 is a manifest function start
+00c57780 GATE2 BAD
+    ??_7CVtable_012b8ed4@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b8ed4,012b8ee8
+00c577b0 GATE2 BAD
+    ??_7CVtable_012b8ed4@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b8ed4,012b8ee8
+00c591f0 GATE2 OK
+00c59250 GATE2 OK
+00c5d750 GATE2 BAD
+    00c5d750.obj ??_7CLockedHandler_00c5d750@@6B@ retail 012b8fcc slots 1 BAD notes 0
+      0 BAD 00c5da40 ?v00@CLockedHandler_00c5d750@@UAEXXZ want ?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c5d5f0 is a manifest function start
+    00c5d750.obj ??_7CSalMutex@@6B@ retail 012b8fc8 slots 1 BAD notes 0
+      0 BAD 00c5d5b0 ?v00@CSalMutex@@UAEXXZ want ??_GCSalMutex@@UAEPAXI@Z
+00c5eec0 GATE2 BAD
+    ??_7CVtable_012b9174@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b9174,012b9188
+00c5eef0 GATE2 BAD
+    00c5eef0.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 BAD notes 0
+      0 BAD 00c3c840 ?v00@CCodaObjectBase@@UAEXXZ want ??_GCCodaObjectBase@@UAEPAXI@Z
+    ??_7CVtable_012b9174@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b9174,012b9188
+00c73ef0 GATE2 BAD
+    00c73ef0.obj ??_7CTestToneAudioStream@@6B@ retail 012bf014 slots 1 BAD notes 0
+      0 BAD 00c73f80 ?v00@CTestToneAudioStream@@UAEXXZ want ??_GCTestToneAudioStream@@UAEPAXI@Z;?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c73eb0 is a manifest function start

@@ -1,1 +1,2 @@
 ORDER: C_R3PLAIN_1 lands before C_UITABLES_1 (CText slots 23, 88: 0054ecb0, 0054ff30); say so to A in the log entry of C_UITABLES_1
+session_011aNt1XhjrfYtU4qDrkUzhG = second builder machine (B2), started 2026-12-25 03:36 UTC, branch FullDecomp-B; it sends kits as shas, I read, store and hand to A

@@ -1,0 +1,710 @@
+00c08d20 GATE2 BAD
+    ??_7IDataStream@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b4e00
+    ??_7PKCBinaryDataWriterStream@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c09380 GATE2 BAD
+    ??_7CSoundSystemList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c094a0 GATE2 BAD
+    ??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    00c094a0.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+      0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+      RETAIL_LONGER next dword 00c09110 is a manifest function start
+    ??_7CSoundSystemBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundSystemList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c09b40 GATE2 BAD
+    ??_7CStreamSoundBankVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a100 GATE2 BAD
+    ??_7PKCTRVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a160 GATE2 BAD
+    ??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundSystemList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a660 GATE2 BAD
+    ??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundSystemList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a9a0 GATE2 BAD
+    00c0a9a0.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+      0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+      RETAIL_LONGER next dword 00c0af90 is a manifest function start
+00c0b200 GATE2 BAD
+    00c0b200.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+      0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+      RETAIL_LONGER next dword 00c0af90 is a manifest function start
+00c0ea70 GATE2 BAD
+    ??_7CFindDriverByIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0ece0 GATE2 BAD
+    ??_7CStreamSoundBank@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0edf0 GATE2 BAD
+    ??_7CStreamSoundBank@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0f010 GATE2 BAD
+    ??_7CAnyDriverVisitor@?A0x537dab3b@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c11d00 GATE2 BAD
+    00c11d00.obj ??_7CSoundEventManager@@6B@ retail 012b2748 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c10b00 is a manifest function start
+00c13470 GATE2 BAD
+    00c13470.obj ??_7CSoundEventManager@@6B@ retail 012b2748 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c10b00 is a manifest function start
+00c147b0 GATE2 OK
+00c14d80 GATE2 BAD
+    ??_7CAtmosUpdateVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c14e40 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosBankChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c14f90 GATE2 BAD
+    ??_7CSoundAtmosBankChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15130 GATE2 OK
+00c154f0 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosBankChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15900 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15950 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c159a0 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmosBankChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c16050 GATE2 BAD
+    ??_7CMeshBase_00c16050@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    00c16050.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 1 BAD notes 0
+      0 BAD 00c162c0 ?v00@CMeshBase_00c16050@@UAEXXZ want ??_GCSoundPlayer@@UAEPAXI@Z;?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c161a0 is a manifest function start
+00c16130 GATE2 BAD
+    00c16130.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00bfea08 is a manifest function start
+    00c16130.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 1 BAD notes 0
+      RETAIL_LONGER next dword 00c161a0 is a manifest function start
+00c166f0 GATE2 BAD
+    ??_7CDefaultAllocator@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c19d90 GATE2 BAD
+    ??_7CNumericEventTriggerVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CTextEventTriggerVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c19e40 GATE2 BAD
+    ??_7PKCEventTriggers@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1a230 GATE2 BAD
+    00c1a230.obj ??_7PKCDefaultFileManager@@6B@ retail 012b30e4 slots 1 BAD notes 0
+      0 BAD 00c1abb0 ??_EPKCDefaultFileManager@@UAEPAXI@Z want ?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCDefaultAudioFile@@PAX@Z
+      RETAIL_LONGER next dword 00c1b6b0 is a manifest function start
+    00c1a230.obj ??_7PKCFileManager@@6B@ retail 012b2fb8 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_EPKCFileManager@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c19f70 is a manifest function start
+00c1ac40 GATE2 BAD
+    00c1ac40.obj ??_7PKCDefaultFileManager@@6B@ retail 012b30e4 slots 1 BAD notes 0
+      0 BAD 00c1abb0 ??_EPKCDefaultFileManager@@UAEPAXI@Z want ?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCDefaultAudioFile@@PAX@Z
+      RETAIL_LONGER next dword 00c1b6b0 is a manifest function start
+    00c1ac40.obj ??_7PKCFileManager@@6B@ retail 012b2fb8 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_EPKCFileManager@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c19f70 is a manifest function start
+00c1b950 GATE2 BAD
+    ??_7CForwardingFileManager@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1d880 GATE2 OK
+00c1d8b0 GATE2 OK
+00c1e110 GATE2 OK
+00c1e180 GATE2 OK
+00c1f550 GATE2 BAD
+    ??_7CNamedRowItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1f5a0 GATE2 BAD
+    ??_7CNamedListItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1f5f0 GATE2 BAD
+    ??_7CNamedTableItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1f640 GATE2 BAD
+    00c1f640.obj ??_7CNamedItem@@6B@ retail 012b3600 slots 9 BAD notes 0
+      2 BAD 00c202b0 ?GetName@CNamedItem@@UAEABVCString@@XZ want ?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ
+      4 BAD 00c202a0 ?GetKeyType@CNamedItem@@UAEKXZ want ?GetIntMember_00c202a0@T@@QAEHXZ
+00c1f720 GATE2 OK
+00c1f7e0 GATE2 BAD
+    ??_7CKeyedRowItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1f8a0 GATE2 BAD
+    ??_7CKeyedListItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1f960 GATE2 BAD
+    ??_7CKeyedTableItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1fa20 GATE2 BAD
+    ??_7CNamedRowItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1fb00 GATE2 BAD
+    ??_7CNamedListItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1fbe0 GATE2 BAD
+    ??_7CNamedTableItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1fcc0 GATE2 BAD
+    ??_7CNamedRowItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1fd60 GATE2 BAD
+    ??_7CNamedListItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1fe00 GATE2 BAD
+    ??_7CNamedTableItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1ff20 GATE2 BAD
+    ??_7CKeyedRowItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c1ff90 GATE2 BAD
+    ??_7CKeyedListItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c20000 GATE2 BAD
+    ??_7CKeyedTableItem@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c20230 GATE2 BAD
+    00c20230.obj ??_7CNamedItem@@6B@ retail 012b3600 slots 9 BAD notes 0
+      2 BAD 00c202b0 ?GetName@CNamedItem@@UAEABVCString@@XZ want ?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ
+      4 BAD 00c202a0 ?GetKeyType@CNamedItem@@UAEKXZ want ?GetIntMember_00c202a0@T@@QAEHXZ
+00c21ba0 GATE2 BAD
+    00c21ba0.obj ??_7CListener_00c21ba0@@6B@ retail 012b37dc slots 1 BAD notes 0
+      0 BAD 00c35290 ?v00@CListener_00c21ba0@@UAEXXZ want ?SetPitch@CVirtualPlayer@@UAEXM@Z
+      RETAIL_LONGER next dword 00c35470 is a manifest function start
+00c222d0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCPooledResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundControl@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CBusyBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CCachedBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventSampleList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CIdleBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CListeningEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadingBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPlaybackPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPooledResourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundControlList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c22520 GATE2 BAD
+    ??_7CBusyBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CCachedBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventSampleList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CIdleBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CListeningEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadingBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPlaybackPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPooledResourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundControlList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c22e00 GATE2 BAD
+    ??_7CPooledResourceVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c22e60 GATE2 BAD
+    ??_7CStreamBufferVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c22ef0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CIdleBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23120 GATE2 BAD
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CBusyBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23280 GATE2 BAD
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadingBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c24520 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c24680 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CListeningEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c247e0 GATE2 BAD
+    ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPlaybackPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c249e0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CCachedBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25230 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCPooledResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPooledResourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25280 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCPooledResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPooledResourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c252d0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundControl@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundControlList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25320 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundControl@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundControlList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25370 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventSampleList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c253c0 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventSampleList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25410 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25460 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CListeningEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c254b0 GATE2 BAD
+    ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CPlaybackPriorityList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25500 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CCachedBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c25550 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CIdleBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c255a0 GATE2 BAD
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CBusyBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c255f0 GATE2 BAD
+    ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadingBufferList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c26550 GATE2 BAD
+    00c26550.obj ??_7CPooledResource@@6B@ retail 012b3fdc slots 9 BAD notes 0
+      0 BAD 00c26740 ?GetIndexSlot@CPooledResource@@UAEPAJXZ want ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ
+      2 BAD 00c26600 ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z
+      3 BAD 00c26620 ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z
+      5 BAD 00c26650 ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z want ?SetRecord54@CPooledResource@@UAEXJABUSUnprovenRecord_00c26650@@@Z
+      6 BAD 00c26680 ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z want ?SetStateValues@CPooledResource@@UAEXJII@Z
+      7 BAD 00c266a0 ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z
+      RETAIL_LONGER next dword 00c266b0 is a manifest function start
+00c266e0 GATE2 BAD
+    00c266e0.obj ??_7CPooledResource@@6B@ retail 012b3fdc slots 9 BAD notes 0
+      0 BAD 00c26740 ?GetIndexSlot@CPooledResource@@UAEPAJXZ want ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ
+      2 BAD 00c26600 ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z
+      3 BAD 00c26620 ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z
+      5 BAD 00c26650 ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z want ?SetRecord54@CPooledResource@@UAEXJABUSUnprovenRecord_00c26650@@@Z
+      6 BAD 00c26680 ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z want ?SetStateValues@CPooledResource@@UAEXJII@Z
+      7 BAD 00c266a0 ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z want ?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z
+      RETAIL_LONGER next dword 00c266b0 is a manifest function start
+00c26c10 GATE2 BAD
+    ??_7CAsyncThreadLauncher@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c27070 GATE2 BAD
+    ??_7CAsyncThreadLauncher@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2a230 GATE2 BAD
+    00c2a230.obj ??_7PKCThread@@6B@ retail 012b4148 slots 1 BAD notes 0
+      0 BAD 00c2a2e0 ?v00@PKCThread@@UAEXXZ want ??_GPKCThread@@UAEPAXI@Z
+      RETAIL_LONGER next dword 00c2a260 is a manifest function start
+00c2a8c0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCGridCursor@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CGridCursorList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceOwnerIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2a9b0 GATE2 BAD
+    ??_7CGridCursorList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceOwnerIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2ab70 GATE2 BAD
+    00c2ab70.obj ??_7CSoundResourceVisitor@@6B@ retail 012b4150 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECSoundResourceVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c2ab70 is a manifest function start
+00c2ac00 GATE2 BAD
+    00c2ac00.obj ??_7CGridCursorVisitor@@6B@ retail 012b4160 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECGridCursorVisitor@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c2ac50 is a manifest function start
+00c2b220 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2b380 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2b4e0 GATE2 BAD
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceOwnerIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2b8f0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCGridCursor@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CGridCursorList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2b940 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCGridCursor@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CGridCursorList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2b990 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2b9e0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2ba30 GATE2 BAD
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceOwnerIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bc60 GATE2 BAD
+    ??_7CEmitterCreateEntryVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bc80 GATE2 BAD
+    ??_7CEmitterDestroyEntryVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bca0 GATE2 BAD
+    ??_7CEmitterDeactivateVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bcf0 GATE2 BAD
+    ??_7CEmitterCreateEntryVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bd40 GATE2 BAD
+    ??_7CEmitterDestroyEntryVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bd90 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterSourceIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2be10 GATE2 BAD
+    ??_7CEmitterKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterSourceIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2bf10 GATE2 OK
+00c2c170 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c480 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterSourceIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c4d0 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterSourceIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c520 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEmitterKeyIndex@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c6b0 GATE2 OK
+00c2c710 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundAtmos@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cb80 GATE2 BAD
+    ??_7CAtmosChannelUpdateVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cc60 GATE2 BAD
+    ??_7CSoundAtmos@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cd70 GATE2 BAD
+    00c2cd70.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECVtable_012b465c@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00c2cd70 is a manifest function start
+00c2cfe0 GATE2 BAD
+    ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2f440 GATE2 OK
+00c2f460 GATE2 OK
+00c2f480 GATE2 OK
+00c302b0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSampleHeaderList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30300 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CDriverRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30350 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30400 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSampleHeaderList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30450 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CDriverRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c304a0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c304f0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSampleHeaderList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30550 GATE2 BAD
+    ??_7CSampleHeaderList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c305e0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CDriverRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30640 GATE2 BAD
+    ??_7CDriverRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c306d0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CEventRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30730 GATE2 BAD
+    ??_7CEventRecordList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c308f0 GATE2 BAD
+    ??_7?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadMessageList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30940 GATE2 BAD
+    ??_7CLoadMessageList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30a70 GATE2 BAD
+    ??_7CLoadLogVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30dd0 GATE2 BAD
+    ??_7?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadMessageList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c30e20 GATE2 BAD
+    ??_7?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CLoadMessageList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c31e90 GATE2 BAD
+    ??_7IDataStream@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b4e00
+00c32fc0 GATE2 BAD
+    ??_7CDefaultAudioFile@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c33000 GATE2 BAD
+    00c33000.obj ??_7CAudioFile@@6B@ retail 012b4f38 slots 1 BAD notes 0
+      0 BAD 00bfea08 ??_ECAudioFile@@UAEPAXI@Z want ;__purecall
+      RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c330a0 GATE2 BAD
+    ??_7CForwardingAudioFile@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c33120 GATE2 BAD
+    ??_7CSalBufferBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c34710 GATE2 OK
+00c347b0 GATE2 BAD
+    ??_7CPKRiffReader@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c362d0 GATE2 BAD
+    ??_7CEmitterAddCellVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36340 GATE2 BAD
+    ??_7CAmbientEmitterUpdateVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36390 GATE2 BAD
+    ??_7CEmitterClearCellsVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c363e0 GATE2 BAD
+    ??_7CEmitterAddCellVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c364a0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAllocationRegistry@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36590 GATE2 BAD
+    ??_7CAllocationRegistry@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36700 GATE2 OK
+00c36ab0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAllocationRegistry@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36b00 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientEmitter@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAllocationRegistry@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36d60 GATE2 BAD
+    ??_7CGridBeginVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36db0 GATE2 BAD
+    ??_7CGridRestartVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36e00 GATE2 BAD
+    ??_7CGridBeginVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c36e50 GATE2 BAD
+    ??_7CGridEndVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37130 GATE2 BAD
+    ??_7CResourceEntryList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c372c0 GATE2 BAD
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceEntryList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37470 GATE2 BAD
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceEntryList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37720 GATE2 BAD
+    ??_7?$PKCTRList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCResourceEntry@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CResourceEntryList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37bd0 GATE2 BAD
+    ??_7CCreateEntryVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37bf0 GATE2 BAD
+    ??_7CAmbientSourceUpdateVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37c90 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientSource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundEmitter@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37da0 GATE2 BAD
+    ??_7CAmbientSourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSoundEmitter@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c37ef0 GATE2 OK
+00c38260 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientSource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c382b0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientSource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSourceList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c38470 GATE2 BAD
+    ??_7CSoundAtmosChannel@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c39d30 GATE2 BAD
+    ??_7?$PKCOneShotQueue@VCInstanceFinalMessage@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c39f10 GATE2 BAD
+    ??_7?$PKCOneShotQueue@VCInstanceFormatMessage@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3a110 GATE2 BAD
+    ??_7?$PKCOneShotQueue@VCInstanceFrameMessage@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3a310 GATE2 BAD
+    ??_7?$PKCOneShotQueue@USInstanceStartMessage@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3a520 GATE2 BAD
+    ??_7?$PKCOneShotQueue@VCInstanceStopMessage@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3abf0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CDriverIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3ac40 GATE2 BAD
+    ??_7CDriverIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3aff0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CDriverIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3b040 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CDriverIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3b180 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSampleIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3b1d0 GATE2 BAD
+    ??_7CSampleIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3b580 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSampleIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3b5d0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CSampleIndexList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3c3b0 GATE2 BAD
+    ??_7CSalBufferBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3c590 GATE2 BAD
+    ??_7CCodaRefCounter@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3c5c0 GATE2 BAD
+    ??_7CCodaRefCounter@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3c660 GATE2 BAD
+    ??_7CSalBuffer@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3db80 GATE2 BAD
+    00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 4 BAD notes 0
+      1 BAD 00c3d990 ?Is3D@CCoda3DSource@@UBE_NXZ want ?ReturnTrue_00c3d990@T@@QAE_NXZ
+      RETAIL_LONGER next dword 00c44170 is a manifest function start
+00c3efa0 GATE2 BAD
+    ??_7CSalMixerLimiter@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c3f030 GATE2 OK
+00c44eb0 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c44f80 GATE2 BAD
+    ??_7CAmbientEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c450d0 GATE2 BAD
+    ??_7CPKVoiceHandleVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45660 GATE2 BAD
+    ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c456b0 GATE2 BAD
+    ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientEventList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45700 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45750 GATE2 BAD
+    ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientSoundList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46860 GATE2 BAD
+    ??_7CRegionNodeList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46ce0 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    00c46ce0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+      0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+    ??_7CRegionNodeList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46d30 GATE2 BAD
+    ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    00c46d30.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+      0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+      4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+      RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+    ??_7CRegionNodeList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47340 GATE2 BAD
+    ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientTriggerList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c473f0 GATE2 BAD
+    ??_7CAmbientChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientTriggerList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47540 GATE2 BAD
+    ??_7CAmbientChannelVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47590 GATE2 BAD
+    ??_7CAmbientTriggerVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47d10 GATE2 BAD
+    ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientTriggerList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47d60 GATE2 BAD
+    ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientTriggerList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47db0 GATE2 BAD
+    ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47e00 GATE2 BAD
+    ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+    ??_7CAmbientChannelList@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c57410 GATE2 BAD
+    00c57410.obj ??_7CVtable_012b8e20@@6B@ retail 012b8e20 slots 1 BAD notes 0
+      0 BAD 00c57440 ??_ECVtable_012b8e20@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c57460 is a manifest function start
+00c57780 GATE2 BAD
+    00c57780.obj ??_7CVtable_012b8ed4@@6B@ retail 012b8ed4 slots 1 BAD notes 0
+      0 BAD 00c57d60 ?v00@CVtable_012b8ed4@@UAEXXZ want ?ScalarDeletingDestructor_00c57d60@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c57460 is a manifest function start
+00c577b0 GATE2 BAD
+    00c577b0.obj ??_7CVtable_012b8ed4@@6B@ retail 012b8ed4 slots 6 BAD notes 0
+      0 BAD 00c57d60 ??_ECVtable_012b8ed4@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c57d60@T@@QAEPAXI@Z
+      1 BAD 00c57460 ?v01@CVtable_012b8ed4@@UAEXXZ want ?Initialize@CVtable_012b8ed4@@UAE_NPBXPAX_N@Z
+      2 BAD 00c57490 ?v02@CVtable_012b8ed4@@UAEXXZ want ?Close@CVtable_012b8ed4@@UAEXXZ
+      3 BAD 00c57800 ?v03@CVtable_012b8ed4@@UAEXXZ want ?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+      4 BAD 00c572c0 ?v04@CVtable_012b8ed4@@UAEXXZ want ?CreateReverbBuffer@CSalOutput@@UAE_NI@Z
+      5 BAD 00c579c0 ?Release@CVtable_012b8ed4@@UAEXXZ want ?ReleaseBuffer@CVtable_012b8ed4@@UAEXXZ
+      RETAIL_LONGER next dword 00c57af0 is a manifest function start
+00c591f0 GATE2 BAD
+    ??_7CSalMixer@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c59250 GATE2 BAD
+    ??_7CSalMixer@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c5d750 GATE2 BAD
+    00c5d750.obj ??_7CLockedHandler_00c5d750@@6B@ retail 012b8fcc slots 1 BAD notes 0
+      0 BAD 00c5da40 ?v00@CLockedHandler_00c5d750@@UAEXXZ want ?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c5d5f0 is a manifest function start
+    00c5d750.obj ??_7CSalMutex@@6B@ retail 012b8fc8 slots 1 BAD notes 0
+      0 BAD 00c5d5b0 ?v00@CSalMutex@@UAEXXZ want ??_GCSalMutex@@UAEPAXI@Z
+00c5eec0 GATE2 BAD
+    00c5eec0.obj ??_7CVtable_012b9174@@6B@ retail 012b9174 slots 1 BAD notes 0
+      0 BAD 00c5ef40 ?v00@CVtable_012b9174@@UAEXXZ want ?VecDel@T@@QAEPAXI@Z
+      RETAIL_LONGER next dword 00c5ee10 is a manifest function start
+00c5eef0 GATE2 BAD
+    00c5eef0.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 BAD notes 0
+      0 BAD 00c3c840 ?v00@CCodaObjectBase@@UAEXXZ want ??_GCCodaObjectBase@@UAEPAXI@Z
+    00c5eef0.obj ??_7CVtable_012b9174@@6B@ retail 012b9174 slots 6 BAD notes 0
+      0 BAD 00c5ef40 ?v00@CCodaObjectBase@@UAEXXZ want ?VecDel@T@@QAEPAXI@Z
+      1 BAD 00c5ee10 ?v01@CVtable_012b9174@@UAEXXZ want ?Get@T@@QAE_NHHH@Z
+      2 BAD 00c5ee20 ?v02@CVtable_012b9174@@UAEXXZ want ?Release@CSalOutputNull@@UAEXXZ
+      3 BAD 00c5ee30 ?v03@CVtable_012b9174@@UAEXXZ want ?CreateBuffer@CSalOutputNull@@UAE_NII@Z
+      4 BAD 00c572c0 ?v04@CVtable_012b9174@@UAEXXZ want ?CreateReverbBuffer@CSalOutput@@UAE_NI@Z
+      5 BAD 00c5ee50 ?ReleaseBuffer@CVtable_012b9174@@UAEXXZ want ?M@C00c5ee50@@QAEXXZ
+      RETAIL_LONGER next dword 00c5ee60 is a manifest function start
+00c73ef0 GATE2 BAD
+    ??_7CTestToneAudioStream@@6B@ retail vftable not found: no type descriptor gives it and no landed binding

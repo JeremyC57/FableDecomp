@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp
++++ b/rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp
+@@ -10,27 +10,11 @@
+ // null test, `dec dword ptr [ecx+8] ; jne`, the plain `delete` without a second null test, then the
+ // CShaderBase vtable store and the `test byte ptr [esp+8],1` free. engine/CVertexShader.h gives the
+ // 8-byte {vptr, Data} layout; it is a flat record so the polymorphic model is local.
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_compiler.h"
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();              // slot 0: the deleting destructor is called with 1
+-    void* m_pShader;                          // +0x04
+-    long  m_refCount;                         // +0x08
+-};
++#include "engine/CPixelShader.h"
+ 
+-class CShaderBase { public:                          // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-};
+-
+-class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
+-    CPixelShaderData* Data;                   // +0x04
+-    FABLE_FORCEINLINE virtual ~CPixelShader()      // __forceinline keeps the release in the ??_G body (else it collapses to `call ??1`)
+-    {
+-        CPixelShaderData* data = Data;              // a local copy: the member form re-reads Data after the decrement
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-};
+-
+-CPixelShader* CreatePixelShader() { return new CPixelShader; }   // pulls the vtable (and ??_G) into the TU
+\ No newline at end of file
++namespace {
++void DestroyOne(CPixelShader* shader) { shader->CPixelShader::~CPixelShader(); }   // scaffolding, not retail: the expanded destructor names the class table, so this unit writes it and ??_G
++}

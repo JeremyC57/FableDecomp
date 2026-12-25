@@ -6,7 +6,7 @@
 // the three flag bytes at +0x114..+0x116 copied one register each), then this class's vtable 0x0127A74C replaces it. sizeof = 0x118: no own data.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_PLAY_COMBAT_ANIMATION_ENTRY
-#define FABLE_RETAIL_VT_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING
+#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING_RTTI_DECLS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE

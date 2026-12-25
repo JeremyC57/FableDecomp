@@ -18,7 +18,6 @@ x
 0073f3b0	?CModeCheering_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCheering@NCreatureMode@@UAEPAXI@Z	0073f3b0
 0073f7c0	?CModeCook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCook@NCreatureMode@@UAEPAXI@Z	0073f7c0
 0073fb00	?CModeUnderwater_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeUnderwater@NCreatureMode@@UAEPAXI@Z	0073fb00
-0073ff40	?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	0073ff40
 00740220	?CModeStunned_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeStunned@NCreatureMode@@UAEPAXI@Z	00740220
 00740310	?CModeDazed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDazed@NCreatureMode@@UAEPAXI@Z	00740310
 00740400	?CModeJackOfBladesFloat_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFloat@@HI@Z	??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z	00740400

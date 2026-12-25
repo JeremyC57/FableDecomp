@@ -174,3 +174,18 @@ cut('00b90270','',OD,['fable_compiler.h','fable_string.h','engine/CEngineResourc
     SilhouetteTreshold = 0.1f;
 }''')
 x=open(O+'00b90270.cpp').read(); x=re.sub(r'(?m)^// Leaf:.*$','// Leaf: ??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z',x); open(O+'00b90270.cpp','w').write(x)
+# ---- engine components (13 slots; bases CEngineComponent on the shared header)
+NOB=[d for d in SHD if 'BUFFER' not in d and 'MOVABLE' not in d]
+BD=NOB+[IM,'FABLE_RETAIL_CENGINECOMPONENT','FABLE_RETAIL_CENGINEBILLBOARDGENERATOR','FABLE_RETAIL_CENGINEBILLBOARDGENERATOR_RENDERBILLBOARD','FABLE_RETAIL_CENGINERESOURCEMANAGER']
+cut('00b8b630','',BD,['fable_compiler.h','fable_string.h','engine/CEngineResourceManager.h','engine/CShaderResource.h','engine/CEngineBillboardGenerator.h'],body=GP+body('00b8b630','CEngineBillboardGenerator::CEngineBillboardGenerator('))
+thin('00b8c7c0','CEngineBillboardGenerator','??1CEngineBillboardGenerator@@UAE@XZ','00b8b630','~CEngineBillboardGenerator()','the implicit destructor; its only caller is the deleting destructor 0x00B8C7A0, slot 0 of the class table 0x012A3BF4.')
+thin('00b8c790','CEngineBillboardGenerator','??_ECEngineBillboardGenerator@@W3AEPAXI@Z','00b8b630',"`vector deleting destructor'(unsigned int) `adjustor{4}'",'slot 0 of the CEngineComponent class table 0x012A3BFC.')
+cut('00b8cee0','',['FABLE_RETAIL_CENGINECOMPONENT','FABLE_RETAIL_CENGINEENVIRONMENT','FABLE_RETAIL_CENGINEENVIRONMENT_WIND','FABLE_RETAIL_ENVIRONMENT_FRAMESTART_PASS30','FABLE_RETAIL_CENGINEENVIRONMENT_WORLDFRAMEUPDATE_PASS26'],['fable_compiler.h','engine/C3DVector.h','engine/CEngineEnvironment.h'],body=body('00b8cee0','CEngineEnvironment::CEngineEnvironment('))
+cut('00b898d0','',NOB+['FABLE_RETAIL_CSURFACE','FABLE_RETAIL_CSURFACE_COPYFROMMEMORY','FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_DTOR','FABLE_RETAIL_CENGINECOMPONENT','FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW','FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS','FABLE_RETAIL_CENGINERESOURCEMANAGER','FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_FREEMEMORYPAGE','FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDTEXTUREUSE','FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_STARTTEXTUREUSE'],['fable_compiler.h','fable_string.h','engine/CEngineResourceManager.h','engine/CGPUScratchBufferTextureManager.h','engine/CEngineScreenEffectOutlineGlow.h'],body=GP+body('00b898d0','CEngineScreenEffectOutlineGlow::~CEngineScreenEffectOutlineGlow('))
+for r,n in (('00b8cee0','??0CEngineEnvironment@@QAE@XZ'),('00b898d0','??1CEngineScreenEffectOutlineGlow@@UAE@XZ')):
+    x=open(O+r+'.cpp').read(); x=re.sub(r'(?m)^// Leaf:.*$',lambda m:'// Leaf: '+n,x); open(O+r+'.cpp','w').write(x)
+thin('00b8cfd0','CEngineEnvironment','??_GCEngineEnvironment@@UAEPAXI@Z','00b8cee0',SD,'slot 0 of the class table 0x012A3C68.')
+import os; os.path.exists(O+'00bb5040.cpp') and os.remove(O+'00bb5040.cpp')   # stands in CB3's C_NONAME_4 with the same switch
+os.makedirs(K+'after_billboard',exist_ok=True)   # rows of CB2's C_BILLBOARD_1; 00bb6710 waits for its header switch
+for r in ('00b8b600','00b8b630','00b8c790','00b8c7c0','00bb6730','00bb6710'): os.replace(O+r+'.cpp',K+'after_billboard/'+r+'.cpp')
+os.replace(H+'CEngineClothRenderer.h',K+'after_billboard/CEngineClothRenderer.h')

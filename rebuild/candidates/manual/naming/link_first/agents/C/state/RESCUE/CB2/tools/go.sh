@@ -5,9 +5,11 @@ bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" |
 bash $T/rk2.sh $K; python3 $T/hp.py $K | tee $R/hp.txt; (. $L/e.sh; python3 $T/rkfix.py $K)
 bash $T/lmod.sh $K $2; grep -q ", OK$" $R/lmod.txt || lm=1        # A's shipping check on the texts
 (. $L/e.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/outclash.py $K 40 > $R/outclash.txt 2>&1); grep "^CLASH\|^OUTCLASH\|census failed" $R/outclash.txt | cut -c1-300        # gate step 6b ahead of the build
+(. $L/e_g.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/newdef.py $K > $R/newdef.txt 2>&1); grep "CLASH\|^HEADPAIR\|^SELECTION\|^NEWDEF\|failed" $R/newdef.txt | cut -c1-300        # 2026-12-25: the same for thin rows inside the kit
 if [ "$3" = build ]; then
   [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
   grep -q "^OUTCLASH.* clashes 0$" $R/outclash.txt || { echo "GO STOP outclash"; exit 1; }
+  grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
   ! grep -q "^unused" $R/outclash.txt || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; cp $R/patch.final $R/b.patch

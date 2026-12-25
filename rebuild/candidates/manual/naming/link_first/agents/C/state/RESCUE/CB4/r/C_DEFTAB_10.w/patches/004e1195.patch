@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
 +++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
-@@ -1,50 +1,21 @@
+@@ -1,50 +1,23 @@
 -// CTavernGameCardBaseDef::CTavernGameCardBaseDef() -- def default constructor: CSubDefClassBase base, vtable, then the card-order and card-pack vectors emptied
 +// CTavernGameCardBaseDef::CTavernGameCardBaseDef() -- CSubDefClassBase() 0x0044C0C0, the class table 0x0124258C, then the vectors CardOrders (+0x6C) and CardPack (+0x78) empty
  // Leaf: ??0CTavernGameCardBaseDef@@QAE@XZ
@@ -20,6 +20,8 @@
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 +#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF
 +#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDORDERS
 +#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDPACK

@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
 #define FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
 #define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+#define FABLE_RETAIL_CTHINGOBJECTDEF_IMPLICIT_DTOR
 #include "fable_string.h"
 #include "engine/CThingObjectDef.h"
 #pragma optimize("s", on)

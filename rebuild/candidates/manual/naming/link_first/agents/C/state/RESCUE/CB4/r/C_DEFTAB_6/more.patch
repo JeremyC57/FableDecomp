@@ -1,35 +1,27 @@
-diff --git a/rebuild/include/engine/CCardPositionsDef.h b/rebuild/include/engine/CCardPositionsDef.h
-index 75e6aeb..e1ac346 100644
---- a/rebuild/include/engine/CCardPositionsDef.h
-+++ b/rebuild/include/engine/CCardPositionsDef.h
-@@ -27,12 +27,26 @@ class CCardPositionsDef : public CParentDefClassBase {
- #endif
- public:
-     CCardPositionsDef();                             // 0x004F9D15 (??0CCardPositionsDef@@QAE@XZ)
-+#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR
-+    // The destructor is the compiler's own: the deleting destructor 0x004EBE96 expands it (~vector 0x00440D60, ~CParentDefClassBase 0x00430300).
+diff --git a/rebuild/include/engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h b/rebuild/include/engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h
+index 06a59b2..cf2e1fd 100644
+--- a/rebuild/include/engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h
++++ b/rebuild/include/engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h
+@@ -5,7 +5,12 @@ class CPersistContext;
+ // CPersistContext_TransferableVectorOfSubComponentsGenericType (Ego_r TPI, class V, size 4): an interface of five pure
+ // virtuals; 0x009BC120 calls slots 0..4 in this order (Size +0, Resize +4, AreDefaultValsApplied +8, SetDefaultValsApplied +0xC,
+ // Transfer +0x10).
++#if defined(FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE) && defined(_MSC_VER)
++// Opt-in: Fable.exe holds no class table of this interface (five pure virtual functions); VC7.1 leaves it out under __declspec(novtable). No layout change.
++class __declspec(novtable) CPersistContext_TransferableVectorOfSubComponentsGenericType {
 +#else
-     virtual ~CCardPositionsDef();                       // slot 0 0x004ebe96 (scalar deleting); ~ 0x004F9CFC (??1CCardPositionsDef@@UAE@XZ)
+ class CPersistContext_TransferableVectorOfSubComponentsGenericType {
 +#endif
-     virtual void Transfer(CPersistContext&);                 // slot 18
-     virtual void Copy(const CDefClassBase*);                 // slot 19
-     virtual unsigned long GetSizeofClass();                  // slot 20
-     std::vector<C2DVector> Offset;                                   // +0x3C
-+#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_COPY_FORCEINLINE
-+    // Inline-budget opt-in (row 0x004F9DF8 std::vector::_M_fill_insert and row 0x004EBDF1 std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
-+public:
-+    FABLE_FORCEINLINE CCardPositionsDef(const CCardPositionsDef& other) : CParentDefClassBase(other), Offset(other.Offset) { }
-+#endif
-+#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_ASSIGN_FORCEINLINE
-+    // Inline-budget opt-in (row 0x004F9DF8 std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
-+public:
-+    FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& other) { CParentDefClassBase::operator=(other); Offset = other.Offset; return *this; }
-+#endif
+ public:
+     virtual long Size()=0;
+     virtual void Resize(long)=0;
+@@ -13,5 +18,5 @@ public:
+     virtual void SetDefaultValsApplied(long,bool)=0;
+     virtual void Transfer(CPersistContext&,long)=0;
  };
--FABLE_STATIC_ASSERT(sizeof(CCardPositionsDef) == 0x48);
-+FABLE_STATIC_ASSERT_AT(36, sizeof(CCardPositionsDef) == 0x48);
- #endif // FABLE_RETAIL_DEF_CLASS_BASE
- #endif // FABLE_ENGINE_CCARDPOSITIONSDEF_H
+-FABLE_STATIC_ASSERT(sizeof(CPersistContext_TransferableVectorOfSubComponentsGenericType)==4);
++FABLE_STATIC_ASSERT_AT(16, sizeof(CPersistContext_TransferableVectorOfSubComponentsGenericType)==4);
+ #endif
 diff --git a/rebuild/include/engine/CPrizeScoreDef.h b/rebuild/include/engine/CPrizeScoreDef.h
 index 1655080..6a833e2 100644
 --- a/rebuild/include/engine/CPrizeScoreDef.h

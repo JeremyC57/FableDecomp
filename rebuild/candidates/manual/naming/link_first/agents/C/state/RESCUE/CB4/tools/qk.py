@@ -1,5 +1,5 @@
 """q.py KIT ROW...: compiles in/KIT/src/ROW.cpp, compares the own function with HEAD's object (r/K2/cmp/ROW.head.obj or fresh), prints the new own name, NEW copies, callee changes; warnings of hdr_gate"""
-import sys,os,glob,subprocess,pickle
+import re,sys,os,glob,subprocess,pickle
 L=os.environ['L']; LT=os.environ['LT']; W=os.environ['HT']; os.chdir(W); K=sys.argv[1]; rows=sys.argv[2:]
 sys.path[:0]=[LT+'/naming_batch',LT+'/coordinator',LT+'/coordinator/kit',W+'/tools/decomp_pipeline']; sys.dont_write_bytecode=True
 import decl_check as DC, hdr_gate as H
@@ -29,6 +29,7 @@ for r in rows:
     if not m: print("   head names",[k[1][:200] for k in A if k[0].startswith(".text")])
     if not m: print(r,'no head self',old); continue
     m=m[0]; c=[(k,v) for k,v in B.items() if k[0].startswith('.text') and v[0]==m[0] and [x[:2] for x in v[1]]==[x[:2] for x in m[1]]]
+    lf=re.findall(r'^// Leaf: (\S+)',open(n).read(),re.M); c.sort(key=lambda x: x[0][1] not in lf)   # several functions with the same bytes: the row's own first
     print(r,'SAME' if c else 'DIFF %d v %s'%(len(m[0]),[(k[1][:60],len(v[0])) for k,v in B.items() if k[0].startswith('.text')]),[k[1] for k,v in c])
     for k,v in B.items():
         if k[0].startswith('.text') and k not in {x[0] for x in c}: print('    copy',k[1][:140],len(v[0]),'sel',v[2],'' if k in A else 'NEW')

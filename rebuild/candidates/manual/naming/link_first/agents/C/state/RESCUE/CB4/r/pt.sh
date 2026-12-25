@@ -14,7 +14,7 @@ with open(D+'/HAND.tsv','w') as f:
     for r in open(I+'rows.txt').read().split():
         if n.get(r,H.get(r,'-'))!='-': f.write('\t'.join([r,H.get(r,'-'),n.get(r,H.get(r,'-')),r])+'\n')
 P
-nice -n 19 bash $S/research/pre_tables.sh $D $L/r/pto_$K > $L/r/$K.pt.out 2>&1; 
+nice -n 19 bash $L/r/pre_tables4.sh $D $L/r/pto_$K > $L/r/$K.pt.out 2>&1; 
 # step 6 alone, with the kit's VT_GONE.tsv: the emitters' verdicts come from the same trial objects
 source $L/e.sh; O=$L/r/pto_$K; mkdir -p $O/em; for f in $O/n/*.obj.vt; do b=$(basename $f .obj.vt); cp $f $O/em/vt_$b.txt; done; G=$L/in/$K/VT_GONE.tsv; [ -f $G ] || G=
 for r in $(cat $L/in/$K/rows.txt); do [ -f $O/n/$r.obj.vt ] || { echo "$r ST6 NO VERDICT"; continue; }; if [ "$(tail -1 $O/n/$r.obj.vt)" = "GATE2 OK" ] && ! { [ -n "$G" ] && grep -q "^$r" $G; }; then continue; fi

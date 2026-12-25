@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/45/CSystemRegistry_CSystemRegistry_0045645d.cpp
++++ b/rebuild/src/compiled/00/45/CSystemRegistry_CSystemRegistry_0045645d.cpp
+@@ -1,19 +1,6 @@
+-#pragma optimize("s",on)
+-// Leaf: ?CSystemRegistry_dtor@@YIXPAUCSystemRegistry@@@Z
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CSystemRegistry {
+-    void* hRoot;
+-    void* hKey;
+-    void* field8;
+-    void* fieldC;
+-    void* field10;
+-};
+-
+-void __fastcall CSystemRegistry_dtor(CSystemRegistry* self)
+-{
+-    if (self->field10)
+-        free(self->field10);
+-    if (self->hRoot)
+-        free(self->hRoot);
+-}
+\ No newline at end of file
++// CSoundMap::~CSoundMap() -- the destructor the compiler makes for the member SoundMap of CEntitySoundDef: its two vector maps in reverse order
++// Leaf: ??1CSoundMap@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045645D.
++// Name: FableWin.pdb 0x01937DB4 (one PDB); Ego_r.pdb and FableWin.pdb flag it as compiler-generated. ~CEntitySoundDef 0x0045CE22 calls it.
++// TU: VC7.1 leaves it in the unit of 0x0045647D, whose class has the member; that unit is included below with no code of its own (Option S).
++#include "../src/compiled/00/45/CEntitySoundDef_CEntitySoundDef_0045647d.cpp"

@@ -9,6 +9,7 @@
 //   allocator proxy, whose (declared, out-of-line) constructor retail calls; the vector pointer is read before the
 //   temporary is built (a named local); the temporary's implicit destructor is inline as in family L148 (no user
 //   destructor: a declared one stores the derived vtable first).
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_DEF_CLASS_BASE

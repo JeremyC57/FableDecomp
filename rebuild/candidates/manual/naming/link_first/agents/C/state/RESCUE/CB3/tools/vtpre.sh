@@ -1,7 +1,7 @@
 # vtpre.sh KIT: before the build: compiles every row of in/KIT and compares its class tables with HEAD's (vtgate2 + vtbetter), as gate step 6 does. -> nv/vtp/KIT.txt
 K=$1; source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/ht.sh; O=$L/nv/vtp/$K; T=$O/t; mkdir -p $O/h $O/n $T/rebuild; R=$L/nv/vtp/$K.txt; : > $R
 W0=$W; for x in BASE ghidra_out tools; do ln -sfn $L/ht/$x $T/$x; done; cp -as $L/ht/rebuild/include $L/ht/rebuild/src $L/ht/rebuild/oracles $L/ht/rebuild/manifest $T/rebuild/ 2>/dev/null
-[ -d $L/in/$K/hdr ] && (cd $L/in/$K/hdr; find . -name '*.h' | while read f; do d=$(find $T/rebuild/include -path "*/${f#./}" | head -1); [ -z "$d" ] && d=$T/rebuild/include/engine/${f#./}; rm -f "${d:?}"; cp $f $d; done)
+[ -d $L/in/$K/hdr ] && (cd $L/in/$K/hdr; find . -name '*.h' | while read f; do d=$(find $T/rebuild/include -path "*/${f#./}" -not -path '*_quarantine*' | head -1); [ -z "$d" ] && d=$T/rebuild/include/engine/${f#./}; rm -f "${d:?}"; cp $f $d; done)
 W=$L/ht python3 - $K $T $O <<'P'
 import os,sys,re,subprocess
 L=os.environ['L'];LT=os.environ['LT']; os.chdir(L+'/ht'); sys.path[:0]=[LT+'/naming_batch']; import census_pairs as CP

@@ -1,8 +1,0 @@
-004405d0	std::_List_base<NPlayerGui::CScriptScreenText>::~_List_base
-00440cb0	std::list<NPlayerGui::CScriptScreenText>::~list
-004519c2	std::_Rb_tree<EOpinionDeedType, std::pair<const EOpinionDeedType, bool> >::~_Rb_tree
-00512890	std::_List_base<CIntelligentPointer<CThingAICreature> >::~_List_base
-005142e0	std::list<CIntelligentPointer<CThingAICreature> >::~list
-005938d5	std::pair<long, CDefPointer<const CContextSensitiveItemDef> >::`scalar deleting destructor'
-004df92a	std::map<EOpinionAttitudeType, float>::map
-007b7e70	std::_List_base<std::pair<long, float> >::~_List_base

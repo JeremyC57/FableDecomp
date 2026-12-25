@@ -51,3 +51,4 @@
 00f29d00=??0CCutsceneDef@@QAE@XZ
 00f29da0=??_GCCutsceneDef@@UAEPAXI@Z
 00f29dc0=??1CCutsceneDef@@UAE@XZ
+00472033=??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ

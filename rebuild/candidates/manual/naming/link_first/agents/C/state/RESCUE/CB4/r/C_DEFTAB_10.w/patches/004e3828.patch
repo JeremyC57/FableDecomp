@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/4e/CClockDef_GetSizeofClass_004e3828.cpp
 +++ b/rebuild/src/compiled/00/4e/CClockDef_GetSizeofClass_004e3828.cpp
-@@ -1,7 +1,13 @@
+@@ -1,7 +1,14 @@
 +// CClockDef::GetSizeofClass() -- the size of the definition class, 0x38 (slot 20 of the class table 0x01242C34)
  // Leaf: ?GetSizeofClass@CClockDef@@UAEKXZ
 -#pragma optimize("s",on)
@@ -11,6 +11,7 @@
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#include "engine/CClockDef.h"
++#pragma optimize("s", on)
 +
  unsigned long CClockDef::GetSizeofClass()
  {
