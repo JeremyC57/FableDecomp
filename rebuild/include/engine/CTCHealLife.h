@@ -6,7 +6,23 @@
 #include "engine/CIntelligentPointer.h"
 #include "stlport/fable_containers.h"
 class CSpecialAbilitiesHealLifeDef;class CThingCreatureBase;
+#ifdef FABLE_RETAIL_VT_CTCHEALLIFE
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCHealLife:public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCHEALLIFE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCHealLife(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHealLife();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCHEALLIFE_CANCELMOVE
  // Opt-in (PLAN7 Q2, row 0x007C3E90): Ego_r.pdb / FableWin.pdb ?CancelMove@CTCHealLife@@QAEXXZ (public, non-virtual; retail
@@ -20,13 +36,18 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CTCHEALLIFE_CTOR_PASS23
  // Both original PDB PUBLICs: original CThing& constructor.
-public: CTCHealLife(CThing&);
+public:
+#ifndef FABLE_RETAIL_VT_CTCHEALLIFE
+CTCHealLife(CThing&);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCHEALLIFE_ONREMOVE
 // PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
 // OnRemove in CTCHealLife; retail vftable 0x0126E36C slot 2 = 0x007C4420 (tail call to FinalCleanup 0x007C4320). Declaration only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCHEALLIFE
  virtual void OnRemove();                                            // slot 2, 0x007C4420
+#endif
 private:
  void FinalCleanup();                                                // 0x007C4320 ?FinalCleanup@CTCHealLife@@AAEXXZ
 public:
@@ -34,7 +55,9 @@ public:
  void StartHealingEffect();
 #ifdef FABLE_RETAIL_CTCHEALLIFE_FRAMEUPDATE_PASS26
  // Ego_r 0x007C2D30 / FableWin 0x02713BD0; retail vtable slot 0x0126E390.
+#ifndef FABLE_RETAIL_VT_CTCHEALLIFE
  virtual void FrameUpdate();
+#endif
 #endif
 private:
  CCharString GetLevelEffectName();

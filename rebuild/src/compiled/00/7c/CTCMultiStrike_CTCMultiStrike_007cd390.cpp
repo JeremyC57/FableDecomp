@@ -20,9 +20,11 @@
 //   the declaration the keys take a slot of their own). The switch has an explicit case 0 beside an identical default, tail-merged into
 //   one block (the 4-entry table from 0). The weapon / carrying / abilities lookups are the const PeekTC (LowerBound 0x004365B0); the
 //   emitter and sound-player lookups the non-const GetTC (0x0040F020). The parent is held in a reference for the sound and the noise.
+#define FABLE_RETAIL_VT_CTCMULTISTRIKE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED

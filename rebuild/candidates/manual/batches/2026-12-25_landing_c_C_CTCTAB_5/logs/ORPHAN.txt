@@ -1,0 +1,45 @@
+orphan check: 40 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13817 live self addresses added)
+orphan check: 40 symbols lose their last address
+orphan check: 5082 landed candidate objects
+orphan check: preprocessor cache 4708 hits, 604 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 5073 hits (230 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ??0CTCHitOnCollision@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCKraken@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureIntelligentPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CThingIntelligentPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAISummon_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCActionUseBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBerserk_dtor@@YIXPAVCTCBerserk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBerserk_scalar_deleting_destructor@@YIPAXPAVCTCBerserk@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGenerator_dtor@@YIXPAVCTCCreatureGenerator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGenerator_scalar_deleting_destructor@@YIPAXPAVCTCCreatureGenerator@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureModeManager_dtor@@YIXPAVCTCCreatureModeManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureModeManager_scalar_deleting_destructor@@YIPAXPAVCTCCreatureModeManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDPhysicalObstruction_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHealLife_dtor@@YIXPAVCTCHealLife@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHealLife_scalar_deleting_destructor@@YIPAXPAVCTCHealLife@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroReceiveItems_dtor@@YIXPAVCTCHeroReceiveItems@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroReceiveItems_scalar_deleting_destructor@@YIPAXPAVCTCHeroReceiveItems@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHitOnCollision_Alloc@@YIPAVCTCHitOnCollision@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCKraken_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCKraken_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCObstacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWaterWader_dtor@@YIXPAUCTCWaterWader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWaterWader_scalar_deleting_destructor@@YIPAXPAUCTCWaterWader@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWillLightning_dtor@@YIXPAVCTCWillLightning@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWillLightning_scalar_deleting_destructor@@YIPAXPAVCTCWillLightning@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreatureCount_013bad54@@3HA: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCBoastUI@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCBoastingPosition@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCFireballSpell@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCGhostSword@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCHeroCentreDoorMarker@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GeneratorVtable_01268c24@@3PAIA: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCBoastUI@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCBoastingPosition@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCFireballSpell@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCGhostSword@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCHeroCentreDoorMarker@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_LightningBeamEffect@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LightningBeamLargeEffect@@3JA: 0 landed objects define or reference it, 0 not cleared

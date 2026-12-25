@@ -28,7 +28,23 @@ class CThing;
 class CThingCreatureBase;
 class CSpecialAbilitiesLightningSpellDef;
 enum ELightningState;                                                    // MS forward enum (Ego_r.pdb)
+#ifdef FABLE_RETAIL_VT_CTCWILLLIGHTNING
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCWillLightning : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCWILLLIGHTNING
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCWillLightning(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+    virtual ~CTCWillLightning();
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_ACTIVATE_PASS26
     // FableWin and Ego_d TPI 0x3208B entries with enumerators from 0x3208A.
@@ -112,7 +128,9 @@ public:
     // ?MakeRandomBeam@..@AAEX_N@Z (0x007A1870), and the private FableWin-only (inline in Ego_r and retail) ?ChangeState@..@AAEXW4ELightningState@1@@Z
     // (FableWin 0x026B66A0: m_fTimeBase = m_fTime, then the state; retail 0x007A27F6 / 0x007A29A9 store in place) and ?IsInactive@..@AAE_NXZ (FableWin 0x026B7A60:
     // 0 or 6; retail 0x007A2A9F tests both in place).
+#ifndef FABLE_RETAIL_VT_CTCWILLLIGHTNING
     virtual void FrameUpdate();                              // 0x007A2640
+#endif
     void StopLoopingSound();                                 // 0x007A0490
 private:
     void InitialiseBeams();                                  // 0x007A16F0
@@ -124,7 +142,14 @@ private:
     bool IsInactive() { return m_lsState == 0 || m_lsState == 6; }
 public:
 #endif
+#ifdef FABLE_RETAIL_VT_CTCWILLLIGHTNING
+private:
+    void SetLevel(long level);                               // 0x0079F810 (typed), called by the constructor
+public:
+    long             WeaponState;                            // +0x0c (CTCSpecialAbilities::EWEAPON_STATE)
+#else
     unsigned char    WeaponState[0x4];                       // +0x0c EWEAPON_STATE (CTCSpecialAbilities)
+#endif
     bool             LeftHandAnim;                           // +0x10
     CIntelligentPointer<CThing> PItemRemoved;                // +0x11
     long             AIHoldingDownTimer;                     // +0x1c
@@ -202,7 +227,23 @@ class CDefPointeeBase;
 #endif
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CTCWILLLIGHTNING
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCWillLightning {
+#ifdef FABLE_RETAIL_VT_CTCWILLLIGHTNING
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCWillLightning(CThing &);
+public:
+    virtual ~CTCWillLightning();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 public:
 #ifndef FABLE_RETAIL_CTCWILLLIGHTNING_VSLOTS
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
@@ -263,14 +304,18 @@ public:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCWILLLIGHTNING
     virtual bool HasFrameUpdate() const;  // slot 8, 0x007A4080
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CTCWILLLIGHTNING_VSLOTS3
 // agentFAM05 (2026-11-11): retail virtual(s) this declaration lacks, declaration only (no layout change; the vtable exists). Slots from the TLC
 // vtable (agentFAM03 proof, re-verified by agentFAM05); spellings from the Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCWILLLIGHTNING
     virtual void OnKill();  // slot 14, 0x007A0D70
+#endif
 private:
     void FinalCleanup();    // 0x007A0950 ?FinalCleanup@CTCWillLightning@@AAEXXZ
 public:
@@ -279,7 +324,9 @@ public:
 // PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
 // OnRemove in CTCWillLightning; retail vftable 0x0126C724 slot 2 = 0x007A0D80 (tail call to FinalCleanup 0x007A0950). Declaration only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCWILLLIGHTNING
     virtual void OnRemove();                                         // slot 2, 0x007A0D80
+#endif
 public:
 #endif // FABLE_RETAIL_CTCWILLLIGHTNING_ONREMOVE
 };

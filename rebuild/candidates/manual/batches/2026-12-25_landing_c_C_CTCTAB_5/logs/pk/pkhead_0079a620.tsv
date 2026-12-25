@@ -1,0 +1,6 @@
+# leaf ??1CTCSummonSpell@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0079bbf0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@QAEXXZ
+EQ	EQ	0079bc20	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@QAE@XZ
+EQ	EQ	0079bdf0	c	pickany	78	78	n	y	??_GCTCSummonSpell@@UAEPAXI@Z

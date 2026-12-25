@@ -1,0 +1,41 @@
+moves 38 expected 38
+
+MOVE	004d56f3	split_fixable	->	agree_pdb	1	?Alloc@CTCHitOnCollision@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d95cf	agree_unverified	->	agree_pdb	1	??_GCTCObstacle@@UAEPAXI@Z
+MOVE	004dbf76	agree_unverified	->	agree_pdb	1	??_GCTCActionUseBase@@UAEPAXI@Z
+MOVE	004e141b	agree_unverified	->	agree_pdb	1	??_GCTCKraken@@UAEPAXI@Z
+MOVE	004e1437	split_unknown	->	agree_pdb	1	??1CTCKraken@@UAE@XZ
+MOVE	004e15f0	agree_unverified	->	agree_pdb	1	??_GCTCDPhysicalObstruction@@UAEPAXI@Z
+MOVE	004e183a	agree_unverified	->	agree_pdb	1	??_GCTCAISummon@@UAEPAXI@Z
+MOVE	0056ac80	split_fixable	->	agree_pdb	1	??1CTCBoastUI@@UAE@XZ
+MOVE	0056e410	agree_unverified	->	agree_pdb	1	??_GCTCBoastUI@@UAEPAXI@Z
+MOVE	0073aea0	split_fixable	->	agree_pdb	1	??1CTCCreatureModeManager@@UAE@XZ
+MOVE	007442b0	agree_unverified	->	agree_pdb	1	??_GCTCCreatureModeManager@@UAEPAXI@Z
+MOVE	0074ab00	split_unknown	->	agree_pdb	1	??1CTCCreatureGenerator@@UAE@XZ
+MOVE	0074dd90	agree_unverified	->	agree_pdb	1	??_GCTCCreatureGenerator@@UAEPAXI@Z
+MOVE	0077f5c0	split_fixable	->	agree_pdb	1	??1CTCHeroCentreDoorMarker@@UAE@XZ
+MOVE	0077fed0	agree_unverified	->	agree_pdb	1	??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z
+MOVE	00781df0	split_fixable	->	agree_pdb	1	??1CTCBoastingPosition@@UAE@XZ
+MOVE	00782700	agree_unverified	->	agree_pdb	1	??_GCTCBoastingPosition@@UAEPAXI@Z
+MOVE	0078c080	split_fixable	->	agree_pdb	1	??1CTCBerserk@@UAE@XZ
+MOVE	0078db00	agree_unverified	->	agree_pdb	1	??_GCTCBerserk@@UAEPAXI@Z
+MOVE	00798310	agree_unverified	->	agree_pdb	1	??_GCTCUnholyPower@@UAEPAXI@Z
+MOVE	007a07f0	split_fixable	->	agree_pdb	1	??1CTCWillLightning@@UAE@XZ
+MOVE	007a4090	agree_unverified	->	agree_pdb	1	??_GCTCWillLightning@@UAEPAXI@Z
+MOVE	007b5ba0	split_fixable	->	agree_pdb	1	??1CTCWaterWader@@UAE@XZ
+MOVE	007b62e0	agree_unverified	->	agree_pdb	1	??_GCTCWaterWader@@UAEPAXI@Z
+MOVE	007c3f10	split_fixable	->	agree_pdb	1	??1CTCHealLife@@UAE@XZ
+MOVE	007c53d0	agree_unverified	->	agree_pdb	1	??_GCTCHealLife@@UAEPAXI@Z
+MOVE	007c5660	split_fixable	->	agree_pdb	1	??1CTCGhostSword@@UAE@XZ
+MOVE	007c66b0	agree_unverified	->	agree_pdb	1	??_GCTCGhostSword@@UAEPAXI@Z
+MOVE	007c7720	split_unknown	->	split_fixable	3	?GetDef_007c7720@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	007c81b0	agree_unverified	->	agree_pdb	1	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z
+MOVE	007c8760	split_fixable	->	agree_pdb	1	??1CTCFireballSpell@@UAE@XZ
+MOVE	007c95c0	agree_unverified	->	agree_pdb	1	??_GCTCFireballSpell@@UAEPAXI@Z
+MOVE	007ca8e0	split_fixable	->	agree_pdb	1	??1CTCHeroReceiveItems@@UAE@XZ
+MOVE	007cbd80	agree_unverified	->	agree_pdb	1	??_GCTCHeroReceiveItems@@UAEPAXI@Z
+MOVE	01268c24	split_fixable	->	agree_pdb	1	
+MOVE	013bad54	split_fixable	->	agree_pdb	1	
+MOVE	013bae10	split_fixable	->	agree_pdb	1	
+MOVE	013bae14	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

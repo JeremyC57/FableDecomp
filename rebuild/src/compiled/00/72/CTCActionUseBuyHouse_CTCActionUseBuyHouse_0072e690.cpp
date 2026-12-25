@@ -1,5 +1,5 @@
 // CTCActionUseBuyHouse::CTCActionUseBuyHouse(CThing&) -- CTCActionUseBase(owner) inline, own vtable, null def, no pending confirmation, join the global update list
-// Leaf: ??0CTCActionUseBuyHouse
+// Leaf: ??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z
 // Naming (NF457, r454b unit with 0x004D321B and 0x0072F040): the constructor takes `CThing&`, ??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCActionUseBuyHouse@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged. The in-class CTCActionUseBase model above keeps its (CThing*) form (its COMDAT would otherwise collide with the 0x004DA939 row).
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -18,44 +18,22 @@
 // is the /Os 0x004DA939): the base's two members are stored BEFORE the derived vtable (the base's
 // vtable store is dead and dropped), the derived members after it from one zero register, then the
 // body's call. engine/CTCBase.h holds the layout only, so the root is modelled as `CTCBase`.
-class CThing;
-class CActionUseDef;
-class CBuyHouseDef;
-
-class CTCBase { public:                                      // engine/CTCBase.h layout (0xc bytes)
-    virtual void v00();
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    CTCBase(CThing& thing);                           // 0x00686800
-public:
-    void AddToGlobalTCs();   // 0x00686ED0
-};
-
-template<class T>
-class CDefPointer { public:
-    const T* m_pDef;
-    CDefPointer() : m_pDef(0) { }
-};
-
-class CTCActionUseBase : public CTCBase { public:                   // vtable 0x0123F09C
-    CDefPointer<CActionUseDef> PActionUseDef;               // +0x0c
-    bool                       Usable;                      // +0x10
-    virtual void v00();
-    CTCActionUseBase(CThing* owner) : CTCBase(*owner), Usable(true) { }
-};
-
-struct CTCActionUseBuyHouse : CTCActionUseBase {            // vtable 0x01266A7C
-    CDefPointer<CBuyHouseDef> PDef;                         // +0x14
-    bool                      WaitingForConfirmation;       // +0x18
-    long                      HouseQuestion;                // +0x1c
-    virtual void v00();
-    CTCActionUseBuyHouse(CThing& owner);
-};
+// Class: engine/CTCActionUseBuyHouse.h, which declares every virtual function: the object now carries the whole class table 0x01266A7C.
+// The destructor 0x0072E6C0 stands in the same file, as retail expands it in the deleting destructor 0x0072F040.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+#define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#define FABLE_RETAIL_CTCACTIONUSEBASE_INLINE_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCActionUseBuyHouse.h"
 
 CTCActionUseBuyHouse::CTCActionUseBuyHouse(CThing& owner)
-    : CTCActionUseBase(&owner)
-    , WaitingForConfirmation(false)
+    : CTCActionUseBase(owner), WaitingForConfirmation(false)
 {
     AddToGlobalTCs();
+}
+
+CTCActionUseBuyHouse::~CTCActionUseBuyHouse()
+{
+    RemoveFromGlobalTCs();
 }

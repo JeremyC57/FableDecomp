@@ -1,0 +1,8 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	8020dbe90bfc152ba8a8df931ff5831d75e577c7	8020dbe90bfc152ba8a8df931ff5831d75e577c7	same
+relocs	2	2	same
+  reloc	+8	type 20	??0CTCBase@@QAE@AAVCThing@@@Z
+  reloc	+e	type 6	??_7CTCActionUseBase@@6B@
+IDENTICAL

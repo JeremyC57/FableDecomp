@@ -1,0 +1,28 @@
+addr       parity           behav  name
+004e141b   WARN STANDIN_LEAF ??_GCTCKraken@@UAEPAXI@Z (catalog CTCKraken::`scalar_deleting_destructor'; names another function)
+004e141b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0078c210   RELOCATION_MATCH PASS   CTCBerserk
+007e2d70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  004e141b RELOCATION_MATCH CTCKraken::??_GCTCKraken@@UAEPAXI@Z
+  0078c210 RELOCATION_MATCH CTCBerserk::??0CTCBerserk@@QAE@AAVCThing@@@Z
+  007e2d70 RELOCATION_MATCH CTCFineDialogue::??_GCTCFineDialogue@@UAEPAXI@Z
+addr       parity           behav  name
+0071a730   RELOCATION_MATCH PASS   RemoveFromMapwho
+00798310   WARN STANDIN_LEAF ??_GCTCUnholyPower@@UAEPAXI@Z (catalog CTCUnholyPower::`scalar_deleting_destructor'; names another function)
+00798310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0078db00   WARN STANDIN_LEAF ??_GCTCBerserk@@UAEPAXI@Z (catalog CTCBerserk::`scalar_deleting_destructor'; names another function)
+0078db00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  0071a730 RELOCATION_MATCH CTCMapwho::?RemoveFromMapwho@CTCMapwho@@QAEXXZ
+  00798310 RELOCATION_MATCH CTCUnholyPower::??_GCTCUnholyPower@@UAEPAXI@Z
+  0078db00 RELOCATION_MATCH CTCBerserk::??_GCTCBerserk@@UAEPAXI@Z
+addr       parity           behav  name
+0071a790   RELOCATION_MATCH PASS   ~CTCMapwho
+007cd390   RELOCATION_MATCH PASS   CTCMultiStrike
+
+WINS: 2
+  0071a790 RELOCATION_MATCH CTCMapwho::??1CTCMapwho@@UAE@XZ
+  007cd390 RELOCATION_MATCH CTCMultiStrike::??0CTCMultiStrike@@QAE@AAVCThing@@@Z

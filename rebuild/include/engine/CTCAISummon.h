@@ -5,7 +5,22 @@
 #include "engine/CIntelligentPointer.h"
 #include "engine/CSummonDef.h"
 #include "stlport/fable_containers.h"
+#ifdef FABLE_RETAIL_VT_CTCAISUMMON
+class CCharString; class C3DVector; enum ETCInterfaceType;
+#endif
 class CTCAISummon : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCAISUMMON
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCAISummon(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+private:
+#endif
     static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;
     CDefPointer<const CSummonDef> PSummonDef;
     std::list<CIntelligentPointer<CThing> > MySummonedCreatures;
@@ -15,5 +30,5 @@ public:
     long GetNumberCanSummon() const;
     long SummonCreatures(const C3DVector* summonCentre);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCAISummon)==0x18);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CTCAISummon)==0x18);
 #endif

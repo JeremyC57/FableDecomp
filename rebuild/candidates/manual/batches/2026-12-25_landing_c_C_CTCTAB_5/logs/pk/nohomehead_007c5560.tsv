@@ -1,0 +1,12 @@
+??$GetInterface@VCTCInventoryAbilities@@@CThing@@QBE_NPAPAVCTCInventoryAbilities@@J@Z
+??0?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@QAE@XZ
+??0?$CRetailVector@J@@QAE@XZ
+??0?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??0?$CRetailVector@V?$CIntelligentPointer@VCThingAICreature@@@@@@QAE@XZ
+??0?$SRetailAllocProxy@J@@QAE@PAJ@Z
+??0?$SRetailAllocProxy@V?$CIntelligentPointer@VCThing@@@@@@QAE@PAV?$CIntelligentPointer@VCThing@@@@@Z
+??0?$SRetailAllocProxy@V?$CIntelligentPointer@VCThingAICreature@@@@@@QAE@PAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+??C?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@QBEPBVCSpecialAbilitiesGhostSwordDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

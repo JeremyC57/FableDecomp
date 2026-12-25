@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004D95EB now binds its PDB spelling ??1CTCObstacle@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCObstacle_Destruct@@YIXPAX@Z.
-class CTCObstacle { public: virtual ~CTCObstacle(); };
-void* __fastcall CTCObstacle_ScalarDeletingDestructor(void* obstacle, int, unsigned int flags)
-{
-    reinterpret_cast<CTCObstacle*>(obstacle)->CTCObstacle::~CTCObstacle();
-    if (flags & 1)
-        operator delete(obstacle);
-    return obstacle;
-}
+// CTCObstacle::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCObstacle@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D95CF, slot 0 of the class table 0x0123E28C of CTCObstacle.
+// TU: VC7.1 writes the function beside the class table. The file of the function 0x004D63FB stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp"

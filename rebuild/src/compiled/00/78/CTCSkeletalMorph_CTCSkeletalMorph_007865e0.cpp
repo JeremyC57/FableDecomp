@@ -13,37 +13,25 @@
 // PSkeletalMorph (CCountedPointer<C3DSkeletalMorph>: Data, Info) +0x1C.
 // Shape: one shared zero register (ebx) for every init-list zero; the CArray as STLport _Vector_base with the
 // _STLP_alloc_proxy end member; the new-expression's null test feeds Reset.
+// Class: engine/CTCSkeletalMorph.h, which declares every virtual function: the object now carries the whole class table 0x0126B6F4.
+// The destructor (written by hand in all three PDB records) has no address of its own in Fable.exe: retail expands it in the deleting destructor 0x007874C0.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-#include <stddef.h>
-void* __cdecl operator new(size_t size);            // 0x00BFEA1A
-class CThing;
-class C3DSkeletalMorph { public:
-    unsigned char _data[0x18];
-    C3DSkeletalMorph();                             // 0x00A44E80
-};
-template <class T> struct _STLP_alloc_proxy {
-    T* _M_data;
-    _STLP_alloc_proxy(T* p) : _M_data(p) { }
-};
-template <class T> class CArray { public:                  // retail 12 bytes: STLport _Vector_base layout
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T> _M_end_of_storage;
-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-#include "engine/CCountedPointer.h"
-class CTCSkeletalMorph : public CTCBase { public:                 // vtable 0x0126B6F4
-    class CSkeletalMorph;
-    bool                              Changed;          // +0x0c
-    CArray<CSkeletalMorph>            Morphs;           // +0x10
-    CCountedPointer<C3DSkeletalMorph> PSkeletalMorph;   // +0x1c
-    CTCSkeletalMorph(CThing& thing);
-};
+#define FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
+#define FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#define FABLE_RETAIL_VT_CTCSKELETALMORPH
+#include "engine/CTCSkeletalMorph.h"
+namespace std {
+template<> vector<CTCSkeletalMorph::CSkeletalMorph>::~vector();   // 0x00787340
+}
+#include "engine/C3DSkeletalMorph.h"
 
 CTCSkeletalMorph::CTCSkeletalMorph(CThing& thing)
-    : CTCBase(thing)
-    , Changed(false)
+    : CTCBase(thing), Changed(false)
 {
     PSkeletalMorph.Reset(new C3DSkeletalMorph);
+}
+
+inline CTCSkeletalMorph::~CTCSkeletalMorph()
+{
 }

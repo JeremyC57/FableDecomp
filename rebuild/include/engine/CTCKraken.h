@@ -96,7 +96,9 @@ private:
  CTCKraken::EKrakenBossPhase Phase;
  CTCKraken::EKrakenMode Mode;
 public:
+#ifndef FABLE_RETAIL_CTCKRAKEN_IMPLICIT_DTOR   // off by default. Both PDBs mark the destructor as compiler-generated: the file of the constructor makes it (0x004E1437)
  virtual ~CTCKraken();
+#endif
  CTCKraken & operator=(const CTCKraken & p0);
 };
 FABLE_STATIC_ASSERT_AT(95, sizeof(CTCKraken)==104);

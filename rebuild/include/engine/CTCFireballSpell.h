@@ -20,7 +20,23 @@
 #include "engine/CDefPointer.h"
 class CSpecialAbilitiesFireballSpellDef;
 #endif
+#ifdef FABLE_RETAIL_VT_CTCFIREBALLSPELL
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCFireballSpell : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCFIREBALLSPELL
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCFireballSpell(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCFireballSpell();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_FIREBALL_SPELL; }
     void CancelMove();                                                   // 0x007C8FD0
@@ -59,13 +75,17 @@ public:
     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;
     // spellings from the Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCFIREBALLSPELL
     virtual bool HasFrameUpdate() const;  // slot 8, 0x007C95B0
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CTCFIREBALLSPELL_VSLOTS2
 // agentFAM04 (2026-11-11): retail virtuals and the non-virtual they call (Ego_r.pdb / FableWin.pdb spellings; TLC vtable slots aligned with the Xbox 360 Test PDB order). Declarations only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCFIREBALLSPELL
     virtual void OnKill();                                               // slot 14, 0x007C9160 (tail call to FinalCleanup)
+#endif
 private:
     void FinalCleanup();                                                 // 0x007C90A0 ?FinalCleanup@CTCFireballSpell@@AAEXXZ
 public:
@@ -74,7 +94,9 @@ public:
 // PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
 // OnRemove in CTCFireballSpell; retail vftable 0x0126E964 slot 2 = 0x007C9170 (tail call to FinalCleanup 0x007C90A0). Declaration only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCFIREBALLSPELL
     virtual void OnRemove();                                         // slot 2, 0x007C9170
+#endif
 public:
 #endif // FABLE_RETAIL_CTCFIREBALLSPELL_ONREMOVE
 };

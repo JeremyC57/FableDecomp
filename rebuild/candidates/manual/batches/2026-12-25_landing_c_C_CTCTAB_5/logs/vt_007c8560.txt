@@ -1,0 +1,3 @@
+007c8560.obj ??_7CTCHitOnCollision@@6B@ retail 0126e7a4 slots 28 OK notes 0
+  0 OK 007c8540 ??_ECTCHitOnCollision@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -1,0 +1,4 @@
+# leaf ??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCActionUseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCBuyHouseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0CTCActionUseBase@@QAE@PAVCThing@@@Z

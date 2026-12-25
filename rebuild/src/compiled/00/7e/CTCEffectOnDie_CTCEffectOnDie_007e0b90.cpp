@@ -1,37 +1,10 @@
 // CTCEffectOnDie::~CTCEffectOnDie() -- own vtable, destroy DeathSoundCriteria (+0x1c), then the CTCBase destructor (tail jump)
+// Leaf: ??1CTCEffectOnDie@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0B90, length 25 bytes. Vtable 0x0126FEB4 (CTCEffectOnDie).
 // Callees: CCharString::~CCharString @ 0x0099EAE0 (labelled "_Cons_val<...>", propagated), CTCBase::~CTCBase @ 0x00686830 (stores vtable
 // 0x0125BE0C and jumps to CBase::~CBase; labelled "~CChunkedFileChunk", propagated).
 // Layout from Ego_r.pdb CTCEffectOnDie (36 bytes): StartedNonRecoverableFadeout +0xc, Effect +0x10, Timer +0x14, FadeOutTimer +0x18,
-// DeathSoundCriteria +0x1c, Pausable +0x20, Paused +0x21. Shape: the plain `??1` body (a polymorphic class with a non-virtual
-// destructor in the model so the lander grades the non-deleting symbol), `mov ecx,esi ; pop esi ; jmp` into the base.
-// Leaf: ??1CTCEffectOnDie@@UAE@XZ
-#define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
-class CCharString; enum ETCInterfaceType;
-class CCharString { public:                                // 4 bytes
-    void* storage_;
-    ~CCharString();                                 // 0x0099EAE0
-};
-class CTCEffectOnDie : public CTCBase {   // vtable 0x0126FEB4
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual ~CTCEffectOnDie();
-    virtual bool HasFrameUpdate() const;
-    virtual void FrameUpdate();
-    virtual void OnDie();
-public:
-    bool        StartedNonRecoverableFadeout;       // +0x0c
-    long        Effect;                             // +0x10
-    long        Timer;                              // +0x14
-    long        FadeOutTimer;                       // +0x18
-    CCharString DeathSoundCriteria;                 // +0x1c
-    bool        Pausable;                           // +0x20
-    bool        Paused;                             // +0x21
-};
-
-CTCEffectOnDie::~CTCEffectOnDie()
-{
-}
+// DeathSoundCriteria +0x1c, Pausable +0x20, Paused +0x21. Shape: an empty body; `mov ecx,esi ; pop esi ; jmp` into the base.
+// TU: the destructor stands in the file of the constructor 0x007E0B50, as Fable.exe has it in line in the deleting destructor 0x007E0DB0 beside the class
+//   table. That file is included with no code of its own.
+#include "../src/compiled/00/7e/CTCEffectOnDie_CTCEffectOnDie_007e0b50.cpp"

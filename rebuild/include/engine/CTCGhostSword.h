@@ -30,7 +30,23 @@ template<> void vector<CIntelligentPointer<CThing> >::push_back(const CIntellige
 template<> void vector<CIntelligentPointer<CThingAICreature> >::push_back(const CIntelligentPointer<CThingAICreature>&);
 }
 #endif
+#ifdef FABLE_RETAIL_VT_CTCGHOSTSWORD
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCGhostSword : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCGHOSTSWORD
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCGhostSword(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCGhostSword();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
 public:
 static bool FABLE_FASTCALL IsThingGhostSword(const CThing*);
@@ -38,12 +54,16 @@ static bool FABLE_FASTCALL IsThingGhostSword(const CThing*);
 public:
 #ifdef FABLE_RETAIL_CTCGHOSTSWORD_FRAME
     // Retail opt-in (Codex pass18): original Ego_r30739 public methods, native vtable126e494 slot9.
+#ifndef FABLE_RETAIL_VT_CTCGHOSTSWORD
     virtual void FrameUpdate();
+#endif
     void UpdateGhostSwordParticleEffects();
 #endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GHOST_SWORD; }
 #ifdef FABLE_RETAIL_GHOST_SWORD_FIXTURE_PASS27
+#ifndef FABLE_RETAIL_VT_CTCGHOSTSWORD
     CTCGhostSword(CThing&);
+#endif
 #endif
     std::vector<CIntelligentPointer<CThingAICreature> > GetSummonedCreatures() const { return Minions; }
 private:
@@ -67,9 +87,13 @@ private:
     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;
     // spellings from the Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCGHOSTSWORD
     virtual bool HasFrameUpdate() const;  // slot 8, 0x007C66A0
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCGHOSTSWORD
     virtual void OnKill();  // slot 14, 0x007C5460
+#endif
 public:
 #endif
 };

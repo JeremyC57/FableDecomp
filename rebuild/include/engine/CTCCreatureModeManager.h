@@ -1,3 +1,18 @@
+// Virtual functions as in both PDBs and in the retail table 0x01268854 (slots beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CTCCREATUREMODEMANAGER
+#ifndef FABLE_RETAIL_CTCCREATUREMODEMANAGER_CTOR_PASS23
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_CTOR_PASS23
+#endif
+#ifndef FABLE_RETAIL_CTCCREATUREMODEMANAGER_VSLOTS
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_VSLOTS
+#endif
+#ifndef FABLE_RETAIL_CTCCREATUREMODEMANAGER_FRAMEUPDATE
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_FRAMEUPDATE
+#endif
+#ifndef FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS
+#endif
+#endif
 #if !defined(FABLE_ENGINE_CTCCREATUREMODEMANAGER_H) && !defined(FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS)
 #define FABLE_ENGINE_CTCCREATUREMODEMANAGER_H
 #include "engine/CTCBase.h"
@@ -5,6 +20,9 @@
 #include "engine/CAnimFilterOfGroup.h"
 #endif
 #ifdef FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26
+#include "engine/NCreatureMode.h"
+#endif
+#ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_IDLEMODES_VECTOR
 #include "engine/NCreatureMode.h"
 #endif
 #include "engine/CCountedPointer.h"
@@ -22,6 +40,10 @@ public:
     // Both original PDB complete type records: public CThing& constructor and virtual destructor.
     explicit CTCCreatureModeManager(CThing& thing);
     virtual ~CTCCreatureModeManager();
+#endif
+#ifdef FABLE_RETAIL_VT_CTCCREATUREMODEMANAGER
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21
+    virtual CCharString GetClassTypeName() const;                        // slot 22
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_ENTITY_MODE_MANAGER; }
     class CModeBase {
@@ -162,7 +184,11 @@ public:
 private:
     std::list<CCountedPointer<CModeBase> > PModes;
     long TimeLeftForCurrentMode,TimeForNextIdleMode;
+#ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_IDLEMODES_VECTOR // retail opt-in (row 0x0073AF00): the member with its PDB type, which the constructor and the destructor need. Same 12 bytes.
+    std::vector<NCreatureMode::EMode> AvailableIdleModes;
+#else
     unsigned char AvailableIdleModes[12]; // std::vector<NCreatureMode::EMode>.
+#endif
 #ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

@@ -1,0 +1,10 @@
+# leaf ??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+NEQ	NEQ	005ba4f1	b,c	pickany	53	5	n	y	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VCSkeletalMorph@CTCSkeletalMorph@@@@QAE@PAVCSkeletalMorph@CTCSkeletalMorph@@@Z
+NEQ	NEQ	005ba0f8	b,c	pickany	53	44	n	n	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ
+NEQ	NEQ	00786a20	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VC3DSkeletalMorph@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCSkeletalMorph@CTCSkeletalMorph@@@@QAE@XZ
+EQ	EQ	00786bf0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXPAVC3DSkeletalMorph@@@Z
+NEQ	NEQ	007874c0	c	pickany	40	54	n	y	??_GCTCSkeletalMorph@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+007e2d70.obj ??_7CTCFineDialogue@@6B@ retail 01270274 slots 28 OK notes 0
+  0 OK 007e2d70 ??_ECTCFineDialogue@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

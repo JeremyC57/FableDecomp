@@ -2,6 +2,7 @@
 // Leaf: ??0CTCBerserk@@QAE@AAVCThing@@@Z
 // Retail: Fable.exe 0x0078C210, 602 bytes (`ret 4` at 0x0078C467; next function 0x0078C470).
 // Retail-asm: 0x0078C2B8..0x0078C2F0 `fadd [ebp-8] ; fistp dword ptr [ebp+8] ; fild [ebp+8] ; fsub [ebp-4] ; fstp [ebp-10h] ; mov eax,[ebp-0Ch] ; cmp eax,[ebp-10h] ; jne ; dec dword ptr [ebp+8]` -- the shared engine/GFFloatToLongCeil.h inline-asm ceiling expanded in place (the row carries no asm of its own).
+#define FABLE_RETAIL_VT_CTCBERSERK
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
