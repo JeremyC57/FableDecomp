@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 133 landed candidate objects
+orphan check: preprocessor cache 124 hits, 29 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 120 hits (20 of them thin rows read from their unit), 13 compiled ($S/orphan_cache)
+  ??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared

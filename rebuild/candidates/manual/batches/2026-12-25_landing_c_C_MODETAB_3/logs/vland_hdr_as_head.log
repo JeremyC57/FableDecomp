@@ -1,0 +1,19 @@
+addr       parity           behav  name
+008d7c20   RELOCATION_MATCH PASS   CModeCarryingWeaponStand
+0073e5f0   WARN STANDIN_LEAF ??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeCarryingStandBase::`scalar_deleting_destructor'; names another function)
+0073e5f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  008d7c20 RELOCATION_MATCH NCreatureMode::CModeCarryingWeaponStand::??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z
+  0073e5f0 RELOCATION_MATCH NCreatureMode::CModeCarryingStandBase::??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+008e3610   WARN STANDIN_LEAF ??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeCarryingWeaponStand::`scalar_deleting_destructor'; names another function)
+008e3610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  008e3610 RELOCATION_MATCH NCreatureMode::CModeCarryingWeaponStand::??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+008e37c0   RELOCATION_MATCH PASS   ~CModeScorpionKingTailPlunge
+
+WINS: 1
+  008e37c0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ

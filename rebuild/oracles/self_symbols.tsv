@@ -9530,7 +9530,7 @@ address	symbol	status	leaf_given
 00739db0	??1CAnimFilterOfGroup@@UAE@XZ	RELOCATION_MATCH	??1CAnimFilterOfGroup@@UAE@XZ
 00739df0	??1CAnimFilterOf3Groups@@UAE@XZ	RELOCATION_MATCH	??1CAnimFilterOf3Groups
 00739e40	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z	MATCH	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z
-0073a0a0	?CModeCarryingWeaponStand_Alloc@@YIPAUCModeCarryingWeaponStand@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+0073a0a0	?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 0073a290	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 0073a540	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 0073a5d0	??1CModeDragonBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeDragonBase@NCreatureMode@@UAE@XZ
@@ -9558,7 +9558,7 @@ address	symbol	status	leaf_given
 0073e3e0	??_GCModeStandFront@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeStandFront@NCreatureMode@@UAEPAXI@Z
 0073e4d0	??_GCModeStandLeft@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeStandLeft@NCreatureMode@@UAEPAXI@Z
 0073e5c0	??_GCModeStandRight@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeStandRight@NCreatureMode@@UAEPAXI@Z
-0073e5f0	?ScalarDeletingDestructor@CModeCarryingStandBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0073e5f0	??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z
 0073e6a0	?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ
 0073e790	??$remove_if@VCIsType@CModeBase@CTCCreatureModeManager@@@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXVCIsType@CModeBase@CTCCreatureModeManager@@@Z	RELOCATION_MATCH	??$remove_if@VCIsType@CModeBase@CTCCreatureModeManager@@@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@
 0073e8f0	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	RELOCATION_MATCH	??0CAnimFilterOfGroup@
@@ -9616,7 +9616,7 @@ address	symbol	status	leaf_given
 0073fd80	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
 0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fe70	?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0073ff40	?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0073ff40	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z
 0073ff70	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z
 00740010	??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z
 007400e0	??_GCModeSitBench@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeSitBench@NCreatureMode@@UAEPAXI@Z
@@ -14831,7 +14831,7 @@ address	symbol	status	leaf_given
 008d79a0	?OnDeactivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnDeactivate
 008d79f0	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnDeactivate
 008d7bb0	?KillBeamEffect@CModeDragonStrafeBurninate@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	EndBeamEffect
-008d7c20	??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingWeaponStand@
+008d7c20	??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z
 008d7cd0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSleepBed
 008d7d60	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z
 008d7de0	??0CModeRockTrollVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	CModeRockTrollVulnerable
@@ -14902,9 +14902,9 @@ address	symbol	status	leaf_given
 008e3430	??$__partition@PAVC3DVector@@VCIsUsableIciclePoint@?A0x67e25ad2@@@std@@YIPAVC3DVector@@PAV1@0VCIsUsableIciclePoint@?A0x67e25ad2@@ABUbidirectional_iterator_tag@0@@Z	RELOCATION_MATCH	??$__partition@PAVC3DVector@@VCIsUsableIciclePoint@?A0x67e25ad2@@@std@@YIPAVC3DVector@@PAV1@0VCIsUsableIciclePoint@?A0x67e25ad2@@ABUbidirectional_iterator_tag@0@@Z
 008e34c0	??$__copy@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@H@std@@YIPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@H@std@@YIPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
 008e3570	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z
-008e35f0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
+008e35f0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ	MATCH	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ
 008e3600	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	MATCH	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ
-008e3610	?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008e3610	??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z
 008e3660	??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z
 008e36b0	??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z
 008e3700	??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z
@@ -34365,3 +34365,6 @@ address	symbol	status	leaf_given
 00910830	??0CModeSitChairStudious@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitChairStudious@NCreatureMode@@QAE@AAVCThing@@@Z
 009380e0	??0CModeSitChairBored@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitChairBored@NCreatureMode@@QAE@AAVCThing@@@Z
 009381b0	??0CModeSitChairSleeping@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitChairSleeping@NCreatureMode@@QAE@AAVCThing@@@Z
+00740420	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ
+00743fe0	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ
+008e37c0	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ

@@ -2244,7 +2244,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008d6860
 ??_7CModeSitBase@NCreatureMode@@6B@	01285698	008d71d0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008d7510
-??_7CModeCarryingWeaponStand@@6B@	012856e4	008d7c20
 ??_7CModeCreatureIsProjectile@NCreatureMode@@6B@	01285728	008d7d60
 ??_7CModeRockTrollVulnerable@NCreatureMode@@6B@	01285774	008d7de0
 ??_7CModeScorpionKingExhausted@NCreatureMode@@6B@	012858a0	008d82b0
@@ -10041,7 +10040,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d250	0073da50
 ??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z	0073e0d0	0073e2f0
 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	0073e8f0	0073e9a0
-??0CBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	008d7c20
 ??0CModeSitBase@@QAE@PAVCThing@@@Z	008d7ca0	0090f830
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@U21@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	0073cfc0	00742360
 ?__adjust_heap@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@HHU21@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	0073d7c0	00743470
@@ -11036,7 +11034,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActionFireProjectileWeapon_Destruct@@YIXPAX@Z	0099a300	00719cb0
 ??1?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ	00722eb0	00723240
 ?DestructMember_0071ee70@@YIXPAX@Z	0071ee70	007276d0
-?DestructMember_00739db0@@YIXPAX@Z	00739db0	008e3610
 ?DestructSecondMember@@YIXPAX@Z	00739db0	00868100
 ?DestructMember_004df88a@@YIXPAX@Z	004df88a	00771030
 ?DestructMember_00780000@@YIXPAX@Z	00780000	00780310
@@ -11106,7 +11103,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActionDoCreatureAction_Destruct@@YIXPAX@Z	0099a300	007190f0
 ?CModeCrouch_Destruct@@YIXPAX@Z	00739e20	0073fe70
 ?DestructFirstMember_00739dd0@@YIXPAX@Z	00739dd0	0073fe70
-?DestructMember_00739dd0@@YIXPAX@Z	00739dd0	0073ff40
 ?CModeIntangible_Destruct@@YIXPAX@Z	0073a5d0	00741eb0
 @InnerDtor_0048ca60@4	0048ca60	00850240
 ?DestructMember_00874cc0@@YIXPAX@Z	00874cc0	00874e70
@@ -37749,7 +37745,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CDefClassBase@@QAE@XZ	0042d9e0	00f28550
 ??0CEngineTextureMorph@@QAE@ABV0@@Z	005bb9fa	005bbc93
 ??0CMatrix4x4@@QAE@XZ	00987700	00a5cb90
-??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	008d7c20	0073a0a0
 ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z	008e1580	00950cf0
 ??0CNavigationLayer@N_00c57780@@QAE@XZ	00c57780	00c573e0
 ??0CSetTextInfo@CSubtitleRenderer@@QAE@ABV01@@Z	004935a7	00494106
@@ -38863,7 +38858,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CMesh@@QAEXXZ	00550230	00550c30
 ?Dtor@CMeshBankManager@@QAEXXZ	00a0a150	00a0a8a0
 ?Dtor@CMiniMapDisplay@@QAEXXZ	00442610	004426e0
-?Dtor@CModeCarryingStandBase@@QAEXXZ	0073d860	0073e5f0
 ?Dtor@CModeNull@@QAEXXZ	00739e20	0073eb70
 ?Dtor@CMoveOnCylinder@@QAEXXZ	0056e0e0	00637830
 ?Dtor@CNavigatorFlyer@@QAEXXZ	00a47180	00a19b20
@@ -47460,3 +47454,9 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??1CAnimFilterOf2Groups@@UAE@XZ	00739dd0	00938180
 ??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z	00938250	00938250
 ??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z	0094b5d0	0094b5d0
+??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z	008d7c20	0073a0a0
+??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z	0073e5f0	0073e5f0
+??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	0073ff40	0073ff40
+??_7CModeCarryingWeaponStand@NCreatureMode@@6B@	012856e4	008d7c20
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ	008e35f0	008e35f0
+??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z	008e3610	008e3610

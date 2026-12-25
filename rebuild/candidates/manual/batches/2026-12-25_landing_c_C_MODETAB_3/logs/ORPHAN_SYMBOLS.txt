@@ -1,0 +1,11 @@
+??0CBase_00861e00@@QAE@PAVCThing@@@Z	00861e00
+??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	008d7c20
+??_7CModeCarryingWeaponStand@@6B@	012856e4
+?CModeCarryingWeaponStand_Alloc@@YIPAUCModeCarryingWeaponStand@@PAVCThing@@@Z	0073a0a0
+?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	008e3610
+?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0073ff40
+?DestructMember_00739db0@@YIXPAX@Z	00739db0
+?DestructMember_00739dd0@@YIXPAX@Z	00739dd0
+?Dtor@CModeCarryingStandBase@@QAEXXZ	0073d860
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@@QAE_NXZ	008e35f0
+?ScalarDeletingDestructor@CModeCarryingStandBase@@QAEPAXI@Z	0073e5f0

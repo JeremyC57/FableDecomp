@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0073a0a0   RELOCATION_MATCH PASS   Alloc
+00740420   RELOCATION_MATCH PASS   ~CModeJackOfBladesFloat
+
+WINS: 2
+  0073a0a0 RELOCATION_MATCH NCreatureMode::CModeCarryingWeaponStand::?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00740420 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFloat::??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ
+addr       parity           behav  name
+0073e5f0   WARN STANDIN_LEAF ??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeCarryingStandBase::`scalar_deleting_destructor'; names another function)
+0073e5f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00743fe0   RELOCATION_MATCH PASS   ~CModeIceTrollGroundSmashIcicleAssault
+
+WINS: 2
+  0073e5f0 RELOCATION_MATCH NCreatureMode::CModeCarryingStandBase::??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z
+  00743fe0 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ
+addr       parity           behav  name
+0073ff40   WARN STANDIN_LEAF ??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitChair::`scalar_deleting_destructor'; names another function)
+0073ff40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e35f0   MATCH            PASS   IsAllowingPlayerSpecialMovementMoves
+
+WINS: 2
+  0073ff40 RELOCATION_MATCH NCreatureMode::CModeSitChair::??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z
+  008e35f0 MATCH NCreatureMode::CModeCarryingWeaponStand::?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ

@@ -1,0 +1,9 @@
+??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z
+??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ
+??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ
+??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ
+??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z
+??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z
+??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z
+?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ
