@@ -21,12 +21,17 @@ public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DDB56 ?Transfer@CBuyHouseDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E01A7 ?Copy@CBuyHouseDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D325D ?GetSizeofClass@CBuyHouseDef@@UAEKXZ
+#ifdef FABLE_RETAIL_CBUYHOUSEDEF_ALLOC
+    // Opt-in (row 0x004D7B5B): the static allocator ?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F32B8, FableWin.pdb 0x01B9D7F6). Declaration only.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 public:
     bool          Main;                                      // +0x25
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CBuyHouseDef) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CBuyHouseDef, Main) == 0x25);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CBuyHouseDef) == 0x26);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CBuyHouseDef, Main) == 0x25);
 #else
 #pragma pack(push, 1)
 class CBuyHouseDef {

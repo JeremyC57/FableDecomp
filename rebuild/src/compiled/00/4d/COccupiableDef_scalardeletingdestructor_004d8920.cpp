@@ -1,20 +1,5 @@
-// Leaf: ?COccupiableDef_scalar_deleting_destructor@@YIPAXPAVCOccupiableDef@@HI@Z
-#pragma optimize("s", on)
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-class COccupiableDef
-{ public:
-    void* vftable;
-};
-extern void* const g_COccupiableDef_vftable;
-void operator delete(void*);
-void* __fastcall COccupiableDef_scalar_deleting_destructor(COccupiableDef* def, int, unsigned int flags)
-{
-    def->vftable = (void*)&g_COccupiableDef_vftable;
-    ((CResource*)(def))->CResource::~CResource();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// COccupiableDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123C514: run the destructors of the bases, then free the object when flag bit 0 is set
+// Leaf: ??_GCOccupiableDef@@UAEPAXI@Z
+// Name: written by the compiler; FableWin.pdb 0x01BAFB6F (one PDB) has it.
+// TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004D88FC, included below with no code of its own (Option S).
+#include "../src/compiled/00/4d/COccupiableDef_Alloc_004d88fc.cpp"

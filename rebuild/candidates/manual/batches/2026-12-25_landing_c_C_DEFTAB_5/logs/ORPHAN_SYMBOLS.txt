@@ -1,0 +1,17 @@
+?CCameraCollisionDef_Alloc@@YAPAVCCameraCollisionDef@@XZ	004d9465
+?CContextSensitiveItemDef_Alloc@@YAPAVCContextSensitiveItemDef@@XZ	0044f969
+?CDragonActionHoverDef_Copy@@YIXPAVCDragonActionHoverDef@@PAXPBV1@@Z	0045406a
+?COccupiableDef_Alloc@@YAPAVCOccupiableDef@@XZ	004d88fc
+?CStockItemDef_Alloc@@YAPAVCStockItemDef@@XZ	004d8482
+?CStockItemDef_GetSizeofClass@@YIHXZ	004d4110
+?Create_CBuyHouseDef@@YAPAVCBuyHouseDef@@XZ	004d7b5b
+?Create_CVillageMemberDef@@YAPAVCVillageMemberDef@@XZ	004da7ad
+?Dtor@CContextSensitiveItemDef@@QAEXXZ	009fc550
+?Dtor@CDragonActionHoverDef@@QAEXXZ	009fc550
+?ScalarDeletingDestructor@CContextSensitiveItemDef@@QAEPAXI@Z	0044f98d
+?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z	0044feeb
+?g_CBuyHouseDef_vftable@@3QAXA	01230ba0
+?g_CCameraCollisionDef_vftable@@3QAXA	01230ba0
+?g_COccupiableDef_vftable@@3QAXA	01230ba0
+?g_CStockItemDef_vftable@@3QAXA	01230ba0
+?g_CVillageMemberDef_vftable@@3QAXA	01230ba0

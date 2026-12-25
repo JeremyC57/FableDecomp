@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13852 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 525 landed candidate objects
+orphan check: preprocessor cache 516 hits, 41 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 525 hits (32 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CCameraCollisionDef_Alloc@@YAPAVCCameraCollisionDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CContextSensitiveItemDef_Alloc@@YAPAVCContextSensitiveItemDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CDragonActionHoverDef_Copy@@YIXPAVCDragonActionHoverDef@@PAXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?COccupiableDef_Alloc@@YAPAVCOccupiableDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CStockItemDef_Alloc@@YAPAVCStockItemDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CStockItemDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Create_CBuyHouseDef@@YAPAVCBuyHouseDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Create_CVillageMemberDef@@YAPAVCVillageMemberDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CContextSensitiveItemDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CDragonActionHoverDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CContextSensitiveItemDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CBuyHouseDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCameraCollisionDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_COccupiableDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStockItemDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CVillageMemberDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared

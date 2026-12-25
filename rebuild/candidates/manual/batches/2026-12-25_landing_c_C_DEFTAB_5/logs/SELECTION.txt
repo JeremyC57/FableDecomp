@@ -1,0 +1,8 @@
+SELECTION_CHANGE 0044f98d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCContextSensitiveItemDef@@UAEPAXI@Z
+SELECTION_CHANGE 0044feeb NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDragonActionHoverDef@@UAEPAXI@Z
+SELECTION_CHANGE 004d7b7f NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBuyHouseDef@@UAEPAXI@Z
+SELECTION_CHANGE 004d84a6 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStockItemDef@@UAEPAXI@Z
+SELECTION_CHANGE 004d8920 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCOccupiableDef@@UAEPAXI@Z
+SELECTION_CHANGE 004d9489 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCameraCollisionDef@@UAEPAXI@Z
+SELECTION_CHANGE 004da7d1 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCVillageMemberDef@@UAEPAXI@Z
+SELECTION_CHANGE summary: 30 rows measured, 23 unchanged, 7 changed, 0 not measured

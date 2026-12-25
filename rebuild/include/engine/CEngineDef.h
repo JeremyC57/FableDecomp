@@ -7,6 +7,37 @@
 // 0x25-byte CDefClassBase; the quarantined generated model engine/_quarantine/CEngineDef.h lists the Ego_r names).
 #include "rebuild_abi.h"
 #include "engine/CDefClassBase.h"
+#ifdef FABLE_RETAIL_CENGINEDEF_CLASS
+// Opt-in (rows 0x004343F0 and 0x00433F90; needs FABLE_RETAIL_DEF_CLASS_BASE): the class on its base CParentDefClassBase (RTTI of Fable.exe, class table 0x0123118C;
+// Alloc 0x004343F0 expands the constructor of that base), with the members of Ego_r.pdb (offsets there + 4) and the functions of the PDB class record.
+#include "engine/CParentDefClassBase.h"
+class CPersistContext;
+class CEngineDef : public CParentDefClassBase {
+public:
+    virtual void Transfer(CPersistContext&);                  // slot 18 0x00433FE0
+    virtual void Copy(const CDefClassBase*);                  // slot 19 0x00434360
+    virtual unsigned long GetSizeofClass();                   // slot 20 0x00433FD0
+    static CDefClassBase* FABLE_FASTCALL Alloc();             // 0x004343F0
+    float LODErrorTolerance;                                  // +0x3c
+    float CharacterLODErrorTolerance;                         // +0x40
+    float LODErrorFactor;                                     // +0x44
+    float SeaHeight;                                          // +0x48
+    float GamePrimitiveDefaultFadeStart;                      // +0x4c
+    float GamePrimitiveDefaultFadeRangeRatio;                 // +0x50
+    float LocalDetailDefaultFadeStart;                        // +0x54
+    float LocalDetailDefaultFadeRangeRatio;                   // +0x58
+    float FOV_2D;                                             // +0x5c
+    long  LocalDetailBooleanAlphaDefaultAlphaRef;             // +0x60
+    long  DefaultPrimitiveAlphaRef;                           // +0x64
+    long  TestStaticMesh;                                     // +0x68
+    long  TestAnimatedMesh;                                   // +0x6c
+    long  TestAnim;                                           // +0x70
+    long  TestGraphic;                                        // +0x74
+    long  InvalidTextureStandin;                              // +0x78
+    long  InvalidThemeStandin;                                // +0x7c
+};
+FABLE_STATIC_ASSERT(sizeof(CEngineDef) == 0x80);
+#else
 class CEngineDef : public CDefClassBase {
 #if defined(FABLE_RETAIL_LANDSCAPE_BUILD_DEFAULT_SECTION_PASS28)
     // Ego_r names SeaHeight at +0x48, confirmed by the 0x00BE6880 sea plane load.
@@ -57,4 +88,5 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CEngineDef) == 0x80);
+#endif // FABLE_RETAIL_CENGINEDEF_CLASS
 #endif // FABLE_ENGINE_CENGINEDEF_H

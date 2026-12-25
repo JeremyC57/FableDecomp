@@ -1,0 +1,16 @@
+??_GCBuyHouseDef@@UAEPAXI@Z
+??_GCCameraCollisionDef@@UAEPAXI@Z
+??_GCContextSensitiveItemDef@@UAEPAXI@Z
+??_GCDragonActionHoverDef@@UAEPAXI@Z
+??_GCOccupiableDef@@UAEPAXI@Z
+??_GCStockItemDef@@UAEPAXI@Z
+??_GCVillageMemberDef@@UAEPAXI@Z
+?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ
+?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
+?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ
+?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ
+?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ
+?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ
+?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z
+?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+?GetSizeofClass@CStockItemDef@@UAEKXZ

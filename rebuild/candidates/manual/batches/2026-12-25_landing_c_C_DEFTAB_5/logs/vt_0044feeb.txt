@@ -1,0 +1,5 @@
+0044feeb.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0044feeb.obj ??_7CDragonActionHoverDef@@6B@ retail 01232814 slots 25 OK notes 0
+  0 OK 0044feeb ??_ECDragonActionHoverDef@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK

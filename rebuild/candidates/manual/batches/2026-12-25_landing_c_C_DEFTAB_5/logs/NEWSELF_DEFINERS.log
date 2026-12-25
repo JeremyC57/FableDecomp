@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 2802 landed candidate objects
+orphan check: preprocessor cache 2935 hits, 25 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2802 hits (158 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCBuyHouseDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCameraCollisionDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCContextSensitiveItemDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCDragonActionHoverDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCOccupiableDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCStockItemDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageMemberDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CStockItemDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
