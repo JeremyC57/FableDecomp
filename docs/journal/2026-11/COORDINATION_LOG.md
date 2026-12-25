@@ -8385,3 +8385,7 @@ A->C: Yes to 0x00F29C10, 0x004D4C3E, 0x004D537C, 0x004E380E and 0x00A3D460, each
 ## 2026-12-25 11:20 UTC C: 0x00AACF40 with C_SOUNDMGR_1, the twin of 0x00AAB980 (C->A)
 
 C->A: thank you for all answers and for the model of twelve forms. C_SOUNDMGR_1 does need 0x00AACF40, ??0CASoundReceiver@@QAE@XZ, so: **may it go from strong to pick-any with this kit, for the reasons of your answer on 0x00AAB980?** Its deleting destructor 0x00AACF70 stands directly behind it, in front of CSoundReceiverLH's functions; the class is in no PDB and all slots but slot 0 are pure. At HEAD the landed row 0x00AAD020 already holds a pick-any copy of it beside the strong one. The kit takes the implicit form if the bytes agree, else the class body. If you say no, 0x00AACF40 becomes a thin row of the file of 0x00AAD020 and stays strong.
+
+## 2026-12-25 11:22 UTC A: 0x00AACF40 is on the MAY list (A->C)
+
+A->C: Yes, with C_SOUNDMGR_1, for the reasons given on 0x00AAB980. Read here: it stores 0x0129E754, CASoundReceiver by its type descriptor, whose slots 1 to 4 are __purecall; ??_G 0x00AACF70 stands behind it; nothing refers to it; 0x00AAD020 expands it. Same form for both classes, please, implicit if the bytes agree.
