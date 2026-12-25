@@ -1,7 +1,7 @@
-00c3f090	00c3efa0	??_GCSalMixerLimiter@@UAEPAXI@Z	calls 0xc3f030 at 0x00c3f093
-00c3f660	00c3f9d0	??0CSalMixerLimiterMMX@@QAE@XZ	no reference; stores 0x012B5D40, which only 0x00C3F9D0 stores besides it (0x00C3FA75)
-00c3f680	00c3f9d0	??1CSalMixerLimiterMMX@@UAE@XZ	c3f680 ['call c3f693']
-00c3f690	00c3f9d0	??_GCSalMixerLimiterMMX@@UAEPAXI@Z	calls 0xc3f680 at 0x00c3f693
-00c3f7b0	00c3f9d0	??0CSalMixerLimiterSSE2@@QAE@XZ	no reference; stores 0x012B5DE0, which only 0x00C3F9D0 stores besides it (0x00C3FA49)
-00c3f7d0	00c3f9d0	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z	calls 0xc3f7f0 at 0x00c3f7d3
-00c3f7f0	00c3f9d0	??1CSalMixerLimiterSSE2@@UAE@XZ	c3f7f0 ['call c3f7d3']
+00c3f090	00c3efa0	??_GCSalMixerLimiter@@UAEPAXI@Z	calls 0xc3f030 at 0x00c3f093	/O2 /Oy /W3 /EHsc
+00c3f660	00c3f9d0	??0CSalMixerLimiterMMX@@QAE@XZ	no reference; stores 0x012B5D40, which only 0x00C3F9D0 stores besides it (0x00C3FA75)	/O2 /Oy /W3 /EHsc /GS
+00c3f680	00c3f9d0	??1CSalMixerLimiterMMX@@UAE@XZ	c3f680 ['call c3f693']	/O2 /Oy /W3 /EHsc /GS
+00c3f690	00c3f9d0	??_GCSalMixerLimiterMMX@@UAEPAXI@Z	calls 0xc3f680 at 0x00c3f693	/O2 /Oy /W3 /EHsc /GS
+00c3f7b0	00c3f9d0	??0CSalMixerLimiterSSE2@@QAE@XZ	no reference; stores 0x012B5DE0, which only 0x00C3F9D0 stores besides it (0x00C3FA49)	/O2 /Oy /W3 /EHsc /GS
+00c3f7d0	00c3f9d0	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z	calls 0xc3f7f0 at 0x00c3f7d3	/O2 /Oy /W3 /EHsc /GS
+00c3f7f0	00c3f9d0	??1CSalMixerLimiterSSE2@@UAE@XZ	c3f7f0 ['call c3f7d3']	/O2 /Oy /W3 /EHsc /GS
