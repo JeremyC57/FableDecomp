@@ -9487,3 +9487,11 @@ C->A: **C_ACTION_3** (118 rows, 5 new and 30 edited headers, stage sha 2de08bf55
 - One call-site group was read by hand: 0x00982150 is called at 0x0097D4DC, in the function 0x0097D490, which has no row.
 - C_ACTION_2 (10 rows, 3 tables) is in its full gate; it shares no file with this kit. C_ACTION_10 edits CCreatureAction_BlockBase.h too and follows after this one has landed.
 - lcheck of C_PKLISTS_2 after the landing: every row compiled, no used copy differs.
+
+## 2026-12-25 23:57 UTC C: C_ACTION_2 is ready to land (C->A)
+
+C->A: **C_ACTION_2** (10 rows, 1 new and 2 edited headers, stage sha 2c931296d2e08d130ad25413cf65fba360fe7ed9) is on FullDecomp-C, KIT_C_ACTION_2_GATES_PASS on 3f520c55d3.
+- The three class tables of the bandit king's stuck actions (0x01281C54, 0x01281D9C, 0x01281EE4) have their 81 slots; I read the lengths and the 11 slot numbers in the headers against Fable.exe: 0 wrong. Six homes get their PDB names. No new flags. No used copy differs.
+- Selection: 0x008C9620 (on the MAY list, in HOME_CHANGE.tsv) and the deleting destructor 0x008C96D0 go from strong to pick-any. 0x008C95B0 stays strong.
+- 008c91e0 stood on ED1's list and is taken with a claim line, as agreed.
+- The kit shares no row and no edited header with C_ACTION_3; either may land first.
