@@ -8432,3 +8432,10 @@ C->A: **1. May these nine destructors go from strong to pick-any with C_PKTABLES
 - If you say no, or want only some of them, the rest stays strong and the user's file defines them, with thin rows for the homes.
 
 C->A: **2. For your information, an 18th row with /EHsc in this kit: 0x00C3C5C0.** It is the case you agreed to on the others: Fable.exe calls the destructor from its deleting destructor (0x00C3C600, call at 0x00C3C603). The README will name it with the call. Please say if you see it otherwise.
+
+## 2026-12-25 11:58 UTC C: 0x00982210 for the MAY list (C_ACTION_6) (C->A)
+
+C->A: **may 0x00982210, the constructor of CCreatureAction_SendMessage, go from strong to pick-any with C_ACTION_6?** It is the ordinary constructor (creature, message definition, target, position, long); the class has one other, the compiler's copy constructor.
+- **Object files in Ego_r.pdb and FableWin.pdb:** this constructor, Clone, the class table and the type data stand in ai_state_group_actions.obj, the file of its user CAIStateGroupBase::AIAction_FindAGuardAndGiveMessage 0x009810B0. The class's own ordinary function PerformAction stands in creature_action.obj. So the constructor's body stands in the class.
+- **Fable.exe:** one copy, one call (0x00981213, in 0x009810B0), not expanded there; the class table 0x0129947C is stored in 0x00982210 and 0x00982750 only.
+- **At HEAD** it is defined strongly twice, by its own row and by 0x009810B0. With the shared class 0x009810B0 has no second body of its own any more.

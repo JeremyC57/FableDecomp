@@ -5575,3 +5575,4 @@ date	account	item	kind	status	note
 2026-12-25	C	007eebe0	naming	claimed	kit C_CTCTAB_6 (second machine): constructor of CTCSmashableBase; taken from ED1 (given by A, 24 Dec 20:13 UTC)
 2026-12-25	C	006df800,00843310,00982210	naming	claimed	kit C_ACTION_5 (builder CB2): constructors; their unused copies of the renamed deleting destructors become equal
 2026-12-25	C	00a3f960,00a3f970,00a3f990,00a3f9a0,00a3f9c0,00a3f9e0,engine/CBBBSoundAllocator.h	naming	claimed	kit C_SOUNDMGR_1 (builder CB1), moved from C_PKTABLES_1
+2026-12-25	C	00982750,00982550,00982210,009810b0,engine/CCreatureAction_SendMessage.h	naming	claimed	kit C_ACTION_6 (builder CB2): CCreatureAction_SendMessage and its one user; moved from C_ACTION_5
