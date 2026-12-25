@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a5/NVectorMath_GFClear4DVectors_00a5c300.cpp
++++ b/rebuild/src/compiled/00/a5/NVectorMath_GFClear4DVectors_00a5c300.cpp
+@@ -16,13 +16,13 @@
+ namespace NVectorMath {
+ void __fastcall GFClear4DVectorsScalar(C4DVector* dst, unsigned long count, const C4DVector* value);   // 0x00A5C510
+ #pragma optimize("y", off)
+-void GFClear4DVectors(C4DVector* dst, unsigned long count, const C4DVector* value)
++void GFClear4DVectors(C4DVector* dst, unsigned long count, const C4DVector& value)
+ {
+     if (GEnableSIMD) {
+-        GF_SSE_CLEAR_4D_VECTORS(value, dst, count);
++        GF_SSE_CLEAR_4D_VECTORS(value, dst, count);   // a reference is its address in the frame: `mov eax,[ebp+10h]`
+     } else
+     {
+-        C4DVector copy = *value;
++        C4DVector copy = value;
+         GFClear4DVectorsScalar(dst, count, &copy);
+     }
+ }

@@ -1,0 +1,51 @@
+diff --git a/rebuild/include/engine/CBankFileEntryUpdateData.h b/rebuild/include/engine/CBankFileEntryUpdateData.h
+index 99de670..e32e00e 100644
+--- a/rebuild/include/engine/CBankFileEntryUpdateData.h
++++ b/rebuild/include/engine/CBankFileEntryUpdateData.h
+@@ -46,6 +46,12 @@ protected:
+     void Copy(const CSmallVector&);
+     void Clear() { if(Start) delete[] Start; Start=0; Size=0; }
+ public:
++#endif
++#if defined(FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_CLEARINFO) && !defined(FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26)
++    ~CSmallVector() { Clear(); }
++protected:
++    void Clear();                                                   // 0x009D2110, called out of line
++public:
+ #endif
+     T* Start;                                                       // +0x00
+     signed char Size;                                               // +0x04
+@@ -90,6 +96,15 @@ public:
+     unsigned long GetFileCount() const { return Filenames.Size; }
+     const CCharString& GetFilename(unsigned long index) const { return Filenames.Start[index]; }
+ private:
++#endif
++#ifdef FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_CLEARINFO
++    // Opt-in (unit of 0x009CD850; needs FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL): Ego_r.pdb / FableWin.pdb
++    // ?ClearInfo@CBankFileEntryUpdateData@@QAEXXZ and the private ??1CBankFileEntryUpdateData@@AAE@XZ, which that file defines.
++    // Declarations only: no layout change.
++public:
++    void ClearInfo();                                               // 0x009CBEE0
++private:
++    ~CBankFileEntryUpdateData();                                    // 0x009CC6C0
+ #endif
+     bool RequiresUpdate;                                            // +0x14
+     bool Exists;                                                    // +0x15
+diff --git a/rebuild/include/engine/CTCInventoryMap.h b/rebuild/include/engine/CTCInventoryMap.h
+index 2e782cc..6f8eee2 100644
+--- a/rebuild/include/engine/CTCInventoryMap.h
++++ b/rebuild/include/engine/CTCInventoryMap.h
+@@ -150,6 +150,13 @@ private:
+  void FindTeleportsForActiveRegion();                                 // 0x005FD1D0
+ #else
+  unsigned char ActiveRegionQuestPositions[12],ActiveRegionTeleportPositions[12],ActiveRegionHousePositions[12];
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDMARKERPOSITIONSFORACTIVEREGION
++ // Opt-in (row 0x005FE830, which defines it; with _FINDTELEPORTSFORACTIVEREGION): Ego_r.pdb + FableWin.pdb
++ // ?FindMarkerPositionsForActiveRegion@CTCInventoryMap@@AAEXXZ and ?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ (private).
++ // Declarations only: no layout change.
++ void FindMarkerPositionsForActiveRegion();                           // 0x005FE830
++ void FindQuestsForActiveRegion();                                    // 0x005FD0F0
+ #endif
+  CCountedPointer<std::vector<unsigned __int64> > SerialisedTeleporterUIDs;
+ #ifdef FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS

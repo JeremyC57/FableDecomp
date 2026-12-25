@@ -1,0 +1,1 @@
+export L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2; flock /tmp/claude-0/s/912842151751/scratchpad/lanes/trial.lock nice -n 19 bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/hdchk.sh /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/act8.txt /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/act8/o

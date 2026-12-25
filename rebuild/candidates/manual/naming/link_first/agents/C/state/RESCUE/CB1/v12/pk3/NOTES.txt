@@ -4,3 +4,4 @@ A (log 16:11 UTC, 25 Dec) agrees to /O2 /Oy /W3 /EHsc for all 42 rows. README mu
 2. Twelve deleting destructors of base templates have the weak tie (0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0): the same sentence as in C_PKTABLES_2.
 3. 0x00C37BD0 (CVtable_012b528c) and 0x00C379F0 (ForwardToMember_00c379f0) have made-up names at HEAD: descriptive line where no PDB or SDK has the new ones.
 tests: 00c478d0's landed test only prints its pass line; 00c47cf0's is a host model of the same shape (both as at HEAD)
+PK3: after a mkkit run append the two 00c2bc10 lines to HAND.tsv again (its Leaf line has no mangled name): /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/pm/pk3.hand2

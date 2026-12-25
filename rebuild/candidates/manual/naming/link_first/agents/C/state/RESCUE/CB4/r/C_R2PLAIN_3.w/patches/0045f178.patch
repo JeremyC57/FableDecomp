@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/45/COpinionSourceDef_Transfer_0045f178.cpp
++++ b/rebuild/src/compiled/00/45/COpinionSourceDef_Transfer_0045f178.cpp
+@@ -1,5 +1,5 @@
+ // COpinionSourceDef::Transfer(CPersistContext&) -- persist an opinion source def: the produced-opinion and reaction-flag maps and the flags; when saving or comparing, the flattened arrays too, otherwise rebuild the flattened opinion set and the 79 reaction flags from the maps
+-// Leaf: Transfer
++// Leaf: ?Transfer@COpinionSourceDef@@UAEXAAVCPersistContext@@@Z
+ // Flags: /GS
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045F178 (unaligned: a /Os TU), length 370 bytes, ebp frame with the /GS cookie, `ret 4`.
+ // Callees: CPersistContext::Transfer overloads -- map<EOpinion,float> 0x0045F2EA, bool 0x0043314A, map<EOpinionReactionType,bool> 0x0045DEE9, long 0x00431102, float 0x00431061 (all labelled CEngineLightingManager::UpdateShadowScene); STLport rb-tree increment 0x004292C0 (labelled GetNoAllocatedAreas); __security_check_cookie 0x00BFE9F9.
+@@ -10,6 +10,7 @@
+ #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+ #pragma optimize("s", on)
+ #include <string.h>
++#include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ struct SRbNode {
+     long     Color;
+@@ -44,7 +45,7 @@
+     long Mode;                                  // +0x18
+     void Transfer(COpinionMap& value);          // 0x0045F2EA
+     template <class T> void Transfer(T& value);                 // 0x0043314A
+-    void Transfer(CReactionMap& value);         // 0x0045DEE9
++    template <class V, class K> void TransferMap(std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& value);   // 0x0045DEE9 for EOpinionReactionType, bool
+ };
+ class COpinionSet { public:
+     float* Values;
+@@ -85,7 +86,7 @@
+     context.Transfer(ReactNonstop);
+     context.Transfer(ReactToSelfPermitted);
+     context.Transfer(ReactionFlagDefault);
+-    context.Transfer(ReactionFlag);
++    context.TransferMap(reinterpret_cast<std::map<EOpinionReactionType, bool, std::less<EOpinionReactionType>, std::allocator<std::pair<const EOpinionReactionType, bool> > >&>(ReactionFlag));
+     context.Transfer(UseNavLineOfSight);
+     context.Transfer(WitnessesWillNotAttack);
+     context.Transfer(WitnessesWillOverrideFactionEnemy);
+@@ -121,4 +122,4 @@
+             ReactionFlags[r->first] = r->second;
+         }
+     }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
+index 6a7f559..c56fc68 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
+@@ -1,2 +1,16 @@
+-struct T { void DtorHelper(int flag); };
+-void __fastcall Dest_val(T* inventory){ inventory->DtorHelper(1); }
+\ No newline at end of file
++// public: void __thiscall NInventory::CTCInventoryBase::IncrementQuestPersistentRefCountForNonPersistentItems(void)
++// Leaf: ?IncrementQuestPersistentRefCountForNonPersistentItems@CTCInventoryBase@NInventory@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BCF51.
++// Name: as in the PDB name sets.
++namespace NInventory {
++class CTCInventoryBase { public:
++    void IncrementQuestPersistentRefCountForNonPersistentItems();
++protected:
++    void UpdateNonQuestPersistentRefCountForItems(bool increment);   // 0x005BCA46
++};
++}
++
++void NInventory::CTCInventoryBase::IncrementQuestPersistentRefCountForNonPersistentItems()
++{
++    UpdateNonQuestPersistentRefCountForItems(true);
++}

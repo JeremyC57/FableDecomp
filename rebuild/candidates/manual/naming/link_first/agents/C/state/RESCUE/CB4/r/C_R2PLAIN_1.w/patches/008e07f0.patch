@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonStrafe_FrameUpdate_008e07f0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonStrafe_FrameUpdate_008e07f0.cpp
+@@ -1,5 +1,5 @@
+ // NCreatureMode::CModeDragonStrafe::FrameUpdate() -- base update; at the end of the strafe timer set the "strafe out of" action, otherwise move the dragon one frame's worth of Speed along its physics facing
+-// Leaf: ?FrameUpdate@CModeDragonStrafe
++// Leaf: ?FrameUpdate@CModeDragonStrafe@NCreatureMode@@UAEXXZ
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+ //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+@@ -66,15 +66,12 @@
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+ 
+-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
+-    virtual void v00();
+-    CThingCreatureBase* ParentThing;       // +0x04
+-    unsigned char       _body[0x14];
+-    void FrameUpdate();                    // 0x0073AC50
+-};
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
+ 
+ namespace NCreatureMode {
+-struct CModeDragonStrafe : CModeBase {     // vtable 0x012686C8
++struct CModeDragonStrafe : CTCCreatureModeManager::CModeBase {     // vtable 0x012686C8
+     unsigned char _flying[0x1c];           // +0x1c CModeDragonFlyingBase (spline, percentage, leg alpha)
+     unsigned char Filter[0x0c];            // +0x38 CAnimFilterOfGroup
+     long          Timer;                   // +0x44
+@@ -88,14 +85,14 @@
+ 
+ void NCreatureMode::CModeDragonStrafe::FrameUpdate()
+ {
+-    CModeBase::FrameUpdate();
+-    CThingCreatureBase* creature = ParentThing;
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
++    CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(&ParentThing);
+     if (--Timer <= 0) {
+         creature->SetCurrentAction(CCreatureAction_DragonStrafeOutOf(*creature));
+         return;
+     }
+     float step = Speed / CMainGameComponent::GetConstantFPS();
+     C3DVector offset = creature->PPhysics->GetFacing() * step;
+-    C3DVector position = ParentThing->GetPos() + offset;
+-    ParentThing->PPhysics->SetPosition(position);
+-}
+\ No newline at end of file
++    C3DVector position = ParentThing.GetPos() + offset;
++    static_cast<CThingCreatureBase&>(ParentThing).PPhysics->SetPosition(position);
++}

@@ -226,7 +226,7 @@ index 5ffcd4f..4a35db9 100644
  class CCreatureAction_Charge {
 diff --git a/b/rebuild/include/engine/CCreatureAction_ChargeStrike.h b/rebuild/include/engine/CCreatureAction_ChargeStrike.h
 new file mode 100644
-index 0000000..92682c8
+index 0000000..1159a0f
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_ChargeStrike.h
 @@ -0,0 +1,16 @@
@@ -241,8 +241,8 @@ index 0000000..92682c8
 +public:
 +    CCreatureAction_ChargeStrike(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008B8500
 +    CCreatureAction_ChargeStrike();   // 0x008B8540
-+    virtual CCreatureActionBase* Clone() const;
-+    virtual void Initialise();
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x008B8A90
++    virtual void Initialise();   // slot 12 0x008B6950
 +};
 +FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ChargeStrike) == 0x114);
 +#endif

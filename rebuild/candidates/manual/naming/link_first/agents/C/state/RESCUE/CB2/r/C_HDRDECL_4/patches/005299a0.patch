@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/52/CThingBuilding_scalardeletingdestructor_005299a0.cpp b/rebuild/src/compiled/00/52/CThingBuilding_scalardeletingdestructor_005299a0.cpp
+index c76aaf7..05c7b60 100644
+--- a/rebuild/src/compiled/00/52/CThingBuilding_scalardeletingdestructor_005299a0.cpp
++++ b/rebuild/src/compiled/00/52/CThingBuilding_scalardeletingdestructor_005299a0.cpp
+@@ -1,30 +1,8 @@
+-// CThingBuilding::`vector_deleting_destructor'
+-// retail 0x005299a0  __fastcall(void* this, unsigned int flags) -> void*
+-//
+-//   push esi; mov esi,ecx
+-//   call 0x838a00              ; scalar destructor helper (this in ecx)
+-//   test byte ptr [esp+8],1    ; flags & 1
+-//   je  skip
+-//   mov ecx,esi; call 0x4c73b0 ; this-in-ecx delete helper
+-//   skip: mov eax,esi; pop esi; ret 4
+-
+-class CThingBuilding
+-{ public:
+-    // scalar destructor helper (retail 0x838a00) — this-in-ecx member call
+-    // this-in-ecx delete helper (retail 0x4c73b0)
+-    void DeleteHelper();
+-
+-    void* ScalarDeletingDestructor(unsigned int flags);
+-};
+-
+-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
+-//   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00838A00 ??1CThingGameObject@@UAE@XZ (was ?ScalarDtor@CThingBuilding@@QAEXXZ)
+-class CThingGameObject { public: virtual ~CThingGameObject(); };
+-void* CThingBuilding::ScalarDeletingDestructor(unsigned int flags)
+-{
+-    reinterpret_cast<CThingGameObject*>(this)->CThingGameObject::~CThingGameObject();
+-    if (flags & 1)
+-        this->DeleteHelper();
+-    return this;
+-}
+\ No newline at end of file
++// CThingBuilding::`scalar deleting destructor'(unsigned int flags) -- ~CThingBuilding, which is ~CThingGameObject only, then CThing's operator
++//   delete for flag bit 0
++// Leaf: ??_GCThingBuilding@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005299A0, 28 bytes; slot 0 of the class table 0x0124509C.
++// Callees: CThingGameObject::~CThingGameObject() 0x00838A00, CThing::operator delete(void*) 0x004C73B0
++// Unit: the compiler makes this function with the class table, in the file of CThingBuilding::Alloc 0x0052AC10, which is included below (no
++//   code of its own).
++#include "../src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp"

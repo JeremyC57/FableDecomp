@@ -1,0 +1,4 @@
+symbol	row	use	verdict
+??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z	008be290	defines	ORPHAN
+??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z	008c5dc0	defines	ORPHAN
+??_GCCreatureAction_TeleportOut@@UAEPAXI@Z	008beab0	defines	ORPHAN

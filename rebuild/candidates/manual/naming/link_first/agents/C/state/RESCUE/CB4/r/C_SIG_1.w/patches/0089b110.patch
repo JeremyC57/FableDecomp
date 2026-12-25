@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
+@@ -39,7 +39,7 @@
+ // ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z; PImp.Reset body, twin of the ScriptedThingBase one 0x008AB960).
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+-struct MovieResource:CScriptGameResourceObjectMovieBase{CGameScriptInterface* ScriptInterface;bool Enabled;unsigned char Align[3];MovieResource(CGameScriptInterface*,bool);}; //006E7630, RTTI01260F00 CScriptGameResourceObjectMovie (no shared header; on the shared base)
++struct CScriptGameResourceObjectMovie:CScriptGameResourceObjectMovieBase{CGameScriptInterface* ScriptInterface;bool Enabled;unsigned char Align[3];CScriptGameResourceObjectMovie(CGameScriptInterface&,bool);}; //006E7630, RTTI01260F00 CScriptGameResourceObjectMovie (no shared header; on the shared base)
+ struct CGameScriptInterfaceMethods:CGameScriptInterface{
+  typedef void(CGameScriptInterfaceMethods::*ConstVoidMethod)()const;
+  void NewScriptFrame()const{(this->*static_cast<ConstVoidMethod*>(__vftable)[7])();} //006E7410
+@@ -47,10 +47,10 @@
+  void StartMovieSequence(const CCharString&,CScriptGameResourceObjectMovieBase&);
+ };
+ FABLE_STATIC_ASSERT(sizeof(CGameScriptInterfaceMethods::ConstVoidMethod)==4);
+-FABLE_STATIC_ASSERT(sizeof(MovieResource)==24);
++FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectMovie)==24);
+ void CGameScriptInterfaceMethods::StartMovieSequence(const CCharString& name,CScriptGameResourceObjectMovieBase& output){
+  CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)&&(hero->UsingComponents[7]&0x100)){
+  GetBoast(hero)->AllowUIToOpen(false);}
+  while(InMovieSequence)NewScriptFrame();while(g_MovieTransitionState->Busy)NewScriptFrame();
+- InMovieSequence=true;StartLetterBox(0.0f,0.5f,1.7777778f);CancelAbilitiesForCutscene();output.SetImplementation(new MovieResource(this,true));g_MovieCameraID=-1;g_MovieState=0;
++ InMovieSequence=true;StartLetterBox(0.0f,0.5f,1.7777778f);CancelAbilitiesForCutscene();output.SetImplementation(new CScriptGameResourceObjectMovie(*this,true));g_MovieCameraID=-1;g_MovieState=0;
+ }
+\ No newline at end of file

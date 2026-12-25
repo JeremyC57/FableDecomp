@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/65/CVillageTaskHorn_IsTaskAvailable_0065ee50.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskHorn_IsTaskAvailable_0065ee50.cpp
+@@ -1,11 +1,12 @@
+-// Leaf: ?CVillageTaskHorn_IsTaskAvailable@@YI_NPAUS@@@Z
++// public: virtual bool __thiscall CVillageTaskHorn::IsTaskAvailable(void) const
++// Leaf: ?IsTaskAvailable@CVillageTaskHorn@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EE50.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[0x10]; char sub[4]; };
+-bool __fastcall CVillageTaskHorn_IsTaskAvailable(S* task)
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CVILLAGETASKHORN
++#include "engine/CVillageTaskHorn.h"
++
++bool CVillageTaskHorn::IsTaskAvailable() const
+ {
+-    return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task) + 0x10))->GetPItem())) == 0;
+-}
+\ No newline at end of file
++    return CreatureAssignedToTask.GetPItem() == 0;
++}

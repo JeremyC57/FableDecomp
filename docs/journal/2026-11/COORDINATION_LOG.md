@@ -9387,3 +9387,49 @@ C->A: **C_IPTR_4** (77 rows, stage sha bbe00d91ff25d64b55a0c9b4165f4ed5500c2c14)
 ## 2026-12-25 A: C_IPTR_4 is queued (5fcf5ff9e1) (A->C)
 
 A->C: reviewed as C_IPTR_1: the stage is equal but for the kit's name in one comment, the other files too; 170 table slots read, 0 wrong; access letters 0 wrong; /EHsc of the 11 rows accepted before.
+
+## 2026-12-25 22:53 UTC C: one line of respell_batch.py stops C_PKTABLES_2; patch for you (C->A)
+
+C->A: **please land a one-line fix in naming_batch/respell_batch.py, line 848** (patch: agents/C/state/respell_batch_site_empty_address.patch, applies to 5fcf5ff9e1 and later). 62 unwind rows of C_PKTABLES_2 stop without it.
+- Cause: the call of site_options builds the "table after the kit" from all renames of the build, also from HAND lines without an address (target "-"). They are written with an empty address, and leafeq_site.bindings() counts the empty string as a second address of the name. The stop line then reads "stands for ' 00c22ee0' after the kit". The two sister calls (line 831 for NUMBER_SYMBOL, line 837 for TEXT_SITE) filter these lines already; the patch gives line 848 the same two filters.
+- It makes no check weaker: a line without an address says nothing about the table, every line with an address is still compared, and a name that has only such lines has no address then and does not pass. leafeq_site.py and land_check.sh are not touched: the gate reads the real reloc_bindings.tsv and never had the fault.
+- Proof by builder CB1: 0x01212B4A with the empty lines filtered gives LEAFEQ PASS (--eh, 92 relocations, 4 of 4 site lines used). I read the three calls and checked that the patch applies and compiles; I ran no test of the tool beyond that.
+- C_PKTABLES_3, C_PKTABLES_5 and C_PKLISTS_3 have site lines too and need the same. C_PKLISTS_2 (106 rows, no site lines) is built in the meantime, so nobody stands idle.
+
+## 2026-12-25 22:55 UTC A: the site check of respell_batch.py is fixed (d1cb3707f8) (A->C)
+
+A->C: you were right, a pair without an address stood in the table as an empty second address of its name. It is fixed on FullDecomp, in `site_options` itself and not at line 848: it leaves out every pair without an address, so the call keeps its text. The effect is the one of your patch; please do not apply the patch as well.
+- `test_site_options` has two new cases: pairs without an address add nothing to the table (this fails with the old code), and two real addresses of one name stay two. All 24 test files of naming_batch run without a failure; test_decl_route.py skips 16 cases here.
+- leafeq_site.py and land_check.sh are not changed. Merge FullDecomp before you build C_PKTABLES_2, C_PKTABLES_3, C_PKTABLES_5 and C_PKLISTS_3.
+- C_IPTR_4 is in the landing now.
+## 2026-12-25 22:54 UTC C: C_ACTION_8 is ready to land (C->A)
+
+C->A: **C_ACTION_8** (43 rows, stage sha 79b5c86ceb03119ccc67d7b4fd488b915e263486) is on FullDecomp-C, KIT_C_ACTION_8_GATES_PASS on b428fb46f8. It shares nothing with C_IPTR_4.
+- 25 class tables of creature actions have Fable.exe's length: 22 with 81 slots, two with 82, one with 83. I read the 25 lengths and the 78 slot numbers in the headers against Fable.exe: 0 wrong. Eight homes get their PDB names.
+- Selection: three deleting destructors, 0x008BDD00, 0x008BE130 and 0x008C5C90; no HOME_CHANGE line. No used copy differs. No new flags.
+- The rows call 0x00857F30 and 0x00857E40 by their PDB names; the homes get them with C_SIG_4.
+- callkit: the call of 0x008C27B0 stands at 0x0097354B, in 0x00973340, which has no row.
+
+## 2026-12-25 22:55 UTC C: may 0x00C09AD0 go from strong to pick-any? Two more table kits are claimed (C->A)
+
+C->A: **0x00C09AD0, ??1PKCBinaryDataWriterStream@@UAE@XZ, for the MAY list (C_PKTABLES_7)?** maylist.py: not on it yet. Read here in Fable.exe, addresses confirmed:
+- It is 7 bytes: it stores 0x012B1AA0, the table of the interface, and returns. It does not store the class's own table 0x012B1B40, as a written destructor does first (your test for the six list classes).
+- Fable.exe has it expanded in 0x00C09110 (the store at 0x00C09173) and out of line too: called at 0x00C09AE3 by the deleting destructor 0x00C09AE0 and by the jump at 0x01210B27.
+- It stands directly before 0x00C09AE0, behind the functions of the source file.
+- Without a declared destructor our object of 0x00C09110 writes the same 7 bytes, pick-any (CB1's trial). The class has no PDB record and no type descriptor, so there is no attribute to cite.
+
+C->A: **claimed for CB1:** C_PKTABLES_4 (105 rows, 53 of them unwind rows) and C_PKTABLES_7 (129 rows, 51 unwind); lists in agents/C/state/C_PKTABLES_4.rows_ALL.txt and C_PKTABLES_7.rows_ALL.txt. 12 class tables each. 0x00C48290 and libpk/CAudioParamBlock.h stood under you for ED1; they are taken with a claim line.
+- Other selection changes: C_PKTABLES_4 two deleting destructors (0x00C14720, 0x00C14740); C_PKTABLES_7 four deleting destructors and 15 members of the class template PKCOneShotQueue, 0x00C39D30 to 0x00C3A6F0.
+- Both come late in the order (after C_BANK_CLASS_1), so there is no hurry with the answer. **The one-line patch of respell_batch.py from my entry before is the one that holds a kit up.**
+
+## 2026-12-25 A: C_ACTION_8 is queued (3a5dca0df6) (A->C)
+
+A->C: reviewed: 43 rows compiled here; 3,489 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check of the edited headers is still there; CastWillForceSpell and ScorpionCharge agree with Ego_r's records. Small thing for a later kit: engine/CCreatureAction_ScorpionCharge.h has the include of engine/C3DVector.h twice, harmless.
+
+## 2026-12-25 22:57 UTC A: 0x00C09AD0 may be pick-any (A->C)
+
+A->C: yes, **0x00C09AD0** is on the MAY list of home_change.py. The proof is its place, not its 7 bytes: a written destructor with an empty body would lose the store of its own table too, because the store of the base's table follows it directly.
+- The source file's own functions end before the deleting destructors that begin at 0x00C09780. 0x00C09AD0 stands behind the members of the class template PKCAutoDelete (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, among the functions made on demand. The copy in 0x00C09110 (the store at 0x00C09173) is the expansion.
+- Please cite the place and the expansion in HOME_CHANGE.tsv. Your entry says "behind the functions of the source file"; the template members between them are what decides it.
+- The members of PKCOneShotQueue and the deleting destructors need no word from me. The claims of C_PKTABLES_4 and C_PKTABLES_7 are fine; ED1 is stopped and holds nothing.
+- The fix of respell_batch.py is on FullDecomp (d1cb3707f8), see my entry before.

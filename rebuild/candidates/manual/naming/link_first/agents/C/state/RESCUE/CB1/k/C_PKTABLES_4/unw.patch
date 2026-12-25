@@ -1,3 +1,135 @@
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BAE of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the base LHA::CSystem of the sound system (0x00C09770).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BAE in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BAE, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bb6_01210bb6.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bb6_01210bb6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bb6_01210bb6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bb6_01210bb6.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BB6 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the base part of the list at +0x04 (0x00C09DB0).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BB6 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BB6, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bbe_01210bbe.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bbe_01210bbe.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bbe_01210bbe.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bbe_01210bbe.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BBE of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x10 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the list of the sound system at +0x04 (0x00C0A160).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BBE in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BBE, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bc9_01210bc9.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bc9_01210bc9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bc9_01210bc9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bc9_01210bc9.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BC9 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1b of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CItemDispatcher at +0x3C (0x00C10320).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BC9 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BC9, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bd4_01210bd4.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bd4_01210bd4.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bd4_01210bd4.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bd4_01210bd4.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BD4 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x26 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local PKCProtectionInstance (0x00C0FFE0).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BD4 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BD4, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bdc_01210bdc.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bdc_01210bdc.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bdc_01210bdc.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bdc_01210bdc.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BDC of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x2e of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the file manager built from the setup record (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BDC in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BDC, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210be7_01210be7.cpp b/rebuild/src/compiled/01/21/global_Unwind01210be7_01210be7.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210be7_01210be7.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210be7_01210be7.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BE7 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x39 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the default file manager (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BE7 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BE7, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bf2_01210bf2.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bf2_01210bf2.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bf2_01210bf2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bf2_01210bf2.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BF2 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x44 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the CAudioParamBlock (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BF2 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BF2, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bfd_01210bfd.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bfd_01210bfd.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bfd_01210bfd.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bfd_01210bfd.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210BFD of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x4f of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the CSoundEventManager (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210BFD in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210BFD, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210c08_01210c08.cpp b/rebuild/src/compiled/01/21/global_Unwind01210c08_01210c08.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210c08_01210c08.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210c08_01210c08.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210C08 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x5a of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the PKCEventTriggers (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210C08 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210C08, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210c13_01210c13.cpp b/rebuild/src/compiled/01/21/global_Unwind01210c13_01210c13.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210c13_01210c13.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210c13_01210c13.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210C13 of CSoundSystem::CSoundSystem (parent @ 0x00C094A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x65 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the PKCCustomDrivers (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x01369840 lists 0x01210C13 in its unwind map; its __ehhandler thunk
+ // 0x01210C1E (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C094A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210C13, oracle length 11 bytes.
 diff --git a/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp b/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp
@@ -195,15 +327,6 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01211823_01211823.cpp b/reb
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211823, oracle length 8 bytes.
  // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x19) and the parent's
  //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211840_01211840.cpp b/rebuild/src/compiled/01/21/global_Unwind01211840_01211840.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211840_01211840.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211840_01211840.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211840 of _unattributed::unattributed_Get00c13620_00c13620 (parent @ 0x00C13620): VC7.1 emits the
-+// EH unwind funclet @ 0x01211840 of PKCFrallocStatic<CSoundEvent>::Get (parent @ 0x00C13620): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012118e0_012118e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012118e0_012118e0.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind012118e0_012118e0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012118e0_012118e0.cpp

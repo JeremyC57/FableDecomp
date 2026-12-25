@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/4e/CPersistTraitsNGraphicAppearanceCReplaceableMeshes_TransferBinaryIn_004ea2c9.cpp
++++ b/rebuild/src/compiled/00/4e/CPersistTraitsNGraphicAppearanceCReplaceableMeshes_TransferBinaryIn_004ea2c9.cpp
+@@ -59,19 +59,20 @@
+ };
+ }
+ 
++class CMemoryDataInputStream;
+ template<class T> struct CPersistTraits;
+ template<> struct CPersistTraits<NGraphicAppearance::CReplaceableMeshes> {
+-    void TransferBinaryIn(CDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value);
++    void TransferBinaryIn(CMemoryDataInputStream& stream, NGraphicAppearance::CReplaceableMeshes& value);
+ };
+ 
+-void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value)
++void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CMemoryDataInputStream& stream, NGraphicAppearance::CReplaceableMeshes& value)
+ {
+-    CDataInputStreamReader* in = (CDataInputStreamReader*)stream;
++    CDataInputStreamReader* in = (CDataInputStreamReader*)&stream;
+     unsigned long count;
+     in->Read(&count, sizeof(count));
+-    value->Vector.resize(count);
+-    CEngineGraphic* data = value->Vector.data();
+-    long bytes = value->Vector.size() * sizeof(CEngineGraphic);
++    value.Vector.resize(count);
++    CEngineGraphic* data = value.Vector.data();
++    long bytes = value.Vector.size() * sizeof(CEngineGraphic);
+     if (bytes > 0)
+         in->Read(data, bytes);
+ }
+\ No newline at end of file

@@ -332,9 +332,10 @@ def number_adds(num, ok, tabset, tch):
     return out
 def site_options(d, o, pairs):
     """the --site options of a funclet row when LEAFEQ_SITE.tsv of the kit names it (kit/leafeq_site.py). pairs: (new name, address) of this build so far;
-    the table after the kit is HEAD's with these, as the gate reads the real one"""
+    the table after the kit is HEAD's with these, as the gate reads the real one. A pair without an address (a HAND line with target `-`) is no table line
+    (C, 2026-12-25): as an empty address it counted as a second one of its name"""
     if not any(x[0] == o for x in LS.read(d)[0]): return []
-    return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), *tables(d, pairs)]
+    return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), *tables(d, [x for x in pairs if x[1]])]
 def funclet_plan(o, head, new, units, proven, sself, hsy, mp, parent_text, leafeq=()):
     """step 3 for an EH funclet row whose whole object differs: ((head leaf, new leaf), callee pairs, offset, '') for leafeq --eh, or (None, [], None, why).
     units, proven: funclet_row.unit_rows and leafeq_rows; hsy: the symbols of the row's HEAD object; mp: (X, P, line) of its respelt names; leafeq: the

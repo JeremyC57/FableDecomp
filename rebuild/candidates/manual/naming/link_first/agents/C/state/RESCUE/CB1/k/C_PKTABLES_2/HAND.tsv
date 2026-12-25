@@ -1115,7 +1115,6 @@ owner	old	new	target
 00c3b1d0	__ehhandler$??1CTypedContainer_00c3b1d0@@QAE@XZ	__ehhandler$??1CSampleIndexMap@@QAE@XZ	-
 00c3b580	__ehhandler$??0CVtable_012b5650@@QAE@PAX@Z	__ehhandler$??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z	-
 00c3b5d0	__ehhandler$??1CVtable_012b5650@@QAE@XZ	__ehhandler$??1CSampleIndexList@@UAE@XZ	-
-00c222d0	??1CKeyedTreeBase@@QAE@XZ	??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ	-
 00c222d0	??1CVtable_012b3ec8@@QAE@XZ	??1CPooledResourceList@@UAE@XZ	-
 00c222d0	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ	??1?$PKCFrallocStatic@UCSoundEvent@@@@QAE@XZ	-
 00c222d0	??1CVtable_012b3f10@@QAE@XZ	??1CSoundControlList@@UAE@XZ	-
@@ -1137,7 +1136,6 @@ owner	old	new	target
 00c22520	??1CVSConstantFog@@UAE@XZ	??1CIdleBufferList@@UAE@XZ	-
 00c22520	??1CVSConstantColour@@UAE@XZ	??1CBusyBufferList@@UAE@XZ	-
 00c22520	??1CVSConstantBump@@UAE@XZ	??1CLoadingBufferList@@UAE@XZ	-
-00c22520	??1CVSConstantBase@@UAE@XZ	??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ	-
 00c22ef0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ	-
 00c23120	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ	-
 00c23280	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ	-
@@ -1173,7 +1171,6 @@ owner	old	new	target
 00c30730	??1CRoot_00c30730@@QAE@XZ	??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ	-
 00c3b180	??1CRoot_00c3b180@@QAE@XZ	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c3b1d0	??1CContainer_00c3b1d0@@QAE@XZ	??1CSampleIndexList@@UAE@XZ	-
-00c3b1d0	??1CContainerBase_00c3b1d0@@QAE@XZ	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c3b580	??1CVtable_012b5650_Base@@QAE@XZ	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c3b5d0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 01212b4a	??1CKeyedTreeBase@@QAE@XZ	??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ	00c24310

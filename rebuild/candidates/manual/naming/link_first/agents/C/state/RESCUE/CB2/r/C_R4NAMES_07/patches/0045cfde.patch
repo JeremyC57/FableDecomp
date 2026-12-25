@@ -1,0 +1,67 @@
+diff --git a/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp b/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp
+index 0edb7b7..f853b27 100644
+--- a/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp
++++ b/rebuild/src/compiled/00/45/VectorRecord120045cfde_Assign_0045cfde.cpp
+@@ -1,44 +1,19 @@
+-// 0045cfde Vector<Record12_0045cfde>::Assign
++// public: std::vector<std::pair<unsigned long, CSoundPair>, std::allocator<std::pair<unsigned long, CSoundPair>>> & __thiscall std::vector<std::pair<unsigned long, CSoundPair>, std::allocator<std::pair<unsigned long, CSoundPair>>>::operator=(std::vector<std::pair<unsigned long, CSoundPair>, std::alloc
++// Leaf: ??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045CFDE.
+ // Flags: /O1 /Oy-
+-// Leaf: Assign
+ // Layout: retail 0045cfde reads vector pointers at +0,+4,+8; signed pointer differences divide by 12. Element identity remains uncertain.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-#include <new>
+-struct Payload_0045cfde {unsigned word[2];};
+-struct Record12_0045cfde {
+- unsigned first; Payload_0045cfde payload;
+- Record12_0045cfde() {}
+- Record12_0045cfde(const Record12_0045cfde& other):first(other.first),payload(other.payload) {}
+-};
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    Copy(other.begin_,other.end_,begin_);
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<Record12_0045cfde>& Vector<Record12_0045cfde>::Assign(const Vector<Record12_0045cfde>&);
+\ No newline at end of file
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL   // 0x0045D125
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL   // 0x0045D175
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CSoundPair.h"
++typedef std::pair<unsigned long, CSoundPair> TValue;
++template std::vector<TValue>& std::vector<TValue>::operator=(const std::vector<TValue>&);

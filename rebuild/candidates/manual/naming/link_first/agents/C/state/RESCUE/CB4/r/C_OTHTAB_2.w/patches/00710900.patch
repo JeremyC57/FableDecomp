@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/71/CHitLocation_CHitLocation_00710900.cpp
++++ b/rebuild/src/compiled/00/71/CHitLocation_CHitLocation_00710900.cpp
+@@ -1,32 +1,13 @@
+-// CHitLocation::~CHitLocation() -- release the two counted pointers at +0xc and +8 (the count at the pointee's +4 decremented, virtual slot 1 at zero, the word cleared), then the inlined CIVCountedPointeeBase destructor stores its vtable (0x012354D0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00710900, length 59 bytes.
+-// Shape: `this` in esi, the two releases with `mov dword ptr [esi+N],0`, the base vtable last.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);               // slot 0
+-    virtual void Delete();                         // slot 1
+-    unsigned long IVRefCount;                      // +4
+-    ~CIVCountedPointeeBase() { }                   // inlined: the vtable store
+-};
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    void Release()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-            Object = 0;
+-        }
+-    }
+-    ~CIVCountedPointer() { Release(); }
+-};
++// C3DAnimationTransitionState::~C3DAnimationTransitionState() -- release EndState (+0x0C) and StartState (+0x08), then the CIVCountedPointeeBase part stores its class table 0x012354D0
++// Leaf: ??1C3DAnimationTransitionState@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00710900, length 59 bytes. Its one caller is the deleting destructor 0x007108E0, slot 0 of the class table 0x01265144.
++// Evidence: FableWin.pdb 0x01E96070 has the name; Ego_r.pdb and FableWin.pdb record the destructor as compiler-made.
++// Shape: the implicit destructor, so no store of its own class table; the two releases with `mov dword ptr [esi+N],0`.
++#define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE
++#include "engine/C3DAnimationTransitionState.h"
+ 
+-struct __declspec(novtable) CHitLocation : CIVCountedPointeeBase {   // vtable 0x012354D0 is the base's: no vtable of its own
+-    CIVCountedPointer m_pointer8;                  // +0x08
+-    CIVCountedPointer m_pointerc;                  // +0x0c
+-    ~CHitLocation();
+-};
+-
+-CHitLocation::~CHitLocation()
++// Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit destructor.
++void DestroyOne(C3DAnimationTransitionState* state)
+ {
+-}
+\ No newline at end of file
++    state->C3DAnimationTransitionState::~C3DAnimationTransitionState();
++}

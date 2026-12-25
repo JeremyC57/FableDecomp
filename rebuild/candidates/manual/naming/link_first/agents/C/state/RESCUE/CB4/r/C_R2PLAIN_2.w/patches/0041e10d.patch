@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/41/NUISystemCManager_IsKeyHeld_0041e10d.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCManager_IsKeyHeld_0041e10d.cpp
+@@ -17,6 +17,9 @@
+ //   removal and the event destructor; the locked arm (`xor al,al`) sits at the end, so the lookup is the nested `if`.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ enum EInputEventType { EIET_KEY_DOWN = 1 };
+ enum EInputKey { EIK_NONE = 0 };
+ class CInputEvent { public:
+@@ -33,14 +36,9 @@
+ namespace NUISystem {
+ class CManager { public:
+     enum EUsedKeys { EUK_NONE };
+-    struct CKeyMap {
+-        long& operator[](const EUsedKeys& key);    // 0x0042D201
+-        unsigned char _d[8];
+-    };
+     unsigned char  _pad00[0x20];
+     CInputManager* m_pInputManager;                // +0x20
+-    CKeyMap        m_keyMap;                       // +0x24
+-    unsigned char  _pad2c[4];
++    std::map<EUsedKeys, long>        m_keyMap;                       // +0x24
+     long           m_inputLocked;                  // +0x30
+     bool IsKeyPressed(EUsedKeys key);
+ };
+@@ -56,4 +54,4 @@
+     }
+     return false;
+ }
+-}
+\ No newline at end of file
++}

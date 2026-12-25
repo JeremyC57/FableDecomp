@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+rewitness	??0CBase_00857e40@@QAE@J@Z	00857e40	008bfa40	respell_batch C_ACTION_8: the witness is respelt; 6 binders remain
+add	??0CCreatureAction_Charge@@QAE@AAVCThingCreatureBase@@0@Z	008b84a0	008b84a0	respell_batch C_ACTION_8: the PDB spelling, bound by 008b84a0
+add	??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z	008b8500	008b8500	respell_batch C_ACTION_8: the PDB spelling, bound by 008b8500
+add	??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z	008bb0b0	008bb0b0	respell_batch C_ACTION_8: the PDB spelling, bound by 008bb0b0
+add	??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0J_NABVCCharString@@@Z	008bb130	008bb130	respell_batch C_ACTION_8: the PDB spelling, bound by 008bb130
+add	??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@@Z	008bbf20	008bbf20	respell_batch C_ACTION_8: the PDB spelling, bound by 008bbf20
+add	??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@J@Z	008bbf90	008bbf90	respell_batch C_ACTION_8: the PDB spelling, bound by 008bbf90
+add	??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@@Z	008bcea0	008bcea0	respell_batch C_ACTION_8: the PDB spelling, bound by 008bcea0
+add	??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z	008bdd00	008bdd00	respell_batch C_ACTION_8: the PDB spelling, bound by 008bdd00
+add	??_GCCreatureAction_TeleportOut@@UAEPAXI@Z	008be130	008be130	respell_batch C_ACTION_8: the PDB spelling, bound by 008be130
+add	??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z	008c27b0	008c27b0	respell_batch C_ACTION_8: the PDB spelling, bound by 008c27b0
+add	??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z	008c5c90	008c5c90	respell_batch C_ACTION_8: the PDB spelling, bound by 008c5c90

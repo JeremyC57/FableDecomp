@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupBanditKingThrowWeapons_IsRunnable_00961550.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupBanditKingThrowWeapons_IsRunnable_00961550.cpp
+@@ -13,6 +13,7 @@
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ 
++
+ class CThing { public:
+     unsigned char _pad[0x91];
+     unsigned char m_flags91;                        // +0x91 bit 0: dead
+@@ -93,13 +94,14 @@
+     bool IsReadyForPhaseChange() const;                   // 0x007AEE90
+ };
+ 
+-struct CAIStateGroup_BanditKingThrowWeapons
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
++#include "engine/CAIStateGroupBase.h"
++struct CAIStateGroup_BanditKingThrowWeapons : public CAIStateGroupBase
+ {
+-    virtual void v00();
+-    CAIBrain* PBrain;                               // +0x04
+-    unsigned char _pad08[0x0c];                     // +0x08
+     CIntelligentPointer<CThingPlayerCreature> PTargetThing;       // +0x14
+-    CPlayerManager* GetPPlayerManager();            // 0x008FCF90
+     protected:
+     virtual bool IsRunnable();
+     public:
+@@ -107,7 +109,7 @@
+ 
+ bool CAIStateGroup_BanditKingThrowWeapons::IsRunnable()
+ {
+-    CThingPlayerCreature* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
++    CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+     if (hero && !(hero->m_flags91 & 1))
+     {
+         CThingWithTCs* creature = (CThingWithTCs*)PBrain->Creature;
+@@ -132,4 +134,4 @@
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}

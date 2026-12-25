@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
+@@ -9,9 +9,9 @@
+ // bytes), CBaseIntelligentPointer ctor/SetPItem @ 0x00A01B10/0x00A01B90, CTCEntityEvents::AddEvent(CEventBase*)
+ // @ 0x008113C0 (also called with null when the allocation fails).
+ // Shape: the mother is a named local (one GetPItem, inlined alive test); the component used unconditionally (miss
+-// path reads the never-written slot into ebp); the event constructor is __forceinline (a plain inline one stays
+-// an out-of-line call inside the new-expression) and the +0x180 pointer goes through an inline accessor: the novtable NEntityEvents::CEventBase
+-// type word (+4 = 0) before the event vtable (0x0128FA80), then the CIntelligentPointer<const CThing> at +8
++// path reads the never-written slot into ebp); the event constructor is expanded in the
++// new-expression, and the +0x180 pointer goes through an inline accessor: the word WorldFrame of NEntityEvents::CEventBase
++// (+4 = 0) before the event vtable (0x0128FA80), then the CIntelligentPointer<const CThing> at +8
+ // (vtable 0x01237F1C) set to the child.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+ #include "fable_compiler.h"
+@@ -130,26 +130,8 @@
+ struct CAIStateGroupBaseW : CAIStateGroupBase {
+ };
+ 
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase { public:   // vtable never stored by a derived constructor
+-    virtual void v00();
+-    long m_eventType;                           // +0x04
+-    CEventBase() : m_eventType(0) { }
+-};
+-}
+-
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-
+-namespace NEntityEvents {
+-class CEventChildHurtGoToMother : public NEntityEvents::CEventBase { public:   // vtable 0x0128FA80
+-    CIntelligentPointerConstThing m_child;      // +0x08
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEventChildHurtGoToMother(CThing* child) : NEntityEvents::CEventBase(), m_child(child) { }
+-};
+-}
++#define FABLE_RETAIL_CEVENTCHILDHURTGOTOMOTHER_CTOR_FORCEINLINE
++#include "engine/NEntityEvents_CEventChildHurtGoToMother.h"
+ 
+ class CTCEntityEvents { public:                        // interface 0x42
+     void AddEvent(NEntityEvents::CEventBase* event);   // 0x008113C0

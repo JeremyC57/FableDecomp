@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_Alloc_004d5e44.cpp
++++ b/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_Alloc_004d5e44.cpp
+@@ -17,7 +17,7 @@
+ struct CTCGraphicAppearanceMultipleStaticMeshes {
+     static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0x20];       // sizeof(CTCGraphicAppearanceMultipleStaticMeshes) = 0x20
+-    CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner);                   // 0x007E14C0
++    CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner);                   // 0x007E14C0
+ };
+ }
+ 
+@@ -26,5 +26,5 @@
+ // component as its CTCBase (offset 0); the constructor takes the owner pointer it already took.
+ CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::Alloc(CThing& thing)
+ {
+-    return (CTCBase*)new CTCGraphicAppearanceMultipleStaticMeshes(&thing);
++    return (CTCBase*)new CTCGraphicAppearanceMultipleStaticMeshes(thing);
+ }
+\ No newline at end of file

@@ -1,3 +1,6 @@
 C_SALTABS_1: owner said yes 2026-12-25 (log of C, exact words there) for 00c3f660 00c3f680 00c3f7b0 00c3f7f0 00c3efa0 00c3f030, strong->pick-any. HOME_CHANGE lines wait for A's MAY list entry.
 Table 012B2F98 (PKCEventTriggers = LHA::CEventTriggers, 8 slots 00c19970 00c19ad0 00c19b70 00c19c10 00c199a0 00c19d90 00c19cb0 00c19d20, PDB order GetHashCode..GetNumEventTriggerCount): writer 00c19e40 has a one-slot class CVtable_012b2f98. Shared header deriving from LHA::CEventTriggers; goes with C_PKTABLES_4.
 CRequestWorker/CStreamRequestWorker (00c26c10, 00c27070): shared header when a second row needs them (A, 2026-12-25)
+2026-12-25 A (review of C_PKLISTS_1): R1_HEADERS_1 unifies CSoundSample and CSample (libpk/CSampleRef.h: CSample is the right one). With it six names change: 0x00C24F40 0x00C24FB0 0x00C24FD0 0x00C24FF0 0x00C25010 0x00C25030 (key type CSoundSample* of CEventSampleList), their descriptive_names lines, and the four callers 0x00C20880 0x00C20950 0x00C20B00 0x00C21780 of CSampleRef::GetSample 0x00C25C60.
+Flags of C_BANKREC_1 (3), C_PKTABLES_4 (4), C_PKTABLES_7 (4) agreed by A 22:22 UTC on 2026-12-25; C_PKTABLES_4/_7 selection needs maylist.py (0x00C09AD0) before asking.
+2026-12-25 22:45 UTC: C_SOUNDMGR_1 has landed (7a3960a90e), lcheck 0 different; its headers are at HEAD. Its build folders may go.

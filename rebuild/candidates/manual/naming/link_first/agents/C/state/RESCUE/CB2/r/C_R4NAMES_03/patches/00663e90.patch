@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc68_00663e90.cpp b/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc68_00663e90.cpp
+index d07f9d9..72037e1 100644
+--- a/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc68_00663e90.cpp
++++ b/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc68_00663e90.cpp
+@@ -1,20 +1,21 @@
+-// CThingPlayerCreature::vfunc_68(long animIndex, bool flag) -- vtable slot 68: start animIndex as the main animation (type 1, mode 1, percent 100) unless it is already the unfinished main animation; the animator's guard bit is held around SetMainAnim
+-// Leaf: vfunc_68
+-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00663E90, length 175 bytes, `ret 8`; slot 68 of vtable 0x012457FC =
+-//   CThingPlayerCreature (rtti-vtables.tsv; the slot's PDB name is not recovered).
+-// Callees: CInterfaceMap::LowerBound @ 0x0040F020 (TC 0x5a = CTCAnimation), CTCAnimation::GetAnimation @ 0x0070B460,
+-//   CAnimInit::Set @ 0x0070C050, CAnimateThing::SetMainAnim(const CAnimInit&, long, long) @ 0x0070D580.
+-// Layout: retail CThing interface bitset +0x20 (TC 0x5a = word +0x28 bit 26), interface map +0x44; CAnimateThing's
+-//   CurrentAnim.MainAnimSet: Anims (vector<short>) +0x04/+0x08, Finished +0x51 bit 1 (PDB +0x59: two 12-byte vectors);
+-//   the animator's guard bit +0x94 bit 0 (name unproven). CAnimInit as the landed CTCAnimationComplex::OnCreate model.
+-// Shape: the component pointer is null-initialised and set when HasTC (`xor ecx,ecx` preloaded; the lookup's end/hit choice is one ternary so the
+-//   component lands straight in ecx); the main anim index
+-//   is read through `*begin()` before the empty test; the init record is the landed inline CAnimInit constructor (zero
+-//   blend pair stored after the Set arguments).
++// public: virtual void __thiscall CThingCreatureBase::ForceAnim(long, bool)
++// Leaf: ?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00663E90.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ class CTCBase;
+ #define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_VSLOTS2
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#include "fable_string.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+@@ -66,12 +67,7 @@ class CTCAnimationComplex { public:                           // interface type
+     CAnimateThing& GetAnimation();              // 0x0070B460
+ };
+ 
+-class CThingPlayerCreature : public CThing {
+-public:
+-    void vfunc_68(long animIndex, bool flag);
+-};
+-
+-void CThingPlayerCreature::vfunc_68(long animIndex, bool flag)
++void CThingCreatureBase::ForceAnim(long animIndex, bool flag)
+ {
+     CTCAnimationComplex* component = 0;
+     if (HasTC(TCI_ANIMATION))
+@@ -83,4 +79,4 @@ void CThingPlayerCreature::vfunc_68(long animIndex, bool flag)
+     animation.SettingMainAnim = 1;
+     animation.SetMainAnim(CAnimInit(1, 0, animIndex, 1, flag, 0, 100), 1, 0);
+     animation.SettingMainAnim = 0;
+-}
+\ No newline at end of file
++}

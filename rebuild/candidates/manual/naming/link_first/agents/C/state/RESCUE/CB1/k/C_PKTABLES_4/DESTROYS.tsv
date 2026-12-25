@@ -10,3 +10,14 @@
 01211652	It frees the memory of the CStreamLoadQueue (operator delete 0x00BFE9BC).
 0121165d	It frees the memory of the CAudioResources (operator delete 0x00BFE9BC).
 01211668	It frees the memory of the CTimerHost (operator delete 0x00BFE9BC).
+01210bae	It destroys the base LHA::CSystem of the sound system (0x00C09770).
+01210bbe	It destroys the list of the sound system at +0x04 (0x00C0A160).
+01210bc9	It destroys the CItemDispatcher at +0x3C (0x00C10320).
+01210bd4	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+01210bdc	It frees the memory of the file manager built from the setup record (operator delete 0x00BFE9BC).
+01210be7	It frees the memory of the default file manager (operator delete 0x00BFE9BC).
+01210bf2	It frees the memory of the CAudioParamBlock (operator delete 0x00BFE9BC).
+01210bfd	It frees the memory of the CSoundEventManager (operator delete 0x00BFE9BC).
+01210c08	It frees the memory of the PKCEventTriggers (operator delete 0x00BFE9BC).
+01210c13	It frees the memory of the PKCCustomDrivers (operator delete 0x00BFE9BC).
+01210bb6	It destroys the base part of the list at +0x04 (0x00C09DB0).

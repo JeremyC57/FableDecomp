@@ -28,3 +28,4 @@ Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-
 007cc2b0 007f8890 0080ca20 have left C_LEFTOVER_2: CB2 cures them in C_IPTR_3 (main, 2026-12-25). Take them out of your draft; names you had for them: CB2 reads your draft.
 
 - 2026-12-25 17:26: main removed the second tree wt_cb3_t (clean, at a5a606fdc8) for disk space. Before a gate from the second root path: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3_t origin/FullDecomp-C
+- 2026-12-25 22:38: main removed the tree wt_cb3 too (clean, detached at 2e488a0071, which is on FullDecomp-C) for disk space. Before any build: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3 origin/FullDecomp-C

@@ -354,6 +354,8 @@ class Plan(unittest.TestCase):
         try:
             self.assertEqual(RB.site_options(d, ROW, [('b', '00402000')]), []); open(d + '/LEAFEQ_SITE.tsv', 'w').write('\t'.join(LS.HEAD) + '\n' + '\t'.join(Site.LINE) + '\n'); self.assertEqual(RB.site_options(d, F, []), [])
             o = RB.site_options(d, ROW, [('b', '00402000')]); self.assertEqual(o[:2], ['--site', ROW]); self.assertEqual(LS.bindings(o[3]), {'a': {'00401000'}}); self.assertEqual(LS.bindings(o[4]), {'a': {'00401000'}, 'b': {'00402000'}})
+            o = RB.site_options(d, ROW, [('b', '00402000'), ('b', ''), ('c', '')]); self.assertEqual(LS.bindings(o[4]), {'a': {'00401000'}, 'b': {'00402000'}})   # a pair without an address is no table line
+            o = RB.site_options(d, ROW, [('b', '00402000'), ('b', '00403000')]); self.assertEqual(LS.bindings(o[4])['b'], {'00402000', '00403000'})   # two addresses stay two
         finally: RB.head_bytes = keep
     def test_refusals(self):
         self.assertIn('no thin row', RB.funclet_plan(F, FUN, FUN, {}, set(), {P: '??1A@@QAE@XZ'}, self.HSY, self.MP, '')[3])

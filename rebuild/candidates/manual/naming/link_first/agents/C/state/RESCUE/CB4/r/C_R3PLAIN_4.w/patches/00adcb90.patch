@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp
++++ b/rebuild/src/compiled/00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp
+@@ -1,6 +1,6 @@
+ // std::vector<CVertexGroupBlock>::reserve(unsigned int n) -- grow the optimiser's block vector's storage to n blocks: copy the blocks into new storage, destroy and free the old run
+ // Flags: /Gr
+-// Leaf: ?reserve@?$vector@VCVertexGroupBlock
++// Leaf: ?reserve@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADCB90, 0xE2 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: 0x18-byte elements (`/ 24` by `imul 2AAAAAABh ; sar edx,2`) copied by __uninitialized_copy<CVertexGroupBlock*,
+ // CVertexGroupBlock*> 0x00ADC330 and destroyed by __destroy_aux<CVertexGroupBlock*> 0x00ADC190: Ego_r.pdb
+@@ -89,7 +89,7 @@
+     }
+ };
+ 
+-template <class T> class vector : public _Vector_base<T> {
++template <class T, class A = allocator<T> > class vector : public _Vector_base<T> {
+ public:
+     typedef T* pointer;
+     unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+@@ -129,8 +129,8 @@
+     void reserve(unsigned int __n);
+ };
+ 
+-template <class T>
+-void vector<T>::reserve(unsigned int __n)
++template <class T, class A>
++void vector<T, A>::reserve(unsigned int __n)
+ {
+     if (capacity() < __n) {
+         const unsigned int __old_size = size();
+@@ -219,11 +219,11 @@
+     }
+ }
+ 
+-template <class K, class T, class Compare = less<K> > class map {
++template <class K, class T, class Compare = less<K>, class A = allocator<pair<const K, T> > > class map {
+ public:
+     typedef pair<const K, T> value_type;
+     _Rb_tree<K, value_type, Compare> _M_t;
+-    map(const map& __x) : _M_t(__x._M_t) { }
++    map(const map& __x);                                    // 0x00A96E40 for <unsigned long, long>
+ };
+ 
+ } // namespace std
+@@ -236,4 +236,4 @@
+ 
+ namespace std {
+ template void vector<CVertexGroupBlock>::reserve(unsigned int);
+-} // namespace std
+\ No newline at end of file
++} // namespace std

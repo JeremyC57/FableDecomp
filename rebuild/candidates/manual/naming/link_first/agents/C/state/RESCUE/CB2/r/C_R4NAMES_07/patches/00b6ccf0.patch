@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp b/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
+index 424b0ad..1960159 100644
+--- a/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
++++ b/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
+@@ -1,21 +1,14 @@
+-// Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `m_begin` -> `BridgeVertexBuffer`.
++// CLandscapePatchTesselator::SetBridgeVertexBufferSize(long) -- resizes BridgeVertexBuffer (+0x14), new vertices are default ones
++// private: virtual void __thiscall CLandscapePatchTesselator::SetBridgeVertexBufferSize(long)
++// Leaf: ?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B6CCF0.
++// Name: Ego_r.pdb and FableWin.pdb; slot 4 of the vftable 0x012A2B3C.
++#define FABLE_RETAIL_CLANDSCAPEPATCHTESSELATOR
+ #include "engine/CLandscapePatchTesselator.h"
++namespace std { template <> void vector<CTVertexLandscapeBackground>::resize(size_type, const CTVertexLandscapeBackground&); }   // out of line in retail
+ 
+-struct CBridgeVertexBufferResult {
+-    unsigned char data[24];
+-};
+-
+-struct CBridgeVertexBufferMethods {
+-    void SetSize(long size, CBridgeVertexBufferResult* result);
+-};
+-
+-struct CLandscapePatchTesselator_Methods : CLandscapePatchTesselator {
+-    void SetBridgeVertexBufferSize(long size);
+-};
+-
+-void CLandscapePatchTesselator_Methods::SetBridgeVertexBufferSize(long size)
++void CLandscapePatchTesselator::SetBridgeVertexBufferSize(long size)
+ {
+-    CBridgeVertexBufferResult result;
+-    CBridgeVertexBufferMethods* buffer = (CBridgeVertexBufferMethods*)&this->BridgeVertexBuffer;
+-    buffer->SetSize(size, &result);
++    CTVertexLandscapeBackground vertex;   // retail does not clear it: its default constructor is empty
++    BridgeVertexBuffer.resize(size, vertex);
+ }

@@ -37,7 +37,7 @@ def text(k,F):
                     if 0x401000<=y<0x1240000: R[int(u,16)+i]='%08x'%y; break
         for va,(tg,_,_) in J[p].items():
             z=R.pop(va-1,tg); assert z==tg,(p,hex(va),z,tg); R[va-1]=tg
-        out.append('**0x%s, %s.** Name at HEAD: %s.\n\n| Order | Jump at | goes to | the destructor | named in the file |\n|---|---|---|---|---|\n%s\n| | the unwind rows, each with its number of lines | %s | | |'%(p.upper(),first(p),', '.join(h),
+        out.append('**0x%s, %s.** Name at HEAD: %s.\n\n| Order | Jump at | goes to | the destructor | named in the file |\n|---|---|---|---|---|\n%s\n| | the unwind rows, each with its number of lines | %s | | |'%(p.upper(),first(p),', '.join(dict.fromkeys(h)),
           '\n'.join('| %d | 0x%08X | 0x%s | `%s` | %s |'%(i+1,va,R[va].upper(),first(R[va]),'yes' if va+1 in J[p] else 'no') for i,va in enumerate(sorted(R))),', '.join('0x%s: %d'%(u.upper(),cnt[u]) for u in sorted(par[p]))))
     return '\n\n'.join(out)
 def raw(va,n):

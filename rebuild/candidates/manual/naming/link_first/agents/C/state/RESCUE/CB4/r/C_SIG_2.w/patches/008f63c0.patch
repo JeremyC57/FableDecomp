@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/8f/CHeightMap_CHeightMap_008f63c0.cpp
++++ b/rebuild/src/compiled/00/8f/CHeightMap_CHeightMap_008f63c0.cpp
+@@ -1,4 +1,4 @@
+-// CHeightMap::CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size) -- a landscape height map for one map: world, map and world-seed pointers, the cell counts (one extra row and column of cells), and when (SizeX+1)*(SizeY+1) fits a long, the cell array sized to it, no pending update areas and a cleared map
++// CHeightMap::CHeightMap(CWorld& world, CMap& map, const CHeightMapInit& size) -- a landscape height map for one map: world, map and world-seed pointers, the cell counts (one extra row and column of cells), and when (SizeX+1)*(SizeY+1) fits a long, the cell array sized to it, no pending update areas and a cleared map
+ // Copy constructor: the C2DBoxI model DECLARES its memberwise copy constructor (retail's header class has one); with the
+ // implicit copy VC7.1 schedules the copies differently (found by the retry-10 copy-constructor sweep).
+ // Leaf: ??0CHeightMap
+@@ -26,7 +26,7 @@
+     protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
+ };
+ 
+-struct SHeightMapSize {                            // the map's cell counts and its world seed
++class CHeightMapInit { public:                            // the map's cell counts and its world seed
+     long           SizeX;
+     long           SizeY;
+     unsigned long* WorldSeed;
+@@ -81,13 +81,13 @@
+     long                 SizeY;                    // +0x208
+     long                 SizeXIncludingExtraCells; // +0x20c
+     long                 SizeYIncludingExtraCells; // +0x210
+-    CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size);
++    CHeightMap(CWorld& world, CMap& map, const CHeightMapInit& size);
+ private: void Clear();                             // 0x008F6050
+ };
+ 
+-CHeightMap::CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size)
+-    : World(world)
+-    , Map(map)
++CHeightMap::CHeightMap(CWorld& world, CMap& map, const CHeightMapInit& size)
++    : World(&world)
++    , Map(&map)
+     , WorldSeed(size.WorldSeed)
+     , SizeX(size.SizeX)
+     , SizeY(size.SizeY)

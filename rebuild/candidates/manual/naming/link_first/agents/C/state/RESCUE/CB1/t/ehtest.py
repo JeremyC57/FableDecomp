@@ -41,6 +41,8 @@ with open(D+'/LEAFEQ.tsv','w') as f:
     for p in sorted({x[0] for x in par.values()}):
         s=[q for q in hand.get(p,[]) if q[0]==q[3]]; hl=self_.get(p) or hleaf(p) or next((self_[u] for u in U if par[u][0]==p and u in self_),'') or (s[0][1] if s else ''); nl=s[0][2] if s else hl; leaf[p]=(hl,nl)
         if s: f.write('%s\t%s\t%s\n'%(p,hl,nl))
+        for q in hand.get(p,[]):   # the parent's own callee pairs stand in LEAFEQ.tsv too: a row's map may not say another new name for one of them
+            if s and q[0]!=q[3] and q[1]!=q[2]: f.write('%s\t%s\t%s\t%s\t%s\n'%(p,hl,nl,q[1],q[2]))
 for u in U:
     p,off=par[u]; hl,nl=leaf[p]; ho,no=P+'/obj_old/%s.obj'%p,P+'/obj/%s.obj'%p
     if not (os.path.exists(ho) and os.path.exists(no)): print(u,p,'no objects'); bad+=1; continue

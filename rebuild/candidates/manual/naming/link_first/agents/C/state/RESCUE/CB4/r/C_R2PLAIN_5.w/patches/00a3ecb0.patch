@@ -1,0 +1,54 @@
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_Create3DEmitter_00a3ecb0.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_Create3DEmitter_00a3ecb0.cpp
+@@ -1,6 +1,6 @@
+ // CSoundManagerLH::Create3DEmitter() -- when an emitter can be allocated, create a 3-D CSoundEmitterLH at the position, list it and activate it
+ // Name (agentSND, 2026-11-10): vtable slot 4 (+0x10); spelling from the Fable Anniversary 360 PDB publics (CSoundManagerUN / CASoundManager at the same vtable position) with the TLC slot evidence in SLOTS.tsv; was vfunc_4.
+-// Leaf: Create3DEmitter
++// Leaf: ?Create3DEmitter@CSoundManagerLH@@UAEPAVCASoundEmitter@@ABVC3DVector@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe @ 0x00A3ECB0, 119 bytes (+ int3 padding), thiscall `ret 4`. Slot 4 of the CSoundManagerLH vtable
+ //   0x0129D2C4 (the vtable's only reference to the function; landed siblings vfunc_1/5/6 0x00A3E430/0x00A3EB60/
+@@ -8,8 +8,7 @@
+ // Callees: CanAllocateEmitter (+0x18; "below the entry limit", tested as a bool in al), operator new 0x00BFEA1A (0x20 bytes),
+ //   CSoundEmitterLH::CSoundEmitterLH(owner, position) 0x00AAC580 (landed), malloc 0x00BFEA0E (the 12-byte list node),
+ //   the emitter's slot 1 (+0x04).
+-// Label: catalog "PrimitiveStats_EnumerateAndInsert" is a fold label; the sound module is absent from the PDBs, so the
+-//   slot keeps the lane's vfunc_N name.
++// Label: catalog "PrimitiveStats_EnumerateAndInsert" is a fold label; the sound module is absent from the PDBs.
+ // Shape: `new` with its null arm (`xor ebx,ebx`); STLport list push_back = insert(end(), x) inline (end() read before
+ //   the node is malloc'd, placement-new null test on &node->_M_data, the four link stores); back() re-reads the
+ //   sentinel for both the slot-1 call and the return value; the `return 0` written last keeps its block at the end.
+@@ -76,25 +75,27 @@
+ };
+ }
+ 
++class CASoundEmitter;
++class C3DVector;
+ class CSoundManagerLH {                                     // vtable 0x0129D2C4
+ public:
+     virtual void v00();
+     virtual void v01();
+     virtual void v02();
+     virtual void v03();
+-    virtual CSoundEmitterLH* Create3DEmitter(const C3DVector& position);
++    public: virtual CASoundEmitter * Create3DEmitter(C3DVector const &);
+     virtual void v05();
+     virtual bool CanAllocateEmitter();                                 // slot 6 (+0x18): entries below the limit
+     unsigned char _04[0x48];                                // +0x04..+0x4b
+     std::list<CSoundEmitterLH*> m_entries;                 // +0x4c
+ };
+ 
+-CSoundEmitterLH* CSoundManagerLH::Create3DEmitter(const C3DVector& position)
++CASoundEmitter * CSoundManagerLH::Create3DEmitter(C3DVector const & position)
+ {
+     if (CanAllocateEmitter()) {
+         m_entries.push_back(new CSoundEmitterLH(this, position));
+         m_entries.back()->Start();
+-        return m_entries.back();
++        return (CASoundEmitter *)(m_entries.back());
+     }
+-    return 0;
+-}
+\ No newline at end of file
++    return (CASoundEmitter *)(0);
++}

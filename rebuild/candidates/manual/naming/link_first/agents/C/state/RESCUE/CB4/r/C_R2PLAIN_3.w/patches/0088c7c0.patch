@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/88/global_Pushheap_0088c7c0.cpp
++++ b/rebuild/src/compiled/00/88/global_Pushheap_0088c7c0.cpp
+@@ -1,27 +1,35 @@
+-// _global::_Push_heap(SKeyedPair*, long, long, SKeyedPair, SKeyGreater) -- heap sift-up for 8-byte (long key, dword value) pairs under a GREATER-key comparator (min-heap)
+-// Leaf: _Push_heap
++// std::__push_heap of pair<long, CAIStateGroupBase*> -- heap sift-up under a GREATER-key comparator (min-heap)
++// Leaf: ??$__push_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088C7C0, 79 bytes, `ret 0x10`.  No callees.
+-// Called by the landed _Adjust_heap @ 0x0088CA20 (same instantiation; its model is reused here).
+-// Label correction: the propagated pair<float,EConversationAttitude> label is wrong -- the compare is
++// Called by the landed __adjust_heap @ 0x0088CA20 (same instantiation; its model is reused here).
++// The compare is
+ // a SIGNED dword `cmp [parent],ebx ; jle`: the parent moves down while parent.key > value.key.
+ // Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the pair by value
+ // (8 bytes) and the empty comparator (4 + 8 + 4 = 0x10).
+ // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+-namespace FableHeap_0088c7c0 {
+-struct SKeyedPair {
++class CAIStateGroupBase;
++template <class K, class V> class CKeyPairCompareGreater;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __push_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++}
++namespace std { template <> struct pair<long, CAIStateGroupBase* > {
+     long m_key;
+     unsigned long m_value;
+-    SKeyedPair(const SKeyedPair& other) : m_key(other.m_key), m_value(other.m_value) { }
+-};
++    pair(const pair& other) : m_key(other.m_key), m_value(other.m_value) { }
++}; }
++typedef std::pair<long, CAIStateGroupBase* > SKeyedPair;
+ 
+-struct SKeyGreater {
++template <> class CKeyPairCompareGreater<long, CAIStateGroupBase* > { public:
+     char m_tag;
+     bool operator()(const SKeyedPair& a, const SKeyedPair& b) const { return a.m_key > b.m_key; }
+ };
++typedef CKeyPairCompareGreater<long, CAIStateGroupBase* > SKeyGreater;
+ 
+-void __fastcall _Push_heap(SKeyedPair* first, long hole, long top, SKeyedPair value, SKeyGreater comp)
++namespace std {
++template <> void __fastcall __push_heap(SKeyedPair* first, int hole, int top, SKeyedPair value, SKeyGreater comp)
+ {
+-    long parent = (hole - 1) / 2;
++    int parent = (hole - 1) / 2;
+     while (hole > top && comp(first[parent], value)) {
+         first[hole] = first[parent];
+         hole = parent;
+@@ -29,4 +37,4 @@
+     }
+     first[hole] = value;
+ }
+-}
+\ No newline at end of file
++}

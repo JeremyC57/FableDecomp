@@ -100,7 +100,7 @@ class CAIBrain { public:
     CThingAICreature* PCreature;                // +0x18
 };
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
-inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
+inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)   // Fidelity: scaffolding, not retail; the world's seeded random step, which Fable.exe has expanded twice in this function
 {
     seed = seed * 0x24A1 + 0x24DF;
     seed = GFROR13(seed);

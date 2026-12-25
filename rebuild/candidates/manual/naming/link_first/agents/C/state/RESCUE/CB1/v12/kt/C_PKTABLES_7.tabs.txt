@@ -1,0 +1,767 @@
+## 00c088b0 obj_old
+GATE2 OK
+## 00c088b0 obj
+GATE2 OK
+## 00c08d20 obj_old
+00c08d20.obj ??_7CVtable_012b1b40@@6B@ retail 012b1b40 slots 1 BAD notes 0
+  BOUND 012b1b40 from the landed bindings; stored by the instruction at 00c08d26
+  0 BAD 00c088b0 ?v00@CVtable_012b1b40@@UAEXXZ want ?Invoke@CVtable_012b1b40@@UAEXXZ
+  RETAIL_LONGER next dword 00c09ae0 is a manifest function start
+GATE2 BAD
+## 00c08d20 obj
+00c08d20.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+00c08d20.obj ??_7PKCBinaryDataWriterStream@@6B@ retail 012b1b40 slots 2 OK notes 0
+  BOUND 012b1b40 from the landed bindings; stored by the instruction at 00c08d26
+  1 OK 00c09ae0 ??_EPKCBinaryDataWriterStream@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c09110 obj_old
+00c09110.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09110 obj
+00c09110.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09860 obj_old
+00c09860.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09860 obj
+00c09860.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09ad0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c09ad0 obj
+00c09ad0.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09ae0 obj_old
+GATE2 OK
+## 00c09ae0 obj
+00c09ae0.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+00c09ae0.obj ??_7PKCBinaryDataWriterStream@@6B@ retail 012b1b40 slots 2 OK notes 0
+  BOUND 012b1b40 from the landed bindings; stored by the instruction at 00c08d26
+  1 OK 00c09ae0 ??_EPKCBinaryDataWriterStream@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c0a9a0 obj_old
+00c0a9a0.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 00c0a9a0 obj
+00c0a9a0.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+GATE2 OK
+## 00c0aa10 obj_old
+GATE2 OK
+## 00c0aa10 obj
+GATE2 OK
+## 00c0aa40 obj_old
+GATE2 OK
+## 00c0aa40 obj
+GATE2 OK
+## 00c0aad0 obj_old
+GATE2 OK
+## 00c0aad0 obj
+GATE2 OK
+## 00c0ab60 obj_old
+GATE2 OK
+## 00c0ab60 obj
+GATE2 OK
+## 00c0ac00 obj_old
+GATE2 OK
+## 00c0ac00 obj
+GATE2 OK
+## 00c0ac30 obj_old
+GATE2 OK
+## 00c0ac30 obj
+GATE2 OK
+## 00c0af20 obj_old
+GATE2 OK
+## 00c0af20 obj
+GATE2 OK
+## 00c0af90 obj_old
+GATE2 OK
+## 00c0af90 obj
+GATE2 OK
+## 00c0b060 obj_old
+GATE2 OK
+## 00c0b060 obj
+GATE2 OK
+## 00c0b200 obj_old
+00c0b200.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 00c0b200 obj
+00c0b200.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+??_7CMixer@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c0b380 obj_old
+GATE2 OK
+## 00c0b380 obj
+GATE2 OK
+## 00c15a70 obj_old
+GATE2 OK
+## 00c15a70 obj
+GATE2 OK
+## 00c15b90 obj_old
+GATE2 OK
+## 00c15b90 obj
+GATE2 OK
+## 00c15c00 obj_old
+GATE2 OK
+## 00c15c00 obj
+GATE2 OK
+## 00c15cd0 obj_old
+GATE2 OK
+## 00c15cd0 obj
+GATE2 OK
+## 00c15e30 obj_old
+GATE2 OK
+## 00c15e30 obj
+GATE2 OK
+## 00c16050 obj_old
+00c16050.obj ??_7C3DMeshObject_00c16050@@6B@ retail 012b2a74 slots 1 BAD notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 BAD 00c162c0 ?v00@CMeshBase_00c16050@@UAEXXZ want ?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c161a0 is a manifest function start
+??_7CMeshBase_00c16050@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c16050 obj
+00c16050.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+00c16050.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK
+## 00c16130 obj_old
+00c16130.obj ??_7CAInputProcessBase_00c16130@@6B@ retail 012b2a40 slots 1 BAD notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 BAD 00c15a50 ?v00@CAInputProcessBase_00c16130@@UAEXXZ want ??_GCMusicSystem@LHA@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c16130.obj ??_7CAInputProcess_00c16130@@6B@ retail 012b2a74 slots 1 BAD notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 BAD 00c162c0 ?v00@CAInputProcessBase_00c16130@@UAEXXZ want ?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c161a0 is a manifest function start
+GATE2 BAD
+## 00c16130 obj
+00c16130.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+00c16130.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK
+## 00c161a0 obj_old
+GATE2 OK
+## 00c161a0 obj
+GATE2 OK
+## 00c16280 obj_old
+GATE2 OK
+## 00c16280 obj
+GATE2 OK
+## 00c162c0 obj_old
+GATE2 OK
+## 00c162c0 obj
+00c162c0.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+00c162c0.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK
+## 00c167c0 obj_old
+GATE2 OK
+## 00c167c0 obj
+GATE2 OK
+## 00c2d1a0 obj_old
+GATE2 OK
+## 00c2d1a0 obj
+GATE2 OK
+## 00c2d1e0 obj_old
+GATE2 OK
+## 00c2d1e0 obj
+GATE2 OK
+## 00c2d2f0 obj_old
+GATE2 OK
+## 00c2d2f0 obj
+GATE2 OK
+## 00c2d3b0 obj_old
+GATE2 OK
+## 00c2d3b0 obj
+GATE2 OK
+## 00c38a40 obj_old
+GATE2 OK
+## 00c38a40 obj
+GATE2 OK
+## 00c38ac0 obj_old
+GATE2 OK
+## 00c38ac0 obj
+GATE2 OK
+## 00c38af0 obj_old
+GATE2 OK
+## 00c38af0 obj
+GATE2 OK
+## 00c38b10 obj_old
+GATE2 OK
+## 00c38b10 obj
+GATE2 OK
+## 00c38b20 obj_old
+GATE2 OK
+## 00c38b20 obj
+GATE2 OK
+## 00c39130 obj_old
+GATE2 OK
+## 00c39130 obj
+GATE2 OK
+## 00c39290 obj_old
+GATE2 OK
+## 00c39290 obj
+GATE2 OK
+## 00c39450 obj_old
+GATE2 OK
+## 00c39450 obj
+GATE2 OK
+## 00c39610 obj_old
+GATE2 OK
+## 00c39610 obj
+GATE2 OK
+## 00c397d0 obj_old
+GATE2 OK
+## 00c397d0 obj
+GATE2 OK
+## 00c39990 obj_old
+GATE2 OK
+## 00c39990 obj
+GATE2 OK
+## 00c39d30 obj_old
+00c39d30.obj ??_7CUnprovenBase_00c39d30@@6B@ retail 012b5484 slots 1 BAD notes 0
+  BOUND 012b5484 from the landed bindings; stored by the instruction at 00c39d34
+  0 BAD 00c39d50 ??_ECUnprovenBase_00c39d30@@UAEPAXI@Z want ?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ
+  RETAIL_LONGER next dword 00c39e20 is a manifest function start
+GATE2 BAD
+## 00c39d30 obj
+00c39d30.obj ??_7?$PKCOneShotQueue@VCInstanceFinalMessage@@@@6B@ retail 012b5484 slots 4 OK notes 0
+  BOUND 012b5484 from the landed bindings; stored by the instruction at 00c39d34
+  END next table 012b5494 starts here, stored by the instruction at 00c39f12
+GATE2 OK
+## 00c39ef0 obj_old
+GATE2 OK
+## 00c39ef0 obj
+GATE2 OK
+## 00c39f00 obj_old
+GATE2 OK
+## 00c39f00 obj
+GATE2 OK
+## 00c39f10 obj_old
+00c39f10.obj ??_7CSlotTable_00c39f10@@6B@ retail 012b5494 slots 1 BAD notes 0
+  BOUND 012b5494 from the landed bindings; stored by the instruction at 00c39f12
+  0 BAD 00c39f30 ?v00@CSlotTable_00c39f10@@UAEXXZ want ?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ
+  RETAIL_LONGER next dword 00c3a010 is a manifest function start
+GATE2 BAD
+## 00c39f10 obj
+00c39f10.obj ??_7?$PKCOneShotQueue@VCInstanceFormatMessage@@@@6B@ retail 012b5494 slots 4 OK notes 0
+  BOUND 012b5494 from the landed bindings; stored by the instruction at 00c39f12
+  END next table 012b54a4 starts here, stored by the instruction at 00c3a112
+GATE2 OK
+## 00c3a0f0 obj_old
+GATE2 OK
+## 00c3a0f0 obj
+GATE2 OK
+## 00c3a100 obj_old
+GATE2 OK
+## 00c3a100 obj
+GATE2 OK
+## 00c3a110 obj_old
+00c3a110.obj ??_7CSlotTable_00c3a110@@6B@ retail 012b54a4 slots 1 BAD notes 0
+  BOUND 012b54a4 from the landed bindings; stored by the instruction at 00c3a112
+  0 BAD 00c3a130 ?v00@CSlotTable_00c3a110@@UAEXXZ want ?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ
+  RETAIL_LONGER next dword 00c3a210 is a manifest function start
+GATE2 BAD
+## 00c3a110 obj
+00c3a110.obj ??_7?$PKCOneShotQueue@VCInstanceFrameMessage@@@@6B@ retail 012b54a4 slots 4 OK notes 0
+  BOUND 012b54a4 from the landed bindings; stored by the instruction at 00c3a112
+  END next table 012b54b4 starts here, stored by the instruction at 00c3a312
+GATE2 OK
+## 00c3a2f0 obj_old
+GATE2 OK
+## 00c3a2f0 obj
+GATE2 OK
+## 00c3a300 obj_old
+GATE2 OK
+## 00c3a300 obj
+GATE2 OK
+## 00c3a310 obj_old
+00c3a310.obj ??_7CSlotTable_00c3a310@@6B@ retail 012b54b4 slots 1 BAD notes 0
+  BOUND 012b54b4 from the landed bindings; stored by the instruction at 00c3a312
+  0 BAD 00c3a330 ?v00@CSlotTable_00c3a310@@UAEXXZ want ?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z
+  RETAIL_LONGER next dword 00c3a420 is a manifest function start
+GATE2 BAD
+## 00c3a310 obj
+00c3a310.obj ??_7?$PKCOneShotQueue@USInstanceStartMessage@@@@6B@ retail 012b54b4 slots 4 OK notes 0
+  BOUND 012b54b4 from the landed bindings; stored by the instruction at 00c3a312
+  END next table 012b54c4 starts here, stored by the instruction at 00c3a524
+GATE2 OK
+## 00c3a330 obj_old
+GATE2 OK
+## 00c3a330 obj
+GATE2 OK
+## 00c3a420 obj_old
+GATE2 OK
+## 00c3a420 obj
+GATE2 OK
+## 00c3a500 obj_old
+GATE2 OK
+## 00c3a500 obj
+GATE2 OK
+## 00c3a510 obj_old
+GATE2 OK
+## 00c3a510 obj
+GATE2 OK
+## 00c3a520 obj_old
+00c3a520.obj ??_7CUnprovenBase_00c3a520@@6B@ retail 012b54c4 slots 1 BAD notes 0
+  BOUND 012b54c4 from the landed bindings; stored by the instruction at 00c3a524
+  0 BAD 00c3a540 ??_ECUnprovenBase_00c3a520@@UAEPAXI@Z want ?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ
+  RETAIL_LONGER next dword 00c3a610 is a manifest function start
+GATE2 BAD
+## 00c3a520 obj
+00c3a520.obj ??_7?$PKCOneShotQueue@VCInstanceStopMessage@@@@6B@ retail 012b54c4 slots 4 OK notes 0
+  BOUND 012b54c4 from the landed bindings; stored by the instruction at 00c3a524
+GATE2 OK
+## 00c3a6e0 obj_old
+GATE2 OK
+## 00c3a6e0 obj
+GATE2 OK
+## 00c3a6f0 obj_old
+GATE2 OK
+## 00c3a6f0 obj
+GATE2 OK
+## 00c3a700 obj_old
+GATE2 OK
+## 00c3a700 obj
+GATE2 OK
+## 00c3a720 obj_old
+GATE2 OK
+## 00c3a720 obj
+GATE2 OK
+## 00c3a740 obj_old
+GATE2 OK
+## 00c3a740 obj
+GATE2 OK
+## 00c3a760 obj_old
+GATE2 OK
+## 00c3a760 obj
+GATE2 OK
+## 00c3a780 obj_old
+GATE2 OK
+## 00c3a780 obj
+GATE2 OK
+## 00c3a7a0 obj_old
+GATE2 OK
+## 00c3a7a0 obj
+GATE2 OK
+## 00c3d990 obj_old
+GATE2 OK
+## 00c3d990 obj
+GATE2 OK
+## 00c3db80 obj_old
+00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 4 BAD notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+  1 BAD 00c3d990 ?Is3D@CCoda3DSource@@UBE_NXZ want ?ReturnTrue_00c3d990@T@@QAE_NXZ
+  RETAIL_LONGER next dword 00c44170 is a manifest function start
+GATE2 BAD
+## 00c3db80 obj
+00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c412d0 obj_old
+GATE2 OK
+## 00c412d0 obj
+GATE2 OK
+## 00c48290 obj_old
+GATE2 OK
+## 00c48290 obj
+GATE2 OK
+## 00c73eb0 obj_old
+GATE2 OK
+## 00c73eb0 obj
+GATE2 OK
+## 00c73ec0 obj_old
+GATE2 OK
+## 00c73ec0 obj
+GATE2 OK
+## 00c73ed0 obj_old
+GATE2 OK
+## 00c73ed0 obj
+GATE2 OK
+## 00c73ee0 obj_old
+GATE2 OK
+## 00c73ee0 obj
+GATE2 OK
+## 00c73ef0 obj_old
+00c73ef0.obj ??_7CVtable_012bf014@@6B@ retail 012bf014 slots 1 BAD notes 0
+  BOUND 012bf014 from the landed bindings; stored by the instruction at 00c73ef2
+  0 BAD 00c73f80 ?v00@CVtable_012bf014@@UAEXXZ want ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c73eb0 is a manifest function start
+GATE2 BAD
+## 00c73ef0 obj
+00c73ef0.obj ??_7CTestToneAudioStream@@6B@ retail 012bf014 slots 6 OK notes 0
+  BOUND 012bf014 from the landed bindings; stored by the instruction at 00c73ef2
+  0 OK 00c73f80 ??_ECTestToneAudioStream@@UAEPAXI@Z ??_G by name
+  END next table 012bf02c starts here, stored by the instruction at 00c73fa2
+00c73ef0.obj ??_7IAudioStream@@6B@ retail 012beffc slots 6 OK notes 0
+  BOUND 012beffc from the landed bindings; stored by the instruction at 00c73e60, 00c73e78, 00c73e92
+  0 OK 00c73e70 ??_EIAudioStream@@UAEPAXI@Z ??_G by name
+  END next table 012bf014 starts here, stored by the instruction at 00c73ef2
+GATE2 OK
+## 00c73f10 obj_old
+GATE2 OK
+## 00c73f10 obj
+GATE2 OK
+## 00c73f80 obj_old
+GATE2 OK
+## 00c73f80 obj
+00c73f80.obj ??_7CTestToneAudioStream@@6B@ retail 012bf014 slots 6 OK notes 0
+  BOUND 012bf014 from the landed bindings; stored by the instruction at 00c73ef2
+  0 OK 00c73f80 ??_ECTestToneAudioStream@@UAEPAXI@Z ??_G by name
+  END next table 012bf02c starts here, stored by the instruction at 00c73fa2
+00c73f80.obj ??_7IAudioStream@@6B@ retail 012beffc slots 6 OK notes 0
+  BOUND 012beffc from the landed bindings; stored by the instruction at 00c73e60, 00c73e78, 00c73e92
+  0 OK 00c73e70 ??_EIAudioStream@@UAEPAXI@Z ??_G by name
+  END next table 012bf014 starts here, stored by the instruction at 00c73ef2
+GATE2 OK
+## 01210b1c obj_old
+01210b1c.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 01210b1c obj
+01210b1c.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 01210b24 obj_old
+01210b24.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 01210b24 obj
+01210b24.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 01210df0 obj_old
+01210df0.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 01210df0 obj
+01210df0.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+GATE2 OK
+## 01210e12 obj_old
+GATE2 OK
+## 01210e12 obj
+GATE2 OK
+## 01210e1a obj_old
+GATE2 OK
+## 01210e1a obj
+GATE2 OK
+## 01210e2c obj_old
+GATE2 OK
+## 01210e2c obj
+GATE2 OK
+## 01210e3e obj_old
+GATE2 OK
+## 01210e3e obj
+GATE2 OK
+## 01210e50 obj_old
+GATE2 OK
+## 01210e50 obj
+GATE2 OK
+## 01210e58 obj_old
+GATE2 OK
+## 01210e58 obj
+GATE2 OK
+## 01210e95 obj_old
+GATE2 OK
+## 01210e95 obj
+GATE2 OK
+## 01210ea7 obj_old
+GATE2 OK
+## 01210ea7 obj
+GATE2 OK
+## 01210eb9 obj_old
+01210eb9.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 01210eb9 obj
+01210eb9.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+??_7CMixer@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01210ed1 obj_old
+01210ed1.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 01210ed1 obj
+01210ed1.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+??_7CMixer@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01210ee9 obj_old
+01210ee9.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 01210ee9 obj
+01210ee9.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+??_7CMixer@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01210ef1 obj_old
+01210ef1.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 1 BAD notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+  0 BAD 00c0b380 ?v00@CAudioParamBlock@@UAEXXZ want ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  RETAIL_LONGER next dword 00c0af90 is a manifest function start
+GATE2 BAD
+## 01210ef1 obj
+01210ef1.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+  BOUND 012b1e84 from the landed bindings; stored by the instruction at 00c0a9bd, 00c0b21f
+??_7CMixer@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01210f03 obj_old
+GATE2 OK
+## 01210f03 obj
+GATE2 OK
+## 01211bf4 obj_old
+GATE2 OK
+## 01211bf4 obj
+GATE2 OK
+## 01211c06 obj_old
+GATE2 OK
+## 01211c06 obj
+GATE2 OK
+## 01211c2a obj_old
+GATE2 OK
+## 01211c2a obj
+GATE2 OK
+## 01211c4e obj_old
+GATE2 OK
+## 01211c4e obj
+GATE2 OK
+## 01211c72 obj_old
+01211c72.obj ??_7C3DMeshObject_00c16050@@6B@ retail 012b2a74 slots 1 BAD notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 BAD 00c162c0 ?v00@CMeshBase_00c16050@@UAEXXZ want ?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c161a0 is a manifest function start
+??_7CMeshBase_00c16050@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01211c72 obj
+01211c72.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+01211c72.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK
+## 01211c7a obj_old
+01211c7a.obj ??_7C3DMeshObject_00c16050@@6B@ retail 012b2a74 slots 1 BAD notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 BAD 00c162c0 ?v00@CMeshBase_00c16050@@UAEXXZ want ?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c161a0 is a manifest function start
+??_7CMeshBase_00c16050@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01211c7a obj
+01211c7a.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+01211c7a.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK
+## 01211c8f obj_old
+01211c8f.obj ??_7CAInputProcessBase_00c16130@@6B@ retail 012b2a40 slots 1 BAD notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 BAD 00c15a50 ?v00@CAInputProcessBase_00c16130@@UAEXXZ want ??_GCMusicSystem@LHA@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211c8f.obj ??_7CAInputProcess_00c16130@@6B@ retail 012b2a74 slots 1 BAD notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 BAD 00c162c0 ?v00@CAInputProcessBase_00c16130@@UAEXXZ want ?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c161a0 is a manifest function start
+GATE2 BAD
+## 01211c8f obj
+01211c8f.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+01211c8f.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK
+## 01211ca1 obj_old
+GATE2 OK
+## 01211ca1 obj
+GATE2 OK
+## 01211ca9 obj_old
+GATE2 OK
+## 01211ca9 obj
+GATE2 OK
+## 01213ac0 obj_old
+GATE2 OK
+## 01213ac0 obj
+GATE2 OK
+## 01213ad9 obj_old
+GATE2 OK
+## 01213ad9 obj
+GATE2 OK
+## 01213af1 obj_old
+GATE2 OK
+## 01213af1 obj
+GATE2 OK
+## 01213b0a obj_old
+GATE2 OK
+## 01213b0a obj
+GATE2 OK
+## 01214850 obj_old
+GATE2 OK
+## 01214850 obj
+GATE2 OK
+## 012148b0 obj_old
+GATE2 OK
+## 012148b0 obj
+GATE2 OK
+## 01214910 obj_old
+GATE2 OK
+## 01214910 obj
+GATE2 OK
+## 01214970 obj_old
+GATE2 OK
+## 01214970 obj
+GATE2 OK
+## 012149d0 obj_old
+GATE2 OK
+## 012149d0 obj
+GATE2 OK
+## 01214a4a obj_old
+GATE2 OK
+## 01214a4a obj
+GATE2 OK
+## 01214a52 obj_old
+GATE2 OK
+## 01214a52 obj
+GATE2 OK
+## 01214a5d obj_old
+GATE2 OK
+## 01214a5d obj
+GATE2 OK
+## 01214a68 obj_old
+GATE2 OK
+## 01214a68 obj
+GATE2 OK
+## 01214a76 obj_old
+GATE2 OK
+## 01214a76 obj
+GATE2 OK
+## 01214a84 obj_old
+GATE2 OK
+## 01214a84 obj
+GATE2 OK
+## 01214a92 obj_old
+GATE2 OK
+## 01214a92 obj
+GATE2 OK
+## 01214acf obj_old
+GATE2 OK
+## 01214acf obj
+GATE2 OK
+## 01214ad7 obj_old
+GATE2 OK
+## 01214ad7 obj
+GATE2 OK
+## 01214ae2 obj_old
+GATE2 OK
+## 01214ae2 obj
+GATE2 OK
+## 01214aed obj_old
+GATE2 OK
+## 01214aed obj
+GATE2 OK
+## 01214afb obj_old
+GATE2 OK
+## 01214afb obj
+GATE2 OK
+## 01214b09 obj_old
+GATE2 OK
+## 01214b09 obj
+GATE2 OK
+## 01214c90 obj_old
+GATE2 OK
+## 01214c90 obj
+GATE2 OK
+## 01214cb0 obj_old
+GATE2 OK
+## 01214cb0 obj
+GATE2 OK
+## 01215000 obj_old
+01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 4 BAD notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+  1 BAD 00c3d990 ?Is3D@CCoda3DSource@@UBE_NXZ want ?ReturnTrue_00c3d990@T@@QAE_NXZ
+  RETAIL_LONGER next dword 00c44170 is a manifest function start
+GATE2 BAD
+## 01215000 obj
+01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 01215960 obj_old
+GATE2 OK
+## 01215960 obj
+GATE2 OK

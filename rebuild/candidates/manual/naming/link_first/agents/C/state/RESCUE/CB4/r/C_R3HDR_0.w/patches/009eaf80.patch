@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_AddCommandLineToHistory_009eaf80.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_AddCommandLineToHistory_009eaf80.cpp
+@@ -61,10 +61,11 @@
+ // Layout: RTTI singletonbase4, unread72, history76; donor history88 reflects
+ // three16byte donor maps becoming12bytes. Other state is not read here.
+ class CConsole:public CTBaseSingleton<CConsole>{unsigned char pass9_unread_prefix[72];public:std::list<CConsoleCommandLine>CommandLineHistory;private:
+- void ResetHistory();void AddCommandLineToHistory(const CConsoleCommandLine&);
++ void ScrollToHistoryBeginning(); // 0x009EAC80 (Ego_r.pdb, FableWin.pdb)
++ void ResetHistory(){ScrollToHistoryBeginning();}void AddCommandLineToHistory(const CConsoleCommandLine&);
+ };
+ void CConsole::AddCommandLineToHistory(const CConsoleCommandLine&line){
+  if(CommandLineHistory.size()>=256)CommandLineHistory.pop_back();
+  CommandLineHistory.insert(CommandLineHistory.begin(),line);
+  ResetHistory();
+-}
+\ No newline at end of file
++}

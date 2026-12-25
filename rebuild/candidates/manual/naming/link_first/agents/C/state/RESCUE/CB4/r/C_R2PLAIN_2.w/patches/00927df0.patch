@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_IsRunnable_00927df0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_IsRunnable_00927df0.cpp
+@@ -65,7 +65,8 @@
+     long StockState;                            // +0x0c
+     bool IsPermanentlyStocked() const;                // 0x007721A0
+     bool IsOpeningHours() const;                    // 0x00773950
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+ };
+ class CTCShopKeeper { public:
+ public:
+@@ -86,13 +87,13 @@
+             shop->StockState == 2) {
+             if (shop->IsPermanentlyStocked()) {
+                 if (shop->IsOpeningHours())
+-                    shop->SetStockState(0);
++                    shop->SetStockState(CTCShop::STOCKED_YES);
+                 else
+-                    shop->SetStockState(1);
++                    shop->SetStockState(CTCShop::STOCKED_NO);
+                 return false;
+             }
+             return true;
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_Alloc_004dea57.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_Alloc_004dea57.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Alloc@CTCShotDefinitionProjectile@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionProjectile::Alloc(CThing&) -- factory: new CTCShotDefinitionProjectile(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DEA57, oracle length 32 bytes.
+@@ -10,13 +11,18 @@
+ // argument, returning the new object (or null). One of 338 bodies of this shape; the class
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
++class CTCBase;
+ 
+-struct CTCShotDefinitionProjectile {
++namespace NThingShot {
++class CTCShotDefinitionProjectile { public:
++    static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0xa4];       // sizeof(CTCShotDefinitionProjectile) = 0xa4
+-    CTCShotDefinitionProjectile(CThing* owner);                   // 0x004DC991
++    CTCShotDefinitionProjectile(CThing& owner);                   // 0x004DC991
+ };
++}
+ 
+-CTCShotDefinitionProjectile* __fastcall CTCShotDefinitionProjectile_Alloc(CThing* owner)
++// Naming: ?Alloc@CTCShotDefinitionProjectile@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z is the name of this factory in the PDBs (Ego_r and FableWin); the registry at 0x004EE23F calls it by that name.
++CTCBase* __fastcall NThingShot::CTCShotDefinitionProjectile::Alloc(CThing& thing)
+ {
+-    return new CTCShotDefinitionProjectile(owner);
++    return (CTCBase*)new NThingShot::CTCShotDefinitionProjectile(thing);
+ }
+\ No newline at end of file

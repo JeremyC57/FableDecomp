@@ -1,8 +1,16 @@
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfc80.cpp b/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfc80.cpp
-index a4b8984..d2667c5 100644
+index a4b8984..dd1ce3f 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfc80.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfc80.cpp
-@@ -7,17 +7,30 @@
+@@ -1,23 +1,36 @@
+-// CCreatureAction_DiagonalStrafeBR::CCreatureAction_DiagonalStrafeBR() -- base CBase_00857e40(50) then this class's vtable
++// CCreatureAction_DiagonalStrafeBR::CCreatureAction_DiagonalStrafeBR() -- base CCombatActionBase(50) then this class's vtable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BFC80, oracle length 20 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; push 0x32 ; mov esi,ecx ; call CBase_00857e40::CBase_00857e40 ; mov dword ptr [esi],offset CCreatureAction_DiagonalStrafeBR::`vftable' ; mov eax,esi ; pop esi ; ret
++// Retail bytes:  push esi ; push 0x32 ; mov esi,ecx ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset CCreatureAction_DiagonalStrafeBR::`vftable' ; mov eax,esi ; pop esi ; ret
  // Default constructor that passes the constant 50 (0x32) to the base constructor @ 0x00857E40
  // (an identifier/type code of this class in the base's scheme) and installs this class's vtable
  // (0x0127FB3C, named through rtti-vtables.tsv). One of 12 bodies of this shape.

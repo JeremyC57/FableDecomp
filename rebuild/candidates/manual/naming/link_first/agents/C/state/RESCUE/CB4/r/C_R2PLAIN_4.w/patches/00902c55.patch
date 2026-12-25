@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
+@@ -13,6 +13,7 @@
+ class CAIStateGroup_EatAtTable : public CAIStateGroupBase {                   // RTTI CAIStateGroup_EatAtTable : CAIStateGroupBase
+ public:
+     CAIStateGroup_EatAtTable();                     // 0x009019AA ??0CAIStateGroup_EatAtTable@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
++    virtual ~CAIStateGroup_EatAtTable();   // 0x008FE5DD
+ };
+ 
+ class CAIStateGroup_EatAtHome : public CAIStateGroup_EatAtTable {      // vtable 0x0128D25C

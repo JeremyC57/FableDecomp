@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/45/CCreatureGenerationFamilyDef_scalardeletingdestructor_00455ff4.cpp
++++ b/rebuild/src/compiled/00/45/CCreatureGenerationFamilyDef_scalardeletingdestructor_00455ff4.cpp
+@@ -1,12 +1,12 @@
++// Leaf: ?CCreatureGenerationFamilyDef_scalar_deleting_destructor@@YIPAXPAVCCreatureGenerationFamilyDef@@HI@Z
+ #pragma optimize("s",on)
+-class CCreatureGenerationFamilyDef { public: int f0; };
+-extern void __fastcall CCreatureGenerationFamilyDef_dtor(CCreatureGenerationFamilyDef* def);
++class CCreatureGenerationFamilyDef { public: virtual ~CCreatureGenerationFamilyDef(); };   // 0x00456010
+ 
+ void* __fastcall CCreatureGenerationFamilyDef_scalar_deleting_destructor(CCreatureGenerationFamilyDef* def, int edx_unused, unsigned int flags)
+ {
+     (void)edx_unused;
+-    CCreatureGenerationFamilyDef_dtor(def);
++    def->CCreatureGenerationFamilyDef::~CCreatureGenerationFamilyDef();
+     if (flags & 1)
+         operator delete(def);
+     return def;
+-}
+\ No newline at end of file
++}

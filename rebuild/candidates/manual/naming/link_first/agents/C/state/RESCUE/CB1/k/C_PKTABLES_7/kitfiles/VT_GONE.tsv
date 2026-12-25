@@ -10,3 +10,10 @@ address	head_table	emitter	emitter_table
 00c3a310	??_7CSlotTable_00c3a310@@6B@	00c3a310	??_7?$PKCOneShotQueue@USInstanceStartMessage@@@@6B@
 00c3a520	??_7CUnprovenBase_00c3a520@@6B@	00c3a520	??_7?$PKCOneShotQueue@VCInstanceStopMessage@@@@6B@
 00c73ef0	??_7CVtable_012bf014@@6B@	00c73ef0	??_7CTestToneAudioStream@@6B@
+00c16050	??_7CMeshBase_00c16050@@6B@	00c16050	??_7CMusicSystem@LHA@@6B@
+01211c72	??_7C3DMeshObject_00c16050@@6B@	01211c72	??_7CSoundPlayer@@6B@
+01211c72	??_7CMeshBase_00c16050@@6B@	01211c72	??_7CMusicSystem@LHA@@6B@
+01211c7a	??_7C3DMeshObject_00c16050@@6B@	01211c7a	??_7CSoundPlayer@@6B@
+01211c7a	??_7CMeshBase_00c16050@@6B@	01211c7a	??_7CMusicSystem@LHA@@6B@
+01211c8f	??_7CAInputProcess_00c16130@@6B@	01211c8f	??_7CSoundPlayer@@6B@
+01211c8f	??_7CAInputProcessBase_00c16130@@6B@	01211c8f	??_7CMusicSystem@LHA@@6B@

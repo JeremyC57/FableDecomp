@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+index eacec0d..d1ceaab 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+ #define FABLE_RETAIL_CTCINVENTORYITEM_KINDS
+ #define FABLE_RETAIL_CTCINVENTORYITEM_ISSELLABLE
+ #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+@@ -25,6 +26,6 @@ class CWideString;
+ bool __fastcall CTCInventoryItem::IsSellable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsSellable;
++        return MostRecentInventoryItemDef->IsSellable;
+     return false;
+ }

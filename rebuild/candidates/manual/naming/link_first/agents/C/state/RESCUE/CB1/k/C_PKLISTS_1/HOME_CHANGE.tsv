@@ -1,3 +1,0 @@
-address	from	to	rule
-00c23370	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)
-00c23420	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)

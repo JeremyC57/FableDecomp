@@ -25,6 +25,7 @@
 // Label correction: the catalog's `C3DMesh2_OnDestructorCleanup` is propagated.
 // Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Shutdown@CSoundEventManager@@QAEXXZ. It is slot 19 of the table 0x012B2748, and the slot has this name in the
 //   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23

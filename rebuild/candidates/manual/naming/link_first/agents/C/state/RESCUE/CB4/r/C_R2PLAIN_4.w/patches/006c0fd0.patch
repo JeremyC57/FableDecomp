@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/6c/CTCBuyableHouse_Evict_006c0fd0.cpp
++++ b/rebuild/src/compiled/00/6c/CTCBuyableHouse_Evict_006c0fd0.cpp
+@@ -67,16 +67,22 @@
+     CBaseIntelligentPointer _M_data;                    // +0x08
+ };
+ struct CCreatureListIterator { SCreatureNode* _M_node; };
+-struct CCreatureList {                                  // STLport list<CIntelligentPointer<CThingAICreature>> (sentinel pointer)
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc> class _List_base;
++}
++class CThingAICreature;
++namespace std {
++template <> class _List_base<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > > {public:                                  // STLport list<CIntelligentPointer<CThingAICreature>> (sentinel pointer)
+     SCreatureNode* _M_node;
+-    CCreatureList() : _M_node(0)
++    _List_base() : _M_node(0)
+     {
+         SCreatureNode* node = (SCreatureNode*)malloc(sizeof(SCreatureNode));
+         node->_M_next = node;
+         node->_M_prev = node;
+         _M_node = node;
+     }
+-    ~CCreatureList()
++    ~_List_base()
+     {
+         clear();
+         if (_M_node)
+@@ -86,6 +92,8 @@
+     CCreatureListIterator begin() const { CCreatureListIterator it; it._M_node = _M_node->_M_next; return it; }
+     CCreatureListIterator end() const { CCreatureListIterator it; it._M_node = _M_node; return it; }
+ };
++}
++typedef std::_List_base<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature> > > CCreatureList;
+ struct CBackInserter {                                  // back_insert_iterator: a user ctor makes it a non-POD return
+     CCreatureList* Container;
+     explicit CBackInserter(CCreatureList& list) : Container(&list) { }
+@@ -153,4 +161,4 @@
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/6f/std_insertionsort_006fcb30.cpp
++++ b/rebuild/src/compiled/00/6f/std_insertionsort_006fcb30.cpp
+@@ -1,5 +1,5 @@
+ // std::__insertion_sort(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess comp)
+-// Leaf: ?__insertion_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0UCKeyPairCompareLess@@@Z
++// Leaf: ??$__insertion_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006FCB30, 81 bytes, `ret 4` (/Gr).
+ // Label correction: catalog "AnimEvent_DeleteAll" -> std::__insertion_sort of the keyed event vector.
+ // Callees: CSmallVector::Copy 0x006FB5C0 (the value copy), __linear_insert 0x006FC3E0.
+@@ -31,24 +31,29 @@
+     ~CSmallVector() { Clear(); }
+ };
+ 
+-template<class K, class V> struct pair {
++namespace std { template<class K, class V> struct pair {
+     K first;
+     V second;
+-};
++}; }
+ 
+-typedef pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > SKeyedEvents;
++typedef std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > SKeyedEvents;
+ 
+-struct CKeyPairCompareLess {
+-    char m_tag;
++template<class K, class V> class CKeyPairCompareLess {                 // empty; passed in a 4-byte slot
++public:
+     bool operator()(const SKeyedEvents& a, const SKeyedEvents& b) const { return a.first < b.first; }
+ };
+ 
+-void __fastcall __linear_insert(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents val, CKeyPairCompareLess comp); // 0x006FC3E0
+-
+-void __fastcall __insertion_sort(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess comp)
++typedef SKeyedEvents TEntry;
++typedef CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > TLess;
++namespace std {
++template <class _RandomAccessIter, class _Tp, class _Compare>
++void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp);
++template <class _RandomAccessIter, class _Compare>
++void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+ {
+-    if (first == last)
+-        return;
+-    for (SKeyedEvents* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, SKeyedEvents(*i), comp);
+-}
+\ No newline at end of file
++    if (__first == __last) return;
++    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
++        __linear_insert(__first, __i, TEntry(*__i), __comp);
++}
++template void __fastcall __insertion_sort<TEntry*, TLess>(TEntry*, TEntry*, TLess);
++}

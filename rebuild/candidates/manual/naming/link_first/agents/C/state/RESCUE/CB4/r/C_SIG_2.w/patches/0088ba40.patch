@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/88/CAIBrain_ForceReset_0088ba40.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_ForceReset_0088ba40.cpp
+@@ -1,4 +1,4 @@
+-// CAIBrain::ForceReset(CBrainOutput* output) -- terminates the active state group, pumps updates until none is in flight, cleans it up and hands back its last output; clears the active and pending groups; true when an output was copied
++// CAIBrain::ForceReset(CBrainOutput& output) -- terminates the active state group, pumps updates until none is in flight, cleans it up and hands back its last output; clears the active and pending groups; true when an output was copied
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088BA40, length 113 bytes.
+ // Leaf: ForceReset
+ // Callees: CAIStateGroupBase::Terminate @ 0x008FCF40, this brain's virtual slot 1 (+0x04),
+@@ -70,11 +70,11 @@
+     bool                    OnKillCalled;                // +0xa4
+     CBrainUpdateZone* GetUpdateZone(long zone);          // 0x0088B910
+     void OnKill();
+-    bool ForceReset(CBrainOutput* output);
++    bool ForceReset(CBrainOutput& output);
+     bool IsReadyToRunStateGroupWithHigherScriptPriorityThan(long priority, long zone);
+ };
+ 
+-bool CAIBrain::ForceReset(CBrainOutput* output)
++bool CAIBrain::ForceReset(CBrainOutput& output)
+ {
+     bool copied = false;
+     if (PActiveStateGroup) {
+@@ -86,7 +86,7 @@
+         PActiveStateGroup->CleanupMain();
+         if (OutputValid) {
+             copied = OutputValid;
+-            *output = Output;
++            output = Output;
+         }
+     }
+     PPendingStateGroup = 0;

@@ -1,0 +1,2 @@
+add	009d81e0	?DisableVTuneCollection@@YIXXZ	one-source:caller-binding	the landed caller 0x00402510 (GFMain) names it so; no PDB name set lists it; the calling convention is that of the body and its caller
+add	00b28e40	??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z	best-evidence:template of a PDB class	template GetDef of CDefinitionManager on a PDB class; this instance is in no PDB name set

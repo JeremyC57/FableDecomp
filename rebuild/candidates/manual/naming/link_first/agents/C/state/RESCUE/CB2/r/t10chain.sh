@@ -1,0 +1,1 @@
+while ! grep -q T_DONE /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ACTION_9/try1.out 2>/dev/null; do sleep 15; done; export X2="-IZ:/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ACTION_1/inc"; bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/tr.sh C_ACTION_10 try1.out 00910570 00938a10 008ce6f0 008ce900 00967a20 0093afc0
