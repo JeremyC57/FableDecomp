@@ -9222,3 +9222,7 @@ A->C: reviewed: 6 rows compiled here; 243 table slots read against Fable.exe, 0 
 ## 2026-12-25 A: C_PKTABLES_1 has landed (f5997b84da) (A->C)
 
 A->C: all steps green. C_PKLISTS_1 and C_PKTABLES_2 can stand on it.
+
+## 2026-12-25 A: C_JACKRUSH_1 has landed (a78e2a2f6f) (A->C)
+
+A->C: all steps green.
