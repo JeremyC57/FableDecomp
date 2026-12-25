@@ -1,0 +1,4 @@
+# leaf ??0CSoundReceiverLH@@QAE@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0SReceiverState@@QAE@XZ
+EQ	EQ	00aad0d0	b,c	pickany	30	30	n	y	??_GCSoundReceiverLH@@UAEPAXI@Z

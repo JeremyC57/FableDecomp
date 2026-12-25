@@ -1,0 +1,95 @@
+addr       parity           behav  name
+00a3e330   MATCH            PASS   SetHeadroomBits
+00a3e3c0   MATCH            PASS   FreezeAtmosMaps
+00a3e800   RELOCATION_MATCH PASS   ExtractMetaData
+00a3ec30   MATCH            PASS   IsSoundPlaying
+00a3ede0   RELOCATION_MATCH PASS   ~CSoundManagerLH
+00a41a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aab980   RELOCATION_MATCH PASS   CASoundEmitter
+00aac530   RELOCATION_MATCH PASS   CSoundEmitterLH
+00aacf90   MATCH            PASS   MovePos
+00aad060   RELOCATION_MATCH PASS   SetPos
+00add160   MATCH            PASS   GetLength
+00add240   WARN SHARED_HEADER_AVAILABLE CThreadedFileObjectDesc (engine/CThreadedFileObjectDesc.h)
+00add240   RELOCATION_MATCH PASS   BlockRead
+00add4a0   RELOCATION_MATCH PASS   CLHFile
+00aacf70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 14
+  00a3e330 MATCH CSoundManagerLH::?SetHeadroomBits@CSoundManagerLH@@UAEXK@Z
+  00a3e3c0 MATCH CSoundManagerLH::?FreezeAtmosMaps@CSoundManagerLH@@UAEX_N@Z
+  00a3e800 RELOCATION_MATCH CSoundManagerLH::?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z
+  00a3ec30 MATCH CSoundManagerLH::?IsSoundPlaying@CSoundManagerLH@@UBE_NK@Z
+  00a3ede0 RELOCATION_MATCH CSoundManagerLH::??1CSoundManagerLH@@UAE@XZ
+  00a41a50 RELOCATION_MATCH CSoundManagerLH::??_GCSoundManagerLH@@UAEPAXI@Z
+  00aab980 RELOCATION_MATCH CASoundEmitter::??0CASoundEmitter@@QAE@XZ
+  00aac530 RELOCATION_MATCH CSoundEmitterLH::??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z
+  00aacf90 MATCH CSoundReceiverLH::?MovePos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z
+  00aad060 RELOCATION_MATCH CSoundReceiverLH::?SetPos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z
+  00add160 MATCH CLHFile::?GetLength@CLHFile@@UAE_NPAI@Z
+  00add240 RELOCATION_MATCH CLHFile::?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z
+  00add4a0 RELOCATION_MATCH CLHFile::??0CLHFile@@QAE@PAVCLHFileManager@@PBG@Z
+  00aacf70 RELOCATION_MATCH CASoundReceiver::??_GCASoundReceiver@@UAEPAXI@Z
+addr       parity           behav  name
+00a3e350   MATCH            PASS   SetOutputConfigurationToHeadphones
+00a3e480   MATCH            PASS   GetMusicOffset
+00a3eb60   RELOCATION_MATCH PASS   DestroyPEmitter
+00a3ec90   MATCH            PASS   GetNoFreeEmitters
+00a3ef00   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00a3ef00   RELOCATION_MATCH PASS   CSoundManagerLH
+00aab7a0   RELOCATION_MATCH PASS   CreateFileObject
+00aab9a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aac580   RELOCATION_MATCH PASS   CSoundEmitterLH
+00aacfa0   MATCH            PASS   GetPos
+00aad090   RELOCATION_MATCH PASS   SetOrientation
+00add190   MATCH            PASS   GetBlockSize
+00add330   RELOCATION_MATCH PASS   DeleteMe
+00add5f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00add0e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 14
+  00a3e350 MATCH CSoundManagerLH::?SetOutputConfigurationToHeadphones@CSoundManagerLH@@UAEX_N@Z
+  00a3e480 MATCH CSoundManagerLH::?GetMusicOffset@CSoundManagerLH@@UAE_NAAM@Z
+  00a3eb60 RELOCATION_MATCH CSoundManagerLH::?DestroyPEmitter@CSoundManagerLH@@UAEXPAVCASoundEmitter@@@Z
+  00a3ec90 MATCH CSoundManagerLH::?GetNoFreeEmitters@CSoundManagerLH@@UBEKXZ
+  00a3ef00 RELOCATION_MATCH CSoundManagerLH::??0CSoundManagerLH@@QAE@ABUCSoundManagerInit@@_N@Z
+  00aab7a0 RELOCATION_MATCH CLHFileManager::?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBD@Z
+  00aab9a0 RELOCATION_MATCH CASoundEmitter::??_GCASoundEmitter@@UAEPAXI@Z
+  00aac580 RELOCATION_MATCH CSoundEmitterLH::??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z
+  00aacfa0 MATCH CSoundReceiverLH::?GetPos@CSoundReceiverLH@@UAEABVC3DVector@@XZ
+  00aad090 RELOCATION_MATCH CSoundReceiverLH::?SetOrientation@CSoundReceiverLH@@UAEXABVC3DVector@@0@Z
+  00add190 MATCH CLHFile::?GetBlockSize@CLHFile@@UAEIXZ
+  00add330 RELOCATION_MATCH CLHFile::?DeleteMe@CLHFile@@UAEXXZ
+  00add5f0 RELOCATION_MATCH CLHFile::??_GCLHFile@@UAEPAXI@Z
+  00add0e0 RELOCATION_MATCH LHA::CFile::??_GCFile@LHA@@UAEPAXI@Z
+addr       parity           behav  name
+00a3e380   MATCH            PASS   IsOutputConfigurationSetToHeadphones
+00a3e4b0   RELOCATION_MATCH PASS   PlayMusic
+00a3ebf0   MATCH            PASS   StopSound
+00a3ecb0   RELOCATION_MATCH PASS   Create3DEmitter
+00a3f960   RELOCATION_MATCH PASS   Malloc
+00aab7d0   RELOCATION_MATCH PASS   CreateFileObject
+00aac4f0   RELOCATION_MATCH PASS   ~CSoundEmitterLH
+00aacea0   WARN STANDIN_LEAF ??_GCSoundEmitterLH@@UAEPAXI@Z (catalog CSoundEmitterLH::`scalar_deleting_destructor'; names another function)
+00aacea0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aad020   RELOCATION_MATCH PASS   CSoundReceiverLH
+00aad0d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00add1f0   RELOCATION_MATCH PASS   ~CLHFile
+00add380   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00add380   RELOCATION_MATCH PASS   CLHFile
+00aacf40   RELOCATION_MATCH PASS   CASoundReceiver
+
+WINS: 13
+  00a3e380 MATCH CSoundManagerLH::?IsOutputConfigurationSetToHeadphones@CSoundManagerLH@@UAE_NXZ
+  00a3e4b0 RELOCATION_MATCH CSoundManagerLH::?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z
+  00a3ebf0 MATCH CSoundManagerLH::?StopSound@CSoundManagerLH@@UAEXK@Z
+  00a3ecb0 RELOCATION_MATCH CSoundManagerLH::?Create3DEmitter@CSoundManagerLH@@UAEPAVCASoundEmitter@@ABVC3DVector@@@Z
+  00a3f960 RELOCATION_MATCH CBBBSoundAllocator::?Malloc@CBBBSoundAllocator@@UAEPAXI@Z
+  00aab7d0 RELOCATION_MATCH CLHFileManager::?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBG@Z
+  00aac4f0 RELOCATION_MATCH CSoundEmitterLH::??1CSoundEmitterLH@@UAE@XZ
+  00aacea0 RELOCATION_MATCH CSoundEmitterLH::??_GCSoundEmitterLH@@UAEPAXI@Z
+  00aad020 RELOCATION_MATCH CSoundReceiverLH::??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z
+  00aad0d0 RELOCATION_MATCH CSoundReceiverLH::??_GCSoundReceiverLH@@UAEPAXI@Z
+  00add1f0 RELOCATION_MATCH CLHFile::??1CLHFile@@UAE@XZ
+  00add380 RELOCATION_MATCH CLHFile::??0CLHFile@@QAE@PAVCLHFileManager@@PBD@Z
+  00aacf40 RELOCATION_MATCH CASoundReceiver::??0CASoundReceiver@@QAE@XZ

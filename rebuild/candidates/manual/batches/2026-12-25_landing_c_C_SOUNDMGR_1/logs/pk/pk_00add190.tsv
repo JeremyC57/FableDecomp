@@ -1,0 +1,3 @@
+# leaf ?GetBlockSize@CLHFile@@UAEIXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekDeviceID@CThreadedFile@@QBE?AW4EThreadedFileDeviceID@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsOpen@CThreadedFile@@QAE_NXZ

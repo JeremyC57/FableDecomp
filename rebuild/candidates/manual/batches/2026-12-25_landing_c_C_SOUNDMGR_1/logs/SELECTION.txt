@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00aab980 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CASoundEmitter@@QAE@XZ
+SELECTION_CHANGE 00aab9a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCASoundEmitter@@UAEPAXI@Z
+SELECTION_CHANGE 00aacf40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CASoundReceiver@@QAE@XZ
+SELECTION_CHANGE 00aacf70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCASoundReceiver@@UAEPAXI@Z
+SELECTION_CHANGE 00aad0d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundReceiverLH@@UAEPAXI@Z
+SELECTION_CHANGE summary: 50 rows measured, 45 unchanged, 5 changed, 0 not measured

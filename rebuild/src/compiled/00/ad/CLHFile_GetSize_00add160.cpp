@@ -1,27 +1,19 @@
-// CLHFile::GetSize(unsigned long* size) -- when the counted file data (+4) exists and is open (+0x19) write its size (+0x10) to the out-pointer and return true
+// CLHFile::GetLength(unsigned int* length) -- when the counted file data (+4) exists and is open (+0x19) write its size (+0x10) to the out-pointer and return true
+// Leaf: ?GetLength@CLHFile@@UAE_NPAI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ADD160, length 48 bytes.
 // Vtable 0x0129F094 slot 0 (labelled vfunc_0). No callees. Shape: the data object in eax, the open byte in cl, `mov al,1` / `xor al,al`, `ret 4`.
-struct SFileData_00add160 {                           // the counted file data object
-    unsigned char _pad[4];
-    long          m_mode;                          // +0x04
-    unsigned char _pad08[8];
-    unsigned long m_size;                          // +0x10
-    unsigned char _pad14[5];
-    bool          m_open;                          // +0x19
-};
-struct CLHFile {                                   // vtable 0x0129F094 over LHA::CFile; the counted pointer at +4 (object) / +8 (count)
-    virtual bool GetSize(unsigned long* size);     // slot 0
-    virtual void v01();
-    virtual long GetMode();                        // slot 2
-    SFileData_00add160* m_pData;                      // +0x04
-    void*            m_pCount;                     // +0x08
-};
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): slot of LHA::CFile in Ego_r.pdb and FableWin.pdb, class table 0x0129F094 (engine/CLHFile.h). The self was ?GetSize@CLHFile@@UAE_NPAK@Z.
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
+#define FABLE_RETAIL_CTHREADEDFILE_ISOPEN_GETLENGTH
+#include "fable_threaded_file.h"
+#include "engine/CLHFile.h"
 
-bool CLHFile::GetSize(unsigned long* size)
+bool CLHFile::GetLength(unsigned int* length)
 {
-    SFileData_00add160* data = m_pData;
-    if (data && data->m_open) {
-        *size = data->m_size;
+    CThreadedFile* file = File.Data;
+    if (file && file->IsOpen()) {
+        *length = file->GetLength();
         return true;
     }
     return false;

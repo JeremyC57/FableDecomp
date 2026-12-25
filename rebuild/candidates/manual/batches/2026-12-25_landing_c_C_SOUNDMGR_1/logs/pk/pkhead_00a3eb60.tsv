@@ -1,0 +1,4 @@
+# leaf ?DestroyPEmitter@CSoundManagerLH@@QAEXPAUCSoundObjectLH@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Begin@CSTLportSoundList@@QAEPAUSSoundNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?End@CSTLportSoundList@@QAEPAUSSoundNode@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Erase@CSTLportSoundList@@QAEPAUSSoundNode@@PAU2@@Z

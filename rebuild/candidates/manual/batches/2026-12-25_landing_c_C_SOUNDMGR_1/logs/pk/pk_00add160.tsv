@@ -1,0 +1,3 @@
+# leaf ?GetLength@CLHFile@@UAE_NPAI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsOpen@CThreadedFile@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@CThreadedFile@@QAEJXZ

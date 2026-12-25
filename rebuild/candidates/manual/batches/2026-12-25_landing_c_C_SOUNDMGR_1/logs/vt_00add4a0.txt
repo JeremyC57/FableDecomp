@@ -1,0 +1,5 @@
+00add4a0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add4a0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 OK notes 0
+  4 OK 00add5f0 ??_ECLHFile@@UAEPAXI@Z ??_G bytes EQ (86)
+GATE2 OK

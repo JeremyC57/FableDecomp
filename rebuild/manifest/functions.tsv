@@ -36917,10 +36917,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a3f860	FindFirstSetBit	_global	unknown	undefined	0		0	yes	accepted									
 00a3f8b0	GetHeightAt	CGameMapInterface	__thiscall	bool	2	CTCGraphicAppearance *,C3DAnimationInterpolator *	1	yes	accepted									
 00a3f900	GetFlagsAt	CGameMapInterface	__thiscall	long	3	CWorldMap *,long,long	1	yes	accepted									
-00a3f960	vfunc_1	CBBBSoundAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00a3f970	vfunc_2	CBBBSoundAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00a3f990	vfunc_1	CBBBSoundPhysicalAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00a3f9a0	vfunc_2	CBBBSoundPhysicalAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00a3f960	Malloc	CBBBSoundAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00a3f970	Free	CBBBSoundAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00a3f990	Malloc	CBBBSoundPhysicalAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00a3f9a0	Free	CBBBSoundPhysicalAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a3f9c0	`scalar deleting destructor'	CBBBSoundAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a3f9e0	`scalar deleting destructor'	CBBBSoundPhysicalAllocator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a3fb30	StdList_Clear_00a3fb30	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CGuiControlTreePane_SortTreeRecursively_00a3fb30.cpp
@@ -36936,7 +36936,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a3fdc0	swap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	std	__fastcall	void	2	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> &,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> &	1	yes	accepted									
 00a3fe60	__copy_backward<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int>	std	__fastcall	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *	5	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::random_access_iterator_tag const &,int *	1	yes	accepted									
 00a3ff40	StdList_DefaultCtor_a3ff40	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\global_StdListDefaultCtora3ff40_00a3ff40.cpp
-00a3ff60	~_List_base	std::_List_base<CSoundObjectLH *, std::allocator<CSoundObjectLH *>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CGuiControlTreePane_SortTreeRecursively_00a3ff60.cpp
+00a3ff60	~_List_base	std::_List_base<CASoundEmitter*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CGuiControlTreePane_SortTreeRecursively_00a3ff60.cpp
 00a40040	__copy<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int>	std	__fastcall	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *	5	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::random_access_iterator_tag const &,int *	1	yes	accepted									
 00a40150	StdList_DefaultCtor_a40150	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\global_StdListDefaultCtora40150_00a40150.cpp
 00a40250	operator<	std	__fastcall	void	4	pair<CCharString,CCharString> *,pair<CCharString,CCharString> *,pair<CCharString,CCharString> *,CKeyPairCompareLess<CCharString,CCharString>	1	yes	accepted									
@@ -36951,7 +36951,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a408e0	__adjust_heap<std::pair<CCharString, CSoundAtmosLH *> *, int, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	std	__fastcall	void	5	std::pair<CCharString, CSoundAtmosLH *> *,int,int,std::pair<CCharString, CSoundAtmosLH *>,CKeyPairCompareLess<CCharString, CSoundAtmosLH *>	1	yes	accepted									
 00a409a0	__push_heap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	std	__fastcall	void	5	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,int,int,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>,CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>	1	yes	accepted									
 00a40af0	LowerBound	CVectorMap<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	__thiscall	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> const *	2	CVectorMap<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>> const *,std::pair<CCharString, CCharString> const &	1	yes	accepted									
-00a40bd0	~vector	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH *>>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
+00a40bd0	~vector	std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 00a40c10	erase	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>>	__thiscall	std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *	3	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>> *,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *,std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *	1	yes	accepted									
 00a40cb0	erase	std::vector<std::pair<CCharString, CSoundBankLH *>, std::allocator<std::pair<CCharString, CSoundBankLH *>>>	unknown	undefined	0		0	yes	accepted									
 00a40d00	_M_clear	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>>	__thiscall	void	1	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>> *	1	yes	accepted									
@@ -39013,14 +39013,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aab570	_M_fill_insert	std::vector<CPlane, std::allocator<CPlane>>	unknown	undefined	0		0	yes	accepted									
 00aab6b0	GetChunkDescription	C3DMeshFileConvexVolumeChunk	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 00aab6e0	`scalar deleting destructor'	C3DMeshFileConvexVolumeChunk	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aab6e0.cpp
-00aab7a0	CreateFile1	CLHFileManager	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00aab7d0	CreateFile0	CLHFileManager	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00aab7a0	CreateFileObject	CLHFileManager	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00aab7d0	CreateFileObject	CLHFileManager	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00aab810	CActiveSoundInfo	CActiveSoundInfo	__thiscall	undefined	6	CVertexShaderData *,IDirect3DVertexDeclaration9 *,IDirect3DVertexShader9 *,_D3DVERTEXELEMENT9 *,CCharString *,CCharString *	0	yes	accepted									
 00aab850	CActiveSound	CSoundEmitterLH::CActiveSound	__thiscall	undefined	2	CTCAISummon *,CThing *	0	yes	accepted									
 00aab8b0	CActiveSound	CSoundEmitterLH::CActiveSound	__thiscall	undefined	5	CEngineSubPrimitiveAnimatedMesh *,CEngineInternalPrimitiveAnimatedMesh *,C3DPrimitive2 *,ERenderMode,bool	0	yes	accepted									
 00aab910	CActiveSound	CSoundEmitterLH::CActiveSound	__thiscall	void	4	CSoundEmitterLH::CActiveSound *,long,CSoundAtmosLH *,float	1	yes	accepted									
 00aab980	CASoundEmitter	CASoundEmitter	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00aab9a0	`scalar_deleting_destructor'	CASoundEmitter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aab9a0.cpp
+00aab9a0	`scalar deleting destructor'	CASoundEmitter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aab9a0.cpp
 00aab9c0	MovePos	CSoundEmitterLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00aaba00	Activate	CSoundEmitterLH	unknown	undefined	0		0			discovered	boundary							
 00aaba10	Deactivate	CSoundEmitterLH	unknown	undefined	0		0			discovered	boundary							
@@ -39066,14 +39066,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aacea0	`scalar_deleting_destructor'	CSoundEmitterLH	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00aacef0	push_back	std::vector<CActiveSoundInfo>	unknown	undefined	0		0	yes	accepted									
 00aacf40	CASoundReceiver	CASoundReceiver	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00aacf70	`scalar_deleting_destructor'	CASoundReceiver	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aacf70.cpp
-00aacf90	vfunc_2	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00aacfa0	vfunc_4	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan		rtti-vtables.tsv					
+00aacf70	`scalar deleting destructor'	CASoundReceiver	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aacf70.cpp
+00aacf90	MovePos	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00aacfa0	GetPos	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan		rtti-vtables.tsv					
 00aacfb0	Commit	CSoundReceiverLH	__thiscall	void	1	CShaderRenderManager *	1	yes	accepted									
 00aad020	CSoundReceiverLH	CSoundReceiverLH	__thiscall	undefined	3	CACompressor *,void *,long	0	yes	accepted									
-00aad060	vfunc_1	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00aad090	vfunc_3	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00aad0d0	`scalar_deleting_destructor'	CSoundReceiverLH	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aad0d0.cpp
+00aad060	SetPos	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00aad090	SetOrientation	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00aad0d0	`scalar deleting destructor'	CSoundReceiverLH	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aad0d0.cpp
 00aad110	CWaveLoader	CWaveLoader	unknown	undefined	0		0			discovered	gapscan							
 00aad150	SaveWaveFile	CWaveLoader	__thiscall	void	3	CWaveLoader *,CWaveFile *,CDataOutputStream *	1	yes	accepted									
 00aad340	ConvertSamplingRate	CWaveFile	__thiscall	void	2	CWaveFile *,ulong	1	yes	accepted									
@@ -39976,14 +39976,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00adce60	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00adcfd0	push_back	std::vector<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>	unknown	undefined	0		0	yes	accepted									
 00add020	operator=	std::list<CVertexGroupBlock>	unknown	undefined	0		0	yes	accepted									
-00add0e0	ScalarDeletingDestructor	CFile	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00add0e0	`scalar deleting destructor'	LHA::CFile	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00add130	OnFileReadCompletion	CLHFileCompletionCallback	unknown	undefined	0		0	yes	review-low									
-00add160	GetSize	CLHFile	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00add160	GetLength	CLHFile	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00add190	GetBlockSize	CLHFile	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00add1c0	CLHFileCompletionCallback	CLHFileCompletionCallback	__thiscall	undefined	6	CVertexShaderData *,IDirect3DVertexDeclaration9 *,IDirect3DVertexShader9 *,_D3DVERTEXELEMENT9 *,CCharString *,CCharString *	0	yes	accepted									
 00add1f0	~CLHFile	CLHFile	__thiscall	void	1	CLipSyncBankStateBlock *	1	yes	accepted									
-00add240	Read	CLHFile	unknown	undefined	0		0	yes	accepted									
-00add330	Close	CLHFile	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
+00add240	BlockRead	CLHFile	unknown	undefined	0		0	yes	accepted									
+00add330	DeleteMe	CLHFile	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
 00add380	CLHFile	CLHFile	unknown	undefined	0		0	yes	accepted									
 00add4a0	CLHFile	CLHFile	unknown	undefined	0		0	yes	accepted									
 00add5c0	FUN_00add5c0	_global	unknown	undefined	0		0			discovered	boundary							
@@ -43698,8 +43698,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c08780	~CET	LHA::CET	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CBase_CBase_00c08780.cpp
 00c08790	`scalar deleting destructor'	LHA::CET	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790.cpp
 00c087b0	CBase	NHeroInformationScreens::CBase	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CBase_CBase_00c087b0.cpp
-00c087c0	SetChannel	CSoundSystemConfig	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted									
-00c08800	CSoundSystemConfig	CSoundSystemConfig	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\Init_Init_00c08800.cpp
+00c087c0	SetGainSendFader	LHA::CInitialiseMusicOptions	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted									
+00c08800	CInitialiseMusicOptions	LHA::CInitialiseMusicOptions	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\Init_Init_00c08800.cpp
 00c08880	CString	CString	unknown	undefined	0		0	unmeasured	review-low									
 00c088b0	Invoke	CVtable_012b1b40	unknown	undefined	0		0			discovered	gapscan							
 00c088d0	ReleaseDevice_00c088d0	_unattributed	__thiscall	void	1	CInputManagerDX *	1	yes	accepted									

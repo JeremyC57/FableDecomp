@@ -1,0 +1,2 @@
+00add4a0.obj : error LNK2005: "public: __thiscall CLHFile::CLHFile(class CLHFileManager *,char const *)" (??0CLHFile@@QAE@PAVCLHFileManager@@PBD@Z) already defined in 00add380.obj
+00add4a0.obj : error LNK2005: "public: __thiscall CLHFile::CLHFile(class CLHFileManager *,unsigned short const *)" (??0CLHFile@@QAE@PAVCLHFileManager@@PBG@Z) already defined in 00add380.obj

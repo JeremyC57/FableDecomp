@@ -1,0 +1,6 @@
+# leaf ??_GCBBBSoundAllocator@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAllocator@LHA@@UAE@XZ
+EQ	EQ	00a3e290	b,c	pickany	31	31	n	y	??_GCAllocator@LHA@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAllocator@LHA@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBBBSoundAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeCBBBSoundAllocator@?A0x22e1e141@@YAPAXXZ

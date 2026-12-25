@@ -1,0 +1,4 @@
+# leaf ??1?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCASoundEmitter@@@std@@@std@@QAEXPAU?$_List_node@PAVCASoundEmitter@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCASoundEmitter@@@std@@YAXPAPAVCASoundEmitter@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAEXXZ

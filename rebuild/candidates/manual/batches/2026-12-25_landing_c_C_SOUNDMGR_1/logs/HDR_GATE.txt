@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/ad/CLHFile_GetBlockSize_00add190_test.cpp: gains SHARED_HEADER_AVAILABLE CLHFile (engine/CLHFile.h)

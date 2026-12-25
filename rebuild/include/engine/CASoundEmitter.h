@@ -31,7 +31,9 @@ namespace std { template <class _Tp> class allocator; template <class _Tp, class
 
 class CASoundEmitter : public CBaseClass {
 public:
+#ifndef FABLE_RETAIL_CASOUNDEMITTER_IMPLICIT_DTOR      // opt-in (rows 0x00AAC4F0, 0x00AAC530, 0x00AAC580): the compiler's own destructor; 0x00AAB9A0 and 0x00AAC4F0 call ~CBaseClass 0x0099A2E0
     virtual ~CASoundEmitter();                                                        // slot  0 ??_G 0x00AAB9A0
+#endif
     virtual void Activate() = 0;                                                      // slot  1 (+0x04) LH 0x00AABA00
     virtual void Deactivate() = 0;                                                    // slot  2 (+0x08) LH 0x00AABA10
     virtual unsigned long PlaySample(CASoundBank& bank, long sample, bool loop,
@@ -68,6 +70,6 @@ public:
                                      const CASoundBank& bank, long sample) const = 0; // slot 24 (+0x60) LH 0x00AAC5E0 (descriptive)
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CASoundEmitter) == 0x4);
+FABLE_STATIC_ASSERT_AT(71, sizeof(CASoundEmitter) == 0x4);
 
 #endif // FABLE_ENGINE_CASOUNDEMITTER_H

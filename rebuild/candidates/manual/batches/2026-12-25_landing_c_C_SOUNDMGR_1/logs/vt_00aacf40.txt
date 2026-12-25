@@ -1,0 +1,5 @@
+00aacf40.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aacf40.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -34,6 +34,10 @@ public:
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
     unsigned long PeekPhysicalSortKey() const { return PhysicalSortKey; }
 #endif
+#ifdef FABLE_RETAIL_CTHREADEDFILE_ISOPEN_GETLENGTH   // opt-in (kit C_SOUNDMGR_1): two inline functions of the class record in FableWin.pdb
+    bool IsOpen() { return OpenFlag; }
+    long GetLength() { return Length; }
+#endif
     bool IsOpenForWrite() const { return OpenedForWrite; }
 private:
     friend class CThreadedFileManager;

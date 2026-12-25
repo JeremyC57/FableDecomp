@@ -1,19 +1,12 @@
-// CBBBSoundAllocator::vfunc_1(void*) -- returns the result of the `__cdecl` function @ 0x00BFEA0E applied to the argument
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F960, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
+// CBBBSoundAllocator::Malloc(unsigned int size) -- slot 1 of the class table 0x0129D294: the C library's malloc
+// Leaf: ?Malloc@CBBBSoundAllocator@@UAEPAXI@Z
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?vfunc_1@CBBBSoundAllocator@@QAEPAXPAX@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F960, 16 bytes. Name: Malloc is slot 1 of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class is RTTI's.
 // Retail bytes:  mov eax, dword ptr [esp + 4] ; push eax ; call 0xbfea0e ; add esp, 4 ; ret 4
-// Tiny-body shape `ForwardArgResult` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
+#include "engine/CBBBSoundAllocator.h"
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71)
 
-struct CBBBSoundAllocator {
-    void* vfunc_1(void* argument);            // the result is returned: that is what makes VC clean the slot with `add esp, 4` rather than `pop ecx`
-};
-
-void* CBBBSoundAllocator::vfunc_1(void* argument)
+void* CBBBSoundAllocator::Malloc(unsigned int size)
 {
-    return malloc((unsigned int)argument);
+    return malloc(size);
 }

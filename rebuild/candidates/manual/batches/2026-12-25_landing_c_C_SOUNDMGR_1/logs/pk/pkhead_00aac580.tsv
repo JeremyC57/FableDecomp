@@ -1,0 +1,3 @@
+# leaf ??0CSoundEmitterLH@@QAE@PAUCSoundManagerLH@@ABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CRetailList_00aac580@@QAE@XZ
+NEQ	NEQ	00aacea0	b,c	pickany	30	70	n	y	??_GCSoundEmitterLH@@UAEPAXI@Z

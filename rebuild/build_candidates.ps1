@@ -67835,7 +67835,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08800'
-        Module = 'CSoundSystemConfig'
+        Module = 'LHA::CInitialiseMusicOptions'
         Source = '00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800.cpp'
         TestSource = '00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800_test.cpp'
         PassPattern = 'OK_00c08800'
@@ -88156,7 +88156,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a3ff60'
-        Module = 'std::_List_base<CSoundObjectLH*>'
+        Module = 'std::_List_base<CASoundEmitter*>'
         Source = '00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60.cpp'
         TestSource = '00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60_test.cpp'
         PassPattern = 'PASS_00a3ff60'
@@ -140761,7 +140761,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00add0e0'
-        Module = 'CFile'
+        Module = 'LHA::CFile'
         Source = '00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp'
         TestSource = '00/ad/CFile_ScalarDeletingDestructor_00add0e0_test.cpp'
         PassPattern = '00add0e0_TEST PASS'
@@ -173576,7 +173576,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a40bd0'
-        Module = 'std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundBankLH*> >'
+        Module = 'std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >'
         Source = '00/a4/stdvectorstdpairstdpairCCharStringCCharStringCSoundBankLH_vector_00a40bd0.cpp'
         TestSource = '00/a4/stdvectorstdpairstdpairCCharStringCCharStringCSoundBankLH_vector_00a40bd0_test.cpp'
         PassPattern = '00a40bd0_TEST PASS'
@@ -206092,7 +206092,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c087c0'
-        Module = 'CSoundSystemConfig'
+        Module = 'LHA::CInitialiseMusicOptions'
         Source = '00/c0/CSoundSystemConfig_SetChannel_00c087c0.cpp'
         TestSource = '00/c0/CSoundSystemConfig_SetChannel_00c087c0_test.cpp'
         PassPattern = '00c087c0_TEST PASS'

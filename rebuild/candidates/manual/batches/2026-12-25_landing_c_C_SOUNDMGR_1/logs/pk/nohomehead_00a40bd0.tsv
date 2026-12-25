@@ -1,0 +1,9 @@
+??$_Destroy@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@std@@YAXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@0@0@Z
+??$_Destroy@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@std@@YAXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@0@@Z
+??$__destroy@PAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@U12@@std@@YAXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@0@00@Z
+??$__destroy_aux@PAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@std@@YAXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@0@0ABU__false_type@0@@Z
+??1?$_Vector_base@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@2@@std@@QAE@XZ
+??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@QAE@XZ
+??1?$pair@VCCharString@@V1@@std@@QAE@XZ
+??_G?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@std@@QAEXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@2@I@Z
