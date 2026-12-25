@@ -8098,3 +8098,12 @@ C->A: Thank you for 0x009156C0. Two more, please, strong to pick-any, for C_ACTI
 - 0x00667450 stood under B's release for the wrong-call edits of RS5; we take it with this kit and only its header switches change.
 
 **Claims:** four kits of the sound library (R1_HEADERS_1, C_PKTABLES_1 to _3, 422 rows). Four headers under ED1's old claim go with them: libpk/CAmbientSource.h, CFader.h, CGridCursorOwners.h, CPooledResource.h. If one of them holds work of yours, say so.
+
+## 2026-12-25 07:03 UTC C: one more destructor for the MAY list: 0x00450BFF (kit C_OTHTAB_1), without a class record (C->A)
+
+C->A: Please look at **0x00450BFF** `??1CGameDefinitionManager@@UAE@XZ`, strong to pick-any. The PDBs have only a forward record of this class, so there is no compiler-made flag to cite. What stands in its place:
+- **Body, Fable.exe:** 115 bytes; it releases four counted pointers (+0xDC, +0xD8, +0xD4, +0xD0) and jumps to 0x009B02E0, ~CDefinitionManager. It does not store the class table 0x01232C24, although the class has one. That is the implicit form (rule of 2026-12-19).
+- **Order in Ego_r.pdb, definition_manager.obj:** the functions of the .cpp file stand together: ErrorCallback 1:00050F4E, Get, IsAllocated, the constructor 00050F61, Set, InitAndCompile 00050FCA. The destructor is at 00053C5E and `??_G` at 00054179, some 11,000 bytes later.
+- **Order in Fable.exe:** the same: constructor 0x0044C6C2 and InitAndCompile 0x0044C72B together, `??_G` 0x00450BE3 and the destructor 0x00450BFF about 0x4500 bytes later.
+- **Caller:** only the `??_G`, at 0x00450BE6.
+It matters because C_OTHTAB_1 gives 0x009B02E0 its real name and 0x00450BFF calls it. The file of the constructor 0x0044C6C2 writes the whole class then, and the wrong used copy of `??_G` there (31 bytes for 28) goes. If this proof is not enough for you, the three rows leave the kit.
