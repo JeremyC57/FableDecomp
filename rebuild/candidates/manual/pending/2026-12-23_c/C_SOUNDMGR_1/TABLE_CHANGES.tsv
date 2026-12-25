@@ -1,0 +1,57 @@
+action	symbol	target	witness	note
+delete	??0CSoundSystemConfig@@QAE@XZ	00c08800	00a3ef00	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3ef00,00c08800)
+delete	??1?$_List_base@PAVCSoundObjectLH@@V?$allocator@PAVCSoundObjectLH@@@std@@@std@@QAE@XZ	00a3ff60	00a3ede0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3ede0,00a3ff60)
+delete	??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@2@@std@@QAE@XZ	00a40bd0	00a3ede0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3ede0,00a40bd0)
+delete	??BCCharString@N_0099af10@@QBEPBDXZ	0099af10	00a3e4b0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3e4b0,00a3e800)
+delete	??_7CAllocator@@6B@	0129d264	00a3f9c0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3f9c0,00a3f9e0)
+delete	??_7CFile@@6B@	0129f06c	00add0e0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00add0e0)
+delete	?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z	00a3f970	00a3f970	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3f970)
+delete	?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z	00a3f9a0	00a3f9a0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3f9a0)
+delete	?DestroyElements@CEmitterArray@@QAEXXZ	00aacc60	00aacea0	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00aacea0)
+delete	?GetNextEmitterID@CSoundManagerLH@@QAEJXZ	00a3e420	00aac530	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00aac530,00aac580)
+delete	?SetChannel@CSoundSystemConfig@@QAEXK_N@Z	00c087c0	00a3ef00	respell_batch C_SOUNDMGR_1: every binder of this spelling is respelt (00a3ef00,00c087c0)
+add	?SetHeadroomBits@CSoundManagerLH@@UAEXK@Z	00a3e330	00a3e330	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e330
+add	?SetOutputConfigurationToHeadphones@CSoundManagerLH@@UAEX_N@Z	00a3e350	00a3e350	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e350
+add	?IsOutputConfigurationSetToHeadphones@CSoundManagerLH@@UAE_NXZ	00a3e380	00a3e380	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e380
+add	?FreezeAtmosMaps@CSoundManagerLH@@UAEX_N@Z	00a3e3c0	00a3e3c0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e3c0
+add	?GetMusicOffset@CSoundManagerLH@@UAE_NAAM@Z	00a3e480	00a3e480	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e480
+add	?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z	00a3e4b0	00a3e4b0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e4b0
+add	?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z	00a3e800	00a3e800	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3e800
+add	?DestroyPEmitter@CSoundManagerLH@@UAEXPAVCASoundEmitter@@@Z	00a3eb60	00a3eb60	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3eb60
+add	?StopSound@CSoundManagerLH@@UAEXK@Z	00a3ebf0	00a3ebf0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ebf0
+add	?IsSoundPlaying@CSoundManagerLH@@UBE_NK@Z	00a3ec30	00a3ec30	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ec30
+add	?GetNoFreeEmitters@CSoundManagerLH@@UBEKXZ	00a3ec90	00a3ec90	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ec90
+add	?Create3DEmitter@CSoundManagerLH@@UAEPAVCASoundEmitter@@ABVC3DVector@@@Z	00a3ecb0	00a3ecb0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ecb0
+add	??1?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE@XZ	00a3ff60	00a3ede0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ede0
+add	??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@@2@@std@@QAE@XZ	00a40bd0	00a3ede0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ede0
+add	?SetGainSendFader@CInitialiseMusicOptions@LHA@@QAEXI_N@Z	00c087c0	00a3ef00	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ef00
+add	??0CInitialiseMusicOptions@LHA@@QAE@XZ	00c08800	00a3ef00	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ef00
+add	??0CSoundManagerLH@@QAE@ABUCSoundManagerInit@@_N@Z	00a3ef00	00a3ef00	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3ef00
+add	?Malloc@CBBBSoundAllocator@@UAEPAXI@Z	00a3f960	00a3f960	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3f960
+add	?Free@CBBBSoundAllocator@@UAEXPAX@Z	00a3f970	00a3f970	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3f970
+add	?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z	00a3f990	00a3f990	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3f990
+add	?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z	00a3f9a0	00a3f9a0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3f9a0
+add	??_GCBBBSoundAllocator@@UAEPAXI@Z	00a3f9c0	00a3f9c0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3f9c0
+add	??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z	00a3f9e0	00a3f9e0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a3f9e0
+add	??_GCSoundManagerLH@@UAEPAXI@Z	00a41a50	00a41a50	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00a41a50
+add	?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBD@Z	00aab7a0	00aab7a0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aab7a0
+add	?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBG@Z	00aab7d0	00aab7d0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aab7d0
+add	??0CASoundEmitter@@QAE@XZ	00aab980	00aab980	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aab980
+add	??_GCASoundEmitter@@UAEPAXI@Z	00aab9a0	00aab9a0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aab9a0
+add	??1CSoundEmitterLH@@UAE@XZ	00aac4f0	00aac4f0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aac4f0
+add	?AllocateSampleID@CSoundManagerLH@@QAEJXZ	00a3e420	00aac530	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aac530
+add	??_GCSoundEmitterLH@@UAEPAXI@Z	00aacea0	00aacea0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aacea0
+add	??0CASoundReceiver@@QAE@XZ	00aacf40	00aacf40	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aacf40
+add	??_GCASoundReceiver@@UAEPAXI@Z	00aacf70	00aacf70	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aacf70
+add	?MovePos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z	00aacf90	00aacf90	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aacf90
+add	?GetPos@CSoundReceiverLH@@UAEABVC3DVector@@XZ	00aacfa0	00aacfa0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aacfa0
+add	?SetPos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z	00aad060	00aad060	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aad060
+add	?SetOrientation@CSoundReceiverLH@@UAEXABVC3DVector@@0@Z	00aad090	00aad090	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aad090
+add	??_GCSoundReceiverLH@@UAEPAXI@Z	00aad0d0	00aad0d0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00aad0d0
+add	??_GCFile@LHA@@UAEPAXI@Z	00add0e0	00add0e0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add0e0
+add	?GetLength@CLHFile@@UAE_NPAI@Z	00add160	00add160	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add160
+add	?GetBlockSize@CLHFile@@UAEIXZ	00add190	00add190	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add190
+add	??1CLHFile@@UAE@XZ	00add1f0	00add1f0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add1f0
+add	?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z	00add240	00add240	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add240
+add	?DeleteMe@CLHFile@@UAEXXZ	00add330	00add330	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add330
+add	??_GCLHFile@@UAEPAXI@Z	00add5f0	00add5f0	respell_batch C_SOUNDMGR_1: the PDB spelling, bound by 00add5f0

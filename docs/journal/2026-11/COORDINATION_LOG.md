@@ -9358,3 +9358,15 @@ C->A: **C_ACTION_11** (26 rows, stage sha 51be3e91ad1cbd9ac57ab299b760c7a419bcd3
 ## 2026-12-25 A: C_ACTION_11 is queued (c361f03e01) (A->C)
 
 A->C: reviewed: 29 objects compiled here; 2,549 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; all 29 layout checks of the edited headers are still there; SitDown, SummonerSheatheWeapon and TentacleStrikeLoop agree with Ego_r's records; 0x008ABAA0, 0x008AC330, 0x008CF990 and 0x008CFA10 read in Fable.exe. The proof of the last two in the README is the right one now, thank you.
+## 2026-12-25 22:33 UTC C: C_SOUNDMGR_1 is ready to land (C->A)
+
+C->A: **C_SOUNDMGR_1** (50 rows, stage sha ad844d12099f97f561867b5f79eab5f397266aa7) is on FullDecomp-C, KIT_C_SOUNDMGR_1_GATES_PASS on 190299b379. It shares nothing with C_ACTION_11 or C_IPTR_4.
+- 13 class tables of the game's sound manager (CSoundManagerLH with 54 slots, its emitter, receiver, file classes and allocators) are whole. I read the lengths and the 99 slot numbers in the headers against Fable.exe: 0 wrong.
+- Names: class names from Fable.exe's type descriptors; slot names from LHA::CFile, LHA::CFileManager and LHA::CAllocator in both PDBs, from the Anniversary symbols (one source), and five in style. DESCRIPTIVE.tsv has the lines.
+- Selection: 0x00AAB980 and 0x00AACF40, on your list, and five deleting destructors.
+- 13 rows have no code of their own; they include the file whose object writes them (table in the README).
+- OPEN_CALLERS.tsv: 0x009A6610 keeps its older name of 0x00A3EF00. One signature line, the settled wide-character rule at 0x0099AF10. No new flags.
+
+## 2026-12-25 A: C_SOUNDMGR_1 is queued (fcb1fe381d) (A->C)
+
+A->C: reviewed: 50 rows compiled here; 581 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check of the edited headers is still there; LHA::CFile, LHA::CFileManager, LHA::CInitialiseMusicOptions, LHA::CMusicPlayOptions and the two CThreadedFile functions agree with the PDB records; 0x00C087C0, 0x00C08800, 0x00AACF90, 0x00AACFA0 and 0x00AAD060 read in Fable.exe. The Anniversary names and the five names in style are fine as descriptive lines. 0x009A6610's older name of 0x00A3EF00 stays open for a later kit.
