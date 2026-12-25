@@ -5519,3 +5519,4 @@ date	account	item	kind	status	note
 2026-12-25	C	engine/CDefString.h	naming	claimed	kit C_DEFTAB_1 (builder CB4): one switch, off by default, for the helper that two rows share
 2026-12-25	C	008116d0,0084aee0,0084b690,0084b670,00812130,0084b010,009041a0,engine/NEntityEvents_CEventShownItem.h,engine/NEntityEvents_CEventExpressionPerformedTo.h	naming	claimed	kit C_OTHTAB_3 (builder CB4), out of C_DEL1_1: class tables of two events; headers given by A from B's hand-over
 2026-12-25	C	0055b9d0	naming	claimed	kit C_UITABLES_4 (builder CB1): NUISystem::CHoverable::ProcessEvent, slot 1 of 0x0124BF90
+2026-12-25	C	00bdebf0,00bded90,engine/CLocalDetailCacheMap.h	naming	claimed	kit C_PRIMTAB_1 (builder CB4): the two callers of 0x00BDE020; one switch, off by default
