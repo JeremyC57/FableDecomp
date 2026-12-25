@@ -1,0 +1,3 @@
+address	from	to	rule
+00aab980	NODUPLICATES	ANY	implicit constructor of an interface class; Fable.exe has it inline at 0x00AAC530 and 0x00AAC580 (MAY list, A 2026-12-25)
+00aacf40	NODUPLICATES	ANY	implicit constructor of an interface class; Fable.exe has it inline at 0x00AAD020 (MAY list, A 2026-12-25)
