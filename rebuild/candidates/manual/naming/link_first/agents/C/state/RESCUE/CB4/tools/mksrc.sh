@@ -1,3 +1,0 @@
-# mksrc.sh KIT PATCHDIR: in/KIT/src/ROW.cpp = HEAD text (wt_cb4_t) + PATCHDIR/ROW.patch for every row of rows.txt that has no source yet
-source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/n.sh; cd $W; I=$L/in/$1
-for r in $(cat $I/rows.txt); do [ -f $I/src/$r.cpp ] && continue; f=$(ls rebuild/src/compiled/*/*/*_$r.cpp); [ -f $2/$r.patch ] || { echo "no patch $r"; continue; }; T=$L/q/ms; rm -rf $T; mkdir -p $T/$(dirname $f); cp $f $T/$f; (cd $T; git apply --unsafe-paths $2/$r.patch 2>$T/err || patch -p1 -s < $2/$r.patch) || { echo "FAIL $r"; continue; }; cp $T/$f $I/src/$r.cpp; done; ls $I/src | wc -l

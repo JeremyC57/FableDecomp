@@ -1,4 +1,0 @@
-address	name	evidence
-00f37d30	std::__copy_backward_ptrs<CGPUScratchBufferTextureManager::CResourceEntry *, CGPUScratchBufferTextureManager::CResourceEntry *>	STLport 4.6: the function takes two iterator types
-00567a40	std::find<std::_List_iterator<CTCHeroOnlineScoreboard::CClanMember>, CWideString>	STLport 4.6 (_algo.c); called by 0x00563920 over list<CClanMember>, calls __find 0x00567240
-0043e1c0	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer	the body of ~CCountedPointer in engine/CCountedPointer.h with ReleaseData expanded; its callers 0x0064A3ED and 0x00655EEA destroy a value

@@ -453,3 +453,10 @@ Additions (claimed): ATEXIT_1 + 25 rows (0x01229F10..0x0122AA60 under 0099EAE0 "
 - 06:15 idea: kit C_DSHOWTAB_1 (strmbase classes, 7 rows 00ca61d0 00ca62d0 00ca7360 00cab120 00cab6d0 00cac9d0 00cafce0 = 17 faulty tables, headers engine/CBaseVideoRenderer.h FABLE_RETAIL_STRMBASE_TABLES, CMemAllocator.h): draft v12/ds
 - 0x00689DF0 (CInputProcessInventory::ProcessInput): move to shared headers (NUISystem CManager/CKeyRedefiner/CEditBox, C2DVector), name ?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA for 0x013B8AB0 (left by C_UITABLES_3)
 - 00b84070 (C_USENAMES_1) went to CB4's C_OTHTAB_2 (25 Dec 06:30); out of un1.lst and dd719.lst; cut its hunk/HAND lines when C_USENAMES_1 is recut
+- C_LIBPK_1 (17 rows) goes into R1_HEADERS_1 (52 rows), agreed by main 25 Dec 06:52; send main rows+headers of ALL LIBPK kits together before the first is built (claims in one go)
+- 25 Dec 06:56 C_UITABLES_3 build 7 without 0052e2f0 (97 rows; ??_GCObserver copies of 00532d90/005954ad differ, no cure: tried inline_depth, auto_inline, spec of ~set = ICE, SPEECH_SET_DTOR26, scaffold); 0055b9d0 added to C_UITABLES_4 (needs claim)
+0055B9D0 claimed for C_UITABLES_4 (14 rows)
+- 25 Dec 06:59: LIBPK lists in lanes/CB1/claims_libpk, sent to main (claims asked). cut3.py/hdrsplit.py in v12/pk make them. _4 (hand) = 13 NOEDIT + 13 others
+pk tool: v12/pk/slots.py TABLE N = slots with home names; hand kit _4 needs home renames per table (CAudioParamBlock, CPooledResource, CVtable_012b8ed4/8e20 = CSalOutput family, 012b9174 = CSalOutputNull)
+- 07:05 main: all 4 LIBPK lists claimed; move C_PKTABLES_1 to front (after DSHOWTAB_1) if it does not stand on BANK_CLASS_1/R1_HEADERS_1; tell main what it stands on. Before each build clash, callkit, local_models, 6b; no landed caller keeps a retired name
+- main AGREED: order _3, DSHOWTAB_1, C_PKTABLES_1 (91 rows v12/pk/pk1a.lst + pk1a.hd), UITABLES_4, ATMOS, EVENT, BANK_CLASS, R1_HEADERS_1, PK2, PK3, rest+27. Do not wait with DSHOWTAB_1 if _3 queues

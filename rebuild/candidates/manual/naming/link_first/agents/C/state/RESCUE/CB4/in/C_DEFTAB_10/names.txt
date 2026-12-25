@@ -1,8 +1,0 @@
-0045470e=??_GCTargetingDef@@UAEPAXI@Z
-004e4552=??_GCClockDef@@UAEPAXI@Z
-004e5eec=??_GCTrapDef@@UAEPAXI@Z
-004317b0=??_GCUIMiscThingsDef@NUISystem@@UAEPAXI@Z
-004d8072=??_GCChestDef@@UAEPAXI@Z
-004e1195=??0CTavernGameCardBaseDef@@QAE@XZ
-004e2869=??_GCFlammableDef@@UAEPAXI@Z
-004e2dcb=??_GCTavernGameCardBaseDef@@UAEPAXI@Z

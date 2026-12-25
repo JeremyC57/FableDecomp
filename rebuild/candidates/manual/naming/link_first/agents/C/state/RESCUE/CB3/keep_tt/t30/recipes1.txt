@@ -1,6 +1,0 @@
-80 CTCBase ['#define FABLE_RETAIL_CTCBASE', '#include "engine/CTCBase.h"']
-41 CTCActionUseBase ['#define FABLE_RETAIL_VT_CTCACTIONUSEBASE', '#define FABLE_RETAIL_CTCBASE', '#define FABLE_RETAIL_DEF_CLASS_BASE', '#include "engine/CTCActionUseBase.h"']
-30 NGraphicAppearance::CAGraphicAppearanceComponent ['#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE', '#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"']
-21 CTCCarriedActionUseBase ['#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE', '#define FABLE_RETAIL_CTCBASE', '#define FABLE_RETAIL_DEF_CLASS_BASE', '#include "engine/CTCCarriedActionUseBase.h"']
-1 CTCDriverBase ['#define FABLE_RETAIL_VT_CTCDRIVERBASE', '#define FABLE_RETAIL_CTCBASE', '#include "engine/CTCDriverBase.h"']
-1 CTCAnimationBase ['#define FABLE_RETAIL_VT_CTCANIMATIONBASE', '#define FABLE_RETAIL_CTCBASE', '#include "engine/CTCAnimationBase.h"']

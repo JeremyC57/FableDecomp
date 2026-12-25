@@ -1,1 +1,0 @@
-LATER={**dict.fromkeys('004e9ad3 004e9c63 004ed353 004ed437 007d2740'.split(),'C_ALLOC_1'),**dict.fromkeys('004eaad0 004eacbb 004eddf9 004eae1e'.split(),'C_ALLOC_3'),'0045d2d1':'C_DEL1_1','004e7cc3':'table kit of the second session (branch FullDecomp-B)','00bdebf0':'C_QUADTREE_1','00bded90':'C_QUADTREE_1','00b73760':'C_SHADERNAMES_1'}

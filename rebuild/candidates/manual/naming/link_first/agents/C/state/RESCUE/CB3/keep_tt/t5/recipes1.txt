@@ -1,2 +1,0 @@
-34 CTCBase ['#define FABLE_RETAIL_CTCBASE', '#include "engine/CTCBase.h"']
-4 CTCActionUseBase ['#define FABLE_RETAIL_VT_CTCACTIONUSEBASE', '#define FABLE_RETAIL_CTCBASE', '#define FABLE_RETAIL_DEF_CLASS_BASE', '#include "engine/CTCActionUseBase.h"']

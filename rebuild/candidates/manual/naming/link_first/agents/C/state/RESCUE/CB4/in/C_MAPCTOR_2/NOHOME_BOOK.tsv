@@ -1,3 +1,0 @@
-symbol	shape	source	note
-??1CHeroAbilityStatWeight@@QAE@XZ	addr:00453687	C_MAPCTOR_2	the implicit destructor (5 bytes, a jump to the tree destructor 0x004517A4), written by the units that hold a member of the class; retail keeps it directly before the constructor 0x0045368C; not a landed row; grades EQ there
-??1CHeroAbilityStatPackage@@QAE@XZ	addr:004536a4	C_MAPCTOR_2	the implicit destructor (5 bytes, a jump to the tree destructor 0x00451763), written by the units that hold a member of the class; retail keeps it directly behind the constructor 0x00453698; not a landed row; grades EQ there

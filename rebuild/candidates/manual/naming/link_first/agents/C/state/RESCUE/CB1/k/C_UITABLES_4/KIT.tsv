@@ -12,6 +12,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0059a238	C_UITABLES_4	self	self	hand_port	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238	
 0059b5c2	C_UITABLES_4	self	self	hand_port	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	0059b5c2	
 0059b641	C_UITABLES_4	self	self	hand_port	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z	0059b641	
+0055b9d0	C_UITABLES_4	self	self	hand_port	?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	0055b9d0	
 0040f0a0	C_UITABLES_4	binder	binder	hand_port	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	0059a238	
 00486055	C_UITABLES_4	binder	binder	hand_port	??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ	005953e2	
 005954ad	C_UITABLES_4	binder	binder	hand_port	??1CFrontEndManager@NUISystem@@UAE@XZ	0059b641	

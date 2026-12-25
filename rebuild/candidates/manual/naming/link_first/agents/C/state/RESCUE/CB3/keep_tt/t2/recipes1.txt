@@ -1,1 +1,0 @@
-25 CTCBase ['#define FABLE_RETAIL_CTCBASE', '#include "engine/CTCBase.h"']

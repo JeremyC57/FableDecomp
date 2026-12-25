@@ -1,0 +1,64 @@
+## 0055b9d0 obj_old
+GATE2 OK
+## 0055b9d0 obj
+GATE2 OK
+## 005953e2 obj_old
+005953e2.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 1 BAD notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0059b5c2 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+GATE2 BAD
+## 005953e2 obj
+005953e2.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 9 OK notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 005955ab obj_old
+GATE2 OK
+## 005955ab obj
+GATE2 OK
+## 00596763 obj_old
+GATE2 OK
+## 00596763 obj
+GATE2 OK
+## 00596cce obj_old
+GATE2 OK
+## 00596cce obj
+GATE2 OK
+## 00597006 obj_old
+GATE2 OK
+## 00597006 obj
+GATE2 OK
+## 00597bf2 obj_old
+GATE2 OK
+## 00597bf2 obj
+GATE2 OK
+## 00598463 obj_old
+GATE2 OK
+## 00598463 obj
+GATE2 OK
+## 00598a1c obj_old
+GATE2 OK
+## 00598a1c obj
+GATE2 OK
+## 00599d5c obj_old
+GATE2 OK
+## 00599d5c obj
+GATE2 OK
+## 00599e3f obj_old
+GATE2 OK
+## 00599e3f obj
+GATE2 OK
+## 0059a238 obj_old
+GATE2 OK
+## 0059a238 obj
+GATE2 OK
+## 0059b5c2 obj_old
+GATE2 OK
+## 0059b5c2 obj
+GATE2 OK
+## 0059b641 obj_old
+GATE2 OK
+## 0059b641 obj
+0059b641.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 9 OK notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

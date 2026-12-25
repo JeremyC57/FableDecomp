@@ -1,3 +1,0 @@
-S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2
-f(){ (grep -E "GATES_PASS|PASSED|STOP|FAIL" $L/gates.out | tail -1; ls $L/run_*/facts.done; git -C $S/wt_cb2_g log --format=%s -30 origin/FullDecomp-C | grep -E "^land.*(C_MODETAB_2|C_ACTION|C_SIG_[34]|C_CTCTAB_5)"; grep -HE "^(PRE6 (OK|STOP)|BK STOP|GO STOP|GO done|RK1 STOP|TOOL done|TABTOOL STOP)" $L/bk_C_MODETAB_2.out $L/bk_C_ACTION_*.out $L/r/C_MODETAB_2/go.out $L/r/C_ACTION_*/go.out $L/tt/act?.log | sed 's#.*/CB2/##' | sort) 2>/dev/null | cut -c1-200; }
-p=$(mktemp -p $L); q=$(mktemp -p $L); f > $p; while sleep 15; do f > $q; diff $p $q | grep '^>'; cp $q $p; done

@@ -1,0 +1,446 @@
+## 00ca61d0 obj_old
+00ca61d0.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 4 BAD notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  0 BAD 00ca4780 __purecall want ?NonDelegatingQueryInterface@CBaseRenderer@@;?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 __purecall want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 __purecall want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00ca77a0 is a manifest function start
+00ca61d0.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 BAD notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  0 BAD 00ca6340 __purecall want ;?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca6350 __purecall want ;?AddRef@CBaseFilter@@W3AGKXZ
+  2 BAD 00ca6360 __purecall want ;?Release@CBaseFilter@@W3AGKXZ
+  3 BAD 00caaea0 __purecall want ?Register@CBaseFilter;?Register@CBaseFilter@@UAGJXZ
+  4 BAD 00caaf10 __purecall want ?Unregister@CBaseFilter;?Unregister@CBaseFilter@@UAGJXZ
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+00ca61d0.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 BAD notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+  0 BAD 00ca62d0 __purecall want ?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca62e0 __purecall want ;?AddRef@CBaseFilter@@UAGKXZ
+  2 BAD 00ca62f0 __purecall want ;?Release@CBaseFilter@@UAGKXZ
+  3 BAD 00ca7620 __purecall want ?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  4 BAD 00ca66d0 __purecall want ?Stop@CBaseRenderer@@UAGJXZ;Stop
+  5 BAD 00ca67b0 __purecall want ?Pause@CBaseRenderer@@UAGJXZ
+  6 BAD 00ca68f0 __purecall want ?Run@CBaseRenderer@@UAGJ_J@Z
+  7 BAD 00ca6620 __purecall want ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  8 BAD 00ca7680 __purecall want ?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z;SetSyncSource
+  9 BAD 00ca76f0 __purecall want ?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z;GetSyncSource
+  10 BAD 00cac890 __purecall want ?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z;EnumPins
+  11 BAD 00ca4910 __purecall want ?FindPin@CBaseRenderer@@;?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z
+  12 BAD 00ca77f0 __purecall want ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  13 BAD 00ca7850 __purecall want ?JoinFilterGraph@CBaseFilter@@;?JoinFilterGraph@CBaseFilter@@UAGJPAUIFilterGraph@@PBG@Z
+  14 BAD 00ca7920 __purecall want ?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z
+GATE2 BAD
+## 00ca61d0 obj
+00ca61d0.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 45 OK notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf54c starts here, stored by the instruction at 00ca732e
+00ca61d0.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 OK notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+00ca61d0.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 OK notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+GATE2 OK
+## 00ca62d0 obj_old
+00ca62d0.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 45 BAD notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  6 BAD 00ca48f0 __purecall want ?GetPinCount@CBaseRenderer@@UAEHXZ
+  7 BAD 00ca6a30 __purecall want ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  8 BAD 00a3bcd0 ?GetSetupData@CBaseFilter@@UAEPAUAMOVIESETUP_FILTER@@XZ want ?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ
+  12 BAD 00ca6670 ?CompleteStateChange@CBaseRenderer@@UAEJW4FILTER_STATE@@@Z want ?CompleteStateChange@CBaseRenderer@@UAEJW4_FilterState@@@Z
+  END next table 012bf54c starts here, stored by the instruction at 00ca732e
+00ca62d0.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 OK notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+00ca62d0.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 BAD notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+  4 BAD 00ca66d0 ?Stop@CBaseFilter@@UAGJXZ want ?Stop@CBaseRenderer@@UAGJXZ;Stop
+  5 BAD 00ca67b0 ?Pause@CBaseFilter@@UAGJXZ want ?Pause@CBaseRenderer@@UAGJXZ
+  6 BAD 00ca68f0 ?Run@CBaseFilter@@UAGJ_J@Z want ?Run@CBaseRenderer@@UAGJ_J@Z
+  7 BAD 00ca6620 ?GetState@CBaseFilter@@UAGJKPAW4FILTER_STATE@@@Z want ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  11 BAD 00ca4910 ?FindPin@CBaseFilter@@UAGJPBGPAPAUIPin@@@Z want ?FindPin@CBaseRenderer@@;?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z
+  12 BAD 00ca77f0 ?QueryFilterInfo@CBaseFilter@@UAGJPAUFILTER_INFO@@@Z want ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+GATE2 BAD
+## 00ca62d0 obj
+GATE2 OK
+## 00ca7360 obj_old
+00ca7360.obj ??_7CBaseVideoRenderer@@6BCUnknown@@@ retail 012bf5d8 slots 5 BAD notes 0
+  BOUND 012bf5d8 from the landed bindings; stored by the instruction at 00ca7310, 00ca7382
+  0 BAD 00ca6080 __purecall want ?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 __purecall want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 __purecall want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00ca73d0 ??_ECBaseVideoRenderer@@UAEPAXI@Z ??_G by name
+  4 BAD 00ca77a0 ?ResetStreamingTimes@CBaseVideoRenderer@@UAEJXZ want ?StreamTime@CBaseFilter;?StreamTime@CBaseFilter@@UAEJAAVCRefTime@@@Z
+  RETAIL_LONGER next dword 00ca79f0 is a manifest function start
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIAMovieSetup@@@ retail 012bf584 slots 5 BAD notes 0
+  BOUND 012bf584 from the landed bindings; stored by the instruction at 00ca731d, 00ca738f
+  0 BAD 00a3bd30 __purecall want ;?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z
+  1 BAD 00a3bd40 __purecall want ;?AddRef@CBaseVideoRenderer@@W3AGKXZ
+  2 BAD 00a3bd50 __purecall want ;?Release@CBaseVideoRenderer@@W3AGKXZ
+  3 BAD 00caaea0 __purecall want ?Register@CBaseFilter;?Register@CBaseFilter@@UAGJXZ
+  4 BAD 00caaf10 __purecall want ?Unregister@CBaseFilter;?Unregister@CBaseFilter@@UAGJXZ
+  END next table 012bf598 starts here, stored by the instruction at 00ca7316
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIBaseFilter@@@ retail 012bf598 slots 15 BAD notes 0
+  BOUND 012bf598 from the landed bindings; stored by the instruction at 00ca7316, 00ca7388
+  0 BAD 00a3bd00 __purecall want ?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00a3bd10 __purecall want ;?AddRef@CBaseVideoRenderer@@UAGKXZ
+  2 BAD 00a3bd20 __purecall want ;?Release@CBaseVideoRenderer@@UAGKXZ
+  3 BAD 00ca7620 __purecall want ?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  4 BAD 00ca66d0 __purecall want ?Stop@CBaseRenderer@@UAGJXZ;Stop
+  5 BAD 00ca67b0 __purecall want ?Pause@CBaseRenderer@@UAGJXZ
+  6 BAD 00ca68f0 __purecall want ?Run@CBaseRenderer@@UAGJ_J@Z
+  7 BAD 00ca6620 __purecall want ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  8 BAD 00ca7680 __purecall want ?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z;SetSyncSource
+  9 BAD 00ca76f0 __purecall want ?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z;GetSyncSource
+  10 BAD 00cac890 __purecall want ?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z;EnumPins
+  11 BAD 00ca4910 __purecall want ?FindPin@CBaseRenderer@@;?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z
+  12 BAD 00ca77f0 __purecall want ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  13 BAD 00ca6110 __purecall want ?JoinFilterGraph@CBaseVideoRenderer@@;?JoinFilterGraph@CBaseVideoRenderer@@UAGJPAUIFilterGraph@@PBG@Z
+  14 BAD 00ca7920 __purecall want ?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIQualProp@@@ retail 012bf560 slots 9 BAD notes 0
+  BOUND 012bf560 from the landed bindings; stored by the instruction at 00ca7324, 00ca7396
+  0 BAD 00a3bd60 __purecall want ;?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z
+  1 BAD 00a3bd70 __purecall want ;?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+  2 BAD 00a3bd80 __purecall want ;?Release@CBaseVideoRenderer@@WNE@AGKXZ
+  3 BAD 00ca5d50 __purecall want ?get_FramesDroppedInRenderer@CBaseVideoRenderer@@;?get_FramesDroppedInRenderer@CBaseVideoRenderer@@UAGJPAH@Z
+  4 BAD 00ca5da0 __purecall want ?get_FramesDrawn@CBaseVideoRenderer@@;?get_FramesDrawn@CBaseVideoRenderer@@UAGJPAH@Z
+  5 BAD 00ca5df0 __purecall want ?get_AvgFrameRate@CBaseVideoRenderer@@;?get_AvgFrameRate@CBaseVideoRenderer@@UAGJPAH@Z
+  6 BAD 00ca6050 __purecall want ?get_Jitter@CBaseVideoRenderer;?get_Jitter@CBaseVideoRenderer@@UAGJPAH@Z
+  7 BAD 00ca5e70 __purecall want ?get_AvgSyncOffset@CBaseVideoRenderer@@;?get_AvgSyncOffset@CBaseVideoRenderer@@UAGJPAH@Z
+  8 BAD 00ca6020 __purecall want ?get_DevSyncOffset@CBaseVideoRenderer;?get_DevSyncOffset@CBaseVideoRenderer@@UAGJPAH@Z
+  END next table 012bf584 starts here, stored by the instruction at 00ca731d
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIQualityControl@@@ retail 012bf54c slots 5 BAD notes 0
+  BOUND 012bf54c from the landed bindings; stored by the instruction at 00ca732e, 00ca73a0
+  0 BAD 00a3bd90 __purecall want ;?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z
+  1 BAD 00a3bda0 __purecall want ;?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+  2 BAD 00a3bdb0 __purecall want ;?Release@CBaseVideoRenderer@@WNI@AGKXZ
+  3 BAD 00ca56a0 __purecall want ;?Notify@CBaseVideoRenderer@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
+  4 BAD 00ca5690 __purecall want ;?SetSink@CBaseVideoRenderer@@UAGJPAUIQualityControl@@@Z
+  END next table 012bf560 starts here, stored by the instruction at 00ca7324
+GATE2 BAD
+## 00ca7360 obj
+00ca7360.obj ??_7CBaseVideoRenderer@@6BCUnknown@@@ retail 012bf5d8 slots 49 OK notes 0
+  BOUND 012bf5d8 from the landed bindings; stored by the instruction at 00ca7310, 00ca7382
+  3 OK 00ca73d0 ??_ECBaseVideoRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf69c starts here, stored by the instruction at 00ca7a3d
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIAMovieSetup@@@ retail 012bf584 slots 5 OK notes 0
+  BOUND 012bf584 from the landed bindings; stored by the instruction at 00ca731d, 00ca738f
+  END next table 012bf598 starts here, stored by the instruction at 00ca7316
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIBaseFilter@@@ retail 012bf598 slots 15 OK notes 0
+  BOUND 012bf598 from the landed bindings; stored by the instruction at 00ca7316, 00ca7388
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIQualProp@@@ retail 012bf560 slots 9 OK notes 0
+  BOUND 012bf560 from the landed bindings; stored by the instruction at 00ca7324, 00ca7396
+  END next table 012bf584 starts here, stored by the instruction at 00ca731d
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIQualityControl@@@ retail 012bf54c slots 5 OK notes 0
+  BOUND 012bf54c from the landed bindings; stored by the instruction at 00ca732e, 00ca73a0
+  END next table 012bf560 starts here, stored by the instruction at 00ca7324
+GATE2 OK
+## 00cab120 obj_old
+??_7CReleasingRoot_00cab120@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00cab120.obj ??_7CVtable_012bf6bc@@6B@ retail 012bf6bc slots 2 BAD notes 0
+  BOUND 012bf6bc from the landed bindings; stored by the instruction at 00ca7b90, 00cab129, 00cabf7d
+  0 BAD 00ca7bb0 ?v00@CReleasingRoot_00cab120@@UAEXXZ want ?QueryInterface@CEnumMediaTypes@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca7c10 ??_ECVtable_012bf6bc@@UAEPAXI@Z want ?AddRef@CEnumMediaTypes@@UAGKXZ
+  RETAIL_LONGER next dword 00ca7c30 is a manifest function start
+GATE2 BAD
+## 00cab120 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 268, in <module>
+    secs,syms=RI.coff_read(o)
+              ~~~~~~~~~~~~^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/vt_n/tools/decomp_pipeline/reloc_identity.py", line 474, in coff_read
+    d = Path(path).read_bytes()
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/obj/C_DSHOWTAB_1/00cab120.obj'
+## 00cab6d0 obj_old
+00cab6d0.obj ??_7CBufferedReader_00cab6d0@@6B@ retail 012bf6e0 slots 2 BAD notes 0
+  BOUND 012bf6e0 from the landed bindings; stored by the instruction at 00ca8fe0, 00cab6d8, 00cab729
+  0 BAD 00ca9000 ?v00@CBufferedReader_00cab6d0@@UAEXXZ want ?QueryInterface@CMediaSample;?QueryInterface@CMediaSample@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca9060 ??_ECBufferedReader_00cab6d0@@UAEPAXI@Z want ?AddRef@CMediaSample@@UAGKXZ
+  RETAIL_LONGER next dword 00ca9080 is a manifest function start
+GATE2 BAD
+## 00cab6d0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 268, in <module>
+    secs,syms=RI.coff_read(o)
+              ~~~~~~~~~~~~^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/vt_n/tools/decomp_pipeline/reloc_identity.py", line 474, in coff_read
+    d = Path(path).read_bytes()
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/obj/C_DSHOWTAB_1/00cab6d0.obj'
+## 00cac9d0 obj_old
+00cac9d0.obj ??_7CMemAllocator@@6BCUnknown@@@ retail 012bf83c slots 4 BAD notes 0
+  BOUND 012bf83c from the landed bindings; stored by the instruction at 00caa430, 00cabc9d, 00cac61d
+  0 BAD 00ca9d70 ?NonDelegatingQueryInterface@CMemAllocator@@UAGJPBXPAPAX@Z want ?NonDelegatingQueryInterface@CBaseAllocator;?NonDelegatingQueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 ?NonDelegatingAddRef@CMemAllocator@@UAGKXZ want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 ?NonDelegatingRelease@CMemAllocator@@UAGKXZ want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00cabc60 ??_ECMemAllocator@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00caa3b0 is a manifest function start
+00cac9d0.obj ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ retail 012bf810 slots 11 BAD notes 0
+  BOUND 012bf810 from the landed bindings; stored by the instruction at 00caa436, 00cabca3, 00cac623
+  0 BAD 00caa470 ?QueryInterface@CMemAllocator@@UAGJPBXPAPAX@Z want ?QueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00caa480 ?AddRef@CMemAllocator@@UAGKXZ want ;?AddRef@CBaseAllocator@@UAGKXZ
+  2 BAD 00caa490 ?Release@CMemAllocator@@UAGKXZ want ;?Release@CBaseAllocator@@UAGKXZ
+  3 BAD 00caa290 ?SetProperties@CMemAllocator@@UAGJPAX0@Z want ?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z
+  4 BAD 00ca9ec0 ?GetProperties@CMemAllocator@@UAGJPAX@Z want ?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z
+  5 BAD 00caa0a0 ?Commit@CMemAllocator@@UAGJXZ want ?Commit@CBaseAllocator@@UAGJXZ
+  6 BAD 00caa160 ?Decommit@CMemAllocator@@UAGJXZ want ?Decommit@CBaseAllocator;?Decommit@CBaseAllocator@@UAGJXZ
+  7 BAD 00ca9f20 ?GetBuffer@CMemAllocator@@UAGJPAPAXPBX1K@Z want ?GetBuffer@CBaseAllocator@@UAGJPAPAUIMediaSample@@PA_J1K@Z
+  8 BAD 00cabb70 ?ReleaseBuffer@CMemAllocator@@UAGJPAX@Z want ?ReleaseBuffer@CBaseAllocator@@UAGJPAUIMediaSample@@@Z
+  9 BAD 00ca9fc0 ?SetNotify@CMemAllocator@@UAGJPAX@Z want ?SetNotify@CBaseAllocator;?SetNotify@CBaseAllocator@@UAGJPAUIMemAllocatorNotifyCallbackTemp@@@Z
+  10 BAD 00caa040 ?GetFreeCount@CMemAllocator@@UAGJPAJ@Z want ?GetFreeCount@CBaseAllocator;?GetFreeCount@CBaseAllocator@@UAGJPAJ@Z
+  END next table 012bf83c starts here, stored by the instruction at 00caa430
+GATE2 BAD
+## 00cac9d0 obj
+00cac9d0.obj ??_7CMemAllocator@@6BCUnknown@@@ retail 012bf83c slots 6 OK notes 0
+  BOUND 012bf83c from the landed bindings; stored by the instruction at 00caa430, 00cabc9d, 00cac61d
+  3 OK 00cabc60 ??_ECMemAllocator@@UAEPAXI@Z ??_G by name
+  END next dword 006c004f is in .text but no manifest function start (A4.1)
+00cac9d0.obj ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ retail 012bf810 slots 11 OK notes 0
+  BOUND 012bf810 from the landed bindings; stored by the instruction at 00caa436, 00cabca3, 00cac623
+  END next table 012bf83c starts here, stored by the instruction at 00caa430
+GATE2 OK
+## 00cafce0 obj_old
+00cafce0.obj ??_7CPosPassThru@@6B@ retail 012bf940 slots 1 BAD notes 0
+  BOUND 012bf940 from the landed bindings; stored by the instruction at 00cafc15, 00cafd01
+  0 BAD 00cafc40 ?QueryInterface@CPosPassThru@@UAGJPBXPAPAX@Z want ?QueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z
+  RETAIL_LONGER next dword 00cafc50 is a manifest function start
+00cafce0.obj ??_7CPosPassThru@@6BCUnknown@@@ retail 012bf8e4 slots 3 BAD notes 0
+  BOUND 012bf8e4 from the landed bindings; stored by the instruction at 00cafc22, 00cafd0e
+  0 BAD 00cad380 ?NonDelegatingQueryInterface@CPosPassThru@@UAGJPBXPAPAX@Z want ?NonDelegatingQueryInterface@CPosPassThru;?NonDelegatingQueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 ?NonDelegatingAddRef@CPosPassThru@@UAGKXZ want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 ?NonDelegatingRelease@CPosPassThru@@UAGKXZ want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  RETAIL_LONGER next dword 00cafcb0 is a manifest function start
+00cafce0.obj ??_7CPosPassThru@@6BIMediaPosition@@@ retail 012bf8f8 slots 1 BAD notes 0
+  BOUND 012bf8f8 from the landed bindings; stored by the instruction at 00cafc1b, 00cafd07
+  0 BAD 00cafc80 ?QueryInterface@CPosPassThru@@W3AGJPBXPAPAX@Z want ;?QueryInterface@CPosPassThru@@W3AGJABU_GUID@@PAPAX@Z
+  RETAIL_LONGER next dword 00cafc90 is a manifest function start
+00cafce0.obj ??_7CRendererPosPassThru@@6B@ retail 012bf9f0 slots 1 BAD notes 0
+  BOUND 012bf9f0 from the landed bindings; stored by the instruction at 00cafd28
+  0 BAD 00cafc40 ?QueryInterface@CRendererPosPassThru@@UAGJPBXPAPAX@Z want ?QueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z
+  RETAIL_LONGER next dword 00cafc50 is a manifest function start
+00cafce0.obj ??_7CRendererPosPassThru@@6BCUnknown@@@ retail 012bf994 slots 3 BAD notes 0
+  BOUND 012bf994 from the landed bindings; stored by the instruction at 00cafd35
+  0 BAD 00cad380 ?NonDelegatingQueryInterface@CRendererPosPassThru@@UAGJPBXPAPAX@Z want ?NonDelegatingQueryInterface@CPosPassThru;?NonDelegatingQueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 ?NonDelegatingAddRef@CPosPassThru@@UAGKXZ want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 ?NonDelegatingRelease@CPosPassThru@@UAGKXZ want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  RETAIL_LONGER next dword 00cafd60 is a manifest function start
+00cafce0.obj ??_7CRendererPosPassThru@@6BIMediaPosition@@@ retail 012bf9a8 slots 1 BAD notes 0
+  BOUND 012bf9a8 from the landed bindings; stored by the instruction at 00cafd2e
+  0 BAD 00cafc80 ?QueryInterface@CRendererPosPassThru@@W3AGJPBXPAPAX@Z want ;?QueryInterface@CPosPassThru@@W3AGJABU_GUID@@PAPAX@Z
+  RETAIL_LONGER next dword 00cafc90 is a manifest function start
+GATE2 BAD
+## 00cafce0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 268, in <module>
+    secs,syms=RI.coff_read(o)
+              ~~~~~~~~~~~~^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/vt_n/tools/decomp_pipeline/reloc_identity.py", line 474, in coff_read
+    d = Path(path).read_bytes()
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/obj/C_DSHOWTAB_1/00cafce0.obj'
+## 00cad300 obj_old
+GATE2 OK
+## 00cad300 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 268, in <module>
+    secs,syms=RI.coff_read(o)
+              ~~~~~~~~~~~~^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/vt_n/tools/decomp_pipeline/reloc_identity.py", line 474, in coff_read
+    d = Path(path).read_bytes()
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/obj/C_DSHOWTAB_1/00cad300.obj'
+## 00cb1f20 obj_old
+GATE2 OK
+## 00cb1f20 obj
+GATE2 OK
+## 012169c0 obj_old
+012169c0.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 4 BAD notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  0 BAD 00ca4780 __purecall want ?NonDelegatingQueryInterface@CBaseRenderer@@;?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 __purecall want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 __purecall want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00ca77a0 is a manifest function start
+012169c0.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 BAD notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  0 BAD 00ca6340 __purecall want ;?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca6350 __purecall want ;?AddRef@CBaseFilter@@W3AGKXZ
+  2 BAD 00ca6360 __purecall want ;?Release@CBaseFilter@@W3AGKXZ
+  3 BAD 00caaea0 __purecall want ?Register@CBaseFilter;?Register@CBaseFilter@@UAGJXZ
+  4 BAD 00caaf10 __purecall want ?Unregister@CBaseFilter;?Unregister@CBaseFilter@@UAGJXZ
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+012169c0.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 BAD notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+  0 BAD 00ca62d0 __purecall want ?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca62e0 __purecall want ;?AddRef@CBaseFilter@@UAGKXZ
+  2 BAD 00ca62f0 __purecall want ;?Release@CBaseFilter@@UAGKXZ
+  3 BAD 00ca7620 __purecall want ?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  4 BAD 00ca66d0 __purecall want ?Stop@CBaseRenderer@@UAGJXZ;Stop
+  5 BAD 00ca67b0 __purecall want ?Pause@CBaseRenderer@@UAGJXZ
+  6 BAD 00ca68f0 __purecall want ?Run@CBaseRenderer@@UAGJ_J@Z
+  7 BAD 00ca6620 __purecall want ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  8 BAD 00ca7680 __purecall want ?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z;SetSyncSource
+  9 BAD 00ca76f0 __purecall want ?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z;GetSyncSource
+  10 BAD 00cac890 __purecall want ?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z;EnumPins
+  11 BAD 00ca4910 __purecall want ?FindPin@CBaseRenderer@@;?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z
+  12 BAD 00ca77f0 __purecall want ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  13 BAD 00ca7850 __purecall want ?JoinFilterGraph@CBaseFilter@@;?JoinFilterGraph@CBaseFilter@@UAGJPAUIFilterGraph@@PBG@Z
+  14 BAD 00ca7920 __purecall want ?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z
+GATE2 BAD
+## 012169c0 obj
+012169c0.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 45 OK notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf54c starts here, stored by the instruction at 00ca732e
+012169c0.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 OK notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+012169c0.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 OK notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+GATE2 OK
+## 012169c8 obj_old
+012169c8.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 4 BAD notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  0 BAD 00ca4780 __purecall want ?NonDelegatingQueryInterface@CBaseRenderer@@;?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 __purecall want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 __purecall want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00ca77a0 is a manifest function start
+012169c8.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 BAD notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  0 BAD 00ca6340 __purecall want ;?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca6350 __purecall want ;?AddRef@CBaseFilter@@W3AGKXZ
+  2 BAD 00ca6360 __purecall want ;?Release@CBaseFilter@@W3AGKXZ
+  3 BAD 00caaea0 __purecall want ?Register@CBaseFilter;?Register@CBaseFilter@@UAGJXZ
+  4 BAD 00caaf10 __purecall want ?Unregister@CBaseFilter;?Unregister@CBaseFilter@@UAGJXZ
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+012169c8.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 BAD notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+  0 BAD 00ca62d0 __purecall want ?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca62e0 __purecall want ;?AddRef@CBaseFilter@@UAGKXZ
+  2 BAD 00ca62f0 __purecall want ;?Release@CBaseFilter@@UAGKXZ
+  3 BAD 00ca7620 __purecall want ?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  4 BAD 00ca66d0 __purecall want ?Stop@CBaseRenderer@@UAGJXZ;Stop
+  5 BAD 00ca67b0 __purecall want ?Pause@CBaseRenderer@@UAGJXZ
+  6 BAD 00ca68f0 __purecall want ?Run@CBaseRenderer@@UAGJ_J@Z
+  7 BAD 00ca6620 __purecall want ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  8 BAD 00ca7680 __purecall want ?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z;SetSyncSource
+  9 BAD 00ca76f0 __purecall want ?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z;GetSyncSource
+  10 BAD 00cac890 __purecall want ?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z;EnumPins
+  11 BAD 00ca4910 __purecall want ?FindPin@CBaseRenderer@@;?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z
+  12 BAD 00ca77f0 __purecall want ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  13 BAD 00ca7850 __purecall want ?JoinFilterGraph@CBaseFilter@@;?JoinFilterGraph@CBaseFilter@@UAGJPAUIFilterGraph@@PBG@Z
+  14 BAD 00ca7920 __purecall want ?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z
+GATE2 BAD
+## 012169c8 obj
+012169c8.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 45 OK notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf54c starts here, stored by the instruction at 00ca732e
+012169c8.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 OK notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+012169c8.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 OK notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+GATE2 OK
+## 012169d3 obj_old
+012169d3.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 4 BAD notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  0 BAD 00ca4780 __purecall want ?NonDelegatingQueryInterface@CBaseRenderer@@;?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 __purecall want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 __purecall want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00ca77a0 is a manifest function start
+012169d3.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 BAD notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  0 BAD 00ca6340 __purecall want ;?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca6350 __purecall want ;?AddRef@CBaseFilter@@W3AGKXZ
+  2 BAD 00ca6360 __purecall want ;?Release@CBaseFilter@@W3AGKXZ
+  3 BAD 00caaea0 __purecall want ?Register@CBaseFilter;?Register@CBaseFilter@@UAGJXZ
+  4 BAD 00caaf10 __purecall want ?Unregister@CBaseFilter;?Unregister@CBaseFilter@@UAGJXZ
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+012169d3.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 BAD notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+  0 BAD 00ca62d0 __purecall want ?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00ca62e0 __purecall want ;?AddRef@CBaseFilter@@UAGKXZ
+  2 BAD 00ca62f0 __purecall want ;?Release@CBaseFilter@@UAGKXZ
+  3 BAD 00ca7620 __purecall want ?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  4 BAD 00ca66d0 __purecall want ?Stop@CBaseRenderer@@UAGJXZ;Stop
+  5 BAD 00ca67b0 __purecall want ?Pause@CBaseRenderer@@UAGJXZ
+  6 BAD 00ca68f0 __purecall want ?Run@CBaseRenderer@@UAGJ_J@Z
+  7 BAD 00ca6620 __purecall want ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  8 BAD 00ca7680 __purecall want ?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z;SetSyncSource
+  9 BAD 00ca76f0 __purecall want ?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z;GetSyncSource
+  10 BAD 00cac890 __purecall want ?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z;EnumPins
+  11 BAD 00ca4910 __purecall want ?FindPin@CBaseRenderer@@;?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z
+  12 BAD 00ca77f0 __purecall want ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  13 BAD 00ca7850 __purecall want ?JoinFilterGraph@CBaseFilter@@;?JoinFilterGraph@CBaseFilter@@UAGJPAUIFilterGraph@@PBG@Z
+  14 BAD 00ca7920 __purecall want ?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z
+GATE2 BAD
+## 012169d3 obj
+012169d3.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 45 OK notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf54c starts here, stored by the instruction at 00ca732e
+012169d3.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 OK notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+012169d3.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 OK notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+GATE2 OK
+## 01217140 obj_old
+01217140.obj ??_7CMemAllocator@@6BCUnknown@@@ retail 012bf83c slots 4 BAD notes 0
+  BOUND 012bf83c from the landed bindings; stored by the instruction at 00caa430, 00cabc9d, 00cac61d
+  0 BAD 00ca9d70 ?NonDelegatingQueryInterface@CMemAllocator@@UAGJPBXPAPAX@Z want ?NonDelegatingQueryInterface@CBaseAllocator;?NonDelegatingQueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00cacd00 ?NonDelegatingAddRef@CMemAllocator@@UAGKXZ want ?NonDelegatingAddRef@CUnknown@@UAGKXZ;NonDelegatingAddRef
+  2 BAD 00cacd20 ?NonDelegatingRelease@CMemAllocator@@UAGKXZ want ?NonDelegatingRelease@CUnknown;?NonDelegatingRelease@CUnknown@@UAGKXZ
+  3 OK 00cabc60 ??_ECMemAllocator@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00caa3b0 is a manifest function start
+01217140.obj ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ retail 012bf810 slots 11 BAD notes 0
+  BOUND 012bf810 from the landed bindings; stored by the instruction at 00caa436, 00cabca3, 00cac623
+  0 BAD 00caa470 ?QueryInterface@CMemAllocator@@UAGJPBXPAPAX@Z want ?QueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z
+  1 BAD 00caa480 ?AddRef@CMemAllocator@@UAGKXZ want ;?AddRef@CBaseAllocator@@UAGKXZ
+  2 BAD 00caa490 ?Release@CMemAllocator@@UAGKXZ want ;?Release@CBaseAllocator@@UAGKXZ
+  3 BAD 00caa290 ?SetProperties@CMemAllocator@@UAGJPAX0@Z want ?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z
+  4 BAD 00ca9ec0 ?GetProperties@CMemAllocator@@UAGJPAX@Z want ?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z
+  5 BAD 00caa0a0 ?Commit@CMemAllocator@@UAGJXZ want ?Commit@CBaseAllocator@@UAGJXZ
+  6 BAD 00caa160 ?Decommit@CMemAllocator@@UAGJXZ want ?Decommit@CBaseAllocator;?Decommit@CBaseAllocator@@UAGJXZ
+  7 BAD 00ca9f20 ?GetBuffer@CMemAllocator@@UAGJPAPAXPBX1K@Z want ?GetBuffer@CBaseAllocator@@UAGJPAPAUIMediaSample@@PA_J1K@Z
+  8 BAD 00cabb70 ?ReleaseBuffer@CMemAllocator@@UAGJPAX@Z want ?ReleaseBuffer@CBaseAllocator@@UAGJPAUIMediaSample@@@Z
+  9 BAD 00ca9fc0 ?SetNotify@CMemAllocator@@UAGJPAX@Z want ?SetNotify@CBaseAllocator;?SetNotify@CBaseAllocator@@UAGJPAUIMemAllocatorNotifyCallbackTemp@@@Z
+  10 BAD 00caa040 ?GetFreeCount@CMemAllocator@@UAGJPAJ@Z want ?GetFreeCount@CBaseAllocator;?GetFreeCount@CBaseAllocator@@UAGJPAJ@Z
+  END next table 012bf83c starts here, stored by the instruction at 00caa430
+GATE2 BAD
+## 01217140 obj
+01217140.obj ??_7CMemAllocator@@6BCUnknown@@@ retail 012bf83c slots 6 OK notes 0
+  BOUND 012bf83c from the landed bindings; stored by the instruction at 00caa430, 00cabc9d, 00cac61d
+  3 OK 00cabc60 ??_ECMemAllocator@@UAEPAXI@Z ??_G by name
+  END next dword 006c004f is in .text but no manifest function start (A4.1)
+01217140.obj ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ retail 012bf810 slots 11 OK notes 0
+  BOUND 012bf810 from the landed bindings; stored by the instruction at 00caa436, 00cabca3, 00cac623
+  END next table 012bf83c starts here, stored by the instruction at 00caa430
+GATE2 OK

@@ -1,1 +1,0 @@
-L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB4; until grep -q QADONE $L/r/C_ALLOC_2.qa.tsv; do sleep 5; done; cp $L/r/C_ALLOC_2.qa.tsv $L/r/C_ALLOC_2.qa2.tsv; bash $L/r/qa.sh C_ALLOC_2 $L/r/a2d.rows

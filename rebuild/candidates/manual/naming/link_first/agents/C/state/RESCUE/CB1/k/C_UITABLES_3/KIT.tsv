@@ -87,7 +87,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00555120	C_UITABLES_3	self	self	hand_port	??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z	00555120	
 00555130	C_UITABLES_3	self	self	hand_port	??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z	00555130	
 00555140	C_UITABLES_3	self	self	hand_port	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z	00555140	
-0052e2f0	C_UITABLES_3	self	self	hand_port	??_GCObserver@NUISystem@@UAEPAXI@Z	0052e2f0	
 0041c760	C_UITABLES_3	self	self	hand_port	??_GCSprite@NUISystem@@UAEPAXI@Z	0041c760	
 00540dd0	C_UITABLES_3	self	self	hand_port	??_GCEditBox@NUISystem@@UAEPAXI@Z	00540dd0	
 00548550	C_UITABLES_3	self	self	hand_port	??_GCMovie@NUISystem@@UAEPAXI@Z	00548550	

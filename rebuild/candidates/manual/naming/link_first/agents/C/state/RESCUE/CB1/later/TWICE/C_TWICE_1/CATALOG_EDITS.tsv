@@ -1,2 +1,0 @@
-address	field	old	new
-00428b10	Module	_global	CCountedPointer<NUISystem::CComponent>

@@ -1,2 +1,0 @@
-while ! grep -q KTEST_DONE /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_R3PLAIN_3/ktest.out; do sleep 5; done
-for k in C_R4NAMES_02 C_R4NAMES_01 C_R4NAMES_03; do KT_RAW=1 bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools/ktest.sh $k > /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/$k/kt.log 2>&1; echo "KT $k $(grep ^KIT_TESTS /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/$k/ktest.out)"; done; echo KT_ALL_DONE

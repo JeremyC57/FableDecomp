@@ -158,7 +158,6 @@ owner	old	new	target
 00555120	??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z	??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z	00555120
 00555130	??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z	??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z	00555130
 00555140	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z	00555140
-0052e2f0	??_GCObserver@NUISystem@@UAEPAXI@Z	??_GCObserver@NUISystem@@UAEPAXI@Z	0052e2f0
 0041c760	?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z	??_GCSprite@NUISystem@@UAEPAXI@Z	0041c760
 0041c760	?Dtor@CSprite@@QAEXXZ	??1CSprite@NUISystem@@UAE@XZ	0041ab40
 00540dd0	?CEditBox_scalar_deleting_destructor@@YIPAXPAUCEditBox@@HI@Z	??_GCEditBox@NUISystem@@UAEPAXI@Z	00540dd0

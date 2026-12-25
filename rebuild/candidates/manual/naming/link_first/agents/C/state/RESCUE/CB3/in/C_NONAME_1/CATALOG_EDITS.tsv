@@ -1,3 +1,0 @@
-address	field	old	new
-00ea5130	Module	CVtable_012ee034	NScript::CV_LostTraderScript::CLostTraderBrother
-00ecca10	Module	CVtable_012f2348	NScript::CV_SickChildScript::CTalkingTrader2

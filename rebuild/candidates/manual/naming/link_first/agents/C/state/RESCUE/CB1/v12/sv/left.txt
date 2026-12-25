@@ -1,9 +1,0 @@
-rebuild/include/engine/CGameEventPackage.h
-rebuild/include/engine/CNetworkClient.h
-rebuild/include/engine/CSimVoice.h
-rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp
-rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp
-rebuild/src/compiled/00/41/CNetworkServer_scalardeletingdestructor_00415e67.cpp
-rebuild/src/compiled/00/45/CSimVoice_CSimVoice_00455e39.cpp
-rebuild/src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp
-rebuild/tests/00/41/CNetworkServer_scalardeletingdestructor_00415e67_test.cpp

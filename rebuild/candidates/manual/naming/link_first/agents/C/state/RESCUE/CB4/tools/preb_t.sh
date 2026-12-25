@@ -1,8 +1,0 @@
-# preb.sh KIT: in wt_cb4_t at origin/FullDecomp-C: the gate's pre-check (steps 0-3b, 8), then with the kit applied steps 4, 4c, 4d (step4.sh), 6b (strongdef_check.py) and 5 (pk_all part, by pk5.py elsewhere), before the kit goes to the gate queue
-unset CBW; source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/t.sh; cd $W; K=$1; D=$W/rebuild/candidates/manual/naming/link_first/agents/C/kits/$K
-git checkout -q -- . ; git clean -fdq rebuild tools ghidra_out; git checkout -q --detach origin/FullDecomp-C; echo "base $(git rev-parse --short=10 HEAD)"; rm -rf $D; mkdir -p $D; (cd $KITS/$K && tar cf - .) | tar xf - -C $D; OUT=$L/runt_$K; rm -rf $OUT
-LAND_PRE=1 nice -n 10 bash $D/land_check.sh $OUT > $L/$K.preb.txt 2>&1; tail -2 $L/$K.preb.txt
-if grep -q PRECHECK_PASS $L/$K.preb.txt; then rm -rf $L/st4t; export S L W KITS FABLE_EXE; nice -n 10 bash $L/tools/step4.sh $K $L/st4t | cut -c1-300
- mkdir -p $L/st4t/own_head; for a in $(tail -n +2 $D/OWNERS.tsv | cut -f1); do cp $L/b/$K/_work/obj/$a.head.obj $L/st4t/own_head/$a.obj; done; cp $D/rows.txt $L/st4t/rows.txt
- CENSUS_CACHE=$S/census/cache nice -n 10 python3 $LT/coordinator/kit/strongdef_check.py $D $L/st4t $(cat $D/rows.txt) > $L/$K.sd.txt 2>&1; echo "6b rc $?"; tail -n 14 $L/$K.sd.txt | cut -c1-330; mkdir -p $L/keep_$K; cp $L/st4t/OUTSIDE_COPIES.txt $L/keep_$K/ 2>/dev/null; nice -n 10 python3 $LT/link_first/coordinator/kit_tests.py $K > $KITS/$K/logs/kit_tests.log 2>&1; tail -1 $KITS/$K/logs/kit_tests.log; else grep -v "^step" $L/$K.preb.txt | tail -12 | cut -c1-300; fi
-git checkout -q -- . ; git clean -fdq rebuild tools ghidra_out; echo PREBDONE $K

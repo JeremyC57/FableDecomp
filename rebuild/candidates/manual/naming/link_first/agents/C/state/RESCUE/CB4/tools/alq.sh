@@ -1,1 +1,0 @@
-source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/s.sh; while pgrep -f "tools/nv.py" >/dev/null; do sleep 5; done; grep -E "00d02b80|00dc3fc0|00e1b1f0" $L/dd1.txt > $L/dd3.txt; python3 $L/tools/nv.py $L/dd3.txt $KITS/C_DTORDECL_1/stage > $L/nv3.txt 2>&1; python3 $L/tools/alcls.py $L/alive_all.txt > $L/alq.log 2>&1

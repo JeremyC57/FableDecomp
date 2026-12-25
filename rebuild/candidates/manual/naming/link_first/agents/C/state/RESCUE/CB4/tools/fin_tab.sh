@@ -1,3 +1,0 @@
-# fin_tab.sh KIT: README parts and light checks of a table kit after its chain (t.sh tree, read only): pdbn, neqold, usedcp, ovl, fresh, local_models, thinof, stage sha
-source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/t.sh; cd $W; K=$1; D=$KITS/$K; python3 $L/tools/pdbn.py $K readme | tail -1 | cut -c1-300; python3 $L/tools/neqold.py $K readme | tail -1; python3 $L/tools/usedcp.py $K | cut -c1-230
-bash $L/tools/ovl.sh $K | tail -2; bash $L/tools/fresh.sh $K|tail -3; python3 $LT/coordinator/kit/local_models.py $D | tail -1; bash $S/lanes/CB2/tools/thinof_kit.sh $D | tail -1; (cd $D/stage; find . -type f | sort | xargs sha1sum | sha1sum); tail -1 $D/logs/kit_tests.log; tail -1 $L/$K.pk5.txt; tail -1 $L/$K.chain.log; echo FINDONE

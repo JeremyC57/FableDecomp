@@ -1,1 +1,0 @@
-cd /tmp/claude-0/s/912842151751/scratchpad/wt_cb2_g; for h in "$@"; do f=rebuild/include/engine/CCreatureAction_$h.h; echo "######## $h"; git show HEAD:$f 2>/dev/null | grep -v "^// \|^$\|_pad_\|ASSERT\|__vftable\|_base_0x\|// Opt-in\|pragma pack\|stddef\|rebuild_abi\|FABLE_ENGINE_CC\|^    // " | sed 's/^    */  /;s/   *\/\/ */ \/\/ /' | cut -c1-190; done

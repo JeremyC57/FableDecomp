@@ -1,8 +1,0 @@
-00a39b40=??0CWADFile@@QAE@AAVCWADBank@@@Z
-00a39b70=??0CWADFile@@QAE@ABV0@@Z
-00a39c10=?GetPosition@CWADFile@@UBEJXZ
-00a39c80=?Clone@CWADFile@@UBEPAVCAFile@@XZ
-00a39cc0=?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
-00a39d20=?GetFileInformation@CWADFile@@UAE?AVCFileInformation@@XZ
-00a39d80=??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z
-00a39dc0=?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z

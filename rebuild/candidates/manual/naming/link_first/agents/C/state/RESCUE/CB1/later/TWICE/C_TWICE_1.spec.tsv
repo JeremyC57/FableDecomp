@@ -1,1 +1,0 @@
-00428b10	CCountedPointer<NUISystem::CComponent>	DeleteData	FableWin.pdb; retail stores the address as the count block's DeleteFunc in Reset 0x00429C6F; the compiled name of the row is ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z

@@ -1,2 +1,0 @@
-address	from	to	rule
-006a92b0	NODUPLICATES	ANY	home_change.py MAY list (A, 2026-12-24): the constructor of CJoystick::CInitRumble is inline in retail; Ego_r.pdb and FableWin.pdb take it from thing_player_creature.obj, and it is expanded at 0x007A8681 and 0x007B0F32 in two other objects

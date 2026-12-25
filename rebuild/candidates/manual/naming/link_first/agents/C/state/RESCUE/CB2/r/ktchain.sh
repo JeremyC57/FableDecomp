@@ -1,1 +1,0 @@
-for k in 5 7 6; do TT=wt_cb2_h flock /tmp/claude-0/s/912842151751/scratchpad/lanes/trial.lock nice -n 19 bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools/ktest.sh C_ACTION_$k > /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ACTION_$k/ktest.log 2>&1; done; echo KTCHAIN done >> /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/ktchain.log

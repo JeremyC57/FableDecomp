@@ -1,4 +1,0 @@
-#pragma optimize("s",on)
-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
-struct ListNodeOwner_005b20f5 { void** AllocateNode(unsigned long variant); ListNodeEntry* node; unsigned long count; ListNodeOwner_005b20f5* Render_InitializeNode_28Byte(unsigned long unused,unsigned long variant); };
-ListNodeOwner_005b20f5* ListNodeOwner_005b20f5::Render_InitializeNode_28Byte(unsigned long,unsigned long variant){AllocateNode(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
