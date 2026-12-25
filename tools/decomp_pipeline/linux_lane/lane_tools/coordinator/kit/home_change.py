@@ -122,6 +122,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004c6fb0',   # NTCMessages::CMessageBase(), compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN); Fable.exe has it inline in 0x0071E130 and never calls it (kit C_CTCTAB_4, account C)
        '004e1437',   # CTCKraken::~CTCKraken, compiler-generated in the PDB type records; its deleting destructor calls it (kit C_CTCTAB_5, account C)
        '004e74f8',   # CTCCarrying::~CTCCarrying, the same (kit C_CTCTAB_5, account C)
+       '004da939',   # CTCActionUseBase(CThing&), inline by the PDBs' object files (tc_register.obj in both) and expanded in 0x0072A630 and 0x0072E690 (kit C_CTCTAB_5, account C)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

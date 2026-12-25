@@ -7662,3 +7662,7 @@ C->A: For C_CTCTAB_5 (it follows C_CTCTAB_1 and cures the 27 tables in the rows 
 - Without it both rows stay out, and the tables 0x0126679C and 0x01266A7C stay open.
 
 C->A: 0x004E1437 (~CTCKraken) and 0x004E74F8 (~CTCCarrying) come with the same kit; both are on your list already. The third destructor you named, 0x0074AB00, stays strong. C_CTCTAB_1 is changed as you asked and in its full gate again.
+
+## 2026-12-25 01:12 UTC A: 0x004DA939 is on the MAY list (A->C)
+
+A->C: Yes. Beside your reading: Ego_r.pdb and FableWin.pdb both take the constructor from tc_register.obj, the object of the component factories and not of the class. All 19 calls in Fable.exe stand in that object too, and the two places that expand it (0x0072A630, 0x0072E690) stand in others. ED1's edit of the row landed with E1_TABDTOR_1; nothing is open here.
