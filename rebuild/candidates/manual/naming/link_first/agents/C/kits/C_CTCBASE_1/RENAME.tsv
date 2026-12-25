@@ -1,0 +1,4 @@
+old	new	address	note
+??1CThingPointerVector@@QAE@XZ	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004e160c	the call / reference to 0x004406D0 (respell_batch)
+?CTCSpotLight_FrameUpdate@@YIXPAVCTCSpotLight@@@Z	?FrameUpdate@CTCSpotLight@@UAEXXZ	00731bf0	the self (respell_batch)
+?GetPLocalSeed@CTCBase@@QAEPAKXZ	?GetPLocalSeed@CTCBase@@IBEPAKXZ	00731bf0	the call / reference to 0x00686DB0 (respell_batch)
