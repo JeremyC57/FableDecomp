@@ -1,0 +1,141 @@
+[step 0] 14:44:10 +2s
+[step 0b] 14:44:35 +27s
+[step 0e] 14:44:51 +43s
+header snapshot: 19 staged sources / tests (0 new); HDR_AS_HEAD 14 rows
+[step 1] 14:44:52 +44s
+include_gate: 19 changed path(s), 18 includer line(s) (0 not carried, 0 flags_differ); 18 src/compiled include(s) checked in 43 file(s)
+placeholder_gate: 24 staged files, 0 new placeholder identifiers
+[step 1e] 14:45:01 +53s
+header policy: 19 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:45:01 +53s
+oracle edits 0
+rows: 0; owners: 19
+[step 2] 14:45:02 +54s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 14:45:05 +57s
+strict headers: 19 rows, 14 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 19 owners, 0 the regrade refuses
+[step 3] 14:45:09 +61s
+table lines 27 to apply; 0 adds already in the table
+{'delete': 10, 'add': 17} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 3 replaced (in-place rows) 9
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 12; descriptive lines left on an old spelling 0
+no-home bookings added 3 (already present 0 )
+names with several addresses: 25 (HEAD 25)
+[step 3d] 14:45:11 +63s
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13865 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 1621 landed candidate objects
+orphan check: preprocessor cache 1794 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1621 hits (173 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_SummonerCharge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeSuccess@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerLightningIdle@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerCharge@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerChargeInto@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerChargeSuccess@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerLightningIdle@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerCharge_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerCharge@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerLightningIdle_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerLightningIdle@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerCharge@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerChargeSuccess@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerLightningIdle@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionCode@CCurrentAction@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_SummonerChargeSuccess@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsInDanger@CTCStealth@@QAEXPAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 14:45:25 +77s
+# residual binders: 0
+[step 4] 14:45:50 +102s
+regrade 24 / 24 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 14:47:05 +177s
+CALLTARGETS C_SUMMONER_1: 102 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 14:47:06 +178s
+ROWDATA C_SUMMONER_1: 19 rows read, 3 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 14:47:06 +178s
+header includers to check 898 via 17 headers
+header equivalence: 898 includers, 2 differ (kit rows only: yes)
+[step 4w] 14:48:43 +275s
+datum witnesses: none
+[step 4p] 14:48:43 +275s
+einit proc anchors: none; einit thunks: none
+[step 5] 14:48:43 +275s
+0096fcd0 no-home pick-any copies gained 18: booked and graded EQ 3, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 14)
+0096ff10 no-home pick-any copies gained 20: booked and graded EQ 3, listed (unbooked, unreached) 17, stopping 0 (static / strong copies with no address, not graded: 13)
+00970240 no-home pick-any copies gained 6: booked and graded EQ 3, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 13)
+00970280 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+009702d0 no-home pick-any copies gained 6: booked and graded EQ 3, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 13)
+00970310 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+00970320 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+00970370 no-home pick-any copies gained 6: booked and graded EQ 3, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 13)
+009703b0 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+009703c0 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+009703d0 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+00970410 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+00970420 no-home pick-any copies gained 6: booked and graded EQ 3, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 13)
+00970470 no-home pick-any copies gained 6: booked and graded EQ 2, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 14)
+00970490 no-home pick-any copies gained 6: booked and graded EQ 2, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 14)
+009704b0 no-home pick-any copies gained 6: booked and graded EQ 2, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 14)
+009704d0 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+00970500 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+00970530 no-home pick-any copies gained 7: booked and graded EQ 3, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 13)
+pk_all EQ 12 NOADDR 441 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 96 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 14:49:59 +351s
+vtgate2: 19 objects with a vftable, 19 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 14:50:35 +387s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 12 new selves (orphan cache census)
+strong-definition pre-check: 19 row objects, 9 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 12 new selves (0 homes define no copy, 10 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 14:50:53 +405s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 14:50:53 +405s
+[step 7d] 14:50:54 +406s
+SELECTION_CHANGE 00970470 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z
+SELECTION_CHANGE 00970490 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z
+SELECTION_CHANGE 009704b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z
+SELECTION_CHANGE summary: 19 rows measured, 16 unchanged, 3 changed, 0 not measured
+leaf equality 0096fcd0: LEAFEQ PASS (568 bytes, 31 relocations, map 7 lines)
+leaf equality 0096ff10: LEAFEQ PASS (628 bytes, 33 relocations, map 11 lines)
+leaf equality 00970240: LEAFEQ PASS (50 bytes, 2 relocations, map 2 lines)
+leaf equality 00970280: LEAFEQ PASS (51 bytes, 5 relocations, map 1 lines)
+leaf equality 009702d0: LEAFEQ PASS (58 bytes, 2 relocations, map 3 lines)
+leaf equality 00970310: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00970320: LEAFEQ PASS (51 bytes, 5 relocations, map 1 lines)
+leaf equality 00970370: LEAFEQ PASS (53 bytes, 2 relocations, map 2 lines)
+leaf equality 009703b0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009703c0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009703d0: LEAFEQ PASS (51 bytes, 5 relocations, map 1 lines)
+leaf equality 00970410: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00970420: LEAFEQ PASS (58 bytes, 2 relocations, map 1 lines)
+leaf equality 00970470: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00970490: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 009704b0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 009704d0: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00970500: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00970530: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+[step 7b] 14:51:18 +430s
+owner link: 19 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 14:51:19 +431s
+moves 15 expected 15
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 14:51:36 +448s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 14:51:36 +448s
+[step end] 14:51:36 +448s
+steps (s): 0=25 0b=16 0e=1 1=9 1e=0 1b=1 2=3 2b=4 3=2 3d=14 3b=25 4=75 4c=1 4d=0 4b=97 4w=0 4p=0 5=76 6=36 6b=18 7=0 7c=1 7d=24 7b=1 8=17 9=0 10=0 total=448
+KIT_C_SUMMONER_1_GATES_PASS
