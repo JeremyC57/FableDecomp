@@ -1,0 +1,31 @@
+SCRIPT	1	slots+length	012c3208	??_7CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@6B@	7	00cdeb40,00cdec30,00cded90	3
+SCRIPT	1	slots	012c7c94	??_7CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@6B@		00cfca60,00cfcb00,00cfcb30	3
+SCRIPT	1	slots	012d477c	??_7CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@6B@		00d83e60,00d83f00,00d84470	3
+SCRIPT	1	slots	012d597c	??_7CHobbeRoaming@CQ_HobbeCaveScript@NScript@@6B@		00d8f4f0,00d8f590,00d8f5c0	3
+SCRIPT	1	slots	012d5998	??_7CHobbeLarder@CQ_HobbeCaveScript@NScript@@6B@		00d8f5e0,00d8f680,00d8f6b0	3
+SCRIPT	1	slots	012d6d44	??_7CMC_SpawnPoint@CQ_MinionCampScript@NScript@@6B@		00d9ed50,00d9edf0,00d9ee00	3
+SCRIPT	1	slots	012d6dac	??_7CMC_Minion@CQ_MinionCampScript@NScript@@6B@		00d9f0b0,00d9f150,00d9f250	3
+SCRIPT	1	slots	012d7564	??_7CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@6B@		00da5b40,00da5be0,00da5c70	3
+SCRIPT	1	slots	012d94f0	??_7CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@6B@		00db7d00,00db7da0,00db7df0	3
+SCRIPT	1	slots	012d9f64	??_7COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@6B@		00dbfdd0,00dbfe80	2
+SCRIPT	1	slots	012dc108	??_7CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@		00dd68a0,00dd6940,00dd6a40,00dd94f0	4
+SCRIPT	1	slots	012dec68	??_7CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@6B@		00dfb050,00dfb0f0,00dfb190	3
+SCRIPT	1	slots	012df650	??_7CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@6B@		00e03a50,00e03d10	2
+SCRIPT	1	slots	012dff64	??_7CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@6B@		00e0cf20,00e0cfc0,00e0cfd0	3
+SCRIPT	1	slots	012dffdc	??_7CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@6B@		00e0d590,00e0d630,00e0d680	3
+SCRIPT	1	slots	012e0518	??_7CHornetDrone@CQ_WaspBossScript@NScript@@6B@		00e11cd0,00e11d70,00e11da0	3
+SCRIPT	1	slots	012e10cc	??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@		00e1bb80,00e1bc20,00e1bc40,00e1bc50	4
+SCRIPT	1	slots	012e30f8	??_7CAC_Owner@CV_ArcheryCompetitionScript@NScript@@6B@		00e335b0,00e33700	2
+SCRIPT	1	slots	012e4ef8	??_7CReluctantTrader@CV_BanditTollScript@NScript@@6B@		00e49f10,00e4a040	2
+SCRIPT	1	slots	012e4f14	??_7CSafeTrader@CV_BanditTollScript@NScript@@6B@		00e4a190,00e4a260	2
+SCRIPT	1	slots	012e4fc4	??_7CBanditLeader@CV_BanditTollScript@NScript@@6B@		00e4a890,00e4a9d0	2
+SCRIPT	1	slots	012ea0ec	??_7CFishermanWasp@CV_FishermanScript@NScript@@6B@		00e7ba40,00e7bae0,00e7bb10	3
+SCRIPT	1	slots	012eb02c	??_7CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@6B@		00e82870,00e82910,00e82920	3
+SCRIPT	1	slots	012eb0dc	??_7CRingFighter@CV_FisticuffsClubScript@NScript@@6B@		00e83780,00e83820,00e83880	3
+SCRIPT	1	slots	012ecae8	??_7CM_HiddenBooty@CV_HiddenBootyScript@NScript@@6B@		00e92f70,00e93050	2
+SCRIPT	1	slots	012edb5c	??_7CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@6B@		00ea09f0,00ea0a90,00ea0af0	3
+SCRIPT	1	slots	012f00bc	??_7CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@6B@		00eb3c60,00eb3d00,00eb6310	3
+SCRIPT	1	slots	012f05f4	??_7CLadyGrey@CV_MayorsInvitationScript@NScript@@6B@		00eb78b0,00eb7950,00eb79d0	3
+SCRIPT	1	slots	012f1010	??_7CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@6B@		00ebfb00,00ebfcf0	2
+SCRIPT	1	slots	012f1a78	??_7CWitch@CV_SickChildScript@NScript@@6B@		00ec7ff0,00ec80a0	2
+SCRIPT	1	slots+length	012f7ebc	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	7	00f081e0	1

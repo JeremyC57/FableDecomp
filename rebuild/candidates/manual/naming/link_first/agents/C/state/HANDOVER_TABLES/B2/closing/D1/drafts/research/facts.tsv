@@ -1,0 +1,80 @@
+012c7c94	CNecropolisEnemy	CQ_AwakeningTheOracleScript	00cfca60	2 5
+012c7c94	CNecropolisEnemy	CQ_AwakeningTheOracleScript	00cfcb00	2 5
+012c7c94	CNecropolisEnemy	CQ_AwakeningTheOracleScript	00cfcb30	2 5
+012d477c	CHS_Screamer	CQ_HeroSoulsMotherScript	00d83e60	2 5
+012d477c	CHS_Screamer	CQ_HeroSoulsMotherScript	00d83f00	2 5
+012d477c	CHS_Screamer	CQ_HeroSoulsMotherScript	00d84470	2 5
+012d597c	CHobbeRoaming	CQ_HobbeCaveScript	00d8f4f0	2 5
+012d597c	CHobbeRoaming	CQ_HobbeCaveScript	00d8f590	2 5
+012d597c	CHobbeRoaming	CQ_HobbeCaveScript	00d8f5c0	2 5
+012d5998	CHobbeLarder	CQ_HobbeCaveScript	00d8f5e0	2 5
+012d5998	CHobbeLarder	CQ_HobbeCaveScript	00d8f680	2 5
+012d5998	CHobbeLarder	CQ_HobbeCaveScript	00d8f6b0	2 5
+012d6d44	CMC_SpawnPoint	CQ_MinionCampScript	00d9ed50	2
+012d6d44	CMC_SpawnPoint	CQ_MinionCampScript	00d9edf0	2
+012d6d44	CMC_SpawnPoint	CQ_MinionCampScript	00d9ee00	2
+012d6dac	CMC_Minion	CQ_MinionCampScript	00d9f0b0	2 5
+012d6dac	CMC_Minion	CQ_MinionCampScript	00d9f150	2 5
+012d6dac	CMC_Minion	CQ_MinionCampScript	00d9f250	2 5
+012d7564	CMinionFieldGenerator	CQ_MinionClifftopChaseScript	00da5b40	2 5
+012d7564	CMinionFieldGenerator	CQ_MinionClifftopChaseScript	00da5be0	2 5
+012d7564	CMinionFieldGenerator	CQ_MinionClifftopChaseScript	00da5c70	2 5
+012d94f0	CNOVI_Barrel	CQ_NewOakValeIntroScript	00db7d00	5
+012d94f0	CNOVI_Barrel	CQ_NewOakValeIntroScript	00db7da0	5
+012d94f0	CNOVI_Barrel	CQ_NewOakValeIntroScript	00db7df0	5
+012d9f64	COakValeBanditRaidBandit	CQ_OakValeBanditRaidScript	00dbfdd0	2 5
+012d9f64	COakValeBanditRaidBandit	CQ_OakValeBanditRaidScript	00dbfe80	2 5
+012dc108	CMotherTorture	CQ_PrisonEscapeRescueMotherScript	00dd68a0	2 4 5
+012dc108	CMotherTorture	CQ_PrisonEscapeRescueMotherScript	00dd6940	2 4 5
+012dc108	CMotherTorture	CQ_PrisonEscapeRescueMotherScript	00dd6a40	2 4 5
+012dc108	CMotherTorture	CQ_PrisonEscapeRescueMotherScript	00dd94f0	2 5
+012dec68	CTraderToRescue	CQ_TraderConflictGoodScript	00dfb050	2 5
+012dec68	CTraderToRescue	CQ_TraderConflictGoodScript	00dfb0f0	2 5
+012dec68	CTraderToRescue	CQ_TraderConflictGoodScript	00dfb190	2 5
+012df650	CDarkwoodRockTroll	CQ_TraderEscortScript	00e03a50	2 5
+012df650	CDarkwoodRockTroll	CQ_TraderEscortScript	00e03d10	2 5
+012dff64	CUndeadRisingZombieAttacker	CQ_UndeadRisingScript	00e0cf20	2 5
+012dff64	CUndeadRisingZombieAttacker	CQ_UndeadRisingScript	00e0cfc0	2 5
+012dff64	CUndeadRisingZombieAttacker	CQ_UndeadRisingScript	00e0cfd0	2 5
+012dffdc	CUndeadRisingZombieAttackerBoss	CQ_UndeadRisingScript	00e0d590	2 5
+012dffdc	CUndeadRisingZombieAttackerBoss	CQ_UndeadRisingScript	00e0d630	2 5
+012dffdc	CUndeadRisingZombieAttackerBoss	CQ_UndeadRisingScript	00e0d680	2 5
+012e0518	CHornetDrone	CQ_WaspBossScript	00e11cd0	2
+012e0518	CHornetDrone	CQ_WaspBossScript	00e11d70	2
+012e0518	CHornetDrone	CQ_WaspBossScript	00e11da0	2
+012e10cc	CInitialScreamerPoint	CQ_WizardBattleScript	00e1bb80	2 5
+012e10cc	CInitialScreamerPoint	CQ_WizardBattleScript	00e1bc20	2 5
+012e10cc	CInitialScreamerPoint	CQ_WizardBattleScript	00e1bc40	2
+012e10cc	CInitialScreamerPoint	CQ_WizardBattleScript	00e1bc50	2 5
+012e30f8	CAC_Owner	CV_ArcheryCompetitionScript	00e335b0	2 5
+012e30f8	CAC_Owner	CV_ArcheryCompetitionScript	00e33700	2 5
+012e4ef8	CReluctantTrader	CV_BanditTollScript	00e49f10	2 5
+012e4ef8	CReluctantTrader	CV_BanditTollScript	00e4a040	2 5
+012e4f14	CSafeTrader	CV_BanditTollScript	00e4a190	2 5
+012e4f14	CSafeTrader	CV_BanditTollScript	00e4a260	2 5
+012e4fc4	CBanditLeader	CV_BanditTollScript	00e4a890	2 5
+012e4fc4	CBanditLeader	CV_BanditTollScript	00e4a9d0	2 5
+012ea0ec	CFishermanWasp	CV_FishermanScript	00e7ba40	2 5
+012ea0ec	CFishermanWasp	CV_FishermanScript	00e7bae0	2 5
+012ea0ec	CFishermanWasp	CV_FishermanScript	00e7bb10	2 5
+012eb02c	CFisticuffsClubRing	CV_FisticuffsClubScript	00e82870	5
+012eb02c	CFisticuffsClubRing	CV_FisticuffsClubScript	00e82910	5
+012eb02c	CFisticuffsClubRing	CV_FisticuffsClubScript	00e82920	5
+012eb0dc	CRingFighter	CV_FisticuffsClubScript	00e83780	2 5
+012eb0dc	CRingFighter	CV_FisticuffsClubScript	00e83820	2 5
+012eb0dc	CRingFighter	CV_FisticuffsClubScript	00e83880	2 5
+012ecae8	CM_HiddenBooty	CV_HiddenBootyScript	00e92f70	2 4 5
+012ecae8	CM_HiddenBooty	CV_HiddenBootyScript	00e93050	2 4 5
+012edb5c	CKGG_SurpriseBalverine	CV_KnotholeGladeGatesScript	00ea09f0	2 5
+012edb5c	CKGG_SurpriseBalverine	CV_KnotholeGladeGatesScript	00ea0a90	2 5
+012edb5c	CKGG_SurpriseBalverine	CV_KnotholeGladeGatesScript	00ea0af0	2 5
+012f00bc	CMurderTwistAssassin	CV_MurderTwistFinalScript	00eb3c60	2 4 5
+012f00bc	CMurderTwistAssassin	CV_MurderTwistFinalScript	00eb3d00	2 4 5
+012f00bc	CMurderTwistAssassin	CV_MurderTwistFinalScript	00eb6310	2 4 5
+012f05f4	CLadyGrey	CV_MayorsInvitationScript	00eb78b0	2 5
+012f05f4	CLadyGrey	CV_MayorsInvitationScript	00eb7950	2 5
+012f05f4	CLadyGrey	CV_MayorsInvitationScript	00eb79d0	2 5
+012f1010	CSecretWhisperingMan	CV_ParanoidWhispersScript	00ebfb00	2 5
+012f1010	CSecretWhisperingMan	CV_ParanoidWhispersScript	00ebfcf0	2 5
+012f1a78	CWitch	CV_SickChildScript	00ec7ff0	2 4
+012f1a78	CWitch	CV_SickChildScript	00ec80a0	2 4

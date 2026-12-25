@@ -1,0 +1,7 @@
+home	old name	new name	evidence	callers outside	slots	rows of the run
+007c2480	?UpdateEffects@CTCShotDefinitionBase@@QAEXXZ	?UpdateEffects@CTCShotDefinitionBase@NThingShot@@MAEXXZ	FableWin+Ego_r	0	14	004d545a,004d5575,004dc991,007bbc65,007bd80a,007bf2b0
+007c25a0	?InitAttachedEffects@CTCShotDefinitionBase@@QAEXXZ	?InitAttachedEffects@CTCShotDefinitionBase@NThingShot@@MAEXXZ	FableWin+Ego_r	0	11	004d545a,004d5500,004d5575,004dc991,007bf2b0
+007bc8fc	?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@UAEXXZ	?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ	FableWin+Ego_r	0	1	004d5500
+007bbdca	?UpdateMovement@CTCShotDefinitionTearInGround@NThingShot@@QAEXXZ	?UpdateMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ	FableWin+Ego_r	0	1	004d5500
+007bdac7	?UpdateCollision@CTCShotDefinitionDrainLife@@QAEXPA_N@Z	?UpdateCollision@CTCShotDefinitionDrainLife@NThingShot@@MAEXAA_N@Z	FableWin+Ego_r	0	1	007bd80a
+007bbc47	?CTCShotDefinitionProjectile_UpdateMovement@@YIXPAUCTCShotDefinitionProjectile@@@Z	?UpdateMovement@CTCShotDefinitionProjectile@NThingShot@@MAEXXZ	FableWin+Ego_r	0	6	004dc991
