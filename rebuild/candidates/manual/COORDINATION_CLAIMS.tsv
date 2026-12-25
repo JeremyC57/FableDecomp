@@ -5437,3 +5437,5 @@ date	account	item	kind	status	note
 2026-12-25	C	engine/CTCVillage.h,engine/CTCWillLightning.h	naming	claimed	given by A (2026-12-25 01:04: headers that stood under ED1), C_CTCTAB_5
 2026-12-25	C	004da939	naming	claimed	given by A (2026-12-24 20:13, points 3 and 4: ED1's rows), C_CTCTAB_5: constructor of CTCActionUseBase
 2026-12-25	C	004d56f3	naming	claimed	given by A (2026-12-24 20:13, points 3 and 4: ED1's rows, there in OWN_2, never built): kit C_CTCTAB_5, CTCHitOnCollision::Alloc under its PDB name (builder CB3)
+2026-12-25	C	004e3828,004e444b,004e4450,004e4477,004e448d,engine/CClockDef.h	naming	claimed	kit C_DEFTAB_10 (builder CB4): class tables of five definition classes; the header is new
+2026-12-25	C	00455cd1	naming	claimed	given by A (2026-12-24 20:13: all rows of ALL_FAULTY.tsv): class table 0x012336DC, kit C_DEFTAB_10 after C_MAPCTOR_1
