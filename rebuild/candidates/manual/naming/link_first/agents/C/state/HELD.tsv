@@ -51,3 +51,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 50	C_GPLAND_1	22	4eb51853e0	1c492c93d3	KIT_C_GPLAND_1_GATES_PASS	agents/C/kits/C_GPLAND_1	nothing
 51	C_CTCTAB_1	106	e869fc1345	14bb52584f	KIT_C_CTCTAB_1_GATES_PASS	agents/C/kits/C_CTCTAB_1	nothing
 52	C_CTCTAB_3	69	31948201bb	8a67e56124	KIT_C_CTCTAB_3_GATES_PASS	agents/C/kits/C_CTCTAB_3	nothing
+53	C_MAPCTOR_1	61	21eca097d5	26d9e6b8f1	KIT_C_MAPCTOR_1_GATES_PASS	agents/C/kits/C_MAPCTOR_1	nothing

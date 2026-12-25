@@ -1,0 +1,1731 @@
+# C_MAPCTOR_1: every changed line against 5156aeb505: 61 source files, 2216 lines. X is the class the row declares.
+# lines	files	pattern
+42	42	+ #define FABLE_RETAIL_STLP_MAP
+41	41	+ #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+38	38	+ #include "stlport/fable_map.h"
+38	25	- }
+35	24	- };
+31	26	+ (empty line)
+29	14	- (empty line)
+23	23	- {
+22	22	+ #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+14	14	+ #include "fable_string.h"
+11	11	- namespace std {
+10	9	+ }
+9	9	+ #include "rebuild_abi.h"
+6	6	+ #define FABLE_RETAIL_CCHARSTRING
+6	6	+ #define FABLE_RETAIL_STLP_VECTOR
+6	6	+ namespace std {
+6	4	- public:
+5	5	+ #define FABLE_RETAIL_CARRAY
+5	5	+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+5	5	+ #define FABLE_RETAIL_CWORLDMAP
+5	5	+ #define FABLE_RETAIL_CWORLDMAP_GETMAPBOX
+5	5	+ #include "engine/CMapInfo.h"
+5	5	+ #include "engine/CWorldMap.h"
+4	4	+ #include "engine/EOpinionAttitudeType.h"
+4	4	+ #include "engine/ETargetingType.h"
+4	4	+ #include "engine/EWeaponClass.h"
+4	4	+ enum EWorldMapNameGraphic;
+3	3	+ #include "engine/CBlendedParticleEffectSet.h"
+3	3	+ #include "engine/ECombatCreatureType.h"
+3	3	+ #include "engine/EGameAction.h"
+3	3	+ #include "engine/EObjectAugmentationType.h"
+3	3	+ #include "engine/EOpinion.h"
+3	3	+ protected:
+3	3	+ public:
+3	3	+ virtual C2DCoordI GetMapPos(long) const;
+3	3	+ virtual C3DVector DrawConvertWorldMapCoordsToLocalCoords(long, const C3DVector&) const;
+3	3	+ virtual CDrawMapInfo DrawGetMapInfo(long) const;
+3	3	+ virtual CMap& GetMap(long);
+3	3	+ virtual CMap& GetMapAt(const C2DCoordI&);
+3	3	+ virtual bool DrawFindLastUnblockedGroundPositionAndReportCollision(const C3DVector&, const C3DVector&, C3DVector&) const;
+3	3	+ virtual bool DrawFindLastUnblockedThemePositionAndReportCollision(const C3DVector&, const C3DVector&, C3DVector&) const;
+3	3	+ virtual bool DrawIsPosInMap(const C3DVector&) const;
+3	3	+ virtual bool IsMapChangeable(long) const;
+3	3	+ virtual bool IsMapLoaded(long) const;
+3	3	+ virtual bool IsMapUsed(long) const;
+3	3	+ virtual bool IsPosChangeable(const C2DCoordI&) const;
+3	3	+ virtual const CMap& PeekMap(long) const;
+3	3	+ virtual const CMap& PeekMapAt(const C2DCoordI&) const;
+3	3	+ virtual float DrawGetSizeZAt(const C3DVector&, float) const;
+3	3	+ virtual long AllocateNewMap();
+3	3	+ virtual long DrawGetFrame() const;
+3	3	+ virtual long DrawGetGranularity() const;
+3	3	+ virtual long DrawGetMyPlayerMapNumber() const;
+3	3	+ virtual long DrawGetNoMaps() const;
+3	3	+ virtual long GetGranularity() const;
+3	3	+ virtual long GetMapNumberAt(const C2DCoordI&) const;
+3	3	+ virtual long GetMapNumberAt(const C3DVector&) const;
+3	3	+ virtual void DeleteAllLevels();
+3	3	+ virtual void DeleteAllRegions();
+3	3	+ virtual void ForceLoad(long);
+3	3	+ virtual void ForceUnload(long);
+3	3	+ virtual void LoadFromFile(CAFile&, long);
+3	3	+ virtual void PostLoadTopology(long);
+3	3	+ virtual void PostRegionLoad(long);
+3	3	+ virtual void RemoveLevel(long);
+3	3	+ virtual void SaveToFile(CAFile&);
+3	3	+ virtual void Update();
+3	3	+ {
+3	3	- #include "engine/CParentDefClassBase.h"
+2	2	+ #define FABLE_RETAIL_CIDRAWWORLDMAP_INLINE_DTOR
+2	2	+ #define FABLE_RETAIL_COPINIONPERSONALITYDEF_ATTITUDEMAP
+2	2	+ #define FABLE_RETAIL_COPINIONPERSONALITYDEF_COPY_DECLS
+2	2	+ #define FABLE_RETAIL_COPINIONPERSONALITYDEF_DEF_OVERRIDES
+2	2	+ #define FABLE_RETAIL_COPINIONPERSONALITYDEF_DTOR_DECL
+2	2	+ #define FABLE_RETAIL_COPINIONPERSONALITYDEF_RETAIL_SIZE
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #include "engine/CIDrawWorldMap.h"
+2	2	+ #include "engine/COpinionPersonalityDef.h"
+2	2	+ #include "fable_compiler.h"
+2	2	+ class CCharString;
+2	2	+ virtual X DrawGetDimensions() const;
+2	2	+ virtual const X& GetDimensions() const;
+2	2	+ virtual std::set<X, std::X<X>, std::X<X> > GetLoadableSections() const;
+2	2	+ virtual void GetAllLoadedMapsInArea(const X&, std::X<unsigned long, std::X<unsigned long> >&) const;
+2	2	+ virtual void GetAllMapsInArea(const X&, std::X<unsigned long, std::X<unsigned long> >&) const;
+2	2	+ virtual void HeightAreaChanged(const X*);
+2	2	+ virtual void LoadScriptBrushesFromFile(long, CCountedPointer<CAFile>);
+2	2	+ virtual void LoadTopologyFromFile(long, CCountedPointer<CAFile>, CASuspendableProcess&);
+2	2	+ virtual ~X(); // ...
+2	2	- #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	- virtual ~X() { }
+1	1	+ #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+1	1	+ #define FABLE_RETAIL_CPLAYERGUIDEF_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CPLAYERGUIDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_OPINION_TRAITS_CTOR
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+1	1	+ #include "../src/compiled/00/45/COpinionPersonalityDef_COpinionPersonalityDef_00456fd8.cpp"
+1	1	+ #include "../src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp"
+1	1	+ #include "engine/CPlayerGuiDef.h"
+1	1	+ class CBlendedParticleEffectSet;
+1	1	+ virtual C2DBoxI DrawGetDimensions() const;
+1	1	+ virtual const C2DBoxI& GetDimensions() const;
+1	1	+ virtual std::set<CCharString, std::less<CCharString>, std::allocator<CCharString> > GetLoadableSections() const;
+1	1	+ virtual void GetAllLoadedMapsInArea(const C2DBoxI&, std::vector<unsigned long, std::allocator<unsigned long> >&) const;
+1	1	+ virtual void GetAllMapsInArea(const C2DBoxI&, std::vector<unsigned long, std::allocator<unsigned long> >&) const;
+1	1	+ virtual void HeightAreaChanged(const C2DBoxI*);
+1	1	+ virtual void LoadScriptBrushesFromFile(long, X<CAFile>);
+1	1	+ virtual void LoadTopologyFromFile(long, X<CAFile>, CASuspendableProcess&);
+1	1	- #include "engine/C3DVector.h"
+1	1	- class CAbilityButtonGuiDef;
+1	1	- class CQuickAccessItemButtonGuiDef;
+1	1	- struct CActiveFile;
+1	1	- virtual void v00();
+1	1	- virtual void v000();
+
+# lines that fit no pattern, in full: 1613
+00430022	- #pragma optimize("s",on)
+00430022	- #include <cstdlib>
+00430022	+ // std::_Rb_tree_base of map<CCharString, long>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+00430022	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@J@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z
+00430022	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00430022, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+00430022	+ // Type: called by the tree constructor 0x0043019F of map<CCharString, long>; see 0x00430345. The node is 0x10 bytes plus the value.
+00430022	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00430022	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00430022	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00430022	+ #pragma optimize("s", on)
+00430022	+ template std::_Rb_tree_base<std::pair<CCharString const, long>, std::allocator<std::pair<CCharString const, long> > >::_Rb_tree_base(
+00430022	+     const std::allocator<std::pair<CCharString const, long> >&);
+00430022	- void** __fastcall Queue_Initialize(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+00430022	-     (void)unusedRegisterArgument;
+00430022	-     (void)unusedStackArgument;
+00430022	-     *(unsigned long*)outNode &= 0;
+00430022	-     *outNode = std::malloc(0x18);
+00430022	-     return outNode;
+0043019f	- #pragma optimize("s",on)
+0043019f	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+0043019f	- void __stdcall Queue_Initialize(unsigned long variant);
+0043019f	- struct ListNodeOwner_0043019f { ListNodeEntry* node; unsigned long count; ListNodeOwner_0043019f* LinkedList_Initialize(unsigned long unused, unsigned long variant); };
+0043019f	- ListNodeOwner_0043019f* ListNodeOwner_0043019f::LinkedList_Initialize(unsigned long, unsigned long variant) { Queue_Initialize(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+0043019f	+ // std::_Rb_tree of map<CCharString, long>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+0043019f	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+0043019f	+ // Leaf: ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z
+0043019f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0043019F, 42 bytes, thiscall, `ret 8`, /Os.
+0043019f	+ // Type: called by map<CCharString, long>::map() 0x00430345; see there.
+0043019f	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+0043019f	+ // Callee: the base constructor 0x00430022.
+0043019f	+ // Model: the landed 0x00451A9C form.
+0043019f	+ #pragma optimize("s", on)
+0043019f	+ template std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > >::_Rb_tree(
+0043019f	+     const std::less<CCharString>&, const std::allocator<std::pair<CCharString const, long> >&);
+00430345	- // std::map<T_00430345>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x0043019F); kept as the landed by-value method shape returning this
+00430345	- // Leaf: ?map@map_T_00430345@std@@
+00430345	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/43/CDisplayManager_CopyBackBufferToTexture_00430345.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x0043019F (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00430345	- #pragma optimize("s",on)
+00430345	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00430345	- // __fastcall CTexture* (CDisplayManager*)
+00430345	- //
+00430345	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00430345	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00430345	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00430345	- // callee-saved register (esi) across the call, and returns `this` cast to
+00430345	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00430345	- // are distinct source objects that happen to share the reused slot.
+00430345	+ // std::map<CCharString, long>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+00430345	+ // Leaf: ??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ
+00430345	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00430345, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00430345	+ // Type: Callers: CClockDef 0x004E380E and CTrapDef 0x004E3E2A (Sound), CPlayerGuiDef 0x00459BB6 (ScriptSprites, MiniMapGraphics), RunCutsceneMacro 0x00CBFB7D.
+00430345	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00430345	+ // Callee: the tree constructor 0x0043019F.
+00430345	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00430345	+ #pragma optimize("s", on)
+00430345	+ template std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > >::map();
+00430345	- struct map_T_00430345 {
+00430345	-     void Grab(char* a, char* b);
+00430345	-     map_T_00430345* map();
+00430345	- std::map_T_00430345* std::map_T_00430345::map()
+00430345	-     char* p;
+00430345	-     char* q;
+00430345	-     { char a; p = &a; }
+00430345	-     { char b; q = &b; }
+00430345	-     Grab(p, q);
+00430345	-     return (map_T_00430345*)this;
+004304e0	+ // Fidelity: scaffolding, not retail. STLport's bodies of the two tree constructors of map<CCharString, long>, compiled for size as their
+004304e0	+ //   homes 0x00430022 and 0x0043019F are; the function below still expands them.
+004304e0	+ #pragma optimize("s", on)
+004304e0	+ typedef pair<const CCharString, long> SStringLongValue;
+004304e0	+ typedef _Rb_tree<CCharString, SStringLongValue, _Select1st<SStringLongValue>, less<CCharString>, allocator<SStringLongValue> > SStringLongTree;
+004304e0	+ template<> inline _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >::_Rb_tree_base(const allocator<SStringLongValue>& a)
+004304e0	+     : _M_header(allocator<_Rb_tree_node<SStringLongValue> >(), (_Rb_tree_node<SStringLongValue>*)0)
+004304e0	+ { _M_header._M_data = _M_header.allocate(1); }
+004304e0	+ template<> inline SStringLongTree::_Rb_tree(const less<CCharString>& c, const allocator<SStringLongValue>& a)
+004304e0	+     : _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
+004304e0	+ #pragma optimize("", on)
+004317d0	+ // Fidelity: scaffolding, not retail. STLport's bodies of the two tree constructors of map<CCharString, long>, compiled for size as their
+004317d0	+ //   homes 0x00430022 and 0x0043019F are; the function below still expands them.
+004317d0	+ #pragma optimize("s", on)
+004317d0	+ typedef pair<const CCharString, long> SStringLongValue;
+004317d0	+ typedef _Rb_tree<CCharString, SStringLongValue, _Select1st<SStringLongValue>, less<CCharString>, allocator<SStringLongValue> > SStringLongTree;
+004317d0	+ template<> inline _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >::_Rb_tree_base(const allocator<SStringLongValue>& a)
+004317d0	+     : _M_header(allocator<_Rb_tree_node<SStringLongValue> >(), (_Rb_tree_node<SStringLongValue>*)0)
+004317d0	+ { _M_header._M_data = _M_header.allocate(1); }
+004317d0	+ template<> inline SStringLongTree::_Rb_tree(const less<CCharString>& c, const allocator<SStringLongValue>& a)
+004317d0	+     : _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
+004317d0	+ #pragma optimize("", on)
+00450e6e	- #pragma optimize("s",on)
+00450e6e	- #include <stdlib.h>
+00450e6e	- void** __fastcall ListNode_AllocateNode(void** output, void*, const void*)
+00450e6e	-     *output = 0;
+00450e6e	-     *output = malloc(0x18);
+00450e6e	-     return output;
+00450e6e	+ // std::_Rb_tree_base of map<long, CCharString>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+00450e6e	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z
+00450e6e	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00450E6E, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+00450e6e	+ // Type: called by the tree constructor 0x0045170F of map<long, CCharString>; see 0x00454AD1. The node is 0x10 bytes plus the value.
+00450e6e	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00450e6e	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00450e6e	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00450e6e	+ #pragma optimize("s", on)
+00450e6e	+ template std::_Rb_tree_base<std::pair<long const, CCharString>, std::allocator<std::pair<long const, CCharString> > >::_Rb_tree_base(
+00450e6e	+     const std::allocator<std::pair<long const, CCharString> >&);
+00450f2c	- #pragma optimize("s",on)
+00450f2c	- #include <cstdlib>
+00450f2c	+ // std::_Rb_tree_base of map<CCharString, EGameAction>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+00450f2c	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z
+00450f2c	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00450F2C, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+00450f2c	+ // Type: called by the tree constructor 0x004517BB of map<CCharString, EGameAction>; see 0x00454AEF. The node is 0x10 bytes plus the value.
+00450f2c	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00450f2c	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00450f2c	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00450f2c	+ #pragma optimize("s", on)
+00450f2c	+ template std::_Rb_tree_base<std::pair<CCharString const, EGameAction>, std::allocator<std::pair<CCharString const, EGameAction> > >::_Rb_tree_base(
+00450f2c	+     const std::allocator<std::pair<CCharString const, EGameAction> >&);
+00450f2c	- void** __fastcall ListNode_AllocateNode_Variant_D(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+00450f2c	-     (void)unusedRegisterArgument;
+00450f2c	-     (void)unusedStackArgument;
+00450f2c	-     *(unsigned long*)outNode &= 0;
+00450f2c	-     *outNode = std::malloc(0x18);
+00450f2c	-     return outNode;
+00450f79	- #pragma optimize("s",on)
+00450f79	- #include <cstdlib>
+00450f79	- void** __fastcall ListNode_AllocateNode_Variant_E(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+00450f79	+ // std::_Rb_tree_base of map<EWorldMapNameGraphic, unsigned long>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+00450f79	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@1@@Z
+00450f79	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00450F79, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+00450f79	+ // Type: called by the tree constructor 0x004517E5 of map<EWorldMapNameGraphic, unsigned long>; see 0x00453309. The node is 0x10 bytes plus the value.
+00450f79	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00450f79	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00450f79	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00450f79	+ #pragma optimize("s", on)
+00450f79	+ template std::_Rb_tree_base<std::pair<EWorldMapNameGraphic const, unsigned long>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::_Rb_tree_base(
+00450f79	+     const std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> >&);
+00450fd5	- #pragma optimize("s",on)
+00450fd5	- #include <cstdlib>
+00450fd5	+ // std::_Rb_tree_base of map<long, CBlendedParticleEffectSet>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x24-byte header node
+00450fd5	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@1@@Z
+00450fd5	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00450FD5, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 24h ; call malloc`).
+00450fd5	+ // Type: called by the tree constructor 0x00451835 of map<long, CBlendedParticleEffectSet>; see 0x0045336D. The node is 0x10 bytes plus the value.
+00450fd5	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00450fd5	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00450fd5	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00450fd5	+ #pragma optimize("s", on)
+00450fd5	+ template std::_Rb_tree_base<std::pair<long const, CBlendedParticleEffectSet>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::_Rb_tree_base(
+00450fd5	+     const std::allocator<std::pair<long const, CBlendedParticleEffectSet> >&);
+00450fd5	- void** __fastcall ListNode_AllocateNode_Variant_F(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+00450fd5	-     (void)unusedRegisterArgument;
+00450fd5	-     (void)unusedStackArgument;
+00450fd5	-     *(unsigned long*)outNode &= 0;
+00450fd5	-     *outNode = std::malloc(0x24);
+00450fd5	-     return outNode;
+00451022	- #pragma optimize("s",on)
+00451022	- #include <cstdlib>
+00451022	+ // std::_Rb_tree_base of map<ECombatCreatureType, long>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+00451022	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4ECombatCreatureType@@J@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@1@@Z
+00451022	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451022, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+00451022	+ // Type: called by the tree constructor 0x00451876 of map<ECombatCreatureType, long>; see 0x0045338B. The node is 0x10 bytes plus the value.
+00451022	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00451022	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00451022	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00451022	+ #pragma optimize("s", on)
+00451022	+ template std::_Rb_tree_base<std::pair<ECombatCreatureType const, long>, std::allocator<std::pair<ECombatCreatureType const, long> > >::_Rb_tree_base(
+00451022	+     const std::allocator<std::pair<ECombatCreatureType const, long> >&);
+00451022	- void** __fastcall ListNode_AllocateNode_Variant_G(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+00451022	-     (void)unusedRegisterArgument;
+00451022	-     (void)unusedStackArgument;
+00451022	-     *(unsigned long*)outNode &= 0;
+00451022	-     *outNode = std::malloc(0x18);
+00451022	-     return outNode;
+004510e8	- #pragma optimize("s",on)
+004510e8	- #include <cstdlib>
+004510e8	+ // std::_Rb_tree_base of map<ETargetingType, float>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+004510e8	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4ETargetingType@@M@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@1@@Z
+004510e8	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004510E8, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+004510e8	+ // Type: called by the tree constructor 0x00451916 of map<ETargetingType, float>; see 0x00453429. The node is 0x10 bytes plus the value.
+004510e8	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+004510e8	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+004510e8	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+004510e8	+ #pragma optimize("s", on)
+004510e8	+ template std::_Rb_tree_base<std::pair<ETargetingType const, float>, std::allocator<std::pair<ETargetingType const, float> > >::_Rb_tree_base(
+004510e8	+     const std::allocator<std::pair<ETargetingType const, float> >&);
+004510e8	- void** __fastcall ListNode_AllocateNode_Variant_I(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+004510e8	-     (void)unusedRegisterArgument;
+004510e8	-     (void)unusedStackArgument;
+004510e8	-     *(unsigned long*)outNode &= 0;
+004510e8	-     *outNode = std::malloc(0x18);
+004510e8	-     return outNode;
+004511cf	- #pragma optimize("s",on)
+004511cf	- #include <cstdlib>
+004511cf	- void** __fastcall ListNode_AllocateNode_Variant_L(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+004511cf	+ // std::_Rb_tree_base of map<EOpinionAttitudeType, bool>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+004511cf	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@1@@Z
+004511cf	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004511CF, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+004511cf	+ // Type: called by the tree constructor 0x004519D9 of map<EOpinionAttitudeType, bool>; see 0x004534A6. The node is 0x10 bytes plus the value.
+004511cf	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+004511cf	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+004511cf	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+004511cf	+ #pragma optimize("s", on)
+004511cf	+ template std::_Rb_tree_base<std::pair<EOpinionAttitudeType const, bool>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::_Rb_tree_base(
+004511cf	+     const std::allocator<std::pair<EOpinionAttitudeType const, bool> >&);
+0045121c	- #pragma optimize("s",on)
+0045121c	- #include <cstdlib>
+0045121c	+ // std::_Rb_tree_base of map<EOpinion, float>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+0045121c	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinion@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
+0045121c	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045121C, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+0045121c	+ // Type: called by the tree constructor 0x00451A1A of map<EOpinion, float>; see 0x004534C4. The node is 0x10 bytes plus the value.
+0045121c	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+0045121c	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+0045121c	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+0045121c	+ #pragma optimize("s", on)
+0045121c	+ template std::_Rb_tree_base<std::pair<EOpinion const, float>, std::allocator<std::pair<EOpinion const, float> > >::_Rb_tree_base(
+0045121c	+     const std::allocator<std::pair<EOpinion const, float> >&);
+0045121c	- void** __fastcall ListNode_AllocateNode_Variant_M(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+0045121c	-     (void)unusedRegisterArgument;
+0045121c	-     (void)unusedStackArgument;
+0045121c	-     *(unsigned long*)outNode &= 0;
+0045121c	-     *outNode = std::malloc(0x18);
+0045121c	-     return outNode;
+00451269	- #pragma optimize("s",on)
+00451269	- #include <cstdlib>
+00451269	+ // std::_Rb_tree_base of map<EObjectAugmentationType, float>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+00451269	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
+00451269	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451269, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+00451269	+ // Type: called by the tree constructor 0x00451A5B of map<EObjectAugmentationType, float>; see 0x00453536. The node is 0x10 bytes plus the value.
+00451269	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00451269	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00451269	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00451269	+ #pragma optimize("s", on)
+00451269	+ template std::_Rb_tree_base<std::pair<EObjectAugmentationType const, float>, std::allocator<std::pair<EObjectAugmentationType const, float> > >::_Rb_tree_base(
+00451269	+     const std::allocator<std::pair<EObjectAugmentationType const, float> >&);
+00451269	- void** __fastcall ListNode_AllocateNode_Variant_N(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+00451269	-     (void)unusedRegisterArgument;
+00451269	-     (void)unusedStackArgument;
+00451269	-     *(unsigned long*)outNode &= 0;
+00451269	-     *outNode = std::malloc(0x18);
+00451269	-     return outNode;
+00451303	- // Leaf: ?Construct_00451303@@YIPAPAXPAPAXPAX1@Z
+00451303	- // Name: Construct_00451303 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00451303	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00451303	- //   <stem>_<address>; the stem (Construct) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_Rb_tree_base::_Rb_tree_base; later evidence replaces it.
+00451303	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?CList_AllocateNode@@YIPAPAXPAPAXPAX1@Z was a shared catalog label, also
+00451303	- //   defined at 0x00CD283C. Callers resolve through the alias table: they keep their spelling (?CList_AllocateNode@@YGXK@Z), which only this address
+00451303	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00451303	- //   The body is an instance of _Rb_tree_base<T>::_Rb_tree_base (masked bytes equal to its named rows); T not determinable.
+00451303	- #pragma optimize("s",on)
+00451303	- #include <cstdlib>
+00451303	+ // std::_Rb_tree_base of set<EWeaponClass>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x14-byte header node
+00451303	+ // Leaf: ??0?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@@Z
+00451303	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451303, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 14h ; call malloc`).
+00451303	+ // Type: called by the tree constructor 0x00451ADD of set<EWeaponClass>; see 0x00453572. The node is 0x10 bytes plus the value.
+00451303	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+00451303	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+00451303	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+00451303	+ #pragma optimize("s", on)
+00451303	+ template std::_Rb_tree_base<EWeaponClass, std::allocator<EWeaponClass > >::_Rb_tree_base(
+00451303	+     const std::allocator<EWeaponClass >&);
+00451303	- void** __fastcall Construct_00451303(
+00451303	-     void** outNode,
+00451303	-     void* unusedRegisterArgument,
+00451303	-     void* unusedStackArgument)
+00451303	-     (void)unusedRegisterArgument;
+00451303	-     (void)unusedStackArgument;
+00451303	-     *(unsigned long*)outNode &= 0;
+00451303	-     *outNode = std::malloc(0x14);
+00451303	-     return outNode;
+0045170f	- #pragma optimize("s",on)
+0045170f	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+0045170f	- void __stdcall ListNode_AllocateNode(unsigned long variant);
+0045170f	- struct ListNodeOwner_0045170f { ListNodeEntry* node; unsigned long count; ListNodeOwner_0045170f* ListNode_Init(unsigned long unused, unsigned long variant); };
+0045170f	- ListNodeOwner_0045170f* ListNodeOwner_0045170f::ListNode_Init(unsigned long, unsigned long variant) { ListNode_AllocateNode(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+0045170f	+ // std::_Rb_tree of map<long, CCharString>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+0045170f	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+0045170f	+ // Leaf: ??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z
+0045170f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045170F, 42 bytes, thiscall, `ret 8`, /Os.
+0045170f	+ // Type: called by map<long, CCharString>::map() 0x00454AD1; see there.
+0045170f	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+0045170f	+ // Callee: the base constructor 0x00450E6E.
+0045170f	+ // Model: the landed 0x00451A9C form.
+0045170f	+ #pragma optimize("s", on)
+0045170f	+ template std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString> >, std::less<long>, std::allocator<std::pair<long const, CCharString> > >::_Rb_tree(
+0045170f	+     const std::less<long>&, const std::allocator<std::pair<long const, CCharString> >&);
+004517bb	- #pragma optimize("s",on)
+004517bb	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+004517bb	- void __stdcall ListNode_AllocateNode_Variant_D(unsigned long variant);
+004517bb	- struct ListNodeOwner_004517bb { ListNodeEntry* node; unsigned long count; ListNodeOwner_004517bb* ListNode_Init_D(unsigned long unused, unsigned long variant); };
+004517bb	- ListNodeOwner_004517bb* ListNodeOwner_004517bb::ListNode_Init_D(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_D(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+004517bb	+ // std::_Rb_tree of map<CCharString, EGameAction>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+004517bb	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+004517bb	+ // Leaf: ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z
+004517bb	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004517BB, 42 bytes, thiscall, `ret 8`, /Os.
+004517bb	+ // Type: called by map<CCharString, EGameAction>::map() 0x00454AEF; see there.
+004517bb	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+004517bb	+ // Callee: the base constructor 0x00450F2C.
+004517bb	+ // Model: the landed 0x00451A9C form.
+004517bb	+ #pragma optimize("s", on)
+004517bb	+ template std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction> > >::_Rb_tree(
+004517bb	+     const std::less<CCharString>&, const std::allocator<std::pair<CCharString const, EGameAction> >&);
+004517e5	- #pragma optimize("s",on)
+004517e5	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+004517e5	- void __stdcall ListNode_AllocateNode_Variant_E(unsigned long variant);
+004517e5	- struct ListNodeOwner_004517e5 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004517e5* ListNode_Init_E(unsigned long unused, unsigned long variant); };
+004517e5	- ListNodeOwner_004517e5* ListNodeOwner_004517e5::ListNode_Init_E(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_E(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+004517e5	+ // std::_Rb_tree of map<EWorldMapNameGraphic, unsigned long>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+004517e5	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+004517e5	+ // Leaf: ??0?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@ABU?$less@W4EWorldMapNameGraphic@@@1@ABV?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@1@@Z
+004517e5	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004517E5, 42 bytes, thiscall, `ret 8`, /Os.
+004517e5	+ // Type: called by map<EWorldMapNameGraphic, unsigned long>::map() 0x00453309; see there.
+004517e5	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+004517e5	+ // Callee: the base constructor 0x00450F79.
+004517e5	+ // Model: the landed 0x00451A9C form.
+004517e5	+ #pragma optimize("s", on)
+004517e5	+ template std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::_Rb_tree(
+004517e5	+     const std::less<EWorldMapNameGraphic>&, const std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> >&);
+00451835	- #pragma optimize("s",on)
+00451835	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+00451835	- void __stdcall ListNode_AllocateNode_Variant_F(unsigned long variant);
+00451835	- struct ListNodeOwner_00451835 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451835* ListNode_Init_F(unsigned long unused, unsigned long variant); };
+00451835	- ListNodeOwner_00451835* ListNodeOwner_00451835::ListNode_Init_F(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_F(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+00451835	+ // std::_Rb_tree of map<long, CBlendedParticleEffectSet>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+00451835	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+00451835	+ // Leaf: ??0?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@1@@Z
+00451835	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451835, 42 bytes, thiscall, `ret 8`, /Os.
+00451835	+ // Type: called by map<long, CBlendedParticleEffectSet>::map() 0x0045336D; see there.
+00451835	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+00451835	+ // Callee: the base constructor 0x00450FD5.
+00451835	+ // Model: the landed 0x00451A9C form.
+00451835	+ #pragma optimize("s", on)
+00451835	+ template std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::_Rb_tree(
+00451835	+     const std::less<long>&, const std::allocator<std::pair<long const, CBlendedParticleEffectSet> >&);
+00451876	- #pragma optimize("s",on)
+00451876	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+00451876	- void __stdcall ListNode_AllocateNode_Variant_G(unsigned long variant);
+00451876	- struct ListNodeOwner_00451876 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451876* ListNode_Init_G(unsigned long unused, unsigned long variant); };
+00451876	- ListNodeOwner_00451876* ListNodeOwner_00451876::ListNode_Init_G(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_G(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+00451876	+ // std::_Rb_tree of map<ECombatCreatureType, long>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+00451876	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+00451876	+ // Leaf: ??0?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@ABU?$less@W4ECombatCreatureType@@@1@ABV?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@1@@Z
+00451876	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451876, 42 bytes, thiscall, `ret 8`, /Os.
+00451876	+ // Type: called by map<ECombatCreatureType, long>::map() 0x0045338B; see there.
+00451876	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+00451876	+ // Callee: the base constructor 0x00451022.
+00451876	+ // Model: the landed 0x00451A9C form.
+00451876	+ #pragma optimize("s", on)
+00451876	+ template std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType>, std::allocator<std::pair<ECombatCreatureType const, long> > >::_Rb_tree(
+00451876	+     const std::less<ECombatCreatureType>&, const std::allocator<std::pair<ECombatCreatureType const, long> >&);
+00451916	- #pragma optimize("s",on)
+00451916	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+00451916	- void __stdcall ListNode_AllocateNode_Variant_I(unsigned long variant);
+00451916	- struct ListNodeOwner_00451916 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451916* ListNode_Init_I(unsigned long unused, unsigned long variant); };
+00451916	- ListNodeOwner_00451916* ListNodeOwner_00451916::ListNode_Init_I(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_I(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+00451916	+ // std::_Rb_tree of map<ETargetingType, float>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+00451916	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+00451916	+ // Leaf: ??0?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QAE@ABU?$less@W4ETargetingType@@@1@ABV?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@1@@Z
+00451916	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451916, 42 bytes, thiscall, `ret 8`, /Os.
+00451916	+ // Type: called by map<ETargetingType, float>::map() 0x00453429; see there.
+00451916	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+00451916	+ // Callee: the base constructor 0x004510E8.
+00451916	+ // Model: the landed 0x00451A9C form.
+00451916	+ #pragma optimize("s", on)
+00451916	+ template std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float> >, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float> > >::_Rb_tree(
+00451916	+     const std::less<ETargetingType>&, const std::allocator<std::pair<ETargetingType const, float> >&);
+004519d9	- #pragma optimize("s",on)
+004519d9	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+004519d9	- void __stdcall ListNode_AllocateNode_Variant_L(unsigned long variant);
+004519d9	- struct ListNodeOwner_004519d9 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004519d9* ListNode_Init_L(unsigned long unused, unsigned long variant); };
+004519d9	- ListNodeOwner_004519d9* ListNodeOwner_004519d9::ListNode_Init_L(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_L(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+004519d9	+ // std::_Rb_tree of map<EOpinionAttitudeType, bool>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+004519d9	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+004519d9	+ // Leaf: ??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionAttitudeType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@1@@Z
+004519d9	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004519D9, 42 bytes, thiscall, `ret 8`, /Os.
+004519d9	+ // Type: called by map<EOpinionAttitudeType, bool>::map() 0x004534A6; see there.
+004519d9	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+004519d9	+ // Callee: the base constructor 0x004511CF.
+004519d9	+ // Model: the landed 0x00451A9C form.
+004519d9	+ #pragma optimize("s", on)
+004519d9	+ template std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::_Rb_tree(
+004519d9	+     const std::less<EOpinionAttitudeType>&, const std::allocator<std::pair<EOpinionAttitudeType const, bool> >&);
+00451a03	+ // std::_Rb_tree<EOpinionAttitudeType, std::pair<const EOpinionAttitudeType, bool>, ...>::~_Rb_tree() -- clear the tree, then free its header node
+00451a03	+ // Leaf: ??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ
+00451a03	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00451A03. Callees: the tree's clear() 0x004511A6, free (import thunk) 0x00BFEA14.
+00451a03	+ // Name: the tree of COpinionPersonalityDef::AttitudeEnabled, std::map<EOpinionAttitudeType, bool> (Ego_r.pdb member record): ~COpinionPersonalityDef 0x00456FD8 calls this function at
+00451a03	+ //   0x00456FF1 for its member at +0x44, and it is
+00451a03	+ //   the only typed caller. The clear() that it calls is landed under the name of the same tree.
+00451a03	- enum EOpinionAttitudeType { EOpinionAttitudeType_Force32 = 0x7fffffff };
+00451a03	- #pragma optimize("s",on)
+00451a03	- // Leaf: ?dtor_00451a03@@YIXPAUCActiveFile@@@Z
+00451a03	- // Name: dtor_00451a03 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00451a03	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00451a03	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
+00451a03	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z was a shared catalog label, also
+00451a03	- //   defined at 0x004405D0, 0x00440CB0, 0x00440D40, 0x00450DAB, 0x00451763, 0x004517A4 and 37 more. Callers resolve through the alias table: they keep their spelling (?member_dtor@@YIXPAX@Z), which only this address
+00451a03	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00451a03	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+00451a03	- //   Neighbour (not a witness, B batch 3 / Q2): 00451a85 agree_std _Rb_tree<enum EObjectAugmentationType, struct std::pair<enum EObjec.
+00451a03	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): Dinkumware map proposal (never retail STLport) and no binder proves an STLport spelling: cheaper edit. Evidence seen: map 7eef ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@ | pdb-set proposal ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@ | map d1bd ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@.
+00451a03	+ #pragma optimize("s", on)
+00451a03	+ typedef std::pair<const EOpinionAttitudeType, bool> TValue;
+00451a03	+ template std::_Rb_tree<EOpinionAttitudeType, TValue, std::_Select1st<TValue>, std::less<EOpinionAttitudeType>, std::allocator<TValue> >::~_Rb_tree();
+00451a03	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+00451a03	- struct CActiveFile {
+00451a03	-     void* field0;
+00451a03	- void __fastcall dtor_00451a03(CActiveFile* self)
+00451a03	-     ((std::_Rb_tree<EOpinionAttitudeType,std::pair<EOpinionAttitudeType const,bool>,std::_Select1st<std::pair<EOpinionAttitudeType const,bool> >,std::less<EOpinionAttitudeType>,std::allocator<std::pair<EOpinionAttitudeType const,bool> > >*)self)->clear();
+00451a03	-     void* p = self->field0;
+00451a03	-     if (p) {
+00451a03	-         free(p);
+00451a1a	- #pragma optimize("s",on)
+00451a1a	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+00451a1a	- void __stdcall ListNode_AllocateNode_Variant_M(unsigned long variant);
+00451a1a	- struct ListNodeOwner_00451a1a { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451a1a* ListNode_Init_M(unsigned long unused, unsigned long variant); };
+00451a1a	- ListNodeOwner_00451a1a* ListNodeOwner_00451a1a::ListNode_Init_M(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_M(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+00451a1a	+ // std::_Rb_tree of map<EOpinion, float>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+00451a1a	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+00451a1a	+ // Leaf: ??0?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinion@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
+00451a1a	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451A1A, 42 bytes, thiscall, `ret 8`, /Os.
+00451a1a	+ // Type: called by map<EOpinion, float>::map() 0x004534C4; see there.
+00451a1a	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+00451a1a	+ // Callee: the base constructor 0x0045121C.
+00451a1a	+ // Model: the landed 0x00451A9C form.
+00451a1a	+ #pragma optimize("s", on)
+00451a1a	+ template std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::_Rb_tree(
+00451a1a	+     const std::less<EOpinion>&, const std::allocator<std::pair<EOpinion const, float> >&);
+00451a5b	- #pragma optimize("s",on)
+00451a5b	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+00451a5b	- void __stdcall ListNode_AllocateNode_Variant_N(unsigned long variant);
+00451a5b	- struct ListNodeOwner_00451a5b { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451a5b* ListNode_Init_N(unsigned long unused, unsigned long variant); };
+00451a5b	- ListNodeOwner_00451a5b* ListNodeOwner_00451a5b::ListNode_Init_N(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_N(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+00451a5b	+ // std::_Rb_tree of map<EObjectAugmentationType, float>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+00451a5b	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+00451a5b	+ // Leaf: ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
+00451a5b	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451A5B, 42 bytes, thiscall, `ret 8`, /Os.
+00451a5b	+ // Type: called by map<EObjectAugmentationType, float>::map() 0x00453536; see there.
+00451a5b	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+00451a5b	+ // Callee: the base constructor 0x00451269.
+00451a5b	+ // Model: the landed 0x00451A9C form.
+00451a5b	+ #pragma optimize("s", on)
+00451a5b	+ template std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, float>, std::_Select1st<std::pair<EObjectAugmentationType const, float> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, float> > >::_Rb_tree(
+00451a5b	+     const std::less<EObjectAugmentationType>&, const std::allocator<std::pair<EObjectAugmentationType const, float> >&);
+00451add	- #pragma optimize("s",on)
+00451add	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+00451add	- void __stdcall CList_AllocateNode(unsigned long variant);
+00451add	- struct ListNodeOwner_00451add { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451add* CList_Initialize(unsigned long unused, unsigned long variant); };
+00451add	- ListNodeOwner_00451add* ListNodeOwner_00451add::CList_Initialize(unsigned long, unsigned long variant) { CList_AllocateNode(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+00451add	+ // std::_Rb_tree of set<EWeaponClass>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+00451add	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+00451add	+ // Leaf: ??0?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABU?$less@W4EWeaponClass@@@1@ABV?$allocator@W4EWeaponClass@@@1@@Z
+00451add	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00451ADD, 42 bytes, thiscall, `ret 8`, /Os.
+00451add	+ // Type: called by set<EWeaponClass>::set() 0x00453572; see there.
+00451add	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+00451add	+ // Callee: the base constructor 0x00451303.
+00451add	+ // Model: the landed 0x00451A9C form.
+00451add	+ #pragma optimize("s", on)
+00451add	+ template std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>, std::allocator<EWeaponClass > >::_Rb_tree(
+00451add	+     const std::less<EWeaponClass>&, const std::allocator<EWeaponClass >&);
+00453309	- // std::map<T_00453309>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004517E5); kept as the landed by-value method shape returning this
+00453309	- // Leaf: ?map@map_T_00453309@std@@
+00453309	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00453309.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004517E5 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00453309	- #pragma optimize("s",on)
+00453309	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00453309	- // __fastcall CTexture* (CDisplayManager*)
+00453309	- //
+00453309	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00453309	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00453309	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00453309	- // callee-saved register (esi) across the call, and returns `this` cast to
+00453309	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00453309	- // are distinct source objects that happen to share the reused slot.
+00453309	+ // std::map<EWorldMapNameGraphic, unsigned long>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+00453309	+ // Leaf: ??0?$map@W4EWorldMapNameGraphic@@KU?$less@W4EWorldMapNameGraphic@@@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ
+00453309	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00453309, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00453309	+ // Type: Member: NUISystem::CUILocaleGraphicsDef::WorldMapRegionName +0x3C; caller 0x0045A0EE. The member has this type in Ego_r.pdb.
+00453309	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00453309	+ // Callee: the tree constructor 0x004517E5.
+00453309	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00453309	+ #pragma optimize("s", on)
+00453309	+ template std::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::map();
+00453309	- struct map_T_00453309 {
+00453309	-     void _Rb_tree_004517e5(char* a, char* b);
+00453309	-     map_T_00453309* map();
+00453309	- std::map_T_00453309* std::map_T_00453309::map()
+00453309	-     char* p;
+00453309	-     char* q;
+00453309	-     { char a; p = &a; }
+00453309	-     { char b; q = &b; }
+00453309	-     _Rb_tree_004517e5(p, q);
+00453309	-     return (map_T_00453309*)this;
+0045336d	- // std::map<T_0045336d>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451835); kept as the landed by-value method shape returning this
+0045336d	- // Leaf: ?map@map_T_0045336d@std@@
+0045336d	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_0045336d.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451835 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+0045336d	- #pragma optimize("s",on)
+0045336d	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+0045336d	- // __fastcall CTexture* (CDisplayManager*)
+0045336d	- //
+0045336d	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+0045336d	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+0045336d	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+0045336d	- // callee-saved register (esi) across the call, and returns `this` cast to
+0045336d	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+0045336d	- // are distinct source objects that happen to share the reused slot.
+0045336d	+ // std::map<long, CBlendedParticleEffectSet>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+0045336d	+ // Leaf: ??0?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QAE@XZ
+0045336d	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045336D, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+0045336d	+ // Type: Member: CMaterialDef::BlendedSwordHitEffects +0x8C; caller 0x00455CD1. The member has this type in Ego_r.pdb.
+0045336d	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+0045336d	+ // Callee: the tree constructor 0x00451835.
+0045336d	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+0045336d	+ #pragma optimize("s", on)
+0045336d	+ template std::map<long, CBlendedParticleEffectSet, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::map();
+0045336d	- struct map_T_0045336d {
+0045336d	-     void _Rb_tree_00451835(char* a, char* b);
+0045336d	-     map_T_0045336d* map();
+0045336d	- std::map_T_0045336d* std::map_T_0045336d::map()
+0045336d	-     char* p;
+0045336d	-     char* q;
+0045336d	-     { char a; p = &a; }
+0045336d	-     { char b; q = &b; }
+0045336d	-     _Rb_tree_00451835(p, q);
+0045336d	-     return (map_T_0045336d*)this;
+0045338b	- // std::map<T_0045338b>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451876); kept as the landed by-value method shape returning this
+0045338b	- // Leaf: ?map@map_T_0045338b@std@@
+0045338b	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_0045338b.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451876 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+0045338b	- #pragma optimize("s",on)
+0045338b	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+0045338b	- // __fastcall CTexture* (CDisplayManager*)
+0045338b	- //
+0045338b	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+0045338b	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+0045338b	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+0045338b	- // callee-saved register (esi) across the call, and returns `this` cast to
+0045338b	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+0045338b	- // are distinct source objects that happen to share the reused slot.
+0045338b	+ // std::map<ECombatCreatureType, long>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+0045338b	+ // Leaf: ??0?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@XZ
+0045338b	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045338B, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+0045338b	+ // Type: Member: CCombatTypeDef::AttackPatterns +0x84; caller 0x00455DA3. The member has this type in Ego_r.pdb.
+0045338b	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+0045338b	+ // Callee: the tree constructor 0x00451876.
+0045338b	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+0045338b	+ #pragma optimize("s", on)
+0045338b	+ template std::map<ECombatCreatureType, long, std::less<ECombatCreatureType>, std::allocator<std::pair<ECombatCreatureType const, long> > >::map();
+0045338b	- struct map_T_0045338b {
+0045338b	-     void _Rb_tree_00451876(char* a, char* b);
+0045338b	-     map_T_0045338b* map();
+0045338b	- std::map_T_0045338b* std::map_T_0045338b::map()
+0045338b	-     char* p;
+0045338b	-     char* q;
+0045338b	-     { char a; p = &a; }
+0045338b	-     { char b; q = &b; }
+0045338b	-     _Rb_tree_00451876(p, q);
+0045338b	-     return (map_T_0045338b*)this;
+00453429	- // std::map<T_00453429>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451916); kept as the landed by-value method shape returning this
+00453429	- // Leaf: ?map@map_T_00453429@std@@
+00453429	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00453429.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451916 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00453429	- #pragma optimize("s",on)
+00453429	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00453429	- // __fastcall CTexture* (CDisplayManager*)
+00453429	- //
+00453429	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00453429	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00453429	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00453429	- // callee-saved register (esi) across the call, and returns `this` cast to
+00453429	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00453429	- // are distinct source objects that happen to share the reused slot.
+00453429	+ // std::map<ETargetingType, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+00453429	+ // Leaf: ??0?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QAE@XZ
+00453429	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00453429, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00453429	+ // Type: Member: CTargetingDef::TargetingRanges +0x74; caller 0x004538CB. The member has this type in Ego_r.pdb.
+00453429	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00453429	+ // Callee: the tree constructor 0x00451916.
+00453429	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00453429	+ #pragma optimize("s", on)
+00453429	+ template std::map<ETargetingType, float, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float> > >::map();
+00453429	- struct map_T_00453429 {
+00453429	-     void _Rb_tree_00451916(char* a, char* b);
+00453429	-     map_T_00453429* map();
+00453429	- std::map_T_00453429* std::map_T_00453429::map()
+00453429	-     char* p;
+00453429	-     char* q;
+00453429	-     { char a; p = &a; }
+00453429	-     { char b; q = &b; }
+00453429	-     _Rb_tree_00451916(p, q);
+00453429	-     return (map_T_00453429*)this;
+004534a6	- // std::map<T_004534a6>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004519D9); kept as the landed by-value method shape returning this
+004534a6	- // Leaf: ?map@map_T_004534a6@std@@
+004534a6	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_004534a6.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004519D9 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+004534a6	- #pragma optimize("s",on)
+004534a6	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+004534a6	- // __fastcall CTexture* (CDisplayManager*)
+004534a6	- //
+004534a6	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+004534a6	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+004534a6	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+004534a6	- // callee-saved register (esi) across the call, and returns `this` cast to
+004534a6	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+004534a6	- // are distinct source objects that happen to share the reused slot.
+004534a6	+ // std::map<EOpinionAttitudeType, bool>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+004534a6	+ // Leaf: ??0?$map@W4EOpinionAttitudeType@@_NU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ
+004534a6	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004534A6, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+004534a6	+ // Type: Member: COpinionPersonalityDef::AttitudeEnabled +0x44; caller 0x00456F71. The member has this type in Ego_r.pdb.
+004534a6	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+004534a6	+ // Callee: the tree constructor 0x004519D9.
+004534a6	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+004534a6	+ #pragma optimize("s", on)
+004534a6	+ template std::map<EOpinionAttitudeType, bool, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::map();
+004534a6	- struct map_T_004534a6 {
+004534a6	-     void _Rb_tree_004519d9(char* a, char* b);
+004534a6	-     map_T_004534a6* map();
+004534a6	- std::map_T_004534a6* std::map_T_004534a6::map()
+004534a6	-     char* p;
+004534a6	-     char* q;
+004534a6	-     { char a; p = &a; }
+004534a6	-     { char b; q = &b; }
+004534a6	-     _Rb_tree_004519d9(p, q);
+004534a6	-     return (map_T_004534a6*)this;
+004534c4	- // std::map<T_004534c4>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451A1A); kept as the landed by-value method shape returning this
+004534c4	- // Leaf: ?map@map_T_004534c4@std@@
+004534c4	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_004534c4.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451A1A (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+004534c4	- #pragma optimize("s",on)
+004534c4	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+004534c4	- // __fastcall CTexture* (CDisplayManager*)
+004534c4	- //
+004534c4	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+004534c4	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+004534c4	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+004534c4	- // callee-saved register (esi) across the call, and returns `this` cast to
+004534c4	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+004534c4	- // are distinct source objects that happen to share the reused slot.
+004534c4	+ // std::map<EOpinion, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+004534c4	+ // Leaf: ??0?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
+004534c4	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004534C4, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+004534c4	+ // Type: Member: COpinionSourceDef::ProducedOpinion +0x3C; caller 0x00456FFE. The member has this type in Ego_r.pdb.
+004534c4	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+004534c4	+ // Callee: the tree constructor 0x00451A1A.
+004534c4	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+004534c4	+ #pragma optimize("s", on)
+004534c4	+ template std::map<EOpinion, float, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::map();
+004534c4	- struct map_T_004534c4 {
+004534c4	-     void _Rb_tree_00451a1a(char* a, char* b);
+004534c4	-     map_T_004534c4* map();
+004534c4	- std::map_T_004534c4* std::map_T_004534c4::map()
+004534c4	-     char* p;
+004534c4	-     char* q;
+004534c4	-     { char a; p = &a; }
+004534c4	-     { char b; q = &b; }
+004534c4	-     _Rb_tree_00451a1a(p, q);
+004534c4	-     return (map_T_004534c4*)this;
+00453536	- // std::map<T_00453536>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451A5B); kept as the landed by-value method shape returning this
+00453536	- // Leaf: ?map@map_T_00453536@std@@
+00453536	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00453536.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451A5B (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00453536	- #pragma optimize("s",on)
+00453536	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00453536	- // __fastcall CTexture* (CDisplayManager*)
+00453536	- //
+00453536	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00453536	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00453536	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00453536	- // callee-saved register (esi) across the call, and returns `this` cast to
+00453536	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00453536	- // are distinct source objects that happen to share the reused slot.
+00453536	+ // std::map<EObjectAugmentationType, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+00453536	+ // Leaf: ??0?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@XZ
+00453536	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00453536, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00453536	+ // Type: Member: CArmourDef::AugmentationResponse +0x3C; caller 0x00458573. The member has this type in Ego_r.pdb.
+00453536	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00453536	+ // Callee: the tree constructor 0x00451A5B.
+00453536	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00453536	+ #pragma optimize("s", on)
+00453536	+ template std::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, float> > >::map();
+00453536	- struct map_T_00453536 {
+00453536	-     void _Rb_tree_00451a5b(char* a, char* b);
+00453536	-     map_T_00453536* map();
+00453536	- std::map_T_00453536* std::map_T_00453536::map()
+00453536	-     char* p;
+00453536	-     char* q;
+00453536	-     { char a; p = &a; }
+00453536	-     { char b; q = &b; }
+00453536	-     _Rb_tree_00451a5b(p, q);
+00453536	-     return (map_T_00453536*)this;
+00453572	- // std::map<T_00453572>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451ADD); kept as the landed by-value method shape returning this
+00453572	- // Leaf: ?map@map_T_00453572@std@@
+00453572	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00453572.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451ADD (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00453572	- #pragma optimize("s",on)
+00453572	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00453572	- // __fastcall CTexture* (CDisplayManager*)
+00453572	- //
+00453572	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00453572	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00453572	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00453572	- // callee-saved register (esi) across the call, and returns `this` cast to
+00453572	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00453572	- // are distinct source objects that happen to share the reused slot.
+00453572	+ // std::set<EWeaponClass>::set() -- STLport 4.6 set default constructor: the tree constructor with empty less / allocator temporaries
+00453572	+ // Leaf: ??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+00453572	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00453572, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00453572	+ // Type: Member: CCombatAbilityBlockingData::ValidBlockWeaponTypes +0x20; caller 0x00453DE0. The member has this type in Ego_r.pdb.
+00453572	+ // Name: STLport 4.6 _set.h `set() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00453572	+ // Callee: the tree constructor 0x00451ADD.
+00453572	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00453572	+ #pragma optimize("s", on)
+00453572	+ template std::set<EWeaponClass, std::less<EWeaponClass>, std::allocator<EWeaponClass > >::set();
+00453572	- struct map_T_00453572 {
+00453572	-     void _Rb_tree_00451add(char* a, char* b);
+00453572	-     map_T_00453572* map();
+00453572	- std::map_T_00453572* std::map_T_00453572::map()
+00453572	-     char* p;
+00453572	-     char* q;
+00453572	-     { char a; p = &a; }
+00453572	-     { char b; q = &b; }
+00453572	-     _Rb_tree_00451add(p, q);
+00453572	-     return (map_T_00453572*)this;
+004538cb	- // CTargetingDef::CTargetingDef() -- base CSubDefClassBase(), this vtable, then the embedded CMember_00453429 member at +0x74
+004538cb	+ // Leaf: ??0CTargetingDef@@QAE@XZ
+004538cb	+ // CTargetingDef::CTargetingDef() -- base CSubDefClassBase(), this vtable, then the map TargetingRanges at +0x74
+004538cb	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; lea ecx,[esi+0x74] ; mov dword ptr [esi],offset CTargetingDef::`vftable' ; call CMember_00453429::CMember_00453429 ; mov eax,esi ; pop esi ; ret
+004538cb	+ // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; lea ecx,[esi+0x74] ; mov dword ptr [esi],offset CTargetingDef::`vftable' ; call std::map<ETargetingType, float>::map ; mov eax,esi ; pop esi ; ret
+004538cb	- // through rtti-vtables.tsv), then the member object at +0x74 is constructed out of line
+004538cb	- // @ 0x00453429. Base and member class names come from unique manifest labels, else from the
+004538cb	- // callee address. One of 16 bodies of this shape.
+004538cb	+ // through rtti-vtables.tsv), then the map TargetingRanges at +0x74 (its type in Ego_r.pdb: std::map<ETargetingType, float>) is
+004538cb	+ // constructed out of line @ 0x00453429. One of 16 bodies of this shape.
+004538cb	- struct CMember_00453429 {
+004538cb	-     CMember_00453429();                              // 0x00453429
+004538cb	+ typedef std::map<ETargetingType, float > CTargetingRangeMap;
+004538cb	+ template <> std::map<ETargetingType, float >::map();   // 0x00453429
+004538cb	-     CMember_00453429 m_member;                       // +0x74
+004538cb	+     CTargetingRangeMap TargetingRanges;                      // +0x74
+004538cb	-     , m_member()
+004538cb	+     , TargetingRanges()
+00454ad1	- // std::map<T_00454ad1>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x0045170F); kept as the landed by-value method shape returning this
+00454ad1	- // Leaf: ?map@map_T_00454ad1@std@@
+00454ad1	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00454ad1.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x0045170F (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00454ad1	- #pragma optimize("s",on)
+00454ad1	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00454ad1	- // __fastcall CTexture* (CDisplayManager*)
+00454ad1	- //
+00454ad1	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00454ad1	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00454ad1	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00454ad1	- // callee-saved register (esi) across the call, and returns `this` cast to
+00454ad1	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00454ad1	- // are distinct source objects that happen to share the reused slot.
+00454ad1	+ // std::map<long, CCharString>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+00454ad1	+ // Leaf: ??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@XZ
+00454ad1	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00454AD1, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00454ad1	+ // Type: Member: CGlobalDef::ConversationCameras +0xF4; caller 0x00458994. The member has this type in Ego_r.pdb.
+00454ad1	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00454ad1	+ // Callee: the tree constructor 0x0045170F.
+00454ad1	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00454ad1	+ #pragma optimize("s", on)
+00454ad1	+ template std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString> > >::map();
+00454ad1	- struct map_T_00454ad1 {
+00454ad1	-     void _Rb_tree_0045170f(char* a, char* b);
+00454ad1	-     map_T_00454ad1* map();
+00454ad1	- std::map_T_00454ad1* std::map_T_00454ad1::map()
+00454ad1	-     char* p;
+00454ad1	-     char* q;
+00454ad1	-     { char a; p = &a; }
+00454ad1	-     { char b; q = &b; }
+00454ad1	-     _Rb_tree_0045170f(p, q);
+00454ad1	-     return (map_T_00454ad1*)this;
+00454aef	- // std::map<T_00454aef>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004517BB); kept as the landed by-value method shape returning this
+00454aef	- // Leaf: ?map@map_T_00454aef@std@@
+00454aef	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00454aef.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004517BB (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+00454aef	- #pragma optimize("s",on)
+00454aef	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+00454aef	- // __fastcall CTexture* (CDisplayManager*)
+00454aef	- //
+00454aef	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+00454aef	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+00454aef	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+00454aef	- // callee-saved register (esi) across the call, and returns `this` cast to
+00454aef	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+00454aef	- // are distinct source objects that happen to share the reused slot.
+00454aef	+ // std::map<CCharString, EGameAction>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+00454aef	+ // Leaf: ??0?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@QAE@XZ
+00454aef	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00454AEF, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+00454aef	+ // Type: Member: CPlayerGuiDef::GameActionValues +0x940; caller 0x00459BB6. The member has this type in Ego_r.pdb.
+00454aef	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+00454aef	+ // Callee: the tree constructor 0x004517BB.
+00454aef	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+00454aef	+ #pragma optimize("s", on)
+00454aef	+ template std::map<CCharString, EGameAction, std::less<CCharString>, std::allocator<std::pair<CCharString const, EGameAction> > >::map();
+00454aef	- struct map_T_00454aef {
+00454aef	-     void _Rb_tree_004517bb(char* a, char* b);
+00454aef	-     map_T_00454aef* map();
+00454aef	- std::map_T_00454aef* std::map_T_00454aef::map()
+00454aef	-     char* p;
+00454aef	-     char* q;
+00454aef	-     { char a; p = &a; }
+00454aef	-     { char b; q = &b; }
+00454aef	-     _Rb_tree_004517bb(p, q);
+00454aef	-     return (map_T_00454aef*)this;
+00455cd1	+ // Leaf: ??0CMaterialDef@@QAE@XZ
+00455cd1	- struct CBlendedEffectsMap {                            // std::map<long, CBlendedParticleEffectSet>: header, count, comparator
+00455cd1	-     unsigned char _body[0x0c];
+00455cd1	-     CBlendedEffectsMap();                              // 0x0045336D
+00455cd1	+ typedef std::map<long, CBlendedParticleEffectSet > CBlendedEffectsMap;
+00455cd1	+ template <> std::map<long, CBlendedParticleEffectSet >::map();   // 0x0045336D
+00456f71	- // @ 0x00430370, the AttitudeEnabled map constructor @ 0x004534A6 (manifest "CDisplayManager::CopyBackBufferToTexture",
+00456f71	- // propagated), operator new[] @ 0x00BFEB22 (0xB4 bytes), `vector constructor iterator' @ 0x004038C0 with
+00456f71	+ // @ 0x00430370, the AttitudeEnabled map constructor std::map<EOpinionAttitudeType, bool>::map @ 0x004534A6,
+00456f71	+ // operator new[] @ 0x00BFEB22 (0xB4 bytes), `vector constructor iterator' @ 0x004038C0 with
+00456f71	- // Leaf: ??0COpinionPersonalityDef
+00456f71	+ // Leaf: ??0COpinionPersonalityDef@@QAE@XZ
+00456f71	+ // Fidelity: scaffolding, not retail. VC7.1 writes the vector constructor iterator with the setting of the first function that uses it; this one, before the
+00456f71	+ // pragma, makes it the 48 bytes of the home 0x004038C0. Never called.
+00456f71	+ namespace {
+00456f71	+ struct CPersonalityTraitsArray { COpinionPersonalityTraits Traits[2]; CPersonalityTraitsArray(); };
+00456f71	+ CPersonalityTraitsArray::CPersonalityTraitsArray()
+00456f71	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00456f71	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00456f71	- //   operator= 0x00431ED0).
+00456f71	- class COpinionPersonalityTraits {                  // 0x24 bytes
+00456f71	-     unsigned long _body[9];
+00456f71	-     COpinionPersonalityTraits();                   // 0x0044C26D
+00456f71	- class CAttitudeEnabledMap {                        // map<EOpinionAttitudeType, bool>, 12 bytes in retail
+00456f71	-     void*         m_pHeader;                       // word-aligned: the map starts at +0x44
+00456f71	-     unsigned long m_reserved[2];
+00456f71	-     CAttitudeEnabledMap();                         // 0x004534A6
+00456f71	- class COpinionPersonalityDef : public CParentDefClassBase {   // vtable 0x01233F8C
+00456f71	-     COpinionPersonalityTraits* PersonalityTraits;                // +0x3C (PDB +0x40)
+00456f71	-     bool                       AttitudeEnabledDefaultForNotNone; // +0x40 (PDB +0x44)
+00456f71	-     CAttitudeEnabledMap        AttitudeEnabled;                  // +0x44 (PDB +0x48)
+00456f71	-     float                      ToleranceToBeingHit;              // +0x50 (PDB +0x58)
+00456f71	-     COpinionPersonalityDef();
+00456f71	+ template <> std::map<EOpinionAttitudeType, bool>::map();   // 0x004534A6
+00456fbc	- #pragma optimize("s",on)
+00456fbc	- class COpinionPersonalityDef { public: int f0; };
+00456fbc	- extern void __fastcall COpinionPersonalityDef_dtor(COpinionPersonalityDef* def);
+00456fbc	+ // COpinionPersonalityDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233F8C: run the destructor 0x00456FD8, then free the object when flag bit 0 is set
+00456fbc	+ // Leaf: ??_GCOpinionPersonalityDef@@UAEPAXI@Z
+00456fbc	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x0045F3FF and FableWin.pdb 0x0193E269 have the ??_E form.
+00456fbc	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00456FD8, included below with no code of its own (Option S).
+00456fbc	- void* __fastcall COpinionPersonalityDef_scalar_deleting_destructor(COpinionPersonalityDef* def, int edx, unsigned int flags) {
+00456fbc	-     (void)edx;
+00456fbc	-     COpinionPersonalityDef_dtor(def);
+00456fbc	-     if (flags & 1) {
+00456fbc	-         operator delete((void*)def);
+00456fbc	-     return (void*)def;
+00456fd8	- #pragma optimize("s",on)
+00456fd8	- // ~COpinionPersonalityDef
+00456fd8	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00456fd8	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00456fd8	- //   operator= 0x00431ED0).
+00456fd8	+ // COpinionPersonalityDef::~COpinionPersonalityDef() -- free the array of personality traits, then destroy the attitude map and the def base
+00456fd8	+ // Leaf: ??1COpinionPersonalityDef@@UAE@XZ
+00456fd8	+ // Name: Ego_r.pdb 0x0045F3D9, FableWin.pdb 0x0193E299. The function stores the class table 0x01233F8C.
+00456fd8	+ // Callees: operator delete[] 0x00BFEB1C, the destructor of std::map<EOpinionAttitudeType, bool> 0x00451A03, ~CParentDefClassBase 0x00430300.
+00456fd8	- void operator delete[](void*);   // call 0x7a7b44 (operator delete / free, __cdecl 1-arg)
+00456fd8	- extern void __fastcall member_dtor(void* self);    // dtor of member at +0x44 (__fastcall)
+00456fd8	- extern const int g_vtbl_01233f8c;                            // 0x1233f8c vtable
+00456fd8	+ void __cdecl operator delete[](void* p);
+00456fd8	+ #pragma optimize("s", on)
+00456fd8	+ template <> std::map<EOpinionAttitudeType, bool>::~map();   // 0x00451A03
+00456fd8	- class COpinionPersonalityDef { public:
+00456fd8	-     void* vtbl;        // +0x00
+00456fd8	-     char pad[0x3c-4];  // +0x04 .. +0x3b
+00456fd8	-     void* ptr;         // +0x3c  freed field
+00456fd8	-     char member[8];    // +0x44  subobject (dtor'd)
+00456fd8	+ COpinionPersonalityDef::~COpinionPersonalityDef()
+00456fd8	+     delete[] PersonalityTraits;
+00456fd8	+     PersonalityTraits = 0;
+00456fd8	- void __fastcall COpinionPersonalityDef_dtor(COpinionPersonalityDef* self)
+00456fd8	-     self->vtbl = (void*)&g_vtbl_01233f8c;
+00456fd8	-     operator delete[](self->ptr);
+00456fd8	-     self->ptr = 0;
+00456fd8	-     member_dtor((char*)self + 0x44);
+00456fd8	-     ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+00459bb6	+ // Leaf: ??0CPlayerGuiDef@@QAE@XZ
+00459bb6	- class C2DVector { public: float X, Y; };
+00459bb6	- class CRGBColour { public: unsigned char B, G, R, A; };
+00459bb6	- class CCharString {
+00459bb6	-     void* PStringData;
+00459bb6	-     CCharString();                                     // 0x0099E4B0
+00459bb6	- template <class T> struct allocator {                  // STLport allocator<T>: empty
+00459bb6	-     allocator() { }
+00459bb6	- template <class T> struct _STLP_alloc_proxy : allocator<T> {   // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+00459bb6	-     T* _M_data;
+00459bb6	-     _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+00459bb6	- template <class T> struct _Vector_base {               // STLport _Vector_base<T, allocator<T> >
+00459bb6	-     T*                    _M_start;
+00459bb6	-     T*                    _M_finish;
+00459bb6	-     _STLP_alloc_proxy<T>  _M_end_of_storage;
+00459bb6	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+00459bb6	- template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes
+00459bb6	-     vector() : _Vector_base<T>(allocator<T>()) { }
+00459bb6	- struct CScriptSpriteMap {                              // map<CCharString, long>, 12 bytes
+00459bb6	-     void* _M_header;
+00459bb6	-     long  _M_node_count;
+00459bb6	-     long  _M_key_compare;
+00459bb6	-     CScriptSpriteMap();                                // 0x00430345
+00459bb6	- struct CGameActionMap {                                // map<CCharString, EGameAction>, 12 bytes
+00459bb6	-     void* _M_header;
+00459bb6	-     long  _M_node_count;
+00459bb6	-     long  _M_key_compare;
+00459bb6	-     CGameActionMap();                                  // 0x00454AEF
+00459bb6	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00459bb6	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00459bb6	- //   operator= 0x00431ED0).
+00459bb6	- class CPlayerGuiDef : public CParentDefClassBase { public:
+00459bb6	-     long                         InventoryNoMovementSound;                   // +0x03c
+00459bb6	-     float                        SecondsToFadeWholeGui;                      // +0x040
+00459bb6	-     float                        AlphaValueToFadeWholeGui;                   // +0x044
+00459bb6	-     CRGBColour                   AmbientColour;                              // +0x048
+00459bb6	-     CRGBColour                   DiffuseColour;                              // +0x04c
+00459bb6	-     CRGBColour                   BacklightColour;                            // +0x050
+00459bb6	-     C3DVector                    DiffuseVector;                              // +0x054
+00459bb6	-     C2DVector                    GuildSealPos;                               // +0x060
+00459bb6	-     long                         GuildSealFlashCycles;                       // +0x068
+00459bb6	-     float                        GuildSealFlashCycleSeconds;                 // +0x06c
+00459bb6	-     float                        GuildSealReminderTimeSeconds;               // +0x070
+00459bb6	-     C2DVector                    HealthBarPos;                               // +0x074
+00459bb6	-     long                         HealthBarLeftGraphic;                       // +0x07c
+00459bb6	-     C2DVector                    HealthBarMiddleOffset;                      // +0x080
+00459bb6	-     float                        HealthBarMiddleLength;                      // +0x088
+00459bb6	-     long                         HealthBarMiddleGraphic;                     // +0x08c
+00459bb6	-     long                         HealthBarRightGraphic;                      // +0x090
+00459bb6	-     C2DVector                    HealthBarHealthOffset;                      // +0x094
+00459bb6	-     long                         HealthBarHealthGraphic;                     // +0x09c
+00459bb6	-     long                         HealthBarHealthEvilGraphic;                 // +0x0a0
+00459bb6	-     long                         HealthBarHealthGoodGraphic;                 // +0x0a4
+00459bb6	-     C2DVector                    HealthBarHealthEffectOffset;                // +0x0a8
+00459bb6	-     C2DVector                    HealthBarHealthIncreaseEffectOffset;        // +0x0b0
+00459bb6	-     long                         HealthBarHealthDefaultEffect;               // +0x0b8
+00459bb6	-     long                         HealthBarHealthIncreaseEffect;              // +0x0bc
+00459bb6	-     long                         HealthBarHealthLevelUpEffect;               // +0x0c0
+00459bb6	-     long                         HealthBarHealthAdrenalineEffect;            // +0x0c4
+00459bb6	-     long                         HealthBarHealthBerserkEffect;               // +0x0c8
+00459bb6	-     long                         HealthBarHealthLowHealthEffect;             // +0x0cc
+00459bb6	-     float                        HealthBarHealthLowPercentage;               // +0x0d0
+00459bb6	-     C2DVector                    HealthBarHealthInnerOffset;                 // +0x0d4
+00459bb6	-     long                         HealthBarHealthInnerGraphic;                // +0x0dc
+00459bb6	-     long                         HealthBarHealthEndGraphic;                  // +0x0e0
+00459bb6	-     C2DVector                    HealthBarResurrectionOffset;                // +0x0e4
+00459bb6	-     CRGBColour                   HealthBarResurrectionColour;                // +0x0ec
+00459bb6	-     C2DVector                    HealthBarStaminaBackOffset;                 // +0x0f0
+00459bb6	-     C2DVector                    HealthBarStaminaOffset;                     // +0x0f8
+00459bb6	-     long                         HealthBarStaminaGraphic;                    // +0x100
+00459bb6	-     C2DVector                    HealthBarStaminaInnerOffset;                // +0x104
+00459bb6	-     long                         HealthBarStaminaInnerGraphic;               // +0x10c
+00459bb6	-     long                         HealthBarStaminaEndGraphic;                 // +0x110
+00459bb6	-     C2DVector                    HealthBarStaminaEffectOffset;               // +0x114
+00459bb6	-     C2DVector                    HealthBarStaminaIncreaseEffectOffset;       // +0x11c
+00459bb6	-     float                        HealthBarStaminaIncreaseEffectWidth;        // +0x124
+00459bb6	-     float                        HealthBarStaminaIncreaseEffectSegmentWidth; // +0x128
+00459bb6	-     long                         HealthBarStaminaDefaultEffect;              // +0x12c
+00459bb6	-     long                         HealthBarStaminaIncreaseEffect;             // +0x130
+00459bb6	-     long                         HealthBarStaminaIncreaseSegmentEffect;      // +0x134
+00459bb6	-     C2DVector                    StealthEyePos;                              // +0x138
+00459bb6	-     long                         StealthEyeFriendGraphic;                    // +0x140
+00459bb6	-     long                         StealthEyeNeutralGraphic;                   // +0x144
+00459bb6	-     long                         StealthEyeEnemyGraphic;                     // +0x148
+00459bb6	-     long                         StealthEyeQuestionMarkGraphic;              // +0x14c
+00459bb6	-     vector<long>                 StealthEyeGraphicFrames;                    // +0x150
+00459bb6	-     C2DVector                    StealthEyeTextOffset;                       // +0x15c
+00459bb6	-     float                        StealthEyeSecondsToOpen;                    // +0x164
+00459bb6	-     float                        StealthEyeSecondsToThrob;                   // +0x168
+00459bb6	-     float                        StealthEyeThrobScale;                       // +0x16c
+00459bb6	-     long                         DPadRingsGraphic;                           // +0x170
+00459bb6	-     C2DVector                    DPadRingsPos;                               // +0x174
+00459bb6	-     long                         DPadRingsTopGraphic;                        // +0x17c
+00459bb6	-     C2DVector                    DPadRingsTopOffset;                         // +0x180
+00459bb6	-     long                         DPadRingsExtendGraphic;                     // +0x188
+00459bb6	-     vector<long>                 DPadRingsChargeGraphics;                    // +0x18c
+00459bb6	-     vector<C2DVector>            DPadRingsChargeOffsets;                     // +0x198
+00459bb6	-     vector<float>                DPadRingsChargeAngles;                      // +0x1a4
+00459bb6	-     long                         DPadRingsFavouriteGraphic;                  // +0x1b0
+00459bb6	-     long                         DPadRingsTopFavouriteGraphic;               // +0x1b4
+00459bb6	-     long                         DPadRingsTopAggressiveGraphic;              // +0x1b8
+00459bb6	-     long                         DPadGuildSealLevelUpGraphic;                // +0x1bc
+00459bb6	-     C2DVector                    DPadGuildSealTooltipOffset;                 // +0x1c0
+00459bb6	-     C2DVector                    DPadMiddleOffset;                           // +0x1c8
+00459bb6	-     long                         DPadArrowUpGraphic;                         // +0x1d0
+00459bb6	-     long                         DPadArrowUpDepGraphic;                      // +0x1d4
+00459bb6	-     long                         DPadArrowRightGraphic;                      // +0x1d8
+00459bb6	-     long                         DPadArrowRightDepGraphic;                   // +0x1dc
+00459bb6	-     long                         DPadArrowDownGraphic;                       // +0x1e0
+00459bb6	-     long                         DPadArrowDownDepGraphic;                    // +0x1e4
+00459bb6	-     long                         DPadArrowLeftGraphic;                       // +0x1e8
+00459bb6	-     long                         DPadArrowLeftDepGraphic;                    // +0x1ec
+00459bb6	-     long                         DPadGuildSealRecallGraphic;                 // +0x1f0
+00459bb6	-     long                         GuildSealLevelUpGraphic;                    // +0x1f4
+00459bb6	-     long                         GuildSealQuestGraphic;                      // +0x1f8
+00459bb6	-     long                         GuildSealRecallGraphic;                     // +0x1fc
+00459bb6	-     C2DVector                    GuildSealLevelUpOffset;                     // +0x200
+00459bb6	-     C2DVector                    GuildSealMainLevelUpOffset;                 // +0x208
+00459bb6	-     long                         ABXYRingsGraphic;                           // +0x210
+00459bb6	-     C2DVector                    ABXYRingsPos;                               // +0x214
+00459bb6	-     long                         ABXYRingsAlpha;                             // +0x21c
+00459bb6	-     long                         ABXYRingsTopGraphic;                        // +0x220
+00459bb6	-     C2DVector                    ABXYRingsTopOffset;                         // +0x224
+00459bb6	-     long                         ABXYMiddleGraphic;                          // +0x22c
+00459bb6	-     C2DVector                    ABXYMiddleOffset;                           // +0x230
+00459bb6	-     long                         ABXYMiddleUpGraphic;                        // +0x238
+00459bb6	-     long                         ABXYMiddleRightGraphic;                     // +0x23c
+00459bb6	-     long                         ABXYMiddleDownGraphic;                      // +0x240
+00459bb6	-     long                         ABXYMiddleLeftGraphic;                      // +0x244
+00459bb6	-     long                         ABXYRingsFavouriteGraphic;                  // +0x248
+00459bb6	-     long                         ABXYRingsTopFavouriteGraphic;               // +0x24c
+00459bb6	-     long                         WhiteButtonGraphic;                         // +0x250
+00459bb6	-     C2DVector                    WhiteButtonPos;                             // +0x254
+00459bb6	-     C2DVector                    WhiteButtonIconOffset;                      // +0x25c
+00459bb6	-     C2DVector                    WhiteButtonTooltipOffset;                   // +0x264
+00459bb6	-     long                         BlackButtonGraphic;                         // +0x26c
+00459bb6	-     C2DVector                    BlackButtonPos;                             // +0x270
+00459bb6	-     C2DVector                    BlackButtonIconOffset;                      // +0x278
+00459bb6	-     C2DVector                    BlackButtonTooltipOffset;                   // +0x280
+00459bb6	-     long                         TextBoxTLGraphic;                           // +0x288
+00459bb6	-     long                         TextBoxTMGraphic;                           // +0x28c
+00459bb6	-     long                         TextBoxTRGraphic;                           // +0x290
+00459bb6	-     long                         TextBoxMLGraphic;                           // +0x294
+00459bb6	-     long                         TextBoxMRGraphic;                           // +0x298
+00459bb6	-     long                         TextBoxBLGraphic;                           // +0x29c
+00459bb6	-     long                         TextBoxBMGraphic;                           // +0x2a0
+00459bb6	-     long                         TextBoxBRGraphic;                           // +0x2a4
+00459bb6	-     long                         TextBoxBackGraphic;                         // +0x2a8
+00459bb6	-     float                        TextBoxMaxWidth;                            // +0x2ac
+00459bb6	-     float                        TextBoxMinWidth;                            // +0x2b0
+00459bb6	-     float                        TextBoxMaxHeight;                           // +0x2b4
+00459bb6	-     float                        TextBoxMinHeight;                           // +0x2b8
+00459bb6	-     float                        TextBoxBorderWidth;                         // +0x2bc
+00459bb6	-     float                        TextBoxBorderHeight;                        // +0x2c0
+00459bb6	-     float                        TextBoxCutsceneSecondsBeforeSkip;           // +0x2c4
+00459bb6	-     float                        StatBoxMaxWidth;                            // +0x2c8
+00459bb6	-     long                         StatBoxMiddleGraphic;                       // +0x2cc
+00459bb6	-     C2DVector                    StatBoxLeftOffset;                          // +0x2d0
+00459bb6	-     C2DVector                    StatBoxRightOffset;                         // +0x2d8
+00459bb6	-     long                         StatBoxStartGraphic;                        // +0x2e0
+00459bb6	-     long                         StatBoxEndGraphic;                          // +0x2e4
+00459bb6	-     long                         StatBoxGoldGraphic;                         // +0x2e8
+00459bb6	-     long                         StatBoxGoldGainEffect;                      // +0x2ec
+00459bb6	-     long                         StatBoxGoldLossEffect;                      // +0x2f0
+00459bb6	-     C2DVector                    ClockPos;                                   // +0x2f4
+00459bb6	-     long                         ClockFaceGraphic;                           // +0x2fc
+00459bb6	-     long                         ClockHandGraphic;                           // +0x300
+00459bb6	-     C2DVector                    ClockRingPos;                               // +0x304
+00459bb6	-     long                         ClockRingGraphic;                           // +0x30c
+00459bb6	-     C2DVector                    ModePos;                                    // +0x310
+00459bb6	-     C2DVector                    ModeOffset;                                 // +0x318
+00459bb6	-     C2DVector                    ModeInnerOffset;                            // +0x320
+00459bb6	-     long                         ModeBorderGraphic;                          // +0x328
+00459bb6	-     long                         ModeLockOffGraphic;                         // +0x32c
+00459bb6	-     long                         ModeLockOnGraphic;                          // +0x330
+00459bb6	-     long                         ModeSneakOffGraphic;                        // +0x334
+00459bb6	-     long                         ModeSneakOnGraphic;                         // +0x338
+00459bb6	-     long                         ModeSafetyOffGraphic;                       // +0x33c
+00459bb6	-     long                         ModeSafetyOnGraphic;                        // +0x340
+00459bb6	-     C2DVector                    ModeTextOffset;                             // +0x344
+00459bb6	-     C2DVector                    CombatPos;                                  // +0x34c
+00459bb6	-     C2DVector                    CombatLockedOffset;                         // +0x354
+00459bb6	-     vector<long>                 CombatLockedGraphics;                       // +0x35c
+00459bb6	-     C2DVector                    CombatRingOffset;                           // +0x368
+00459bb6	-     long                         CombatRingGraphic;                          // +0x370
+00459bb6	-     C2DVector                    CombatCurrentOffset;                        // +0x374
+00459bb6	-     C2DVector                    CombatCurrentTextOffset;                    // +0x37c
+00459bb6	-     vector<C2DVector>            CombatCountOffsets;                         // +0x384
+00459bb6	-     long                         CombatCountEmptyGraphic;                    // +0x390
+00459bb6	-     vector<long>                 CombatCountGraphics;                        // +0x394
+00459bb6	-     vector<long>                 CombatRingGraphics;                         // +0x3a0
+00459bb6	-     long                         CombatRingBlackGraphic;                     // +0x3ac
+00459bb6	-     long                         CombatRingWhiteGraphic;                     // +0x3b0
+00459bb6	-     long                         CombatCrossGraphic;                         // +0x3b4
+00459bb6	-     C2DVector                    CombatCrossOffset;                          // +0x3b8
+00459bb6	-     C2DVector                    CombatMiddleOffset;                         // +0x3c0
+00459bb6	-     float                        CombatMiddleMinWidth;                       // +0x3c8
+00459bb6	-     long                         CombatMiddleGraphic;                        // +0x3cc
+00459bb6	-     long                         CombatEndGraphic;                           // +0x3d0
+00459bb6	-     C2DVector                    ExperiencePos;                              // +0x3d4
+00459bb6	-     long                         ExperienceGraphic;                          // +0x3dc
+00459bb6	-     long                         ExperienceGeneralGraphic;                   // +0x3e0
+00459bb6	-     long                         ExperienceSkillGraphic;                     // +0x3e4
+00459bb6	-     long                         ExperienceStrengthGraphic;                  // +0x3e8
+00459bb6	-     long                         ExperienceWillGraphic;                      // +0x3ec
+00459bb6	-     C2DVector                    ExperienceTextOffset;                       // +0x3f0
+00459bb6	-     CRGBColour                   ExperienceTextColour;                       // +0x3f8
+00459bb6	-     C2DVector                    ExperienceMiddleOffset;                     // +0x3fc
+00459bb6	-     float                        ExperienceMiddleMinWidth;                   // +0x404
+00459bb6	-     long                         ExperienceMiddleGraphic;                    // +0x408
+00459bb6	-     long                         ExperienceEndGraphic;                       // +0x40c
+00459bb6	-     C2DVector                    CrimePos;                                   // +0x410
+00459bb6	-     C2DVector                    CrimeTextOffset;                            // +0x418
+00459bb6	-     CRGBColour                   CrimeTextColour;                            // +0x420
+00459bb6	-     CRGBColour                   CrimeTextAlertColour;                       // +0x424
+00459bb6	-     long                         CrimeWarningGraphic;                        // +0x428
+00459bb6	-     long                         CrimeCriminalGraphic;                       // +0x42c
+00459bb6	-     long                         CrimeBarGraphic;                            // +0x430
+00459bb6	-     C2DVector                    CrimeBarIconOffset;                         // +0x434
+00459bb6	-     C2DVector                    CrimeBarBorderOffset;                       // +0x43c
+00459bb6	-     vector<C2DVector>            CrosshairOffsets;                           // +0x444
+00459bb6	-     vector<long>                 CrosshairGraphics;                          // +0x450
+00459bb6	-     vector<long>                 CrosshairGreenGraphics;                     // +0x45c
+00459bb6	-     long                         MiniGameFishingLeftGraphic;                 // +0x468
+00459bb6	-     long                         MiniGameFishingRightGraphic;                // +0x46c
+00459bb6	-     long                         MiniGameBettingGraphic;                     // +0x470
+00459bb6	-     long                         MiniGameDiggingGraphic;                     // +0x474
+00459bb6	-     long                         MiniGamePickpocketGraphic;                  // +0x478
+00459bb6	-     long                         MiniGamePicklockGraphic;                    // +0x47c
+00459bb6	-     long                         MiniGameStealGraphic;                       // +0x480
+00459bb6	-     long                         MiniGameTrophyGotGraphic;                   // +0x484
+00459bb6	-     long                         MiniGameTrophyLeftGraphic;                  // +0x488
+00459bb6	-     long                         SmackEffect;                                // +0x48c
+00459bb6	-     long                         SmackAlphaFadePerFrame;                     // +0x490
+00459bb6	-     long                         SmackAlphaStartValue;                       // +0x494
+00459bb6	-     long                         SmackAlphaEndValue;                         // +0x498
+00459bb6	-     float                        SmackScaleFactorPerFrame;                   // +0x49c
+00459bb6	-     float                        SmackTimeToRotateSeconds;                   // +0x4a0
+00459bb6	-     C2DVector                    MoneyPos;                                   // +0x4a4
+00459bb6	-     C2DVector                    MoneyTextOffset;                            // +0x4ac
+00459bb6	-     C2DVector                    MoneyTextRightOffset;                       // +0x4b4
+00459bb6	-     float                        MoneyWidth;                                 // +0x4bc
+00459bb6	-     CRGBColour                   MoneyTextColour;                            // +0x4c0
+00459bb6	-     CRGBColour                   MoneyIncreaseTextColour;                    // +0x4c4
+00459bb6	-     CRGBColour                   MoneyDecreaseTextColour;                    // +0x4c8
+00459bb6	-     C2DVector                    MoneyChangeStartOffset;                     // +0x4cc
+00459bb6	-     C2DVector                    MoneyChangeEndOffset;                       // +0x4d4
+00459bb6	-     float                        MoneyChangeTextSpeed;                       // +0x4dc
+00459bb6	-     CCharString                  StatBarsFontName;                           // +0x4e0
+00459bb6	-     float                        SecondsForStatsBarsToAppear;                // +0x4e4
+00459bb6	-     float                        SecondsBeforeStatsBackBarMoves;             // +0x4e8
+00459bb6	-     float                        SecondsToShowStatsBars;                     // +0x4ec
+00459bb6	-     float                        SecondsForStatsBarsToDisappear;             // +0x4f0
+00459bb6	-     C2DVector                    StatUpdatePos;                              // +0x4f4
+00459bb6	-     C2DVector                    StatUpdateMoralityGoodPos;                  // +0x4fc
+00459bb6	-     C2DVector                    StatUpdateMoralityEvilPos;                  // +0x504
+00459bb6	-     C2DVector                    StatUpdateRenownPos;                        // +0x50c
+00459bb6	-     C2DVector                    StatUpdateTextOffset;                       // +0x514
+00459bb6	-     CRGBColour                   StatUpdateTextColour;                       // +0x51c
+00459bb6	-     float                        StatUpdateDisplayDuration;                  // +0x520
+00459bb6	-     float                        StatUpdateWaitingDuration;                  // +0x524
+00459bb6	-     C2DVector                    StatUpdateEffectOffset;                     // +0x528
+00459bb6	-     long                         StatUpdateMoralityGoodGraphic;              // +0x530
+00459bb6	-     long                         StatUpdateMoralityEvilGraphic;              // +0x534
+00459bb6	-     long                         StatUpdateMoralityGoodEffect;               // +0x538
+00459bb6	-     long                         StatUpdateMoralityEvilEffect;               // +0x53c
+00459bb6	-     vector<CRGBColour>           StatUpdateColours;                          // +0x540
+00459bb6	-     vector<long>                 StatUpdateGraphics;                         // +0x54c
+00459bb6	-     vector<long>                 StatUpdateEffects;                          // +0x558
+00459bb6	-     C2DVector                    AutoPickupPos;                              // +0x564
+00459bb6	-     C2DVector                    QuestInfoPos;                               // +0x56c
+00459bb6	-     float                        QuestInfoBarOffsetX;                        // +0x574
+00459bb6	-     long                         QuestInfoGraphicWidth;                      // +0x578
+00459bb6	-     long                         QuestInfoGraphicHeight;                     // +0x57c
+00459bb6	-     float                        QuestInfoGraphicMinHeight;                  // +0x580
+00459bb6	-     float                        QuestInfoSecondsToScroll;                   // +0x584
+00459bb6	-     float                        QuestInfoSecondsToAppear;                   // +0x588
+00459bb6	-     CRGBColour                   QuestInfoTurncoatColour;                    // +0x58c
+00459bb6	-     long                         QuestInfoTickGraphic;                       // +0x590
+00459bb6	-     C2DVector                    OracleSymbolPos;                            // +0x594
+00459bb6	-     C2DVector                    OracleSymbolOffset;                         // +0x59c
+00459bb6	-     C2DVector                    TextBoxTextAreaTLPos;                       // +0x5a4
+00459bb6	-     C2DVector                    TextBoxTextAreaBRPos;                       // +0x5ac
+00459bb6	-     CRGBColour                   TextBoxTextColour;                          // +0x5b4
+00459bb6	-     CRGBColour                   TextBoxTextGameInfoColour;                  // +0x5b8
+00459bb6	-     CRGBColour                   TextBoxTextGameActionColour;                // +0x5bc
+00459bb6	-     C2DVector                    TextBoxButtonGraphicOffset;                 // +0x5c0
+00459bb6	-     float                        TextBoxButtonOffsetY;                       // +0x5c8
+00459bb6	-     float                        TextBoxButtonInBoxOffsetY;                  // +0x5cc
+00459bb6	-     float                        TextBoxButtonGapWidth;                      // +0x5d0
+00459bb6	-     CCharString                  TextBoxButtonTextFontName;                  // +0x5d4
+00459bb6	-     long                         TextBoxConfirmGraphic;                      // +0x5d8
+00459bb6	-     long                         TextBoxCancelGraphic;                       // +0x5dc
+00459bb6	-     long                         TextBoxThirdGraphic;                        // +0x5e0
+00459bb6	-     long                         TextBoxSkipCutsceneGraphic;                 // +0x5e4
+00459bb6	-     CCharString                  TextBoxButtonASoundCriteria;                // +0x5e8
+00459bb6	-     CCharString                  TextBoxButtonBSoundCriteria;                // +0x5ec
+00459bb6	-     long                         TextBoxHugeButtonGraphic;                   // +0x5f0
+00459bb6	-     long                         TextBoxHugeMouseButtonGraphic;              // +0x5f4
+00459bb6	-     long                         TextBoxHugeMouseButtonLeftGraphic;          // +0x5f8
+00459bb6	-     C2DVector                    TextBoxHugeButtonOffset;                    // +0x5fc
+00459bb6	-     C2DVector                    TextBoxHugeButtonLeftOffset;                // +0x604
+00459bb6	-     C2DVector                    TextBoxFishingReelTextPos;                  // +0x60c
+00459bb6	-     C2DVector                    TextBoxFishingReelGraphicOffset;            // +0x614
+00459bb6	-     C2DVector                    TextBoxBettingGraphicPos;                   // +0x61c
+00459bb6	-     C2DVector                    TextBoxBettingUpOffset;                     // +0x624
+00459bb6	-     C2DVector                    TextBoxBettingDownOffset;                   // +0x62c
+00459bb6	-     C2DVector                    TextBoxBettingLeftOffset;                   // +0x634
+00459bb6	-     C2DVector                    TextBoxBettingRightOffset;                  // +0x63c
+00459bb6	-     CCharString                  ReceiveItemsSoundCriteria;                  // +0x644
+00459bb6	-     long                         ControllerAGraphic;                         // +0x648
+00459bb6	-     long                         ControllerBGraphic;                         // +0x64c
+00459bb6	-     long                         ControllerXGraphic;                         // +0x650
+00459bb6	-     long                         ControllerYGraphic;                         // +0x654
+00459bb6	-     long                         ControllerDPadGraphic;                      // +0x658
+00459bb6	-     long                         ControllerDPadDownGraphic;                  // +0x65c
+00459bb6	-     long                         ControllerDPadLeftGraphic;                  // +0x660
+00459bb6	-     long                         ControllerDPadRightGraphic;                 // +0x664
+00459bb6	-     long                         ControllerDPadUpGraphic;                    // +0x668
+00459bb6	-     long                         ControllerThumbLeftGraphic;                 // +0x66c
+00459bb6	-     long                         ControllerThumbRightGraphic;                // +0x670
+00459bb6	-     long                         ControllerThumbClickLeftGraphic;            // +0x674
+00459bb6	-     long                         ControllerThumbClickRightGraphic;           // +0x678
+00459bb6	-     long                         ControllerBackGraphic;                      // +0x67c
+00459bb6	-     long                         ControllerStartGraphic;                     // +0x680
+00459bb6	-     long                         ControllerTriggerLeftGraphic;               // +0x684
+00459bb6	-     long                         ControllerTriggerRightGraphic;              // +0x688
+00459bb6	-     long                         ControllerTriggerBlackGraphic;              // +0x68c
+00459bb6	-     long                         ControllerTriggerWhiteGraphic;              // +0x690
+00459bb6	-     C2DVector                    ControllerGraphicOffset;                    // +0x694
+00459bb6	-     C2DVector                    ControllerGraphicTextOffset;                // +0x69c
+00459bb6	-     C2DVector                    ControllerClickGraphicTextOffset;           // +0x6a4
+00459bb6	-     C2DVector                    ControllerTriggerGraphicTextOffset;         // +0x6ac
+00459bb6	-     C2DVector                    MenuConfirmPos;                             // +0x6b4
+00459bb6	-     C2DVector                    MenuConfirmTextPos;                         // +0x6bc
+00459bb6	-     long                         MenuConfirmGraphic;                         // +0x6c4
+00459bb6	-     C2DVector                    MenuCancelPos;                              // +0x6c8
+00459bb6	-     C2DVector                    MenuCancelTextPos;                          // +0x6d0
+00459bb6	-     long                         MenuCancelGraphic;                          // +0x6d8
+00459bb6	-     long                         QuickAccessDPadGraphic;                     // +0x6dc
+00459bb6	-     long                         QuickAccessMenuGraphic;                     // +0x6e0
+00459bb6	-     long                         QuickAccessLampEffect;                      // +0x6e4
+00459bb6	-     long                         QuickAccessGuildSealEffect;                 // +0x6e8
+00459bb6	-     long                         QuickAccessMainGuildSealEffect;             // +0x6ec
+00459bb6	-     C2DVector                    QuickAccessEffectOffset;                    // +0x6f0
+00459bb6	-     C2DVector                    QuickAccessAbilityCrossOffset;              // +0x6f8
+00459bb6	-     long                         HotBarSingleGraphic;                        // +0x700
+00459bb6	-     long                         HotBarMainGraphic;                          // +0x704
+00459bb6	-     vector<long>                 HotBarEndGraphics;                          // +0x708
+00459bb6	-     C2DVector                    HotBarOffset;                               // +0x714
+00459bb6	-     C2DVector                    HotBarEndOffset;                            // +0x71c
+00459bb6	-     long                         HotBarItemWidth;                            // +0x724
+00459bb6	-     vector<CQuickAccessItemButtonGuiDef> QuickAccessItemButtons;                     // +0x728
+00459bb6	-     vector<CQuickAccessItemButtonGuiDef> ContextSensitiveItemButtons;                // +0x734
+00459bb6	-     long                         TargetingCursorSectionEnemyEmptyGraphic;    // +0x740
+00459bb6	-     long                         CompassGraphic;                             // +0x744
+00459bb6	-     C2DVector                    CompassPos;                                 // +0x748
+00459bb6	-     long                         CompassShadowGraphic;                       // +0x750
+00459bb6	-     C2DVector                    CompassShadowOffset;                        // +0x754
+00459bb6	-     long                         AbilityButtonTalkGraphic;                   // +0x75c
+00459bb6	-     long                         AbilityButtonActivateGraphic;               // +0x760
+00459bb6	-     long                         AbilityButtonBlockGraphic;                  // +0x764
+00459bb6	-     long                         AbilityButtonUnarmedGraphic;                // +0x768
+00459bb6	-     long                         AbilityButtonMeleeGraphic;                  // +0x76c
+00459bb6	-     long                         AbilityButtonRangedGraphic;                 // +0x770
+00459bb6	-     long                         AbilityButtonSheatheAxeGraphic;             // +0x774
+00459bb6	-     long                         AbilityButtonSheatheBowGraphic;             // +0x778
+00459bb6	-     long                         AbilityButtonSheatheMaceGraphic;            // +0x77c
+00459bb6	-     long                         AbilityButtonSheatheStickGraphic;           // +0x780
+00459bb6	-     long                         AbilityButtonSheatheSwordGraphic;           // +0x784
+00459bb6	-     C2DVector                    AbilityButtonFlourishEffectPos;             // +0x788
+00459bb6	-     long                         AbilityButtonFlourishGraphic;               // +0x790
+00459bb6	-     C2DVector                    AbilityButtonFlourishGraphicOffset;         // +0x794
+00459bb6	-     long                         ABXYButtonMiddleGraphic;                    // +0x79c
+00459bb6	-     C2DVector                    ABXYAbilityLevelInitialOffset;              // +0x7a0
+00459bb6	-     C2DVector                    ABXYAbilityLevelOffset;                     // +0x7a8
+00459bb6	-     long                         ABXYAbilityUnavailableGraphic;              // +0x7b0
+00459bb6	-     long                         ABXYAbilityUncastableGraphic;               // +0x7b4
+00459bb6	-     long                         ABXYAbilitySwitchGraphic;                   // +0x7b8
+00459bb6	-     long                         ABXYAbilityShieldOffGraphic;                // +0x7bc
+00459bb6	-     long                         ABXYRunGraphic;                             // +0x7c0
+00459bb6	-     long                         ABXYTargetingEnterGraphic;                  // +0x7c4
+00459bb6	-     long                         ABXYTargetingCancelGraphic;                 // +0x7c8
+00459bb6	-     float                        ABXYButtonFadeDurationSeconds;              // +0x7cc
+00459bb6	-     long                         TargetingBorderLeftGraphic;                 // +0x7d0
+00459bb6	-     C2DVector                    TargetingBorderLeftPos;                     // +0x7d4
+00459bb6	-     long                         TargetingBorderRightGraphic;                // +0x7dc
+00459bb6	-     C2DVector                    TargetingBorderRightPos;                    // +0x7e0
+00459bb6	-     long                         InteractButtonBorderGraphic;                // +0x7e8
+00459bb6	-     C2DVector                    InteractButtonBorderOffset;                 // +0x7ec
+00459bb6	-     C2DVector                    InteractButtonTooltipOffset;                // +0x7f4
+00459bb6	-     vector<CAbilityButtonGuiDef> AbilityButtons;                             // +0x7fc
+00459bb6	-     vector<CAbilityButtonGuiDef> SpecialAbilityButtons;                      // +0x808
+00459bb6	-     C2DVector                    DigitPos;                                   // +0x814
+00459bb6	-     C2DVector                    DigitHeroPos;                               // +0x81c
+00459bb6	-     C2DVector                    DigitHeroOffset;                            // +0x824
+00459bb6	-     vector<long>                 DigitGraphics;                              // +0x82c
+00459bb6	-     C2DVector                    RegionDisplayPos;                           // +0x838
+00459bb6	-     C2DVector                    InfoDisplayPos;                             // +0x840
+00459bb6	-     long                         HeroSprintBarLeftGraphic;                   // +0x848
+00459bb6	-     long                         HeroSprintBarLeftGlowGraphic;               // +0x84c
+00459bb6	-     long                         HeroSprintBarMiddleGraphic;                 // +0x850
+00459bb6	-     long                         HeroSprintBarMiddleGlowGraphic;             // +0x854
+00459bb6	-     long                         HeroSprintBarRightGraphic;                  // +0x858
+00459bb6	-     long                         HeroSprintBarRightGlowGraphic;              // +0x85c
+00459bb6	-     long                         HeroSprintBarInnerGraphic;                  // +0x860
+00459bb6	-     C2DVector                    HeroSprintBarInnerGraphicOffset;            // +0x864
+00459bb6	-     vector<CRGBColour>           HighlightStartColour;                       // +0x86c
+00459bb6	-     vector<CRGBColour>           HighlightEndColour;                         // +0x878
+00459bb6	-     vector<float>                HighlightStartWidthWorldSpace;              // +0x884
+00459bb6	-     vector<float>                HighlightEndWidthWorldSpace;                // +0x890
+00459bb6	-     vector<float>                HighlightStartWidthScreenSpace;             // +0x89c
+00459bb6	-     vector<float>                HighlightEndWidthScreenSpace;               // +0x8a8
+00459bb6	-     vector<long>                 HighlightFadeSteps;                         // +0x8b4
+00459bb6	-     float                        NumberOfSecondsForContainerItemToReachFullSize;// +0x8c0
+00459bb6	-     C2DVector                    ContainerItemDisplayAreaTLPos;              // +0x8c4
+00459bb6	-     C2DVector                    ContainerItemDisplayAreaBRPos;              // +0x8cc
+00459bb6	-     float                        NumberOfSecondsForContainerItemToRotate;    // +0x8d4
+00459bb6	-     float                        NumberOfSecondsForContainerItemToStayAtFullSize;// +0x8d8
+00459bb6	-     CRGBColour                   ContainerItemDisplayBackgroundColour;       // +0x8dc
+00459bb6	-     C2DVector                    ScreenMessageTextPos;                       // +0x8e0
+00459bb6	-     CRGBColour                   ScreenMessageTextColour;                    // +0x8e8
+00459bb6	-     C2DVector                    ScreenMessageTextDropShadowOffset;          // +0x8ec
+00459bb6	-     CRGBColour                   ScreenMessageTextDropShadowColour;          // +0x8f4
+00459bb6	-     CCharString                  ScreenMessageFont;                          // +0x8f8
+00459bb6	-     C2DVector                    ScreenMessageNextMessageTextOffset;         // +0x8fc
+00459bb6	-     long                         MaximumNumberOfScreenMessages;              // +0x904
+00459bb6	-     float                        NumberOfSecondsScreenMessageStaysOnScreen;  // +0x908
+00459bb6	-     long                         NumberOfCharactersScreenMessageAddsPerFrame;// +0x90c
+00459bb6	-     vector<CCharString>          TutorialText;                               // +0x910
+00459bb6	-     vector<CCharString>          TutorialLogBookText;                        // +0x91c
+00459bb6	-     vector<long>                 TutorialGuildSealGraphics;                  // +0x928
+00459bb6	-     CScriptSpriteMap             ScriptSprites;                              // +0x934
+00459bb6	-     CGameActionMap               GameActionValues;                           // +0x940
+00459bb6	-     CScriptSpriteMap             MiniMapGraphics;                            // +0x94c
+00459bb6	-     vector<long>                 MiniMapMarkerGraphics;                      // +0x958
+00459bb6	-     C2DVector                    MiniMapScreenOrigin;                        // +0x964
+00459bb6	-     C2DVector                    MiniMapScreenSize;                          // +0x96c
+00459bb6	-     long                         MiniMapScreenRadius;                        // +0x974
+00459bb6	-     long                         MiniMapTextureWidth;                        // +0x978
+00459bb6	-     long                         MiniMapMarkerTextureWidth;                  // +0x97c
+00459bb6	-     float                        MiniMapWorldResolution;                     // +0x980
+00459bb6	-     CRGBColour                   MiniMapPassableColour;                      // +0x984
+00459bb6	-     CRGBColour                   MiniMapImpassableColour;                    // +0x988
+00459bb6	-     CRGBColour                   MiniMapWaterColour;                         // +0x98c
+00459bb6	-     CRGBColour                   MiniMapMaplessColour;                       // +0x990
+00459bb6	-     CRGBColour                   MiniMapImpassableWaterColour;               // +0x994
+00459bb6	-     unsigned long                MaxMinimapZoneColours;                      // +0x998
+00459bb6	-     unsigned long                MaxMinimapThemeColours;                     // +0x99c
+00459bb6	-     vector<CRGBColour>           MinimapZoneColours;                         // +0x9a0
+00459bb6	-     vector<CRGBColour>           MinimapThemeColours;                        // +0x9ac
+00459bb6	-     C2DVector                    RegionChangeTLOffset;                       // +0x9b8
+00459bb6	-     C2DVector                    RegionChangeTMOffset;                       // +0x9c0
+00459bb6	-     C2DVector                    RegionChangeTROffset;                       // +0x9c8
+00459bb6	-     C2DVector                    RegionChangeBLOffset;                       // +0x9d0
+00459bb6	-     C2DVector                    RegionChangeBMOffset;                       // +0x9d8
+00459bb6	-     C2DVector                    RegionChangeBROffset;                       // +0x9e0
+00459bb6	-     long                         RegionChangeTLGraphic;                      // +0x9e8
+00459bb6	-     long                         RegionChangeTMGraphic;                      // +0x9ec
+00459bb6	-     long                         RegionChangeTRGraphic;                      // +0x9f0
+00459bb6	-     long                         RegionChangeBLGraphic;                      // +0x9f4
+00459bb6	-     long                         RegionChangeBMGraphic;                      // +0x9f8
+00459bb6	-     long                         RegionChangeBRGraphic;                      // +0x9fc
+00459bb6	-     C2DVector                    RegionChangeBorderLeftOffset;               // +0xa00
+00459bb6	-     C2DVector                    RegionChangeBorderRightOffset;              // +0xa08
+00459bb6	-     long                         RegionChangeBorderLeftGraphic;              // +0xa10
+00459bb6	-     long                         RegionChangeBorderRightGraphic;             // +0xa14
+00459bb6	-     long                         RegionChangeGuildSealBorderGraphic;         // +0xa18
+00459bb6	-     C2DVector                    RegionChangeGuildSealBorderOffset;          // +0xa1c
+00459bb6	-     vector<long>                 RegionChangeGuildSealGraphics;              // +0xa24
+00459bb6	-     long                         LoadProgressBarLeftGraphic;                 // +0xa30
+00459bb6	-     long                         LoadProgressBarMidGraphic;                  // +0xa34
+00459bb6	-     long                         LoadProgressBarRightGraphic;                // +0xa38
+00459bb6	-     long                         LoadProgressBarInnerGraphic;                // +0xa3c
+00459bb6	-     vector<long>                 LoadProgressBackdropGraphics;               // +0xa40
+00459bb6	-     C2DVector                    TavernGameBlockTLOffset;                    // +0xa4c
+00459bb6	-     C2DVector                    TavernGameBlockTMOffset;                    // +0xa54
+00459bb6	-     C2DVector                    TavernGameBlockTROffset;                    // +0xa5c
+00459bb6	-     C2DVector                    TavernGameBlockBLOffset;                    // +0xa64
+00459bb6	-     C2DVector                    TavernGameBlockBMOffset;                    // +0xa6c
+00459bb6	-     C2DVector                    TavernGameBlockBROffset;                    // +0xa74
+00459bb6	-     long                         TavernGameBlockTLGraphic;                   // +0xa7c
+00459bb6	-     long                         TavernGameBlockTMGraphic;                   // +0xa80
+00459bb6	-     long                         TavernGameBlockTRGraphic;                   // +0xa84
+00459bb6	-     long                         TavernGameBlockBLGraphic;                   // +0xa88
+00459bb6	-     long                         TavernGameBlockBMGraphic;                   // +0xa8c
+00459bb6	-     long                         TavernGameBlockBRGraphic;                   // +0xa90
+00459bb6	-     CCharString                  RegionGraphFileName;                        // +0xa94
+00459bb6	-     float                        MouseCursorScaleX;                          // +0xa98
+00459bb6	-     float                        MouseCursorScaleY;                          // +0xa9c
+00459bb6	-     long                         MouseCursorGraphic;                         // +0xaa0
+00459bb6	-     long                         MouseLMBGraphic;                            // +0xaa4
+00459bb6	-     long                         MouseMMBGraphic;                            // +0xaa8
+00459bb6	-     long                         MouseRMBGraphic;                            // +0xaac
+00459bb6	-     long                         MouseOverlayGraphic;                        // +0xab0
+00459bb6	-     CPlayerGuiDef();
+00459bb6	+ template <> std::map<CCharString, long>::map();          // 0x00430345
+00459bb6	+ template <> std::map<CCharString, EGameAction>::map();   // 0x00454AEF
+00459e2a	- #pragma optimize("s", on)
+00459e2a	- // Naming (NF423 gen, 2026-11-25): the callee 0x00459E46 now binds its PDB spelling ??1CPlayerGuiDef@@UAE@XZ (the T1 tracker target; the self row's
+00459e2a	- //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CPlayerGuiDef_Destruct@@YIXPAX@Z.
+00459e2a	- class CPlayerGuiDef { public: virtual ~CPlayerGuiDef(); };
+00459e2a	- void* __fastcall CPlayerGuiDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+00459e2a	-     reinterpret_cast<CPlayerGuiDef*>(def)->CPlayerGuiDef::~CPlayerGuiDef();
+00459e2a	-     if (flags & 1)
+00459e2a	-         operator delete(def);
+00459e2a	-     return def;
+00459e2a	+ // CPlayerGuiDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012352DC: run the destructor 0x00459E46, then free the object when flag bit 0 is set
+00459e2a	+ // Leaf: ??_GCPlayerGuiDef@@UAEPAXI@Z
+00459e2a	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x004759B7 and FableWin.pdb 0x019266BF have the ??_E form.
+00459e2a	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00459BB6, included below with no code of its own (Option S).
+0045a0ee	- // NUISystem::CUILocaleGraphicsDef::CUILocaleGraphicsDef() -- the parent-def base (0x00430370), this class's vtable (0x01235344), the 12-byte member at +0x3c (its constructor @ 0x00453309 builds two allocator temporaries), then the three words at +0x48..+0x50 cleared
+0045a0ee	+ // Leaf: ??0CUILocaleGraphicsDef@NUISystem@@QAE@XZ
+0045a0ee	+ // NUISystem::CUILocaleGraphicsDef::CUILocaleGraphicsDef() -- the parent-def base (0x00430370), this class's vtable (0x01235344), the map at +0x3c (std::map<EWorldMapNameGraphic, unsigned long>::map @ 0x00453309), then the three words at +0x48..+0x50 cleared
+0045a0ee	- // The chunk label "CIcicleData::CIcicleData" is propagated; the vtable names the class (rtti-vtables.tsv). The member constructor label "CDisplayManager::CopyBackBufferToTexture" is propagated too.
+0045a0ee	+ // The chunk label "CIcicleData::CIcicleData" is propagated; the vtable names the class (rtti-vtables.tsv).
+0045a0ee	+ #pragma optimize("s", on)   // size-optimized def unit, as the deleting destructor 0x0045A117 shows (`pop ecx` after the free)
+0045a0ee	- struct CMember12_00453309 {                        // 12 bytes
+0045a0ee	-     void* _body[3];                                // an STLport map: three pointer words (4-aligned)
+0045a0ee	-     CMember12_00453309();                          // 0x00453309
+0045a0ee	+ typedef std::map<EWorldMapNameGraphic, unsigned long > CRegionNameGraphicMap;
+0045a0ee	+ template <> std::map<EWorldMapNameGraphic, unsigned long >::map();   // 0x00453309
+0045a0ee	-     CMember12_00453309 m_member3c;                 // +0x3c (Ego_r.pdb: std::map<EWorldMapNameGraphic,unsigned long> WorldMapRegionName)
+0045a0ee	+     CRegionNameGraphicMap WorldMapRegionName;                // +0x3c (Ego_r.pdb: std::map<EWorldMapNameGraphic,unsigned long> WorldMapRegionName)
+0045a0ee	-     : CParentDefClassBase(), m_member3c(), m_48(0), m_4c(0), m_50(0)
+0045a0ee	+     : CParentDefClassBase(), WorldMapRegionName(), m_48(0), m_4c(0), m_50(0)
+00465c54	+ // The tree base constructor 0x00451303 stays a call here, as retail has it in 0x00451ADD; STLport's body, so that the caller sees the same as before.
+00465c54	+ template <> __declspec(noinline) inline std::_Rb_tree_base<EWeaponClass, std::allocator<EWeaponClass> >::_Rb_tree_base(const std::allocator<EWeaponClass>& a) : _M_header(std::allocator<std::_Rb_tree_node<EWeaponClass> >(), (std::_Rb_tree_node<EWeaponClass>*)0) { _M_header._M_data = _M_header.allocate(1); }
+00465c54	+ #pragma optimize("y", on)   // the template copies are compiled at the end of the unit; 0x00451ADD has no ebp frame
+004e380e	- // CClockDef::CClockDef() -- base CSubDefClassBase(), this vtable, then the embedded CMember_00430345 member at +0x28
+004e380e	+ // Leaf: ??0CClockDef@@QAE@XZ
+004e380e	+ // CClockDef::CClockDef() -- base CSubDefClassBase(), this vtable, then the map Sound at +0x28
+004e380e	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; lea ecx,[esi+0x28] ; mov dword ptr [esi],offset CClockDef::`vftable' ; call CMember_00430345::CMember_00430345 ; mov eax,esi ; pop esi ; ret
+004e380e	+ // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; lea ecx,[esi+0x28] ; mov dword ptr [esi],offset CClockDef::`vftable' ; call std::map<CCharString, long>::map ; mov eax,esi ; pop esi ; ret
+004e380e	- // through rtti-vtables.tsv), then the member object at +0x28 is constructed out of line
+004e380e	- // @ 0x00430345. Base and member class names come from unique manifest labels, else from the
+004e380e	- // callee address. One of 16 bodies of this shape.
+004e380e	+ // through rtti-vtables.tsv), then the map Sound at +0x28 (its type in Ego_r.pdb: std::map<CCharString, long>) is
+004e380e	+ // constructed out of line @ 0x00430345. One of 16 bodies of this shape.
+004e380e	- struct CMember_00430345 {
+004e380e	-     CMember_00430345();                              // 0x00430345
+004e380e	+ typedef std::map<CCharString, long > CSoundMap;
+004e380e	+ template <> std::map<CCharString, long >::map();   // 0x00430345
+004e380e	-     CMember_00430345 m_member;                       // +0x28
+004e380e	+     CSoundMap Sound;                                 // +0x28
+004e380e	-     , m_member()
+004e380e	+     , Sound()
+004e3e2a	- // CTrapDef::CTrapDef() -- base definition constructor, own vtable, the member at +0x28 built out of line, the index at +0x40 set to -1
+004e3e2a	+ // Leaf: ??0CTrapDef@@QAE@XZ
+004e3e2a	+ // CTrapDef::CTrapDef() -- base definition constructor, own vtable, the map Sound at +0x28 built out of line, TriggerHelperName at +0x40 set to -1
+004e3e2a	- // Callees: the definition base constructor @ 0x0044C0C0 (the common def base behind the
+004e3e2a	- // propagated "CShoveHaPennyRegionDef" label), the member constructor @ 0x00430345 (a frame-pointer
+004e3e2a	- // body in the 0x43 module; the manifest's "CDisplayManager::CopyBackBufferToTexture" label is
+004e3e2a	- // propagated and rejected). This class's vtable is 0x01243054 (rtti-vtables.tsv: CTrapDef).
+004e3e2a	+ // Callees: the definition base constructor @ 0x0044C0C0, std::map<CCharString, long>::map @ 0x00430345. This class's vtable is 0x01243054 (rtti-vtables.tsv: CTrapDef).
+004e3e2a	- struct CTrapTrigger {                       // +0x28..+0x40, built out of line
+004e3e2a	-     unsigned char _body[0x18];
+004e3e2a	-     CTrapTrigger();                         // 0x00430345
+004e3e2a	+ typedef std::map<CCharString, long > CSoundMap;
+004e3e2a	+ template <> std::map<CCharString, long >::map();   // 0x00430345
+004e3e2a	-     CTrapTrigger m_trigger;                 // +0x28
+004e3e2a	+     CSoundMap    Sound;                     // +0x28
+004e3e2a	+     unsigned char _pad34[0xc];              // +0x34
+004e3e2a	-     , m_trigger()
+004e3e2a	+     , Sound()
+004fb2d0	- int __fastcall CWorldMap_DrawGetGranularity(const unsigned char* self)
+004fb2d0	+ // CWorldMap::DrawGetGranularity() const -- the size of a map block, for CIDrawWorldMap (`this` is that base, +0x04)
+004fb2d0	+ // Leaf: ?DrawGetGranularity@CWorldMap@@UBEJXZ
+004fb2d0	+ // Name: Ego_r.pdb 0x004CE950 and FableWin.pdb 0x01C860C0; slot 3 of the class table 0x01244AB4 in Fable.exe.
+004fb2d0	+ long CWorldMap::DrawGetGranularity() const
+004fb2d0	-     return *reinterpret_cast<const int*>(self + 76);
+004fb2d0	+     return Granularity;
+005066e0	- class CIDrawWorldMap {
+005066e0	-     CIDrawWorldMap() { }
+005066e0	+ // Fidelity: scaffolding, not retail. STLport's bodies of the three map<CCharString, long> constructors, compiled for size as their homes
+005066e0	+ //   0x00430022, 0x0043019F and 0x00430345 are; the constructor below still expands them.
+005066e0	+ #pragma optimize("s", on)
+005066e0	+ typedef pair<const CCharString, long> SBrushValue;
+005066e0	+ typedef _Rb_tree<CCharString, SBrushValue, _Select1st<SBrushValue>, less<CCharString>, allocator<SBrushValue> > SBrushTree;
+005066e0	+ template<> inline _Rb_tree_base<SBrushValue, allocator<SBrushValue> >::_Rb_tree_base(const allocator<SBrushValue>& a) : _M_header(a, 0)
+005066e0	+ { _M_header._M_data = _M_header.allocate(1); }
+005066e0	+ template<> inline SBrushTree::_Rb_tree(const less<CCharString>& comp, const allocator<SBrushValue>& a)
+005066e0	+     : _Rb_tree_base<SBrushValue, allocator<SBrushValue> >(a), _M_node_count(0), _M_key_compare(comp) { _M_empty_initialize(); }
+005066e0	+ template<> inline map<CCharString, long>::map() : _M_t(less<CCharString>(), allocator<SBrushValue>()) { }
+005066e0	+ #pragma optimize("", on)
+005066e0	+ class CAFile; class CASuspendableProcess; class CMap; class C2DCoordI; class CDrawMapInfo;
+005066e0	+ namespace std { template <class _Key, class _Compare, class _Alloc> class set; }
+005066e0	+     // Both class tables with every slot, in the order of the PDB class record (engine/CWorldMap.h): 0x01244AEC (31 slots) and 0x01244AB4 (12 slots).
+00506940	+ class CAFile; class CASuspendableProcess; class CMap; class C2DCoordI; class CDrawMapInfo;
+00506940	+ namespace std { template <class _Key, class _Compare, class _Alloc> class set; }
+00506940	+ class C3DVector; class C2DBoxI; class CCharString; class CAFile;
+00506940	+ namespace std { template <class _Tp> struct less; template <class _Tp> class allocator; template <class _Tp, class _Alloc> class vector; }
+00506940	+     // Both class tables with every slot, in the order of the PDB class record (engine/CWorldMap.h): 0x01244AEC (31 slots) and 0x01244AB4 (12 slots).
+0051cdd0	- int __fastcall CWorldMap_GetGranularity(const unsigned char* self)
+0051cdd0	+ // CWorldMap::GetGranularity() const -- the size of a map block
+0051cdd0	+ // Leaf: ?GetGranularity@CWorldMap@@UBEJXZ
+0051cdd0	+ // Name: Ego_r.pdb 0x004EAA00 and FableWin.pdb 0x01C78190; slot 12 of the class table 0x01244AEC in Fable.exe.
+0051cdd0	+ long CWorldMap::GetGranularity() const
+0051cdd0	-     return *reinterpret_cast<const int*>(self + 80);
+0051cdd0	+     return Granularity;
+0051cdf0	- class CIDrawWorldMap {
+0051cdf0	-     CIDrawWorldMap() { }
+0051cdf0	+ // Fidelity: scaffolding, not retail. STLport's bodies of the three map<CCharString, long> constructors, compiled for size as their homes
+0051cdf0	+ //   0x00430022, 0x0043019F and 0x00430345 are; the CWorldMap constructor below still expands them.
+0051cdf0	+ #pragma optimize("s", on)
+0051cdf0	+ typedef pair<const CCharString, long> SBrushValue;
+0051cdf0	+ typedef _Rb_tree<CCharString, SBrushValue, _Select1st<SBrushValue>, less<CCharString>, allocator<SBrushValue> > SBrushTree;
+0051cdf0	+ template<> inline _Rb_tree_base<SBrushValue, allocator<SBrushValue> >::_Rb_tree_base(const allocator<SBrushValue>& a) : _M_header(a, 0)
+0051cdf0	+ { _M_header._M_data = _M_header.allocate(1); }
+0051cdf0	+ template<> inline SBrushTree::_Rb_tree(const less<CCharString>& comp, const allocator<SBrushValue>& a)
+0051cdf0	+     : _Rb_tree_base<SBrushValue, allocator<SBrushValue> >(a), _M_node_count(0), _M_key_compare(comp) { _M_empty_initialize(); }
+0051cdf0	+ template<> inline map<CCharString, long>::map() : _M_t(less<CCharString>(), allocator<SBrushValue>()) { }
+0051cdf0	+ #pragma optimize("", on)
+0051cdf0	+ class CAFile; class CASuspendableProcess; class CMap; class C2DCoordI; class CDrawMapInfo;
+0051cdf0	+ namespace std { template <class _Key, class _Compare, class _Alloc> class set; }
+0051cdf0	+     // Both class tables with every slot, in the order of the PDB class record (engine/CWorldMap.h): 0x01244AEC (31 slots) and 0x01244AB4 (12 slots).
+0051ce00	- // CWorldMap::IsMapUsed @ 0x0051ce00
+0051ce00	- // Leaf: ?CWorldMap_IsMapUsed@@YIEPAVCWorldMap@@HH@Z
+0051ce00	- // Retail: mov eax,[esp+4]; mov ecx,[ecx+0x20]; lea eax,[eax+eax*8]; mov al,[ecx+eax*8+0x24]; ret 4
+0051ce00	- // __fastcall(this=ecx) with one 32-bit stack arg (map index). The map table
+0051ce00	- // base pointer lives at this+0x20; each entry is 0x48 (72) bytes
+0051ce00	- // (9*8 = index*9 scaled by *8 in the addressing mode), and the 'used' flag
+0051ce00	- // byte sits at entry+0x24. Returns that byte (a bool). Authored as an
+0051ce00	- // explicit __fastcall with a dummy edx slot so the index stays a STACK arg
+0051ce00	- // (matching __fastcall's ABI: this in ecx, first real arg on the stack).
+0051ce00	- struct MapEntry { char pad[0x24]; unsigned char used; char pad2[0x48-0x25]; };
+0051ce00	- class CWorldMap { public: char pad[0x20]; MapEntry* maps; };
+0051ce00	- unsigned char __fastcall CWorldMap_IsMapUsed(CWorldMap* self, int /*edx*/, int index)
+0051ce00	+ // CWorldMap::IsMapUsed(long) const -- is the map slot in use?
+0051ce00	+ // Leaf: ?IsMapUsed@CWorldMap@@UBE_NJ@Z
+0051ce00	+ // Name: Ego_r.pdb 0x004EAA30 and FableWin.pdb 0x01C78160; slot 11 of the class table 0x01244AEC in Fable.exe.
+0051ce00	+ bool CWorldMap::IsMapUsed(long map) const
+0051ce00	-     return self->maps[index].used;
+0051ce00	+     return Maps[map].Used;
+0051ce20	- // CWorldMap::GetMap @ 0x0051ce20
+0051ce20	- // Leaf: ?CWorldMap_GetMap@@YIPAXPAVCWorldMap@@PAXH@Z
+0051ce20	- // Retail bytes: 8b 44 24 04  8b 49 20  8d 04 c0  8b 44 c1 10  c2 04 00
+0051ce20	- //   mov eax,[esp+4]          ; index arg
+0051ce20	- //   mov ecx,[ecx+0x20]       ; this->m_maps (base of entry array)
+0051ce20	- //   lea eax,[eax+eax*8]      ; index*9
+0051ce20	- //   mov eax,[ecx+eax*8+0x10] ; m_maps[index].map (stride 0x48, field +0x10)
+0051ce20	- //   ret 4
+0051ce20	- // __fastcall accessor: returns the map pointer at offset +0x10 of the
+0051ce20	- // index-th 0x48-byte MapEntry in this->m_maps (stored at this+0x20).
+0051ce20	- // Written as an explicit __fastcall(this, edx, index) so the compiler emits
+0051ce20	- // this=ecx, the index on the stack, and a `ret 4` frame-cleanup.
+0051ce20	- struct MapEntry {
+0051ce20	-     char pad0[0x10];              // 0x00..0x0F
+0051ce20	-     void* map;                    // 0x10  <- returned field
+0051ce20	-     char pad1[0x48 - 0x10 - 4];   // pad the entry to a 0x48-byte stride
+0051ce20	- class CWorldMap { public:
+0051ce20	-     char pad[0x20];               // 0x00..0x1F
+0051ce20	-     MapEntry* m_maps;             // 0x20
+0051ce20	- void* __fastcall CWorldMap_GetMap(CWorldMap* thisptr, void* /*edx*/, int index)
+0051ce20	+ // CWorldMap::GetMap(long) -- the map of a slot
+0051ce20	+ // Leaf: ?GetMap@CWorldMap@@UAEAAVCMap@@J@Z
+0051ce20	+ // Name: FableWin.pdb 0x01C781D0; slot 18 of the class table 0x01244AEC in Fable.exe.
+0051ce20	+ CMap& CWorldMap::GetMap(long map)
+0051ce20	-     return thisptr->m_maps[index].map;
+0051ce20	+     return *Maps[map].PMap;
+0051ce40	- // Leaf: ?CWorldMap_PeekMap@@YIPAXPAVCWorldMap@@PAXH@Z
+0051ce40	- struct MapEntry {
+0051ce40	-     char pad[0x10];
+0051ce40	-     void* ptr;      // +0x10
+0051ce40	-     char pad2[0x48 - 0x10 - 4];
+0051ce40	+ // CWorldMap::PeekMap(long) const -- the map of a slot, read only
+0051ce40	+ // Leaf: ?PeekMap@CWorldMap@@UBEABVCMap@@J@Z
+0051ce40	+ // Name: Ego_r.pdb 0x004EAA50 and FableWin.pdb 0x01C78420; slot 19 of the class table 0x01244AEC in Fable.exe.
+0051ce40	- class CWorldMap { public:
+0051ce40	-     char pad[0x20];
+0051ce40	-     MapEntry* entries;  // +0x20
+0051ce40	+ const CMap& CWorldMap::PeekMap(long map) const
+0051ce40	+     return *Maps[map].PMap;
+0051ce40	- void* __fastcall CWorldMap_PeekMap(CWorldMap* self, void* /*edx*/, int n) {
+0051ce40	-     return self->entries[n].ptr;
+0051d1e0	- // Pick-any (EXTRA_RULES 2026-11-24, extended to respells by the 2026-12-15 ruling Q1): as a thin row this object also carries the unit's two
+0051d1e0	- //   unreferenced NEQ copies std::map<CCharString,long>::map (0x00430345, 54 v 25 B) and vector<CWorldMap::CPlayerPositionInfo>::vector(unsigned)
+0051d1e0	- //   (0x00515720, 114 v 105 B). Neither is called by this leaf. Both are object-identical (comdat_cmp) to the copies landed 0x005066E0's HEAD object
+0051d1e0	- //   already emits (PK_DEBT.tsv). A copy-EQ text would change the parent TU 0x005066E0, not this row.
+0051d1e0	+ // Pick-any (EXTRA_RULES 2026-11-24, extended to respells by the 2026-12-15 ruling Q1): as a thin row this object also carries the unit's
+0051d1e0	+ //   unreferenced copy of vector<CWorldMap::CPlayerPositionInfo>::vector(unsigned) (0x00515720, 114 v 105 B), object-identical (comdat_cmp) to
+0051d1e0	+ //   the copy in the object of 0x005066E0. This leaf does not call it. The unit's copies of the map<CCharString, long> constructors equal
+0051d1e0	+ //   their homes 0x00430345, 0x0043019F and 0x00430022.
+0062ee80	- // Leaf: ??0?$map@
+0062ee80	+ // Leaf: ??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@ABV01@@Z
+0062ee80	+ // Fidelity: scaffolding, not retail. STLport's body of the tree base constructor, compiled for size as its home 0x00450E6E is; the copy constructor
+0062ee80	+ //   below still expands it.
+0062ee80	+ #pragma optimize("s", on)
+0062ee80	+ template<> inline _Rb_tree_base<pair<const long, CCharString>, allocator<pair<const long, CCharString> > >::_Rb_tree_base(const allocator<pair<const long, CCharString> >& __a)
+0062ee80	+     : _M_header(_M_node_allocator_type(__a), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+0062ee80	+ #pragma optimize("", on)
+00738dc0	- // Leaf: ??0?$set@
+00738dc0	+ // Leaf: ??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z
+00738dc0	+ // Fidelity: scaffolding, not retail. STLport's body of the tree base constructor, compiled for size as its home 0x00451303 is; the copy constructor
+00738dc0	+ //   below still expands it.
+00738dc0	+ #pragma optimize("s", on)
+00738dc0	+ template<> inline _Rb_tree_base<EWeaponClass, allocator<EWeaponClass > >::_Rb_tree_base(const allocator<EWeaponClass >& __a)
+00738dc0	+     : _M_header(_M_node_allocator_type(__a), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+00738dc0	+ #pragma optimize("", on)
+007808b0	+ // The two constructors of the tree, homes 0x00430022 and 0x0043019F (scaffolding like the bodies below).
+007808b0	+ template<> inline _Rb_tree_base<EffectStringMapValue,allocator<EffectStringMapValue> >::_Rb_tree_base(const allocator<EffectStringMapValue>& a)
+007808b0	+     : _M_header(allocator<_Rb_tree_node<EffectStringMapValue> >(),(_Rb_tree_node<EffectStringMapValue>*)0) { _M_header._M_data=_M_header.allocate(1); }
+007808b0	+ template<> inline EffectStringMapTree::_Rb_tree(const less<CCharString>& c,const allocator<EffectStringMapValue>& a)
+007808b0	+     : _Rb_tree_base<EffectStringMapValue,allocator<EffectStringMapValue> >(a),_M_node_count(0),_M_key_compare(c) { _M_empty_initialize(); }
+009f9160	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+009f9160	+     FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+009f9160	- template <class _Key, class _Value, class _Compare, class _Alloc>
+009f9160	+ template <class _Pair> struct _Select1st {};
+009f9160	+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+009f9160	-     _Rb_tree<_Key, value_type, _Compare, _Alloc> _M_t;
+009f9160	+     _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+009f9160	+ // Fidelity: scaffolding, not retail. STLport's bodies of the constructors of the two maps below, compiled for size as their homes are; the
+009f9160	+ //   CProfileManager constructor still expands them.
+009f9160	+ #pragma optimize("s", on)
+009f9160	+ typedef pair<const long, CCharString> SNameValue;
+009f9160	+ typedef _Rb_tree<long, SNameValue, _Select1st<SNameValue>, less<long>, allocator<SNameValue> > SNameTree;
+009f9160	+ template<> inline _Rb_tree_base<SNameValue, allocator<SNameValue> >::_Rb_tree_base(const allocator<SNameValue>&)   // 0x00450E6E
+009f9160	+     : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+009f9160	+ template<> inline SNameTree::_Rb_tree(const less<long>& __comp, const allocator<SNameValue>& __a)   // 0x0045170F
+009f9160	+     : _Rb_tree_base<SNameValue, allocator<SNameValue> >(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+009f9160	+ template<> inline map<long, CCharString>::map() : _M_t(less<long>(), allocator<SNameValue>()) {}   // 0x00454AD1
+009f9160	+ typedef pair<const CCharString, long> SIDValue;
+009f9160	+ typedef _Rb_tree<CCharString, SIDValue, _Select1st<SIDValue>, less<CCharString>, allocator<SIDValue> > SIDTree;
+009f9160	+ template<> inline _Rb_tree_base<SIDValue, allocator<SIDValue> >::_Rb_tree_base(const allocator<SIDValue>&)   // 0x00430022
+009f9160	+     : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+009f9160	+ template<> inline SIDTree::_Rb_tree(const less<CCharString>& __comp, const allocator<SIDValue>& __a)   // 0x0043019F
+009f9160	+     : _Rb_tree_base<SIDValue, allocator<SIDValue> >(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+009f9160	+ template<> inline map<CCharString, long>::map() : _M_t(less<CCharString>(), allocator<SIDValue>()) {}   // 0x00430345
+009f9160	+ #pragma optimize("", on)
+00b420f0	+ // Fidelity: scaffolding, not retail. STLport's bodies of the two tree constructors of map<CCharString, long>, compiled for size as their
+00b420f0	+ //   homes 0x00430022 and 0x0043019F are; the function below still expands them.
+00b420f0	+ #pragma optimize("s", on)
+00b420f0	+ typedef pair<const CCharString, long> SStringLongValue;
+00b420f0	+ typedef _Rb_tree<CCharString, SStringLongValue, _Select1st<SStringLongValue>, less<CCharString>, allocator<SStringLongValue> > SStringLongTree;
+00b420f0	+ template<> inline _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >::_Rb_tree_base(const allocator<SStringLongValue>& a)
+00b420f0	+     : _M_header(allocator<_Rb_tree_node<SStringLongValue> >(), (_Rb_tree_node<SStringLongValue>*)0)
+00b420f0	+ { _M_header._M_data = _M_header.allocate(1); }
+00b420f0	+ template<> inline SStringLongTree::_Rb_tree(const less<CCharString>& c, const allocator<SStringLongValue>& a)
+00b420f0	+     : _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
+00b420f0	+ #pragma optimize("", on)
+CBlendedParticleEffectSet.h	(header) see README
+COpinionPersonalityDef.h	(header) see README
+CPlayerGuiDef.h	(header) see README
