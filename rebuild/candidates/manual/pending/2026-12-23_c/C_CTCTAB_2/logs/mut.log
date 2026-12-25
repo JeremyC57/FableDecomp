@@ -1,0 +1,29 @@
+0 a member gets another value: 007445e0 FAIL rc=1 WITH-ROW line 146: At<long>(p, 0x1c) == -1
+log own-0 ptr-c base-0 delete  table BBBDBBBDDDDBBDDDBBBBDDBBBBB
+ want 007445e0_TEST PASS
+1 the class table loses one own function (slot 14 falls back to CTCBase): 007445e0 FAIL rc=1 WITH-ROW line 166: strcmp(g_ran, "BBBDBBBDDDDBBDDDBBBBDDBBBBB") == 0
+log own-0 ptr-c base-0 delete  table BBBDBBBDDDDBBBDDBBBBDDBBBBB
+ want 007445e0_TEST PASS
+2 a member gets another value: 0070a520 FAIL rc=1 WITH-ROW line 100: At<long>(p, 0x1c) == 1
+log decals-10 list-c base-0 delete  table BBBBBBBBBBBBBBBBBBBBDDBBBBB
+ want 0070a520_TEST PASS
+3 a callee gets another argument: 007e57c0 FAIL rc=1 WITH-ROW line 94: empty() && count == 5
+log base-0 delete  table BBBBBBBDDBDBBBBBBBBBDDBBBBBD
+ want 007e57c0_TEST PASS
+4 a condition is turned round: 007311f0 FAIL rc=1 WITH-ROW line 31: strcmp(Run(0), "ap") == 0
+line 32: strcmp(Run(1), "as") == 0
+line 33: strcmp(Run(2), "a") == 0
+line 34: strcmp(Run(-1), "a") == 0
+ want 007311f0_TEST PASS
+5 a loop starts one too late: 00684420 FAIL rc=1 WITH-ROW deed 0
+log own-0 ptr-344 base-0 delete  table DBBBBDBDDBBBBDBBBBBBDDDBBBB
+ want 00684420_TEST PASS
+6 the first price rule is left out: 007744a0 FAIL rc=1 WITH-ROW line 217: g_stock[0].Quantity == 8.0f && g_stock[0].PriceMultiplier == 2.0f && g_stock[0].MaxStock == 8.0f && g_stock[0].RestockPeriod == 4 && g_stock[0].RestockPeriodRandomness == 5.0f
+log base+0 ptr+10 def21 name  table DBBDBDBDDBBBBBBBBBBBDDDBBBB
+ want 007744a0_TEST PASS
+7 the open mesh and the closed mesh are swapped: 007306c0 FAIL rc=1 ALONE line 86: strcmp(Run(true, true, 11, 22, 5, 0), "string77 complex0 clear0 name0 def53 open0 init100 blocking0 event11 damage10 force1 ") == 0
+log string77 complex0 clear0 name0 def53 close0 init100 blocking1 event22 damage10 
+log string77 complex0 clear0 name0 def53 open0 init100 event22 force1 
+line 88: strcmp(Run(true, false, 0, 22, 4, 0), "string77 complex0 clear0 name0 def53 open0 init100 force1 ") == 0
+log string77 complex0 clear0 name0 def53 close0 init100 
+ want 007306c0_TEST PASS
