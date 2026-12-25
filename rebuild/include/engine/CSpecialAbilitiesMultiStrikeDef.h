@@ -35,5 +35,19 @@ public:
     virtual void Copy(const CDefClassBase*);
     CSpecialAbilitiesMultiStrikeDef& operator=(const CSpecialAbilitiesMultiStrikeDef&);
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DTOR_DECL
+    // Opt-in (row 0x00457178): the destructor ??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ 0x0045720A (Ego_r.pdb 0x0045FD1E, FableWin.pdb 0x01940BEC) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSpecialAbilitiesMultiStrikeDef();
+#endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DEF_OVERRIDES
+    // Opt-in (row 0x00457178): the default constructor and the overrides of slots 18 and 20 of the class table 0x0123412C, as both PDBs' class records
+    // declare them (0x00457178, 0x00472415, 0x004571E8). Declarations only.
+public:
+    CSpecialAbilitiesMultiStrikeDef();
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #endif

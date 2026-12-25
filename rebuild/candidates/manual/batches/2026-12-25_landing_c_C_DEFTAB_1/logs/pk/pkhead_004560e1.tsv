@@ -1,0 +1,15 @@
+# leaf ??0CHeroStatsDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@VCAppearanceModifierScalingDef@@@@QAE@ABUSAllocator@@PAVCAppearanceModifierScalingDef@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@J@@QAE@ABUSAllocator@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@M@@QAE@ABUSAllocator@@PAM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@VCAbilityTrackDef@@@@QAE@ABUSAllocator@@PAVCAbilityTrackDef@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCAppearanceModifierScalingDef@@@@QAE@ABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@J@@QAE@ABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@M@@QAE@ABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCAbilityTrackDef@@@@QAE@ABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCAppearanceModifierScalingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCAbilityTrackDef@@@@QAE@XZ
+EQ	EQ	00456182	b,c	pickany	28	28	n	y	??_GCHeroStatsDef@@UAEPAXI@Z

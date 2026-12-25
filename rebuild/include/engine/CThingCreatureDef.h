@@ -193,6 +193,12 @@ public:
     CThingCreatureDef();
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREDEF_DTOR_DECL
+    // Opt-in (row 0x00670F70): the destructor ??1CThingCreatureDef@@UAE@XZ 0x00671100 (Ego_r.pdb 0x006A4280, FableWin.pdb 0x01FB51F0) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CThingCreatureDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(91, sizeof(CThingCreatureDef)==0x14c);
 #ifdef FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS

@@ -1,0 +1,3 @@
+00459471.obj ??_7CThingMarkerDef@@6B@ retail 01233264 slots 25 OK notes 0
+  0 OK 00459471 ??_ECThingMarkerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -7,6 +7,12 @@
 // 4 below the PDB, as here). Container members are opaque bytes with their real type in the comment.
 #include "rebuild_abi.h"
 #include "engine/CParentDefClassBase.h"
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS   // opt-in (row 0x004560E1): every table as the STLport vector of its Ego_r.pdb type; same offsets
+#define FABLE_RETAIL_CHEROSTATSDEF_APPEARANCESCALING
+#define FABLE_RETAIL_CHEROSTATSDEF_RENOWNLEVELS
+#define FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
+#define FABLE_RETAIL_HUD_STAMINA_PASS30
+#endif
 #ifdef FABLE_RETAIL_CHEROSTATSDEF_APPEARANCESCALING
 class CAppearanceModifierScalingDef;
 #include "stlport/fable_containers.h"
@@ -56,7 +62,11 @@ public:
     // Opt-in (kit P2_HS_2, rows 0x0057AAD9 CTCHeroStats::GetPercentageThroughRenownLevel / 0x0057AB6A GetMaxBoastingCrowdForRenownLevel):
     // the renown tables as Ego_r.pdb types them (STLport vector<long>, 0xC: size() at 0x0057AAEE `mov edx,[eax+0B0h] ; add eax,0ACh ; sub edx,[eax] ; sar edx,2`). No layout change.
     std::vector<long> RenownLevelCosts;                          // +0xac
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
+    std::vector<long> RenownLevelMaxFollowers;
+#else
     unsigned char RenownLevelMaxFollowers[0xc];                  // +0xb8 vector<long>
+#endif
     std::vector<long> RenownLevelMaxBoastingCrowd;               // +0xc4
 #else
     unsigned char RenownLevelCosts[0xc];                         // +0xac vector<long>
@@ -71,20 +81,36 @@ public:
     long          MoralityChangeOnTheftFromShop;                 // +0xe4
     long          MoralityChangeOnPicklock;                      // +0xe8
     long          MoralityChangeOnVandalism;                     // +0xec
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
+    std::vector<float> TradeSkillForGuileLevel;
+#else
     unsigned char TradeSkillForGuileLevel[0xc];                  // +0xf0 vector<float>
+#endif
 #ifdef FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
     std::vector<CAbilityTrackDef> StatLevels;
 #else
     unsigned char StatLevels[0xc];                               // +0xfc vector<CAbilityTrackDef>
 #endif
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
+    std::vector<float> MaxHitPointsPerHealthLevel;
+#else
     unsigned char MaxHitPointsPerHealthLevel[0xc];               // +0x108 vector<float>
+#endif
 #ifdef FABLE_RETAIL_HUD_STAMINA_PASS30
     std::vector<long> MaxStaminaPointsPerMagicPowerLevel;        // +0x114
 #else
     unsigned char MaxStaminaPointsPerMagicPowerLevel[0xc];       // +0x114 vector<long>
 #endif
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
+    std::vector<float> SoundDistanceMultiplierPerStealthLevel;
+#else
     unsigned char SoundDistanceMultiplierPerStealthLevel[0xc];   // +0x120 vector<float>
+#endif
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
+    std::vector<float> VisibilityMultiplierPerStealthLevel;
+#else
     unsigned char VisibilityMultiplierPerStealthLevel[0xc];      // +0x12c vector<float>
+#endif
 #ifdef FABLE_RETAIL_CHEROSTATSDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CHeroStatsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
@@ -106,6 +132,12 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
+#endif
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_DTOR_DECL
+    // Opt-in (row 0x004560E1): the destructor ??1CHeroStatsDef@@UAE@XZ 0x0045619E (Ego_r.pdb 0x00472160, FableWin.pdb 0x019364FF) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CHeroStatsDef();
 #endif
 };
 FABLE_STATIC_ASSERT_AT(71, sizeof(CHeroStatsDef) == 0x138);

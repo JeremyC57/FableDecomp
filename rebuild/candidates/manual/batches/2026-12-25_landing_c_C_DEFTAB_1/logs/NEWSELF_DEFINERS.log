@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 31237 landed candidate objects
+orphan check: preprocessor cache 30879 hits, 1507 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31215 hits (1149 of them thin rows read from their unit), 22 compiled ($S/orphan_cache)
+  ??_GCArmourDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatTypeDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHeroStatsDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCInventoryDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingCreatureDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingGroupDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingHolySiteDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingMarkerDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingObjectDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingPhysicalSwitchDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingVillageDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared

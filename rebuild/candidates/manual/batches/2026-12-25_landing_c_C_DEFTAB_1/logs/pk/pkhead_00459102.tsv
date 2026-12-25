@@ -1,0 +1,4 @@
+# leaf ??0CThingObjectDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CEngineGraphic@@QAE@XZ
+NEQ	NEQ	00454b4c	b,c	pickany	5	19	n	n	??1CThingBaseDef@@UAE@XZ
+EQ	EQ	004592ec	b,c	pickany	28	28	n	y	??_GCThingObjectDef@@UAEPAXI@Z

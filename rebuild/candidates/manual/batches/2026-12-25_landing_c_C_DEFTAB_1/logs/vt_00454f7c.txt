@@ -1,0 +1,3 @@
+00454f7c.obj ??_7CThingPhysicalSwitchDef@@6B@ retail 0123339c slots 25 OK notes 0
+  0 OK 0045951b ??_ECThingPhysicalSwitchDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

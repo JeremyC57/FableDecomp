@@ -13,7 +13,9 @@ public:
  virtual void Transfer(CPersistContext & p0);
  CThingObjectDef(const CThingObjectDef & p0);
  CThingObjectDef();
+#ifndef FABLE_RETAIL_CTHINGOBJECTDEF_IMPLICIT_DTOR   // retail: the compiler's own; the deleting destructor 0x004592EC calls ~CThingBaseDef 0x00454B4C
  virtual ~CThingObjectDef();
+#endif
  CThingObjectDef & operator=(const CThingObjectDef & p0);
 public:
  CEngineGraphic Graphic;
@@ -25,7 +27,7 @@ public:
  long DieOffTimer;
  bool IsFragile:1,IsClothing:1,IsSelfIlluminating:1,UseHighDetailQuadTree:1,Electrocutable:1;
 };
-FABLE_STATIC_ASSERT(sizeof(CThingObjectDef)==0x9c);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CThingObjectDef)==0x9c);
 
 #else
 // CThingObjectDef (new shared header, chunk 867, row 0x00590F0B CTCInventory::GetItemsListUIComponentPC): the def class of a

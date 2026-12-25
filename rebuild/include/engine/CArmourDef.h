@@ -6,7 +6,7 @@
 #ifdef FABLE_RETAIL_CARMOURDEF_AUGMENTATIONRESPONSE
 #include "engine/EObjectAugmentationType.h"
 #endif
-#ifdef FABLE_RETAIL_CARMOURDEF_DTOR
+#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) || defined(FABLE_RETAIL_CARMOURDEF_DTOR_DECL)
 #include "engine/EObjectAugmentationType.h"
 #endif
 #if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER)
@@ -17,7 +17,7 @@ class __declspec(novtable) CArmourDef:public CParentDefClassBase {
 #else
 class CArmourDef:public CParentDefClassBase {
 #endif
-#ifdef FABLE_RETAIL_CARMOURDEF_DTOR
+#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) || defined(FABLE_RETAIL_CARMOURDEF_DTOR_DECL)   // _DTOR_DECL: opt-in (row 0x00458573), the same without novtable
 // NF84 opt-in (round 7, q11044 binder, row 0x004585BD itself): the destructor ??1CArmourDef@@UAE@XZ (Ego_r.pdb 0x00465A8E, FableWin.pdb
 // 0x0194A5A8; retail 0x004585BD, called by the scalar deleting destructor 0x004585A1) and the three maps it destroys as their real
 // member types: AugmentationResponse map<EObjectAugmentationType,float> (+0x3C, tree dtor 0x00451A85), DamageTypeResponse and

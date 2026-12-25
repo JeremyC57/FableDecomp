@@ -43,6 +43,9 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
     //   ?GetSizeofClass@CBrainDef@@UAEKXZ 0x00459A9E (Ego_r.pdb + FableWin.pdb)
 public:
     CBrainDef();
+#ifdef FABLE_RETAIL_CBRAINDEF_DTOR_DECL
+    virtual ~CBrainDef();                                // opt-in (row 0x00459A6F): ??1CBrainDef@@UAE@XZ 0x00459ABE stays a call in the deleting destructor 0x00459AA2
+#endif
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();

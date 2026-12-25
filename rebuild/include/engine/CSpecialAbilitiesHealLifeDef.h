@@ -38,6 +38,12 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_DTOR_DECL
+    // Opt-in (row 0x00457973): the destructor ??1CSpecialAbilitiesHealLifeDef@@UAE@XZ 0x004579C2 (Ego_r.pdb 0x0046A6C3, FableWin.pdb 0x0194501B) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CSpecialAbilitiesHealLifeDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(13, sizeof(CSpecialAbilitiesHealLifeDef)==0x60);
 #else

@@ -1,0 +1,3 @@
+00459537.obj ??_7CThingGroupDef@@6B@ retail 01234f8c slots 25 OK notes 0
+  0 OK 00459550 ??_ECThingGroupDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

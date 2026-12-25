@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/45/CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass_00457829_test.cpp: gains SHARED_HEADER_AVAILABLE CSpecialAbilitiesPhysicalShieldDef (engine/CSpecialAbilitiesPhysicalShieldDef.h)
+NOTE	rebuild/tests/00/45/CSpecialAbilitiesPhysicalShieldDef_Copy_0045fede_test.cpp: gains SHARED_HEADER_AVAILABLE CSpecialAbilitiesPhysicalShieldDef (engine/CSpecialAbilitiesPhysicalShieldDef.h)
+NOTE	rebuild/tests/00/46/CSpecialAbilitiesDrainLifeDef_Copy_004600c6_test.cpp: gains SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDef (engine/CSpecialAbilitiesDrainLifeDef.h)

@@ -168,4 +168,14 @@ public:
 private:
  long TablePos;
 };
+#ifdef FABLE_RETAIL_CDEFSTRING_VECTOR_CTOR_ITERATOR_SPEED
+// Fidelity: scaffolding, not retail (opt-in, rows 0x00457178 and 0x00457776). VC7.1 writes the vector constructor iterator with the setting of the first
+// function that uses it; this one, before the row's `#pragma optimize("s", on)`, makes it the 48 bytes of the home 0x004038C0. Never called.
+namespace {
+struct CDefStringArray { CDefString Strings[2]; CDefStringArray(); };
+CDefStringArray::CDefStringArray()
+{
+}
+}
+#endif
 #endif

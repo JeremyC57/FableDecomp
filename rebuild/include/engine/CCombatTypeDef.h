@@ -46,6 +46,12 @@ public:
     CCombatTypeDef();
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CCOMBATTYPEDEF_DTOR_DECL
+    // Opt-in (row 0x00455DA3): the destructor ??1CCombatTypeDef@@UAE@XZ 0x00455DFF (Ego_r.pdb 0x00471512, FableWin.pdb 0x019334E0) stays a call in the deleting destructor, slot 0, as in Fable.exe.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~CCombatTypeDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(19, sizeof(CCombatTypeDef)==0xac);
 #else

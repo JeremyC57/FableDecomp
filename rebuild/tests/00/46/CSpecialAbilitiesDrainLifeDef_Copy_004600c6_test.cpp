@@ -1,25 +1,32 @@
+// behaviour test for 0x004600C6: CSpecialAbilitiesDrainLifeDef::Copy hands this and the source object to CSpecialAbilitiesDrainLifeDef::operator=
+// The class is a model that is never constructed (no class table); its operator= is a stub here.
 #include <cstdio>
-#include "rebuild_abi.h"
 
-class CSpecialAbilitiesDrainLifeDef;
+class CDefClassBase;
+class CSpecialAbilitiesDrainLifeDef { public:
+    virtual void Copy(const CDefClassBase* other);
+    CSpecialAbilitiesDrainLifeDef& operator=(const CSpecialAbilitiesDrainLifeDef& other);
+};
 
-static int g_called = 0;
-extern "C" void __fastcall CSpecialAbilitiesDrainLifeDef_Copy_base(
-    CSpecialAbilitiesDrainLifeDef* thisptr, void* src)
+static int g_calls = 0;
+static const void* g_this = 0;
+static const void* g_other = 0;
+CSpecialAbilitiesDrainLifeDef& CSpecialAbilitiesDrainLifeDef::operator=(const CSpecialAbilitiesDrainLifeDef& other)
 {
-    (void)thisptr; (void)src;
-    g_called = 1;
+    ++g_calls; g_this = this; g_other = &other;
+    return *this;
 }
 
-void __fastcall CSpecialAbilitiesDrainLifeDef_Copy(
-    CSpecialAbilitiesDrainLifeDef* thisptr, void* src);
+static unsigned long g_dst[4];
+static unsigned long g_src[4];
 
 int main()
 {
-    CSpecialAbilitiesDrainLifeDef* obj = (CSpecialAbilitiesDrainLifeDef*)0x1000;
-    void* src = (void*)0x2000;
-    CSpecialAbilitiesDrainLifeDef_Copy(obj, src);
-    if (g_called == 1)
-        printf("PASS_004600c6\n");
-    return 0;
+    ((CSpecialAbilitiesDrainLifeDef*)(g_dst))->CSpecialAbilitiesDrainLifeDef::Copy((const CDefClassBase*)(g_src));
+    if (g_calls == 1 && g_this == (const void*)g_dst && g_other == (const void*)g_src) {
+        std::printf("PASS_004600c6\n");
+        return 0;
+    }
+    std::printf("FAIL_004600c6 calls=%d\n", g_calls);
+    return 1;
 }

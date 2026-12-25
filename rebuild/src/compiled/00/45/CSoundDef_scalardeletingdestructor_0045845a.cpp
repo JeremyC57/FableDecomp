@@ -1,24 +1,5 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// 0x0045845a  CSoundDef::`scalar deleting destructor'
-// Standard MSVC scalar/vector-deleting-destructor thunk:
-//   push esi; mov esi,ecx; call <dtor>; test [esp+8],1; je +7;
-//   push esi; call operator delete; pop ecx; mov eax,esi; pop esi; ret 4
-
-class CLandscapeBackgroundPatch;
-
-// scalar destructor (this in ecx) -- relocation-masked target
-extern "C" void __fastcall CSoundDef_dtor(CLandscapeBackgroundPatch* thisptr);
-// operator delete(void*) -- relocation-masked target
-
-// __fastcall(this, unsigned flag) modeled as __fastcall with an edx filler
-// so the flag argument lands on the stack (ret 4).
-void* __fastcall LandscapeBackgroundPatch_vector_deleting_dtor(
-    CLandscapeBackgroundPatch* thisptr, int /*edx*/, unsigned int flag)
-{
-    CSoundDef_dtor(thisptr);
-    if (flag & 1)
-        operator delete(thisptr);
-    return thisptr;
-}
+// CSoundDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012349B4: run the destructor 0x00458476, then free the object when flag bit 0 is set
+// Leaf: ??_GCSoundDef@@UAEPAXI@Z
+// Name: written by the compiler; FableWin.pdb 0x01949830 has it, Ego_d.pdb has the ??_E form.
+// TU: VC7.1 writes it beside the class table, in the unit of 0x00458413, included below with no code of its own (Option S).
+#include "../src/compiled/00/45/CSoundDef_CSoundDef_00458413.cpp"

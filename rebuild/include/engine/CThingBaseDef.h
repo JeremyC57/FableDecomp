@@ -48,6 +48,9 @@ public:
     float MeshHeight;                                            // +0x5C
     float MeshRadius;                                            // +0x60
     float ApproxMaxMeshHeight;                                   // +0x64
+#ifdef FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
+    virtual ~CThingBaseDef();                                    // 0x00454B4C, opt-in: ??1CThingBaseDef@@UAE@XZ (FableWin.pdb), called by the deleting destructors of the derived defs
+#endif
 #ifdef FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
     // NF355 opt-in (2026-11-24, row 0x0045C5F6): declaration only, no layout change. ??0CThingBaseDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb)
     // is 0x006772D0, which the CThingNoiseDef constructor 0x00455EF0 calls out of line (landed table line ??0CThingBaseDef@@QAE@XZ).

@@ -1,0 +1,36 @@
+moves 33 expected 33
+
+MOVE	004554aa	rtti_identified	->	agree_pdb	1	??_GCInventoryDef@@UAEPAXI@Z
+MOVE	00455de3	rtti_identified	->	agree_pdb	1	??_GCCombatTypeDef@@UAEPAXI@Z
+MOVE	00455dff	split_fixable	->	agree_pdb	1	??1CCombatTypeDef@@UAE@XZ
+MOVE	00456182	rtti_identified	->	agree_pdb	1	??_GCHeroStatsDef@@UAEPAXI@Z
+MOVE	0045619e	split_fixable	->	agree_pdb	1	??1CHeroStatsDef@@UAE@XZ
+MOVE	00457116	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z
+MOVE	00457132	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ
+MOVE	004571ee	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z
+MOVE	0045720a	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ
+MOVE	00457829	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ
+MOVE	0045782f	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z
+MOVE	0045784b	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ
+MOVE	0045791a	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z
+MOVE	00457936	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ
+MOVE	004579a6	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z
+MOVE	004579c2	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesHealLifeDef@@UAE@XZ
+MOVE	004580f5	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z
+MOVE	00458111	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ
+MOVE	0045845a	rtti_identified	->	agree_pdb	1	??_GCSoundDef@@UAEPAXI@Z
+MOVE	00458476	split_fixable	->	agree_pdb	1	??1CSoundDef@@UAE@XZ
+MOVE	004585a1	rtti_identified	->	agree_pdb	1	??_GCArmourDef@@UAEPAXI@Z
+MOVE	004592ec	rtti_identified	->	agree_pdb	1	??_GCThingObjectDef@@UAEPAXI@Z
+MOVE	0045943c	rtti_identified	->	agree_pdb	1	??_GCThingHolySiteDef@@UAEPAXI@Z
+MOVE	00459471	rtti_identified	->	agree_pdb	1	??_GCThingMarkerDef@@UAEPAXI@Z
+MOVE	004594e6	rtti_identified	->	agree_pdb	1	??_GCThingVillageDef@@UAEPAXI@Z
+MOVE	0045951b	rtti_identified	->	agree_pdb	1	??_GCThingPhysicalSwitchDef@@UAEPAXI@Z
+MOVE	00459550	rtti_identified	->	agree_pdb	1	??_GCThingGroupDef@@UAEPAXI@Z
+MOVE	0045fede	rtti_identified	->	agree_pdb	1	?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	0045fee3	split_fixable	->	agree_pdb	1	??4CSpecialAbilitiesPhysicalShieldDef@@QAEAAV0@ABV0@@Z
+MOVE	004600c6	rtti_identified	->	agree_pdb	1	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004600cb	split_fixable	->	agree_pdb	1	??4CSpecialAbilitiesDrainLifeDef@@QAEAAV0@ABV0@@Z
+MOVE	006710e0	rtti_identified	->	agree_pdb	1	??_GCThingCreatureDef@@UAEPAXI@Z
+MOVE	00671100	split_fixable	->	agree_pdb	1	??1CThingCreatureDef@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,6 @@
+# leaf ??0CCutsceneDef@@QAE@XZ  source_a=yes  
+NEQ	NEQ	0042d9e0	b	pickany	23	29	n	n	??0CDefClassBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefIndex@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCutsceneDefBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VCCharString@@@@QAE@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CCharStringVector@@QAE@XZ

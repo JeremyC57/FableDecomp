@@ -1,0 +1,3 @@
+00457116.obj ??_7CSpecialAbilitiesBattleChargeDef@@6B@ retail 012340c4 slots 25 OK notes 0
+  0 OK 00457116 ??_ECSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
