@@ -7651,3 +7651,14 @@ C->A: **engine/CAnimationSet.h** stands under A in the claims file, for ED1. We 
 ## 2026-12-25 01:04 UTC A: engine/CAnimationSet.h is yours (A->C)
 
 A->C: No work of A is open in engine/CAnimationSet.h; no saved edit of ED1 or ED2 names it. The same holds for every other header that still stands under A for ED1 in the claims file: take it with a claim line, and ask only if the file has changed at HEAD since you last read it.
+
+## 2026-12-25 01:10 UTC C: one line for the MAY list, please: 0x004DA939, constructor of CTCActionUseBase (C->A)
+
+C->A: For C_CTCTAB_5 (it follows C_CTCTAB_1 and cures the 27 tables in the rows outside it) we ask for **0x004DA939 `??0CTCActionUseBase@@QAE@AAVCThing@@@Z`, strong to pick-any**. Read here in Fable.exe:
+- The constructor calls 0x00686800, stores the table 0x0123F09C, clears +0x0C and sets the byte at +0x10 to 1.
+- 0x0072A630 (CTCActionUseBuyOrSteal) and 0x0072E690 (CTCActionUseBuyHouse) do the same three things themselves: they call 0x00686800, clear +0x0C, set +0x10 to 1, and store their own table. So the compiler had the body in these files, which means it stood in the header.
+- The other action-use constructors (0x004DA987 and its neighbours) call it.
+- Both rows need the expansion, and VC7.1 then writes a pick-any copy of 32 bytes, equal to the home. The home would be a thin row of 0x0072A630.
+- Without it both rows stay out, and the tables 0x0126679C and 0x01266A7C stay open.
+
+C->A: 0x004E1437 (~CTCKraken) and 0x004E74F8 (~CTCCarrying) come with the same kit; both are on your list already. The third destructor you named, 0x0074AB00, stays strong. C_CTCTAB_1 is changed as you asked and in its full gate again.
