@@ -6,6 +6,11 @@
 // larger), so retail sizeof is 0x120 (Ego_r 312 = 0x138). Includers define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE and
 // FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE and include engine/CCombatActionBase.h and engine/C3DVector.h first.
 class CCreatureAction_JumpOutFromCover : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_JUMPOUTFROMCOVER_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_JumpOutFromCover(const CCreatureAction_JumpOutFromCover& other);   // 0x0097B620
+#endif
 public:
 #ifdef FABLE_RETAIL_MOVE_FROM_COVER_PASS30
     // FableWin 02C1DE50 constructs the base with the named sound before copying JumpDirection.

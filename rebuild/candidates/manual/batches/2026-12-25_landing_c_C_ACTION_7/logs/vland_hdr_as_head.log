@@ -1,0 +1,186 @@
+addr       parity           behav  name
+00855be0   RELOCATION_MATCH PASS   CCreatureAction_StartBlocking
+008b8190   RELOCATION_MATCH PASS   CCreatureAction_LeapLong
+008bb670   RELOCATION_MATCH PASS   CCreatureAction_CastPhysicalShieldSpell
+008bbab0   RELOCATION_MATCH PASS   CCreatureAction_FinishWillTurncoatSpell
+008bc0c0   RELOCATION_MATCH PASS   CCreatureAction_CastWillHarvestSoulSpell
+008bd040   RELOCATION_MATCH PASS   CCreatureAction_TeleportIn
+008bd280   RELOCATION_MATCH PASS   CCreatureAction_CastUnholyPowerSpell
+008c3810   RELOCATION_MATCH PASS   CCreatureAction_JackGetUp
+008c5cf0   WARN STANDIN_LEAF ??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z (catalog CCreatureAction_WaspQueenDiveAttack::`scalar_deleting_destructor'; names another function)
+008c5cf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ca700   RELOCATION_MATCH PASS   CCreatureAction_NymphIdleAfterShot
+008cdff0   RELOCATION_MATCH PASS   CCreatureAction_ReleaseTimeSpell
+008e4560   RELOCATION_MATCH PASS   CCreatureAction_IceTrollIcicleAssaultOutOf
+008e4ad0   RELOCATION_MATCH PASS   CCreatureAction_DragonStrafeOutOf
+008e6880   RELOCATION_MATCH PASS   CCreatureAction_CastStrengthBerserk
+00907320   RELOCATION_MATCH PASS   CCreatureAction_FodderPrimaryAttack
+009074c0   RELOCATION_MATCH PASS   CCreatureAction_FodderIdle
+00907fb0   RELOCATION_MATCH PASS   CCreatureAction_TrollWhackGroundBase
+00951b20   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00951b20   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00951b20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00951b20   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00951b20   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00951b20   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackDragon (engine/CAIStateGroup_JackDragon.h)
+00951b20   RELOCATION_MATCH PASS   FlyOutOfGround
+00953530   RELOCATION_MATCH PASS   CCreatureAction_DragonHoverOutOf
+0095cac0   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenLashOutAttack
+0096c0a0   WARN STANDIN_LEAF ??_GCCreatureAction_WhisperSommersaultForward@@UAEPAXI@Z (catalog CCreatureAction_WhisperSommersaultForward::`scalar_deleting_destructor'; names another function)
+0096c0a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0096c760   WARN STANDIN_LEAF ??_GCCreatureAction_ThunderLightningStorm@@UAEPAXI@Z (catalog CCreatureAction_ThunderLightningStorm::`scalar_deleting_destructor'; names another function)
+0096c760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00977320   RELOCATION_MATCH PASS   CCreatureAction_JackFall
+009774e0   WARN STANDIN_LEAF ??_GCCreatureAction_JackFall@@UAEPAXI@Z (catalog CCreatureAction_JackFall::`scalar_deleting_destructor'; names another function)
+009774e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0097cff0   RELOCATION_MATCH PASS   CCreatureAction_VillagerAdvance
+0097d170   WARN STANDIN_LEAF ??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z (catalog CCreatureAction_VillagerBackOff::`scalar_deleting_destructor'; names another function)
+0097d170   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 26
+  00855be0 RELOCATION_MATCH CCreatureAction_StartBlocking::??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z
+  008b8190 RELOCATION_MATCH CCreatureAction_LeapLong::??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z
+  008bb670 RELOCATION_MATCH CCreatureAction_CastPhysicalShieldSpell::??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bbab0 RELOCATION_MATCH CCreatureAction_FinishWillTurncoatSpell::??0CCreatureAction_FinishWillTurncoatSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bc0c0 RELOCATION_MATCH CCreatureAction_CastWillHarvestSoulSpell::??0CCreatureAction_CastWillHarvestSoulSpell@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008bd040 RELOCATION_MATCH CCreatureAction_TeleportIn::??0CCreatureAction_TeleportIn@@QAE@AAVCThingCreatureBase@@_N@Z
+  008bd280 RELOCATION_MATCH CCreatureAction_CastUnholyPowerSpell::??0CCreatureAction_CastUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008c3810 RELOCATION_MATCH CCreatureAction_JackGetUp::??0CCreatureAction_JackGetUp@@QAE@AAVCThingCreatureBase@@@Z
+  008c5cf0 RELOCATION_MATCH CCreatureAction_WaspQueenDiveAttack::??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z
+  008ca700 RELOCATION_MATCH CCreatureAction_NymphIdleAfterShot::??0CCreatureAction_NymphIdleAfterShot@@QAE@AAVCThingCreatureBase@@0@Z
+  008cdff0 RELOCATION_MATCH CCreatureAction_ReleaseTimeSpell::??0CCreatureAction_ReleaseTimeSpell@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@@Z
+  008e4560 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAssaultOutOf::??0CCreatureAction_IceTrollIcicleAssaultOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e4ad0 RELOCATION_MATCH CCreatureAction_DragonStrafeOutOf::??0CCreatureAction_DragonStrafeOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e6880 RELOCATION_MATCH CCreatureAction_CastStrengthBerserk::??0CCreatureAction_CastStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z
+  00907320 RELOCATION_MATCH CCreatureAction_FodderPrimaryAttack::??0CCreatureAction_FodderPrimaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009074c0 RELOCATION_MATCH CCreatureAction_FodderIdle::??0CCreatureAction_FodderIdle@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00907fb0 RELOCATION_MATCH CCreatureAction_TrollWhackGroundBase::??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@0@Z
+  00951b20 RELOCATION_MATCH CAIStateGroup_JackDragon::?FlyOutOfGround@CAIStateGroup_JackDragon@@AAEXXZ
+  00953530 RELOCATION_MATCH CCreatureAction_DragonHoverOutOf::??0CCreatureAction_DragonHoverOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  0095cac0 RELOCATION_MATCH CCreatureAction_WaspQueenLashOutAttack::??0CCreatureAction_WaspQueenLashOutAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0096c0a0 RELOCATION_MATCH CCreatureAction_WhisperSommersaultForward::??_GCCreatureAction_WhisperSommersaultForward@@UAEPAXI@Z
+  0096c760 RELOCATION_MATCH CCreatureAction_ThunderLightningStorm::??_GCCreatureAction_ThunderLightningStorm@@UAEPAXI@Z
+  00977320 RELOCATION_MATCH CCreatureAction_JackFall::??0CCreatureAction_JackFall@@QAE@AAVCThingCreatureBase@@@Z
+  009774e0 RELOCATION_MATCH CCreatureAction_JackFall::??_GCCreatureAction_JackFall@@UAEPAXI@Z
+  0097cff0 RELOCATION_MATCH CCreatureAction_VillagerAdvance::??0CCreatureAction_VillagerAdvance@@QAE@AAVCThingCreatureBase@@0@Z
+  0097d170 RELOCATION_MATCH CCreatureAction_VillagerBackOff::??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z
+addr       parity           behav  name
+0087e690   RELOCATION_MATCH PASS   CCreatureAction_InterruptableMidAttackAutoTurn
+008b8740   WARN STANDIN_LEAF ??_GCCreatureAction_LeapLong@@UAEPAXI@Z (catalog CCreatureAction_LeapLong::`scalar_deleting_destructor'; names another function)
+008b8740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008bb830   RELOCATION_MATCH PASS   CCreatureAction_ReleasePhysicalShieldSpell
+008bbc60   RELOCATION_MATCH PASS   CCreatureAction_FinishDrainLifeSpell
+008bc660   RELOCATION_MATCH PASS   CCreatureAction_CastWillSummonSpell
+008bd110   RELOCATION_MATCH PASS   CCreatureAction_CastDivineWrathSpell
+008bd330   RELOCATION_MATCH PASS   CCreatureAction_ReleaseUnholyPowerSpell
+008c3af0   WARN STANDIN_LEAF ??_GCCreatureAction_JackGetUp@@UAEPAXI@Z (catalog CCreatureAction_JackGetUp::`scalar_deleting_destructor'; names another function)
+008c3af0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ca5a0   RELOCATION_MATCH PASS   CCreatureAction_NymphSummonInto
+008caa00   WARN STANDIN_LEAF ??_GCCreatureAction_NymphShot@@UAEPAXI@Z (catalog CCreatureAction_NymphShot::`scalar_deleting_destructor'; names another function)
+008caa00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4420   RELOCATION_MATCH PASS   CCreatureAction_TrollVulnerableInto
+008e4770   RELOCATION_MATCH PASS   CCreatureAction_ScorpionRecover
+008e4da0   WARN STANDIN_LEAF ??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z (catalog CCreatureAction_DragonFireBeamOutOf::`scalar_deleting_destructor'; names another function)
+008e4da0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ec6a0   RELOCATION_MATCH PASS   CCreatureAction_UndeadReturnToEarth
+009073a0   RELOCATION_MATCH PASS   CCreatureAction_FodderUnblockablePrimaryAttack
+00907590   WARN STANDIN_LEAF ??_GCCreatureAction_FodderIdle@@UAEPAXI@Z (catalog CCreatureAction_FodderIdle::`scalar_deleting_destructor'; names another function)
+00907590   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0094e5f0   RELOCATION_MATCH PASS   CCreatureAction_TrollGroundPound
+009533e0   RELOCATION_MATCH PASS   CCreatureAction_DragonTakeOffIntoFlying
+00953980   WARN STANDIN_LEAF ??_GCCreatureAction_DragonHoverInto@@UAEPAXI@Z (catalog CCreatureAction_DragonHoverInto::`scalar_deleting_destructor'; names another function)
+00953980   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0096bf10   RELOCATION_MATCH PASS   CCreatureAction_WhisperSommersaultForward
+0096c0c0   WARN STANDIN_LEAF ??_GCCreatureAction_WhisperSommersaultBackward@@UAEPAXI@Z (catalog CCreatureAction_WhisperSommersaultBackward::`scalar_deleting_destructor'; names another function)
+0096c0c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009771f0   RELOCATION_MATCH PASS   CCreatureAction_JackDeathInto
+009774a0   WARN STANDIN_LEAF ??_GCCreatureAction_JackDeathInto@@UAEPAXI@Z (catalog CCreatureAction_JackDeathInto::`scalar_deleting_destructor'; names another function)
+009774a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0097b620   RELOCATION_MATCH PASS   CCreatureAction_JumpOutFromCover
+0097d050   RELOCATION_MATCH PASS   CCreatureAction_VillagerBackOff
+
+WINS: 25
+  0087e690 RELOCATION_MATCH CCreatureAction_InterruptableMidAttackAutoTurn::??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@ABV0@@Z
+  008b8740 RELOCATION_MATCH CCreatureAction_LeapLong::??_GCCreatureAction_LeapLong@@UAEPAXI@Z
+  008bb830 RELOCATION_MATCH CCreatureAction_ReleasePhysicalShieldSpell::??0CCreatureAction_ReleasePhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bbc60 RELOCATION_MATCH CCreatureAction_FinishDrainLifeSpell::??0CCreatureAction_FinishDrainLifeSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bc660 RELOCATION_MATCH CCreatureAction_CastWillSummonSpell::??0CCreatureAction_CastWillSummonSpell@@QAE@AAVCThingCreatureBase@@J@Z
+  008bd110 RELOCATION_MATCH CCreatureAction_CastDivineWrathSpell::??0CCreatureAction_CastDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd330 RELOCATION_MATCH CCreatureAction_ReleaseUnholyPowerSpell::??0CCreatureAction_ReleaseUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008c3af0 RELOCATION_MATCH CCreatureAction_JackGetUp::??_GCCreatureAction_JackGetUp@@UAEPAXI@Z
+  008ca5a0 RELOCATION_MATCH CCreatureAction_NymphSummonInto::??0CCreatureAction_NymphSummonInto@@QAE@AAVCThingCreatureBase@@0@Z
+  008caa00 RELOCATION_MATCH CCreatureAction_NymphShot::??_GCCreatureAction_NymphShot@@UAEPAXI@Z
+  008e4420 RELOCATION_MATCH CCreatureAction_TrollVulnerableInto::??0CCreatureAction_TrollVulnerableInto@@QAE@AAVCThingCreatureBase@@@Z
+  008e4770 RELOCATION_MATCH CCreatureAction_ScorpionRecover::??0CCreatureAction_ScorpionRecover@@QAE@AAVCThingCreatureBase@@@Z
+  008e4da0 RELOCATION_MATCH CCreatureAction_DragonFireBeamOutOf::??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z
+  008ec6a0 RELOCATION_MATCH CCreatureAction_UndeadReturnToEarth::??0CCreatureAction_UndeadReturnToEarth@@QAE@AAVCThingCreatureBase@@@Z
+  009073a0 RELOCATION_MATCH CCreatureAction_FodderUnblockablePrimaryAttack::??0CCreatureAction_FodderUnblockablePrimaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00907590 RELOCATION_MATCH CCreatureAction_FodderIdle::??_GCCreatureAction_FodderIdle@@UAEPAXI@Z
+  0094e5f0 RELOCATION_MATCH CCreatureAction_TrollGroundPound::??0CCreatureAction_TrollGroundPound@@QAE@AAVCThingCreatureBase@@0@Z
+  009533e0 RELOCATION_MATCH CCreatureAction_DragonTakeOffIntoFlying::??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  00953980 RELOCATION_MATCH CCreatureAction_DragonHoverInto::??_GCCreatureAction_DragonHoverInto@@UAEPAXI@Z
+  0096bf10 RELOCATION_MATCH CCreatureAction_WhisperSommersaultForward::??0CCreatureAction_WhisperSommersaultForward@@QAE@AAVCThingCreatureBase@@0@Z
+  0096c0c0 RELOCATION_MATCH CCreatureAction_WhisperSommersaultBackward::??_GCCreatureAction_WhisperSommersaultBackward@@UAEPAXI@Z
+  009771f0 RELOCATION_MATCH CCreatureAction_JackDeathInto::??0CCreatureAction_JackDeathInto@@QAE@AAVCThingCreatureBase@@@Z
+  009774a0 RELOCATION_MATCH CCreatureAction_JackDeathInto::??_GCCreatureAction_JackDeathInto@@UAEPAXI@Z
+  0097b620 RELOCATION_MATCH CCreatureAction_JumpOutFromCover::??0CCreatureAction_JumpOutFromCover@@QAE@ABV0@@Z
+  0097d050 RELOCATION_MATCH CCreatureAction_VillagerBackOff::??0CCreatureAction_VillagerBackOff@@QAE@AAVCThingCreatureBase@@0@Z
+addr       parity           behav  name
+008b8110   RELOCATION_MATCH PASS   CCreatureAction_GoUnderground
+008bb610   RELOCATION_MATCH PASS   CCreatureAction_ReleaseWillEnflameSpell
+008bb890   RELOCATION_MATCH PASS   CCreatureAction_RemovePhysicalShieldSpell
+008bc060   RELOCATION_MATCH PASS   CCreatureAction_FinishGhostSwordSpell
+008bc730   RELOCATION_MATCH PASS   CCreatureAction_ReleaseWillSummonSpell
+008bd1c0   RELOCATION_MATCH PASS   CCreatureAction_ReleaseDivineWrathSpell
+008bdfa0   WARN STANDIN_LEAF ??_GCCreatureAction_CastWillHarvestSoulSpell@@UAEPAXI@Z (catalog CCreatureAction_CastWillHarvestSoulSpell::`scalar_deleting_destructor'; names another function)
+008bdfa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c5410   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenDiveAttack
+008ca680   RELOCATION_MATCH PASS   CCreatureAction_NymphShot
+008caa20   WARN STANDIN_LEAF ??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z (catalog CCreatureAction_NymphIdleAfterShot::`scalar_deleting_destructor'; names another function)
+008caa20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4490   RELOCATION_MATCH PASS   CCreatureAction_TrollVulnerableOutOf
+008e4a60   RELOCATION_MATCH PASS   CCreatureAction_DragonFireBeamOutOf
+008e4dc0   WARN STANDIN_LEAF ??_GCCreatureAction_DragonStrafeOutOf@@UAEPAXI@Z (catalog CCreatureAction_DragonStrafeOutOf::`scalar_deleting_destructor'; names another function)
+008e4dc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008f5020   RELOCATION_MATCH PASS   CCreatureAction_DragonRearUpOutOf
+00907440   RELOCATION_MATCH PASS   CCreatureAction_FodderSecondaryAttack
+00907f50   RELOCATION_MATCH PASS   CCreatureAction_TrollWhackGroundBase
+0094e660   WARN STANDIN_LEAF ??_GCCreatureAction_TrollGroundPound@@UAEPAXI@Z (catalog CCreatureAction_TrollGroundPound::`scalar_deleting_destructor'; names another function)
+0094e660   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009534d0   RELOCATION_MATCH PASS   CCreatureAction_DragonHoverInto
+0095ca00   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenPrimaryAttack
+0096bf90   RELOCATION_MATCH PASS   CCreatureAction_WhisperSommersaultBackward
+0096c6e0   RELOCATION_MATCH PASS   CCreatureAction_ThunderLightningStorm
+00977290   RELOCATION_MATCH PASS   CCreatureAction_JackFloatUp
+009774c0   WARN STANDIN_LEAF ??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z (catalog CCreatureAction_JackFloatUp::`scalar_deleting_destructor'; names another function)
+009774c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0097cf30   RELOCATION_MATCH PASS   CCreatureAction_VillagerAttack
+0097d150   WARN STANDIN_LEAF ??_GCCreatureAction_VillagerAdvance@@UAEPAXI@Z (catalog CCreatureAction_VillagerAdvance::`scalar_deleting_destructor'; names another function)
+0097d150   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 25
+  008b8110 RELOCATION_MATCH CCreatureAction_GoUnderground::??0CCreatureAction_GoUnderground@@QAE@AAVCThingCreatureBase@@@Z
+  008bb610 RELOCATION_MATCH CCreatureAction_ReleaseWillEnflameSpell::??0CCreatureAction_ReleaseWillEnflameSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bb890 RELOCATION_MATCH CCreatureAction_RemovePhysicalShieldSpell::??0CCreatureAction_RemovePhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bc060 RELOCATION_MATCH CCreatureAction_FinishGhostSwordSpell::??0CCreatureAction_FinishGhostSwordSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bc730 RELOCATION_MATCH CCreatureAction_ReleaseWillSummonSpell::??0CCreatureAction_ReleaseWillSummonSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd1c0 RELOCATION_MATCH CCreatureAction_ReleaseDivineWrathSpell::??0CCreatureAction_ReleaseDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bdfa0 RELOCATION_MATCH CCreatureAction_CastWillHarvestSoulSpell::??_GCCreatureAction_CastWillHarvestSoulSpell@@UAEPAXI@Z
+  008c5410 RELOCATION_MATCH CCreatureAction_WaspQueenDiveAttack::??0CCreatureAction_WaspQueenDiveAttack@@QAE@AAVCThingCreatureBase@@0@Z
+  008ca680 RELOCATION_MATCH CCreatureAction_NymphShot::??0CCreatureAction_NymphShot@@QAE@AAVCThingCreatureBase@@0@Z
+  008caa20 RELOCATION_MATCH CCreatureAction_NymphIdleAfterShot::??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z
+  008e4490 RELOCATION_MATCH CCreatureAction_TrollVulnerableOutOf::??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e4a60 RELOCATION_MATCH CCreatureAction_DragonFireBeamOutOf::??0CCreatureAction_DragonFireBeamOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e4dc0 RELOCATION_MATCH CCreatureAction_DragonStrafeOutOf::??_GCCreatureAction_DragonStrafeOutOf@@UAEPAXI@Z
+  008f5020 RELOCATION_MATCH CCreatureAction_DragonRearUpOutOf::??0CCreatureAction_DragonRearUpOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  00907440 RELOCATION_MATCH CCreatureAction_FodderSecondaryAttack::??0CCreatureAction_FodderSecondaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00907f50 RELOCATION_MATCH CCreatureAction_TrollWhackGroundBase::??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@@Z
+  0094e660 RELOCATION_MATCH CCreatureAction_TrollGroundPound::??_GCCreatureAction_TrollGroundPound@@UAEPAXI@Z
+  009534d0 RELOCATION_MATCH CCreatureAction_DragonHoverInto::??0CCreatureAction_DragonHoverInto@@QAE@AAVCThingCreatureBase@@@Z
+  0095ca00 RELOCATION_MATCH CCreatureAction_WaspQueenPrimaryAttack::??0CCreatureAction_WaspQueenPrimaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0096bf90 RELOCATION_MATCH CCreatureAction_WhisperSommersaultBackward::??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z
+  0096c6e0 RELOCATION_MATCH CCreatureAction_ThunderLightningStorm::??0CCreatureAction_ThunderLightningStorm@@QAE@AAVCThingCreatureBase@@@Z
+  00977290 RELOCATION_MATCH CCreatureAction_JackFloatUp::??0CCreatureAction_JackFloatUp@@QAE@AAVCThingCreatureBase@@M@Z
+  009774c0 RELOCATION_MATCH CCreatureAction_JackFloatUp::??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z
+  0097cf30 RELOCATION_MATCH CCreatureAction_VillagerAttack::??0CCreatureAction_VillagerAttack@@QAE@AAVCThingCreatureBase@@0@Z
+  0097d150 RELOCATION_MATCH CCreatureAction_VillagerAdvance::??_GCCreatureAction_VillagerAdvance@@UAEPAXI@Z

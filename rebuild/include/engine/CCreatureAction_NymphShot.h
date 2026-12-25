@@ -31,6 +31,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_NymphShot : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHSHOT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_NymphShot(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008CA680
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CAB10 ?Clone@CCreatureAction_NymphShot@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsStrikeAction() const;                                  // slot 15 0x008CA900 ?IsStrikeAction@CCreatureAction_NymphShot@@UBE_NXZ
@@ -39,7 +44,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_NymphShot) == 0x114);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CCreatureAction_NymphShot) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_NymphShot {

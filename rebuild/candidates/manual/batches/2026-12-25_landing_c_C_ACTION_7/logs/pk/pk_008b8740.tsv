@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_LeapLong@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008b8190	b,c	strong	68	68	n	n	??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z

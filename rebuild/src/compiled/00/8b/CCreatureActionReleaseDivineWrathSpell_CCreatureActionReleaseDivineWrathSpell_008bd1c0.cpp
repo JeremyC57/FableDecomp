@@ -10,34 +10,33 @@
 // stores: an embedded object's inline ctor), then this class's vtable (0x0127EA1C,
 // rtti-vtables.tsv) and the animation name set through a scoped CCharString (ctor @ 0x0099EBF0, dtor @ 0x0099EAE0; the setter's manifest label is propagated, named as in family 20).
 // One of 35 bodies of this shape.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_RELEASEDIVINEWRATHSPELL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_RELEASEDIVINEWRATHSPELL_CONSTRUCTORS
 #include "fable_string.h"
-
-class CThingCreatureBase;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-public:
-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
-};
-
-class CCreatureAction_ReleaseDivineWrathSpell : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
-};
-
-CCreatureAction_ReleaseDivineWrathSpell::CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase& owner)
-    : CCombatActionBase(owner, 155, CSoundPair())
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_ReleaseDivineWrathSpell.h"
+CCreatureAction_ReleaseDivineWrathSpell::CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase& creature)
+    : CCombatActionBase(creature, 155, CSoundPair())
 {
     {
-        CCharString name("ST_RELEASE_DIVINE_WRATH", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
-        SetCombatAnimation(name);            // 0x008574D0
+        CCharString name("ST_RELEASE_DIVINE_WRATH", -1);
+        SetCombatAnimation(name);
     }
 }

@@ -23,12 +23,23 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DragonTakeOffIntoFlying(CThingCreatureBase& creature, std::vector<C3DVector>& movement_points);   // 0x009533E0
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008F47E0 ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00953B90 ?Clone@CCreatureAction_DragonTakeOffIntoFlying@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008F3E70 ?Initialise@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
     virtual bool IsMovementUsingPhysics() const;                          // slot 59 0x00953460 ?IsMovementUsingPhysics@CCreatureAction_DragonTakeOffIntoFlying@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_TYPED_MEMBERS
+    C3DVector Dest;                                          // +0x114
+    C3DVector StartPos;                                      // +0x120
+    C3DVector PreviousPoint;                                 // +0x12c
+    std::vector<C3DVector> MovementPoints;                  // +0x138
+#else
     float                Dest_X;                             // +0x114 C3DVector::X
     float                Dest_Y;                             // +0x118 C3DVector::Y
     float                Dest_Z;                             // +0x11c C3DVector::Z
@@ -39,27 +50,36 @@ public:
     float                PreviousPoint_Y;                    // +0x130 C3DVector::Y
     float                PreviousPoint_Z;                    // +0x134 C3DVector::Z
     unsigned char        MovementPoints[0xc];                // +0x138 vector<C3DVector,std::allocator<C3DVector>_>
+#endif
     bool                 UsePreviousPoint;                   // +0x144
     unsigned char        _pad_0x145[0x3];                    // +0x145
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_TYPED_MEMBERS
+    CCountedPointer<CCreatureActionBase> PEndAction;         // +0x148
+#else
     CCreatureActionBase* PEndAction_Data;                    // +0x148 CCountedPointer<CCreatureActionBase>::Data
     CCPPointerInfo*      PEndAction_Info;                    // +0x14c CCountedPointer<CCreatureActionBase>::Info
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonTakeOffIntoFlying) == 0x150);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, Dest_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, Dest_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, Dest_Z) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, StartPos_X) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, StartPos_Y) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, StartPos_Z) == 0x128);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, PreviousPoint_X) == 0x12c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, PreviousPoint_Y) == 0x130);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, PreviousPoint_Z) == 0x134);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, MovementPoints) == 0x138);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, UsePreviousPoint) == 0x144);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, _pad_0x145) == 0x145);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, PEndAction_Data) == 0x148);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonTakeOffIntoFlying, PEndAction_Info) == 0x14c);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CCreatureAction_DragonTakeOffIntoFlying) == 0x150);
+#ifndef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_TYPED_MEMBERS
+FABLE_STATIC_ASSERT_AT(49, offsetof(CCreatureAction_DragonTakeOffIntoFlying, Dest_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CCreatureAction_DragonTakeOffIntoFlying, Dest_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CCreatureAction_DragonTakeOffIntoFlying, Dest_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CCreatureAction_DragonTakeOffIntoFlying, StartPos_X) == 0x120);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CCreatureAction_DragonTakeOffIntoFlying, StartPos_Y) == 0x124);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CCreatureAction_DragonTakeOffIntoFlying, StartPos_Z) == 0x128);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CCreatureAction_DragonTakeOffIntoFlying, PreviousPoint_X) == 0x12c);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CCreatureAction_DragonTakeOffIntoFlying, PreviousPoint_Y) == 0x130);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CCreatureAction_DragonTakeOffIntoFlying, PreviousPoint_Z) == 0x134);
+#endif
+FABLE_STATIC_ASSERT_AT(58, offsetof(CCreatureAction_DragonTakeOffIntoFlying, MovementPoints) == 0x138);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CCreatureAction_DragonTakeOffIntoFlying, UsePreviousPoint) == 0x144);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CCreatureAction_DragonTakeOffIntoFlying, _pad_0x145) == 0x145);
+#ifndef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_TYPED_MEMBERS
+FABLE_STATIC_ASSERT_AT(61, offsetof(CCreatureAction_DragonTakeOffIntoFlying, PEndAction_Data) == 0x148);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CCreatureAction_DragonTakeOffIntoFlying, PEndAction_Info) == 0x14c);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_DragonTakeOffIntoFlying {

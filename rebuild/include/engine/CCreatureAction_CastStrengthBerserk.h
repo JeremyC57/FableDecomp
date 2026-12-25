@@ -39,6 +39,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastStrengthBerserk : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHBERSERK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastStrengthBerserk(CThingCreatureBase& creature);   // 0x008E6880
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008E6DE0 ?PerformAction@CCreatureAction_CastStrengthBerserk@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E6EB0 ?Clone@CCreatureAction_CastStrengthBerserk@@UBEPAVCCreatureActionBase@@XZ
@@ -46,7 +51,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastStrengthBerserk) == 0x114);
+FABLE_STATIC_ASSERT_AT(49, sizeof(CCreatureAction_CastStrengthBerserk) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastStrengthBerserk {

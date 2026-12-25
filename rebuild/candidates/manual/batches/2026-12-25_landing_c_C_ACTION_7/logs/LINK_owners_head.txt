@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+008c5c60.obj : error LNK2005: "public: __thiscall CCreatureAction_ScorpionChargeInto::CCreatureAction_ScorpionChargeInto(class CThingCreatureBase &,class CThing &,float)" (??0CCreatureAction_ScorpionChargeInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z) already defined in 008c4e20.obj
+008e6e50.obj : error LNK2005: "public: __thiscall CCreatureAction_ReleaseStrengthBerserk::CCreatureAction_ReleaseStrengthBerserk(class CThingCreatureBase &)" (??0CCreatureAction_ReleaseStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z) already defined in 008e68e0.obj
+00962a10.obj : error LNK2005: "public: __thiscall CCreatureAction_IceTrollIcicleAssaultInto::CCreatureAction_IceTrollIcicleAssaultInto(class CThingCreatureBase &,class CThing &)" (??0CCreatureAction_IceTrollIcicleAssaultInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z) already defined in 00962990.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ACTION_7\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

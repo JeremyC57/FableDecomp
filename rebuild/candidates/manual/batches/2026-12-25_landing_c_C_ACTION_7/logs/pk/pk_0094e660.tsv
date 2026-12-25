@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_TrollGroundPound@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0094e5f0	b,c	strong	95	95	n	n	??0CCreatureAction_TrollGroundPound@@QAE@AAVCThingCreatureBase@@0@Z

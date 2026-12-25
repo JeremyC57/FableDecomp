@@ -32,6 +32,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_IceTrollIcicleAssaultInto : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEASSAULTINTO_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_IceTrollIcicleAssaultInto(CThingCreatureBase& creature, CThing& target);   // 0x00962990
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00962A60 ?Clone@CCreatureAction_IceTrollIcicleAssaultInto@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008C7600 ?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ
@@ -39,7 +44,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_IceTrollIcicleAssaultInto) == 0x114);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CCreatureAction_IceTrollIcicleAssaultInto) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_IceTrollIcicleAssaultInto {

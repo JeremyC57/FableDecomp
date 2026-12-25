@@ -1,0 +1,5 @@
+00907fb0.obj ??_7CCreatureAction_TrollAngryGroundPound@@6B@ retail 0128e23c slots 83 OK notes 0
+  0 OK 00908480 ??_ECCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z ??_G bytes EQ (30)
+00907fb0.obj ??_7CCreatureAction_TrollWhackGroundBase@@6B@ retail 0128e0ec slots 83 OK notes 0
+  0 OK 00908460 ??_ECCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

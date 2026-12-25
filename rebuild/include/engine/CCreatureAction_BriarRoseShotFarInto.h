@@ -19,7 +19,7 @@ public:
 #ifdef FABLE_RETAIL_VT_CCREATUREACTION_BRIARROSESHOTFARINTO
     // Opt-in (account C, 2026-12-25), off by default: virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
     virtual CCreatureActionBase* Clone() const;
-    virtual bool IsToFaceTarget() const;   // FableWin.pdb only
+    virtual bool IsToFaceTarget() const;
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFARINTO_CTOR
     // NF137 opt-in (2026-11-20, q5021, row 0x00956FE0): the two-creature constructor 0x00957170, Ego_r.pdb 0x0097BE30 + FableWin.pdb 0x02C02D20

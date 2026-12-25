@@ -1,0 +1,3 @@
+008b8740.obj ??_7CCreatureAction_LeapLong@@6B@ retail 0127a9ec slots 82 OK notes 0
+  0 OK 008b8740 ??_ECCreatureAction_LeapLong@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

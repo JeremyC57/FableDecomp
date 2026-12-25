@@ -1,0 +1,23 @@
+addr       parity           behav  name
+008c3ee0   RELOCATION_MATCH PASS   Initialise
+008e68e0   RELOCATION_MATCH PASS   CCreatureAction_ReleaseStrengthBerserk
+00962a10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  008c3ee0 RELOCATION_MATCH CCreatureAction_ScorpionRecover::?Initialise@CCreatureAction_ScorpionRecover@@UAEXXZ
+  008e68e0 RELOCATION_MATCH CCreatureAction_ReleaseStrengthBerserk::??0CCreatureAction_ReleaseStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z
+  00962a10 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAssaultInto::??_GCCreatureAction_IceTrollIcicleAssaultInto@@UAEPAXI@Z
+addr       parity           behav  name
+008c4e20   RELOCATION_MATCH PASS   CCreatureAction_ScorpionChargeInto
+008e6e50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  008c4e20 RELOCATION_MATCH CCreatureAction_ScorpionChargeInto::??0CCreatureAction_ScorpionChargeInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
+  008e6e50 RELOCATION_MATCH CCreatureAction_ReleaseStrengthBerserk::??_GCCreatureAction_ReleaseStrengthBerserk@@UAEPAXI@Z
+addr       parity           behav  name
+008c5c60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00962990   RELOCATION_MATCH PASS   CCreatureAction_IceTrollIcicleAssaultInto
+
+WINS: 2
+  008c5c60 RELOCATION_MATCH CCreatureAction_ScorpionChargeInto::??_GCCreatureAction_ScorpionChargeInto@@UAEPAXI@Z
+  00962990 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAssaultInto::??0CCreatureAction_IceTrollIcicleAssaultInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_TrollWhackGroundBase@@UAE@XZ
+EQ	EQ	00908000	b,c	strong	95	95	n	n	??0CCreatureAction_TrollAngryGroundPound@@QAE@AAVCThingCreatureBase@@0@Z
+EQ	EQ	00908460	c	pickany	30	30	n	y	??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z
+EQ	EQ	00908480	c	pickany	30	30	n	n	??_GCCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z

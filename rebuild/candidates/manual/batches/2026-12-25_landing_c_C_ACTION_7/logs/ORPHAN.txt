@@ -1,0 +1,30 @@
+orphan check: 25 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13872 live self addresses added)
+orphan check: 25 symbols lose their last address
+orphan check: 238 landed candidate objects
+orphan check: preprocessor cache 248 hits, 9 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 238 hits (19 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@PAVCThingCreatureBase@@ABU?$CRetailVector@VC3DVector@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@PAVCThingCreatureBase@@ABUCVector3DList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ReleaseTimeSpell@@QAE@JPAVCThingCreatureBase@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastWillHarvestSoulSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillHarvestSoulSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonFireBeamOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBeamOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonHoverInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonHoverInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonStrafeOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonStrafeOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_FodderIdle_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_FodderIdle@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackDeathInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackDeathInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackFall_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackFall@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackFloatUp_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackFloatUp@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackGetUp_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackGetUp@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_LeapLong_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_LeapLong@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphIdleAfterShot_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphIdleAfterShot@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphShot_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphShot@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ThunderLightningStorm@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TrollGroundPound_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollGroundPound@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_VillagerAdvance_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_VillagerAdvance@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_VillagerBackOff_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_VillagerBackOff@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_WaspQueenDiveAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WaspQueenDiveAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_WhisperSommersaultBackward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WhisperSommersaultBackward@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_WhisperSommersaultForward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WhisperSommersaultForward@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_ScorpionRecover_Methods@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CVector3DList@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

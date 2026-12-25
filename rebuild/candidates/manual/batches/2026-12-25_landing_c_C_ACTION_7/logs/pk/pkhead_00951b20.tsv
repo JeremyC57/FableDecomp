@@ -1,0 +1,10 @@
+# leaf ?FlyOutOfGround@CAIStateGroup_JackDragon@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAUCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?WorldRandomRange@@YAJPAKK@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector3DList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CVector3DList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

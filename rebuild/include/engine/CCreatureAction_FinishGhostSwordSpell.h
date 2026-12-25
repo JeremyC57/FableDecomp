@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_FinishGhostSwordSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_FINISHGHOSTSWORDSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_FinishGhostSwordSpell(CThingCreatureBase& creature);   // 0x008BC060
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008B9440 ?PerformAction@CCreatureAction_FinishGhostSwordSpell@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008B9A60 ?FinishAction@CCreatureAction_FinishGhostSwordSpell@@UAEXXZ
@@ -27,7 +32,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_FinishGhostSwordSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_FinishGhostSwordSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_FinishGhostSwordSpell {

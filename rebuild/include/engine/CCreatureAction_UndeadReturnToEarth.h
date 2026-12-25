@@ -40,6 +40,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_UndeadReturnToEarth : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNDEADRETURNTOEARTH_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_UndeadReturnToEarth(CThingCreatureBase& creature);   // 0x008EC6A0
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008EC700 ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x008EC780 ?GetAnimationTransitionInTime@CCreatureAction_UndeadReturnToEarth@@UBEJXZ
@@ -49,7 +54,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UndeadReturnToEarth) == 0x114);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CCreatureAction_UndeadReturnToEarth) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_UndeadReturnToEarth {

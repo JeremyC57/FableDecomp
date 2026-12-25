@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_CastWillHarvestSoulSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008bc0c0	b,c	strong	95	95	n	n	??0CCreatureAction_CastWillHarvestSoulSpell@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

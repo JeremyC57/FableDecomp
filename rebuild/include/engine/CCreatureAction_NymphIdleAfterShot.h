@@ -31,13 +31,18 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_NymphIdleAfterShot : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHIDLEAFTERSHOT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_NymphIdleAfterShot(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008CA700
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CAB40 ?Clone@CCreatureAction_NymphIdleAfterShot@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008CA910 ?IsToFaceTarget@CCreatureAction_NymphIdleAfterShot@@UBE_NXZ
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_NymphIdleAfterShot) == 0x114);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CCreatureAction_NymphIdleAfterShot) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_NymphIdleAfterShot {

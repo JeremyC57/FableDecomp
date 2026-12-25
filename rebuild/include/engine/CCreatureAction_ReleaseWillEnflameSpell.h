@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseWillEnflameSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_RELEASEWILLENFLAMESPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ReleaseWillEnflameSpell(CThingCreatureBase& creature);   // 0x008BB610
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BD960 ?PerformAction@CCreatureAction_ReleaseWillEnflameSpell@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008BA6B0 ?FinishAction@CCreatureAction_ReleaseWillEnflameSpell@@UAEXXZ
@@ -29,7 +34,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ReleaseWillEnflameSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_ReleaseWillEnflameSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseWillEnflameSpell {

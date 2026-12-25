@@ -1,0 +1,12 @@
+selection	2	2	same
+size	82	82	same
+value	0	0	same
+bytes	92efd38372b8533527101034ad4b3cf2baa35c0f	92efd38372b8533527101034ad4b3cf2baa35c0f	same
+relocs	6	6	same
+  reloc	+a	type 6	??_C@_0M@PGBMBOGC@SWORD_SWING?$AA@
+  reloc	+13	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+27	type 20	?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+  reloc	+35	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  reloc	+3e	type 20	??1CCharString@@QAE@XZ
+  reloc	+45	type 6	??_7CCreatureAction_DragonHoverOutOf@@6B@
+IDENTICAL

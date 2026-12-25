@@ -15,7 +15,7 @@ public:
     virtual void FinishAction();
     virtual CCreatureActionBase* Clone() const;
     virtual void Initialise();
-    virtual bool IsToCauseRecoil() const;   // FableWin.pdb only
+    virtual bool IsToCauseRecoil() const;
     virtual void OnAnimationLoaded();
 #endif
     CCreatureAction_BanditKingLunge(CThingCreatureBase& creature, CThing& target);   // 0x009619C0

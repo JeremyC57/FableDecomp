@@ -10,28 +10,6 @@
 // Shape (family K041, representative 0x008C38B0): the landed H030 combat-action constructors (e.g. 0x008CA5A0) with the
 //   owner-only base constructor: the literal converts to a CCharString temporary first, the CSoundPair comes back through
 //   the hidden pointer, the string dies after the base call, then the vtable store.
-#define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { };
-
-class CSoundPair { public:                               // a user constructor makes the 8-byte result return through the hidden pointer
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CCombatActionBase {
-public:
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-    virtual ~CCombatActionBase();
-protected:
-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& owner, const CCharString& name);   // 0x008561A0
-};
-class CCreatureAction_DragonHoverOutOf : public CCombatActionBase {
-public:
-    CCreatureAction_DragonHoverOutOf(CThingCreatureBase& owner);
-    virtual ~CCreatureAction_DragonHoverOutOf();
-};
-CCreatureAction_DragonHoverOutOf::CCreatureAction_DragonHoverOutOf(CThingCreatureBase& owner)
-    : CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING"))
-{
-}
+// Body: written in the class: FableWin.pdb has it in ai_state_group_dragon.obj, straight behind its first user CAIStateGroup_JackDragon::UpdateHover, and the ordinary functions of the class in combat_action_dragon.obj; no call reaches this copy.
+// Unit (account C, 2026-12-25): the deleting destructor of the class, whose object makes this function too (no code of its own).
+#include "../src/compiled/00/95/CCreatureActionDragonHoverOutOf_scalardeletingdestructor_009539a0.cpp"

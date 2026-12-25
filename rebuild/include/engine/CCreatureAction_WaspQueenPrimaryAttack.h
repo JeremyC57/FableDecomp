@@ -28,6 +28,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_WaspQueenPrimaryAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_WASPQUEENPRIMARYATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_WaspQueenPrimaryAttack(CThingCreatureBase& creature, CThing& target);   // 0x0095CA00
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008C4020 ?FinishAction@CCreatureAction_WaspQueenPrimaryAttack@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0095CCA0 ?Clone@CCreatureAction_WaspQueenPrimaryAttack@@UBEPAVCCreatureActionBase@@XZ
@@ -40,7 +45,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WaspQueenPrimaryAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_WaspQueenPrimaryAttack) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_WaspQueenPrimaryAttack {
