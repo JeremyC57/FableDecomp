@@ -1,0 +1,10 @@
+address	leaf
+008ca780	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z
+008ca7c0	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
+008ca800	??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@AAVCThingCreatureBase@@@Z
+008ca860	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z
+008ca960	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+008ca9c0	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+008ca9e0	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+008caad0	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z
+008cab70	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ
