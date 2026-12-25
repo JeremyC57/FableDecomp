@@ -1,0 +1,5 @@
+address	field	old	new
+005bb32e	Module	CEnginePrimitiveHandle	std
+005bb9e4	Module	CEnginePrimitiveHandle	std
+005bb32e	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005bb9e4	CompilerFlags	-	/O2 /Oy /W3 /Gr

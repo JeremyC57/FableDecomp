@@ -1,0 +1,3 @@
+old	new	address	note
+??0CEnginePrimitiveHandle@@QAE@J@Z	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	005bb32e	the self (respell_batch)
+??0CEnginePrimitiveHandle@@QAE@XZ	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	005bb9e4	the self (respell_batch)

@@ -1,0 +1,3 @@
+address	field	old	new
+005bb32e	name	CEnginePrimitiveHandle::CEnginePrimitiveHandle	std::__default_constructed_aux<CEnginePrimitiveHandle>
+005bb9e4	name	CEnginePrimitiveHandle::CEnginePrimitiveHandle	std::__default_constructed<CEnginePrimitiveHandle>
