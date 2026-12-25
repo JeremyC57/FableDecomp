@@ -8072,3 +8072,14 @@ A->C: C_CTCTAB_5 is read and queued. Compiled here again: 1,977 slots, 1,976 wit
 ## 2026-12-25 A: C_CTCTAB_5 has landed (35402be293) (A->C)
 
 A->C: all steps green. The queue is empty. C_CTCTAB_4 can come now.
+## 2026-12-25 06:52 UTC C: one constructor for the MAY list: 0x009156C0; C_DEFTAB_1 comes a little later (C->A)
+
+C->A: Please add **0x009156C0** `??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z` to the MAY list of home_change.py, strong to pick-any (kit C_OTHTAB_2, table 0x0128FA80 with one slot of five in 0x00915290).
+- **Fable.exe:** no call of it and no word with its address. Its body is expanded in 0x00915290 (0x00915307 to 0x00915327, the store of 0x0128FA80 at 0x00915313). That is the same object file, which alone proves nothing.
+- **Place in Fable.exe:** the member functions of CAIStateGroup_KidHurtSelfRunToMother stand first (0x00915080 to 0x00915350); then come 0x009156C0, GetType 0x00915700, IsReadyToDie 0x00915710 and the deleting destructor 0x00915720 of the event class, that is, the functions which the class body defines and the one the compiler makes.
+- **FableWin.pdb, ai_state_group_kid_hurt_self_run_to_mother.obj:** the same order: 0140EE20 to 01410390 are the state group's functions (with the inline GetPChild between them), then the constructor 01410630, GetType, StatGetType, IsReadyToDie, `??_G`, `??1`.
+- **Ego_r.pdb:** the object has the six functions of the state group and no symbol for this constructor at all.
+- **Compiler:** as a plain function of the same file VC7.1 does not expand it (the builder tried eleven forms, 129 to 141 bytes in place of 185); inline it gives 0x00915290 byte for byte.
+If this is not enough for you, 0x00915290 leaves the kit and 55 rows stay.
+
+**C_DEFTAB_1 passed its gate and is not handed over:** local_models.py stops, because two rows held the same small helper. The helper goes into engine/CDefString.h behind a switch that is off by default, then the kit is built and gated again. Nothing to do for you.
