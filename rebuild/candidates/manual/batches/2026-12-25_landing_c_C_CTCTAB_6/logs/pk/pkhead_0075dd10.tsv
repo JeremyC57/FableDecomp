@@ -1,0 +1,6 @@
+# leaf ??0CTCCameraPointScriptedSpline@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointerSpline@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CKeyCameraVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CKeyCameraVector@@QBEPAUCKeyCamera@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CCharStringList@@QAE@XZ
+EQ	EQ	005157f0	b	pickany	54	54	n	n	??0CLongSet@@QAE@XZ

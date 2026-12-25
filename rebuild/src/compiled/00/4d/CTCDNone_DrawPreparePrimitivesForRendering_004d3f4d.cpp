@@ -1,3 +1,7 @@
-// Empty member hook. __fastcall this=ecx.
-class CTCDNone { public: void DrawPreparePrimitivesForRendering(int prepareInfo); };
-void CTCDNone::DrawPreparePrimitivesForRendering(int prepareInfo) {}
+// CTCDNone::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) -- does nothing
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCDNone@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+#include "engine/CTCDNone.h"
+
+void CTCDNone::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&)
+{
+}

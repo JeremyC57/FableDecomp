@@ -10,39 +10,12 @@
 // CTCDecapitation ctor 0x004DB207 in the same module), then `xor eax,eax`, the vtable store FIRST and
 // the four zero stores after it: both members are member objects with inline constructors (an init-list
 // scalar would sink the vtable store below the zero stores).
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_VT_CTCDHEROSUIT
+#include "engine/CTCDHeroSuit.h"
 #pragma optimize("s", on)
-class CThing;
-class CHeroSuitDef;
-
-struct CTCDriverBase {
-    virtual void v00();
-    unsigned char _body[0x8];                               // ParentThing +4, ToBeRemoved +8, IsInGlobalUpdateTCs +9
-    CTCDriverBase(CThing& parent);                    // 0x00771200
-};
-
-template<class T> class CDefPointer { public:
-    T* m_pDef;
-    CDefPointer() : m_pDef(0) { }
-};
-
-template<class T> struct CRetailVector {                    // retail Dinkumware vector: 3 pointers
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    CRetailVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-};
-
-struct SSuitPart {                                          // std::pair<EClothingSuitPart, bool>
-    long Part;
-    bool Worn;
-};
-
-class CTCDHeroSuit : public CTCDriverBase { public:
-    CDefPointer<const CHeroSuitDef> PDef;                   // +0x0c
-    CRetailVector<SSuitPart>        SuitParts;              // +0x10
-    virtual void v00();                                     // own vtable 0x01242004
-    CTCDHeroSuit(CThing& parent);
-};
 
 CTCDHeroSuit::CTCDHeroSuit(CThing& parent)
     : CTCDriverBase(parent)

@@ -1,3 +1,9 @@
+#define FABLE_RETAIL_CTCDINTERNALMARKER_IMPLICIT_DTOR
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+#include "engine/CTCDInternalMarker.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s",on)
 // CTCDInternalMarker::CTCDInternalMarker(CThing&) -- base CTCDriverBase(argument) then this class's vtable
 // Leaf: ??0CTCDInternalMarker@@QAE@AAVCThing@@@Z
@@ -12,15 +18,7 @@
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
 class CThing;
 
-class CTCDriverBase { public:
-    virtual void v00();
-    CTCDriverBase(CThing& argument);            // 0x00771200
-};
 
-class CTCDInternalMarker : public CTCDriverBase { public:
-    virtual void v00();
-    CTCDInternalMarker(CThing& argument);
-};
 
 CTCDInternalMarker::CTCDInternalMarker(CThing& argument)
     : CTCDriverBase(argument)

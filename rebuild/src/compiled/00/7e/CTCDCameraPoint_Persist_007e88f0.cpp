@@ -1,5 +1,5 @@
-// CTCDCameraPoint::Persist(CPersistContext* context, bool flag) -- unless the context is in mode 1 or 3, transfer the camera point's CutInto / CutOutOf / TestAngleBeforeActivation flags (default false) and its PointType (default 0)
-// Leaf: Persist
+// CTCDCameraPoint::OnSerialise(CPersistContext& context, bool) -- when the context is not saving, transfer the flags CutInto, CutOutOf and TestAngleBeforeActivation (default false) and the point type (default 0)
+// Leaf: ?OnSerialise@CTCDCameraPoint@@UAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E88F0, length 138 bytes (`ret 8`). Vtable 0x0123EC3C (CTCDCameraPoint) slot 1, the
 // persist hook (catalog "vfunc_1").
 // Callees: CPersistContext::Transfer<bool>(name, value, default) @ 0x004045C0 (x3), CPersistContext::Transfer<long> @ 0x00410BE0.
@@ -8,31 +8,17 @@
 // (ECameraPointType). The context's mode word sits at +0x18.
 // Shape: each `false` / `0` default is a fresh temporary bound to the const reference and homed in the dead first-argument
 // slot (the context is already in edi); the enum goes through a long local transferred and then stored.
-class CPersistContext { public:
-    unsigned char _pad00[0x18];
-    long Mode;                                  // +0x18
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
-    //   instances here: bool 0x004045C0; long 0x00410BE0
-};
-class CTCDCameraPoint { public:
-    virtual void v00();
-    virtual void Persist(CPersistContext* context, bool flag);  // slot 1
-    void* Owner;                                // +0x04
-    unsigned char _pad08[4];
-    bool CutInto;                               // +0x0c
-    bool CutOutOf;                              // +0x0d
-    bool TestAngleBeforeActivation;             // +0x0e
-    long Type;                                  // +0x10 ECameraPointType
-};
+#include "engine/CTCDCameraPoint.h"
+#include "engine/CPersistContext.h"
 
-void CTCDCameraPoint::Persist(CPersistContext* context, bool flag)
+void CTCDCameraPoint::OnSerialise(CPersistContext& context, bool)
 {
-    if (context->Mode != 1 && context->Mode != 3) {
-        context->Transfer("CutInto", CutInto, false);
-        context->Transfer("CutOutOf", CutOutOf, false);
-        context->Transfer("TestAngleBeforeActivation", TestAngleBeforeActivation, false);
+    if (!context.IsSaving()) {
+        context.Transfer("CutInto", CutInto, false);
+        context.Transfer("CutOutOf", CutOutOf, false);
+        context.Transfer("TestAngleBeforeActivation", TestAngleBeforeActivation, false);
         long type;
-        context->Transfer<long>("PointType", type, 0);
-        Type = type;
+        context.Transfer<long>("PointType", type, 0);
+        Type = static_cast<ECameraPointType>(type);
     }
 }

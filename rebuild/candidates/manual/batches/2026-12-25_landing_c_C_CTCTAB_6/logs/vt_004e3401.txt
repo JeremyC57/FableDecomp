@@ -1,0 +1,5 @@
+004e3401.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e3401.obj ??_7CTCDExplosiveTrail@@6B@ retail 01242b4c slots 30 OK notes 0
+  0 OK 004e4029 ??_ECTCDExplosiveTrail@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

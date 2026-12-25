@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class CTCSmashableBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CTCSmashableBase::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CTCSmashableBase::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCSmashableBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007EEF60, slot 0 of the class table 0x0127185C of CTCSmashableBase.
+// TU: VC7.1 writes the function beside the class table. The file of 0x007EEBE0 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp"

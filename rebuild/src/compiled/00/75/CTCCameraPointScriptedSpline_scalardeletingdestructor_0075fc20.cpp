@@ -1,14 +1,5 @@
-class CTCCameraPointScriptedSpline { public:
-    void* vftable;
-};
-
-void __fastcall CTCCameraPointScriptedSpline_dtor(CTCCameraPointScriptedSpline* spline);
-void operator delete(void*);
-
-void* __fastcall CTCCameraPointScriptedSpline_scalar_deleting_destructor(CTCCameraPointScriptedSpline* spline, int edx_unused, unsigned int flags)
-{
-    CTCCameraPointScriptedSpline_dtor(spline);
-    if (flags & 1)
-        operator delete(spline);
-    return spline;
-}
+// CTCCameraPointScriptedSpline::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCCameraPointScriptedSpline@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0075FC20, slot 0 of the class table 0x0126A0BC of CTCCameraPointScriptedSpline.
+// TU: VC7.1 writes the function beside the class table. The file of 0x0075DD10 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/75/CTCCameraPointScriptedSpline_CTCCameraPointScriptedSpline_0075dd10.cpp"

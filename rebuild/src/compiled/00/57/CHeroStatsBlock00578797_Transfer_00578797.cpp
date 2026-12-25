@@ -1,27 +1,33 @@
-#pragma optimize("s", on)
-// CHeroStatsBlock_00578797::Transfer(CPersistContext& context, long) -- persist the "OpenedExperienceSpending" flag at +0x1a0 and the "TutorialsPlayed" byte array at +0x248
+// CTCInventoryExperience::OnSerialise(CPersistContext& context, bool) -- persist OpenedExperienceSpending and TutorialsPlayed
+// Leaf: ?OnSerialise@CTCInventoryExperience@@UAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00578797, length 49 bytes.
 // Callees: CPersistContext::Transfer<bool> @ 0x004107C0 (the manifest label "CEngineSceneGrid::GetCellBoundingBox" is propagated: the callee builds a one-byte
 // temporary), CPersistContext::Transfer<signed char> @ 0x0049B8D0. Strings @ 0x0124F298 / 0x0124F288. Shape: the context is re-read from the stack for each
 // call (ecx is clobbered by the first), the first member address is a `lea`, the second an `add esi,248h` (esi is dead afterwards); the second argument is unused.
-// The chunk label "CEngineLocalDetailLayerDef::Transfer" is propagated from an unrelated body; the class is named by address.
-#include "stlport/fable_containers.h"
-class CCharString;
-class CPersistContext { public:
-    template <class T> void Transfer(const char* name, T& value);   // 0x004107C0 <bool> (Ego_r / FableWin ??$Transfer@_N@...AA_N@Z)
-    template <class T> void TransferVector(const char* name, std::vector<T, std::allocator<T> >& value);   // 0x0049B8D0 <CCharString> (Ego_r / FableWin ??$TransferVector@VCCharString@@@)
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDEVENT
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_MENULIST
+#define FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+#include "rebuild_abi.h"
+#include "engine/EHeroTrainableStatType.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CTCInventoryExperience.h"
+#include "engine/CPersistContext.h"
+#pragma optimize("s", on)
 
-struct CHeroStatsBlock_00578797 {
-    unsigned char _pad0[0x1a0];
-    bool          m_openedExperienceSpending;      // +0x1a0
-    unsigned char _pad1[0xa7];
-    std::vector<CCharString, std::allocator<CCharString> > m_tutorialsPlayed;   // +0x248 (Ego_r CTCInventoryExperience::TutorialsPlayed, vector<CCharString>)
-    void Transfer(CPersistContext& context, long version);
-};
-
-void CHeroStatsBlock_00578797::Transfer(CPersistContext& context, long version)
+void CTCInventoryExperience::OnSerialise(CPersistContext& context, bool)
 {
-    context.Transfer("OpenedExperienceSpending", m_openedExperienceSpending);
-    context.TransferVector("TutorialsPlayed", m_tutorialsPlayed);
+    context.Transfer("OpenedExperienceSpending", OpenedExperienceSpending);
+    context.TransferVector("TutorialsPlayed", TutorialsPlayed);
 }

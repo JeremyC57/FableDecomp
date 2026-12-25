@@ -1,0 +1,6 @@
+# leaf ??_GCTCCameraPointFixedPoint@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCameraPointDefinitionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CTCCameraPointShapeActivationBase@@MAE@XZ
+EQ	EQ	004d3a3e	b,c	pickany	34	34	n	y	??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z
+EQ	EQ	004d3a73	b	strong	28	28	n	n	??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z

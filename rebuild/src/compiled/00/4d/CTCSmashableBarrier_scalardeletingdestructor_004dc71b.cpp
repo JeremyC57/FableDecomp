@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DB004 now binds its PDB spelling ??1CTCSmashableBase@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCSmashableBarrier_Destruct@@YIXPAX@Z.
-class CTCSmashableBase { public: virtual ~CTCSmashableBase(); };
-void* __fastcall CTCSmashableBarrier_ScalarDeletingDestructor(void* barrier, int, unsigned int flags)
-{
-    reinterpret_cast<CTCSmashableBase*>(barrier)->CTCSmashableBase::~CTCSmashableBase();
-    if (flags & 1)
-        operator delete(barrier);
-    return barrier;
-}
+// CTCSmashableBarrier::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCSmashableBarrier@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DC71B, slot 0 of the class table 0x0124017C of CTCSmashableBarrier.
+// TU: VC7.1 writes the function beside the class table. The file of 0x004DB024 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4d/CTCSmashableBarrier_CTCSmashableBarrier_004db024.cpp"

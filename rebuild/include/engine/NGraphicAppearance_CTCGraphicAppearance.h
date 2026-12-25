@@ -94,6 +94,12 @@ class CAGraphicAppearanceComponent;
 enum EAppearanceMeshEffectPriority;                          // MS forward enum (chunk 867: the row passes the value 3)
 #endif
 class CTCGraphicAppearance : public CTCBase {
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_REGISTERCOMPONENT
+    // Opt-in (row 0x0077C3E0): FableWin.pdb ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z. Declaration only; its counterpart is under FABLE_RETAIL_CTCGRAPHICAPPEARANCE.
+public:
+    void RegisterComponent(CAGraphicAppearanceComponent& component);     // 0x004BD390
+private:
+#endif
 #ifdef FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29
 public: void Draw(const CEnginePrimitivePrepareInfo&,const C3DPositionInterpolator&,const C3DOrientationInterpolator&);
 #endif

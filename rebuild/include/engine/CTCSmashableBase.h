@@ -20,6 +20,9 @@ class CSmashableDef;
 class CTCSmashableBase : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SMASHABLE; }
+#ifdef FABLE_RETAIL_VT_CTCSMASHABLEBASE
+    virtual ~CTCSmashableBase();                                         // 0x004DB004, a call in the deleting destructors of the family
+#endif
     virtual void OnDie();                                                // 13 ?OnDie@CTCSmashableBase@@UAEXXZ
     virtual ETCInterfaceType GetInterfaceType() const;                   // 21 ?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
     bool IsSmashed() const;                                              // ?IsSmashed@CTCSmashableBase@@QBE_NXZ
@@ -34,10 +37,13 @@ private:
     bool                             Smashed;                            // +0x10
     CDefPointer<const CSmashableDef> Definition;                         // +0x14
 };
-FABLE_STATIC_ASSERT(sizeof(CTCSmashableBase) == 0x18);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CTCSmashableBase) == 0x18);
 
 class CTCSmashableWindow : public CTCSmashableBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCSMASHABLEBASE
+    virtual class CCharString GetClassTypeName() const;                  // slot 22
+#endif
     CTCSmashableWindow(CThing& thing);                                   // 0x004DC6BA ??0CTCSmashableWindow@@QAE@AAVCThing@@@Z
     virtual void Smash();                                                // 28 0x007F4E10 ?Smash@CTCSmashableWindow@@UAEXXZ
 };

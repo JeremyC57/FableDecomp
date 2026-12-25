@@ -1,0 +1,9 @@
+??$_Destroy@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@YAXPAU?$pair@$$CB_KVCGroupMemberData@@@0@@Z
+??1?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@std@@QAE@XZ
+??1?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+??1?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@XZ
+??1CGroupMemberData@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@I@Z

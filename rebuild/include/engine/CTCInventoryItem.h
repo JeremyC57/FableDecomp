@@ -51,6 +51,17 @@ class CWideString; class CRightHandedSet;
 #pragma pack(push, 1)
 class CTCInventoryItem : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYITEM
+    // Opt-in of the row that stores the class table 0x01240004: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();                                  // 0x005D9380
+    virtual void OnInitialActivate();
+    virtual void OnDie();
+    virtual bool IsComponentSerialisable() const;             // 0x004DAEE6
+    virtual void OnSerialise(CPersistContext&, bool);         // 0x005D9BF0
+    CTCInventoryItem(CThing& owner);                          // 0x004DAEA9
+#endif
 #ifdef FABLE_RETAIL_INVENTORY_CONTEXT_CACHE_PASS30
     // Ego_r and FableWin name the private static at retail 013B8C14.
     // Native 005D9B9A loads it before looking up CContextSensitiveItemDef.

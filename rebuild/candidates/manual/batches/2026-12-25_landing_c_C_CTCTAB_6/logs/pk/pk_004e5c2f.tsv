@@ -1,0 +1,15 @@
+# leaf ??0CTCCreatureGroup@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CGroupMemberData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	004dbe39	a2,b,c	pickany	31	31	n	n	??_G?$pair@$$CB_KVCGroupMemberData@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@YAXPAU?$pair@$$CB_KVCGroupMemberData@@@0@@Z
+EQ	EQ	004dfb8f	a2,b,c	pickany	55	55	n	n	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z
+EQ	EQ	004e1bd2	a2,b,c	pickany	41	41	n	n	?clear@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEXXZ
+EQ	EQ	004e350f	b,c	pickany	23	23	n	n	??1?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+EQ	EQ	004e75bd	b,c	pickany	28	28	n	y	??_GCTCCreatureGroup@@UAEPAXI@Z

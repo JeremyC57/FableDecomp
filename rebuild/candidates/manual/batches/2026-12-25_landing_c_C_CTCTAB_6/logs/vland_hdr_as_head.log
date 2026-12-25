@@ -1,0 +1,182 @@
+addr       parity           behav  name
+004d3a3e   WARN STANDIN_LEAF ??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z (catalog CTCCameraPointShapeActivationBase::`scalar_deleting_destructor'; names another function)
+004d3a3e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d3f4d   MATCH            PASS   DrawPreparePrimitivesForRendering
+004d42b2   RELOCATION_MATCH PASS   CTCDRegionEntrance
+004d8193   RELOCATION_MATCH PASS   CTCCameraPointBuilding
+004d8242   WARN STANDIN_LEAF ??_GCTCCameraPointFixedDolly@@UAEPAXI@Z (catalog CTCCameraPointFixedDolly::`scalar_deleting_destructor'; names another function)
+004d8242   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d82ff   WARN STANDIN_LEAF ??_GCTCCameraPointDead@@UAEPAXI@Z (catalog CTCCameraPointDead::`scalar_deleting_destructor'; names another function)
+004d82ff   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d85e3   WARN STANDIN_LEAF ??_GCTCDInternalMarker@@UAEPAXI@Z (catalog CTCDInternalMarker::`scalar_deleting_destructor'; names another function)
+004d85e3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004db024   RELOCATION_MATCH PASS   CTCSmashableBarrier
+004dc6e2   WARN STANDIN_LEAF ??_GCTCSmashableWindow@@UAEPAXI@Z (catalog CTCSmashableWindow::`scalar_deleting_destructor'; names another function)
+004dc6e2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e30e7   RELOCATION_MATCH PASS   CTCDExplosion
+004e5c2f   WARN RELOC_NAME: ??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ -> 004e4082 labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e5c2f   RELOCATION_MATCH PASS   CTCCreatureGroup
+004e7d7b   WARN STANDIN_LEAF ??_GCTCInventoryClothing@@UAEPAXI@Z (catalog CTCInventoryClothing::`scalar_deleting_destructor'; names another function)
+004e7d7b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00578797   RELOCATION_MATCH PASS   OnSerialise
+005d9bf0   RELOCATION_MATCH PASS   OnSerialise
+0061a220   RELOCATION_MATCH PASS   GetScreenName
+00625090   WARN STANDIN_LEAF ??_GCTCInventoryQuests@@UAEPAXI@Z (catalog CTCInventoryQuests::`scalar_deleting_destructor'; names another function)
+00625090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0075d9a0   RELOCATION_MATCH PASS   Validate
+0075fc20   WARN RELOC_NAME: ??1CTCCameraPointScriptedSpline@@UAE@XZ -> 0075fc40 labelled 'CTCCameraPointScriptedSpline::Destroy'
+0075fc20   WARN STANDIN_LEAF ??_GCTCCameraPointScriptedSpline@@UAEPAXI@Z (catalog CTCCameraPointScriptedSpline::`scalar_deleting_destructor'; names another function)
+0075fc20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00779990   WARN STANDIN_LEAF ??_GCTCDRegionExit@@UAEPAXI@Z (catalog CTCDRegionExit::`scalar_deleting_destructor'; names another function)
+00779990   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00784b30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00784b30   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784b30   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784b30   RELOCATION_MATCH PASS   CTCCreatureGroupBoastingCrowd
+007e88f0   RELOCATION_MATCH PASS   OnSerialise
+004e2747   WARN RELOC_NAME: ??1CTCDHeroSuit@@UAE@XZ -> 004e2763 labelled 'CEngineInternalPrimitiveMeshBase_004e2763::~CEngineInternalPrimitiveMeshBase_004e2763'
+004e2747   WARN STANDIN_LEAF ??_GCTCDHeroSuit@@UAEPAXI@Z (catalog CTCDHeroSuit::`scalar_deleting_destructor'; names another function)
+004e2747   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e764a   WARN STANDIN_LEAF ??_GCTCCreatureGroupTag@@UAEPAXI@Z (catalog CTCCreatureGroupTag::`scalar_deleting_destructor'; names another function)
+004e764a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 23
+  004d3a3e RELOCATION_MATCH CTCCameraPointShapeActivationBase::??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z
+  004d3f4d MATCH CTCDNone::?DrawPreparePrimitivesForRendering@CTCDNone@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  004d42b2 RELOCATION_MATCH CTCDRegionEntrance::??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z
+  004d8193 RELOCATION_MATCH CTCCameraPointBuilding::??0CTCCameraPointBuilding@@QAE@AAVCThing@@@Z
+  004d8242 RELOCATION_MATCH CTCCameraPointFixedDolly::??_GCTCCameraPointFixedDolly@@UAEPAXI@Z
+  004d82ff RELOCATION_MATCH CTCCameraPointDead::??_GCTCCameraPointDead@@UAEPAXI@Z
+  004d85e3 RELOCATION_MATCH CTCDInternalMarker::??_GCTCDInternalMarker@@UAEPAXI@Z
+  004db024 RELOCATION_MATCH CTCSmashableBarrier::??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z
+  004dc6e2 RELOCATION_MATCH CTCSmashableWindow::??_GCTCSmashableWindow@@UAEPAXI@Z
+  004e30e7 RELOCATION_MATCH CTCDExplosion::??0CTCDExplosion@@QAE@AAVCThing@@@Z
+  004e5c2f RELOCATION_MATCH CTCCreatureGroup::??0CTCCreatureGroup@@QAE@AAVCThing@@@Z
+  004e7d7b RELOCATION_MATCH CTCInventoryClothing::??_GCTCInventoryClothing@@UAEPAXI@Z
+  00578797 RELOCATION_MATCH CTCInventoryExperience::?OnSerialise@CTCInventoryExperience@@UAEXAAVCPersistContext@@_N@Z
+  005d9bf0 RELOCATION_MATCH CTCInventoryItem::?OnSerialise@CTCInventoryItem@@UAEXAAVCPersistContext@@_N@Z
+  0061a220 RELOCATION_MATCH CTCInventoryQuests::?GetScreenName@CTCInventoryQuests@@UBE?AVCWideString@@XZ
+  00625090 RELOCATION_MATCH CTCInventoryQuests::??_GCTCInventoryQuests@@UAEPAXI@Z
+  0075d9a0 RELOCATION_MATCH CTCCameraPointBuilding::?Validate@CTCCameraPointBuilding@@UBE_NAAVCCharString@@@Z
+  0075fc20 RELOCATION_MATCH CTCCameraPointScriptedSpline::??_GCTCCameraPointScriptedSpline@@UAEPAXI@Z
+  00779990 RELOCATION_MATCH CTCDRegionExit::??_GCTCDRegionExit@@UAEPAXI@Z
+  00784b30 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z
+  007e88f0 RELOCATION_MATCH CTCDCameraPoint::?OnSerialise@CTCDCameraPoint@@UAEXAAVCPersistContext@@_N@Z
+  004e2747 RELOCATION_MATCH CTCDHeroSuit::??_GCTCDHeroSuit@@UAEPAXI@Z
+  004e764a RELOCATION_MATCH CTCCreatureGroupTag::??_GCTCCreatureGroupTag@@UAEPAXI@Z
+addr       parity           behav  name
+004d3b41   RELOCATION_MATCH PASS   CTCCameraPointGeneralCase
+004d41f6   RELOCATION_MATCH PASS   CTCDNavigationSeed
+004d812a   RELOCATION_MATCH PASS   CTCDCameraPoint
+004d81ca   WARN STANDIN_LEAF ??_GCTCCameraPointBuilding@@UAEPAXI@Z (catalog CTCCameraPointBuilding::`scalar_deleting_destructor'; names another function)
+004d81ca   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8281   WARN STANDIN_LEAF ??_GCTCCameraPointTrack@@UAEPAXI@Z (catalog CTCCameraPointTrack::`scalar_deleting_destructor'; names another function)
+004d8281   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d83bd   WARN STANDIN_LEAF ??_GCTCDNone@@UAEPAXI@Z (catalog CTCDNone::`scalar_deleting_destructor'; names another function)
+004d83bd   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d861c   WARN STANDIN_LEAF ??_GCTCDRegionEntrance@@UAEPAXI@Z (catalog CTCDRegionEntrance::`scalar_deleting_destructor'; names another function)
+004d861c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc5e4   WARN STANDIN_LEAF ??_GCTCInventoryItem@@UAEPAXI@Z (catalog CTCInventoryItem::`scalar_deleting_destructor'; names another function)
+004dc5e4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc71b   WARN STANDIN_LEAF ??_GCTCSmashableBarrier@@UAEPAXI@Z (catalog CTCSmashableBarrier::`scalar_deleting_destructor'; names another function)
+004dc71b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e3401   RELOCATION_MATCH PASS   CTCDExplosiveTrail
+004e5f18   RELOCATION_MATCH PASS   CTCCreatureGroupTag
+0057832d   RELOCATION_MATCH PASS   CTCInventoryExperience
+0057a28b   WARN STANDIN_LEAF ??_GCTCInventoryExperience@@UAEPAXI@Z (catalog CTCInventoryExperience::`scalar_deleting_destructor'; names another function)
+0057a28b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00606d20   RELOCATION_MATCH PASS   CTCInventoryMap
+0061a420   RELOCATION_MATCH PASS   CTCInventoryQuests
+006dff30   RELOCATION_MATCH PASS   CTCDParticleEmitter
+0075dd10   RELOCATION_MATCH PASS   CTCCameraPointScriptedSpline
+00778fa0   RELOCATION_MATCH PASS   CTCDRegionExit
+0077c3e0   RELOCATION_MATCH PASS   CTCGraphicAppearanceSprite
+00784bd0   RELOCATION_MATCH PASS   ~CTCCreatureGroupBoastingCrowd
+007eebe0   RELOCATION_MATCH PASS   CTCSmashableBase
+004e3ec5   WARN STANDIN_LEAF ??_GCTCDExplosion@@UAEPAXI@Z (catalog CTCDExplosion::`scalar_deleting_destructor'; names another function)
+004e3ec5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0077c440   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceSprite
+
+WINS: 23
+  004d3b41 RELOCATION_MATCH CTCCameraPointGeneralCase::??0CTCCameraPointGeneralCase@@QAE@AAVCThing@@@Z
+  004d41f6 RELOCATION_MATCH CTCDNavigationSeed::??0CTCDNavigationSeed@@QAE@AAVCThing@@@Z
+  004d812a RELOCATION_MATCH CTCDCameraPoint::??0CTCDCameraPoint@@QAE@AAVCThing@@@Z
+  004d81ca RELOCATION_MATCH CTCCameraPointBuilding::??_GCTCCameraPointBuilding@@UAEPAXI@Z
+  004d8281 RELOCATION_MATCH CTCCameraPointTrack::??_GCTCCameraPointTrack@@UAEPAXI@Z
+  004d83bd RELOCATION_MATCH CTCDNone::??_GCTCDNone@@UAEPAXI@Z
+  004d861c RELOCATION_MATCH CTCDRegionEntrance::??_GCTCDRegionEntrance@@UAEPAXI@Z
+  004dc5e4 RELOCATION_MATCH CTCInventoryItem::??_GCTCInventoryItem@@UAEPAXI@Z
+  004dc71b RELOCATION_MATCH CTCSmashableBarrier::??_GCTCSmashableBarrier@@UAEPAXI@Z
+  004e3401 RELOCATION_MATCH CTCDExplosiveTrail::??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z
+  004e5f18 RELOCATION_MATCH CTCCreatureGroupTag::??0CTCCreatureGroupTag@@QAE@AAVCThing@@@Z
+  0057832d RELOCATION_MATCH CTCInventoryExperience::??0CTCInventoryExperience@@QAE@AAVCThing@@@Z
+  0057a28b RELOCATION_MATCH CTCInventoryExperience::??_GCTCInventoryExperience@@UAEPAXI@Z
+  00606d20 RELOCATION_MATCH CTCInventoryMap::??0CTCInventoryMap@@QAE@AAVCThing@@@Z
+  0061a420 RELOCATION_MATCH CTCInventoryQuests::??0CTCInventoryQuests@@QAE@AAVCThing@@@Z
+  006dff30 RELOCATION_MATCH CTCDParticleEmitter::??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z
+  0075dd10 RELOCATION_MATCH CTCCameraPointScriptedSpline::??0CTCCameraPointScriptedSpline@@QAE@AAVCThing@@@Z
+  00778fa0 RELOCATION_MATCH CTCDRegionExit::??0CTCDRegionExit@@QAE@AAVCThing@@@Z
+  0077c3e0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z
+  00784bd0 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::??1CTCCreatureGroupBoastingCrowd@@UAE@XZ
+  007eebe0 RELOCATION_MATCH CTCSmashableBase::??0CTCSmashableBase@@IAE@AAVCThing@@@Z
+  004e3ec5 RELOCATION_MATCH CTCDExplosion::??_GCTCDExplosion@@UAEPAXI@Z
+  0077c440 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::??1CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE@XZ
+addr       parity           behav  name
+004d3f10   RELOCATION_MATCH PASS   CTCDNone
+004d4260   RELOCATION_MATCH PASS   CTCDInternalMarker
+004d8177   WARN STANDIN_LEAF ??_GCTCDCameraPoint@@UAEPAXI@Z (catalog CTCDCameraPoint::`scalar_deleting_destructor'; names another function)
+004d8177   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8203   WARN STANDIN_LEAF ??_GCTCCameraPointFixedPoint@@UAEPAXI@Z (catalog CTCCameraPointFixedPoint::`scalar_deleting_destructor'; names another function)
+004d8203   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d82c0   WARN STANDIN_LEAF ??_GCTCCameraPointGeneralCase@@UAEPAXI@Z (catalog CTCCameraPointGeneralCase::`scalar_deleting_destructor'; names another function)
+004d82c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d85aa   WARN STANDIN_LEAF ??_GCTCDNavigationSeed@@UAEPAXI@Z (catalog CTCDNavigationSeed::`scalar_deleting_destructor'; names another function)
+004d85aa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004daea9   RELOCATION_MATCH PASS   CTCInventoryItem
+004dc6ba   RELOCATION_MATCH PASS   CTCSmashableWindow
+004e079c   RELOCATION_MATCH PASS   CTCDHeroSuit
+004e4029   WARN STANDIN_LEAF ??_GCTCDExplosiveTrail@@UAEPAXI@Z (catalog CTCDExplosiveTrail::`scalar_deleting_destructor'; names another function)
+004e4029   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e7cc3   WARN RELOC_NAME: ??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ -> 004e76df labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e7cc3   RELOCATION_MATCH PASS   CTCInventoryClothing
+0057846f   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ -> 0057988c labelled 'std::list<T_0057988c>::~list'
+0057846f   RELOCATION_MATCH PASS   ~CTCInventoryExperience
+005d9380   RELOCATION_MATCH PASS   OnCreate
+00606f80   RELOCATION_MATCH PASS   ~CTCInventoryMap
+0061a500   RELOCATION_MATCH PASS   ~CTCInventoryQuests
+006e1e40   WARN STANDIN_LEAF ??_GCTCDParticleEmitter@@UAEPAXI@Z (catalog CTCDParticleEmitter::`scalar_deleting_destructor'; names another function)
+006e1e40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0075f290   WARN STANDIN_LEAF ??_GCTCCameraPointScripted@@UAEPAXI@Z (catalog CTCCameraPointScripted::`scalar_deleting_destructor'; names another function)
+0075f290   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007795a0   RELOCATION_MATCH PASS   ~CTCDRegionExit
+0077c7e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00784ce0   WARN STANDIN_LEAF ??_GCTCCreatureGroupBoastingCrowd@@UAEPAXI@Z (catalog CTCCreatureGroupBoastingCrowd::`scalar_deleting_destructor'; names another function)
+00784ce0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007eef60   WARN STANDIN_LEAF ??_GCTCSmashableBase@@UAEPAXI@Z (catalog CTCSmashableBase::`scalar_deleting_destructor'; names another function)
+007eef60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e75bd   WARN STANDIN_LEAF ??_GCTCCreatureGroup@@UAEPAXI@Z (catalog CTCCreatureGroup::`scalar_deleting_destructor'; names another function)
+004e75bd   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 22
+  004d3f10 RELOCATION_MATCH CTCDNone::??0CTCDNone@@QAE@AAVCThing@@@Z
+  004d4260 RELOCATION_MATCH CTCDInternalMarker::??0CTCDInternalMarker@@QAE@AAVCThing@@@Z
+  004d8177 RELOCATION_MATCH CTCDCameraPoint::??_GCTCDCameraPoint@@UAEPAXI@Z
+  004d8203 RELOCATION_MATCH CTCCameraPointFixedPoint::??_GCTCCameraPointFixedPoint@@UAEPAXI@Z
+  004d82c0 RELOCATION_MATCH CTCCameraPointGeneralCase::??_GCTCCameraPointGeneralCase@@UAEPAXI@Z
+  004d85aa RELOCATION_MATCH CTCDNavigationSeed::??_GCTCDNavigationSeed@@UAEPAXI@Z
+  004daea9 RELOCATION_MATCH CTCInventoryItem::??0CTCInventoryItem@@QAE@AAVCThing@@@Z
+  004dc6ba RELOCATION_MATCH CTCSmashableWindow::??0CTCSmashableWindow@@QAE@AAVCThing@@@Z
+  004e079c RELOCATION_MATCH CTCDHeroSuit::??0CTCDHeroSuit@@QAE@AAVCThing@@@Z
+  004e4029 RELOCATION_MATCH CTCDExplosiveTrail::??_GCTCDExplosiveTrail@@UAEPAXI@Z
+  004e7cc3 RELOCATION_MATCH CTCInventoryClothing::??0CTCInventoryClothing@@QAE@AAVCThing@@@Z
+  0057846f RELOCATION_MATCH CTCInventoryExperience::??1CTCInventoryExperience@@UAE@XZ
+  005d9380 RELOCATION_MATCH CTCInventoryItem::?OnCreate@CTCInventoryItem@@UAEXXZ
+  00606f80 RELOCATION_MATCH CTCInventoryMap::??1CTCInventoryMap@@UAE@XZ
+  0061a500 RELOCATION_MATCH CTCInventoryQuests::??1CTCInventoryQuests@@UAE@XZ
+  006e1e40 RELOCATION_MATCH CTCDParticleEmitter::??_GCTCDParticleEmitter@@UAEPAXI@Z
+  0075f290 RELOCATION_MATCH CTCCameraPointScripted::??_GCTCCameraPointScripted@@UAEPAXI@Z
+  007795a0 RELOCATION_MATCH CTCDRegionExit::??1CTCDRegionExit@@UAE@XZ
+  0077c7e0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z
+  00784ce0 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::??_GCTCCreatureGroupBoastingCrowd@@UAEPAXI@Z
+  007eef60 RELOCATION_MATCH CTCSmashableBase::??_GCTCSmashableBase@@UAEPAXI@Z
+  004e75bd RELOCATION_MATCH CTCCreatureGroup::??_GCTCCreatureGroup@@UAEPAXI@Z

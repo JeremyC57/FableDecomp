@@ -1,20 +1,5 @@
-// Leaf: ?CTCCameraPointGeneralCase_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointGeneralCase@@HI@Z
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-class CTCCameraPointGeneralCase
-{ public:
-    void* vftable;
-};
-extern void* const g_CTCCameraPointGeneralCase_vftable;
-void operator delete(void*);
-void* __fastcall CTCCameraPointGeneralCase_scalar_deleting_destructor(CTCCameraPointGeneralCase* generalCase, int, unsigned int flags)
-{
-    generalCase->vftable = (void*)&g_CTCCameraPointGeneralCase_vftable;
-    ((CTCBase*)(generalCase))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(generalCase);
-    return generalCase;
-}
+// CTCCameraPointGeneralCase::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCCameraPointGeneralCase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D82C0, slot 0 of the class table 0x0123B194 of CTCCameraPointGeneralCase.
+// TU: VC7.1 writes the function beside the class table. The file of 0x004D3B41 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4d/CTCCameraPointGeneralCase_CTCCameraPointGeneralCase_004d3b41.cpp"

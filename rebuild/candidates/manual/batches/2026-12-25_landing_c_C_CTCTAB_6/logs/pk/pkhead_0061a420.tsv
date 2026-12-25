@@ -1,0 +1,12 @@
+# leaf ??0CTCInventoryQuests@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@USQuestComponentNode@@@@QAE@PAUSQuestComponentNode@@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$CNodeAllocProxy@USQuestComponentNode@@@@QAEPAUSQuestComponentNode@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAVCEnginePrimitiveHandle@@@@QAE@PAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAVCQuestCardItem@@@@QAE@PAVCQuestCardItem@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAUCIntelligentPointerThing@@@@QAE@PAUCIntelligentPointerThing@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CQuestComponentTreeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CQuestComponentMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCQuestCardItem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@UCIntelligentPointerThing@@@@QAE@XZ
+EQ	EQ	00625090	b,c	pickany	30	30	n	y	??_GCTCInventoryQuests@@UAEPAXI@Z

@@ -1,4 +1,4 @@
-#pragma optimize("s",on)
+// Leaf: ??0CTCSmashableWindow@@QAE@AAVCThing@@@Z
 // CTCSmashableWindow::CTCSmashableWindow(CThing*) -- base CTCCameraCollision(argument) then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DC6BA, oracle length 24 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,19 +11,12 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x007EEBE0; the compiler then stores this class's vtable (0x01240BA4, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-class CThing;
-
-class CTCCameraCollision { public:
-    virtual void v00();
-    CTCCameraCollision(CThing* argument);            // 0x007EEBE0
-};
-
-class CTCSmashableWindow : public CTCCameraCollision { public:
-    virtual void v00();
-    CTCSmashableWindow(CThing& argument);
-};
+#pragma optimize("s", on)
+#define FABLE_RETAIL_VT_CTCSMASHABLEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCSmashableBase.h"
 
 CTCSmashableWindow::CTCSmashableWindow(CThing& argument)
-    : CTCCameraCollision(&argument)
+    : CTCSmashableBase(argument)
 {
 }

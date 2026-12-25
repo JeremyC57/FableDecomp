@@ -8,21 +8,26 @@
 // Shape (family K091, representative 0x0044C4D5): the argument forwarded to the base, the vtable store, the two member
 //   initialisers in declaration order; size TU (the pass-through `push dword ptr [esp+8]`).
 #pragma optimize("s", on)
-class CThing;
-#include "engine/C3DVector.h"
-class CTCCameraPointShapeActivationBase {                                            // retail 0x40 bytes (members not touched here)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/CTCCameraPointGeneralCase.h"   // the base class with every virtual function
+class CCharString;
+class CTCCameraPointTrack : public CTCCameraPointShapeActivationBase {   // virtual functions: FableWin.pdb class record; members: Ego_r.pdb
 public:
-    CTCCameraPointShapeActivationBase(CThing& arg);                                   // 0x004D3A03
-    virtual ~CTCCameraPointShapeActivationBase();
-    unsigned char _body[0x40 - 4];
-};
-class CTCCameraPointTrack : public CTCCameraPointShapeActivationBase {
+    CTCCameraPointTrack(CThing& thing);
+    virtual CCharString GetClassTypeName() const;
+    virtual ECameraPointType GetCameraPointType() const;
+    virtual void OnSerialseLeaf(CPersistContext &);
+    virtual bool Validate(CCharString &) const;
+protected:
+    virtual void UpdateActiveCameraPosition();
+    virtual C3DVector GetActiveCameraPosition() const;
 public:
-    CTCCameraPointTrack(CThing& arg);
     float     CameraStringLength;                  // +0x40
     float     CameraCageRadius;                    // +0x44
     C3DVector DragCamPos;                          // +0x48
 };
+
 CTCCameraPointTrack::CTCCameraPointTrack(CThing& arg)
     : CTCCameraPointShapeActivationBase(arg), CameraStringLength(7.0f), CameraCageRadius(2.0f)
 {

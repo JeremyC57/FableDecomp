@@ -1,0 +1,17 @@
+??$_Destroy@PAU?$pair@W4EClothingSuitPart@@_N@std@@@std@@YAXPAU?$pair@W4EClothingSuitPart@@_N@0@0@Z
+??$_Destroy@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@YAXPAU?$pair@W4EClothingSuitPart@@_N@0@@Z
+??$__destroy@PAU?$pair@W4EClothingSuitPart@@_N@std@@U12@@std@@YAXPAU?$pair@W4EClothingSuitPart@@_N@0@00@Z
+??$__destroy_aux@PAU?$pair@W4EClothingSuitPart@@_N@std@@@std@@YAXPAU?$pair@W4EClothingSuitPart@@_N@0@0ABU__false_type@0@@Z
+??0?$CDefPointer@$$CBVCHeroSuitDef@@@@QAE@W4ENullDef@@@Z
+??0?$_STLP_alloc_proxy@PAU?$pair@W4EClothingSuitPart@@_N@std@@U12@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@1@PAU?$pair@W4EClothingSuitPart@@_N@1@@Z
+??0?$_Vector_base@U?$pair@W4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@1@@Z
+??0?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAE@XZ
+??0?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@W4EClothingSuitPart@@_N@std@@U12@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@W4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAE@XZ
+??1?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@QAE@XZ
+??1CTCDriverBase@@UAE@XZ
+?deallocate@?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAEXPAU?$pair@W4EClothingSuitPart@@_N@2@I@Z

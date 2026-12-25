@@ -13,56 +13,21 @@
 // Shape: initialisers in declaration order with one edi zero register (VC7.1 sinks the -1 below the next zero store); the eleven
 // bool:1 flags are body assignments: the full +0x44 byte folds into one `mov byte ptr [esi+44h],30h`, the three +0x45 bits into
 // one `and byte ptr [esi+45h],0F8h` emitted first.
-class CThing;
-class CTCDriverBase { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04
-    bool    ToBeRemoved;                        // +0x08
-    bool    IsInGlobalUpdateTCs;                // +0x09
-    CTCDriverBase(CThing& parent);              // 0x00771200
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString();                              // 0x0099E4B0
-};
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerEmitter : CBaseIntelligentPointer {   // vtable 0x0125A26C
-    virtual void v01();
-    CIntelligentPointerEmitter() {}
-};
-struct CIntelligentPointerThing : CBaseIntelligentPointer {     // vtable 0x01238C6C
-    virtual void v01();
-    CIntelligentPointerThing() {}
-};
-#include "engine/CCountedPointer.h"
-struct CParticleCreationParameters;
-class CTCDParticleEmitter : public CTCDriverBase { public:
-    CCharString EmitterName;                    // +0x0c
-    long ParticleTypeID;                        // +0x10
-    CIntelligentPointerEmitter PEmitter;        // +0x14
-    CIntelligentPointerThing PAttachedToThing;  // +0x1c
-    unsigned long AttachmentFlags;              // +0x24
-    CCharString AttachmentPosName;              // +0x28
-    long AttachmentPosIndex;                    // +0x2c
-    float FloatOffset;                          // +0x30
-    long DieOffTimer;                           // +0x34
-    long FramesLeftToWaitForParticleToCreate;   // +0x38
-    CCountedPointer<CParticleCreationParameters> PCreationParameters;   // +0x3c
-    bool WaitingForParticleToLoad : 1;          // +0x44 bit 0
-    bool ForceParticleToLoad : 1;
-    bool IndependantObject : 1;
-    bool ParticleCreationDisabled : 1;
-    bool ResetEmitterPosition : 1;
-    bool ResetEmitterOrientation : 1;
-    bool AttachedToCamera : 1;
-    bool Moving : 1;
-    bool AttachedToThing : 1;                   // +0x45 bit 0
-    bool AlwaysUpdate : 1;
-    bool Asleep : 1;
-    virtual void v01();
-    CTCDParticleEmitter(CThing& parent);
-};
+namespace NParticleEngine { class CParticleEmitter; }
+template<> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::~CIntelligentPointer() {}
+template<> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer();
+#pragma optimize("s", on)
+template<> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<NParticleEngine::CParticleEmitter>) == 8);
+#pragma optimize("", on)
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCDParticleEmitter.h"
 
 CTCDParticleEmitter::CTCDParticleEmitter(CThing& parent)
     : CTCDriverBase(parent)

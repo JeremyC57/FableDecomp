@@ -1,55 +1,104 @@
-#include <cstdio>
-
-class CTCCameraPointScriptedSpline { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CTCCameraPointScriptedSpline* g_last_dtor = 0;
-
-void __fastcall CTCCameraPointScriptedSpline_dtor(CTCCameraPointScriptedSpline* spline)
+// Behaviour test for 0x0075FC20 CTCCameraPointScriptedSpline::`scalar deleting destructor'(unsigned int). It links the row's own object, which has the class table with the function in slot 0.
+// Expected values from Fable.exe: the calls that the function makes, in this order; then operator delete when bit 0 of the argument is set, and not when it is clear. The callees are stand-ins.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST
+#define FABLE_RETAIL_VT_CTCCAMERAPOINTSCRIPTEDSPLINE
+#include "engine/CTCCameraPointScriptedSpline.h"
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_thing[0x100], g_blob[0x400];
+static char* g_obj; static char g_log[2048]; static bool g_quiet;
+static void Log(const char* what, const void* where)            // what ran, and for which offset of the object
 {
-    g_last_dtor = spline;
-    spline->destroyed = 1;
+    if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%slocal ", what);
 }
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CTCCameraPointScriptedSpline_scalar_deleting_destructor(CTCCameraPointScriptedSpline* spline, int edx_unused, unsigned int flags)
-{
-    CTCCameraPointScriptedSpline_dtor(spline);
-    if (flags & 1)
-        operator delete(spline);
-    return spline;
-}
-
+// A stand-in of a base with bases of its own notes one line for all of them.
+static void Instead(const char* what, const void* where) { g_log[0] = 0; Log(what, where); }
+static char g_ran[128]; static void Ran(char who) { size_t n = strlen(g_ran); if (n < 126) g_ran[n] = who; }
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+struct Node { Node* next; Node* prev; };                        // a list's own node
+struct TreeNode { bool black; TreeNode* parent; TreeNode* left; TreeNode* right; };
+void operator delete(void* p) { if (p == g_obj) strcat(g_log, "delete "); free(p); }
+// Stand-ins for the functions that the object calls or has in its class table. Each notes that it ran: B = CTCBase, P = another base, D = the class's own.
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CTCBase::CTCBase(CThing& thing) : ParentThing(&thing) { ToBeRemoved = false; IsInGlobalUpdateTCs = false; CHECK((void*)&thing == (void*)g_thing); Log("base+", this); }
+CTCBase::~CTCBase() { Log("base-", this); }
+CCharString::CCharString() { Log("string+", this); }
+CTCCameraPointDefinitionBase::CTCCameraPointDefinitionBase(CThing& thing) : CTCBase(thing) { Instead("camera+", this); }
+CCharString::~CCharString() { Log("string-", this); }
+void CTCBase::BulletTimeFrameUpdate() { Ran('B'); }
+void CTCBase::ConstructFromParams(CTCParamsBase const &) { Ran('B'); }
+void CTCBase::Copy(CTCBase const &) { Ran('B'); }
+void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) { Ran('B'); }
+void CTCCameraPointDefinitionBase::FrameUpdate() { Ran('P'); }
+C3DVector CTCCameraPointDefinitionBase::GetActiveCameraPosition() const { Ran('P'); return *(const C3DVector*)g_blob; }
+ECameraPointType CTCCameraPointScriptedSpline::GetCameraPointType() const { Ran('D'); return (ECameraPointType)0; }
+CCharString CTCCameraPointScriptedSpline::GetClassTypeName() const { Ran('D'); return *(const CCharString*)g_blob; }
+ETCInterfaceType CTCCameraPointDefinitionBase::GetInterfaceType() const { Ran('P'); return (ETCInterfaceType)0; }
+void CTCCameraPointDefinitionBase::GetLeafDataFromWindow(CGuiVarTransferStruct const &) { Ran('P'); }
+void CTCBase::GlobalUpdate(bool) { Ran('B'); }
+void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) { Ran('B'); }
+bool CTCCameraPointScriptedSpline::HasFrameUpdate() const { Ran('D'); return false; }
+void CTCBase::InitialActivate() { Ran('B'); }
+bool CTCCameraPointDefinitionBase::IsComponentSerialisable() const { Ran('P'); return false; }
+bool CTCBase::IsCopyable() const { Ran('B'); return false; }
+bool CTCBase::IsDriver() const { Ran('B'); return false; }
+bool CTCBase::IsFreeForDeletion() const { Ran('B'); return false; }
+bool CTCCameraPointDefinitionBase::IsHeroTheSubject() const { Ran('P'); return false; }
+bool CTCCameraPointScriptedSpline::IsLeafCriteriaMet() { Ran('D'); return false; }
+bool CTCBase::IsSerialisableForHeroState() const { Ran('B'); return false; }
+bool CTCBase::IsSerialiseCreatable() const { Ran('B'); return false; }
+void CTCBase::OnCreate() { Ran('B'); }
+void CTCBase::OnDie() { Ran('B'); }
+void CTCCameraPointScriptedSpline::OnInitialActivate() { Ran('D'); }
+void CTCBase::OnKill() { Ran('B'); }
+void CTCBase::OnLevelUnload() { Ran('B'); }
+void CTCBase::OnRemove() { Ran('B'); }
+void CTCCameraPointDefinitionBase::OnSerialise(CPersistContext &, bool) { Ran('P'); }
+void CTCCameraPointScriptedSpline::OnSerialseLeaf(CPersistContext &) { Ran('D'); }
+void CTCBase::OnSetInLimbo(bool) { Ran('B'); }
+void CTCBase::RenderUpdate(float) { Ran('B'); }
+void CTCCameraPointDefinitionBase::SetLeafDataInWindow(CGuiVarTransferStruct &) const { Ran('P'); }
+void CTCCameraPointDefinitionBase::UpdateActiveCameraPosition() { Ran('P'); }
+bool CTCBase::Validate(CCharString &) const { Ran('B'); return false; }
+CCharString::CCharString(const CCharString&) { }
+void CTCBase::FrameUpdate() { Ran('B'); }
+bool CTCBase::HasFrameUpdate() const { Ran('B'); return false; }
+bool CTCCameraPointDefinitionBase::HasFrameUpdate() const { Ran('P'); return false; }
+bool CTCBase::IsComponentSerialisable() const { Ran('B'); return false; }
+bool CTCCameraPointDefinitionBase::IsLeafCriteriaMet() { Ran('P'); return false; }
+void CTCBase::OnInitialActivate() { Ran('B'); }
+void CTCBase::OnSerialise(CPersistContext &, bool) { Ran('B'); }
+void CTCCameraPointDefinitionBase::OnSerialseLeaf(CPersistContext &) { Ran('P'); }
 int main()
 {
-    CTCCameraPointScriptedSpline a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CTCCameraPointScriptedSpline_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CTCCameraPointScriptedSpline b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CTCCameraPointScriptedSpline_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_0075fc20_TEST PASS\n");
+    memset(g_thing, 0, sizeof g_thing); g_thing[0x18] = 7;          // CThing::UniqueID
+    void* p = malloc(sizeof(CTCCameraPointScriptedSpline)); memset(p, 0xAB, sizeof(CTCCameraPointScriptedSpline)); g_obj = (char*)p;
+    CThing& thing = *(CThing*)g_thing;
+    CTCCameraPointScriptedSpline* component = new (p) CTCCameraPointScriptedSpline(thing);
+    g_log[0] = 0; g_quiet = false;
+    component->~CTCCameraPointScriptedSpline();                                          // slot 0 with 0: the object is destroyed, its memory stays
+    CHECK(strcmp(g_log, "string-9c base-0 ") == 0);
+    if (g_fails) { printf("log %s\n", g_log); return 1; }
+    g_quiet = false; g_log[0] = 0; memset(p, 0xAB, sizeof(CTCCameraPointScriptedSpline)); component = new (p) CTCCameraPointScriptedSpline(thing);
+    g_log[0] = 0; g_quiet = false;
+    delete component;                                            // slot 0 with 1
+    CHECK(strcmp(g_log, "string-9c base-0 delete ") == 0);
+    if (g_fails) { printf("log %s\n", g_log); return 1; }
+    printf("CLandscapeBackgroundPatch_0075fc20_TEST PASS\n");
     return 0;
 }

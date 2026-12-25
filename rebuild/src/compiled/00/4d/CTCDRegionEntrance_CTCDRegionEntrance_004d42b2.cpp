@@ -6,21 +6,13 @@
 //   "CTCShotDefinitionNymphFun::CTCShotDefinitionNymphFun" is right only for 0x004DCA62).
 // Callees: CTCDriverBase::CTCDriverBase(CThing&) 0x00771200 (landed callers bind ??0CTCDriverBase@@QAE@PAUCThing@@@Z; the PDB takes CThing&).
 // Layout: Ego_r.pdb CTCDRegionEntrance::Active (bool) at retail +0x0c.
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+#include "engine/CTCDRegionEntrance.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCDriverBase {                                            // retail 0x0C bytes
-public:
-    CTCDriverBase(CThing& thing);                                // 0x00771200
-    virtual ~CTCDriverBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
-class CTCDRegionEntrance : public CTCDriverBase {
-public:
-    CTCDRegionEntrance(CThing& thing);
-    bool Active;                    // +0x0c
-};
 CTCDRegionEntrance::CTCDRegionEntrance(CThing& thing)
     : CTCDriverBase(thing), Active(true)
 {

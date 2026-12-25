@@ -1,0 +1,43 @@
+orphan check: 39 symbols to census (--symbols)
+orphan check: 31812 landed candidate objects
+orphan check: preprocessor cache 33181 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31809 hits (1372 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??_GCTCCameraPointBuilding@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointDead@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointFixedDolly@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointFixedPoint@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointGeneralCase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointScripted@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointScriptedSpline@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCameraPointTrack@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCreatureGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCreatureGroupBoastingCrowd@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCreatureGroupTag@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDCameraPoint@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDExplosion@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDExplosiveTrail@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDHeroSuit@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDInternalMarker@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDNavigationSeed@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDNone@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDParticleEmitter@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDRegionEntrance@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDRegionExit@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCInventoryClothing@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCInventoryExperience@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCInventoryItem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCInventoryQuests@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSmashableBarrier@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSmashableBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSmashableWindow@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCDNone@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScreenName@CTCInventoryQuests@@UBE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCInventoryItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnItemSelected@CTCInventoryMap@@UAEXJAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCDCameraPoint@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCInventoryExperience@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCInventoryItem@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CTCCameraPointBuilding@@UBE_NAAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -12,6 +12,20 @@ class CThing;
 class CCharString;
 class CTCDRegionExit : public CTCDriverBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCDREGIONEXIT
+    // Opt-in of the row that stores the class table 0x0126AB54: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsDriverType(long) const;
+    virtual ~CTCDRegionExit();                                           // 0x007795A0
+    virtual void CreateAdditionalTCs();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext&, bool);
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    CTCDRegionExit(CThing& thing);                                       // 0x00778FA0
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_REGION_EXIT; }
 #ifdef FABLE_RETAIL_CTCD_STATGETDRIVERTYPE
     // Retail opt-in (chunk 864, row 0x0050A650): the driver type this class registers with (CTCBase::StatGetDriverType 0x006869C0 is

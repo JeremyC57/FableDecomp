@@ -1,4 +1,3 @@
-#pragma optimize("s",on)
 // CTCCameraPointDead::CTCCameraPointDead(CThing&) -- base CTCCameraPointShapeActivationBase(argument) then this class's vtable
 // Leaf: ??0CTCCameraPointDead@@QAE@AAVCThing@@@Z
 // Respelled 2026-11-16: CTCCameraPointShapeActivationBase(CThing&) (0x004D3A03, as FableWin.pdb spells it); this constructor too (FableWin.pdb).
@@ -10,16 +9,16 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x004D3A03; the compiler then stores this class's vtable (0x0123B23C, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-
-class CThing;
-struct CTCCameraPointShapeActivationBase {
-    virtual void v00();
-    CTCCameraPointShapeActivationBase(CThing& argument);            // 0x004D3A03
-};
-
-struct CTCCameraPointDead : CTCCameraPointShapeActivationBase {
-    virtual void v00();
-    CTCCameraPointDead(CThing& argument);
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/CTCCameraPointGeneralCase.h"   // the base class with every virtual function
+class CCharString;
+class CTCCameraPointDead : public CTCCameraPointShapeActivationBase {   // virtual functions: FableWin.pdb class record; members: Ego_r.pdb
+public:
+    CTCCameraPointDead(CThing& thing);
+    virtual CCharString GetClassTypeName() const;
+    virtual ECameraPointType GetCameraPointType() const;
 };
 
 CTCCameraPointDead::CTCCameraPointDead(CThing& argument)

@@ -7,18 +7,20 @@
 // Callees: CTCCameraPointShapeActivationBase::CTCCameraPointShapeActivationBase(CThing&) 0x004D3A03 (landed callers bind it as ??0CTCCameraPointShapeActivationBase@@QAE@PAUCThing@@@Z; the PDB takes CThing&).
 // Layout: Ego_r.pdb CTCCameraPointFixedPoint::TrackThing (bool) at retail +0x40; LookVector (C3DVector) after it has a trivial constructor.
 #pragma optimize("s", on)
-class CThing;
-class CTCCameraPointShapeActivationBase {                                     // retail 0x40 bytes
-public:
-    CTCCameraPointShapeActivationBase(CThing& thing);                       // 0x004D3A03
-    virtual ~CTCCameraPointShapeActivationBase();
-    unsigned char _body[0x40 - 4];
-};
-class CTCCameraPointFixedPoint : public CTCCameraPointShapeActivationBase {
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/CTCCameraPointGeneralCase.h"   // the base class with every virtual function
+class CCharString;
+class CTCCameraPointFixedPoint : public CTCCameraPointShapeActivationBase {   // virtual functions: FableWin.pdb class record; members: Ego_r.pdb
 public:
     CTCCameraPointFixedPoint(CThing& thing);
+    virtual CCharString GetClassTypeName() const;
+    virtual ECameraPointType GetCameraPointType() const;
+    virtual void OnSerialseLeaf(CPersistContext &);
     bool TrackThing;                    // +0x40
+    C3DVector LookVector;               // +0x44
 };
+
 CTCCameraPointFixedPoint::CTCCameraPointFixedPoint(CThing& thing)
     : CTCCameraPointShapeActivationBase(thing), TrackThing(true)
 {

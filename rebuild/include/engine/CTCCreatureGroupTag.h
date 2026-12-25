@@ -27,7 +27,11 @@ private:
  unsigned long TaggedFrame;
  bool FindNewTagger();
 public:
+#ifndef FABLE_RETAIL_CTCCREATUREGROUPTAG_IMPLICIT_DTOR
  virtual ~CTCCreatureGroupTag();
+#else
+ // Opt-in (row 0x004E764A, the deleting destructor): no user-declared destructor. Retail's deleting destructor calls ~CTCCreatureGroup 0x004E5C71, so the class has only the compiler-generated one.
+#endif
  CTCCreatureGroupTag& operator=(const CTCCreatureGroupTag&);
 };
 FABLE_STATIC_ASSERT_AT(29, sizeof(CTCCreatureGroupTag)==0x38);

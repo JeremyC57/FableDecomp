@@ -1,0 +1,5 @@
+# leaf ??0CTCCameraPointScripted@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCameraPointDefinitionBase@@UAE@XZ
+EQ	EQ	0075f290	b,c	pickany	30	30	n	y	??_GCTCCameraPointScripted@@UAEPAXI@Z

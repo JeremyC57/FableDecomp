@@ -10516,7 +10516,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0057846f	~CTCInventoryExperience	CTCInventoryExperience	unknown	undefined	0		0	yes	accepted									
 005785b3	BuyAbility	CTCInventoryExperience	__thiscall	void	3	CTCInventoryExperience *,EHeroAbility,long	1	yes	accepted									
 005786b5	BuyStat	CTCInventoryExperience	__thiscall	void	3	CTCInventoryExperience *,EHeroTrainableStatType,long	1	yes	accepted									
-00578797	Transfer	CHeroStatsBlock_00578797	__thiscall	void	2	CEngineLocalDetailLayerDef *,CPersistContext *	1	yes	accepted									
+00578797	OnSerialise	CTCInventoryExperience	__thiscall	void	2	CEngineLocalDetailLayerDef *,CPersistContext *	1	yes	accepted									
 00578a8d	ReleaseData	CCountedPointer<NUISystem::CComponentContainer>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00578a8d.cpp
 00578bde	allocate	std::allocator<CTCInventoryExperience::ExperienceSpendInfo>	unknown	undefined	0		0	yes	accepted									
 00578c0f	_Fill<std::pair<unsigned_long,CSoundPair>*,std::pair<unsigned_long,class_CSoundPair>_>	std	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,pair<unsigned_long,class_CSoundPair> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\FillstdpairunsignedlongCSoundPairstd_pairunsignedlongclassCSoundPair_00578c0f.cpp
@@ -12197,7 +12197,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d9b50	IsBuyable	CTCInventoryItem	__fastcall	bool	1	long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\global_IsBuyable_005d9b50.cpp
 005d9b70	GetTutorialCategory	CTCInventoryItem	__fastcall	long	1	long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\global_GetInventoryCategory_005d9b70.cpp
 005d9b90	GetContextSensitiveType	CTCInventoryItem	__fastcall	EContextSensitiveType	1	long	1	yes	accepted									
-005d9bf0	Persist	CTCInventoryItem	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+005d9bf0	OnSerialise	CTCInventoryItem	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005d9c60	IsClothing	CTCInventoryItem	__fastcall	bool	1	long	1	yes	accepted									
 005d9c90	OnInitialActivate	CTCInventoryItem	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005d9e50	CIVCountedPointer_Attach_005d9e50	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005d9e50.cpp
@@ -13161,7 +13161,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0061a1a0	vfunc_71	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0061a1d0	vfunc_72	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0061a1f0	OnKill	CTCInventoryQuests	__thiscall	void	1	CTCInventory *	1	yes	accepted									
-0061a220	vfunc_0	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0061a220	GetScreenName	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0061a260	IsQuestCardAvailable	CTCInventoryQuests	__thiscall	CRightHandedSet	1	CTCInventoryItem *	1	yes	accepted									
 0061a2c0	GetQuestPositionAndRemoveIt	CTCInventoryQuests	__thiscall	long	2	CTCInventoryQuests *,long	1	yes	accepted									
 0061a360	TeleportToBoastingPodium	CTCInventoryQuests	__thiscall	void	2	CTCTavernTable *,long	1	yes	accepted									
@@ -23277,7 +23277,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e8820	InitialActivate	CTCOwnedEntity	__thiscall	void	1	CTCOwnedEntity *	1	yes	accepted									
 007e8860	CreateAdditionalTCs	CTCDCameraPoint	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e8870	Construct	CTCDCameraPoint	__thiscall	void	2	CTCDCameraPoint *,C3DVector *	1	yes	accepted									
-007e88f0	Persist	CTCDCameraPoint	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007e88f0	OnSerialise	CTCDCameraPoint	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e8a00	OnInitialActivate	CTCFlourishTarget	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e8a20	OnRemove	CTCFlourishTarget	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e8a40	ProcessActionMovementDelta	CTCFlourishTarget	__thiscall	void	2	CTCFlourishTarget *,C3DVector *	1	yes	accepted									

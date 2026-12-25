@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DC600 now binds its PDB spelling ??1CTCInventoryItem@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCInventoryItem_Destruct@@YIXPAX@Z.
-class CTCInventoryItem { public: virtual ~CTCInventoryItem(); };
-void* __fastcall CTCInventoryItem_ScalarDeletingDestructor(void* item, int, unsigned int flags)
-{
-    reinterpret_cast<CTCInventoryItem*>(item)->CTCInventoryItem::~CTCInventoryItem();
-    if (flags & 1)
-        operator delete(item);
-    return item;
-}
+// CTCInventoryItem::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCInventoryItem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DC5E4, slot 0 of the class table 0x01240004 of CTCInventoryItem.
+// TU: VC7.1 writes the function beside the class table. The file of 0x004DAEA9 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp"

@@ -17,115 +17,29 @@
 //   seven primitive/position vectors +0x1AC, SerialisedTeleporterUIDs +0x200, TeleportRegions +0x208, MapList +0x214,
 //   MapRegions +0x218, MapBox +0x224, WorldMapActive +0x234, ActiveRegionIndex +0x238, NumRegions +0x23C,
 //   InventoryScreen +0x240, OpenedViaGuildSeal +0x241, PreviousScreenType +0x244, PanMode +0x248,
-//   RegionsCorrespondances +0x24C, LastEventFrame +0x250, RegionEventLife +0x254 (size 0x258). No engine header.
+//   RegionsCorrespondances +0x24C, LastEventFrame +0x250, RegionEventLife +0x254 (size 0x258).
 // Shape: the landed CTCCameraPointScriptedSpline ctor 0x0075DD10 container models (malloc'd STLport headers); every
 //   member in the init list except QuestToBeDropped, a body assignment (retail stores it last).
-class CThing;
-
-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
-
-struct CRetailVector {                               // STLport vector (12 bytes)
-    void* _M_start;
-    void* _M_finish;
-    void* _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-};
-template <int ValueSize> struct SRbNode {
-    bool _M_color; SRbNode* _M_parent; SRbNode* _M_left; SRbNode* _M_right; unsigned char _M_value[ValueSize];
-};
-template <int ValueSize> struct CRetailMap {         // STLport map: header pointer, count, empty compare
-    SRbNode<ValueSize>* _M_header;
-    unsigned long       _M_node_count;
-    unsigned char       _M_key_compare;
-    CRetailMap() : _M_header(0)
-    {
-        _M_header = (SRbNode<ValueSize>*)malloc(sizeof(SRbNode<ValueSize>));
-        _M_node_count = 0;
-        _M_header->_M_color = false;
-        _M_header->_M_parent = 0;
-        _M_header->_M_left = _M_header;
-        _M_header->_M_right = _M_header;
-    }
-};
-struct SListNode { SListNode* _M_next; SListNode* _M_prev; const void* _M_first; const void* _M_second; };
-struct CRegionPairList {                             // std::list<pair<const CRegion*, const CRegion*> >
-    SListNode* _M_node;
-    CRegionPairList() : _M_node(0)
-    {
-        SListNode* node = (SListNode*)malloc(sizeof(SListNode));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-};
-struct CCountedPointerUIDs {                         // CCountedPointer<vector<unsigned __int64> >
-    void* Data;
-    void* Info;
-    CCountedPointerUIDs() : Data(0), Info(0) {}
-};
-class C2DBoxI { public: long X0, Y0, X1, Y1; };
-enum EScreenType { SCREEN_TYPE_NONE = -1 };
-class CZoomingComponent;
-class CList;
-
-class CTCInventoryBase {                             // vtable stored by the derived class
-public:
-    virtual void v00();
-    unsigned char _body[0x130 - 4];
-    CTCInventoryBase(CThing& thing);                 // 0x005BFF07
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
-#include "engine/NHeroInformationScreens_CBase.h"   // the second base (+0x130): CBase() 0x0066E734 (out of line); vtable 0x01257A84 here
-
-class CTCInventoryMap : public CTCInventoryBase, public NHeroInformationScreens::CBase {
-public:
-    CRetailVector       VisitedRegions;              // +0x134
-    float               AccumFadeTime;               // +0x140
-    CRetailMap<8>       CategoriesList;              // +0x144
-    CRetailVector       LogBookNameTag;              // +0x150
-    CRetailVector       LogBookAbbreviatedNameTag;   // +0x15c
-    CRetailVector       LogBookTextTag;              // +0x168
-    CRetailVector       LogBookCategory;             // +0x174
-    long                GenerateDataTimer;           // +0x180
-    bool                MiniMapIsPrisonCourtyard1;   // +0x184
-    bool                MiniMapIsPrisonCourtyard2;   // +0x185
-    bool                MiniMapIsHeadsmansHillNorth; // +0x186
-    bool                MiniMapIsHeadsmansHillSouth; // +0x187
-    CZoomingComponent*  pmap_real;                   // +0x188
-    CRetailVector       MiniMapMarkers;              // +0x18c
-    CRetailVector       UIRegionsInfo;               // +0x198
-    long                QuestToBeDropped;            // +0x1a4
-    bool                FirstTimeCheckingCurrentRegion;   // +0x1a8
-    CRetailVector       MapScreenPrimitiveHandles;   // +0x1ac
-    CRetailVector       MapScreenQuestPrimitiveHandles;   // +0x1b8
-    CRetailVector       MapScreenTeleportPrimitiveHandles;   // +0x1c4
-    CRetailVector       MapScreenHousePrimitiveHandles;   // +0x1d0
-    CRetailVector       ActiveRegionQuestPositions;  // +0x1dc
-    CRetailVector       ActiveRegionTeleportPositions;   // +0x1e8
-    CRetailVector       ActiveRegionHousePositions;  // +0x1f4
-    CCountedPointerUIDs SerialisedTeleporterUIDs;    // +0x200
-    CRetailVector       TeleportRegions;             // +0x208
-    CList*              MapList;                     // +0x214
-    CRetailMap<0x5c>    MapRegions;                  // +0x218
-    C2DBoxI             MapBox;                      // +0x224
-    bool                WorldMapActive;              // +0x234
-    long                ActiveRegionIndex;           // +0x238
-    long                NumRegions;                  // +0x23c
-    bool                InventoryScreen;             // +0x240
-    bool                OpenedViaGuildSeal;          // +0x241
-    EScreenType         PreviousScreenType;          // +0x244
-    bool                PanMode;                     // +0x248
-    CRegionPairList     RegionsCorrespondances;      // +0x24c
-    long                LastEventFrame;              // +0x250
-    unsigned long       RegionEventLife;             // +0x254
-    virtual void v00();
-    // NHeroInformationScreens::CBase overrides (secondary vtable 0x01257A84 slots 0-3; Ego_r.pdb + FableWin.pdb spellings)
-    virtual CWideString GetScreenName() const;                                  // 0x005FAF10
-    virtual EPlayerMode GetPlayerMode() const;                                  // 0x005FA8E0
-    virtual NHeroInformationScreens::EScreenType GetScreenType() const;         // 0x005FA8F0
-    virtual bool IsInventoryScreen() const;                                     // 0x005FA590
-    CTCInventoryMap(CThing& thing);
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCINVENTORYMAP_LOGBOOK
+#define FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
+#define FABLE_RETAIL_VT_CTCINVENTORYMAP
+class CThing;
+#include "engine/CRegion.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CTCInventoryMap.h"
 
 CTCInventoryMap::CTCInventoryMap(CThing& thing)
     : CTCInventoryBase(thing),
@@ -143,7 +57,7 @@ CTCInventoryMap::CTCInventoryMap(CThing& thing)
       NumRegions(0),
       InventoryScreen(true),
       OpenedViaGuildSeal(false),
-      PreviousScreenType(SCREEN_TYPE_NONE),
+      PreviousScreenType(NHeroInformationScreens::NULL_SCREEN_TYPE),
       PanMode(false),
       LastEventFrame(0),
       RegionEventLife(1)

@@ -5,6 +5,18 @@
 #include "engine/CExplosionDef.h"
 // Original TPI0x315c4; full native78 with PExplosionDef38; four vector reductions.
 class CTCDExplosion : public CTCDriverBase {
+#ifdef FABLE_RETAIL_VT_CTCDEXPLOSION
+public:
+    // Opt-in of the row that stores the class table 0x01242A54: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsDriverType(long) const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnKill();
+    CTCDExplosion(CThing& parent);                       // 0x004E30E7
+#endif
 #ifdef FABLE_ONHIT_TEST_ACCESS
     friend class COnHitFixture;
 public: CTCDExplosion(CThing&);

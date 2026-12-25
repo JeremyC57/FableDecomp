@@ -200265,7 +200265,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00578797'
-        Module = 'CHeroStatsBlock_00578797'
+        Module = 'CTCInventoryExperience'
         Source = '00/57/CHeroStatsBlock00578797_Transfer_00578797.cpp'
         TestSource = '00/57/CHeroStatsBlock00578797_Transfer_00578797_test.cpp'
         PassPattern = '00578797_TEST PASS'

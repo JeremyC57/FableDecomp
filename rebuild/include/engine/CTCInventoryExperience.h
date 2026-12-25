@@ -83,6 +83,47 @@ struct ExperienceSpendEvent {
 #endif
 class CTCInventoryExperience : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+    // Opt-in of the row that stores the class table 0x0124F11C: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    // Needs FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO and _SPENDEVENT.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCInventoryExperience();
+    virtual void OnKill();
+    virtual void OnCreate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void OnItemSelected(long, bool &);
+    virtual void OpenInventoryInternal(bool);
+    virtual void OpenInventoryInternalPC(bool);
+    virtual void OpenInventory();
+    virtual void OpenInventoryOld();
+    virtual void CloseInventory();
+    virtual void CloseInventoryInternal(bool);
+    virtual void CloseInventoryInternalPC(bool);
+    virtual void OnChangeCategory();
+    virtual void GlobalUpdate(bool);
+    virtual void ProcessInventoryInputUp();
+    virtual void ProcessInventoryInputDown();
+    virtual void ProcessInventoryInputLeft();
+    virtual void ProcessInventoryInputRight();
+    virtual void ProcessButtonAHeld();
+    virtual void ProcessButtonAReleased();
+    virtual void ProcessButtonBHeld();
+    virtual void ProcessButtonBReleased();
+    virtual void ProcessButtonXHeld();
+    virtual void ProcessButtonXReleased();
+    virtual void ProcessButtonYHeld();
+    virtual void ProcessButtonYReleased();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual CWideString GetScreenName() const;
+    virtual EPlayerMode GetPlayerMode() const;
+    virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+    virtual bool IsInventoryScreen() const;
+    virtual void UpdateMenuScrollButtonsItem();
+    virtual void SetInventorySelectionState(NInventory::CTCInventoryBase::EInventorySelectionState);
+    CTCInventoryExperience(CThing& thing);                   // 0x0057832D
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
     // Opt-in (row 0x00578BDE std::allocator<ExperienceSpendInfo>::allocate): Ego_r.pdb CTCInventoryExperience::ExperienceSpendInfo, 12 bytes, the
     // element of the three ExperienceSpendValues vectors (+0x1E0, +0x1EC, +0x1F8). No layout change.
@@ -113,7 +154,7 @@ public:
     // (public, out of line at 0x0056E632; the landed caller 0x0057229B binds this spelling). Declaration only.
     EHeroTrainableStatType GetHeroTrainableStatType(long button);                   // 0x0056E632
 #endif
-#ifndef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_VIRTUALS
+#if !defined(FABLE_RETAIL_CTCINVENTORYEXPERIENCE_VIRTUALS) && !defined(FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE)
     virtual void OpenInventoryInternalPC(bool);                                     // 0x00577AC0
 #endif
     long GetOriginalExperience(long);                                               // 0x0056EA9A
@@ -206,12 +247,21 @@ public:
     std::map<CCharString,unsigned long> TutorialSoundHandles;        // +0x134
     std::map<EHeroTrainableStatType,SExpSpendUndo> UndoableStatBuys; // +0x140
     std::map<EHeroAbility,SExpSpendUndo> UndoableAbilityBuys;        // +0x14c
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+    std::vector<CEnginePrimitiveHandle> ExperiencePrimitiveHandles;
+    std::vector<CEnginePrimitiveHandle> ExperienceStrengthPrimitiveHandles;
+    std::vector<CEnginePrimitiveHandle> ExperienceSkillPrimitiveHandles;
+    std::vector<CEnginePrimitiveHandle> ExperienceWeaponMagicPrimitiveHandles;
+    std::vector<CEnginePrimitiveHandle> ExperienceAbilityMagicPrimitiveHandles;
+    std::vector<CEnginePrimitiveHandle> ExperiencePureMagicPrimitiveHandles;
+#else
     unsigned char ExperiencePrimitiveHandles[0xc];                   // +0x158 vector<CEnginePrimitiveHandle>
     unsigned char ExperienceStrengthPrimitiveHandles[0xc];           // +0x164
     unsigned char ExperienceSkillPrimitiveHandles[0xc];              // +0x170
     unsigned char ExperienceWeaponMagicPrimitiveHandles[0xc];        // +0x17c
     unsigned char ExperienceAbilityMagicPrimitiveHandles[0xc];       // +0x188
     unsigned char ExperiencePureMagicPrimitiveHandles[0xc];          // +0x194
+#endif
     bool OpenedExperienceSpending;                                   // +0x1a0
     std::list<CSliderAnimator> Animators;                            // +0x1a4
     std::list<CSliderAnimator>::iterator AnimIt;                     // +0x1a8
@@ -231,9 +281,15 @@ public:
 #endif
     NUISystem::CViewport* pViewport;                                 // +0x1d8
     NUISystem::CViewport* pTextViewport;                             // +0x1dc
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+    std::vector<ExperienceSpendInfo> ExperienceSpendValuesPool;
+    std::vector<ExperienceSpendInfo> ExperienceSpendValuesStats;
+    std::vector<ExperienceSpendInfo> ExperienceSpendValuesAbility;
+#else
     unsigned char ExperienceSpendValuesPool[0xc];                    // +0x1e0 vector<ExperienceSpendInfo>
     unsigned char ExperienceSpendValuesStats[0xc];                   // +0x1ec
     unsigned char ExperienceSpendValuesAbility[0xc];                 // +0x1f8
+#endif
     long ExperienceSpendMagnitude;                                   // +0x204
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_MENULIST
     // Opt-in (chunk 1005, row 0x0056EF2D UpdateMenuScrollButtonsItem): typed as its Ego_r.pdb vector<long> (STLport 12 bytes).

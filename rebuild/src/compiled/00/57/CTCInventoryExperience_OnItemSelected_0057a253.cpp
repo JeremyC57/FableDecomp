@@ -1,2 +1,26 @@
-// __stdcall free function: clear the byte pointed to by the SECOND argument.
-extern "C" void __stdcall Clear(int unused, char* p) { *p = 0; }
+// CTCInventoryExperience::OnItemSelected(long, bool& result) -- answers false
+// Leaf: ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDEVENT
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_MENULIST
+#define FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+#include "rebuild_abi.h"
+#include "engine/EHeroTrainableStatType.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CTCInventoryExperience.h"
+
+void CTCInventoryExperience::OnItemSelected(long, bool& result)
+{
+    result = false;
+}

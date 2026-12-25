@@ -1,0 +1,6 @@
+# leaf ??0CTCInventoryClothing@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@UCMenuEntry@@@@QAE@PAUCMenuEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CMenuEntryVector@@QAE@XZ
+EQ	EQ	004e7d7b	b,c	pickany	28	28	n	y	??_GCTCInventoryClothing@@UAEPAXI@Z

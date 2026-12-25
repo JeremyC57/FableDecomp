@@ -10,20 +10,23 @@
 // constructor does nothing), ThingUID +0x70 (unsigned __int64), PAT +0x78, TransitionTime +0x7c, LookDirSet / StartPosSet /
 // EndPosSet +0x80..+0x82. Only StartPos is explicitly built from (0,0,0) -- the other three vectors are left untouched, which
 // is why the zero stores skip +0x4c..+0x6c. One `xor eax,eax` feeds every dword and byte store, all after the vtable store.
-// Local model: no engine header exists for CTCCameraPointScripted / CTCCameraPointDefinitionBase.
-class CThing;
-
-class CTCCameraPointDefinitionBase { public:                       // vtable 0x01269B04
-    virtual void v00();
-    unsigned char _base[0x3c];                              // +0x04 .. +0x40 (CTCBase + camera-point definition members)
-    CTCCameraPointDefinitionBase(CThing& thing);            // 0x0075C180
-};
-
-#include "engine/C3DVector.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/CTCCameraPointGeneralCase.h"   // the base class with every virtual function
+class CCharString;
 
 enum EEditorPointAcquisionType { EDITOR_POINT_ACQUISITION_0 };
 
-class CTCCameraPointScripted : public CTCCameraPointDefinitionBase { public:   // vtable 0x01269C84
+class CTCCameraPointScripted : public CTCCameraPointDefinitionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCharString GetClassTypeName() const;
+    virtual ECameraPointType GetCameraPointType() const;
+    virtual bool IsLeafCriteriaMet();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnSerialseLeaf(CPersistContext &);
+    virtual bool Validate(CCharString &) const;
+ public:   // vtable 0x01269C84
     C3DVector StartPos;                                     // +0x40
     C3DVector EndPos;                                       // +0x4c
     C3DVector LookPos;                                      // +0x58
@@ -34,7 +37,6 @@ class CTCCameraPointScripted : public CTCCameraPointDefinitionBase { public:   /
     bool LookDirSet;                                        // +0x80
     bool StartPosSet;                                       // +0x81
     bool EndPosSet;                                         // +0x82
-    virtual void v00();
     CTCCameraPointScripted(CThing& thing);
 };
 

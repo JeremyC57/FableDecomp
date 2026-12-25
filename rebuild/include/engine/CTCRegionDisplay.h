@@ -38,6 +38,10 @@ public:
 #ifdef FABLE_RETAIL_TARGETING_PLAYER_TEST_PASS27
     CTCRegionDisplay(CThing& thing);
 #endif
+#ifdef FABLE_RETAIL_CTCREGIONDISPLAY_FINISHSHOWINGREGIONNAME
+    // Opt-in (row 0x007795A0 CTCDRegionExit::~CTCDRegionExit): FableWin.pdb ?FinishShowingRegionName@CTCRegionDisplay@@QAEXXZ. Declaration only.
+    void FinishShowingRegionName();                                     // 0x00639930
+#endif
     void SetCurrentAreaName(const CCharString&, float, bool, bool, bool);
     void SetCurrentAreaName(const CWideString&, float, bool, bool, bool);
 };
