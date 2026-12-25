@@ -1207,6 +1207,13 @@ owner answered: "if the nine did it that way in retail then we do it that way fo
 0x00C200D0, 0x00C20150, 0x00C201D0. The condition is met, read from Fable.exe: each stores only the base class's table 0x012B3420 and never its own; the written-out form keeps its own
 store and gives 73 bytes instead of 67, and 95 instead of 83. The conditions of the four hold for them too. This is a decision by name: another destructor needs the same proof and a question to the owner.
 
+**Six sound mixer functions by name (owner, 2026-12-25, asked and answered in account A's session).** Asked "Do you confirm that the six sound mixer functions 0x00C3EFA0, 0x00C3F030, 0x00C3F660,
+0x00C3F680, 0x00C3F7B0 and 0x00C3F7F0 may be left to the compiler to write?", the owner answered: "Confirm all six". They are the default constructors (0x00C3EFA0, 0x00C3F660, 0x00C3F7B0) and the
+destructors (0x00C3F030, 0x00C3F680, 0x00C3F7F0) of CSalMixerLimiter, CSalMixerLimiterMMX and CSalMixerLimiterSSE2. For the destructors the exe is the proof: none stores its own class table, two are a
+bare jump (5 bytes; the written-out form has 11), the base class's has 92 bytes (written out 98; both compiled by account A). For the constructors the bytes are the same in both forms; the proof is the type
+records of the GameCODA debug library (`CODAApiDbg.lib`), as for the five reverb rows: attribute 0x103 with the compiler's bit, where CSalMixer's written ones have 0x3 (read by account C, account A has no
+copy of the library). The row and the kit cite the record; conditions 2 and 3 of the reverb rows stay. The answer covers these six addresses only.
+
 **~pair without a PDB record, 0x00A3F470 (open, no permission; 2026-12-24).** The four conditions above do not cover it: the class has no record in any PDB. The owner's words of 2026-12-24 in account B's session, "No decision
 needed", were an answer to what B had told them about the need of a decision, not a permission (the owner said so the same night). So the row keeps its present name, and no kit gives it, or another ~pair without a PDB record,
 the compiler-generated name. Nothing waits for it. Whoever finds a caller or a holding class that proves both element types hands the proof to account A; only then A puts one question to the owner, with that proof.
