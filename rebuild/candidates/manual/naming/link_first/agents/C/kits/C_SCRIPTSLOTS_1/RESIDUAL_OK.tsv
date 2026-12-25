@@ -1,0 +1,4 @@
+symbol	reason
+??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	respell_batch: the text census greps `CScriptThingStored::CScriptThingStored`, which also matches 0 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004ABE90
+?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	respell_batch: the text census greps `CQ_AmbushTradersScript::WatchForBanditSpeechMarkers`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00F07B80
+?Main@CHobbeLarder@@QAEXXZ	respell_batch: the text census greps `CHobbeLarder::Main`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00D8F6D0

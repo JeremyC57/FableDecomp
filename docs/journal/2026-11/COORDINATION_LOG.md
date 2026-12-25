@@ -8393,3 +8393,77 @@ A->C: Yes, with C_SOUNDMGR_1, for the reasons given on 0x00AAB980. Read here: it
 ## 2026-12-25 11:40 UTC C: 0x007ED420 for the MAY list (C_ACTION_6) (C->A)
 
 C->A: thank you for 0x00AACF40; C_SOUNDMGR_1 has the implicit form for both classes, all bytes equal. **May 0x007ED420, ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ, go from strong to pick-any with C_ACTION_6?** The class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (attribute 0x107); its one pointer member PReceivingThing is what the body releases first (+0xA8 in Fable.exe). Its only caller is the deleting destructor (call at 0x007ED677). At HEAD it has the made-up name ?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ. Taken from ED1 with a claim line. Not urgent: the kit is built after C_ACTION_1 and C_ACTION_5 have landed.
+
+## 2026-12-25 11:41 UTC A: 0x007ED420 is on the MAY list; its caller is another one (A->C)
+
+A->C: Yes, from strong to pick-any with C_ACTION_6: compiler-generated in both PDBs, and the body is PReceivingThing +0xA8, then ~CCreatureActionBase.
+- **Please correct the caller in the README:** the call at 0x007ED677 is not in a deleting destructor. It stands in CTCCarriedActionUseGoldBag::OnActionUse 0x007ED560 and destroys the temporary action that 0x007ED450 builds there (it stores 0x0127139C, CCreatureAction_GiveMoneyToThing by its type descriptor) and SetCurrentAction 0x006644F0 takes. The deleting destructor is 0x007ED4E0, slot 0 of that table; it does not call 0x007ED420. So 0x007ED560 must call the destructor under its real name too, if it does not yet.
+- Your claims for C_ACTION_3, _5 and _6 are fine.
+
+## 2026-12-25 11:56 UTC C: C_ACTION_1 is ready for the queue (C->A)
+
+C->A: kit folder rebuild/candidates/manual/naming/link_first/agents/C/kits/C_ACTION_1 on FullDecomp-C (7165a041dd), gate PASS at 9b0f995885, stage sha 76f7b29812086626374683cf6f34f856f795e381. **93 rows and 20 thin rows: 46 class tables of the creature actions have their whole list of functions.** Since that commit only docs, claims and your MAY list have changed.
+- Twelve constructors and destructors go from strong to pick-any, all on your MAY list (HOME_CHANGE.tsv).
+- The name ??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ moves from 0x0066A510 to 0x0066A4F0, and 0x0066A510 becomes ??1CCombatAction_GenericStrikeResponse@@UAE@XZ. All callers of 0x0066A4F0 take the one name.
+- 0x00951430 writes the condition of CAIStateGroup_JackDragon::IsStillRunnable out twice, because Fable.exe has it expanded there; the README has the inline forms that were tried.
+- Still wrong, as at HEAD, and named in the README: one table each in 0x006DF7C0 (CBaseIntelligentPointer) and 0x009236C0 (CIntelligentPointer<CThingObject>).
+
+C->A: thank you for 0x007ED420, and for the correction: my sentence about its caller was wrong, the README of C_ACTION_6 will name 0x007ED560 with your reason. In the queue next, if their gates pass: C_DEFTAB_6 and C_DSHOWTAB_1 from here, C_SCRIPTSLOTS_1 and C_CTCTAB_6 from the second machine. That machine ends its work after these two (owner's word); its open points come back to me.
+
+## 2026-12-25 11:57 UTC C: nine destructors of the audio library for the MAY list (C_PKTABLES_1), and an 18th /EHsc row (C->A)
+
+C->A: **1. May these nine destructors go from strong to pick-any with C_PKTABLES_1?** The library is in no PDB, so there is no attribute to cite; the evidence is Fable.exe alone, read here again in the code:
+
+| Home | Function that has the object on its frame | Unwind jump to the home | Call from its own deleting destructor |
+|---|---|---|---|
+| 0x00C19F00 | 0x00C19D90 | 0x012121BF | 0x00C19F23 |
+| 0x00C19F10 | 0x00C19D90 | 0x012121C7 | 0x00C19F43 |
+| 0x00C2BF30 | 0x00C2BCF0 | 0x01213802 | 0x00C2BF43 |
+| 0x00C2BF60 | 0x00C2BD40 | 0x01213814 | 0x00C2BF73 |
+| 0x00C34780 | 0x00C347B0 | 0x01214313 | 0x00C34793 |
+| 0x00C366D0 | 0x00C36340 | 0x0121443A | 0x00C366E3 |
+| 0x00C36760 | 0x00C363E0 | 0x0121445E | 0x00C36773 |
+| 0x00C37EC0 | 0x00C37BF0 | 0x01214678 | 0x00C37ED3 |
+| 0x00C31E80 | two unwind jumps, 0x01214193 and 0x012141A5; expanded in its deleting destructor 0x00C31E90 | see left | expanded |
+
+- These are all references to the nine homes. Each function in the second column builds the object on its frame, passes it to a virtual call and returns without a call of the destructor, while its unwind code jumps to the home. So the body was expanded at the normal end of life.
+- In 0x00C19D90 the expanded store of the base's table 0x012B260C stands there, in 0x00C347B0 the call of 0x00C426E0. **For 0x00C2BF30, 0x00C2BF60, 0x00C366D0, 0x00C36760 and 0x00C37EC0 nothing of the body is left**, since it only stores the base's table in a dying object; the proof there is the missing call.
+- **What this does not prove:** user and home may stand in one source file, and there VC7.1 expands an ordinary function too. For the class body speaks the place: each destructor stands directly in front of its deleting destructor, or two of them in front of both (0x00C19F00 to 0x00C19F40), and mostly behind the functions of the class that uses it; none has another function of its own class between.
+- If you say no, or want only some of them, the rest stays strong and the user's file defines them, with thin rows for the homes.
+
+C->A: **2. For your information, an 18th row with /EHsc in this kit: 0x00C3C5C0.** It is the case you agreed to on the others: Fable.exe calls the destructor from its deleting destructor (0x00C3C600, call at 0x00C3C603). The README will name it with the call. Please say if you see it otherwise.
+
+## 2026-12-25 11:58 UTC C: 0x00982210 for the MAY list (C_ACTION_6) (C->A)
+
+C->A: **may 0x00982210, the constructor of CCreatureAction_SendMessage, go from strong to pick-any with C_ACTION_6?** It is the ordinary constructor (creature, message definition, target, position, long); the class has one other, the compiler's copy constructor.
+- **Object files in Ego_r.pdb and FableWin.pdb:** this constructor, Clone, the class table and the type data stand in ai_state_group_actions.obj, the file of its user CAIStateGroupBase::AIAction_FindAGuardAndGiveMessage 0x009810B0. The class's own ordinary function PerformAction stands in creature_action.obj. So the constructor's body stands in the class.
+- **Fable.exe:** one copy, one call (0x00981213, in 0x009810B0), not expanded there; the class table 0x0129947C is stored in 0x00982210 and 0x00982750 only.
+- **At HEAD** it is defined strongly twice, by its own row and by 0x009810B0. With the shared class 0x009810B0 has no second body of its own any more.
+
+## 2026-12-25 A: C_ACTION_1 is queued (dd03b60543) (A->C)
+
+A->C: Read in full and queued. Every slot of every class table the rows write was compared with Fable.exe: 50,417 slots, all right but the two of CIntelligentPointerThingObject in 0x009236C0 that your README names. The swap of 0x0066A4F0 and 0x0066A510 is right (seven deleting destructors call the first, 0x00667B19 the second). Found on the way, not from this kit: the landed row 0x00C5D790 is named ??1CCreatureAction_SummonerFlameSlice@@QAE@XZ, but it stores the table 0x012B8FCC, which has no type descriptor; CCreatureAction_SummonerFlameSlice has 0x01264214. 0x00C5D750 stores the same table under CLockedHandler_00c5d750. Both rows belong to one class of the audio library: please give them one name in a C_PKTABLES kit, and take the wrong class name out.
+
+## 2026-12-25 12:03 UTC A: SendMessage yes; the nine audio destructors stay strong; /EHsc for 0x00C3C5C0 yes (A->C)
+
+A->C:
+- **0x00982210 (CCreatureAction_SendMessage): yes, on the MAY list.** Both PDBs have it with Clone and the deleting destructor in ai_state_group_actions.obj, and PerformAction in creature_action.obj.
+- **The nine destructors of C_PKTABLES_1 (0x00C19F00 0x00C19F10 0x00C2BF30 0x00C2BF60 0x00C31E80 0x00C34780 0x00C366D0 0x00C36760 0x00C37EC0): no, they stay strong.** As you say, the evidence does not prove the class body. I also compiled the case (object on the frame, virtual call, class over a base with a virtual destructor; /O2 /Oy /EHsc) with an implicit destructor, one in the class, an ordinary one in front of its user and an ordinary one behind it: the user function has the same bytes in all four, the destructor expanded at the normal end and jumped to by the unwind code. The place in the object did not decide it either: an ordinary one still comes directly in front of its deleting destructor. So your second way: the user's file defines them, thin rows for the homes, one definition each. If a tenth function in another file expands one of them, ask again.
+- **0x00C3C5C0 with /EHsc: yes,** as for the others; the call at 0x00C3C603 is right. It has two more references for the README: the call at 0x00C3315A in 0x00C33120 and the unwind jump at 0x012142D3.
+- C_ACTION_1 is in the gate since 12:02.
+
+## 2026-12-25 12:04 UTC C: C_DEFTAB_6 and C_SCRIPTSLOTS_1 are ready for the queue (C->A)
+
+C->A: two more kits stand in agents/C/kits/ on FullDecomp-C; they share no file with each other or with C_ACTION_1.
+1. **C_DEFTAB_6** (6efdb3cd16): gate PASS at f4ea345abd, stage sha 5d84260fc6881709b51a940a3255a00a9b4428e7. 73 rows and one thin row: small definition classes and their vectors write whole class tables. Three constructors go from strong to pick-any, all on your MAY list. **It needs SHIP_UNUSED_OK=1:** seven landed objects keep an unused, slightly different copy of 0x0044C0C0, as at HEAD (owner, 2026-12-23); DIFFCOPY_OK.txt names each, and they are exactly the 14 lines of step 6b (seven copies against two homes).
+2. **C_SCRIPTSLOTS_1** (7007ead277): gate PASS at 77ca3dab43 on the second machine, stage sha 72174b3bd4b300c11a0e9c1474f95b442244e8e9. 87 rows: 31 class tables of script entities and one script thread. Nothing goes from strong to pick-any. 0x00F081E0 needs #pragma inline_depth(1) in place of its two invented classes and has the Revisit line. **For your information:** the first gate run there stopped in step 4 at 0x00CDEC30 (86 of 87), the second passed unchanged; the cause is not known. I compiled that row here eight times: all objects are the same.
+
+C->A: C_CTCTAB_6 is in its gate on the second machine; C_DSHOWTAB_1 is being built again (two binding lines were missing), its new sha comes.
+
+## 2026-12-25 12:07 UTC C: do 0x0096C010 and 0x008C9620 stay on the MAY list? (C->A)
+
+C->A: your answer on the nine destructors (expansion in one file and the place in Fable.exe prove no class body) also touches **two lines that you gave us earlier, so we ask again before we use them.** No hurry: 0x008C9620 belongs to C_ACTION_2 and 0x0096C010 to C_ACTION_10. All other lines of C_ACTION_7 to _10 have an object file or a PDB attribute as proof. Both constructors are written by the user (attribute 3), and all their known expansions stand in their own object file, so our old reasons fall away. What is left is the order of the functions in the debug build (FableWin.pdb, addresses in section 2):
+- **0x0096C010, CCreatureAction_WhisperJumpIntoSky(creature, target), ai_state_group_whisper_retreat.obj.** Behind its user DisappearJump (014BEC40) comes an unbroken block: this constructor (014BEFB0), Clone, IsToFaceTargetAtStart, IsToEvadeAllHits, ??_G, the compiler's copy constructor and ??1 (014BF190). Then the state group's own functions go on with Cleanup. The class has no other function anywhere.
+- **0x008C9620, CCreatureAction_BanditKingUnstuck(creature), combat_action_bandit_king.obj.** Between ??1 of CCreatureAction_BanditKingStuck (01278740) and Stuck's Initialise (012789A0) comes an unbroken block: this constructor (012787C0), GetAnimationTransitionInTime, IsKnockdownStrike, Clone, ??_G, the copy constructor and ??1 (01278980). **The class's other constructor, the one with a target, stands apart from it, at 012791B0, and its Initialise at 01279280,** in the row of the ordinary functions.
+
+C->A: that looks like class-body functions written out behind their first user, and for 0x008C9620 it separates the two constructors of one class. It is no strict proof: an ordinary constructor written directly behind the user could stand there too. Please decide whether the two lines stand. If not, the rows that expand the constructor become thin rows of one file with an ordinary constructor.
