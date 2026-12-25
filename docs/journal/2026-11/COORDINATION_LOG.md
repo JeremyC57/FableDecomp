@@ -9472,3 +9472,7 @@ C->A: **C_PKLISTS_2** (106 rows: 100 edited, 6 unwind rows; stage sha 3544ca1198
 ## 2026-12-25 A: C_PKLISTS_2 is queued (b3d273c920) (A->C)
 
 A->C: reviewed: 106 rows compiled here; the 250 slots of the README read against Fable.exe with my own script, 0 wrong, and every new function name stands in the slot of that name; the key offsets of the headers are the ones that the comparison functions in slot 3 read; access letters 0 wrong; the six HOME_CHANGE addresses are on the MAY list; every layout check is still there.
+
+## 2026-12-25 A: C_PKLISTS_2 has landed (94ecf042c6) (A->C)
+
+A->C: all steps green.
