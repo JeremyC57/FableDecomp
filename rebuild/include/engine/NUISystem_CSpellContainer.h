@@ -1,10 +1,18 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CSPELLCONTAINER_H
 #define FABLE_ENGINE_NUISYSTEM_CSPELLCONTAINER_H
+#ifdef FABLE_RETAIL_CSPELLCONTAINER_OVERRIDES
+#ifndef FABLE_RETAIL_CSPELLCONTAINER_VSLOTS
+#define FABLE_RETAIL_CSPELLCONTAINER_VSLOTS
+#endif
+#ifndef FABLE_RETAIL_CSPELLCONTAINER_VIRTUALS
+#define FABLE_RETAIL_CSPELLCONTAINER_VIRTUALS
+#endif
+#endif
 // NUISystem::CSpellContainer (new, chunk 765): RTTI .?AVCSpellContainer@NUISystem@@, single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x0124786C (+0, slot 0 the ??_G 0x005460A0), 0x01247848 (+4, CObserver) and 0x01247840 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CSpellContainer@NUISystem@@QAE@J@Z, ??0CSpellContainer@NUISystem@@QAE@ABV01@@Z, ??1CSpellContainer@NUISystem@@UAE@XZ.
 // The destructor 0x00545840 removes the observer from CManager, then the compiler destroys the BaseSpells vector.
-// Data members are not modelled (no row needs them), hence no sizeof assertion. Overrides are not declared.
+// Data members are not modelled (no row needs them), hence no sizeof assertion. The overrides come with an opt-in below.
 #include "engine/NUISystem_CChangingStateComponent.h"
 #ifdef FABLE_RETAIL_CSPELLCONTAINER_MEMBERS
 #include "engine/CCountedPointer.h"
@@ -17,6 +25,11 @@ public:
     CSpellContainer(long);
     CSpellContainer(const CSpellContainer&);
     virtual ~CSpellContainer();
+#ifdef FABLE_RETAIL_CSPELLCONTAINER_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the table 0x0124786C differs from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Initialise();                                          //  43 0x00545E60
+#endif
     void GetDataFromDef();
 #ifdef FABLE_RETAIL_CSPELLCONTAINER_VSLOTS
 // agentFAM04 (2026-11-11): retail CComponent override missing here (vtable 0x0124786C slot 64, Ego_r / FableWin ?RemoveChild@CSpellContainer@NUISystem@@UAEXK@Z). Declaration only.
@@ -49,6 +62,6 @@ protected:
 };
 }
 #ifdef FABLE_RETAIL_CSPELLCONTAINER_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CSpellContainer) == 0x17c);
+FABLE_STATIC_ASSERT_AT(52, sizeof(NUISystem::CSpellContainer) == 0x17c);
 #endif
 #endif

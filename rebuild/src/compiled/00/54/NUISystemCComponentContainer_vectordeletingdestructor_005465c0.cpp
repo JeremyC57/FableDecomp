@@ -6,17 +6,9 @@
 //   the catalog's "vfunc_0"), and its jump target 0x005465D0 is slot 0 of the primary vtable 0x01247AF4, the class's ??_G. VC7.1 names
 //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
 //   WBI@ = 24); objdump -t of this object shows the leaf.
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CComponentContainer(long) (0x005460C0: CChangingStateComponent(long) 0x0052CC50 and the three vptrs; the class adds no members).
-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
 // Callees: ??_GCComponentContainer@NUISystem@@UAEPAXI@Z 0x005465D0 (bound as its ??_E alias).
 // Header: engine/NUISystem_CComponentContainer.h.
 // Twin: 0x005465B0 is the other adjustor thunk of the same vtable set (same TU).
-#define FABLE_RETAIL_CCOMPONENTCONTAINER
-#define FABLE_RETAIL_CCOMPONENTCONTAINER_CTORS
-#include "engine/NUISystem_CComponentContainer.h"
-namespace NUISystem {
-CComponentContainer::CComponentContainer(long def)
-    : CChangingStateComponent(def)
-{
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x005460C0 ??0CComponentContainer@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCComponentContainer_CComponentContainer_005460c0.cpp"

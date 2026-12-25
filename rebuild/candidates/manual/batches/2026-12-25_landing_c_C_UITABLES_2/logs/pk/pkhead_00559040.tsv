@@ -1,0 +1,6 @@
+# leaf ??_GCDraggableInto@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CActionList@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_GCActionList@NUISystem@@QAEPAXI@Z
+EQ	EQ	00558fd0	b,c	strong	74	74	n	n	??1CDraggableInto@NUISystem@@UAE@XZ
+EQ	EQ	00559020	b,c	pickany	8	8	n	y	??_ECDraggableInto@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00559030	b,c	pickany	8	8	n	y	??_ECDraggableInto@NUISystem@@WBI@AEPAXI@Z

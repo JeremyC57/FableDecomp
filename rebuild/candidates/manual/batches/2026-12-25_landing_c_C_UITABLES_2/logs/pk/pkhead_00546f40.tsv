@@ -1,0 +1,6 @@
+# leaf ??0CScrollingComponent@NUISystem@@QAE@J@Z  source_a=yes  
+NEQ	NEQ	00532d90	b,c	pickany	54	1034	n	n	??1CComponent@NUISystem@@UAE@XZ
+NEQ	NEQ	0052ccf0	b	pickany	54	42	n	y	??1CChangingStateComponent@NUISystem@@UAE@XZ
+EQ	EQ	00547240	b,c	pickany	8	8	n	y	??_ECScrollingComponent@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00547250	b,c	pickany	8	8	n	y	??_ECScrollingComponent@NUISystem@@WBI@AEPAXI@Z
+NEQ	NEQ	00547260	b,c	pickany	30	50	n	y	??_GCScrollingComponent@NUISystem@@UAEPAXI@Z

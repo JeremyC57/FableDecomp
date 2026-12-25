@@ -1,0 +1,13 @@
+00559a10.obj ??_7CScrollBar@NUISystem@@6BCActionParam@1@@ retail 0124b7b4 slots 1 OK notes 0
+  BOUND 0124b7b4 from the landed bindings; stored by the instruction at 0055984e, 005598ae, 00559a29
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055a390 ??_ECScrollBar@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00559a10.obj ??_7CScrollBar@NUISystem@@6BCObserver@1@@ retail 0124b7bc slots 8 OK notes 0
+  BOUND 0124b7bc from the landed bindings; stored by the instruction at 00559847, 005598a7, 00559a22
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055a380 ??_ECScrollBar@NUISystem@@W3AEPAXI@Z ??_G by name
+00559a10.obj ??_7CScrollBar@NUISystem@@6BCUIInterface@1@@ retail 0124b7e4 slots 160 OK notes 0
+  BOUND 0124b7e4 from the landed bindings; stored by the instruction at 00559841, 005598a1, 00559a1c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055a3a0 ??_ECScrollBar@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

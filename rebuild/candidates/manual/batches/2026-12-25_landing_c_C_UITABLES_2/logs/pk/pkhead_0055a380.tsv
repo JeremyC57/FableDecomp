@@ -1,0 +1,13 @@
+# leaf ??_ECScrollBar@NUISystem@@W3AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@I@Z
+NEQ	NEQ	00429b72	b	pickany	53	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCAction@NUISystem@@@@QAEPAXI@Z
+EQ	EQ	005356a0	a2,b	pickany	89	89	n	y	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+EQ	EQ	005357e0	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
+EQ	EQ	00559a10	a2,b,c	strong	115	115	n	y	??1CScrollBar@NUISystem@@UAE@XZ
+EQ	EQ	0055a390	b,c	pickany	8	8	n	y	??_ECScrollBar@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	0055a3a0	b,c	pickany	30	30	n	y	??_GCScrollBar@NUISystem@@UAEPAXI@Z

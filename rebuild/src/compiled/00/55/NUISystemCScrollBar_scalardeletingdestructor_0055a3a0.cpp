@@ -8,14 +8,7 @@
 //   alias of it (objdump -t: scl 105; no array new in the TU).
 // Was: the stand-in CScrollBar::ScalarDeletingDestructor (?ScalarDeletingDestructor@CScrollBar@@QAEPAXI@Z, local struct model,
 //   rebuild/src/compiled/00/55/NUISystemCScrollBar_scalardeletingdestructor_0055a3a0.cpp).
-// TU: the destructor's TU, as the matched thunk 0x0055A380 (~CScrollBar 0x00559A10 defined here makes VC7.1 emit ??_G and both thunks;
-//   it is its own row, not graded here, and stays a call in the ??_G, as in retail). Only the ??_G is this row.
 // Header: engine/NUISystem_CScrollBar.h.
-#include "engine/NUISystem_CScrollBar.h"
-namespace NUISystem {
-CScrollBar::~CScrollBar()
-{
-    delete PActionsOnDraggedDown;
-    delete PActionsOnDraggedUp;
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00559830 ??0CScrollBar@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCScrollBar_CScrollBar_00559830.cpp"

@@ -8,41 +8,16 @@
 // Shape: the base constructor, then the class's three vptrs (primary +0, CObserver +4, CActionParam +0x18); the class adds
 //   no members.
 // Layout: retail RTTI bases CUIInterface @0, CObserver @4 (vptr, the 12-byte STLport EventsToObserve set, PreventObservation:
-//   engine/CObserver.h's 0x14 bytes), CActionParam @0x18 (vptr, ActionParamType). Local polymorphic partial views (the engine
-//   headers for this chain are flattened data-only structs); the component bodies past the bases are not modelled.
+#define FABLE_RETAIL_CSCROLLINGCOMPONENT_OVERRIDES
+#include "engine/NUISystem_CScrollingComponent.h"
 namespace NUISystem {
-class CUIInterface {                                        // RTTI base @0 (primary vtable)
-public:
-    virtual ~CUIInterface();
-};
-class CObserver {                                           // RTTI base @4, 0x14 bytes
-public:
-    virtual ~CObserver();
-    unsigned char EventsToObserve[0xc];                    // +0x04 set<NUISystem::EEvent> (STLport, 12 bytes)
-    bool PreventObservation;                               // +0x10
-};
-class CActionParam {                                        // RTTI base @0x18, 8 bytes (Ego_r.pdb)
-public:
-    virtual ~CActionParam();
-    long ActionParamType;                                  // +0x04 EActionParamType
-};
-class CComponent : public CUIInterface, public CObserver, public CActionParam {   // partial view
-public:
-    CComponent(long defIndex);
-    CComponent(const CComponent& other);
-};
-class CChangingStateComponent : public CComponent {                   // partial view
-public:
-    CChangingStateComponent(long defIndex);                                  // 0x0052CC50
-    CChangingStateComponent(const CChangingStateComponent& other);           // 0x0052CCA0
-};
-class CScrollingComponent : public CChangingStateComponent {                           // adds no members
-public:
-    CScrollingComponent(long defIndex);
-};
+// its own body is nowhere in Fable.exe: the deleting destructor 0x00547260 expands it
+inline CScrollingComponent::~CScrollingComponent()
+{
+}
 
-CScrollingComponent::CScrollingComponent(long defIndex)
-    : CChangingStateComponent(defIndex)
+CScrollingComponent::CScrollingComponent(long def)
+    : CChangingStateComponent(def)
 {
 }
 }

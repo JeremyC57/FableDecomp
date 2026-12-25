@@ -1,0 +1,9 @@
+# leaf ??0CSpellContainer@NUISystem@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@NUISystem@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CSpellContainerDef@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1CDefPointer@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@NUISystem@@QBEPAUCSpellContainerDef@1@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SNewSpell@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	?GetDataFromDef@CSpellContainer@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCCountedPointerComponent@NUISystem@@@NUISystem@@QAE@XZ

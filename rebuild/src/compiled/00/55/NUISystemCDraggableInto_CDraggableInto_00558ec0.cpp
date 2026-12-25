@@ -17,12 +17,21 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_NUISYSTEM_CDRAGGABLEINTO_GETDATAFROMDEF
+#define FABLE_RETAIL_CDRAGGABLEINTO_OVERRIDES
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
 #include "engine/NUISystem_CDraggableInto.h"
-
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 namespace NUISystem {
 CDraggableInto::CDraggableInto(long id)
     : CHoverable(id), PActions(0)
 {
     GetDataFromDef();
+}
+
+// 0x00558FD0, a thin row of this file: the deleting destructor expands it, so every unit that writes the class's tables needs the body.
+CDraggableInto::~CDraggableInto()
+{
+    delete PActions;
 }
 }

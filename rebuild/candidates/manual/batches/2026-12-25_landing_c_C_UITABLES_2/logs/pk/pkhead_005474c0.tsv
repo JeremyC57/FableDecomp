@@ -1,0 +1,10 @@
+# leaf ??1CSwappingStateComponent@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@KM@std@@@std@@QAEXPAU?$pair@KM@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KM@std@@@std@@YAXPAU?$pair@KM@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KM@std@@@std@@YAXPAU?$pair@KM@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KM@std@@@std@@YAXPAU?$pair@KM@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@XZ
+EQ	EQ	00547980	b,c	pickany	8	8	n	y	??_ECSwappingStateComponent@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00547990	b,c	pickany	8	8	n	y	??_ECSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	00547ab0	b,c	pickany	71	71	n	y	??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z

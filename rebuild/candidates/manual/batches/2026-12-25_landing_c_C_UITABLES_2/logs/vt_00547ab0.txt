@@ -1,0 +1,13 @@
+00547ab0.obj ??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@ retail 0124857c slots 1 OK notes 0
+  BOUND 0124857c from the landed bindings; stored by the instruction at 005474d0, 0054761c, 0054766c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00547990 ??_ECSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00547ab0.obj ??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@ retail 01248584 slots 8 OK notes 0
+  BOUND 01248584 from the landed bindings; stored by the instruction at 005474c9, 00547615, 00547665
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00547980 ??_ECSwappingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+00547ab0.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 OK notes 0
+  BOUND 012485ac from the landed bindings; stored by the instruction at 005474c3, 0054760f, 0054765f
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00547ab0 ??_ECSwappingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

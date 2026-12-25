@@ -1,10 +1,15 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CZOOMINGCOMPONENT_H
 #define FABLE_ENGINE_NUISYSTEM_CZOOMINGCOMPONENT_H
+#ifdef FABLE_RETAIL_CZOOMINGCOMPONENT_OVERRIDES
+#ifndef FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM
+#define FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM
+#endif
+#endif
 // NUISystem::CZoomingComponent (new, chunk 765): RTTI .?AVCZoomingComponent@NUISystem@@, single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x01247DC4 (+0, slot 0 the ??_G 0x00546C20), 0x01247DA0 (+4, CObserver) and 0x01247D98 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CZoomingComponent@NUISystem@@QAE@J@Z, ??0CZoomingComponent@NUISystem@@QAE@ABV01@@Z, ??1CZoomingComponent@NUISystem@@UAE@XZ.
 // The destructor 0x00546660 removes the observer from CManager, then ~CChangingStateComponent.
-// Data members are not modelled (no row needs them), hence no sizeof assertion. Overrides are not declared.
+// Data members are not modelled (no row needs them), hence no sizeof assertion. The overrides come with an opt-in below.
 #include "engine/NUISystem_CChangingStateComponent.h"
 #if defined(FABLE_RETAIL_CZOOMINGCOMPONENT_MEMBERS) || defined(FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM)
 #include "engine/C2DVector.h"
@@ -15,6 +20,14 @@ public:
     CZoomingComponent(long);
     CZoomingComponent(const CZoomingComponent&);
     virtual ~CZoomingComponent();
+#ifdef FABLE_RETAIL_CZOOMINGCOMPONENT_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the tables 0x01247DC4 and 0x01247DA0 differ from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Update(float);                                         //   1 0x00546A50
+    virtual void Initialise();                                          //  43 0x00546690
+    virtual void ChangeState(unsigned long);                            //  48 0x005469E0
+    virtual void ProcessEvent(EEvent);                                  //   1 0x005467F0 (CObserver's table)
+#endif
     void GetDataFromDef();
 #if defined(FABLE_RETAIL_CZOOMINGCOMPONENT_VSLOTS) && !defined(FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM)   // ZOOM declares all five (142..146)
 // agentFAM04 (2026-11-11): retail virtuals of vtable 0x01247DC4 the declarations above lack (Ego_r / FableWin
@@ -51,6 +64,6 @@ protected:
 };
 }
 #ifdef FABLE_RETAIL_CZOOMINGCOMPONENT_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CZoomingComponent) == 0x184);
+FABLE_STATIC_ASSERT_AT(54, sizeof(NUISystem::CZoomingComponent) == 0x184);
 #endif
 #endif

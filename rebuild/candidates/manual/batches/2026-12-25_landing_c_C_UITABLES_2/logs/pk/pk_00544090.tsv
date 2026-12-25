@@ -1,0 +1,5 @@
+# leaf ??_ECParticleEffect@NUISystem@@W3AEPAXI@Z  source_a=yes  
+EQ	EQ	00543cf0	b,c	strong	56	56	n	n	??1CParticleEffect@NUISystem@@UAE@XZ
+EQ	EQ	005440b0	b,c	pickany	77	77	n	y	??_GCParticleEffect@NUISystem@@UAEPAXI@Z
+EQ	EQ	00544010	b,c	strong	56	56	n	n	??0CParticleEffect@NUISystem@@QAE@J@Z
+EQ	EQ	005440a0	b,c	pickany	8	8	n	y	??_ECParticleEffect@NUISystem@@WBI@AEPAXI@Z

@@ -1,0 +1,20 @@
+# leaf ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$pair@KM@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@KM@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@KM@std@@U12@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@KM@std@@@std@@QAEXPAU?$pair@KM@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$pair@KM@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KM@std@@@std@@YAXPAU?$pair@KM@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$pair@KM@std@@U12@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KM@std@@@1@PAU?$pair@KM@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KM@std@@@std@@YAXPAU?$pair@KM@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KM@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@KM@std@@U12@@std@@YAXPAU?$pair@KM@0@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KM@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KM@std@@@std@@YAXPAU?$pair@KM@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAE@XZ
+EQ	EQ	005474c0	b,c	strong	50	50	n	n	??1CSwappingStateComponent@NUISystem@@UAE@XZ
+EQ	EQ	00547980	b,c	pickany	8	8	n	y	??_ECSwappingStateComponent@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00547990	b,c	pickany	8	8	n	y	??_ECSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	00547600	b,c	strong	66	66	n	n	??0CSwappingStateComponent@NUISystem@@QAE@J@Z

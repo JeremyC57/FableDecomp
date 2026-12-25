@@ -1,0 +1,5 @@
+# leaf ??_GCDynamicList@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CComponentPtrVector@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CComponentPtrVector@NUISystem@@QAE@XZ
+NEQ	NEQ	005415f0	b,c	pickany	65	90	n	n	??0CDynamicList@NUISystem@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	89	-	n	n	?NewDynamicList@NUISystem@@YAPAVCDynamicList@1@J@Z

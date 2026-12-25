@@ -1,0 +1,5 @@
+# leaf ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CSwappingStateVector@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CSwappingStateVector@NUISystem@@QAE@XZ
+NEQ	NEQ	00547600	b,c	pickany	71	66	n	n	??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?NewSwappingStateComponent@NUISystem@@YAPAVCSwappingStateComponent@1@J@Z

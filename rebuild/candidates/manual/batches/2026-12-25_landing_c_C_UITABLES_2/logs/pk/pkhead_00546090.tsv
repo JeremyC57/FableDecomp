@@ -1,0 +1,4 @@
+# leaf ??_ECSpellContainer@NUISystem@@WBI@AEPAXI@Z  source_a=yes  
+NEQ	NEQ	00545840	b,c	strong	48	92	n	n	??1CSpellContainer@NUISystem@@UAE@XZ
+NEQ	NEQ	005460a0	b,c	pickany	69	30	n	y	??_GCSpellContainer@NUISystem@@UAEPAXI@Z
+EQ	EQ	00546080	b,c	pickany	8	8	n	y	??_ECSpellContainer@NUISystem@@W3AEPAXI@Z

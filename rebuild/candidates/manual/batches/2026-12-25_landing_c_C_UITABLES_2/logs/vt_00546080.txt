@@ -1,0 +1,13 @@
+00546080.obj ??_7CSpellContainer@NUISystem@@6BCActionParam@1@@ retail 01247840 slots 1 OK notes 0
+  BOUND 01247840 from the landed bindings; stored by the instruction at 0054573b, 005457cb, 00545854
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546090 ??_ECSpellContainer@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00546080.obj ??_7CSpellContainer@NUISystem@@6BCObserver@1@@ retail 01247848 slots 8 OK notes 0
+  BOUND 01247848 from the landed bindings; stored by the instruction at 00545734, 005457c4, 0054584e
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546080 ??_ECSpellContainer@NUISystem@@W3AEPAXI@Z ??_G by name
+00546080.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 OK notes 0
+  BOUND 0124786c from the landed bindings; stored by the instruction at 0054572e, 005457be, 00545848
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005460a0 ??_ECSpellContainer@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

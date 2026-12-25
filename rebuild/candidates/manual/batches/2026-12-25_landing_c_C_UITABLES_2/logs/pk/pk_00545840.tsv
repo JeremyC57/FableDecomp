@@ -1,0 +1,12 @@
+# leaf ??1CSpellContainer@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@V1@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00535900	b	pickany	37	37	n	n	??1?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00546080	b,c	pickany	8	8	n	y	??_ECSpellContainer@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00546090	b,c	pickany	8	8	n	y	??_ECSpellContainer@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	005460a0	b,c	pickany	30	30	n	y	??_GCSpellContainer@NUISystem@@UAEPAXI@Z

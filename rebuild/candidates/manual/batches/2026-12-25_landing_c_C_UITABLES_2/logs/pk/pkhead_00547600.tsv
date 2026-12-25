@@ -1,0 +1,5 @@
+# leaf ??0CSwappingStateComponent@NUISystem@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSwapStateAllocator@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CSwapStateAllocProxy@NUISystem@@QAE@ABUCSwapStateAllocator@1@PAUSSwapState@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CSwapStateVectorBase@NUISystem@@QAE@ABUCSwapStateAllocator@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CSwapStateVector@NUISystem@@QAE@ABUCSwapStateAllocator@1@@Z

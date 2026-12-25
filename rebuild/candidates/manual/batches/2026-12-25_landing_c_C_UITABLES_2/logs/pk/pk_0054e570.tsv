@@ -1,0 +1,6 @@
+# leaf ??_ECFrontEndScreen@NUISystem@@WBI@AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+EQ	EQ	00429b72	b	pickany	5	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+EQ	EQ	0054e3d0	b,c	strong	59	59	n	n	??0CFrontEndScreen@NUISystem@@QAE@J@Z
+EQ	EQ	0054e580	b,c	pickany	30	30	n	y	??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z
+EQ	EQ	0054e560	b,c	pickany	8	8	n	n	??_ECFrontEndScreen@NUISystem@@W3AEPAXI@Z

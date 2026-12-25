@@ -13,58 +13,15 @@
 // Shape: `delete PActionsOnDropped; delete PActionsOnDroppedNowhere;` -- each member loaded into edi and null-tested around
 //   the derived vtable stores (the first) / on its own (the second), the inline STLport list destructor (out-of-line
 //   clear, `if (_M_node) free`) and operator delete inlined; the base destructor is a tail jump.
-extern "C" void __cdecl free(void* block);                // 0x00BFEA14
-void __cdecl operator delete(void* block);                // 0x00BFE9BC
-
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
+#define FABLE_RETAIL_CSCROLLBAR_OVERRIDES
+#include "engine/NUISystem_CScrollBar.h"
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 namespace NUISystem {
-
-class CAction;
-
-struct C2DVector {
-    float X, Y;
-};
-
-struct CActionList {                                      // std::list<CCountedPointer<NUISystem::CAction> >
-    void* _M_node;                                        // +0x00 the sentinel node
-    void clear();                                         // 0x005356A0
-    ~CActionList()
-    {
-        clear();
-        if (_M_node != 0)
-            free(_M_node);
-    }
-};
-
-struct CComponentRoot {                                   // primary base (vptr at +0x00)
-    virtual ~CComponentRoot();
-};
-struct CGuiControl {                                      // control base (vptr at +0x04)
-    virtual ~CGuiControl();
-    unsigned char _body[0x10];                            // +0x08 .. +0x17
-};
-struct CHoverableBase {                                   // third base (vptr at +0x18)
-    virtual ~CHoverableBase();
-};
-
-class CClickable : public CComponentRoot, public CGuiControl, public CHoverableBase { public:
-    unsigned char _body[0x194 - 0x1c];                    // +0x01c .. +0x193 (retail)
-    virtual ~CClickable();                                // 0x0055B760
-};
-
-class CDraggable : public CClickable { public:                          // vtables 0x0124BA94 / 0x0124BA70 / 0x0124BA68
-    C2DVector    PositionBeforeDrag;                      // +0x194
-    bool         WasDragged;                              // +0x19c
-    CActionList* PActionsOnDropped;                       // +0x1a0
-    CActionList* PActionsOnDroppedNowhere;                // +0x1a4
-    bool         SnapBackIfDroppedNowhere;                // +0x1a8
-    bool         ChangeLayer;                             // +0x1a9
-    virtual ~CDraggable();
-};
-
 CDraggable::~CDraggable()
 {
     delete PActionsOnDropped;
     delete PActionsOnDroppedNowhere;
 }
-
 }

@@ -1,5 +1,10 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CICONTEXT_H
 #define FABLE_ENGINE_NUISYSTEM_CICONTEXT_H
+#ifdef FABLE_RETAIL_CICONTEXT_OVERRIDES
+#ifndef FABLE_RETAIL_CICONTEXT_VSLOTS
+#define FABLE_RETAIL_CICONTEXT_VSLOTS
+#endif
+#endif
 // NUISystem::CIconText (new, chunk 779, row 0x00542A30 Draw): RTTI .?AVCIconText@NUISystem@@, sole direct base
 // NUISystem::CChangingStateComponent (the landed dtor 0x005424B0 calls ~CChangingStateComponent 0x0052CCF0, the landed ctor
 // 0x00542330 calls CChangingStateComponent(long)). Vtables 0x012470CC (+0, 152 slots), 0x012470A8 (+4 CObserver), 0x012470A0
@@ -54,6 +59,12 @@ public:
     CIconText(long);                                                 // 0x00542330
     CIconText(const CIconText&);
     virtual ~CIconText();                                            // 0x005424B0
+#ifdef FABLE_RETAIL_CICONTEXT_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the table 0x012470CC differs from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual C2DVector GetSize() const;                                  //  23 0x00543A40
+    virtual void MakeUnavailableDynamically();                          //  93 0x00543A90
+#endif
     virtual void Update(float);                                      // slot 1, 0x005419D0
     virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);   // slot 2, 0x00542A30
     virtual void Initialise();                                       // slot 43, 0x005419C0

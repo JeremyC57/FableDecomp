@@ -1,19 +1,24 @@
-// CClass_00543a90::vfunc_93() -- sets the byte flag at +0x16c
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00543A90, oracle length 8 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov byte ptr [ecx+0x16c],1 ; ret
-// Virtual setter: writes 1 into the one-byte member at +0x16c and returns. The class comes
-// from the vtable-slot label of this address; the flag's name is descriptive. One of 9 bodies.
-struct CClass_00543a90 {
-    virtual void v00();
-    virtual void vfunc_93();
-    unsigned char _pad[0x168];
-    bool m_flag;                           // +0x16c
-};
-
-void CClass_00543a90::vfunc_93()
+// NUISystem::CIconText::MakeUnavailableDynamically() -- sets Unavailable
+// Leaf: ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00543A90, 8 bytes: `mov byte ptr [ecx+16Ch],1 ; ret`.
+// Identity: slot 93 of the NUISystem::CIconText vtable 0x012470CC, and in no other table; Ego_r.pdb / FableWin.pdb spell the function as above. +0x16c is
+//   CIconText::Unavailable, which MakeUnavailable 0x00543A80 (slot 92) sets and MakeAvailable 0x00543AA0 clears.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CUIDEF
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CICONTEXT_OVERRIDES
+#include "engine/NUISystem_CIconText.h"
+namespace NUISystem {
+void CIconText::MakeUnavailableDynamically()
 {
-    m_flag = true;
+    Unavailable = true;
+}
 }

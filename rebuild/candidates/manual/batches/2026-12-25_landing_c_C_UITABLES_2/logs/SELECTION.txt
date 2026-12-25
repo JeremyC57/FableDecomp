@@ -1,0 +1,6 @@
+SELECTION_CHANGE 005460a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSpellContainer@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 0054e580 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 005562f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScrollableList@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 005595c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 0055ac70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDraggable@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE summary: 101 rows measured, 96 unchanged, 5 changed, 0 not measured

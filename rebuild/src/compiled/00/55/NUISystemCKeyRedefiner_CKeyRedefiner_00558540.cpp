@@ -14,7 +14,6 @@
 #define FABLE_RETAIL_CKEYREDEFINER_CTOR
 #define FABLE_RETAIL_CKEYREDEFINER_OVERRIDES
 #include "engine/NUISystem_CKeyRedefiner.h"
-
 namespace NUISystem {
 CKeyRedefiner::CKeyRedefiner(long def)
     : CClickable(def)
@@ -22,5 +21,12 @@ CKeyRedefiner::CKeyRedefiner(long def)
     , PKeyText(0)
     , SubType(static_cast<EGameActionSubType>(0))
 {
+}
+
+// 0x00558660, a thin row of this file: the deleting destructor expands it, so every unit that writes the class's tables needs the body.
+CKeyRedefiner::~CKeyRedefiner()
+{
+    if (g_pSelectedKeyRedefiner == this)
+        g_pSelectedKeyRedefiner = 0;
 }
 }

@@ -1,0 +1,4 @@
+??$_Destroy@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@0@Z
+??0__false_type@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z

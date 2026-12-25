@@ -1,5 +1,16 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CSCROLLBAROUTSIDE_H
 #define FABLE_ENGINE_NUISYSTEM_CSCROLLBAROUTSIDE_H
+#ifdef FABLE_RETAIL_CSCROLLBAROUTSIDE_OVERRIDES   // kit C_UITABLES_2: every slot in which the table 0x0124B54C differs from CClickable's
+#ifndef FABLE_RETAIL_CSCROLLBAROUTSIDE_SCROLLBAR_PASS26
+#define FABLE_RETAIL_CSCROLLBAROUTSIDE_SCROLLBAR_PASS26
+#endif
+#ifndef FABLE_RETAIL_CSCROLLBAROUTSIDE_ONLEFTCLICKED
+#define FABLE_RETAIL_CSCROLLBAROUTSIDE_ONLEFTCLICKED
+#endif
+#ifndef FABLE_RETAIL_CSCROLLBAROUTSIDE_FORWARDS
+#define FABLE_RETAIL_CSCROLLBAROUTSIDE_FORWARDS
+#endif
+#endif
 // NUISystem::CScrollBarOutside (new, chunk 765): RTTI .?AVCScrollBarOutside@NUISystem@@, single direct base NUISystem::CClickable at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x0124B54C (+0, slot 0 the ??_G 0x005595C0), 0x0124B528 (+4, CObserver) and 0x0124B520 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CScrollBarOutside@NUISystem@@QAE@J@Z, ??0CScrollBarOutside@NUISystem@@QAE@ABV01@@Z, ??1CScrollBarOutside@NUISystem@@UAE@XZ.

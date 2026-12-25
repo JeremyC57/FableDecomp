@@ -1,0 +1,5 @@
+00555390 no-home debt copy changed: ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+00555390 no-home debt copy changed: ??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+00555390 no-home debt copy changed: ??E?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
+00555390 no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@IPBX@Z
+00555390 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z

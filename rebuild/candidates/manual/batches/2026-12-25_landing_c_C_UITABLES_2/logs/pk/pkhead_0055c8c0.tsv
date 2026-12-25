@@ -1,0 +1,11 @@
+# leaf ??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetMouseCursor@CManager@NUISystem@@QAEXPAVCComponent@2@@Z
+EQ	EQ	0055c510	b,c	strong	63	63	n	n	??1CMouseCursor@NUISystem@@UAE@XZ
+EQ	EQ	0041c680	b,c	pickany	13	13	n	y	?SetAngle@CSprite@NUISystem@@UAEXM@Z
+EQ	EQ	0041c690	b,c	pickany	13	13	n	y	?SetWidth@CSprite@NUISystem@@UAEXK@Z
+EQ	EQ	0041c6a0	b,c	pickany	13	13	n	y	?SetHeight@CSprite@NUISystem@@UAEXK@Z
+EQ	EQ	0041c6b0	b,c	pickany	7	7	n	y	?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ
+EQ	EQ	0041c6c0	b,c	pickany	11	11	n	y	?GetWidth@CSprite@NUISystem@@UAEKXZ
+EQ	EQ	0041c6d0	b,c	pickany	11	11	n	y	?GetHeight@CSprite@NUISystem@@UAEKXZ
+EQ	EQ	0055c8d0	b,c	pickany	84	84	n	y	??_GCMouseCursor@NUISystem@@UAEPAXI@Z
+EQ	EQ	0055c8b0	b,c	pickany	8	8	n	y	??_ECMouseCursor@NUISystem@@W3AEPAXI@Z

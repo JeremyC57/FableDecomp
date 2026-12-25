@@ -1,0 +1,45 @@
+00541850.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDynamicList::~CDynamicList(void)" (??1CDynamicList@NUISystem@@UAE@XZ) already defined in 00541350.obj
+00541860.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDynamicList::~CDynamicList(void)" (??1CDynamicList@NUISystem@@UAE@XZ) already defined in 00541350.obj
+00541870.obj : error LNK2005: "public: __thiscall NUISystem::CDynamicList::CDynamicList(long)" (??0CDynamicList@NUISystem@@QAE@J@Z) already defined in 005415f0.obj
+00543c70.obj : error LNK2005: "public: __thiscall NUISystem::CIconText::CIconText(long)" (??0CIconText@NUISystem@@QAE@J@Z) already defined in 00543b40.obj
+00544090.obj : error LNK2005: "public: __thiscall NUISystem::CParticleEffect::CParticleEffect(long)" (??0CParticleEffect@NUISystem@@QAE@J@Z) already defined in 00544010.obj
+005440a0.obj : error LNK2005: "public: __thiscall NUISystem::CParticleEffect::CParticleEffect(long)" (??0CParticleEffect@NUISystem@@QAE@J@Z) already defined in 00544010.obj
+005440b0.obj : error LNK2005: "public: __thiscall NUISystem::CParticleEffect::CParticleEffect(long)" (??0CParticleEffect@NUISystem@@QAE@J@Z) already defined in 00544010.obj
+00546080.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSpellContainer::~CSpellContainer(void)" (??1CSpellContainer@NUISystem@@UAE@XZ) already defined in 00545840.obj
+00546090.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSpellContainer::~CSpellContainer(void)" (??1CSpellContainer@NUISystem@@UAE@XZ) already defined in 00545840.obj
+005465b0.obj : error LNK2005: "public: __thiscall NUISystem::CComponentContainer::CComponentContainer(long)" (??0CComponentContainer@NUISystem@@QAE@J@Z) already defined in 005460c0.obj
+005465c0.obj : error LNK2005: "public: __thiscall NUISystem::CComponentContainer::CComponentContainer(long)" (??0CComponentContainer@NUISystem@@QAE@J@Z) already defined in 005460c0.obj
+00546c00.obj : error LNK2005: "public: virtual __thiscall NUISystem::CZoomingComponent::~CZoomingComponent(void)" (??1CZoomingComponent@NUISystem@@UAE@XZ) already defined in 00546660.obj
+00546c10.obj : error LNK2005: "public: virtual __thiscall NUISystem::CZoomingComponent::~CZoomingComponent(void)" (??1CZoomingComponent@NUISystem@@UAE@XZ) already defined in 00546660.obj
+00546c20.obj : error LNK2005: "public: virtual __thiscall NUISystem::CZoomingComponent::~CZoomingComponent(void)" (??1CZoomingComponent@NUISystem@@UAE@XZ) already defined in 00546660.obj
+00546ee0.obj : error LNK2005: "public: __thiscall NUISystem::CTextContainer::CTextContainer(long)" (??0CTextContainer@NUISystem@@QAE@J@Z) already defined in 00546d30.obj
+00546ef0.obj : error LNK2005: "public: __thiscall NUISystem::CTextContainer::CTextContainer(long)" (??0CTextContainer@NUISystem@@QAE@J@Z) already defined in 00546d30.obj
+00547240.obj : error LNK2005: "public: __thiscall NUISystem::CScrollingComponent::CScrollingComponent(long)" (??0CScrollingComponent@NUISystem@@QAE@J@Z) already defined in 00546f40.obj
+00547250.obj : error LNK2005: "public: __thiscall NUISystem::CScrollingComponent::CScrollingComponent(long)" (??0CScrollingComponent@NUISystem@@QAE@J@Z) already defined in 00546f40.obj
+00547980.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSwappingStateComponent::~CSwappingStateComponent(void)" (??1CSwappingStateComponent@NUISystem@@UAE@XZ) already defined in 005474c0.obj
+00547990.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSwappingStateComponent::~CSwappingStateComponent(void)" (??1CSwappingStateComponent@NUISystem@@UAE@XZ) already defined in 005474c0.obj
+00547ab0.obj : error LNK2005: "public: __thiscall NUISystem::CSwappingStateComponent::CSwappingStateComponent(long)" (??0CSwappingStateComponent@NUISystem@@QAE@J@Z) already defined in 00547600.obj
+0054c340.obj : error LNK2005: "public: __thiscall NUISystem::CListArrow::CListArrow(long)" (??0CListArrow@NUISystem@@QAE@J@Z) already defined in 0054c1d0.obj
+0054c350.obj : error LNK2005: "public: __thiscall NUISystem::CListArrow::CListArrow(long)" (??0CListArrow@NUISystem@@QAE@J@Z) already defined in 0054c1d0.obj
+0054e560.obj : error LNK2005: "public: virtual __thiscall NUISystem::CFrontEndScreen::~CFrontEndScreen(void)" (??1CFrontEndScreen@NUISystem@@UAE@XZ) already defined in 0054e450.obj
+0054e570.obj : error LNK2005: "public: virtual __thiscall NUISystem::CFrontEndScreen::~CFrontEndScreen(void)" (??1CFrontEndScreen@NUISystem@@UAE@XZ) already defined in 0054e450.obj
+00553fd0.obj : error LNK2005: "public: __thiscall NUISystem::CTable::CTable(long)" (??0CTable@NUISystem@@QAE@J@Z) already defined in 005517e0.obj
+00553fe0.obj : error LNK2005: "public: __thiscall NUISystem::CTable::CTable(long)" (??0CTable@NUISystem@@QAE@J@Z) already defined in 005517e0.obj
+005540d0.obj : error LNK2005: "public: __thiscall NUISystem::CTable::CTable(long)" (??0CTable@NUISystem@@QAE@J@Z) already defined in 005517e0.obj
+005562d0.obj : error LNK2005: "public: __thiscall NUISystem::CScrollableList::CScrollableList(long)" (??0CScrollableList@NUISystem@@QAE@J@Z) already defined in 00555180.obj
+005562e0.obj : error LNK2005: "public: __thiscall NUISystem::CScrollableList::CScrollableList(long)" (??0CScrollableList@NUISystem@@QAE@J@Z) already defined in 00555180.obj
+00558b10.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558660.obj
+00558b20.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558660.obj
+00558b30.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558660.obj
+00559020.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggableInto::~CDraggableInto(void)" (??1CDraggableInto@NUISystem@@UAE@XZ) already defined in 00558fd0.obj
+00559030.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggableInto::~CDraggableInto(void)" (??1CDraggableInto@NUISystem@@UAE@XZ) already defined in 00558fd0.obj
+00559040.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggableInto::~CDraggableInto(void)" (??1CDraggableInto@NUISystem@@UAE@XZ) already defined in 00558fd0.obj
+005595a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBarOutside::~CScrollBarOutside(void)" (??1CScrollBarOutside@NUISystem@@UAE@XZ) already defined in 00559520.obj
+005595b0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBarOutside::~CScrollBarOutside(void)" (??1CScrollBarOutside@NUISystem@@UAE@XZ) already defined in 00559520.obj
+0055a380.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 00559a10.obj
+0055a390.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 00559a10.obj
+0055a3a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 00559a10.obj
+0055ac50.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggable::~CDraggable(void)" (??1CDraggable@NUISystem@@UAE@XZ) already defined in 0055aba0.obj
+0055ac60.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggable::~CDraggable(void)" (??1CDraggable@NUISystem@@UAE@XZ) already defined in 0055aba0.obj
+0055c8b0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMouseCursor::~CMouseCursor(void)" (??1CMouseCursor@NUISystem@@UAE@XZ) already defined in 0055c510.obj
+0055c8c0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMouseCursor::~CMouseCursor(void)" (??1CMouseCursor@NUISystem@@UAE@XZ) already defined in 0055c510.obj

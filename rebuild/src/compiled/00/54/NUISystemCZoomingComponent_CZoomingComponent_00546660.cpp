@@ -10,66 +10,6 @@
 // Layout: CChangingStateComponent is 0x15C bytes in retail (CComponent 0x134; see 0x0052CCA0); CObserver at +4.
 // Shape: the observer subobject is formed once (`lea edi,[esi+4]`) before the vtable stores; the base destructor is a
 //   tail `jmp` after the register pops.
-namespace NUISystem {
-
-enum EEvent { EEVENT_NONE = 0 };
-
-class CObserver;
-
-class CObservable {                             // NUISystem::CManager's base (vtable 0x01230134)
-public:
-    virtual ~CObservable();                     // slot 0
-    virtual void SetOwnedEvent(CObserver* observer, EEvent event);   // slot 1
-    virtual void AddObserver(CObserver* observer);                   // slot 2
-    virtual void _v3();
-    virtual void _v4();
-    virtual void RemoveObserver(CObserver* observer);                // slot 5 (+0x14)
-};
-
-class CManager : public CObservable {           // the front-end UI manager singleton (0xD0 bytes)
-public:
-    static CManager* __fastcall GetInstance();  // 0x0041E5F2
-};
-
-class CUIInterface {                            // +0x00
-public:
-    virtual ~CUIInterface();
-};
-class CObserver {                               // +0x04, 0x14 bytes in retail
-public:
-    virtual ~CObserver();
-    unsigned char EventsToObserve[0xc];         // +0x04 std::set<EEvent>
-    bool          PreventObservation;           // +0x10
-};
-class CActionParam {                            // +0x18
-public:
-    virtual ~CActionParam();
-    long ActionParamType;                       // +0x1C
-};
-
-class CComponent : public CUIInterface, public CObserver, public CActionParam {
-public:
-    unsigned char _pad020[0x134 - 0x20];        // retail sizeof 0x134
-};
-
-class CChangingStateComponent : public CComponent {
-public:
-    virtual ~CChangingStateComponent();         // 0x0052CCF0
-    unsigned char _pad134[0x15c - 0x134];       // StatesBeingDone .. PreviousState (retail sizeof 0x15C)
-};
-
-} // namespace NUISystem
-
-namespace NUISystem {
-
-class CZoomingComponent : public CChangingStateComponent {
-public:
-    virtual ~CZoomingComponent();
-};
-
-CZoomingComponent::~CZoomingComponent()
-{
-    CManager::GetInstance()->RemoveObserver(this);
-}
-
-} // namespace NUISystem
+// TU: the destructor stands beside the constructor 0x00546B00 in one translation unit: the class's deleting destructor expands it, so each unit that writes the
+//   class's tables needs its body, and the body may be defined once only. That unit is included below; this row has no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCZoomingComponent_CZoomingComponent_00546b00.cpp"

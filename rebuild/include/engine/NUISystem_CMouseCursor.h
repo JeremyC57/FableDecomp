@@ -1,5 +1,19 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CMOUSECURSOR_H
 #define FABLE_ENGINE_NUISYSTEM_CMOUSECURSOR_H
+#ifdef FABLE_RETAIL_CMOUSECURSOR_OVERRIDES
+#ifndef FABLE_RETAIL_CMOUSECURSOR_PROCESSEVENT_PASS27
+#define FABLE_RETAIL_CMOUSECURSOR_PROCESSEVENT_PASS27
+#endif
+#ifndef FABLE_RETAIL_CMOUSECURSOR_GETSIZE_PASS32
+#define FABLE_RETAIL_CMOUSECURSOR_GETSIZE_PASS32
+#endif
+#ifndef FABLE_RETAIL_CMOUSECURSOR_GETPOSITION
+#define FABLE_RETAIL_CMOUSECURSOR_GETPOSITION
+#endif
+#ifndef FABLE_RETAIL_CMOUSECURSOR_TURNTO
+#define FABLE_RETAIL_CMOUSECURSOR_TURNTO
+#endif
+#endif
 // NUISystem::CMouseCursor (new, chunk 765): RTTI .?AVCMouseCursor@NUISystem@@, single direct base NUISystem::CSprite at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x0124C22C (+0, slot 0 the ??_G 0x0055C8D0), 0x0124C208 (+4, CObserver) and 0x0124C200 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CMouseCursor@NUISystem@@QAE@J@Z, ??0CMouseCursor@NUISystem@@QAE@ABV01@@Z, ??1CMouseCursor@NUISystem@@UAE@XZ.
@@ -14,6 +28,12 @@ public:
     CMouseCursor(long);
     CMouseCursor(const CMouseCursor&);
     virtual ~CMouseCursor();
+#ifdef FABLE_RETAIL_CMOUSECURSOR_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the tables 0x0124C22C and 0x0124C208 differ from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Update(float);                                         //   1 0x0055C580
+    virtual void Initialise();                                          //  43 0x0055C560
+#endif
     void GetDataFromDef();
 #ifdef FABLE_RETAIL_CMOUSECURSOR_PROCESSEVENT_PASS27
     virtual void ProcessEvent(EEvent event);

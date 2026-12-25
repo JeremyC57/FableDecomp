@@ -1,0 +1,10 @@
+# leaf ??1CDynamicList@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+EQ	EQ	00541850	b,c	pickany	8	8	n	y	??_ECDynamicList@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00541860	b,c	pickany	8	8	n	y	??_ECDynamicList@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	00541870	b,c	pickany	71	71	n	y	??_GCDynamicList@NUISystem@@UAEPAXI@Z

@@ -1,4 +1,6 @@
-//00542140 NUISystem::CIconText::SetValue(resource ID); PDB SetValue and CDataBank text-entry signatures recovered.
+// NUISystem::CIconText::SetValue(unsigned long id) -- show the text entry with this number
+// Leaf: ?SetValue@CIconText@NUISystem@@UAEXK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00542140. Identity: slot 143 of the NUISystem::CIconText vtable 0x012470CC; Ego_r.pdb / FableWin.pdb spell the function as above.
 #include "fable_compiler.h"
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013BCA24 is CWideString::NullString (?NullString@CWideString@@2V1@A, public static;
 //   Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CWideString::NullString'', initializer 0x01223DA0 landed by agentFAM09); was Empty_013bca24.
@@ -162,7 +164,7 @@ virtual void Slot139()=0;
 virtual void Slot140()=0;
 virtual void Slot141()=0;
 virtual void Slot142()=0;
-virtual void Slot143()=0;
+virtual void SetValue(unsigned long);
 virtual void Slot144()=0;
 virtual void Slot145()=0;
 virtual void Slot146()=0;
@@ -170,7 +172,7 @@ virtual void Slot147()=0;
 virtual void Slot148()=0;
 virtual void Slot149()=0;
 virtual void UpdateText()=0;
-unsigned char BeforeText[0x15c-4];CWideString Text;void SetValue(unsigned long);
+unsigned char BeforeText[0x15c-4];CWideString Text;
 };
 void CIconText::SetValue(unsigned long id){
  if(id>0 && Game_013b86a0){if(Game_013b86a0->GetTextDataBank()->GetTextInfo(id)&&Game_013b86a0->GetTextDataBank()->GetPTextEntry(id,true))Text=Game_013b86a0->GetTextDataBank()->GetPTextEntry(id,true)->GetText();else Text=CWideString::NullString;}

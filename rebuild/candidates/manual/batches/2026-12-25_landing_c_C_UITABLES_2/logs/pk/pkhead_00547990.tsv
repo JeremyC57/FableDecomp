@@ -1,0 +1,4 @@
+# leaf ??_ECSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z  source_a=yes  
+NEQ	NEQ	005474c0	b,c	strong	25	50	n	n	??1CSwappingStateComponent@NUISystem@@UAE@XZ
+NEQ	NEQ	00547ab0	b,c	pickany	50	71	n	y	??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z
+EQ	EQ	00547980	b,c	pickany	8	8	n	y	??_ECSwappingStateComponent@NUISystem@@W3AEPAXI@Z

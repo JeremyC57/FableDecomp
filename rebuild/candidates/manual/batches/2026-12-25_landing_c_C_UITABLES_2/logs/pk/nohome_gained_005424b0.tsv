@@ -1,0 +1,13 @@
+??$__destroy@PAUCEmbeddedIcon@CIconText@NUISystem@@U123@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@00@Z
+??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z
+??$__destroy_aux@PAUCEmbeddedIcon@CIconText@NUISystem@@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAUCEmbeddedIcon@CIconText@NUISystem@@U123@V?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@QAE@XZ
+??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+?Get@?$CCountedPointer@VCFontManager@@@@QBEPAVCFontManager@@XZ
+?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?deallocate@?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@QAEXPAUCEmbeddedIcon@CIconText@NUISystem@@I@Z
+?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z

@@ -1,0 +1,15 @@
+00543c70.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00543c70.obj ??_7CIconText@NUISystem@@6BCActionParam@1@@ retail 012470a0 slots 1 OK notes 0
+  BOUND 012470a0 from the landed bindings; stored by the instruction at 00542352, 00542413, 005424cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b40 ??_ECIconText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00543c70.obj ??_7CIconText@NUISystem@@6BCObserver@1@@ retail 012470a8 slots 8 OK notes 0
+  BOUND 012470a8 from the landed bindings; stored by the instruction at 0054234b, 0054240c, 005424c4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b30 ??_ECIconText@NUISystem@@W3AEPAXI@Z ??_G by name
+00543c70.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 OK notes 0
+  BOUND 012470cc from the landed bindings; stored by the instruction at 00542345, 00542406, 005424be
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

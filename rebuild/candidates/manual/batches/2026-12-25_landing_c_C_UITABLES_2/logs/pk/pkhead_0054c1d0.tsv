@@ -1,0 +1,7 @@
+# leaf ??0CListArrow@NUISystem@@QAE@J@Z  source_a=yes  
+NEQ	NEQ	00532d90	b,c	pickany	54	1034	n	n	??1CComponent@NUISystem@@UAE@XZ
+NEQ	NEQ	0052ccf0	b	pickany	54	42	n	n	??1CChangingStateComponent@NUISystem@@UAE@XZ
+NEQ	NEQ	0041ab40	b	pickany	54	218	n	y	??1CSprite@NUISystem@@UAE@XZ
+EQ	EQ	0054c340	b,c	pickany	8	8	n	y	??_ECListArrow@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0054c350	b,c	pickany	8	8	n	y	??_ECListArrow@NUISystem@@WBI@AEPAXI@Z
+NEQ	NEQ	0054c360	b,c	pickany	30	50	n	y	??_GCListArrow@NUISystem@@UAEPAXI@Z

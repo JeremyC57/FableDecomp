@@ -7,21 +7,6 @@
 //   array new in the TU); FableWin.pdb names the slot-0 entry ??_ECIconText@NUISystem@@UAEPAXI@Z.
 // Was: the free stand-in CIconText_scalar_deleting_destructor (struct CIconText model, rebuild/src/compiled/00/54/
 //   NUISystemCIconText_scalardeletingdestructor_00543c70.cpp).
-// TU: the vtables, the ??_G and both adjustor thunks are emitted where the vtable is first needed; the definer here is the constructor
-//   CIconText(long) (landed row 0x00542330, its body as there), on the shared engine/NUISystem_CIconText.h. The constructor is not graded
-//   here (it is its own row); only the ??_G is this row. ~CIconText stays declared only, so the ??_G calls it out of line, as retail does.
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CICONTEXT_VSLOTS
-#include "engine/NUISystem_CIconText.h"
-namespace NUISystem {
-CIconText::CIconText(long parent) : CChangingStateComponent(parent)
-{
-    NoRenderNextFrame = 0;
-    GetDataFromDef();
-    Unavailable = false;
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The destructor 0x005424B0 ??1CIconText@NUISystem@@UAE@XZ
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCIconText_CIconText_005424b0.cpp"

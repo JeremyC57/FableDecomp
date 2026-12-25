@@ -1,5 +1,10 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CSCROLLABLELIST_H
 #define FABLE_ENGINE_NUISYSTEM_CSCROLLABLELIST_H
+#ifdef FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
+#ifndef FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
+#define FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
+#endif
+#endif
 // NUISystem::CScrollableList (new, chunk 765): RTTI .?AVCScrollableList@NUISystem@@, single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x0124A72C (+0, slot 0 the ??_G 0x005562F0), 0x0124A708 (+4, CObserver) and 0x0124A700 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CScrollableList@NUISystem@@QAE@J@Z, ??0CScrollableList@NUISystem@@QAE@ABV01@@Z, ??1CScrollableList@NUISystem@@UAE@XZ.
@@ -18,6 +23,14 @@ public:
     CScrollableList(long);
     CScrollableList(const CScrollableList&);
     virtual ~CScrollableList();
+#ifdef FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the tables 0x0124A72C and 0x0124A708 differ from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Update(float);                                         //   1 0x00555220
+    virtual void Initialise();                                          //  43 0x00555EB0
+    virtual void OnActivate();                                          // 140 0x00556200
+    virtual void OnDeactivate();                                        // 141 0x005562A0
+#endif
 protected:
     unsigned long TopOfList;                                        // +0x15c
     unsigned long VisibleListItems;                                 // +0x160

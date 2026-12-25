@@ -1,0 +1,5 @@
+# leaf ??_GCTextContainer@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CTextContainer@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?MakeOne@@YAPAVCTextContainer@NUISystem@@XZ
+EQ	EQ	00546ee0	b,c	pickany	8	8	n	y	??_ECTextContainer@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00546ef0	b,c	pickany	8	8	n	y	??_ECTextContainer@NUISystem@@WBI@AEPAXI@Z

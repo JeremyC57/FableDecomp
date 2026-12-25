@@ -1,0 +1,10 @@
+# leaf ??_ECListArrow@NUISystem@@W3AEPAXI@Z  source_a=yes  
+EQ	EQ	0054c1d0	b,c	strong	39	39	n	n	??0CListArrow@NUISystem@@QAE@J@Z
+EQ	EQ	0041c680	b,c	pickany	13	13	n	n	?SetAngle@CSprite@NUISystem@@UAEXM@Z
+EQ	EQ	0041c690	b,c	pickany	13	13	n	n	?SetWidth@CSprite@NUISystem@@UAEXK@Z
+EQ	EQ	0041c6a0	b,c	pickany	13	13	n	n	?SetHeight@CSprite@NUISystem@@UAEXK@Z
+EQ	EQ	0041c6b0	b,c	pickany	7	7	n	n	?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ
+EQ	EQ	0041c6c0	b,c	pickany	11	11	n	n	?GetWidth@CSprite@NUISystem@@UAEKXZ
+EQ	EQ	0041c6d0	b,c	pickany	11	11	n	n	?GetHeight@CSprite@NUISystem@@UAEKXZ
+NEQ	NEQ	0054c360	b,c	pickany	30	50	n	y	??_GCListArrow@NUISystem@@UAEPAXI@Z
+EQ	EQ	0054c350	b,c	pickany	8	8	n	n	??_ECListArrow@NUISystem@@WBI@AEPAXI@Z

@@ -6,16 +6,9 @@
 //   the catalog's "vfunc_0"), and its jump target 0x0055AC70 is slot 0 of the primary vtable 0x0124BA94, the class's ??_G. VC7.1 names
 //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
 //   WBI@ = 24); objdump -t of this object shows the leaf.
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the destructor's TU: ~CDraggable (0x0055ABA0: delete the two owned action lists, then ~CClickable).
-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
 // Callees: ??_GCDraggable@NUISystem@@UAEPAXI@Z 0x0055AC70 (bound as its ??_E alias).
 // Header: engine/NUISystem_CScrollBar.h.
 // Twin: 0x0055AC60 is the other adjustor thunk of the same vtable set (same TU).
-#include "engine/NUISystem_CScrollBar.h"
-namespace NUISystem {
-CDraggable::~CDraggable()
-{
-    delete PActionsOnDropped;
-    delete PActionsOnDroppedNowhere;
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0055A9C0 ??0CDraggable@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCDraggable_CDraggable_0055a9c0.cpp"

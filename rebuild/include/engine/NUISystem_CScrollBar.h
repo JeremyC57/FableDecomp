@@ -1,5 +1,8 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CSCROLLBAR_H
 #define FABLE_ENGINE_NUISYSTEM_CSCROLLBAR_H
+#if defined(FABLE_RETAIL_CSCROLLBAR_OVERRIDES) && !defined(FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE)
+#define FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE
+#endif
 // NUISystem::CDraggable and NUISystem::CScrollBar (new, chunk 726). Ego_r.pdb layouts (struct_layouts_egor.tsv):
 // CDraggable 476 bytes: PositionBeforeDrag +452, WasDragged +460, PActionsOnDropped +464, PActionsOnDroppedNowhere +468,
 // SnapBackIfDroppedNowhere +472, ChangeLayer +473; CScrollBar 524 bytes: PActionsOnDraggedUp +476, PActionsOnDraggedDown
@@ -30,6 +33,12 @@ public:
     virtual bool IsDragged();                                       // slot 150
     virtual void SetPositionBeforeDrag(C2DVector&);                 // slot 151
     virtual void SetSnapBackIfDroppedNowhere(bool);                 // slot 152
+#ifdef FABLE_RETAIL_CSCROLLBAR_OVERRIDES
+    // Opt-in (kit C_UITABLES_2), here and in CScrollBar: the slots in which the tables 0x0124BA94 (CDraggable) and 0x0124B7E4 (CScrollBar) still differed
+    // from Fable.exe; Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE along.
+    virtual void AddActionOnDropped(CCountedPointer<CAction>&);         //  74 0x0055AA80
+    virtual void AddActionOnDroppedNowhere(CCountedPointer<CAction>&);  //  75 0x0055AB10
+#endif
 #ifdef FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE
     // Opt-in (LF21_ISCLICK_1, row 0x0055A370): FableWin.pdb ?IsClickable@CDraggable@NUISystem@@UBE_NXZ, the slot-132 override in both
     // retail vftables (CDraggable 0x0124BA94, CScrollBar 0x0124B7E4: CScrollBar inherits it). Additive: other includers keep CClickable's.
@@ -62,6 +71,10 @@ public:
     virtual void SetAmountActionsDown(unsigned long);               // slot 157
     virtual void SetMaxAmountActionsUp(unsigned long);              // slot 158
     virtual void SetMaxAmountActionsDown(unsigned long);            // slot 159
+#ifdef FABLE_RETAIL_CSCROLLBAR_OVERRIDES
+    virtual void AddActionOnDraggedUp(CCountedPointer<CAction>&);       //  76 0x005598F0
+    virtual void AddActionOnDraggedDown(CCountedPointer<CAction>&);     //  77 0x00559980
+#endif
 protected:
     std::list<CCountedPointer<CAction> >* PActionsOnDraggedUp;      // +0x1ac
     std::list<CCountedPointer<CAction> >* PActionsOnDraggedDown;    // +0x1b0
@@ -73,7 +86,7 @@ protected:
     unsigned long MaxAmountActionsUp;                               // +0x1d4
     unsigned long MaxAmountActionsDown;                             // +0x1d8
 };
-FABLE_STATIC_ASSERT(sizeof(CDraggable)==0x1ac);
-FABLE_STATIC_ASSERT(sizeof(CScrollBar)==0x1dc);
+FABLE_STATIC_ASSERT_AT(76, sizeof(CDraggable)==0x1ac);
+FABLE_STATIC_ASSERT_AT(77, sizeof(CScrollBar)==0x1dc);
 }
 #endif

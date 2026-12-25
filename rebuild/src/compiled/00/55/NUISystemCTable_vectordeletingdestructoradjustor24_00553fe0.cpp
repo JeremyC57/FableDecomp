@@ -10,23 +10,7 @@
 // Was: the placeholder CMulti_005540d0::Override_005540d0 adjustor (local CFirstBase / CSecondBase / CMulti_005540d0 model,
 //   rebuild/src/compiled/00/55/unattributed_Override005540d0_00553fe0.cpp).
 // Callee: ??_ECTable@NUISystem@@UAEPAXI@Z 0x005540D0 (the weak ??_E alias of ??_GCTable@NUISystem@@UAEPAXI@Z).
-// TU: as 0x00553FD0: the constructor's TU, CTable(long) (0x005517E0, its own landed row, not graded here); only the thunk is this row.
 // Header: engine/NUISystem_CTable.h.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_C2DVECTOR
-#define FABLE_RETAIL_C2DBOXF
-#define FABLE_RETAIL_CUIDEF
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_MAP
-#include "engine/NUISystem_CTable.h"
-namespace NUISystem {
-CTable::CTable(long owner)
-    : CChangingStateComponent(owner)
-    , PHorizontalSeparations(0)
-    , PVerticalSeparations(0)
-{
-    GetDataFromDef();
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x005517E0 ??0CTable@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCTable_CTable_005517e0.cpp"

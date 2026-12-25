@@ -1,0 +1,5 @@
+# leaf ??0CScrollBar@NUISystem@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+EQ	EQ	0055a3a0	b,c	pickany	30	30	n	y	??_GCScrollBar@NUISystem@@UAEPAXI@Z
+EQ	EQ	0055a380	b,c	pickany	8	8	n	y	??_ECScrollBar@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0055a390	b,c	pickany	8	8	n	y	??_ECScrollBar@NUISystem@@WBI@AEPAXI@Z

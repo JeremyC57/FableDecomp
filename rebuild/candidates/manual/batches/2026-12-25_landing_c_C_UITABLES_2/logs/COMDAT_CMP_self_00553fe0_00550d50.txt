@@ -1,0 +1,7 @@
+selection	2	2	same
+size	8	8	same
+value	0	0	same
+bytes	8e706b23d2e2f51da32a0614b40338b71045995d	8e706b23d2e2f51da32a0614b40338b71045995d	same
+relocs	1	1	same
+  reloc	+4	type 20	??_ECTable@NUISystem@@UAEPAXI@Z
+IDENTICAL

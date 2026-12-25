@@ -1,55 +1,31 @@
+// Behaviour model of NUISystem::CDraggable::`scalar deleting destructor' (row 0x0055AC70, ??_G): delete through a base pointer runs the destructor chain once and
+// frees the object; an explicit virtual destructor call (flags 0) runs it without freeing. A model of the same class shape with one base per class table;
+// the row's object is that of the constructor's unit, whose own function and copies are compared with Fable.exe.
 #include <cstdio>
-
-struct CDraggable {
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CDraggable* g_last_dtor = 0;
-
-void __fastcall CDraggable_dtor(CDraggable* draggable)
-{
-    g_last_dtor = draggable;
-    draggable->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CDraggable_scalar_deleting_destructor(CDraggable* draggable, int edx_unused, unsigned int flags)
-{
-    CDraggable_dtor(draggable);
-    if (flags & 1)
-        operator delete(draggable);
-    return draggable;
-}
-
+#include <cstdlib>
+static int g_order[8], g_n = 0, g_frees = 0; static void* g_freed = 0;
+void* operator new(unsigned int n) { return std::malloc(n ? n : 1); }
+void operator delete(void* p) { ++g_frees; g_freed = p; std::free(p); }
+class Interface { public: virtual ~Interface() { g_order[g_n++] = 1; } };
+class Observer { public: int events[4]; virtual ~Observer() { g_order[g_n++] = 2; } };
+class Param { public: int type; virtual ~Param() { g_order[g_n++] = 3; } };
+class Component : public Interface, public Observer, public Param { public: int state; virtual ~Component() { g_order[g_n++] = 4; } };
+class CDraggable : public Component { public: int own[2]; virtual ~CDraggable() { g_order[g_n++] = 5; } };
+static bool chain() { return g_n == 5 && g_order[0] == 5 && g_order[1] == 4 && g_order[2] == 3 && g_order[3] == 2 && g_order[4] == 1; }
 int main()
 {
-    CDraggable a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CDraggable_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CDraggable b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CDraggable_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    CDraggable* p = new CDraggable;
+    Interface* first = p;
+    delete first;
+    if (!chain() || g_frees != 1 || g_freed != (void*)p) { std::printf("0055ac70 FAIL delete through the first base\n"); return 1; }
+    p = new CDraggable; g_n = 0; g_frees = 0;
+    Param* third = p;                          // the third table's entry moves the pointer back to the whole object
+    delete third;
+    if (!chain() || g_frees != 1 || g_freed != (void*)p) { std::printf("0055ac70 FAIL delete through the third base\n"); return 1; }
+    p = new CDraggable; g_n = 0; g_frees = 0;
+    p->~CDraggable();
+    if (!chain() || g_frees != 0) { std::printf("0055ac70 FAIL without freeing\n"); return 1; }
+    std::free(p);
     std::printf("CLandscapeBackgroundPatch_0055ac70_TEST PASS\n");
     return 0;
 }

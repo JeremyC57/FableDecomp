@@ -1,5 +1,16 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CTABLE_H
 #define FABLE_ENGINE_NUISYSTEM_CTABLE_H
+#ifdef FABLE_RETAIL_CTABLE_OVERRIDES
+#ifndef FABLE_RETAIL_CTABLE_CONSTRUCT
+#define FABLE_RETAIL_CTABLE_CONSTRUCT
+#endif
+#ifndef FABLE_RETAIL_CTABLE_DRAW
+#define FABLE_RETAIL_CTABLE_DRAW
+#endif
+#ifndef FABLE_RETAIL_CTABLE_FORWARDS
+#define FABLE_RETAIL_CTABLE_FORWARDS
+#endif
+#endif
 // NUISystem::CTable (new, chunk 770): RTTI .?AVCTable@NUISystem@@, single direct base NUISystem::CChangingStateComponent at +0.
 // Vtables 0x0124A224 (+0, slot 0 the ??_G 0x005540D0), 0x0124A1FC (+4, CObserver) and 0x0124A1F4 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: FableWin.pdb ??0CTable@NUISystem@@QAE@J@Z, ??0CTable@NUISystem@@QAE@ABV01@@Z, ??1CTable@NUISystem@@UAE@XZ,
@@ -16,6 +27,11 @@ public:
     CTable(long);
     CTable(const CTable&);
     virtual ~CTable();
+#ifdef FABLE_RETAIL_CTABLE_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the table 0x0124A224 differs from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Initialise();                                          //  43 0x00550C60
+#endif
     void GetDataFromDef();                                          // 0x00551340
 #ifdef FABLE_RETAIL_CTABLE_CONSTRUCT
     // Retail opt-in (chunk 890, row 0x00551EA0 ConstructSpritesToDraw): the three virtuals CTable introduces after
@@ -49,6 +65,6 @@ protected:
     std::vector<unsigned long>* PHorizontalSeparations;             // +0x168
     std::vector<unsigned long>* PVerticalSeparations;               // +0x16c
 };
-FABLE_STATIC_ASSERT(sizeof(CTable) == 0x170);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CTable) == 0x170);
 }
 #endif

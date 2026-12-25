@@ -1,0 +1,189 @@
+addr       parity           behav  name
+005414a0   RELOCATION_MATCH PASS   vfunc_147
+00543a90   MATCH            PASS   MakeUnavailableDynamically
+00544010   RELOCATION_MATCH PASS   CParticleEffect
+00545f00   RELOCATION_MATCH PASS   AddChildDynamically
+005460a0   WARN STANDIN_LEAF ??_GCSpellContainer@NUISystem@@UAEPAXI@Z (catalog NUISystem::CSpellContainer::`scalar_deleting_destructor'; names another function)
+005460a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00546690   RELOCATION_MATCH PASS   Initialise
+00546c10   WARN RELOC_NAME: ??_ECZoomingComponent@NUISystem@@UAEPAXI@Z -> 00546c20 labelled 'NUISystem::CZoomingComponent::`scalar deleting destructor''
+00546c10   RELOCATION_MATCH PASS   `vector deleting destructor'
+00547160   RELOCATION_MATCH PASS   Initialise
+00547360   RELOCATION_MATCH PASS   Initialise
+00547990   WARN RELOC_NAME: ??_ECSwappingStateComponent@NUISystem@@UAEPAXI@Z -> 00547ab0 labelled 'NUISystem::CSwappingStateComponent::`scalar_deleting_destructor''
+00547990   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054c340   WARN RELOC_NAME: ??_ECListArrow@NUISystem@@UAEPAXI@Z -> 0054c360 labelled 'NUISystem::CListArrow::`scalar deleting destructor''
+0054c340   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054e570   WARN RELOC_NAME: ??_ECFrontEndScreen@NUISystem@@UAEPAXI@Z -> 0054e580 labelled 'NUISystem::CFrontEndScreen::`scalar_deleting_destructor''
+0054e570   RELOCATION_MATCH PASS   `vector deleting destructor'
+005540d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005562d0   WARN RELOC_NAME: ??_ECScrollableList@NUISystem@@UAEPAXI@Z -> 005562f0 labelled 'NUISystem::CScrollableList::`scalar_deleting_destructor''
+005562d0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00558540   RELOCATION_MATCH PASS   CKeyRedefiner
+00558b20   WARN RELOC_NAME: ??_ECKeyRedefiner@NUISystem@@UAEPAXI@Z -> 00558b30 labelled 'NUISystem::CKeyRedefiner::`scalar_deleting_destructor''
+00558b20   RELOCATION_MATCH PASS   `vector deleting destructor'
+00559360   RELOCATION_MATCH PASS   CScrollBarOutside
+005595c0   WARN STANDIN_LEAF ??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z (catalog NUISystem::CScrollBarOutside::`scalar_deleting_destructor'; names another function)
+005595c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0055a3a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0055ac70   WARN STANDIN_LEAF ??_GCDraggable@NUISystem@@UAEPAXI@Z (catalog NUISystem::CDraggable::`scalar_deleting_destructor'; names another function)
+0055ac70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00543cf0   RELOCATION_MATCH PASS   ~CParticleEffect
+00558fd0   RELOCATION_MATCH PASS   ~CDraggableInto
+00559040   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 23
+  005414a0 RELOCATION_MATCH NUISystem::CDynamicList::?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  00543a90 MATCH NUISystem::CIconText::?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ
+  00544010 RELOCATION_MATCH NUISystem::CParticleEffect::??0CParticleEffect@NUISystem@@QAE@J@Z
+  00545f00 RELOCATION_MATCH NUISystem::CSpellContainer::?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z
+  005460a0 RELOCATION_MATCH NUISystem::CSpellContainer::??_GCSpellContainer@NUISystem@@UAEPAXI@Z
+  00546690 RELOCATION_MATCH NUISystem::CZoomingComponent::?Initialise@CZoomingComponent@NUISystem@@UAEXXZ
+  00546c10 RELOCATION_MATCH NUISystem::CZoomingComponent::??_ECZoomingComponent@NUISystem@@WBI@AEPAXI@Z
+  00547160 RELOCATION_MATCH NUISystem::CScrollingComponent::?Initialise@CScrollingComponent@NUISystem@@UAEXXZ
+  00547360 RELOCATION_MATCH NUISystem::CSwappingStateComponent::?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ
+  00547990 RELOCATION_MATCH NUISystem::CSwappingStateComponent::??_ECSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z
+  0054c340 RELOCATION_MATCH NUISystem::CListArrow::??_ECListArrow@NUISystem@@W3AEPAXI@Z
+  0054e570 RELOCATION_MATCH NUISystem::CFrontEndScreen::??_ECFrontEndScreen@NUISystem@@WBI@AEPAXI@Z
+  005540d0 RELOCATION_MATCH NUISystem::CTable::??_GCTable@NUISystem@@UAEPAXI@Z
+  005562d0 RELOCATION_MATCH NUISystem::CScrollableList::??_ECScrollableList@NUISystem@@W3AEPAXI@Z
+  00558540 RELOCATION_MATCH NUISystem::CKeyRedefiner::??0CKeyRedefiner@NUISystem@@QAE@J@Z
+  00558b20 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z
+  00559360 RELOCATION_MATCH NUISystem::CScrollBarOutside::??0CScrollBarOutside@NUISystem@@QAE@J@Z
+  005595c0 RELOCATION_MATCH NUISystem::CScrollBarOutside::??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z
+  0055a3a0 RELOCATION_MATCH NUISystem::CScrollBar::??_GCScrollBar@NUISystem@@UAEPAXI@Z
+  0055ac70 RELOCATION_MATCH NUISystem::CDraggable::??_GCDraggable@NUISystem@@UAEPAXI@Z
+  00543cf0 RELOCATION_MATCH NUISystem::CParticleEffect::??1CParticleEffect@NUISystem@@UAE@XZ
+  00558fd0 RELOCATION_MATCH NUISystem::CDraggableInto::??1CDraggableInto@NUISystem@@UAE@XZ
+  00559040 RELOCATION_MATCH NUISystem::CDraggableInto::??_GCDraggableInto@NUISystem@@UAEPAXI@Z
+addr       parity           behav  name
+00541850   WARN RELOC_NAME: ??_ECDynamicList@NUISystem@@UAEPAXI@Z -> 00541870 labelled 'NUISystem::CDynamicList::`scalar_deleting_destructor''
+00541850   RELOCATION_MATCH PASS   `vector deleting destructor'
+00543b40   WARN RELOC_NAME: ??_ECIconText@NUISystem@@UAEPAXI@Z -> 00543c70 labelled 'NUISystem::CIconText::`scalar deleting destructor''
+00543b40   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00544090   WARN RELOC_NAME: ??_ECParticleEffect@NUISystem@@UAEPAXI@Z -> 005440b0 labelled 'NUISystem::CParticleEffect::`scalar_deleting_destructor''
+00544090   RELOCATION_MATCH PASS   `vector deleting destructor'
+00546080   WARN RELOC_NAME: ??_ECSpellContainer@NUISystem@@UAEPAXI@Z -> 005460a0 labelled 'NUISystem::CSpellContainer::`scalar_deleting_destructor''
+00546080   RELOCATION_MATCH PASS   `vector deleting destructor'
+005465b0   WARN RELOC_NAME: ??_ECComponentContainer@NUISystem@@UAEPAXI@Z -> 005465d0 labelled 'NUISystem::CComponentContainer::`scalar deleting destructor''
+005465b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+005466b0   RELOCATION_MATCH PASS   vfunc_142
+00546ee0   WARN RELOC_NAME: ??_ECTextContainer@NUISystem@@UAEPAXI@Z -> 00546f00 labelled 'NUISystem::CTextContainer::`scalar deleting destructor''
+00546ee0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00547240   WARN RELOC_NAME: ??_ECScrollingComponent@NUISystem@@UAEPAXI@Z -> 00547260 labelled 'NUISystem::CScrollingComponent::`scalar deleting destructor''
+00547240   RELOCATION_MATCH PASS   `vector deleting destructor'
+00547600   RELOCATION_MATCH PASS   CSwappingStateComponent
+00547ab0   WARN STANDIN_LEAF ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z (catalog NUISystem::CSwappingStateComponent::`scalar_deleting_destructor'; names another function)
+00547ab0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0054c350   WARN RELOC_NAME: ??_ECListArrow@NUISystem@@UAEPAXI@Z -> 0054c360 labelled 'NUISystem::CListArrow::`scalar deleting destructor''
+0054c350   RELOCATION_MATCH PASS   `vector deleting destructor'
+00553fd0   WARN RELOC_NAME: ??_ECTable@NUISystem@@UAEPAXI@Z -> 005540d0 labelled 'NUISystem::CTable::`scalar deleting destructor''
+00553fd0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00555180   RELOCATION_MATCH PASS   CScrollableList
+005562e0   WARN RELOC_NAME: ??_ECScrollableList@NUISystem@@UAEPAXI@Z -> 005562f0 labelled 'NUISystem::CScrollableList::`scalar_deleting_destructor''
+005562e0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00558660   WARN RELOC_NAME: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ -> 00558aa0 labelled '_global::StdList_Clear_00558aa0'
+00558660   RELOCATION_MATCH PASS   ~CKeyRedefiner
+00558b30   WARN RELOC_NAME: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ -> 00558aa0 labelled '_global::StdList_Clear_00558aa0'
+00558b30   WARN STANDIN_LEAF ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z (catalog NUISystem::CKeyRedefiner::`scalar_deleting_destructor'; names another function)
+00558b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005595a0   WARN RELOC_NAME: ??_ECScrollBarOutside@NUISystem@@UAEPAXI@Z -> 005595c0 labelled 'NUISystem::CScrollBarOutside::`scalar_deleting_destructor''
+005595a0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0055a380   WARN RELOC_NAME: ??_ECScrollBar@NUISystem@@UAEPAXI@Z -> 0055a3a0 labelled 'NUISystem::CScrollBar::`scalar deleting destructor''
+0055a380   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0055ac50   WARN RELOC_NAME: ??_ECDraggable@NUISystem@@UAEPAXI@Z -> 0055ac70 labelled 'NUISystem::CDraggable::`scalar_deleting_destructor''
+0055ac50   RELOCATION_MATCH PASS   `vector deleting destructor'
+0055c8b0   WARN RELOC_NAME: ??_ECMouseCursor@NUISystem@@UAEPAXI@Z -> 0055c8d0 labelled 'NUISystem::CMouseCursor::`scalar deleting destructor''
+0055c8b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+005440b0   WARN STANDIN_LEAF ??_GCParticleEffect@NUISystem@@UAEPAXI@Z (catalog NUISystem::CParticleEffect::`scalar_deleting_destructor'; names another function)
+005440b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00559020   WARN RELOC_NAME: ??_ECDraggableInto@NUISystem@@UAEPAXI@Z -> 00559040 labelled 'NUISystem::CDraggableInto::`scalar deleting destructor''
+00559020   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 22
+  00541850 RELOCATION_MATCH NUISystem::CDynamicList::??_ECDynamicList@NUISystem@@W3AEPAXI@Z
+  00543b40 RELOCATION_MATCH NUISystem::CIconText::??_ECIconText@NUISystem@@WBI@AEPAXI@Z
+  00544090 RELOCATION_MATCH NUISystem::CParticleEffect::??_ECParticleEffect@NUISystem@@W3AEPAXI@Z
+  00546080 RELOCATION_MATCH NUISystem::CSpellContainer::??_ECSpellContainer@NUISystem@@W3AEPAXI@Z
+  005465b0 RELOCATION_MATCH NUISystem::CComponentContainer::??_ECComponentContainer@NUISystem@@W3AEPAXI@Z
+  005466b0 RELOCATION_MATCH NUISystem::CZoomingComponent::?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z
+  00546ee0 RELOCATION_MATCH NUISystem::CTextContainer::??_ECTextContainer@NUISystem@@W3AEPAXI@Z
+  00547240 RELOCATION_MATCH NUISystem::CScrollingComponent::??_ECScrollingComponent@NUISystem@@W3AEPAXI@Z
+  00547600 RELOCATION_MATCH NUISystem::CSwappingStateComponent::??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+  00547ab0 RELOCATION_MATCH NUISystem::CSwappingStateComponent::??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z
+  0054c350 RELOCATION_MATCH NUISystem::CListArrow::??_ECListArrow@NUISystem@@WBI@AEPAXI@Z
+  00553fd0 RELOCATION_MATCH NUISystem::CTable::??_ECTable@NUISystem@@W3AEPAXI@Z
+  00555180 RELOCATION_MATCH NUISystem::CScrollableList::??0CScrollableList@NUISystem@@QAE@J@Z
+  005562e0 RELOCATION_MATCH NUISystem::CScrollableList::??_ECScrollableList@NUISystem@@WBI@AEPAXI@Z
+  00558660 RELOCATION_MATCH NUISystem::CKeyRedefiner::??1CKeyRedefiner@NUISystem@@UAE@XZ
+  00558b30 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z
+  005595a0 RELOCATION_MATCH NUISystem::CScrollBarOutside::??_ECScrollBarOutside@NUISystem@@W3AEPAXI@Z
+  0055a380 RELOCATION_MATCH NUISystem::CScrollBar::??_ECScrollBar@NUISystem@@W3AEPAXI@Z
+  0055ac50 RELOCATION_MATCH NUISystem::CDraggable::??_ECDraggable@NUISystem@@W3AEPAXI@Z
+  0055c8b0 RELOCATION_MATCH NUISystem::CMouseCursor::??_ECMouseCursor@NUISystem@@W3AEPAXI@Z
+  005440b0 RELOCATION_MATCH NUISystem::CParticleEffect::??_GCParticleEffect@NUISystem@@UAEPAXI@Z
+  00559020 RELOCATION_MATCH NUISystem::CDraggableInto::??_ECDraggableInto@NUISystem@@W3AEPAXI@Z
+addr       parity           behav  name
+00541860   WARN RELOC_NAME: ??_ECDynamicList@NUISystem@@UAEPAXI@Z -> 00541870 labelled 'NUISystem::CDynamicList::`scalar_deleting_destructor''
+00541860   RELOCATION_MATCH PASS   `vector deleting destructor'
+00543c70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005440a0   WARN RELOC_NAME: ??_ECParticleEffect@NUISystem@@UAEPAXI@Z -> 005440b0 labelled 'NUISystem::CParticleEffect::`scalar_deleting_destructor''
+005440a0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00546090   WARN RELOC_NAME: ??_ECSpellContainer@NUISystem@@UAEPAXI@Z -> 005460a0 labelled 'NUISystem::CSpellContainer::`scalar_deleting_destructor''
+00546090   RELOCATION_MATCH PASS   `vector deleting destructor'
+005465c0   WARN RELOC_NAME: ??_ECComponentContainer@NUISystem@@UAEPAXI@Z -> 005465d0 labelled 'NUISystem::CComponentContainer::`scalar deleting destructor''
+005465c0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00546c00   WARN RELOC_NAME: ??_ECZoomingComponent@NUISystem@@UAEPAXI@Z -> 00546c20 labelled 'NUISystem::CZoomingComponent::`scalar deleting destructor''
+00546c00   RELOCATION_MATCH PASS   `vector deleting destructor'
+00546ef0   WARN RELOC_NAME: ??_ECTextContainer@NUISystem@@UAEPAXI@Z -> 00546f00 labelled 'NUISystem::CTextContainer::`scalar deleting destructor''
+00546ef0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00547250   WARN RELOC_NAME: ??_ECScrollingComponent@NUISystem@@UAEPAXI@Z -> 00547260 labelled 'NUISystem::CScrollingComponent::`scalar deleting destructor''
+00547250   RELOCATION_MATCH PASS   `vector deleting destructor'
+00547980   WARN RELOC_NAME: ??_ECSwappingStateComponent@NUISystem@@UAEPAXI@Z -> 00547ab0 labelled 'NUISystem::CSwappingStateComponent::`scalar_deleting_destructor''
+00547980   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054c250   RELOCATION_MATCH PASS   Initialise
+0054e560   WARN RELOC_NAME: ??_ECFrontEndScreen@NUISystem@@UAEPAXI@Z -> 0054e580 labelled 'NUISystem::CFrontEndScreen::`scalar_deleting_destructor''
+0054e560   RELOCATION_MATCH PASS   `vector deleting destructor'
+00553fe0   WARN RELOC_NAME: ??_ECTable@NUISystem@@UAEPAXI@Z -> 005540d0 labelled 'NUISystem::CTable::`scalar deleting destructor''
+00553fe0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00555390   RELOCATION_MATCH PASS   ~CScrollableList
+005562f0   WARN STANDIN_LEAF ??_GCScrollableList@NUISystem@@UAEPAXI@Z (catalog NUISystem::CScrollableList::`scalar_deleting_destructor'; names another function)
+005562f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00558b10   WARN RELOC_NAME: ??_ECKeyRedefiner@NUISystem@@UAEPAXI@Z -> 00558b30 labelled 'NUISystem::CKeyRedefiner::`scalar_deleting_destructor''
+00558b10   RELOCATION_MATCH PASS   `vector deleting destructor'
+00558ec0   RELOCATION_MATCH PASS   CDraggableInto
+005595b0   WARN RELOC_NAME: ??_ECScrollBarOutside@NUISystem@@UAEPAXI@Z -> 005595c0 labelled 'NUISystem::CScrollBarOutside::`scalar_deleting_destructor''
+005595b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0055a390   WARN RELOC_NAME: ??_ECScrollBar@NUISystem@@UAEPAXI@Z -> 0055a3a0 labelled 'NUISystem::CScrollBar::`scalar deleting destructor''
+0055a390   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0055ac60   WARN RELOC_NAME: ??_ECDraggable@NUISystem@@UAEPAXI@Z -> 0055ac70 labelled 'NUISystem::CDraggable::`scalar_deleting_destructor''
+0055ac60   RELOCATION_MATCH PASS   `vector deleting destructor'
+0055c8c0   WARN RELOC_NAME: ??_ECMouseCursor@NUISystem@@UAEPAXI@Z -> 0055c8d0 labelled 'NUISystem::CMouseCursor::`scalar deleting destructor''
+0055c8c0   RELOCATION_MATCH PASS   `vector deleting destructor'
+005474c0   RELOCATION_MATCH PASS   ~CSwappingStateComponent
+00559030   WARN RELOC_NAME: ??_ECDraggableInto@NUISystem@@UAEPAXI@Z -> 00559040 labelled 'NUISystem::CDraggableInto::`scalar deleting destructor''
+00559030   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+
+WINS: 22
+  00541860 RELOCATION_MATCH NUISystem::CDynamicList::??_ECDynamicList@NUISystem@@WBI@AEPAXI@Z
+  00543c70 RELOCATION_MATCH NUISystem::CIconText::??_GCIconText@NUISystem@@UAEPAXI@Z
+  005440a0 RELOCATION_MATCH NUISystem::CParticleEffect::??_ECParticleEffect@NUISystem@@WBI@AEPAXI@Z
+  00546090 RELOCATION_MATCH NUISystem::CSpellContainer::??_ECSpellContainer@NUISystem@@WBI@AEPAXI@Z
+  005465c0 RELOCATION_MATCH NUISystem::CComponentContainer::??_ECComponentContainer@NUISystem@@WBI@AEPAXI@Z
+  00546c00 RELOCATION_MATCH NUISystem::CZoomingComponent::??_ECZoomingComponent@NUISystem@@W3AEPAXI@Z
+  00546ef0 RELOCATION_MATCH NUISystem::CTextContainer::??_ECTextContainer@NUISystem@@WBI@AEPAXI@Z
+  00547250 RELOCATION_MATCH NUISystem::CScrollingComponent::??_ECScrollingComponent@NUISystem@@WBI@AEPAXI@Z
+  00547980 RELOCATION_MATCH NUISystem::CSwappingStateComponent::??_ECSwappingStateComponent@NUISystem@@W3AEPAXI@Z
+  0054c250 RELOCATION_MATCH NUISystem::CListArrow::?Initialise@CListArrow@NUISystem@@UAEXXZ
+  0054e560 RELOCATION_MATCH NUISystem::CFrontEndScreen::??_ECFrontEndScreen@NUISystem@@W3AEPAXI@Z
+  00553fe0 RELOCATION_MATCH NUISystem::CTable::??_ECTable@NUISystem@@WBI@AEPAXI@Z
+  00555390 RELOCATION_MATCH NUISystem::CScrollableList::??1CScrollableList@NUISystem@@UAE@XZ
+  005562f0 RELOCATION_MATCH NUISystem::CScrollableList::??_GCScrollableList@NUISystem@@UAEPAXI@Z
+  00558b10 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_ECKeyRedefiner@NUISystem@@W3AEPAXI@Z
+  00558ec0 RELOCATION_MATCH NUISystem::CDraggableInto::??0CDraggableInto@NUISystem@@QAE@J@Z
+  005595b0 RELOCATION_MATCH NUISystem::CScrollBarOutside::??_ECScrollBarOutside@NUISystem@@WBI@AEPAXI@Z
+  0055a390 RELOCATION_MATCH NUISystem::CScrollBar::??_ECScrollBar@NUISystem@@WBI@AEPAXI@Z
+  0055ac60 RELOCATION_MATCH NUISystem::CDraggable::??_ECDraggable@NUISystem@@WBI@AEPAXI@Z
+  0055c8c0 RELOCATION_MATCH NUISystem::CMouseCursor::??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z
+  005474c0 RELOCATION_MATCH NUISystem::CSwappingStateComponent::??1CSwappingStateComponent@NUISystem@@UAE@XZ
+  00559030 RELOCATION_MATCH NUISystem::CDraggableInto::??_ECDraggableInto@NUISystem@@WBI@AEPAXI@Z

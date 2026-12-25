@@ -1,0 +1,13 @@
+00546660.obj ??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@ retail 01247d98 slots 1 OK notes 0
+  BOUND 01247d98 from the landed bindings; stored by the instruction at 00546673, 00546b1e, 00546b5e
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546c10 ??_ECZoomingComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00546660.obj ??_7CZoomingComponent@NUISystem@@6BCObserver@1@@ retail 01247da0 slots 8 OK notes 0
+  BOUND 01247da0 from the landed bindings; stored by the instruction at 0054666d, 00546b17, 00546b57
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546c00 ??_ECZoomingComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+00546660.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 OK notes 0
+  BOUND 01247dc4 from the landed bindings; stored by the instruction at 00546667, 00546b11, 00546b51
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546c20 ??_ECZoomingComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

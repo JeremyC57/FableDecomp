@@ -1,0 +1,15 @@
+# leaf ??_GCDraggableInto@NUISystem@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00429160	a2,b	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+EQ	EQ	00429b72	b	pickany	5	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+EQ	EQ	00558ec0	b,c	strong	56	56	n	n	??0CDraggableInto@NUISystem@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCAction@NUISystem@@@@QAEPAXI@Z
+EQ	EQ	00559020	b,c	pickany	8	8	n	y	??_ECDraggableInto@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00559030	b,c	pickany	8	8	n	y	??_ECDraggableInto@NUISystem@@WBI@AEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	005356a0	a,a2,b	pickany	89	89	y	y	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+EQ	EQ	005357e0	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
+EQ	EQ	00558fd0	b,c	strong	74	74	n	n	??1CDraggableInto@NUISystem@@UAE@XZ

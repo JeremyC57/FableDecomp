@@ -1,0 +1,8 @@
+??0?$CRetailVector@UCCountedPointerComponent@NUISystem@@@NUISystem@@QAE@XZ
+??0SNewSpell@NUISystem@@QAE@XZ
+??1CDefPointer@NUISystem@@QAE@XZ
+??CCDefPointer@NUISystem@@QBEPAUCSpellContainerDef@1@XZ
+?DecRef@CRefCounted@NUISystem@@QAEXXZ
+?GetDataFromDef@CSpellContainer@NUISystem@@QAEXXZ
+?GetRefCount@CRefCounted@NUISystem@@QBEJXZ
+?ReleaseTemporary@CSpellContainerDef@NUISystem@@QAEXXZ

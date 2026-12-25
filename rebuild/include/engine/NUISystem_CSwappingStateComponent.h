@@ -1,11 +1,16 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CSWAPPINGSTATECOMPONENT_H
 #define FABLE_ENGINE_NUISYSTEM_CSWAPPINGSTATECOMPONENT_H
+#ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_OVERRIDES
+#ifndef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_VSLOTS
+#define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_VSLOTS
+#endif
+#endif
 // NUISystem::CSwappingStateComponent (new, chunk 765): RTTI .?AVCSwappingStateComponent@NUISystem@@, single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x012485AC (+0, slot 0 the ??_G 0x00547AB0), 0x01248584 (+4, CObserver) and 0x0124857C (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CSwappingStateComponent@NUISystem@@QAE@J@Z, ??0CSwappingStateComponent@NUISystem@@QAE@ABV01@@Z, ??1CSwappingStateComponent@NUISystem@@UAE@XZ.
 // The destructor 0x005474C0 stores the vptrs, frees the SwappingStates vector storage (+0x15C) and calls ~CChangingStateComponent;
 // its user body is empty.
-// Data members are not modelled (no row needs them), hence no sizeof assertion. Overrides are not declared.
+// Data members are not modelled (no row needs them), hence no sizeof assertion. The overrides come with an opt-in below.
 #include "engine/NUISystem_CChangingStateComponent.h"
 #ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_MEMBERS
 #include "stlport/fable_containers.h"
@@ -16,6 +21,12 @@ public:
     CSwappingStateComponent(long);
     CSwappingStateComponent(const CSwappingStateComponent&);
     virtual ~CSwappingStateComponent();
+#ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the table 0x012485AC differs from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Update(float);                                         //   1 0x00547380
+    virtual void Initialise();                                          //  43 0x00547360
+#endif
     void GetDataFromDef();
 #ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_VSLOTS
 // agentFAM04 (2026-11-11): retail virtual of vtable 0x012485AC the declarations above lack (Ego_r / FableWin
@@ -35,6 +46,6 @@ protected:
 };
 }
 #ifdef FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CSwappingStateComponent) == 0x170);
+FABLE_STATIC_ASSERT_AT(38, sizeof(NUISystem::CSwappingStateComponent) == 0x170);
 #endif
 #endif

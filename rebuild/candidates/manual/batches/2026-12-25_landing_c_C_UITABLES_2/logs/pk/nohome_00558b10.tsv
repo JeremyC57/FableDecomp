@@ -1,0 +1,12 @@
+??0?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@ABV?$allocator@W4EGameAction@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@W4EGameAction@@@std@@U12@V?$allocator@U?$_List_node@W4EGameAction@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@W4EGameAction@@@std@@@1@PAU?$_List_node@W4EGameAction@@@1@@Z
+??0?$allocator@U?$_List_node@W4EGameAction@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@W4EGameAction@@@std@@@std@@QAE@XZ
+??0?$allocator@W4EGameAction@@@std@@QAE@XZ
+??0?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@ABV?$allocator@W4EGameAction@@@1@@Z
+??0C2DVector@@QAE@MM@Z
+??0CActionInputControl@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@W4EGameAction@@@std@@U12@V?$allocator@U?$_List_node@W4EGameAction@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@W4EGameAction@@@std@@@std@@QAE@XZ
+??1?$allocator@W4EGameAction@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@W4EGameAction@@@std@@@std@@QAEPAU?$_List_node@W4EGameAction@@@2@IPBX@Z

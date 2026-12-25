@@ -6,17 +6,9 @@
 //   the catalog's "vfunc_0"), and its jump target 0x0054C360 is slot 0 of the primary vtable 0x01248F94, the class's ??_G. VC7.1 names
 //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
 //   WBI@ = 24); objdump -t of this object shows the leaf.
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CListArrow(long) (0x0054C1D0: CSprite(long) 0x0041B800 and the three vptrs; no own members).
-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
 // Callees: ??_GCListArrow@NUISystem@@UAEPAXI@Z 0x0054C360 (bound as its ??_E alias).
 // Header: engine/NUISystem_CListArrow.h.
 // Twin: 0x0054C350 is the other adjustor thunk of the same vtable set (same TU).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#include "engine/NUISystem_CListArrow.h"
-namespace NUISystem {
-CListArrow::CListArrow(long def)
-    : CSprite(def)
-{
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0054C1D0 ??0CListArrow@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCListArrow_CListArrow_0054c1d0.cpp"

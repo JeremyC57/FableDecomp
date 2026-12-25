@@ -8,9 +8,6 @@
 // Shape: three vtable stores, compare-and-clear of the global, member list dtor, base dtor jump.
 // Header: engine/NUISystem_CKeyRedefiner.h (new; PDB members PActionText +0x194, PKeyText +0x198, Actions +0x19C,
 // SubType +0x1A0, Definition +0x1A4; retail size 0x1C0).
-#include "engine/NUISystem_CKeyRedefiner.h"
-NUISystem::CKeyRedefiner::~CKeyRedefiner()
-{
-    if (g_pSelectedKeyRedefiner == this)
-        g_pSelectedKeyRedefiner = 0;
-}
+// TU: the destructor stands beside the constructor 0x00558540 in one translation unit: the class's deleting destructor expands it, so each unit that writes the
+//   class's tables needs its body, and the body may be defined once only. That unit is included below; this row has no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCKeyRedefiner_CKeyRedefiner_00558540.cpp"

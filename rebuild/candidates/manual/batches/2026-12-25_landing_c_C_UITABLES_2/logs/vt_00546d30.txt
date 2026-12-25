@@ -1,0 +1,13 @@
+00546d30.obj ??_7CTextContainer@NUISystem@@6BCActionParam@1@@ retail 01248034 slots 1 OK notes 0
+  BOUND 01248034 from the landed bindings; stored by the instruction at 00546c7d, 00546d4c, 00546d7c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546ef0 ??_ECTextContainer@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00546d30.obj ??_7CTextContainer@NUISystem@@6BCObserver@1@@ retail 0124803c slots 8 OK notes 0
+  BOUND 0124803c from the landed bindings; stored by the instruction at 00546c76, 00546d45, 00546d75
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546ee0 ??_ECTextContainer@NUISystem@@W3AEPAXI@Z ??_G by name
+00546d30.obj ??_7CTextContainer@NUISystem@@6BCUIInterface@1@@ retail 01248064 slots 142 OK notes 0
+  BOUND 01248064 from the landed bindings; stored by the instruction at 00546c70, 00546d3f, 00546d6f
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00546f00 ??_ECTextContainer@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

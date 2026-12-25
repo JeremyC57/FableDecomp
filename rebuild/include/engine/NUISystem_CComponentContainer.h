@@ -24,6 +24,12 @@ public:
 #endif
     virtual void AddTextLine(const CWideString&, CRGBColour, unsigned long, long);    // slot 143
     virtual void AddTextLine(const CWideString&, CRGBColour, CCharString, long);      // slot 142
+#ifdef FABLE_RETAIL_CCOMPONENTCONTAINER_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the table 0x01247AF4 differs from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
+    virtual ~CComponentContainer() { }                                  //   0 the ??_G 0x005465D0 expands it with the three vptr stores: written, as in both PDBs (compgen=0)
+    virtual void Initialise();                                          //  43 0x005461D0
+#endif
 };
 }
 #endif

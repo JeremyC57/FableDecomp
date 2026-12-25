@@ -1,0 +1,13 @@
+00543cf0.obj ??_7CParticleEffect@NUISystem@@6BCActionParam@1@@ retail 01247330 slots 1 OK notes 0
+  BOUND 01247330 from the landed bindings; stored by the instruction at 00543d08, 0054402c, 0054406c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005440a0 ??_ECParticleEffect@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00543cf0.obj ??_7CParticleEffect@NUISystem@@6BCObserver@1@@ retail 01247338 slots 8 OK notes 0
+  BOUND 01247338 from the landed bindings; stored by the instruction at 00543d01, 00544025, 00544065
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00544090 ??_ECParticleEffect@NUISystem@@W3AEPAXI@Z ??_G by name
+00543cf0.obj ??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@ retail 0124735c slots 142 OK notes 0
+  BOUND 0124735c from the landed bindings; stored by the instruction at 00543cfb, 0054401f, 0054405f
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005440b0 ??_ECParticleEffect@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

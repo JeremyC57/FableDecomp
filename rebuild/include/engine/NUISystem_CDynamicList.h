@@ -1,11 +1,16 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CDYNAMICLIST_H
 #define FABLE_ENGINE_NUISYSTEM_CDYNAMICLIST_H
+#ifdef FABLE_RETAIL_CDYNAMICLIST_OVERRIDES
+#ifndef FABLE_RETAIL_CDYNAMICLIST_FORWARDS
+#define FABLE_RETAIL_CDYNAMICLIST_FORWARDS
+#endif
+#endif
 // NUISystem::CDynamicList (new, chunk 765): RTTI .?AVCDynamicList@NUISystem@@, single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x01246E44 (+0, slot 0 the ??_G 0x00541870), 0x01246E20 (+4, CObserver) and 0x01246E18 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CDynamicList@NUISystem@@QAE@J@Z, ??0CDynamicList@NUISystem@@QAE@ABV01@@Z, ??1CDynamicList@NUISystem@@UAE@XZ.
 // The destructor 0x00541350 stores the three vptrs, frees the 12-byte STLport vector at +0x174 and calls
 // ~CChangingStateComponent 0x0052CCF0; its user body is empty.
-// Data members are not modelled (no row needs them), hence no sizeof assertion. Overrides are not declared.
+// Data members are not modelled (no row needs them), hence no sizeof assertion. The overrides come with an opt-in below.
 #include "engine/NUISystem_CChangingStateComponent.h"
 #ifdef FABLE_RETAIL_CDYNAMICLIST_MEMBERS
 #include "stlport/fable_containers.h"
@@ -17,6 +22,22 @@ public:
     CDynamicList(long);
     CDynamicList(const CDynamicList&);
     virtual ~CDynamicList();
+#ifdef FABLE_RETAIL_CDYNAMICLIST_OVERRIDES
+    // Opt-in (kit C_UITABLES_2): the slots in which the tables 0x01246E44 and 0x01246E20 differ from the base class's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes the older switches for the other slots along (top of the file).
+    virtual void Update(float);                                         //   1 0x00541020
+    virtual void Initialise();                                          //  43 0x00540DF0
+    virtual void RemoveChild(unsigned long);                            //  64 0x00541120
+    virtual void ProcessEvent(EEvent);                                  //   1 0x00540E10 (CObserver's table)
+    virtual void ResetPositions();                                      // 142 0x005416B0
+    virtual unsigned long GetSelectedIndex();                           // 143 0x00540E30
+    virtual void SetSelectionIndex(unsigned long);                      // 144 0x00540F50
+    virtual void ScrollSelectionUp();                                   // 145 0x00540E50
+    virtual void ScrollSelectionDown();                                 // 146 0x00540EC0
+    virtual void InsertChild(unsigned long, CCountedPointer<CComponent>&);// 147 0x005414A0
+    virtual void DeleteChild(unsigned long);                            // 148 0x00541230
+    virtual std::vector<CComponent*>& GetScrollingChildren();           // 149 0x00540E40
+#endif
 protected:
     void GetDataFromDef();                                          // ?GetDataFromDef@CDynamicList@NUISystem@@IAEXXZ
 #ifdef FABLE_RETAIL_CDYNAMICLIST_VSLOTS
@@ -48,6 +69,6 @@ public:
 };
 }
 #ifdef FABLE_RETAIL_CDYNAMICLIST_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CDynamicList) == 0x180);
+FABLE_STATIC_ASSERT_AT(51, sizeof(NUISystem::CDynamicList) == 0x180);
 #endif
 #endif
