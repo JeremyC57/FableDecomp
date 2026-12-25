@@ -5621,3 +5621,5 @@ date	account	item	kind	status	note
 2026-12-25	C	libpk/CAmbientTriggerLists.h,libpk/CLoadLog.h,libpk/CResourceRegistry.h,libpk/CAmbientTrigger.h	naming	claimed	C_PKLISTS_2 and C_PKTABLES_3 (CB1): three new shared headers; new switches in CAmbientTrigger.h, off by default
 2026-12-25	C	00c426c0	naming	claimed	C_PKTABLES_2 (CB1): slot 1 of the table 0x012B4F9C (StreamReader::Open)
 2026-12-25	C	008c3c10,008c2530,008c3a70,008c3a80,008c3a90,engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h	naming	claimed	C_JACKRUSH_1 (CB2): the class whole, table 0x012808EC; the first two and the header move here from C_IPTR_3
+2026-12-25	C	012122b6 012122be 012122c9 012122d4 012122df 0121238e 01212396 012123a1 012123a9 012123b4 012123bf	naming	claimed	kit C_PKTABLES_1 (builder CB1): unwind rows of 00c1a230 and 00c1ac40, they follow their edited parent; no text change
+2026-12-25	C	0088b0c0	naming	claimed	kit C_LISTBASE_1 (builder CB1): fourth caller that gives the list destructor the name of its base at 004046b0
