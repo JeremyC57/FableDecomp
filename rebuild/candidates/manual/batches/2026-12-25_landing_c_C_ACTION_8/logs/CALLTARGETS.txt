@@ -1,0 +1,27 @@
+stand-in 008b7f80 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008b81e0 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008b84a0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008b84e0 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008b8500 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008b8540 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bb0b0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bb130 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bce50 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bcfb0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfaa0 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfac0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfb60 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfbc0 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfc20 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfc40 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfc80 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfca0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfce0 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfd00 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfd40 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008bfd60 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfda0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008bfe00 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008c27b0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008c4ea0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+CALLTARGETS C_ACTION_8: 193 references, 0 BAD, 0 BAD VALUE, 26 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

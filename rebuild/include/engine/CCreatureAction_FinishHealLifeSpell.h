@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_FinishHealLifeSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_FINISHHEALLIFESPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_FinishHealLifeSpell(CThingCreatureBase& owner, bool healSelf);   // 0x008BBEB0
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BDA50 ?PerformAction@CCreatureAction_FinishHealLifeSpell@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008B98D0 ?FinishAction@CCreatureAction_FinishHealLifeSpell@@UAEXXZ
@@ -27,7 +32,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_FinishHealLifeSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_FinishHealLifeSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_FinishHealLifeSpell {

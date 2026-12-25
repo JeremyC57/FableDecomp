@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	008c4ea0	b,c	strong	163	163	n	n	??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z

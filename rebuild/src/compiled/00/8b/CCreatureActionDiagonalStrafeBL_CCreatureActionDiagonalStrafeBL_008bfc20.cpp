@@ -1,23 +1,37 @@
-// CCreatureAction_DiagonalStrafeBL::CCreatureAction_DiagonalStrafeBL() -- base CBase_00857e40(50) then this class's vtable
+// Leaf: ??0CCreatureAction_DiagonalStrafeBL@@QAE@XZ
+// CCreatureAction_DiagonalStrafeBL::CCreatureAction_DiagonalStrafeBL() -- base CCombatActionBase(50) then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BFC20, oracle length 20 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push esi ; push 0x32 ; mov esi,ecx ; call CBase_00857e40::CBase_00857e40 ; mov dword ptr [esi],offset CCreatureAction_DiagonalStrafeBL::`vftable' ; mov eax,esi ; pop esi ; ret
+// Retail bytes:  push esi ; push 0x32 ; mov esi,ecx ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset CCreatureAction_DiagonalStrafeBL::`vftable' ; mov eax,esi ; pop esi ; ret
 // Default constructor that passes the constant 50 (0x32) to the base constructor @ 0x00857E40
 // (an identifier/type code of this class in the base's scheme) and installs this class's vtable
 // (0x0127F9F4, named through rtti-vtables.tsv). One of 12 bodies of this shape.
-struct CBase_00857e40 {
-    virtual void v00();
-    CBase_00857e40(long typeCode);              // 0x00857E40
-};
-
-class CCreatureAction_DiagonalStrafeBL : public CBase_00857e40 { public:
-    virtual void v00();
-    CCreatureAction_DiagonalStrafeBL();
-};
-
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_DIAGONALSTRAFEBL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_DIAGONALSTRAFEBL_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_DiagonalStrafeBL.h"
 CCreatureAction_DiagonalStrafeBL::CCreatureAction_DiagonalStrafeBL()
-    : CBase_00857e40(50)
+    : CCombatActionBase(50)
 {
 }

@@ -1,0 +1,4 @@
+SELECTION_CHANGE 008bdd00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z
+SELECTION_CHANGE 008be130 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_TeleportOut@@UAEPAXI@Z
+SELECTION_CHANGE 008c5c90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z
+SELECTION_CHANGE summary: 43 rows measured, 40 unchanged, 3 changed, 0 not measured

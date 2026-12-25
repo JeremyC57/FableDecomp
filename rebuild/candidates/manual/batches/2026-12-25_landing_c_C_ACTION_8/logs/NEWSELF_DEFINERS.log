@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 225 landed candidate objects
+orphan check: preprocessor cache 240 hits, 18 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 224 hits (33 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0J_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_Charge@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_GetUpFromSitting@@QAE@AAVCThingCreatureBase@@ABVCCharString@@J_N@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVC3DVector@@_N@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_TeleportOut@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetUpFromSitting@NCreatureMode@@YI_NAAVCThingCreatureBase@@JABVCCharString@@PAVCAIBrain@@@Z: 3 landed objects define or reference it, 3 not cleared

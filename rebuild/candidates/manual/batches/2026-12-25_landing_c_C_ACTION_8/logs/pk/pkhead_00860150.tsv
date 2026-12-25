@@ -1,0 +1,5 @@
+# leaf ??0CCreatureAction_GetUpFromSitting@@QAE@AAVCThingCreatureBase@@ABVCCharString@@J_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_GetUpFromSitting@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	115	-	n	n	?ReferenceGetUpFromSittingCtor@?A0x35a547c3@@YA_NAAVCThingCreatureBase@@ABVCCharString@@@Z
+EQ	EQ	008601f0	c	pickany	30	30	n	y	??_GCCreatureAction_GetUpFromSitting@@UAEPAXI@Z

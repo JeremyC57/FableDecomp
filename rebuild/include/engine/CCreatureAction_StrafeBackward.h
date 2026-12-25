@@ -43,6 +43,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_StrafeBackward : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_STRAFEBACKWARD_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_StrafeBackward();   // 0x008BFD40
+    CCreatureAction_StrafeBackward(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFD60
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C02A0 ?Clone@CCreatureAction_StrafeBackward@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008BEEA0 ?Initialise@CCreatureAction_StrafeBackward@@UAEXXZ

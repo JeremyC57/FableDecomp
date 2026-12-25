@@ -2068,7 +2068,7 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCombatSequence_WillPhysicalShield@@6B@	0127a364	008b6490
 ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@	0127a3b4	008b64d0
 ??_7CCreatureAction_PlayCombatAnimation@@6B@	0127a604	008b7f80
-??0CBase_00857e40@@QAE@J@Z	00857e40	008b81e0
+??0CBase_00857e40@@QAE@J@Z	00857e40	008bfa40
 ??_7CCreatureAction_MidAttackSide@@6B@	0127ab3c	008b81e0
 ??_7CCreatureAction_SummonCreatures@@6B@	0127addc	008b83c0
 ??_7CCreatureAction_Charge@@6B@	0127af24	008b84a0
@@ -47949,3 +47949,14 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ	0095e260	0095e260
 ?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	0095e900	0095e900
 ?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	00966930	00966930
+??0CCreatureAction_Charge@@QAE@AAVCThingCreatureBase@@0@Z	008b84a0	008b84a0
+??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z	008b8500	008b8500
+??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z	008bb0b0	008bb0b0
+??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0J_NABVCCharString@@@Z	008bb130	008bb130
+??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@@Z	008bbf20	008bbf20
+??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@J@Z	008bbf90	008bbf90
+??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@@Z	008bcea0	008bcea0
+??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z	008bdd00	008bdd00
+??_GCCreatureAction_TeleportOut@@UAEPAXI@Z	008be130	008be130
+??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z	008c27b0	008c27b0
+??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z	008c5c90	008c5c90

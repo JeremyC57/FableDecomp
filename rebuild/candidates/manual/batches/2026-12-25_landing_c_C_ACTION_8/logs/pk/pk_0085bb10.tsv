@@ -1,0 +1,4 @@
+# leaf ??0CCreatureActionHero180RunningTurn@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0085bc40	b,c	pickany	30	30	n	y	??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z

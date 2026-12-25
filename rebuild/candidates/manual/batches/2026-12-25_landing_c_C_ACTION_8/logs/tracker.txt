@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	008b84a0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_Charge@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008b8500	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008bb0b0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008bb130	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0J_NABVCCharString@@@Z
+MOVE	008bdd00	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z
+MOVE	008be130	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_TeleportOut@@UAEPAXI@Z
+MOVE	008c27b0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008c5c90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -31,6 +31,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_DiagonalStrafeBL : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DIAGONALSTRAFEBL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DiagonalStrafeBL();   // 0x008BFC20
+    CCreatureAction_DiagonalStrafeBL(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFC40
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0210 ?Clone@CCreatureAction_DiagonalStrafeBL@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008BEDE0 ?Initialise@CCreatureAction_DiagonalStrafeBL@@UAEXXZ

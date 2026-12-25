@@ -17,9 +17,20 @@
 class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
+#include "engine/C3DVector.h"
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
+#include "engine/C3DVector.h"
+#endif
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_Ambush : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_Ambush(CThingCreatureBase& owner, CThing& target, const C3DVector& jumpDest);   // 0x008BFDA0
+#endif
 public:
 #ifdef FABLE_RETAIL_GENERATOR_CREATE_PASS29
     CCreatureAction_Ambush(CThingCreatureBase&,CThing&,const C3DVector&);
@@ -28,15 +39,21 @@ public:
     virtual void Initialise();                                            // slot 12 0x008BEEE0 ?Initialise@CCreatureAction_Ambush@@UAEXXZ
     virtual bool IsMovementUsingPhysics() const;                          // slot 59 0x008BFF90 ?IsMovementUsingPhysics@CCreatureAction_Ambush@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
+    C3DVector     JumpDest;   // the member in its own type
+#else
     float         JumpDest_X;                                // +0x114 C3DVector::X
     float         JumpDest_Y;                                // +0x118 C3DVector::Y
     float         JumpDest_Z;                                // +0x11c C3DVector::Z
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_Ambush) == 0x120);
+#ifndef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
 FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_Ambush, JumpDest_X) == 0x114);
 FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_Ambush, JumpDest_Y) == 0x118);
 FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_Ambush, JumpDest_Z) == 0x11c);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_Ambush {

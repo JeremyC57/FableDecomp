@@ -46,6 +46,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_GenericLeaderCommand : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICLEADERCOMMAND_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_GenericLeaderCommand();   // 0x008BFB60
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C01B0 ?Clone@CCreatureAction_GenericLeaderCommand@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008BF800 ?Initialise@CCreatureAction_GenericLeaderCommand@@UAEXXZ

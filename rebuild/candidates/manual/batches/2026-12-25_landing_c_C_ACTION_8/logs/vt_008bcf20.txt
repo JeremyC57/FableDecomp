@@ -1,0 +1,3 @@
+008bcf20.obj ??_7CCreatureAction_TeleportOut@@6B@ retail 0127e344 slots 81 OK notes 0
+  0 OK 008be130 ??_ECCreatureAction_TeleportOut@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

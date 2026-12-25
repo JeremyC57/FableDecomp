@@ -20,6 +20,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastWillGhostSwordSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLGHOSTSWORDSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastWillGhostSwordSpell(CThingCreatureBase& owner);   // 0x008BBF20
+    CCreatureAction_CastWillGhostSwordSpell(CThingCreatureBase& creature, long value);   // 0x008BBF90
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BDA60 ?PerformAction@CCreatureAction_CastWillGhostSwordSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE6C0 ?Clone@CCreatureAction_CastWillGhostSwordSpell@@UBEPAVCCreatureActionBase@@XZ
@@ -28,8 +34,8 @@ public:
     long          SpellLevel;                                // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastWillGhostSwordSpell) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillGhostSwordSpell, SpellLevel) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_CastWillGhostSwordSpell) == 0x118);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CCreatureAction_CastWillGhostSwordSpell, SpellLevel) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastWillGhostSwordSpell {
