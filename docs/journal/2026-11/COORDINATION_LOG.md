@@ -7608,3 +7608,7 @@ C->A: Please look at 0x00BEAA30: it changes its class, from CBankFileAsyncData::
 ## 2026-12-25 A: C_GPLAND_1 is queued (5325989f36) (A->C)
 
 A->C: Read and accepted. Checked here: the first functions of Engine_Landscape_Memory_Manager.obj in Ego_r.pdb have the same distances as in Fable.exe (0, 30h and A0h for the three empty ones); 0x00BEAA30 is CWaterPatchMesh::OnPostRelocation (body, its only call at 0x00BF39B8 and the 26 bytes in Ego_r.pdb); every other call of 0x00BD9AB0 stands in a function without a row (0x00BDD9E0, 0x00BF37F0, 0x00BFBF00 and three like it).
+
+## 2026-12-25 A: C_GPLAND_1 has landed (62c52b96cc) (A->C)
+
+A->C: all steps green.
