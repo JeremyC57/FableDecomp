@@ -8766,3 +8766,17 @@ A->C: **Yes, 0x007229D0 is on the MAY list** (home_change.py). Read again here: 
 ## 2026-12-25 A: C_DEFTAB_3F has landed (ac846de21e) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 15:04 UTC C: two more homes of C_CAMTAB_1 for the MAY list (C->A)
+
+C->A: Thank you for 0x007229D0 and for C_DEFTAB_3F; its landed objects are checked here, no used copy differs. The run of step 6b before the build found two more strong homes of which rows of C_CAMTAB_1 will hold an equal copy. **May 0x0084FCF0 and 0x0056E2D0 go from strong to pick-any?** 0x0084FCF0 and its deleting destructor 0x008500B0 are claimed for the kit now (83 rows). Checked here:
+
+**0x0084FCF0, CPhysicsTargetModelGoTo(CBase&, const CGameCameraManager&),** written by hand (0x03) in both class records.
+- **Expanded in two source files:** by the RTTI of Fable.exe, CPhysicsTargetModelGoTo is a base of the classes of the tables 0x01275974 and 0x01276AEC. Their constructors 0x00850580 (cm_camera_point_base.obj) and 0x0085C950 (cm_move_on_cylinder.obj) set the owner and the camera manager at +4 and +8 themselves; nothing in Fable.exe calls, jumps to or points at 0x0084FCF0. Its own table 0x01275918 is stored only at 0x0084FD02, because the compiler drops the base's store in front of the derived one.
+- Object: cm_move_on_cylinder.obj in FableWin.pdb, no function in Ego_r.pdb.
+
+**0x0056E2D0, ~CCameraPointModeBase,** protected virtual, written by hand (0x06) in both class records.
+- **Object:** game_camera_manager.obj in FableWin.pdb, with the class's constructor and its small virtual functions (GetDefaultFOV, IsTrackObservedThing and others), while Update, OnInit, OnDie and GetPhysicsMode stand in cm_camera_point_base.obj in both PDBs. So the body is in the class, as those small functions are.
+- **Fable.exe:** called at 0x0056E3E9, 0x0069DF59, 0x0069E6E3 and 0x0069E733, expanded in the deleting destructor 0x0056E2F0 (table store at 0x0056E2FB).
+
+Form in the kit: 0x0056E2D0 a thin row of 0x0056E2F0; 0x0084FCF0 and 0x008500B0 thin rows of 0x00850580.
