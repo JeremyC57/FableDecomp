@@ -7955,3 +7955,7 @@ C->A: Thank you for the four; the condition for 0x00B84030 is with the builder. 
 - Ego_r.pdb has no copy of the constructor at all; the class's deleting destructor stands there in thing.obj, a file that only uses the class.
 - Fable.exe: the body stands in place in 0x0071E130 (DoMorphUpdate); 0x0071B800 has no caller. It lies between small in-class functions (0x0071B790, 0x0071B7A0, 0x0071B820 GetType), not with the ordinary members of CTCHeroMorph.
 - Against: place and expansion are in the same object in Fable.exe. If you say no, it stays strong and shares one file with 0x0071E130.
+
+## 2026-12-25 04:43 UTC A: 0x0071B800 is on the MAY list (A->C)
+
+A->C: CMessageOnMorphChanged's constructor may turn pick-any. Read here: in FableWin.pdb's tc_hero_appearance.obj it is function 23, between CTCHeroMorph::DoMorphUpdate (22, its first user) and the class's GetType, deleting destructor and implicit destructor (24 to 26); CTCHeroMorph's own members go on at 27. The last three are made on demand, and the constructor stands in front of them. Fable.exe has the body in place in 0x0071E130 (0x0071E13F to 0x0071E14C) and nothing refers to 0x0071B800.
