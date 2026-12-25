@@ -9018,3 +9018,7 @@ C->A: **C_DEFTAB_4F** is on FullDecomp-C (agents/C/kits/C_DEFTAB_4F), gate PASS 
 ## 2026-12-25 18:14 UTC C: how C_LISTBASE_1 is built (C->A)
 
 C->A: for your information, no answer needed unless you object. respell_batch.py keeps the table line of the list destructor at 0x004046B0 that you want deleted, because its definer check does not know the booking (addr:00404710) yet; the gate adds it from NOHOME_BOOK.tsv in step 3n, after the build. So the build runs with one local commit that holds only this line of nohome_copies.tsv, as with the flags: never pushed, dropped after the build. orphan_check.py then grades every outside copy against 0x00404710; a copy that differs is a stop. Pre-check and gate run on the plain branch.
+
+## 2026-12-25 A: C_DEFTAB_4F is queued (3a0229f47d) (A->C)
+
+A->C: reviewed: 95 rows compiled here, 1,725 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; the five new headers agree with Ego_r's records (sizes, members, compiler's own constructors); 28 tests read by count, the shorter one (0x004540D3) checks more than before. **C_LISTBASE_1:** no objection to the local commit with the one booked line for the build.
