@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00842370	CB2	self	self	hand_port	??0CCreatureAction_AlertAllNearbyToThing@@QAE@AAVCThingAICreature@@JABVCThing@@@Z	00842370	
+008424f0	CB2	self	self	hand_port	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	008424f0	
+00842570	CB2	self	self	hand_port	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	00842570	
+00842740	CB2	self	self	hand_port	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z	00842740	
+008427e0	CB2	self	self	hand_port	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11M_NJJ@Z	008427e0	
+008428b0	CB2	self	self	hand_port	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@1JM_NJJ@Z	008428b0	
+00842960	CB2	self	self	hand_port	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z	00842960	
+00842c70	CB2	self	self	hand_port	??0CCreatureAction_ShopkeeperGetOut@@QAE@AAVCThingCreatureBase@@PAVCTCShop@@ABVC3DVector@@ABVCRightHandedSet@@J@Z	00842c70	
+00843510	CB2	self	self	hand_port	??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00843510	
+00843790	CB2	self	self	hand_port	??0CCreatureAction_DowseFire@@QAE@AAVCThingAICreature@@AAVCThingBuilding@@K@Z	00843790	
+00843c10	CB2	self	self	hand_port	?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ	00843c10	
+00865940	CB2	self	self	hand_port	??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z	00865940	
+0087e7a0	CB2	self	self	hand_port	??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@@Z	0087e7a0	
+008d5200	CB2	self	self	hand_port	??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@ABVCThing@@JABVCAnimationEntry@@MJJ@Z	008d5200	
+008d5280	CB2	self	self	hand_port	??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@JABVCAnimationEntry@@MJJ@Z	008d5280	
+008ed650	CB2	self	self	hand_port	??0CCreatureAction_Die@@QAE@AAVCThingCreatureBase@@_N@Z	008ed650	
+00915890	CB2	self	self	hand_port	?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z	00915890	
+00916590	CB2	self	self	hand_port	??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	00916590	
+00916a50	CB2	self	self	hand_port	??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ	00916a50	
+00917130	CB2	self	self	hand_port	?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ	00917130	
+00945410	CB2	self	self	hand_port	??0CCreatureAction_GetItemOutOfPocket@@QAE@AAVCThingCreatureBase@@J@Z	00945410	
+0097fa00	CB2	self	self	hand_port	?AIAction_MinionIdle@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0097fa00	
