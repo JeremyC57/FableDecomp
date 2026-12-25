@@ -1,48 +1,48 @@
-[gate_slot] slot 2 23:55:22 nice -n 10 bash $S/wt_cb3_t/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_CTCTAB_1/land_check.sh $S/lanes/CB3/run_C_CTCTAB_1
-[step 0] 23:55:25 +3s
-[step 0b] 23:55:53 +31s
-[step 0e] 23:57:44 +142s
+[gate_slot] slot 1 01:43:32 nice -n 10 bash $S/wt_cb3_t/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_CTCTAB_1/land_check.sh $S/lanes/CB3/run_C_CTCTAB_1
+[step 0] 01:43:34 +2s
+[step 0b] 01:44:13 +41s
+[step 0e] 01:46:34 +182s
 header snapshot: 108 staged sources / tests (0 new); HDR_AS_HEAD 95 rows
-[step 1] 23:57:47 +145s
-include_gate: 108 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 212 file(s)
+[step 1] 01:46:36 +184s
+include_gate: 108 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 212 file(s)
 placeholder_gate: 108 staged files, 0 new placeholder identifiers
-[step 1e] 23:58:35 +193s
+[step 1e] 01:47:17 +225s
 header policy: 108 staged sources / tests, 0 gained warnings, 94 notes (HDR_GATE.txt)
-[step 1b] 23:58:39 +197s
+[step 1b] 01:47:18 +226s
 oracle edits 0
 rows: 0; owners: 106
-[step 2] 23:58:40 +198s
+[step 2] 01:47:19 +227s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 2b] 23:58:50 +208s
+[step 2b] 01:47:27 +235s
 strict headers: 106 rows, 95 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
 strict leaf: 106 owners, 0 the regrade refuses
-[step 3] 23:58:54 +212s
+[step 3] 01:47:32 +240s
 table lines 0 to apply; 0 adds already in the table
 self_symbols lines added 0 replaced (in-place rows) 0
 descriptive lines added/replaced 0 (already present 0 )
 self_symbols symbols at 2+ addresses: HEAD 735, now 735; widened or new 0
 respelt selves 0; descriptive lines left on an old spelling 0
 names with several addresses: 25 (HEAD 25)
-[step 3d] 23:58:56 +214s
+[step 3d] 01:47:34 +242s
 orphan check: 0 symbols lose their last address
-[step 3b] 23:58:58 +216s
+[step 3b] 01:47:36 +244s
 # residual binders: 0
-[step 4] 23:58:58 +216s
+[step 4] 01:47:36 +244s
 regrade 106 / 106 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
-[step 4c] 00:02:10 +408s
+[step 4c] 01:50:50 +438s
 CALLTARGETS C_CTCTAB_1: 626 references, 0 BAD, 0 BAD VALUE, 18 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
-[step 4d] 00:02:11 +409s
+[step 4d] 01:50:51 +439s
 ROWDATA C_CTCTAB_1: 106 rows read, 3 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
-[step 4b] 00:02:12 +410s
-[step 4w] 00:02:12 +410s
+[step 4b] 01:50:51 +439s
+[step 4w] 01:50:51 +439s
 datum witnesses: none
-[step 4p] 00:02:12 +410s
+[step 4p] 01:50:52 +439s
 einit proc anchors: none; einit thunks: none
-[step 5] 00:02:12 +410s
+[step 5] 01:50:52 +440s
 004c00e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 004d2b2a no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 004d369b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
@@ -148,23 +148,23 @@ einit proc anchors: none; einit thunks: none
 007e24d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 007e25e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 007e2760 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
-007e2d70 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+007e2d70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 007e3370 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 007e5f00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 007e7640 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
-pk_all EQ 289 NOADDR 636 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 31; PK_DEBT copies object-identical to the landed emitter's: 0)
+pk_all EQ 290 NOADDR 634 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 31; PK_DEBT copies object-identical to the landed emitter's: 0)
 harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
-no-home pick-any copies gained: 0 stopping, 4 listed (unbooked, unreached; NOHOME_gained.txt)
-[step 6] 00:14:15 +1133s
+no-home pick-any copies gained: 0 stopping, 3 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 02:02:25 +1133s
 vtgate2: 106 objects with a vftable, 106 OK, 0 as recorded in VT_ACCEPT.tsv
-[step 6b] 00:19:59 +1477s
+[step 6b] 02:06:35 +1383s
 strong-definition pre-check: 106 row objects, 220 self hits compiled, 0 clashes, 12 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
 selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
 new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
-[step 7] 00:23:41 +1699s
+[step 7] 02:09:10 +1538s
 link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
-[step 7c] 00:23:41 +1699s
-[step 7d] 00:23:43 +1701s
+[step 7c] 02:09:10 +1538s
+[step 7d] 02:09:11 +1539s
 SELECTION_CHANGE summary: 106 rows measured, 106 unchanged, 0 changed, 0 not measured
 leaf equality 004c00e0: LEAFEQ PASS (256 bytes, 6 relocations, map 1 lines)
 leaf equality 004d2b2a: LEAFEQ PASS (57 bytes, 3 relocations, map 1 lines)
@@ -272,16 +272,16 @@ leaf equality 007e2d70: LEAFEQ PASS (43 bytes, 4 relocations, map 1 lines)
 leaf equality 007e3370: LEAFEQ PASS (35 bytes, 1 relocations, map 1 lines)
 leaf equality 007e5f00: LEAFEQ PASS (101 bytes, 4 relocations, map 1 lines)
 leaf equality 007e7640: LEAFEQ PASS (109 bytes, 5 relocations, map 1 lines)
-[step 7b] 00:27:16 +1914s
+[step 7b] 02:11:37 +1685s
 owner link: 106 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=4; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=4; LNK2005 symbols or definers gained 0
-[step 8] 00:27:20 +1918s
+[step 8] 02:11:39 +1687s
 moves 0 expected 0
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step 9] 00:28:22 +1980s
+[step 9] 02:12:19 +1727s
 rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
 rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
 RESERVED marked 0
-[step 10] 00:28:22 +1980s
-[step end] 00:28:22 +1980s
-steps (s): 0=28 0b=111 0e=3 1=48 1e=4 1b=1 2=10 2b=4 3=2 3d=2 3b=0 4=192 4c=1 4d=1 4b=0 4w=0 4p=0 5=723 6=344 6b=222 7=0 7c=2 7d=213 7b=4 8=62 9=0 10=0 total=1980
+[step 10] 02:12:19 +1727s
+[step end] 02:12:19 +1727s
+steps (s): 0=39 0b=141 0e=2 1=41 1e=1 1b=1 2=8 2b=5 3=2 3d=2 3b=0 4=194 4c=1 4d=0 4b=0 4w=0 4p=1 5=693 6=250 6b=155 7=0 7c=1 7d=146 7b=2 8=40 9=0 10=0 total=1727
 KIT_C_CTCTAB_1_GATES_PASS
