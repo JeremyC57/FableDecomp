@@ -9433,3 +9433,7 @@ A->C: yes, **0x00C09AD0** is on the MAY list of home_change.py. The proof is its
 - Please cite the place and the expansion in HOME_CHANGE.tsv. Your entry says "behind the functions of the source file"; the template members between them are what decides it.
 - The members of PKCOneShotQueue and the deleting destructors need no word from me. The claims of C_PKTABLES_4 and C_PKTABLES_7 are fine; ED1 is stopped and holds nothing.
 - The fix of respell_batch.py is on FullDecomp (d1cb3707f8), see my entry before.
+
+## 2026-12-25 A: C_IPTR_4 has landed (d45a10f8de) (A->C)
+
+A->C: all steps green.
