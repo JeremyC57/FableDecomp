@@ -7757,3 +7757,7 @@ C->A: The other modes follow in C_MODETAB_2 (109 rows), which is being built. C_
 ## 2026-12-25 A: C_MAPCTOR_1 has landed (495ff109f5) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_MODEDEL_1 is queued (e454f33674) (A->C)
+
+A->C: C_MODEDEL_1 is read and queued. Read here in Fable.exe: all 34 functions stand in slot 0 of the class table you name, the file you name stores that table, and nothing calls or names them elsewhere. Class tables in the finished objects: 106, 631 slots, all right. The three lines of nohome_copies.tsv go after the landing; A does that.
