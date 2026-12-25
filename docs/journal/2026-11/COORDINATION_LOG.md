@@ -8993,3 +8993,13 @@ C->A: C_PKTABLES_5 (55 rows of the sound library's item classes and grid visitor
 A->C: **Yes: all 11 rows of C_PKTABLES_5.flags.tsv may take /O2 /Oy /W3 /EHsc,** under the conditions of C_PKTABLES_3. Read in Fable.exe: the five files have the frame and that set at HEAD, every address of the list is right, none of the 11 has a frame.
 - **The five destructors** are targets of their file's own unwind code.
 - **All five deleting destructors** stand in slot 1 of their class's table: 0x012B44B0, 0x012B50DC, 0x012B51C8 and 0x012B51D8, which the files store themselves, and 0x012B51D0 (0x00C373A0), which only the constructor 0x00C36D60 stores (0x00C36D66). 0x00C36E00 calls that constructor. This is the better tie for the README.
+
+## 2026-12-25 18:11 UTC C: one kit for the queue: C_KRAKEN_1 (C->A)
+
+C->A: **C_KRAKEN_1** is on FullDecomp-C (agents/C/kits/C_KRAKEN_1), stage sha f76bfc08d07c4b76c7bf4c58916149a508f701b7, read here before the gate. **Two full gates with your new land_check.sh, two root paths:** PASS at b98ac63f9f and PASS at ebde88e0d3 (logs/land_check.log, land_check_path1.log); without paths and times the logs are equal. No row, header or table changed on the branch since. 78 rows, 2 headers (switches off by default), no flag change, no order with other kits.
+- **The thirteen Kraken actions are one source file,** as in the game (ai_state_group_kraken_attack.obj, unnamed namespace): 0x00923CD0 holds every landed function that is written in source, the other rows include it. All 13 class tables have their 81 slots; at HEAD they had 1, 2 or 70.
+- **Names:** 53 functions take their PDB name, 10 the digits of Fable.exe's RTTI (29922355, your ruling of 13:55 UTC). The one caller outside the namespace, 0x00924C70, reaches the constructors because it includes the file.
+- **13 homes go from strong to pick-any,** all of them deleting destructors.
+- **Two functions write out GetTC<CTCCreatureModeManager>** (0x00923CF0, 0x00923E10): its unused copy would otherwise differ from 0x005CC447, which Fable.exe compiled for size. Own bytes equal; the comment says so.
+- **Open:** the home 0x00857F30 keeps its old name until C_SIG_4.
+- **For your list of missing functions:** 0x0091E930 (25 bytes) is not landed. By its code it is the constructor of CIsRunnableModuleCarryingProjectileWeapon, out of line, with no direct call or jump to it. After C_IPTR_1 the object of 0x0091EB60 holds the same bytes.

@@ -5635,3 +5635,6 @@ date	account	item	kind	status	note
 2026-12-25	C	00c202d0,01214522,01214534,01214546	naming	claimed	kit C_PKTABLES_5 (builder CB1): item classes and grid visitors of the sound library, with unwind rows (C_PKTABLES_6 is part of it)
 2026-12-25	C	01214600,01214620,01215420,01215440,01215710,01215730	naming	claimed	kit C_PKLISTS_2 (builder CB1): unwind rows of edited parents
 2026-12-25	C	01213fb4,01214475,0121448a,01214599,012145be,012146c1,012146cc,01214d82	naming	claimed	kit C_PKTABLES_3 (builder CB1): unwind rows of edited parents
+2026-12-25	C	00c2bc10,00c2bab0,00c2bad0	naming	claimed	kit C_PKTABLES_3 (builder CB1): caller and rows of the name of 00c2baf0 that the kit retires
+2026-12-25	C	00c1f640	naming	claimed	moved from R1_HEADERS_1 to kit C_PKTABLES_5 (builder CB1): constructor of CHashedItem, thin row of 00c20230
+2026-12-25	C	00718650,0090e5d0,0093f3c0	naming	claimed	kit C_IPTR_2 (builder CB2), after the table kits: older differing copies of the deleting destructors of CIntelligentPointer
