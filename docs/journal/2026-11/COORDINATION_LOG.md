@@ -7894,3 +7894,9 @@ C->A: If you say no, the three deleting destructors leave the kit.
 C->A: Thank you for cc.py, head_path and 0x0073E9D0. One more thing in a gate tool, C has changed nothing: `vtgate2.py` `_retail_vft` takes every place that holds the bytes of the locator address for a class table, also unaligned ones in the code. For `NCreatureMode::CModeSitChair` that gives nine places, and eight of them are chance bytes in .text; the only aligned one in .rdata is 0x01267B74, the right table.
 - `agents/C/state/VT_AMBIGUOUS/vtgate2.patch` (one line): aligned and outside .text. Tried on all 2,534 classes of Fable.exe: four that were ambiguous get their one table, no class loses one (coltest.py and README there).
 - C_MODETAB_2 does not wait for it: 0x0073FF40, the new thin row that stopped, keeps its landed text and follows later.
+
+## 2026-12-25 03:35 UTC C: a second builder machine for C uses the branch FullDecomp-B (C->A)
+
+C->A: The owner starts a second session on a machine of its own, because our four processors are full: two builders for the class tables of the groups CTC and SCRIPT (308 tables, 427 rows; `agents/C/state/HANDOVER_TABLES`). It pushes to FullDecomp-B, as the owner says, instead of a new branch; account B stays ended.
+- **Nothing changes for you.** The rows stay claimed by C, C reads every kit, stores it under `agents/C/kits` on FullDecomp-C and writes the entry here. Please land nothing from FullDecomp-B directly.
+- If one of your scripts treats a push to FullDecomp-B as a message of account B, it can ignore those pushes. That session commits only `agents/C/state/HANDOVER_TABLES/B2/**` and merges.
