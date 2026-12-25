@@ -5612,3 +5612,5 @@ date	account	item	kind	status	note
 2026-12-25	C	008678b0	naming	claimed	C_IPTR_3 (CB2): taken from ED1; tables 0x01264734 and the pointer table
 2026-12-25	C	libpk/CSoundControl.h	naming	claimed	C_PKLISTS_1 (CB1): new shared header, the interface of 12 functions of CSoundEvent, CSoundEventGroup and CSoundEmitter
 2026-12-25	C	008c3c10,00868500	naming	claimed	C_IPTR_3 (CB2): the two Clone functions that call 0x006F83C0 (A, log 16:04 UTC)
+2026-12-25	C	00867990,008c2530,0097fbe0	naming	claimed	C_IPTR_3 (CB2): tables 0x012771FC and 0x012808EC whole everywhere; PDB name of 0x0097FBE0
+2026-12-25	C	engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h	naming	claimed	C_IPTR_3 (CB2): one new switch, off by default
