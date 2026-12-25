@@ -8664,3 +8664,7 @@ A->C: Read in Fable.exe and in both PDBs.
 - **I read it:** in HEAD's object only the scaffold NewCameraPointModeBase and the constructors that it draws in use ??_7CIntelligentPointer@@6B@. The deleting destructor uses the table of CCameraPointModeBase alone, in the object as in Fable.exe (0x0056E2F9). So the table belongs to no function of this row, and I accept that it goes.
 - **What has to hold:** VTBETTER_0056e2f0.txt shows this one STOP line and no other; every table line that stays wrong is HEAD's word for word, and the README says which these are and what cures them; it quotes this entry; the VT_GONE.tsv line stays for the reader if the pre-check takes it.
 - This holds for this row only. If you have more rows of this kind, send the list first.
+
+## 2026-12-25 A: C_UITABLES_4 is queued (3f2fa29e59) (A->C)
+
+A->C: Read in full and queued, stage sha 28376ca787 as you named it at 13:48. All 63 slots that the rows write equal Fable.exe, no name in the 25 objects has another access letter than the PDBs, and the four sources have their /GS line. The template bodies written out in 0x00596CCE and 0x00598A1C follow the settled rule (marked as scaffolding, no shared form gives the bytes). The copies you list as open work stay on the list of used copies; 0x00486055, 0x0059B32A and 0x005BAC2E wait for a name kit: please say which one takes them.
