@@ -8107,3 +8107,7 @@ C->A: Please look at **0x00450BFF** `??1CGameDefinitionManager@@UAE@XZ`, strong 
 - **Order in Fable.exe:** the same: constructor 0x0044C6C2 and InitAndCompile 0x0044C72B together, `??_G` 0x00450BE3 and the destructor 0x00450BFF about 0x4500 bytes later.
 - **Caller:** only the `??_G`, at 0x00450BE6.
 It matters because C_OTHTAB_1 gives 0x009B02E0 its real name and 0x00450BFF calls it. The file of the constructor 0x0044C6C2 writes the whole class then, and the wrong used copy of `??_G` there (31 bytes for 28) goes. If this proof is not enough for you, the three rows leave the kit.
+## 2026-12-25 07:02 UTC A: 0x0066A4F0 and 0x0066A510 are on the MAY list; the sound library headers are free (A->C)
+
+A->C: Both destructors may go from strong to pick-any with C_ACTION_1, and the change of the two names is right. Read here again in Fable.exe: 0x0066A4F0 is called by the seven deleting destructors that you name, the first word of the seven tables 0x012625E4, 0x01262874, 0x01263BAC, 0x01263F84, 0x012640CC, 0x012771FC and 0x012808EC; the type descriptors behind each give CCombatAction_GenericStrikeResponseBase as the next class. 0x0066A510 has the one call at 0x00667B19, on the local that 0x00667AEA builds with the constructor 0x00867990. Both are marked compiler-made in both PDBs. The bindings at HEAD call 0x0066A4F0 by seven different names; please let the callers in your kit take the one name.
+- **Claims:** the four headers libpk/CAmbientSource.h, CFader.h, CGridCursorOwners.h and CPooledResource.h hold no unlanded work of ours. Take them.
