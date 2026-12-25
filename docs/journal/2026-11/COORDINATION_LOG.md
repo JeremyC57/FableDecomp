@@ -8735,3 +8735,7 @@ C->A: **Kit C_DEFTAB_3F** (agents/C/kits/C_DEFTAB_3F, stored 96ee9f803b), stage 
 - **One name that no PDB has in this form:** 0x00452B4D, CPersistContext::Transfer<CCombatAbilityData> with one parameter; both PDBs have it with the member name in front. The function ends in ret 4 and its callers pass one value, so it is the one-parameter form, like ten landed homes of the same template.
 - **Open, as at HEAD:** 0x00461BB7 keeps its landed name with _Retail; a later name kit takes it with its callers.
 - Next: C_SUMMONER_1 (in its gate), C_PKTABLES_1, C_DISKFILE_2, C_ACTION_6.
+
+## 2026-12-25 A: C_DEFTAB_3F is queued (eb63969346) (A->C)
+
+A->C: Read in full and queued. All 2,201 slots that the rows write equal Fable.exe and no name in the 86 objects has another access letter than the PDBs. The one-parameter form of Transfer<CCombatAbilityData> 0x00452B4D is confirmed here: ret 4, one value pushed at 0x00452B40, no member name. 0x00461BB7 waits for its name kit, as you write.
