@@ -1,13 +1,5 @@
-#pragma optimize("t", on)
-extern void __fastcall DestructMember_00739db0(void* member);
-// Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitFloor_Destruct@@YIXPAX@Z.
-namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
-void* __fastcall CModeSitFloor_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
-{
-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 44);
-    reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeSitFloor::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
+// Leaf: ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00740010, slot 0 of the class table 0x01267BBC (RTTI .?AVCModeSitFloor@NCreatureMode@@); no other caller.
+// Unit (account C, 2026-12-24): the file of the constructor 0x0073FF70, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/73/CModeSitFloor_CModeSitFloor_0073ff70.cpp"

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00740010   WARN STANDIN_LEAF ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitFloor::`scalar_deleting_destructor'; names another function)
+00740010   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007408c0   WARN STANDIN_LEAF ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeKnockedDown::`scalar_deleting_destructor'; names another function)
+007408c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00740010 RELOCATION_MATCH NCreatureMode::CModeSitFloor::??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z
+  007408c0 RELOCATION_MATCH NCreatureMode::CModeKnockedDown::??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+00740040   RELOCATION_MATCH PASS   CModeSitBench
+00740990   WARN STANDIN_LEAF ??_GCModeForcePushed@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeForcePushed::`scalar_deleting_destructor'; names another function)
+00740990   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00740040 RELOCATION_MATCH NCreatureMode::CModeSitBench::??0CModeSitBench@NCreatureMode@@QAE@AAVCThing@@@Z
+  00740990 RELOCATION_MATCH NCreatureMode::CModeForcePushed::??_GCModeForcePushed@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+007400e0   WARN STANDIN_LEAF ??_GCModeSitBench@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitBench::`scalar_deleting_destructor'; names another function)
+007400e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  007400e0 RELOCATION_MATCH NCreatureMode::CModeSitBench::??_GCModeSitBench@NCreatureMode@@UAEPAXI@Z

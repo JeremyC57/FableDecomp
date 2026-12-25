@@ -1,14 +1,5 @@
-#pragma optimize("t", on)
-class CModeStandBase {
-public:
-    virtual ~CModeStandBase();   // 0x0073D860
-};
-extern void __fastcall DestructMember_00739db0(void* member);
-void* __fastcall CModeVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
-{
-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeVulnerable::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
+// Leaf: ??_GCModeVulnerable@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0073FA30, slot 0 of the class table 0x012679D4 (RTTI .?AVCModeVulnerable@NCreatureMode@@); no other caller.
+// Unit (account C, 2026-12-24): the file of the constructor 0x0073F990, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/73/CModeVulnerable_CModeVulnerable_0073f990.cpp"

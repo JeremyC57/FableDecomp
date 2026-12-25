@@ -10,6 +10,7 @@
 //   engine/NCreatureMode_CModeSitFloor.h (the PASS27 class; Ego_r.pdb / FableWin.pdb / Ego_d.pdb ??0CModeSitBench@NCreatureMode@@QAE@AAVCThing@@@Z,
 //   the spelling 0x00742790 and 0x00938380 bind) with the filter's inline constructor (engine/CAnimFilterOfGroup.h INLINE_CTOR, as
 //   the sibling mode ctor 0x00743600). The vtable is now ??_7CModeSitBench@NCreatureMode@@6B@ with every slot in PDB spelling.
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS

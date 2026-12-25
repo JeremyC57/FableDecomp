@@ -1,0 +1,39 @@
+orphan check: 35 symbols to census (--symbols)
+orphan check: 215 landed candidate objects
+orphan check: preprocessor cache 220 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 215 hits (5 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CModeSitBench@NCreatureMode@@QAE@AAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCModeArmsOffTable@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeAssassinRush@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeBattleCharge@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeBully@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeCaged@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeCarryingGenericBox@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCModeCreeping@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeCurious@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeDrained@NCreatureMode@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCModeDrinkingFromTankard@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeFillJug@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeForcePushed@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeGuildmasterConcentrate@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeHandsBound@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeHeckling@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeHeroImitation@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeHitByEpicSpell@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeHoldJug@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeJackOfBladesDeath@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeJackOfBladesVulnerable@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCModeOutraged@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeSad@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeScared@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeScripted@NCreatureMode@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCModeServeCustomer@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeSitBench@NCreatureMode@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCModeStandBored@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeStandHappy@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeUnderground@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeVulnerable@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeWading@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

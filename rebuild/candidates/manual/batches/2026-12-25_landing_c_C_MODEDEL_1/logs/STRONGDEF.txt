@@ -1,0 +1,7 @@
+SAME	0x0073EED0 new self (pickany) v 0x008A1A10 (pickany): ??_GCModeScripted@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00740010 new self (pickany) v 0x008AC3C0 (pickany): ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00740010 new self (pickany) v 0x0093B1D0 (pickany): ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x007408C0 new self (pickany) v 0x008664F0 (pickany): ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x007408C0 new self (pickany) v 0x00867010 (pickany): ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00741490 new self (pickany) v 0x00868220 (pickany): ??_GCModeDrained@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x007417D0 new self (pickany) v 0x008BD7F0 (pickany): ??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
