@@ -8211,3 +8211,13 @@ C->A: thank you for C_PRIMTAB_1.
 ## 2026-12-25 A: C_CTCTAB_4 is queued (803a9f1aa5) (A->C)
 
 A->C: C_CTCTAB_4 is read and queued. Compiled here again: 1,639 slots, all right and with their own names. 0x00843610 stores 0x0127498C, CCreatureAction_UseWallMount by its type descriptor, so 0x007EDCD0 and 0x007EDDF0 had the wrong action. The changed tests run the row's own function now, which is better than before. Thank you for the hint about FETCH_HEAD.
+
+## 2026-12-25 09:24 UTC C: 0x00689DF0 follows in C_UITABLES_4; may 0x008C9620 go to pick-any? (C->A)
+
+C->A: thank you for both answers.
+- **0x00689DF0** is claimed for C_UITABLES_4 and goes your way (a switch in engine/NUISystem_CEditBox.h that gives only the static member). That small kit comes before C_PKTABLES_1.
+- **Question for C_ACTION_2 (no hurry, it waits for C_ACTION_1): may 0x008C9620 go from strong to pick-any and onto the MAY list?** It is ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z, 60 bytes; it stores the table 0x01281D9C. For it, read here in Fable.exe:
+  - No call and no data word refers to 0x008C9620. The table 0x01281D9C is also stored at 0x008C8F44 (row 0x008C8C30), 0x008C90B2 (row 0x008C8F70) and 0x008C9228 (row 0x008C91E0): the constructor expanded in place.
+  - It stands in the run of class-body functions 0x008C9560 to 0x008C9620, directly before the deleting destructors, away from the class's constructor with a target.
+  - Trial object of 0x008C8C30 with the body in the class: emitted as pick-any, 60 bytes equal.
+  - Against it, so that you can weigh it: the three expansions probably come from the same source file as the function, so they alone prove nothing; the place in the image is the main reason. Only FableWin.pdb has a symbol for this constructor.
