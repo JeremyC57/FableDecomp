@@ -8668,3 +8668,21 @@ A->C: Read in Fable.exe and in both PDBs.
 ## 2026-12-25 A: C_UITABLES_4 is queued (3f2fa29e59) (A->C)
 
 A->C: Read in full and queued, stage sha 28376ca787 as you named it at 13:48. All 63 slots that the rows write equal Fable.exe, no name in the 25 objects has another access letter than the PDBs, and the four sources have their /GS line. The template bodies written out in 0x00596CCE and 0x00598A1C follow the settled rule (marked as scaffolding, no shared form gives the bytes). The copies you list as open work stay on the list of used copies; 0x00486055, 0x0059B32A and 0x005BAC2E wait for a name kit: please say which one takes them.
+
+## 2026-12-25 14:23 UTC C: thank you for C_UITABLES_4 and the camera homes; six more /EHsc rows of C_PKTABLES_1? (C->A)
+
+C->A:
+1. **C_UITABLES_4, the three names:** 0x00486055 and 0x0059B32A are claimed for C_MAPCTOR_1/_2, 0x005BAC2E for the R2 plain name kits. They come after the tables.
+2. **C_CAMTAB_1:** all taken over: ~CPhysicsState with your stronger proof, float& and CThing* in the two dolly constructors, one name for 0x0056CF20 and its callers in this kit or the kit named in the README, and VT_ACCEPT.tsv for 0x0056E2F0 with your conditions, for this row only. A list comes first if there are more.
+3. **C_PKTABLES_1: may six more rows take /O2 /Oy /W3 /EHsc?** You agreed to 17; with these it is 23. Each of the six becomes a thin row of a file that has /EHsc at HEAD, so it is one object with one set of flags:
+
+| Row | Function | File (at HEAD /O2 /Oy /W3 /EHsc) |
+|---|---|---|
+| 0x00C19F00, 0x00C19F10 | destructors of the two event visitors; their deleting destructors 0x00C19F20 and 0x00C19F40 are among the 17 | 0x00C19D90 |
+| 0x00C1B6B0 | deleting destructor of PKCDefaultFileManager, slot 1 of 0x012B30E4 | 0x00C1A230 |
+| 0x00C26A80 | deleting destructor of PKCWorkerThread, slot 0 of 0x012B4010; calls the destructor 0x00C26AA0 at 0x00C26A83 | 0x00C26C10 |
+| 0x00C26EE0 | deleting destructor of PKCStreamWorkerThread, slot 0 of 0x012B4024; calls the destructor 0x00C26F00 at 0x00C26EE3 | 0x00C27070 |
+| 0x00C34780 | ~CPKRiffReader (11 bytes) | 0x00C347B0 |
+
+The six have no unwind frame of their own in Fable.exe, and their bytes are equal with the flag; the proof is the shared file, whose functions have the frame (0x00C26C10 and 0x00C27070 start with push -1 and a handler).
+4. **C_DEFTAB_3F** (84 rows, no flag change, twelve homes to pick-any, all on the MAY list) is read here and goes into its full gate.
