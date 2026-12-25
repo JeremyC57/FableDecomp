@@ -5552,3 +5552,5 @@ date	account	item	kind	status	note
 2026-12-25	C	00689df0	naming	claimed	kit C_UITABLES_4 (builder CB1): last reader of 0x013B8AB0 under its old name (A 2026-12-25 09:16 UTC)
 2026-12-25	C	009621f0	naming	released	left out of kit C_ACTION_10: on the shared header it differs from Fable.exe in all four trial forms; stays as at HEAD
 2026-12-25	C	007744a0,007b7bc0	naming	claimed	taken from ED1/ED2 (A 2026-12-24 20:13 UTC, points 3 and 4) for kit C_CTCTAB_2 (second machine): class tables of CTCShop and CTCOverheadDisplay
+2026-12-25	C	00a3f990,00a3f9a0,00a3f960,00a3f970,00a3f9c0,00a3f9e0,engine/CBBBSoundAllocator.h	naming	claimed	kit C_PKTABLES_1 (builder CB1): class tables of CBBBSoundAllocator, CBBBSoundPhysicalAllocator and LHA::CAllocator; one new header
+2026-12-25	C	00a3ede0,00a3ef00,00a41a50	naming	claimed	kit C_SOUNDMGR_1 (builder CB1): class tables of CSoundManagerLH and CLHFileManager
