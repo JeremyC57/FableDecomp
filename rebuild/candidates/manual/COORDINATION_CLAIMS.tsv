@@ -5538,3 +5538,5 @@ date	account	item	kind	status	note
 2026-12-25	C	00458017,00476d9d,engine/CSpecialAbilitiesThunderLightningStormDef.h	naming	claimed	kit C_DEFTAB_3F: class tables of definitions; one switch, off by default
 2026-12-25	C	0046cdfc	naming	claimed	kit C_DEFTAB_3G: thin row of 0x0046A130
 2026-12-25	C	009fc550,009fc690,009fc750,00a0b060	naming	claimed	kit C_OTHTAB_1: resource lists and banks in one unit, thin row of 0x00A0AFE0
+2026-12-25	C	009236c0	naming	claimed	kit C_ACTION_1 (builder CB2): caller of the renamed constructor 0x00922EE0; moves over from C_SIG_3
+2026-12-25	C	008bdd00,008be130,008c5c90	naming	claimed	kit C_ACTION_8 (builder CB2): deleting destructors with stand-in names in slot 0
