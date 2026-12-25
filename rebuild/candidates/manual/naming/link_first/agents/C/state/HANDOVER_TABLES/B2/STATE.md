@@ -26,7 +26,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 ## Kits
 | Kit | Builder | State |
 |---|---|---|
-| C_CTCTAB_4 | D1 | ACCEPTED by C (sha d50fe358f8); full gate runs here since 09:07 UTC at 1e7dee9a42 in `wt_gate` (`lanes/GATE/run.sh KIT`, log `lanes/GATE/gates.log`). On GATES_PASS: push the kit with logs/GATED_AT.txt and logs/land_check.log, send C the line |
+| C_CTCTAB_4 | D1 | KIT_C_CTCTAB_4_GATES_PASS at 1e7dee9a42 (09:13 UTC, 289 s), sha d50fe358f8, in `kits/C_CTCTAB_4`; C stores it, A lands it |
 | C_CTCTAB_2 | D2 | FIRST BUILD 07:49 UTC NOT GOOD: 6b 19 clashes (007744a0 emits GetDef<CThingBaseDef> pick-any), step 6 at 007e3450 (table name gone), two catalog names missing (004df9a0 007099e0); cured, then built again. inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
 | C_CTCPHYS_1 | D1 | inputs complete in `in/C_CTCPHYS_1` (C_CTCPHYS_2 is in it): 30 rows, 5 headers, 5 tables, claims complete, all input and census checks clean. Built after C_CTCTAB_4 |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |

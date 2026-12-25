@@ -1,6 +1,6 @@
 # C_CTCTAB_4: class tables of more action-use components, CTCHeroMorph, CTCTalk, CTCBulletTime, CTCSoundAtmosphere, the experience orb and the fading static mesh
 
-Account C kit (inputs by builder CB3, finished on C's second machine), from A's list of wrong class tables (`agents/A/table_sweep_2026-12-24`, component classes). 61 rows, 19 headers (11 of `engine/` changed, 8 new). No compiler flag changes. The sources come from the table tool of account C and, where the tool had no answer, from the hand. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 708b09973c, gated at GATEDSHA.
+Account C kit (inputs by builder CB3, finished on C's second machine), from A's list of wrong class tables (`agents/A/table_sweep_2026-12-24`, component classes). 61 rows, 19 headers (11 of `engine/` changed, 8 new). No compiler flag changes. The sources come from the table tool of account C and, where the tool had no answer, from the hand. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 708b09973c, gated at 1e7dee9a42.
 
 **On top: rows that are not the plain pattern**
 
