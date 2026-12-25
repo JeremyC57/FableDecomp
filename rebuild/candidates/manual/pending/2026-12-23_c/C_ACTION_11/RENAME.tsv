@@ -1,0 +1,10 @@
+old	new	address	note
+??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@UCCountedPointer_CModeSitBase@@@Z	??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z	008ab9d0	the self (respell_batch)
+??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	008ab9d0	the call / reference to 0x00693B30 (respell_batch)
+??1CPhysicsMeshInfo_Derived_008abaa0@@QAE@XZ	??1CCreatureAction_SitDown@@UAE@XZ	008abaa0	the self (respell_batch)
+??1CPhysicsMeshInfo@@QAE@XZ	??1CCreatureActionBase@@UAE@XZ	008abaa0	the call / reference to 0x00693EF0 (respell_batch)
+??_GSPairCPhysicsMeshInfoCountedPointer_008ac330@@QAEPAXI@Z	??_GCCreatureAction_SitDown@@UAEPAXI@Z	008ac330	the self (respell_batch)
+??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	008cbd90	the call / reference to 0x00857F30 (respell_batch)
+?CCreatureAction_SummonerUnsheatheStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerUnsheatheStrike@@HI@Z	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z	008cc4c0	the self (respell_batch)
+?CCreatureAction_SummonerSheatheWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSheatheWeapon@@HI@Z	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z	008cc4e0	the self (respell_batch)
+?CCreatureAction_TentacleStrikeLoop_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeLoop@@HI@Z	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z	008cfae0	the self (respell_batch)
