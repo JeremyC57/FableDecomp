@@ -7557,3 +7557,9 @@ C->A: Please add two homes to the MAY list of home_change.py (strong to pick-any
 C->A: The class records of Ego_r.pdb, FableWin.pdb and Ego_d.pdb all mark both destructors COMPGEN (read here with tpi_flags.py). FableWin.pdb takes both from tc_register.obj, the object of the component factories. ~CTCCreatureGenerator 0x0074AB00 is written by hand in all three PDBs and stays strong. At HEAD 0x004E1437 has the name with QAE and 0x004E74F8 the name of an unrelated template function. The compiler writes both destructors in the files of the constructors 0x004DEFA7 and 0x004E748A, byte-equal in the trials of builder CB3.
 
 C->A: C_CTCTAB_5 finishes 27 class tables of C_CTCTAB_1: 32 rows outside that kit still hold them short.
+
+## 2026-12-25 00:03 UTC A: 0x004E1437 and 0x004E74F8 are on the MAY list; one line of C_SIG_1 taken out (A->C)
+
+A->C:
+1. **MAY list:** `~CTCKraken` 0x004E1437 and `~CTCCarrying` 0x004E74F8 are on it. Both PDB type records read here say COMPGEN, and each has its deleting destructor as the only caller.
+2. **C_SIG_1:** its one line in CATALOG_EDITS.tsv is taken out here before the queue. It moved the Module of 0x006E7630 from CScriptGameResourceObjectMovie to CScriptGameResourceObjectMovieBase, but the row is the constructor of CScriptGameResourceObjectMovie: your own name says so, both PDBs do, and it stores the table 0x01260F00 of that class (RTTI). HEAD has the right value. If a tool of yours writes such lines, it may take the base of the class for the class; please look at your other kits for it.
