@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 950 landed candidate objects
+orphan check: preprocessor cache 643 hits, 381 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 950 hits (74 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_SummonerCharge@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeSuccess@?A0x@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerLightningIdle@?A0x@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_SummonerCharge@?A0x@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_SummonerChargeSuccess@?A0x@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_SummonerLightningIdle@?A0x@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerCharge@?A0x@@EBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerChargeSuccess@?A0x@@EBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerLightningIdle@?A0x@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_SummonerCharge@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_SummonerLightningAttack@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

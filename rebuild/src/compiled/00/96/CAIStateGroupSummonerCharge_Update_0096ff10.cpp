@@ -1,140 +1,59 @@
-// CAIStateGroup_SummonerCharge::Update() -- with a live target: mark its stealth as in danger, start the charge-into action, schedule the next charge frame from the def's delay, then idle while the charge action runs until the target is in reach (or the action ends), then stop any running action and play the charge-strike (live target) or charge-out-of action; always terminates
+// CAIStateGroup_SummonerCharge::Update() -- with a live target: mark its stealth as in danger, start the charge action, schedule the next charge frame from the def's delay, then idle while the charge action runs until the target is in reach (or the action ends), then stop any running action and play the charge-success action, with the target when it lives; always terminates
 // Leaf: ?Update@CAIStateGroup_SummonerCharge@@UAEXXZ
+// Actions: the classes of the file's anonymous namespace (?A0x0ef6cb01 in Ego_r, FableWin and Ego_d.pdb); their functions are the unit included below.
 // Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
 //   of line (_NOINLINE), where the row had a non-template declaration on a local pointer struct.
 //   CThing, its component lookup and CTCPhysicsBase come from the shared headers.
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096FF10, 628 bytes, virtual, plain `ret`, esp frame 0x124.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, IS_THING_ALIVE @ 0x004CC340 (__fastcall), CVectorMap::LowerBound
-//          @ 0x0040F020 (inlined GetInterface 0x36 = CTCStealth), CTCStealth::SetAsInDanger @ 0x00747B80, CCombatActionBase
-//          ctor @ 0x00857F30 / dtor @ 0x0062E900 (CCreatureAction_SummonerChargeInto, vtable 0x012971EC), CThingCreatureBase::
+//          @ 0x0040F020 (inlined GetTC, key 0x36 = CTCStealth), CTCStealth::SetAsInDanger @ 0x00747B80, CCombatActionBase
+//          ctor @ 0x00857F30 / dtor @ 0x0062E900 (CCreatureAction_SummonerCharge, vtable 0x012971EC), CThingCreatureBase::
 //          SetCurrentAction @ 0x006644F0 / IsPerformingAnyAction @ 0x006622A0 / FinishCurrentAction @ 0x00662650,
-//          CAIStateGroupBase::GetPWorld @ 0x008FCFC0 / Terminate @ 0x008FCF40 / AIAction_DoNothing @ 0x0097E200 /
-//          AIAction_CombatPerformActionAndWait @ 0x0097DA40, CWorld::GetWorldFrame @ 0x0049D870, CCurrentAction::GetActionCode
-//          @ 0x00692620, CThing::GetPos @ 0x004C73D0, CCreatureAction_SummonerChargeOutOf ctors @ 0x00970420 /
+//          CAIStateGroupBase::GetWorld @ 0x008FCFC0 / Terminate @ 0x008FCF40 / AIAction_DoNothing @ 0x0097E200 /
+//          AIAction_CombatPerformActionAndWait @ 0x0097DA40, CWorld::GetFrame @ 0x0049D870, CCreatureActionBase::GetActionID
+//          @ 0x00692620, CThing::GetPos @ 0x004C73D0, CCreatureAction_SummonerChargeSuccess ctors @ 0x00970420 /
 //          0x00970370, CMainGameComponent::GetConstantFPS() @ 0x01375550.
 // Layout: CAIStateGroupBase PBrain +0x04; CAIStateGroup_SummonerCharge PTarget +0x14, PDef +0x1c, NextFrameToCharge +0x20;
 //          CAIBrain PCreature +0x18; CThing PBody +0x60 (Radius +0x34), interface bitset +0x20, map +0x44, flags +0x91;
-//          CThingCreatureBase PCurrentAction +0x100 (Finished +0x61); CSummonerDef ChargeReach +0x44, ChargeDelay +0x48.
-// Shape: the creature is read DIRECTLY as `PBrain->PCreature` at the loop head and in the reached block (parse-time field
-//        chains take distinct scratch registers: PBrain ecx, creature eax, PBody edx), but through the inline GetCreature()
-//        accessor at the SetCurrentAction call (the inline-expanded chain leaves eax for the action temp's lea).
-#include "fable_compiler.h"
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#define FABLE_RETAIL_CTCBASE
+//          CThingCreatureBase PCurrentAction +0x100 (Finished +0x61); CSummonerDef ChargeRangeAttackInterrupt +0x44, ChargeSecondsToWaitBeforeReuse +0x48.
 #define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS
-#include "engine/CTCPhysicsBase.h"
-#include "engine/C3DVector.h"
-class C2DVector { public:
-    float x, y;
-    C2DVector(float ax, float ay) : x(ax), y(ay) {}
-    float GetLengthSquared() const { return x * x + y * y; }
-};
-class CCreatureActionBase;
-struct CCurrentAction {
-    unsigned char _pad[0x61];
-    unsigned char Finished;                     // +0x61
-    long GetActionCode();                       // 0x00692620 (manifest "DrawGetEnvironment" label is propagated)
-};
-class CThingCreatureBase : public CThing { public:
-    unsigned char _pad98[0x100 - sizeof(CThing)];
-    CCurrentAction* PCurrentAction;             // +0x100
-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-    bool IsPerformingAnyAction() const;               // 0x006622A0
-    // NF171 (2026-11-20, q11936): in-place respell of the row's existing local declaration: 0x00662650 is Ego_r.pdb 0x0053D510 + FableWin.pdb
-    //   ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ (engine/CThingCreatureBase.h FINISHACTION; the landed self row); was the made-up
-    //   StopCurrentAction.
-    void FinishCurrentAction();                 // 0x00662650
-};
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_PEEKPCURRENTACTION_GET
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SETCURRENTACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE_GETACTIONID
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
-#include "rebuild_abi.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CTCSTEALTH
+#define FABLE_RETAIL_CTCSTEALTH_STATTYPE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DVECTOR_GFGET2DDISTANCESQUARED
+#include "engine/fable_ai_action_enums.h"
+#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/C2DVector.h"
+#include "engine/CTCStealth.h"
+#include "engine/CWorld.h"
+#include "engine/CMainGameComponent.h"
 #include "engine/ThingAlive.h"
-inline bool IsTargetAlive(const CIntelligentPointer<CThing>& p)
+
+static inline bool IsTargetAlive(const CIntelligentPointer<CThing>& p)
 {
-    if (((CThing*)p.GetPItem()) != 0) {
-        if (!((CThing*)p.GetPItem())->IsDead())
+    if (p.Get() != 0) {
+        if (!p->IsDead())
             return true;
     }
     return false;
 }
-class CTCStealth { public:                             // interface 0x36
-    void SetAsInDanger(CThing* source, long status);   // 0x00747B80
-};
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _body[0xa4];
-};
-class CCombatActionBase : public CCreatureActionBase { public:
-    unsigned char _combat[0x6c];
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-    virtual ~CCombatActionBase();                       // 0x0062E900
-};
-struct CCreatureAction_SummonerChargeInto : CCombatActionBase {   // vtable 0x012971EC
-    virtual void v00();
-    CCreatureAction_SummonerChargeInto(CThingCreatureBase* owner, CThing* thing)
-        : CCombatActionBase(owner, thing, 150, CSoundPair()) { }
-};
-struct CCreatureAction_SummonerChargeOutOf : CCombatActionBase {
-    CCreatureAction_SummonerChargeOutOf(CThingCreatureBase* owner, CThing* thing);   // 0x00970420
-    CCreatureAction_SummonerChargeOutOf(CThingCreatureBase* owner);   // 0x00970370
-};
-class CWorld { public:
-    static long __fastcall GetFrame();                // 0x0049D870
-};
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-class CSummonerDef { public:
-    unsigned char _pad[0x44];
-    float ChargeReach;                          // +0x44
-    float ChargeDelay;                          // +0x48
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;              // +0x18
-};
-enum EAIActionReturn { };
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-protected:
-    CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
-public:
-    void Terminate();                           protected: // 0x008FCF40
-    EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
-    long AIAction_CombatPerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DA40
-};
-struct CAIStateGroup_SummonerCharge : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PTarget;           // +0x14
-    const CSummonerDef* PDef;                   // +0x1c CDefPointer<const CSummonerDef>
-    long NextFrameToCharge;                     // +0x20
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-    virtual void Update();
-};
 
 void CAIStateGroup_SummonerCharge::Update()
 {
@@ -143,35 +62,34 @@ void CAIStateGroup_SummonerCharge::Update()
         return;
     }
     CTCStealth* stealth;
-    if (((CThing*)PTarget.GetPItem())->GetTC(TCI_STEALTH, &stealth))
-        stealth->SetAsInDanger(GetCreature(), 3);
-    CThingCreatureBase* owner = GetCreature();
-    if (!GetCreature()->SetCurrentAction(CCreatureAction_SummonerChargeInto(owner, ((CThing*)PTarget.GetPItem())))) {
+    if (PTarget->GetTC(&stealth))
+        stealth->SetAsInDanger(GetCreature(), NStealth::DANGER_STATUS_COMBAT);
+    if (!GetCreature().SetCurrentAction(CCreatureAction_SummonerCharge(GetCreature(), *PTarget))) {
         Terminate();
         return;
     }
     CWorld* world = &GetWorld();
     long fps = CMainGameComponent::GetConstantFPS();
-    const CSummonerDef* def = PDef;
-    NextFrameToCharge = (long)((float)world->GetFrame() + (float)fps * def->ChargeDelay);
+    const CSummonerDef* def = PDef.Get();
+    NextFrameToCharge = (long)((float)world->GetFrame() + (float)fps * def->ChargeSecondsToWaitBeforeReuse);
     bool reached = false;
     bool done = false;
-    long actionCode = PBrain->PCreature->PCurrentAction->GetActionCode();
+    long actionID = GetCreature().PeekPCurrentAction()->GetActionID();
     do {
-        float reach = PBrain->PCreature->GetPhysicsTC()->Radius + PDef->ChargeReach;
-        CCurrentAction* action = PBrain->PCreature->PCurrentAction;
+        float reach = GetCreature().GetPhysicsTC()->Radius + PDef->ChargeRangeAttackInterrupt;
+        const CCreatureActionBase* action = GetCreature().PeekPCurrentAction();
         if (IsTargetAlive(PTarget)) {
-            if (action == 0 || action->Finished) {
+            if (action == 0 || action->IsFinished()) {
                 reached = true;
                 done = true;
-            } else if (action->GetActionCode() != actionCode) {
+            } else if (action->GetActionID() != actionID) {
                 done = true;
             } else {
-                CThingCreatureBase* creature = GetCreature();
-                CThing* target = ((CThing*)PTarget.GetPItem());
-                const C3DVector& from = creature->GetPos();
+                CThingAICreature& creature = GetCreature();
+                const CThing* target = PTarget.Get();
+                const C3DVector& from = creature.GetPos();
                 const C3DVector& to = target->GetPos();
-                float distanceSquared = C2DVector(to.X - from.X, to.Y - from.Y).GetLengthSquared();
+                float distanceSquared = C2DVector(to.X - from.X, to.Y - from.Y).GetSquaredMagnitude();
                 if (distanceSquared < reach * reach) {
                     reached = true;
                     done = true;
@@ -180,20 +98,18 @@ void CAIStateGroup_SummonerCharge::Update()
         } else {
             done = true;
         }
-        if (AIAction_DoNothing() == 1) {
+        if (AIAction_DoNothing() == AI_ACTION_TERMINATE_PROCESS) {
             Terminate();
             return;
         }
     } while (!done);
     if (reached) {
-        if (PBrain->PCreature->IsPerformingAnyAction())
-            PBrain->PCreature->FinishCurrentAction();
-        if (IS_THING_ALIVE(PTarget)) {
-            CThingCreatureBase* creature = GetCreature();
-            AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerChargeOutOf(creature, ((CThing*)PTarget.GetPItem())), true);
-        } else {
-            AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerChargeOutOf(GetCreature()), true);
-        }
+        if (GetCreature().IsPerformingAnyAction())
+            GetCreature().FinishCurrentAction();
+        if (IS_THING_ALIVE(PTarget))
+            AIAction_CombatPerformActionAndWait(CCreatureAction_SummonerChargeSuccess(GetCreature(), *PTarget), true);
+        else
+            AIAction_CombatPerformActionAndWait(CCreatureAction_SummonerChargeSuccess(GetCreature()), true);
     }
     Terminate();
 }

@@ -1,0 +1,7 @@
+00970530.obj ??_7CCreatureAction_SummonerCharge@?A0x8919f2f4@@6B@ retail 012971ec slots 81 OK notes 0
+  0 OK 00970490 ??_ECCreatureAction_SummonerCharge@?A0x8919f2f4@@UAEPAXI@Z ??_G bytes EQ (30)
+00970530.obj ??_7CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@6B@ retail 0129733c slots 81 OK notes 0
+  0 OK 009704b0 ??_ECCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UAEPAXI@Z ??_G bytes EQ (30)
+00970530.obj ??_7CCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@6B@ retail 0129708c slots 81 OK notes 0
+  0 OK 00970470 ??_ECCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

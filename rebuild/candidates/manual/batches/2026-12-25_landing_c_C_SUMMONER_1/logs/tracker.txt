@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	00692620	split_fixable	->	agree_pdb	1	?GetActionID@CCreatureActionBase@@QBEJXZ
+MOVE	00970240	split_unknown	->	agree_pdb	1	??0CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	009702d0	agree_descriptive	->	agree_pdb	1	??0CCreatureAction_SummonerCharge@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00970370	split_unknown	->	agree_pdb	1	??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	009703d0	agree_unverified	->	agree_pdb	1	?Initialise@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEXXZ
+MOVE	00970420	split_fixable	->	agree_pdb	1	??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00970470	agree_unverified	->	agree_pdb	1	??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z
+MOVE	00970490	agree_unverified	->	agree_pdb	1	??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z
+MOVE	009704b0	agree_unverified	->	agree_pdb	1	??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z
+MOVE	009704d0	agree_unverified	->	agree_pdb	1	?Clone@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UBEPAVCCreatureActionBase@@XZ
+MOVE	00970500	agree_unverified	->	agree_pdb	1	?Clone@CCreatureAction_SummonerCharge@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ
+MOVE	00970530	agree_unverified	->	agree_pdb	1	?Clone@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ
+MOVE	0129708c	rtti_conflict	->	agree_pdb	1	
+MOVE	012971ec	split_unknown	->	agree_pdb	1	
+MOVE	0129733c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -19,6 +19,11 @@ class CThingCreatureBase; class CThing;
 class CCreatureAction_SummonerLightningOrbInto : public CCombatActionBase {
 public:
     CCreatureAction_SummonerLightningOrbInto(CThingCreatureBase& creature, CThing& target);   // 0x008CBD90
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_DTOR_CALLED
+    // Opt-in (account C, 2026-12-25, row 0x0096FCD0 CAIStateGroup_SummonerLightningAttack::Update): that row calls the separate copy 0x00719C30 of the
+    // destructor the compiler makes (??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ); a declaration gives the call.
+    virtual ~CCreatureAction_SummonerLightningOrbInto();                 // 0x00719C30
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_FINISHACTION
     // Add-only opt-in (agent BEH41, uFA: row 0x008CABE0): Ego_r + FableWin ?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ
     // (public virtual, vftable slot 4). Declaration only; the includer defines FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION.

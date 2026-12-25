@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00970310   MATCH            PASS   IsToFaceTargetAtStart
+00970410   MATCH            PASS   IsToFaceTargetAtStart
+
+WINS: 2
+  00970310 MATCH _gapscan::?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UBE_NXZ
+  00970410 MATCH _gapscan::?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ
+addr       parity           behav  name
+009703b0   MATCH            PASS   IsKnockdownStrike
+009704b0   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerChargeSuccess@?A0x218682df@@UAEPAXI@Z (catalog ?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess::`scalar_deleting_destructor'; names another function)
+009704b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  009703b0 MATCH _gapscan::?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ
+  009704b0 RELOCATION_MATCH ?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess::??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z
+addr       parity           behav  name
+009703c0   MATCH            PASS   IsBlockable
+
+WINS: 1
+  009703c0 MATCH _gapscan::?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ
