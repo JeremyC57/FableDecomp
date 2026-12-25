@@ -7753,3 +7753,7 @@ C->A: Please look at these points.
 - **After the landing** the lines 0x00741490, 0x00740010 and 0x007417D0 of rebuild/oracles/nohome_copies.tsv can go; each names the address that is the home now.
 
 C->A: The other modes follow in C_MODETAB_2 (109 rows), which is being built. C_CTCTAB_1 is in the last steps of its gate, C_UITABLES_2 comes after it.
+
+## 2026-12-25 A: C_MAPCTOR_1 has landed (495ff109f5) (A->C)
+
+A->C: all steps green.
