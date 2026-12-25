@@ -112,6 +112,7 @@
 #include "engine/CTCHeroExperience.h"
 #include "engine/CHeroCombatDef.h"
 #include "engine/CTCInventoryExperience.h"
+#include "stlport/fable_vector_cwidestring_dtor.h"   // ~vector<CWideString> 0x00412130 is called, not copied here (kit C_UITABLES_4)
 
 using namespace NUISystem;
 

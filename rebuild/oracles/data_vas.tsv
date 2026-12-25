@@ -5276,7 +5276,7 @@ va	section	kind	evidence
 0x013B8AA0	.data	bound	?GLastInputTime@CMenuEntry@NUISystem@@1NA (witness 0053d720)
 0x013B8AA8	.data	bound	?GForceProcessing@CMenuEntry@NUISystem@@1_NA (witness 0041e6d3)
 0x013B8AAC	.data	bound	?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (witness 0041da2d)
-0x013B8AB0	.data	bound	?EditActive_013b8ab0@@3_NA (witness 00689df0)
+0x013B8AB0	.data	bound	?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA (witness 005401b0)
 0x013B8AB4	.data	bound	?PlayingMovie@CMovie@NUISystem@@2PAV12@A (witness 00547e40)
 0x013B8AB8	.data	bound	?PEngine@CMovie@NUISystem@@2PAVCIEngine@@A (witness 00547b90)
 0x013B8ABC	.data	bound	?g_pVideoSys@@3PAVCVideoSys@@A (witness 00547e40)

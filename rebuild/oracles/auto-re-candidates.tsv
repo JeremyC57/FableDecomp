@@ -14939,7 +14939,7 @@ address	name	length	bytes
 005907a6	CTCInventory::ConstructScreen	5	e98afaffff
 00594be4	CTCInventory::IsComponentSerialisable	3	b001c3
 00594be7	CTCInventory::OnChangeCategory	1	c3
-0059b5c2	NUISystem::CFrontEndManager::Update	3	c20400
+0059b5c2	NUISystem::CFrontEndManager::ProcessEvent	3	c20400
 0059b6e8	CTCInventoryTrade::GetInventoryShoppingValidity	5	e92c2a0200
 0059b6ed	CTCInventoryTrade::GetIsEnabled	7	8a815c010000c3
 0059b717	CTCInventoryTrade::GlobalUpdate	5	e91d260200

@@ -1,0 +1,11 @@
+# leaf ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ  source_a=yes  
+NEQ	NEQ	0040ec50	b,c	pickany	31	30	n	y	??_GCWideString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetLastActiveJoystickDeviceNumber@CNewFrontendGameComponent@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+NEQ	NEQ	005955ab	a	strong	36	558	y	y	?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPAVCWideString@@XZ
+NEQ	NEQ	00412130	a,b	strong	41	49	y	y	??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEAAVCWideString@@I@Z

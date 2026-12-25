@@ -1,0 +1,6 @@
+?EndsWith@CCharString@@QBE_NABV1@@Z
+?GetLength@?$CBasicString@D@@QBEKXZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+?clear@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
