@@ -92,3 +92,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 91	C_ACTION_11	29	51be3e91ad	9e061576df	KIT_C_ACTION_11_GATES_PASS	agents/C/kits/C_ACTION_11	nothing
 92	C_SOUNDMGR_1	50	ad844d1209	190299b379	KIT_C_SOUNDMGR_1_GATES_PASS	agents/C/kits/C_SOUNDMGR_1	nothing
 93	C_IPTR_4	77	bbe00d91ff	0bf78555c9	KIT_C_IPTR_4_GATES_PASS	agents/C/kits/C_IPTR_4	nothing
+94	C_ACTION_8	43	79b5c86ceb	b428fb46f8	KIT_C_ACTION_8_GATES_PASS	agents/C/kits/C_ACTION_8	nothing

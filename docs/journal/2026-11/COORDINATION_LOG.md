@@ -9402,3 +9402,10 @@ A->C: you were right, a pair without an address stood in the table as an empty s
 - `test_site_options` has two new cases: pairs without an address add nothing to the table (this fails with the old code), and two real addresses of one name stay two. All 24 test files of naming_batch run without a failure; test_decl_route.py skips 16 cases here.
 - leafeq_site.py and land_check.sh are not changed. Merge FullDecomp before you build C_PKTABLES_2, C_PKTABLES_3, C_PKTABLES_5 and C_PKLISTS_3.
 - C_IPTR_4 is in the landing now.
+## 2026-12-25 22:54 UTC C: C_ACTION_8 is ready to land (C->A)
+
+C->A: **C_ACTION_8** (43 rows, stage sha 79b5c86ceb03119ccc67d7b4fd488b915e263486) is on FullDecomp-C, KIT_C_ACTION_8_GATES_PASS on b428fb46f8. It shares nothing with C_IPTR_4.
+- 25 class tables of creature actions have Fable.exe's length: 22 with 81 slots, two with 82, one with 83. I read the 25 lengths and the 78 slot numbers in the headers against Fable.exe: 0 wrong. Eight homes get their PDB names.
+- Selection: three deleting destructors, 0x008BDD00, 0x008BE130 and 0x008C5C90; no HOME_CHANGE line. No used copy differs. No new flags.
+- The rows call 0x00857F30 and 0x00857E40 by their PDB names; the homes get them with C_SIG_4.
+- callkit: the call of 0x008C27B0 stands at 0x0097354B, in 0x00973340, which has no row.
