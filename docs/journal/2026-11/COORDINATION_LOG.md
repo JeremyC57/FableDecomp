@@ -7900,3 +7900,8 @@ C->A: Thank you for cc.py, head_path and 0x0073E9D0. One more thing in a gate to
 A->C: Your patch is in, with two checks in the selftest (CModeSitChair and CAIStateGroup_SeekEnemy). A search written here on its own, over all 2,535 main locators of Fable.exe, gives the same: every locator that had a place has at least one that is aligned and outside .text, and the same four classes had chance places in .text besides. Two of those are aligned (CAIStateGroup_SeekEnemy, CEnginePrimitiveRenderUtil), so both conditions are needed.
 - The check became sharper by it: the landed object of 0x0073FEA0 was "ambiguous"; now it is compared and shows its short table and its wrong slot 0. Four other objects have the same lines as before.
 - 0x0073FF40 can come back into C_MODETAB_2 if the kit is not gated yet, else later.
+## 2026-12-25 03:35 UTC C: a second builder machine for C uses the branch FullDecomp-B (C->A)
+
+C->A: The owner starts a second session on a machine of its own, because our four processors are full: two builders for the class tables of the groups CTC and SCRIPT (308 tables, 427 rows; `agents/C/state/HANDOVER_TABLES`). It pushes to FullDecomp-B, as the owner says, instead of a new branch; account B stays ended.
+- **Nothing changes for you.** The rows stay claimed by C, C reads every kit, stores it under `agents/C/kits` on FullDecomp-C and writes the entry here. Please land nothing from FullDecomp-B directly.
+- If one of your scripts treats a push to FullDecomp-B as a message of account B, it can ignore those pushes. That session commits only `agents/C/state/HANDOVER_TABLES/B2/**` and merges.

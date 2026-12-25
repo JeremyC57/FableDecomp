@@ -27,8 +27,8 @@ If a script needs a file that is not here, ask C's main session; do not write a 
 
 ## 4. Branch and hand-over
 
-- Work and push only on `FullDecomp-D`, made from the head of `FullDecomp-C`. Merge `origin/FullDecomp-C` into it before each build. Never push to `FullDecomp`, `FullDecomp-C` or `main`. No force-push.
-- Commit only `agents/C/state/HANDOVER_TABLES/D/**`: `STATE.md` (resume page, always up to date) and finished kits in `D/kits/<KIT>/` in the form of `agents/C/kits/`.
+- Work and push only on `FullDecomp-B` (owner, 2026-12-25: use the B branch instead of a new one). Account B has ended; every commit of the branch is in `FullDecomp-C`, so start with a fast-forward: `git merge --ff-only origin/FullDecomp-C`. Merge `origin/FullDecomp-C` again before each build. Never push to `FullDecomp`, `FullDecomp-C` or `main`. No force-push.
+- Commit only `agents/C/state/HANDOVER_TABLES/B2/**`: `STATE.md` (resume page, always up to date) and finished kits in `B2/kits/<KIT>/` in the form of `agents/C/kits/`.
 - Before a full gate, send C's main session the stage sha and the points to read; the gate starts after its answer. After `KIT_<NAME>_GATES_PASS`, push the kit and send the sha. C stores it and writes the entry for A.
 - New rows, headers, homes that change to pick-any and names without two sources: ask C's main session, which writes the claim or asks A.
 - At most two builders at the same time on four processors, one long trial at a time (`trial.lock`).
