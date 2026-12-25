@@ -5624,3 +5624,4 @@ date	account	item	kind	status	note
 2026-12-25	C	012122b6,012122be,012122c9,012122d4,012122df,0121238e,01212396,012123a1,012123a9,012123b4,012123bf	naming	claimed	kit C_PKTABLES_1 (builder CB1): unwind rows of 00c1a230 and 00c1ac40, they follow their edited parent; no text change
 2026-12-25	C	0088b0c0	naming	claimed	kit C_LISTBASE_1 (builder CB1): fourth caller that gives the list destructor the name of its base at 004046b0
 2026-12-25	C	00851ed0,engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h	naming	claimed	kit C_CAMTAB_1 (builder CB2): home of SetUpTransitionCamera takes its PDB name (namespace, private); three rows of the kit call it by that name
+2026-12-25	C	006c9490,008315c0	naming	claimed	kit C_LISTBASE_1 (builder CB1): one switch each, their copy of CPersistTraits<bool>::TransferIn becomes the one of the home 00403ff0
