@@ -11,6 +11,9 @@
 //   engine/CTCBase.h is a flattened record (vptr as data), so the polymorphic base is a local model.
 // TU: the PDB constructor ??0CTCHitOnCollision@@AAE@AAVCThing@@@Z is defined with an empty body only to emit the vtable, the
 //   ??_G and this implicit ??1 (not graded; retail's body is not reconstructed).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -49,16 +52,14 @@ public:
 class CThing;
 class CThingGameObject;
 
-class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCHitOnCollision : public CTCBase {                  // vtable 0x0126E7A4
+class CTCHitOnCollision : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnRemove();
+private:                  // vtable 0x0126E7A4
     CTCHitOnCollision(CThing& thing);
 public:
     std::vector<CThingGameObject*>  CollidedList;           // +0x0C

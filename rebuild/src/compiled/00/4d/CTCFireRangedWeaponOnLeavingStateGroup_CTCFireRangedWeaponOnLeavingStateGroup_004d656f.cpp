@@ -6,17 +6,22 @@
 //   "CTCShotDefinitionNymphFun::CTCShotDefinitionNymphFun" is right only for 0x004DCA62).
 // Callees: CTCBase::CTCBase(CThing&) 0x00686800 (the TC base constructor, bound under this name).
 // Layout: Ego_r.pdb CTCFireRangedWeaponOnLeavingStateGroup::QuitOut (bool) at retail +0x0c.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
 class CTCFireRangedWeaponOnLeavingStateGroup : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnRemove();
+    virtual void SetNotAbleToFire();
+
 public:
     CTCFireRangedWeaponOnLeavingStateGroup(CThing& thing);
     bool QuitOut;                    // +0x0c

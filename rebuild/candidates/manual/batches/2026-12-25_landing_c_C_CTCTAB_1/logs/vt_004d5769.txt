@@ -1,0 +1,3 @@
+004d5769.obj ??_7CTCGeneratesExperienceOnKilling@@6B@ retail 0123d224 slots 28 OK notes 0
+  0 OK 004d8ea9 ??_ECTCGeneratesExperienceOnKilling@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

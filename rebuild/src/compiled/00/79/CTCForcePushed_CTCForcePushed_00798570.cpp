@@ -1,5 +1,5 @@
 // CTCForcePushed::CTCForcePushed(CThing& parent) -- constructor: CTCBase, empty pusher/particle pointers, not initialised, no def, no emitters; a live AI-creature owner has its animation suspended; then load SPECIAL_ABILITIES_FORCE_PUSH_DEF
-// Leaf: ??0CTCForcePushed
+// Leaf: ??0CTCForcePushed@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -16,6 +16,9 @@
 //        pushes); the def name is a named CCharString in its own block, homed in the dead `parent` slot.
 // Layout: Ego_r.pdb CTCForcePushed matches retail up to PDef +0x40; Emitters_created is a 12-byte STLport vector at +0x44;
 //         retail CThing ThingClass +0x10 (1 = AI creature), Dead +0x91 bit 0.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CBaseObject;
 class CTCBase;
@@ -79,15 +82,17 @@ class CThingAICreature { public:
 class CThingAnimatable : public CThing {
 };
 
-class CTCBase {
-public:
-    CTCBase(CThing& parent);                        // 0x00686800
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04
-    unsigned char _pad08[0x4];                      // ToBeRemoved, IsInGlobalUpdateTCs
-};
 
-class CTCForcePushed : public CTCBase {             // vtable 0x0126C09C
+class CTCForcePushed : public CTCBase {   // vtable 0x0126C09C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCForcePushed();   // 0x00798620, called by the deleting destructor 0x00798CC0
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
 public:
     CIntelligentPointer<CThing> PThingCausingForcePush;     // +0x0C
     CIntelligentPointer<CThing> PParticle;          // +0x14
@@ -100,7 +105,6 @@ public:
     CDefPointer<const CSpecialAbilitiesForcePushDef> PDef;  // +0x40
     CRetailVector<CThing*> Emitters_created;        // +0x44
     CTCForcePushed(CThing& parent);
-    virtual void v00();
 };
 
 CTCForcePushed::CTCForcePushed(CThing& parent)

@@ -13,6 +13,9 @@
 //   each vector element's slot-0 destructor (flag 0: STLport _Destroy), the def's slot 1 on its last release.
 // Layout: Ego_r.pdb CTCHealLife (0x58, retail 0x48); no engine header.
 // Shape: user-declared virtual dtor with an empty body; STLport ~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -66,10 +69,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_b
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -116,16 +115,20 @@ template <class T> class CDefPointer { public:
     ~CDefPointer() { Release(); }
 };
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 class CThingCreatureBase;
 class CSpecialAbilitiesHealLifeDef;
-class CTCHealLife : public CTCBase { public:               // vtable 0x0126E36C
+class CTCHealLife : public CTCBase {   // vtable 0x0126E36C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHealLife();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CDefPointer<const CSpecialAbilitiesHealLifeDef>         PDef;                   // +0x0C
     float                                                   TotalHealthAccum;       // +0x10
     unsigned long                                           LoopingSound;           // +0x14
@@ -135,7 +138,6 @@ class CTCHealLife : public CTCBase { public:               // vtable 0x0126E36C
     std::vector<CIntelligentPointer<CThing> >               HealingEffects;         // +0x28
     std::vector<float>                                      HealthIncreaseAccum;    // +0x34
     CIntelligentPointer<CThing>                             PHealingTarget;         // +0x40
-    virtual ~CTCHealLife();
 };
 
 CTCHealLife::~CTCHealLife()

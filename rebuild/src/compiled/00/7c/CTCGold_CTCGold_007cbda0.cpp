@@ -6,16 +6,16 @@
 // Shape (family K017, representative 0x00702AA0): the base call, the vtable store, then the one zero store at 0x0C
 //   (an init-list zero or an embedded CDefPointer's inline default ctor) -- agent952 H073's TC ctor shape in a speed TU.
 //   CTCBase is modelled locally as the landed G056/H073 rows do (engine/CTCBase.h has no constructor).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
-class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
-public:
-    CTCBase(CThing& thing);                              // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                 // +0x04
-    bool ToBeRemoved;                                    // +0x08
-    bool IsInGlobalUpdateTCs;                            // +0x09
-};
 class CTCGold : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+
 public:
     CTCGold(CThing& thing);
 public:

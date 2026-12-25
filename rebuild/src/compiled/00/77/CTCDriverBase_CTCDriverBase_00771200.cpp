@@ -12,6 +12,7 @@
 // (the virtual call is on the PARENT, not on `this`, so it stays a direct body call).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CEnginePrimitivePrepareInfo;
 class CThing { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -23,7 +24,14 @@ class CThing { public:
     virtual void SetAsDrawable(bool drawable);              // slot 28 (+0x70), 0x004C8E50
 };
 
-class CTCDriverBase : public CTCBase { public:
+class CTCDriverBase : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual bool IsDriver() const;
+    virtual bool IsDriverType(long) const = 0;
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void CreateAdditionalTCs();
+public:
     CTCDriverBase(CThing& parent);
 };
 

@@ -6,21 +6,6 @@
 // Label: the manifest's "`vector_deleting_destructor'" is propagated across family H025 (seven bodies with the same shape: vtable store, one call,
 //   the base destructor, the flag test; retail has no identical-code folding, so each address is one class).
 // Callees: CTCBase::RemoveFromGlobalTCs() 0x00686DF0, CTCBase::~CTCBase 0x00686830, operator delete 0x00BFE9BC.
-// Shape: VC7.1 resets the vptr in a user-written destructor, so the store is the class's own vtable; the destructor body is
-//   one call (`this` is already in ecx), the base destructor follows. The deleting destructor is emitted with the vtable, in
-//   a TU that constructs the class: MakeOne is that construction, nothing more.
-class CTCBase {                                         // RTTI: CTCBase : CBaseClassNonCopyable : CBaseClass
-public:
-    CTCBase();
-    virtual ~CTCBase();                                 // 0x00686830 (stores the CTCBase vtable 0x0125BE0C, then ~CBaseClassNonCopyable)
-    void RemoveFromGlobalTCs();                         // 0x00686DF0
-};
-class CTCFineDialogue : public CTCBase {
-public:
-    CTCFineDialogue() { }
-    virtual ~CTCFineDialogue() { RemoveFromGlobalTCs(); }
-};
-void* MakeOne_007e2d70()
-{
-    return new CTCFineDialogue;
-}
+// TU: thin row of 0x007E2760. VC7.1 writes the function beside the class table, and that file stores the table and defines the user destructor, which stands in line here
+//   (VC7.1 resets the vptr in a user-written destructor, so the store is the class's own table). This file has no code of its own.
+#include "../src/compiled/00/7e/CTCFineDialogue_CTCFineDialogue_007e2760.cpp"

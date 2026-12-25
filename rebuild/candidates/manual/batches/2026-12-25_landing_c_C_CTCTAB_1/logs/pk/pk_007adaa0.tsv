@@ -1,0 +1,7 @@
+# leaf ??1CTCAIScratchpad@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	007ac7a0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAEXXZ
+EQ	EQ	007acb30	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAE@XZ
+EQ	EQ	007abb80	b	strong	67	67	n	n	??0CTCAIScratchpad@@QAE@AAVCThing@@@Z
+EQ	EQ	007ada80	t	pickany	30	30	n	n	??_GCTCAIScratchpad@@UAEPAXI@Z

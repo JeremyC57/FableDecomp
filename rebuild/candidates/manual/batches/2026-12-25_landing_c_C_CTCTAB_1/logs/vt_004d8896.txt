@@ -1,0 +1,5 @@
+004d8896.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004d8896.obj ??_7CTCSinglePersonOccupiable@@6B@ retail 0123ed54 slots 28 OK notes 0
+  0 OK 004d88d6 ??_ECTCSinglePersonOccupiable@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

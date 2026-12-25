@@ -8,17 +8,17 @@
 // Callees: CTCBase::CTCBase(CThing&) 0x00686800.
 // Layout: Ego_r.pdb CTCCombatLeader::mLastEventReactionFrame (unsigned long) at retail +0x0c; CTCBase modelled locally as the landed G056 rows do (engine/CTCBase.h
 //   has no constructor), Review at landing.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
 class CTCCombatLeader : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+
 public:
     CTCCombatLeader(CThing& thing);
     unsigned long mLastEventReactionFrame;                    // +0x0c

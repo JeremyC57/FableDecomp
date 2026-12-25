@@ -24,6 +24,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma pack(pop)
 
 struct SRouteNode;                                          // pair<C2DVector, unsigned char>
@@ -34,7 +35,17 @@ struct CRetailVector_RouteNode {                            // retail std::vecto
     CRetailVector_RouteNode() : _Myfirst(0), _Mylast(0), _Myend(0) { }
 };
 
-class CTCPreCalculatedNavigationRoute : public CTCBase { public:    // vtable 0x01242444
+class CTCPreCalculatedNavigationRoute : public CTCBase {   // vtable 0x01242444
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCPreCalculatedNavigationRoute();   // 0x004E2BC7, called by the deleting destructor 0x004E2BAB
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
     CIntelligentPointer<const CThing>     PThingToCalculateRouteTo;       // +0x0c
     unsigned __int64        ThingToCalculateRouteToUID;     // +0x18
     CRetailVector_RouteNode Route;                          // +0x20
@@ -48,3 +59,5 @@ CTCPreCalculatedNavigationRoute::CTCPreCalculatedNavigationRoute(CThing& thing)
     , Route()
 {
 }
+
+#pragma optimize("", on)   // the copy of CIntelligentPointer<T>'s deleting destructor gets the setting that Fable.exe has for it; the function above is not affected

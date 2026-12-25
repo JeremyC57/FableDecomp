@@ -1,0 +1,9 @@
+# leaf ??_GCTCSummonSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	0079a6e0	b,c	pickany	66	305	n	n	??0CTCSummonSpell@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	84	-	n	n	?Create_CTCSummonSpell@@YAPAVCTCSummonSpell@@AAVCThing@@@Z

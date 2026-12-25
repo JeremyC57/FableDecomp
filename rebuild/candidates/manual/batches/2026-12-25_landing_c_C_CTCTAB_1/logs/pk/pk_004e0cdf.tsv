@@ -1,0 +1,6 @@
+# leaf ??0CTCPreCalculatedNavigationRoute@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRetailVector_RouteNode@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	004e2bab	t	pickany	28	28	n	y	??_GCTCPreCalculatedNavigationRoute@@UAEPAXI@Z

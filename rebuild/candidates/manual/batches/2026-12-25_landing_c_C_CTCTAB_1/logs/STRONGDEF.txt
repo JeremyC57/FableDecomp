@@ -1,0 +1,12 @@
+HEAD	0072a730 (pickany) v 0x004DA939 (strong): ??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+HEAD	0072a730 (pickany) v 0x0072A630 (strong): ??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z
+HEAD	0072f040 (pickany) v 0x0072E690 (strong): ??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z
+HEAD	0073aea0 (strong) v 0x0073AE70 (strong): ?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ
+HEAD	00749a70 (strong) v 0x00749810 (strong): ??0CTCNoise@@QAE@AAVCThing@@@Z
+HEAD	00771f30 (strong) v 0x00771DB0 (strong): ??0CTCHeroPodium@@QAE@AAVCThing@@@Z
+HEAD	007874c0 (pickany) v 0x007865E0 (strong): ??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z
+HEAD	0079bdf0 (pickany) v 0x0079A6E0 (strong): ??0CTCSummonSpell@@QAE@AAVCThing@@@Z
+HEAD	007a50f0 (pickany) v 0x007A43A0 (strong): ??0CTCWillEnflame@@QAE@AAVCThing@@@Z
+HEAD	007adaa0 (strong) v 0x007ABB80 (strong): ??0CTCAIScratchpad@@QAE@AAVCThing@@@Z
+HEAD	007ca8e0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	007e3370 (strong) v 0x007E3020 (strong): ??0CTCCameraCollision@@QAE@AAVCThing@@@Z

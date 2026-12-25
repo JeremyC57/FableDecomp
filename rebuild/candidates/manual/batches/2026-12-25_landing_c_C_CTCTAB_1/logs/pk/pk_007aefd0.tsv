@@ -1,0 +1,6 @@
+# leaf ??0CTCBoss@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCBossDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@UCBaseIntelligentPointer@@@@QAE@PAUCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCBaseIntelligentPointer@@@@QAE@XZ
+EQ	EQ	007aff50	t	pickany	30	30	n	y	??_GCTCBoss@@UAEPAXI@Z

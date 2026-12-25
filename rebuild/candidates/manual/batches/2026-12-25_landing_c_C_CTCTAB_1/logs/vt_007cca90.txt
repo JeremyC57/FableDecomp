@@ -1,0 +1,3 @@
+007cca90.obj ??_7CTCMultiStrike@@6B@ retail 0126ee0c slots 28 OK notes 0
+  0 OK 007cd810 ??_ECTCMultiStrike@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

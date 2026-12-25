@@ -1,0 +1,3 @@
+007e1ac0.obj ??_7CTCInfoDisplay@@6B@ retail 01270044 slots 28 OK notes 0
+  0 OK 007e1c30 ??_ECTCInfoDisplay@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

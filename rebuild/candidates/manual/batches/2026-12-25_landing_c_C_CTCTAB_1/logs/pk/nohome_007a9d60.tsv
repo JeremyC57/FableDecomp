@@ -1,0 +1,10 @@
+??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??C?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@QBEPBVCSpecialAbilitiesAssassinRushDef@@XZ
+??D?$scoped_ptr@VCEnvironment@@@@QBEAAVCEnvironment@@XZ
+??D?$scoped_ptr@VCEnvironmentSpellEffectInterpolator@@@@QBEAAVCEnvironmentSpellEffectInterpolator@@XZ
+?GetEnvironment@CWorld@@QAEAAVCEnvironment@@XZ
+?GetSpellEffectInterpolator@CEnvironment@@QAEAAVCEnvironmentSpellEffectInterpolator@@XZ
+?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z

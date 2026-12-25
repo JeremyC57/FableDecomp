@@ -1,0 +1,15 @@
+# leaf ??1CTCForcePushed@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCThing@@@std@@YAXPAPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$IS_THING_ALIVE@VCThing@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+EQ	EQ	00798cc0	t	pickany	30	30	n	y	??_GCTCForcePushed@@UAEPAXI@Z

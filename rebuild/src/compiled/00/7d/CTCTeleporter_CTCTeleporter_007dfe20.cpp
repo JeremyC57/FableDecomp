@@ -1,5 +1,5 @@
 // CTCTeleporter::~CTCTeleporter() -- destructor: kill a live particle effect and clear the pointer through an empty temporary, then the members (PParticle, PDef) and CTCBase
-// Leaf: ??1CTCTeleporter
+// Leaf: ??1CTCTeleporter@@UAE@XZ
 // Retail: Fable.exe @ 0x007DFE20, 141 bytes (vtable 0x0126FDA4 = CTCTeleporter, see the landed ctor 0x007DFEE0).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (x3), CThing::Kill(bool) 0x004C9B80, CBaseIntelligentPointer::
 //          CBaseIntelligentPointer 0x00A01B10 (temporary; then the CIntelligentPointer<CThing> vtable 0x01238C6C),
@@ -12,6 +12,9 @@
 //        The temporary's GetPItem() result goes through a named local before PParticle.SetPItem. That gives retail's
 //        registers (`this` in edi, &PParticle in esi). Passing it straight through, or the operator= form, swaps them
 //        with otherwise identical instructions.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing {
 public:
     void Kill(bool immediately);                        // 0x004C9B80
@@ -60,20 +63,24 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
-class CTCBase { public:
-    virtual ~CTCBase();                                 // 0x00686830
-    CThing* ParentThing;                                // +0x04
-    unsigned char _pad_0x08[0x4];
-};
 
-class CTCTeleporter : public CTCBase { public:
+class CTCTeleporter : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCTeleporter();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
     CDefPointer PDef;                                   // +0x0c
     bool Active;                                        // +0x10
     bool Activated;                                     // +0x11
     bool HeroInsideRadius;                              // +0x12
     CIntelligentPointer<CThing> PParticle;                      // +0x13
     bool WaitingForTutorialToFinish;                    // +0x1b
-    virtual ~CTCTeleporter();
 };
 #pragma pack(pop)
 

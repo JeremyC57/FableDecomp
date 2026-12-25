@@ -1,0 +1,3 @@
+# leaf ??1CTCObstacle@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCSteeringAgent@@QAEPAXI@Z
+NEQ	NEQ	00686960	t	pickany	28	3	n	y	??_GCTCObstacle@@UAEPAXI@Z

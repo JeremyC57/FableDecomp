@@ -1,0 +1,3 @@
+007c7960.obj ??_7CTCTurncoat@@6B@ retail 0126e6f4 slots 28 OK notes 0
+  0 OK 007c8100 ??_ECTCTurncoat@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

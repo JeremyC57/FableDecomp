@@ -1,0 +1,3 @@
+004d43b9.obj ??_7CTCActivationTrigger@@6B@ retail 0123bbac slots 31 OK notes 0
+  0 OK 004d8655 ??_ECTCActivationTrigger@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

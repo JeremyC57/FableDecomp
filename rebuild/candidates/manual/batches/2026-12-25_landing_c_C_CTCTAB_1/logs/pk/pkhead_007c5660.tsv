@@ -1,0 +1,20 @@
+# leaf ??1CTCGhostSword@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	007c6570	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@J@std@@YAXPAJ@Z
+EQ	EQ	007c65a0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAJ@std@@YAXPAJ0@Z
+EQ	EQ	00742210	b,c	pickany	50	50	n	n	??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+EQ	EQ	004406d0	b	pickany	50	50	n	n	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00cd2d0b	b,c	pickany	14	14	n	n	??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+EQ	EQ	007c66b0	t	pickany	30	30	n	y	??_GCTCGhostSword@@UAEPAXI@Z

@@ -6,18 +6,26 @@
 // Shape (family M095, representative 0x004D43B9): `: CTCBase(thing), PTCReceptor(0), ReceptorUID(0), Activated(false) {}` (the landed CTCGold 0x007CBDA0 model);
 //   `optimize("s")`: the thing reference pushed straight from its slot.
 // Header debt: engine/CTCBase.h flattens the vptr, so the base is modelled locally (as the landed CTCGold).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
-public:
-    CTCBase(CThing& thing);                              // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                 // +0x04
-    bool ToBeRemoved;                                    // +0x08
-    bool IsInGlobalUpdateTCs;                            // +0x09
-};
 class CTCActivationReceptorBase;
 class CTCActivationTrigger : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnTriggerActivate(bool);
+    virtual void OnHitByMelee();
+    virtual void OnHitByShot();
+    virtual void OnKill();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnInitialActivate();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+
 public:
     CTCActivationTrigger(CThing& thing);
     CTCActivationReceptorBase* PTCReceptor;              // +0x0C

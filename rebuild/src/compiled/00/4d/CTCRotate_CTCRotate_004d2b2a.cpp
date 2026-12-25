@@ -12,14 +12,23 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 class CCharString { public:
     void* m_pData;
     CCharString();                           // 0x0099E4B0
+    ~CCharString();                          // 0x0099EAE0
 };
 
-class CTCRotate : public CTCBase { public:
+class CTCRotate : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+public:
     float         m_axis[3];                 // +0x0c C3DVector (not initialised)
     float         m_speed;                   // +0x18
     long          m_unknown1c;               // +0x1c (not initialised)

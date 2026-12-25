@@ -11,6 +11,9 @@
 //   +0x60, PDef +0x68), the offsets of engine/CTCBerserk.h. Header debt: that header flattens the vptr and CTCBase into data
 //   members (so no virtual destructor can be declared on it); a local model with the same offsets is used instead.
 // Shape: user-written dtor whose body is two inline IS_THING_ALIVE + Kill(true) blocks (VC7.1 keeps the shared 1 in ebx).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -42,10 +45,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -104,15 +103,19 @@ template <class T> class CDefPointer { public:
 
 #include "engine/C3DVector.h"
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 class CSpecialAbilitiesBerserkDef;
-class CTCBerserk : public CTCBase { public:                // vtable 0x0126BB94
+class CTCBerserk : public CTCBase {   // vtable 0x0126BB94
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBerserk();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     long                                            Timer;                      // +0x0C
     long                                            DarkenEnvTimer;             // +0x10
     float                                           StrengthPercentage;         // +0x14
@@ -138,7 +141,6 @@ class CTCBerserk : public CTCBase { public:                // vtable 0x0126BB94
     bool                                            Paused;                     // +0x70
     bool                                            Pausable;                   // +0x71
     bool                                            IsInCutscene;               // +0x72
-    virtual ~CTCBerserk();
 };
 
 CTCBerserk::~CTCBerserk()

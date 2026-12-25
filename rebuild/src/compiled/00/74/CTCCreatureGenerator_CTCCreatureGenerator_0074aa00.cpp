@@ -23,6 +23,7 @@
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include <stddef.h>
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
 class CThing;
 class CTCShapeManager;
@@ -100,7 +101,19 @@ template <class T> class CDefPointer { public:
     CDefPointer() : Object(0) { }
 };
 
-class CTCCreatureGenerator : public CTCBase { public:                 // vtable 0x01268C24
+class CTCCreatureGenerator : public CTCBase {   // vtable 0x01268C24
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCCreatureGenerator();   // 0x0074AB00, called by the deleting destructor 0x0074DD90
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual bool Validate(CCharString &) const;
+public:
     CArray<CDefIndex>                                   CreatureFamilies;      // +0x0c
     CCreatureList                                       CreatedCreatures;      // +0x18
     CRetailVector<CIntelligentPointer<CThingCreatureBase> > CreatureTriggerers;  // +0x1c

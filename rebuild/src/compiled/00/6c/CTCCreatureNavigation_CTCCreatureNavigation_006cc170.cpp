@@ -16,6 +16,7 @@
 // the `true` store come last: they are body assignments.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 class CThing;
 template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
     T* _M_data;
@@ -41,7 +42,18 @@ class CBaseObjectPointer;
 #include "engine/CIntelligentPointer.h"
 class CNavigatorBase;
 class CSteeringAgent;
-class CTCCreatureNavigation : public CTCBase { public:
+class CTCCreatureNavigation : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCCreatureNavigation();   // 0x006CC1E0, called by the deleting destructor 0x006CD7F0
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnSetInLimbo(bool);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+public:
     CNavigatorBase* PNavigator;                 // +0x0c
     CRetailVector<CNavigatorBase*> PossibleNavigators;      // +0x10
     CNavigationInput NavigationTarget;          // +0x1c
@@ -55,7 +67,6 @@ class CTCCreatureNavigation : public CTCBase { public:
     bool GotNavigationTarget;                   // +0x56
     float ProximityForDirectApproach;           // +0x58
     float CurrentSpeed;                         // +0x5c
-    virtual void v01();
     CTCCreatureNavigation(CThing& parent);
 };
 

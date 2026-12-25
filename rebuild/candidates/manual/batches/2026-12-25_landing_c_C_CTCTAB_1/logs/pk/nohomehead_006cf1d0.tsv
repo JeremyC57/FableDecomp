@@ -1,0 +1,15 @@
+??$_Destroy@J@std@@YAXPAJ@Z
+??$_Destroy@U?$pair@$$CBJJ@std@@@std@@YAXPAU?$pair@$$CBJJ@0@@Z
+??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAE@XZ
+??1CDefPointerHeroMarriage@@QAE@XZ
+?AddBool@CGameEvent@@QAEX_N@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?Release@CHeroMarriageDef@@QAEXXZ
+?SendUnpauseEvent@CTCWife@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@I@Z

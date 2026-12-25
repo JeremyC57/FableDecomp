@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00771a90.obj : error LNK2005: "public: __thiscall CTCOpinionSource::CTCOpinionSource(class CThing &)" (??0CTCOpinionSource@@QAE@AAVCThing@@@Z) already defined in 00771360.obj
+007aff70.obj : error LNK2005: "public: __thiscall CTCBoss::CTCBoss(class CThing &)" (??0CTCBoss@@QAE@AAVCThing@@@Z) already defined in 007aefd0.obj
+007e24d0.obj : error LNK2005: "public: __thiscall CTCFishingRod::CTCFishingRod(class CThing &)" (??0CTCFishingRod@@QAE@AAVCThing@@@Z) already defined in 007e2450.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_CTCTAB_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

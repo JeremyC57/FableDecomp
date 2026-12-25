@@ -7,13 +7,12 @@
 // (head word cleared, a 12-byte self-linked sentinel from operator new; manifest "ListNode_AllocateSelfLinked").
 // Vtable 0x0124156C = CTCCreatureItemLevitationBase (rtti-vtables.tsv).
 // Label correction: the manifest "CTCShotDefinitionProjectile::CTCShotDefinitionProjectile" is propagated.
-// Shape: a frame-pointer size TU with pass-through `push dword ptr [ebp+8]` = `#pragma optimize("y", off)` +
-// `("s", on)`; the default allocator temporary bound to the list constructor's `const&` lands in the high byte of the
+// Shape: a frame-pointer size TU with pass-through `push dword ptr [ebp+8]` = `// `("s", on)`; the default allocator temporary bound to the list constructor's `const&` lands in the high byte of the
 // dead parent-argument slot (`lea eax,[ebp+0Bh]`); the two zero words are initialisers (`and dword ptr [..],0`).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+enum ETCInterfaceType;
 class CThing;
 
 struct SAllocator {
@@ -25,7 +24,20 @@ struct CLevitatedItemList {                  // STLport list: one word, the sent
     CLevitatedItemList(const SAllocator& allocator);   // 0x004AB470
 };
 
-class CTCCreatureItemLevitationBase : public CTCBase { public:
+class CTCCreatureItemLevitationBase : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCCreatureItemLevitationBase();   // 0x004DE6ED, called by the deleting destructor 0x004E0968
+    enum ELevitationLeaves;
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual CTCCreatureItemLevitationBase::ELevitationLeaves GetLeafType() const = 0;
+    virtual void DropItems();
+protected:
+    virtual long GetMaxNumItems() const = 0;
+    virtual void LeafUpdate();
+public:
     CLevitatedItemList m_items;              // +0x0c
     long               m_count;              // +0x10
     long               m_current;            // +0x14

@@ -1,0 +1,3 @@
+004e769f no-home debt copy changed: ??0CTCLightningNode@@QAE@PAVCThing@@@Z
+004e769f no-home debt copy changed: ?deallocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z
+0071a810 no-home debt copy changed: ??0CTCMapwho@@QAE@PAVCThing@@@Z

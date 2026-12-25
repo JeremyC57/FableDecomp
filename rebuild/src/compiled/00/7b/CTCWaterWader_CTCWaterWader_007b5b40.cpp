@@ -12,6 +12,7 @@
 // pointer is constructed from a null CThing* (base constructor, its vtable, SetPItem(0)); OldWade = false last.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CBaseObject;
 
@@ -33,7 +34,14 @@ public:
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
 };
 
-struct CTCWaterWader : CTCBase {                      // vtable 0x0126D95C
+struct CTCWaterWader : CTCBase {   // vtable 0x0126D95C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCWaterWader();   // 0x007B5BA0, called by the deleting destructor 0x007B62E0
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
     CIntelligentPointer<CThing> PParticle;                   // +0x0c
     CIntelligentPointer<CThing> PWaterfallParticle;          // +0x14
     bool                       OldWade;                     // +0x1c

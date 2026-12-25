@@ -14,6 +14,9 @@
 //   +0x10, StrikeStarted +0x14, DelayTimer +0x18, NumHits +0x1C, PHitLocation +0x20, PWeapon +0x24, PointOfHit +0x2C,
 //   HitDirection +0x38, PTarget +0x44, ParticleEffects +0x4C. No engine/CTCMultiStrike.h; engine/CTCBase.h is flattened.
 // Shape: empty user body; members in reverse order (STLport 4.6 vector text).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 
 namespace std {
@@ -59,18 +62,18 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCMultiStrike : public CTCBase {                     // vtable 0x0126EE0C
+class CTCMultiStrike : public CTCBase {   // vtable 0x0126EE0C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
     virtual ~CTCMultiStrike();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CDefPointer<const CSpecialAbilitiesMultiStrikeDef>  PDef;               // +0x0C
     long                                        SpellLevel;                 // +0x10
     bool                                        StrikeStarted;              // +0x14

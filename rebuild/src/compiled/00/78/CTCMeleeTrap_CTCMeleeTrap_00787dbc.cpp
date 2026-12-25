@@ -6,15 +6,23 @@
 // Callees: CTCTrapBase::CTCTrapBase(CThing&) 0x0078918D.
 // Shape (family K091, representative 0x0044C4D5): the argument forwarded to the base, the vtable store, the two member
 //   initialisers in declaration order; size TU (the pass-through `push dword ptr [esp+8]`).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCTRAPBASE
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCTrapBase.h"
+class CCharString;
 #pragma optimize("s", on)
 class CThing;
-class CTCTrapBase {                                            // retail 0x60 bytes (members not touched here)
-public:
-    CTCTrapBase(CThing& arg);                                   // 0x0078918D
-    virtual ~CTCTrapBase();
-    unsigned char _body[0x60 - 4];
-};
 class CTCMeleeTrap : public CTCTrapBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCharString GetClassTypeName() const;
+protected:
+    virtual void InitTrap();
+    virtual void UpdateTrap();
+    virtual void TriggerTrap();
+    virtual void ResetTrap();
+
 public:
     CTCMeleeTrap(CThing& arg);
     bool      PlayingContinuous;                   // +0x60

@@ -2,6 +2,8 @@
 // Flags:
 // Leaf: ??1CTCMultiArrow@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+namespace NTCMessages { class CMessageBase; }
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -75,17 +77,58 @@ template <class T> inline bool __fastcall IS_THING_ALIVE(const T& p)
     return false;
 }
 
-class CTCBase : public CBaseClassNonCopyable { protected:
+class CTCBase : public CBaseClassNonCopyable {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
+    virtual ~CTCBase();
+    virtual void OnRemove();
+    virtual void ConstructFromParams(const CTCParamsBase &);
+    virtual void OnCreate();
+    virtual void InitialActivate();
+    virtual void OnInitialActivate();
+    virtual void RenderUpdate(float);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void BulletTimeFrameUpdate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void Copy(const CTCBase &);
+    virtual void OnDie();
+    virtual void OnKill();
+    virtual void OnLevelUnload();
+    virtual void OnSetInLimbo(bool);
+    virtual bool Validate(CCharString &) const;
+    virtual bool IsFreeForDeletion() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool IsSerialisableForHeroState() const;
+    virtual ETCInterfaceType GetInterfaceType() const = 0;
+    virtual CCharString GetClassTypeName() const = 0;
+    virtual bool IsComponentSerialisable() const;
+    virtual bool IsDriver() const;
+    virtual bool IsCopyable() const;
+    virtual void GlobalUpdate(bool);
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+ protected:
     CThing& ParentThing;
 private:                                    // +0x04
     bool    ToBeRemoved;                                    // +0x08
     bool    IsInGlobalUpdateTCs;                            // +0x09
 public:
-    virtual ~CTCBase();                                     // 0x00686830
 };
 
 class CSpecialAbilitiesMultiArrowDef;
-class CTCMultiArrow : public CTCBase { private:             // vtable 0x0126ED7C
+class CTCMultiArrow : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCMultiArrow();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+ private:             // vtable 0x0126ED7C
     CDefPointer<const CSpecialAbilitiesMultiArrowDef>   PDef;                       // +0x0C
     long                                                NumberOfShots;              // +0x10
     long                                                NumberInVolley;             // +0x14
@@ -99,7 +142,6 @@ class CTCMultiArrow : public CTCBase { private:             // vtable 0x0126ED7C
     CIntelligentPointer<CThing>                         BowEffect;                  // +0x3C
     bool                                                CutSceneCancelled;          // +0x44
 public:
-    virtual ~CTCMultiArrow();
 };
 
 CTCMultiArrow::~CTCMultiArrow()

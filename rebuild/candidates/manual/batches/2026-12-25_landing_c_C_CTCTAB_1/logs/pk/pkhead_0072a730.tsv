@@ -1,0 +1,10 @@
+# leaf ??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer@@QAE@XZ
+NEQ	NEQ	004da939	b	pickany	30	32	n	n	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+NEQ	NEQ	004da967	b	pickany	35	32	n	n	??1CTCActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCBaseObject@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	0072a630	b,c	pickany	74	74	n	n	??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?Create_CTCActionUseBuyOrSteal@@YAPAUCTCActionUseBuyOrSteal@@AAVCThing@@@Z

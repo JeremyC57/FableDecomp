@@ -1,0 +1,3 @@
+004d60e5.obj ??_7CTCSleep@@6B@ retail 0123dd94 slots 28 OK notes 0
+  0 OK 004d9384 ??_ECTCSleep@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

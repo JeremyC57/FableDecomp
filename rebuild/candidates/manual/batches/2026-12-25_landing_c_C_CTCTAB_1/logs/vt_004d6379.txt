@@ -1,0 +1,3 @@
+004d6379.obj ??_7CTCDestroyThingOnActionFinish@@6B@ retail 0123e16c slots 28 OK notes 0
+  0 OK 004d952b ??_ECTCDestroyThingOnActionFinish@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -18,6 +18,9 @@
 //   CBaseIntelligentPointer / CIntelligentPointer<T> model (vtable 0x0129C95C, PData +0x04, ~ 0x00A01C10) is the landed one.
 //   STLport 4.6 vector text (_Destroy loop over the element's virtual dtor, ~_Vector_base's null-tested free 0x00BFEA14).
 // TU: the ctor ??0CTCBoss@@QAE@AAVCThing@@@Z is defined (empty here; it emits the vtable, the ??_G and this implicit dtor).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
 namespace std {
 // STLport 4.6 stl/_alloc.h, stl/_construct.h, stl/_vector.h (the members this row needs; the malloc-backed allocator of
@@ -63,18 +66,16 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-class CTCBase : public CBaseClassNonCopyable {                           // Ego_r.pdb CTCBase, 0xc
-public:
-    CTCBase(CThing& thing);
-    virtual ~CTCBase();                                                  // 0x00686830
-    CThing* ParentThing;                                                 // +0x04
-    bool    ToBeRemoved;                                                 // +0x08
-    bool    IsInGlobalUpdateTCs;                                         // +0x09
-};
 class CBossDef;
 class CThingAICreature;
 #include "engine/C3DVector.h"
-class CTCBoss : public CTCBase {                                         // vtable 0x0126D494
+class CTCBoss : public CTCBase {   // vtable 0x0126D494
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
 public:
     CTCBoss(CThing& thing);
     CDefPointer<const CBossDef>                         PBossDef;          // +0x0c

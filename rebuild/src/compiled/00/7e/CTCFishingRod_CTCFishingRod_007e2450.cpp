@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefClassBase.h"
 #include "engine/CDefPointer.h"
+class CCharString; enum ETCInterfaceType;
 class CFishingRodDef;
 
 class CThing { public:
@@ -26,7 +27,12 @@ class CThing { public:
     CDefClassBase* m_pDefClass;                  // +0x70
 };
 
-class CTCFishingRod : public CTCBase { public:
+class CTCFishingRod : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     CDefPointer<const CFishingRodDef> PDef;      // +0x0c
     CTCFishingRod(CThing& parent);
 };

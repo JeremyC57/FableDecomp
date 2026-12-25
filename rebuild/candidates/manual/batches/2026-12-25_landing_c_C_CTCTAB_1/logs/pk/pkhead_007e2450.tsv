@@ -1,0 +1,6 @@
+# leaf ??0CTCFishingRod@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCFishingRodDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	007b23e0	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCFishingRodDef@@@@QAEXXZ
+EQ	EQ	007b2460	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCFishingRodDef@@@@QAE@XZ
+EQ	EQ	007e24b0	t	pickany	30	30	n	y	??_GCTCFishingRod@@UAEPAXI@Z
+EQ	EQ	007e24d0	a2,c	pickany	35	35	n	y	??1CTCFishingRod@@UAE@XZ

@@ -1,0 +1,12 @@
+??$_Destroy@M@std@@YAXPAM@Z
+??$_Destroy@PAM@std@@YAXPAM0@Z
+??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_List_base@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??1?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThingCreatureBase@@@@@2@I@Z
+?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z

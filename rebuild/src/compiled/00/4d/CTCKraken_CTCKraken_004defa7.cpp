@@ -15,7 +15,6 @@
 // KillBeamCounter +0x58, ReturnHeadToWater +0x5C, Phase +0x60, Mode +0x64.
 // Shape: `optimize("s")` with frame pointers (`optimize("y", off)`): the lists' default `allocator()` argument is an empty temporary
 // homed in the top byte of the dead parent-argument slot (`lea eax,[ebp+0Bh]`); one ebx zero register.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
@@ -24,6 +23,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 struct CThingPointerAllocator {                 // std::allocator<CIntelligentPointer<CThing> > (empty)
     CThingPointerAllocator() {}
 };
@@ -36,7 +36,17 @@ struct CDefPointer_CKrakenDef {
     CDefPointer_CKrakenDef() : m_pDef(0) {}
 };
 class CTCBoss;
-class CTCKraken : public CTCBase { public:
+class CTCKraken : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCKraken();   // 0x004E1437, called by the deleting destructor 0x004E141B
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void OnDie();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+public:
     CDefPointer_CKrakenDef PKrakenDef;          // +0x0c
     CIntelligentPointer<CThing> PChamber;          // +0x10
     CIntelligentPointer<CThing> PCentreMarker;     // +0x18
@@ -57,7 +67,6 @@ class CTCKraken : public CTCBase { public:
     bool ReturnHeadToWater;                     // +0x5c
     long Phase;                                 // +0x60 EKrakenBossPhase
     long Mode;                                  // +0x64 EKrakenMode
-    virtual void v01();
     CTCKraken(CThing& parent);
 };
 
@@ -73,3 +82,5 @@ CTCKraken::CTCKraken(CThing& parent)
     , Mode(0)
 {
 }
+
+#pragma optimize("", on)   // the copy of CIntelligentPointer<T>'s deleting destructor gets the setting that Fable.exe has for it; the function above is not affected

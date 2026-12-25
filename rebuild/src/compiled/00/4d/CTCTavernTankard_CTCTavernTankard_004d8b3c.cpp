@@ -10,6 +10,9 @@
 //   (RTTI .?AV?$CIntelligentPointer@VCThingAICreature@@@@).
 // Layout: Ego_r.pdb CTCTavernTankard::PBarmaid at retail +0x34; the members before it have trivial constructors. CTCBase and the
 //   intelligent pointers are modelled locally as the landed TC constructors do (engine/CTCBase.h has no constructor), Review at landing.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
 class CThingAICreature;
@@ -17,15 +20,13 @@ class C3DVector { public: float X, Y, Z; };               // 12 bytes, trivial
 class CRightHandedSet { public: C3DVector Axes[2]; };    // 24 bytes, trivial
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
 class CTCTavernTankard : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+
 public:
     CTCTavernTankard(CThing& thing);
     float           Fullness;                              // +0x0C

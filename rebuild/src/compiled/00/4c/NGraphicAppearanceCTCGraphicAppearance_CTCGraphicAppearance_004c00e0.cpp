@@ -17,10 +17,45 @@
 #undef CTCBase
 #undef CTCGraphicAppearance
 #include <stdlib.h>
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+namespace NTCMessages { class CMessageBase; }
 struct CGraphicDefinition {unsigned char Prefix[0x43];unsigned char Flags;unsigned char BeforePersistence[8];unsigned short Persistence;};
 struct CGraphicThing {unsigned char Prefix[0x70];CGraphicDefinition* Definition;};
 class CThing;
-class CTCBase { public:CGraphicThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);virtual ~CTCBase();}; //686800/686830
+class CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCBase();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
+    virtual void OnRemove();
+    virtual void ConstructFromParams(const CTCParamsBase &);
+    virtual void OnCreate();
+    virtual void InitialActivate();
+    virtual void OnInitialActivate();
+    virtual void RenderUpdate(float);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void BulletTimeFrameUpdate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void Copy(const CTCBase &);
+    virtual void OnDie();
+    virtual void OnKill();
+    virtual void OnLevelUnload();
+    virtual void OnSetInLimbo(bool);
+    virtual bool Validate(CCharString &) const;
+    virtual bool IsFreeForDeletion() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool IsSerialisableForHeroState() const;
+    virtual ETCInterfaceType GetInterfaceType() const = 0;
+    virtual CCharString GetClassTypeName() const = 0;
+    virtual bool IsComponentSerialisable() const;
+    virtual bool IsDriver() const;
+    virtual bool IsCopyable() const;
+    virtual void GlobalUpdate(bool);
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+public:CGraphicThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);}; //686800/686830
 struct CMeshPriority {unsigned char Bytes[12];};
 template<class V>struct CGraphicMap {
  struct Node {unsigned char Colour;unsigned char Pad[3];Node* Parent;Node* Left;Node* Right;void* Key;V Value;};
@@ -41,6 +76,16 @@ struct CGraphicValue {unsigned Bank;float AnimStep,RenderSize;bool Additive;unsi
 #pragma pack(pop)
 namespace NGraphicAppearance {
 struct CTCGraphicAppearance:CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void BulletTimeFrameUpdate();
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+    virtual void Copy(const CTCBase &);
+    virtual void OnKill();
+
  CGraphicMap<CMeshPriority> MeshEffects;CGraphicMap<unsigned> TintColours;void* PTCAnimation;float CachedFocal[3];float Scale;
  CGraphicList<CGraphicPrimitive> Primitives;CGraphicList<void*> Components;
  CGraphicChannel Lighting;CGraphicValue MainGraphic;unsigned short Persistence;

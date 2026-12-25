@@ -16,6 +16,9 @@
 // Layout: Ego_r.pdb CTCBattleCharge (0x98) with the retail 12-byte vector; no engine header. CIntelligentPointer and C3DVector
 //   are packed (DirectionOverrideVector at +0x2F, as in the PDB).
 // Shape: user-written dtor whose body is the three FadeOrKillEffect calls; the members die in reverse declaration order.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -47,10 +50,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -101,19 +100,24 @@ template <class T> class CDefPointer { public:
 #include "engine/C3DVector.h"
 #pragma pack(pop)
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 class CSpecialAbilitiesBattleChargeDef;
 class CTCSpecialAbilities { public:
     static void __fastcall FadeOrKillEffect(CIntelligentPointer<CThing>& effect);   // 0x0072ABD0
 };
 
-class CTCBattleCharge : public CTCBase { public:           // vtable 0x0126CBFC
+class CTCBattleCharge : public CTCBase {   // vtable 0x0126CBFC
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBattleCharge();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CIntelligentPointer<CThing>                         PTarget;                    // +0x0C
     CDefPointer<const CSpecialAbilitiesBattleChargeDef> PDef;                       // +0x14
     C3DVector                                           PositionStartedFrom;        // +0x18
@@ -138,7 +142,6 @@ class CTCBattleCharge : public CTCBase { public:           // vtable 0x0126CBFC
     bool                                                FakeCollideWithSomething;   // +0x89
     long                                                ChargeDelayFrameCount;      // +0x8C
     bool                                                CompletedExitModes;         // +0x90
-    virtual ~CTCBattleCharge();
 };
 
 CTCBattleCharge::~CTCBattleCharge()

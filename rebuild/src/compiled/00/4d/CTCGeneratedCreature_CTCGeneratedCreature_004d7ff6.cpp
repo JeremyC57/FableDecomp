@@ -10,19 +10,19 @@
 //   (RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@).
 // Layout: Ego_r.pdb CTCGeneratedCreature::PGenerator at retail +0x0C; the members before it have trivial constructors. CTCBase and the
 //   intelligent pointers are modelled locally as the landed TC constructors do (engine/CTCBase.h has no constructor), Review at landing.
+#define FABLE_RETAIL_CTCBASE
 #pragma optimize("s", on)
 class CThing;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CTCGeneratedCreature : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+
 public:
     CTCGeneratedCreature(CThing& thing);
     CIntelligentPointer<const CThing> PGenerator;          // +0x0C
@@ -31,3 +31,5 @@ CTCGeneratedCreature::CTCGeneratedCreature(CThing& thing)
     : CTCBase(thing)
 {
 }
+
+#pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected

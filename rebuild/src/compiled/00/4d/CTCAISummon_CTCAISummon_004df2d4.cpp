@@ -13,10 +13,10 @@
 // Shape: as the landed CTCThingOwner 0x004DDAED: the allocator temporary's address is the high byte of the consumed
 // argument slot (`lea eax,[ebp+0Bh]`, scheduled before the vtable store); the def pointer's inline constructor zeroes
 // it after the vtable store; LastSummonTick follows the list constructor in declaration order.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 struct CRetailAllocator { CRetailAllocator() { } };
 
 class CThing;
@@ -33,7 +33,16 @@ struct CRetailList_node0x10 {                   // retail std::list<CIntelligent
     CRetailList_node0x10(const CRetailAllocator& al = CRetailAllocator());   // 0x004B8920
 };
 
-class CTCAISummon : public CTCBase { public:
+class CTCAISummon : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCAISummon();   // 0x004E1856, called by the deleting destructor 0x004E183A
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+public:
     CDefPointer          PSummonDef;             // +0x0c
     CRetailList_node0x10 MySummonedCreatures;    // +0x10
     long                 LastSummonTick;         // +0x14

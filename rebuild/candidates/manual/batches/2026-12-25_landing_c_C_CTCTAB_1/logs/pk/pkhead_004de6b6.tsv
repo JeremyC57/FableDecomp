@@ -1,0 +1,3 @@
+# leaf ??0CTCCreatureItemLevitationBase@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocator@@QAE@XZ
+NEQ	NEQ	004e0968	t	pickany	31	28	n	y	??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z

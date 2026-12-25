@@ -12,6 +12,9 @@
 //   flattens the vptr and the member objects into opaque bytes, so it cannot carry a destructor chain: local model with
 //   the header's offsets (NOTES.md "Header debt").
 // Shape: user-written dtor whose body is IS_THING_ALIVE + Kill(true) (as ~CTCForcePushed 0x00798620).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -46,10 +49,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -106,15 +105,18 @@ template <class T> class CDefPointer { public:
     ~CDefPointer() { Release(); }
 };
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 class CTurncoatDef;
-class CTCTurncoat : public CTCBase { public:               // vtable 0x0126E6F4
+class CTCTurncoat : public CTCBase {   // vtable 0x0126E6F4
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCTurncoat();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+public:
     long                                        WillTurncoatTimer;                          // +0x0C
     float                                       CurrentTurncoatedness;                      // +0x10
     CDefPointer<const CTurncoatDef>             PDef;                                       // +0x14
@@ -127,7 +129,6 @@ class CTCTurncoat : public CTCBase { public:               // vtable 0x0126E6F4
     float                                       ResistanceRecoveryPerFrame;                 // +0x38
     std::vector<CIntelligentPointer<CThing> >   TurncoatStageEffects;                       // +0x3C
     float                                       CreatureTurncoatResistance;                 // +0x48
-    virtual ~CTCTurncoat();
 };
 
 CTCTurncoat::~CTCTurncoat()

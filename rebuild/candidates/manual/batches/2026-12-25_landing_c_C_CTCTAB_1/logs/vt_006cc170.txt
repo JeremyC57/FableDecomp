@@ -1,0 +1,5 @@
+006cc170.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006cc170.obj ??_7CTCCreatureNavigation@@6B@ retail 0125ec24 slots 28 OK notes 0
+  0 OK 006cd7f0 ??_ECTCCreatureNavigation@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

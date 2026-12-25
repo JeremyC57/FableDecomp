@@ -1,0 +1,3 @@
+004d51c8.obj ??_7CTCTavernJug@@6B@ retail 0123ca14 slots 28 OK notes 0
+  0 OK 004d8bc5 ??_ECTCTavernJug@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

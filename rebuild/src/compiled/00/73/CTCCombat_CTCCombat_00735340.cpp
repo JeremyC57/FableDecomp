@@ -18,10 +18,13 @@
 // Shape: user dtor body = multimap::clear() + an IS_THING_ALIVE / Kill(true) loop with a signed `long` index (`jl`, `i` in the
 //   push-ecx slot). STLport 4.6's `operator[](n) { return *(begin() + n); }` gives retail's re-read `mov eax,[esi+88h] ;
 //   lea ecx,[ebx+eax]` before Kill; `*(_M_start + n)` / `_M_start[n]` give `add ecx,ebx` (probe log).
+#define FABLE_RETAIL_CTCBASE
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 void operator delete(void* block);                          // 0x00BFE9BC
 
 #include "engine/CCountedPointer.h"                    // CCountedPointer<T> (Data, Info), CCPPointerInfo
+#include "engine/CTCBase.h"
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 enum ECombatAbilityDataType { };
 class CCombatAbilityData;
 #include "engine/CCombatAbility.h"                     // 8 bytes (Ego_r.pdb), trivially destructible
@@ -119,10 +122,6 @@ class multimap { public:
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -157,20 +156,25 @@ template <class T> inline bool IS_THING_ALIVE(const CIntelligentPointer<T>& p)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"                        // CDefPointer<T> over CDefPointeeBase : CResource : CIVCountedPointeeBase
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 class CCombatManager;
 class CThingCreatureBase;
 class CCombatTypeDef;
 class CMeleeCombatAbilityDef;
 enum EUnsheatheWeaponType { };
-class CTCCombat : public CTCBase { public:                  // vtable 0x0126724C
+class CTCCombat : public CTCBase {   // vtable 0x0126724C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
     virtual ~CTCCombat();
+private:
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+public:
     long                ComboChainPos;                      // +0x0C
     long                ComboChainID;                       // +0x10
     long                ComboChainGracePeriodCountdown;     // +0x14

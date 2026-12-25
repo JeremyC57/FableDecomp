@@ -1,0 +1,15 @@
+??0?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V1@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@1@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@Z
+??0?$_Vector_base@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@1@@Z
+??0?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAE@ABV01@@Z
+??0?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAE@XZ
+??0?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@1@@Z
+??0CLightningDefPointer@@QAE@XZ
+??0CTCLightningNode@@QAE@PAVCThing@@@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V1@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAE@XZ
+??1CLightningDefPointer@@QAE@XZ
+?Release@CDefBase@@QAEXXZ
+?deallocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z

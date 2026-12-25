@@ -5,18 +5,24 @@
 // Layout from Ego_r.pdb CTCEffectOnDie (36 bytes): StartedNonRecoverableFadeout +0xc, Effect +0x10, Timer +0x14, FadeOutTimer +0x18,
 // DeathSoundCriteria +0x1c, Pausable +0x20, Paused +0x21. Shape: the plain `??1` body (a polymorphic class with a non-virtual
 // destructor in the model so the lander grades the non-deleting symbol), `mov ecx,esi ; pop esi ; jmp` into the base.
-// Leaf: ??1CTCEffectOnDie
+// Leaf: ??1CTCEffectOnDie@@UAE@XZ
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CCharString { public:                                // 4 bytes
     void* storage_;
     ~CCharString();                                 // 0x0099EAE0
 };
-class CTCBase { public:                                    // vtable 0x0125BE0C, 0xc bytes
-    virtual void v00();
-    unsigned char _pad04[0x08];                     // +0x04
-    virtual ~CTCBase();                                     // 0x00686830
-};
-class CTCEffectOnDie : public CTCBase { public:                   // vtable 0x0126FEB4
-    virtual void v00();
+class CTCEffectOnDie : public CTCBase {   // vtable 0x0126FEB4
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCEffectOnDie();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnDie();
+public:
     bool        StartedNonRecoverableFadeout;       // +0x0c
     long        Effect;                             // +0x10
     long        Timer;                              // +0x14
@@ -24,7 +30,6 @@ class CTCEffectOnDie : public CTCBase { public:                   // vtable 0x01
     CCharString DeathSoundCriteria;                 // +0x1c
     bool        Pausable;                           // +0x20
     bool        Paused;                             // +0x21
-    ~CTCEffectOnDie();
 };
 
 CTCEffectOnDie::~CTCEffectOnDie()

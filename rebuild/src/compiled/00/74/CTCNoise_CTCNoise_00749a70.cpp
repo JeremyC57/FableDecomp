@@ -29,6 +29,7 @@ class CBaseObjectPointer;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 enum ENoiseType;                                            // MS forward enum (Ego_r CTCNoiseDef::Type)
 
@@ -46,11 +47,16 @@ FABLE_STATIC_ASSERT(sizeof(CTCNoiseDef) == 0x34);
 
 enum ETCInterfaceType;
 
-class CTCNoise : public CTCBase {                           // vtable 0x01268A74
+class CTCNoise : public CTCBase {   // vtable 0x01268A74
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    CTCNoise(CThing& thing);                                // ??0CTCNoise@@QAE@AAVCThing@@@Z
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+public:
+    CTCNoise(CThing& thing);                                // ??0CTCNoise@@QAE@AAVCThing@@@Z
     CTCNoiseDef                       Definition;           // +0x0C
     long                              LifeTimer;            // +0x40
     float                             DistanceCanBeHeardFrom;   // +0x44

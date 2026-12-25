@@ -1,0 +1,3 @@
+004e769f	??0CTCLightningNode@@QAE@PAVCThing@@@Z	listed: unbooked, unreached
+004e769f	?deallocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z	listed: unbooked, unreached
+0071a810	??0CTCMapwho@@QAE@PAVCThing@@@Z	listed: unbooked, unreached

@@ -17,8 +17,14 @@
 class CThing;
 
 #include "engine/C3DVector.h"
+class CCharString; enum ETCInterfaceType;
 
-class CTCSleep : public CTCBase { public:
+class CTCSleep : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     bool      IsReadyToSleep;                               // +0x0c
     bool      FastTrack;                                    // +0x0d
     long      LastFrameWokeUp;                              // +0x10

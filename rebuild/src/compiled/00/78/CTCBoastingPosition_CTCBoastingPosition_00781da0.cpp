@@ -1,5 +1,5 @@
 // CTCBoastingPosition::CTCBoastingPosition(CThing& owner) -- CTCBase(owner), this class's vtable, the podium pointer at +0xc, three cleared flags, the particle-effect pointer at +0x2e
-// Leaf: ??0CTCBoastingPosition
+// Leaf: ??0CTCBoastingPosition@@QAE@AAVCThing@@@Z
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCBoastingPosition@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCBoastingPosition@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -22,6 +22,7 @@
 // members as opaque byte arrays, so this source models the class locally with the header's
 // member names and offsets.
 
+#define FABLE_RETAIL_CTCBASE
 class CThing;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -29,21 +30,23 @@ class CThing;
 
 
 #include "engine/C3DVector.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 
 #pragma pack(push, 1)
-class CTCBase
-{ public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04
-    bool    ToBeRemoved;                            // +0x08
-    bool    IsInGlobalUpdateTCs;                    // +0x09
-    unsigned char _pad_0x0a[0x2];                   // +0x0a
-    CTCBase(CThing& owner);                         // 0x00686800
-    ~CTCBase();                                     // 0x00686830
-};
 
 class CTCBoastingPosition : public CTCBase                // vtable 0x0126B24C
-{ public:
+{
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBoastingPosition();   // 0x00781DF0, called by the deleting destructor 0x00782700
+    virtual void OnInitialActivate();
+    virtual bool IsComponentSerialisable() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+public:
     CIntelligentPointer<CThing> PBoastingPodium;    // +0x0c
     C3DVector     OrbPosition;                      // +0x14
     bool          PositionActivated;                // +0x20
@@ -55,7 +58,6 @@ class CTCBoastingPosition : public CTCBase                // vtable 0x0126B24C
     CIntelligentPointer<CThing> PParticleEffect;    // +0x2e (unaligned: byte-packed hierarchy)
     unsigned char _pad_0x36[0x2];                   // +0x36
 
-    virtual void v00();
     CTCBoastingPosition(CThing& owner);
 };
 #pragma pack(pop)

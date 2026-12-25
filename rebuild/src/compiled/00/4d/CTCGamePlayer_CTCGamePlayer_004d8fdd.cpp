@@ -22,9 +22,15 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 
-class CTCGamePlayer : public CTCBase { public:
+class CTCGamePlayer : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     CTCTavernGame*             Game;                    // +0x0c
     CIntelligentPointer<CThing> GameTable;               // +0x10
     CTCGamePlayer(CThing& owner);
@@ -34,3 +40,5 @@ CTCGamePlayer::CTCGamePlayer(CThing& owner)
     : CTCBase(owner), Game(0), GameTable()
 {
 }
+
+#pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected

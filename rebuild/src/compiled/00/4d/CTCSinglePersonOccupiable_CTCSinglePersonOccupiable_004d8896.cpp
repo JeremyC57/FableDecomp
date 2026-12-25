@@ -10,20 +10,20 @@
 //   (RTTI .?AV?$CIntelligentPointer@VCThingCreatureBase@@@@).
 // Layout: Ego_r.pdb CTCSinglePersonOccupiable::POccupier at retail +0x0C; the members before it have trivial constructors. CTCBase and the
 //   intelligent pointers are modelled locally as the landed TC constructors do (engine/CTCBase.h has no constructor), Review at landing.
+#define FABLE_RETAIL_CTCBASE
 #pragma optimize("s", on)
 class CThing;
 class CThingCreatureBase;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CTCSinglePersonOccupiable : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+
 public:
     CTCSinglePersonOccupiable(CThing& thing);
     CIntelligentPointer<CThingCreatureBase> POccupier;          // +0x0C

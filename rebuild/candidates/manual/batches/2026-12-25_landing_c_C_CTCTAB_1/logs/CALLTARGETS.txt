@@ -1,0 +1,19 @@
+stand-in 004d49dd -> 007898f0 ?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SAJXZ | home self ?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ
+stand-in 004de6b6 -> 004ab470 ??0CLevitatedItemList@@QAE@ABUSAllocator@@@Z | home self ?ListNode_AllocateSelfLinked@@YIPAPAXPAPAXPAX1@Z
+stand-in 004defa7 -> 004b8920 ??0CThingPointerList@@QAE@ABUCThingPointerAllocator@@@Z | home self ??0list_T_0x8_004b8920@std@@QAE@UCRetailAllocator@@@Z
+stand-in 004defa7 -> 004b8920 ??0CThingPointerList@@QAE@ABUCThingPointerAllocator@@@Z | home self ??0list_T_0x8_004b8920@std@@QAE@UCRetailAllocator@@@Z
+stand-in 004df2d4 -> 004b8920 ??0CRetailList_node0x10@@QAE@ABUCRetailAllocator@@@Z | home self ??0list_T_0x8_004b8920@std@@QAE@UCRetailAllocator@@@Z
+stand-in 004e748a -> 004b8920 ??0CRetailList_CIntelligentPointer@@QAE@ABUCRetailAllocator@@@Z | home self ??0list_T_0x8_004b8920@std@@QAE@UCRetailAllocator@@@Z
+stand-in 00562ff0 -> 00569a80 ?_M_erase@?$CMap@$0CA@@@QAEXPAUSRbTreeNodeBase@@@Z | home self ?Erase@CRetailTree_erase00569a80@@QAEXPAUnode@1@@Z
+stand-in 00562ff0 -> 00566e10 ?clear@?$CList@$0BE@@@QAEXXZ | home self ?clear@?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator
+stand-in 00562ff0 -> 00566dc0 ?clear@?$CList@$0BM@@@QAEXXZ | home self ?Clear@CRetailList_00566dc0@@QAEXXZ
+stand-in 00562ff0 -> 00566110 ?_M_erase@?$CMap@$0BI@@@QAEXPAUSRbTreeNodeBase@@@Z | home self ?_M_erase@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboa
+stand-in 00562ff0 -> 00567980 ?_M_erase@?$CMap@$0BM@@@QAEXPAUSRbTreeNodeBase@@@Z | home self ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@st
+stand-in 0065b598 -> 00512890 ??1CCreaturePointerList@@QAE@XZ | home self ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocat
+stand-in 00747820 -> 00686800 ??0CTCBase@@QAE@PAVCThing@@@Z | home self ??0CTCBase@@QAE@AAVCThing@@@Z
+stand-in 007874c0 -> 00787340 ??1CSkeletalMorphArray@@QAE@XZ | home self ??1?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalM
+stand-in 007a07f0 -> 007a3910 ?clear@CBeamList@@QAEXXZ | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 007a07f0 -> 007a3910 ?clear@CBeamList@@QAEXXZ | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 007c3f10 -> 007c4e80 ?clear@?$_List_base@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$a | home self ?clear_CRetailList_007c4e80@CRetailList_007c4e80@@QAEXXZ
+stand-in 007e5f00 -> 00686800 ??0CTCBase@@QAE@PAVCThing@@@Z | home self ??0CTCBase@@QAE@AAVCThing@@@Z
+CALLTARGETS C_CTCTAB_1: 626 references, 0 BAD, 0 BAD VALUE, 18 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

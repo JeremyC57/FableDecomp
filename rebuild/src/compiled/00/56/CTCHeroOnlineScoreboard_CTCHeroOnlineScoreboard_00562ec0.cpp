@@ -1,5 +1,5 @@
 // CTCHeroOnlineScoreboard::CTCHeroOnlineScoreboard(CThing& thing) -- online-scoreboard component constructor: no HTTP connection, empty picture cache / local scoreboard / activity table / clan lists / downloaded scoreboard, idle states (task state 100), no screens; sets the two static scoreboard strings, registers the component and fills the activity table
-// Leaf: ??0CTCHeroOnlineScoreboard
+// Leaf: ??0CTCHeroOnlineScoreboard@@QAE@AAVCThing@@@Z
 // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CTCHeroOnlineScoreboard@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCHeroOnlineScoreboard@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -21,6 +21,11 @@
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013B8AF0 ConsoleVarScoreboardServerIPAddress (global; initializer 0x0121A750), was g_ScoreboardServer.
 //   0x013B8AF4 ConsoleVarServerScoresAgent (global; initializer 0x0121A770), was g_ScoreboardPage.
+#define FABLE_RETAIL_CTCWIFE_MARRY
+#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
 class CThing;
 
@@ -94,15 +99,6 @@ template <int SIZE> struct CList {                      // STLport list (_List_b
     }
 };
 
-class CTCBase { public:
-    CTCBase(CThing& thing);                             // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                // +0x04
-    bool    ToBeRemoved;                                // +0x08
-    bool    IsInGlobalUpdateTCs;                        // +0x09
-public:
-    void AddToGlobalTCs();   // 0x00686ED0
-};
 
 namespace LHNetworkLib { class LHHttp2; }
 struct CHttpScopedPtr {                                 // scoped_ptr<LHNetworkLib::LHHttp2>
@@ -116,7 +112,17 @@ extern CCharString ConsoleVarScoreboardServerIPAddress;                  // 0x01
 extern CCharString ConsoleVarServerScoresAgent;                    // 0x013B8AF4 (descriptive: the script path)
 extern bool        g_bScoreboardInitialised;            // 0x013B8AE0
 
-class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 0x0124DB34
+class CTCHeroOnlineScoreboard : public CTCBase {   // vtable 0x0124DB34
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroOnlineScoreboard();
+    virtual bool HasFrameUpdate() const;
+    virtual void GlobalUpdate(bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
     CHttpScopedPtr   PHttp;                             // +0x0c
     CMap<0x1c>       PictureCache;                      // +0x10 map<long, CCountedPointer<CTexture> >
     CMap<0x18>       LocalScoreboard;                   // +0x1c map<EOnlineScoreboardActivity, float>
@@ -133,7 +139,6 @@ class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 
     CComponent*      PConnectingMessage;                // +0x60
     CComponent*      PConnectingMessage1;               // +0x64
     CTCHeroOnlineScoreboard(CThing& thing);
-    virtual ~CTCHeroOnlineScoreboard();
     private:
     void InitialiseActivityInfo();
     public:

@@ -18,6 +18,9 @@
 // Shape: the class declares no destructor; ~vector<long> (trivial _Destroy) and ~_Vector_base (`if (_M_start)
 //   deallocate`) inline into it. The constructor is defined here (as the CTCHeroPodium TU does) so the vftable, the scalar
 //   deleting destructor and with them the implicit destructor are emitted.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -50,23 +53,20 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CThing;
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 #include "engine/C3DVector.h"
 
-class CTCHeroPodium : public CTCBase { public:              // vtable 0x0126A89C
+class CTCHeroPodium : public CTCBase {   // vtable 0x0126A89C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnInitialActivate();
+public:
     long              NumberOfCrowdOccupants;               // +0x0C
     std::vector<long> CrowdOccupation;                      // +0x10
     C3DVector         E_X;                                  // +0x1C

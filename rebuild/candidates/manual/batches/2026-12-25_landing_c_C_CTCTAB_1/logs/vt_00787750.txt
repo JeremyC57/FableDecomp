@@ -1,0 +1,3 @@
+00787750.obj ??_7CTCBob@@6B@ retail 0126b76c slots 28 OK notes 0
+  0 OK 00787a40 ??_ECTCBob@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

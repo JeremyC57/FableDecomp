@@ -17,6 +17,9 @@
 // (0x007AEF60); members die in reverse declaration order: the CIntelligentPointer members have no
 // destructor of their own (the base dtor is called directly), the CDefPointer dtor is `if (Object)
 // { Object->Release(); Object = 0; }`, the timer's implicit dtor frees its vector then its pointer.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* p);                     // 0x00BFEA14
 
 class CThing { public:
@@ -89,14 +92,18 @@ struct CWillButtonHelperTimer {                             // retail 0x34 bytes
     long                        LevelToCast;                // +0x30
 };
 
-class CTCBase { public:
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCFireballSpell : public CTCBase { public:                         // vtable 0x0126E964
+class CTCFireballSpell : public CTCBase {   // vtable 0x0126E964
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCFireballSpell();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CWillButtonHelperTimer                         Timer;                    // +0x0c
     CDefPointer<CSpecialAbilitiesFireballSpellDef> PDef;                     // +0x40
     unsigned long                                  InitLoopingSound;         // +0x44
@@ -112,7 +119,6 @@ class CTCFireballSpell : public CTCBase { public:                         // vta
     long                                           MaxLevelAllowableByStamina;   // +0x74
     long                                           ReleaseDelayFrameCount;   // +0x78
     bool                                           SpellFinished;            // +0x7c
-    virtual ~CTCFireballSpell();
 };
 
 CTCFireballSpell::~CTCFireballSpell()

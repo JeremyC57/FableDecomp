@@ -13,17 +13,12 @@
 // `and dword ptr [esi+24h],0`; the intelligent-pointer destructors add nothing to the out-of-line base destructor. The
 // `??1` is emitted through a `new CTCLightningNode` factory (the `??_G` calls it out of line). Size-optimised TU (the
 // `and` zero store); the def pointer's destructor and Release are `__forceinline` (the size TU would call them).
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 class CThing;
 struct CLightningBranchPointer;
 
-class CTCBase { public:
-    CTCBase(CThing* owner);                        // 0x00686800
-    virtual ~CTCBase();                            // 0x00686830
-    CThing* m_pThing;                              // +0x04
-    long    m_baseWord;                            // +0x08
-};
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -33,6 +28,8 @@ class CBaseObjectPointer;
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 
 
 struct CDefBase {                                  // counted def: vptr, count at +4
@@ -59,7 +56,17 @@ struct CLightningDefPointer {                      // CDefPointer<CLightningDef 
 };
 
 
-class CTCLightningNode : public CTCBase { public:
+class CTCLightningNode : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     class CLightningBranch;
     CIntelligentPointer<CThing>       PParent;            // +0x0c
     CIntelligentPointer<const CThing> PSourceOfFaction;   // +0x14
@@ -67,11 +74,12 @@ class CTCLightningNode : public CTCBase { public:
     CLightningDefPointer              PDef;               // +0x24
     long                              Timer;              // +0x28
     std::vector<CCountedPointer<CLightningBranch> > LightningBranches;  // +0x2c
-    CTCLightningNode(CThing* owner) : CTCBase(owner), Timer(0) { }
-    virtual void v01();
+    CTCLightningNode(CThing* owner) : CTCBase(*owner), Timer(0) { }
 };
 
 CTCLightningNode* CreateLightningNode(CThing* owner)
 {
     return new CTCLightningNode(owner);
 }
+
+#pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected

@@ -1,0 +1,3 @@
+004d6760.obj ??_7CTCAbsorbHits@@6B@ retail 0123e764 slots 28 OK notes 0
+  0 OK 004d992b ??_ECTCAbsorbHits@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

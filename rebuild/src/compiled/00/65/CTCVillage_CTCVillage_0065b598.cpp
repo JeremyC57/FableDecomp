@@ -29,6 +29,7 @@
 //   list; its six destructor calls bind ~_List_base 0x004B8940 (was the stand-in ??1CThingPointerList@@QAE@XZ).
 // The other list members are the shared STLport list too: each destructor call binds ~_List_base of its element type (were the stand-ins ??1CMarkerPointerList and
 //   eight like it). VillagePeople keeps its own model.
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 class CTCBase;
@@ -41,6 +42,8 @@ class CTCVillage;
 #include "engine/CVectorMap.h"
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #include "stlport/fable_map.h"
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -118,14 +121,22 @@ struct CVillageDefPointer {                     // CDefPointer<const CVillageDef
     }
 };
 
-class CTCBase {
-public:
-    virtual ~CTCBase();                         // 0x00686830
-    unsigned char _pad_0x04[0x8];
-};
 
 #pragma pack(push, 1)
-class CTCVillage : public CTCBase { public:                   // vtable 0x0125A9AC
+class CTCVillage : public CTCBase {   // vtable 0x0125A9AC
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCVillage();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnKill();
+    virtual void OnInitialActivate();
+public:
     long  TorchTasksUpdateFrame;                // +0x0c
     long  FrameStartedSecuritySweep;            // +0x10
     float PositionPlayerWasInWhenSecuritySweepCalculated[3];   // +0x14
@@ -157,7 +168,6 @@ class CTCVillage : public CTCBase { public:                   // vtable 0x0125A9
     CBaseIntelligentPointer GuardWarningHero;   // +0xdc
     bool                   CurrentIsHeroCriminal;   // +0xe4
     unsigned char          _pad_0xe5[3];
-    virtual ~CTCVillage();
 };
 #pragma pack(pop)
 

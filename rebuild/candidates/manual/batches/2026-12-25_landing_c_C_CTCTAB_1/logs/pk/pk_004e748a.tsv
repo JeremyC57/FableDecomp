@@ -1,0 +1,5 @@
+# leaf ??0CTCCarrying@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRetailVector_SCarrySlot@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CVectorMap_CarrySlots@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+EQ	EQ	004e74dc	t	pickany	28	28	n	y	??_GCTCCarrying@@UAEPAXI@Z

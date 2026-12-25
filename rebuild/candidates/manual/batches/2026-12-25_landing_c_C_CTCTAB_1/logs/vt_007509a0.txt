@@ -1,0 +1,5 @@
+007509a0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007509a0.obj ??_7CTCDiscovery@@6B@ retail 012695f4 slots 28 OK notes 0
+  0 OK 00750a60 ??_ECTCDiscovery@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

@@ -18,22 +18,22 @@
 //   CTCFishingRod model (0x007E24D0): CBaseClass -> CBaseClassNonCopyable -> CTCBase.
 // Shape: the class declares no destructor; its constructor is defined here (as the CTCCameraCollision TU does) so the
 //   vftable, the scalar deleting destructor and with them the implicit destructor are emitted.
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"
 #include "engine/CBaseClassNonCopyable.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CCameraCollisionDef;
 
-class CTCBase : public CBaseClassNonCopyable {
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCCameraCollision : public CTCBase {                 // vtable 0x01270394
+class CTCCameraCollision : public CTCBase {   // vtable 0x01270394
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void OnCreate();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
 public:
     CTCCameraCollision(CThing& parent);
     CDefPointer<const CCameraCollisionDef> CameraCollisionDef;   // +0x0C

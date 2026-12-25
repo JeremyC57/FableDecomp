@@ -15,7 +15,10 @@
 // Shape: `CTCDParticleEmitter* emitter = 0;` before the GetPItem call gives `xor edi,edi`; the CThing dead flag is bit 0
 //   of +0x91; the two hand-effect members stay in ebx/ebp for their destructor calls; the def release is the pointee's
 //   inline Release() followed by `Object = 0`.
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CTCBase;
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -121,15 +124,19 @@ struct CLightningSpellDefPointer {              // CDefPointer<const CSpecialAbi
     }
 };
 
-class CTCBase {
-public:
-    virtual ~CTCBase();                         // 0x00686830
-    CThing* ParentThing;                        // +0x04
-    unsigned char _pad_0x08[0x4];
-};
 
 #pragma pack(push, 1)
-class CTCWillLightning : public CTCBase { public:             // vtable 0x0126C724
+class CTCWillLightning : public CTCBase {   // vtable 0x0126C724
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+    virtual ~CTCWillLightning();
+public:
     long  WeaponState;                          // +0x0c
     bool  LeftHandAnim;                         // +0x10
     CIntelligentPointer<CThing> PItemRemoved;       // +0x11
@@ -147,7 +154,6 @@ class CTCWillLightning : public CTCBase { public:             // vtable 0x0126C7
     CIntelligentPointer<CThing> m_tpLeftHandEffect; // +0x78
     CIntelligentPointer<CThing> m_tpRightHandEffect;// +0x80
     CIntelligentPointer<CThing> PTargetOverride;    // +0x88
-    virtual ~CTCWillLightning();
 };
 #pragma pack(pop)
 

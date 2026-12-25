@@ -22,10 +22,16 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 class CThingAICreature;
 
-class CTCGossip : public CTCBase { public:
+class CTCGossip : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     CIntelligentPointer<CThingAICreature> Gossipee;      // +0x0c
     bool                                 MyTurnToSpeak; // +0x14
     CTCGossip(CThing& owner);

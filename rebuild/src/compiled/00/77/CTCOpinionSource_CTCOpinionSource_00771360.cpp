@@ -11,6 +11,9 @@
 // (CCountedPointer, two words) +0x78, VirtualDeed +0x80, VirtualDeedID +0x84, FrameToClearVirtualDeed +0x88 (uninitialised).
 // Shape: the vector's inline constructor comes first, so every store follows the vtable store, in declaration order,
 // through one zero register.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 struct CLongVector {                                // std::vector<long>
@@ -31,15 +34,19 @@ struct COpinionSetPointer {                         // CCountedPointer<COpinionS
     COpinionSetPointer() : m_pObject(0), m_pBlock(0) {}
 };
 
-class CTCBase {
-public:
-    virtual void v00();
-    CThing*       ParentThing;                      // +0x04
-    unsigned char _pad08[4];
-    CTCBase(CThing& parent);                        // 0x00686800
-};
 
-class CTCOpinionSource : public CTCBase { public:
+class CTCOpinionSource : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnRemove();
+    virtual void OnKill();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual ~CTCOpinionSource();   // 0x00771A90: the deleting destructor 0x00771A70 calls it
+public:
     CLongVector        DefStack;                    // +0x0c
     bool               UseNavLineOfSight;           // +0x18
     bool               WitnessesWillNotAttack;      // +0x19
@@ -58,7 +65,6 @@ class CTCOpinionSource : public CTCBase { public:
     long               VirtualDeedID;               // +0x84
     unsigned long      FrameToClearVirtualDeed;     // +0x88
     CTCOpinionSource(CThing& parent);
-    virtual void v00();
 };
 
 CTCOpinionSource::CTCOpinionSource(CThing& parent)

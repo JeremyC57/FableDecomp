@@ -1,0 +1,15 @@
+# leaf ??0CTCTurncoat@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCTurncoatDef@@@@QAE@W4ENullDef@@@Z
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCTurncoatDef@@@@QBEPBVCTurncoatDef@@XZ
+EQ	EQ	007c7f50	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCTurncoatDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@V?$CIntelligentPointer@VCThing@@@@@@QAE@PAV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	007c7f80	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCTurncoatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCTurncoatDef@@@@QBEPBVCTurncoatDef@@XZ
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ

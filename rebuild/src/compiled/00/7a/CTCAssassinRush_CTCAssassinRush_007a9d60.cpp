@@ -20,6 +20,9 @@
 //   retail): AssassinEndSeconds +0x4C (the landed FrameUpdate reads DistFromFloor +0x44 for the blur height).
 // Shape: user-written dtor `if (RadialBlurFadeKey) { ...RadialBlurFadeOut(PDef->AssassinEndSeconds, RadialBlurFadeKey);
 //   RadialBlurFadeKey = 0; }`; CCountedPointer's member dtor (`ReleaseData(); Data = 0; Info = 0;`).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 void __cdecl operator delete(void* block);                  // 0x00BFE9BC
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
@@ -55,10 +58,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -107,14 +106,6 @@ template <class T> class CDefPointer { public:
 };
 
 class CWorld;
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-protected:
-    CWorld& GetWorld() const;                               // 0x00686A70
-};
 
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
@@ -154,7 +145,18 @@ class CSpecialAbilitiesAssassinRushDef : public CParentDefClassBase { public:
 };
 
 class CCreatureActionBase;
-class CTCAssassinRush : public CTCBase { public:           // vtable 0x0126CF2C
+class CTCAssassinRush : public CTCBase {   // vtable 0x0126CF2C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCAssassinRush();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CIntelligentPointer<CThing>                         PTarget;                        // +0x0C
     CDefPointer<const CSpecialAbilitiesAssassinRushDef> PDef;                           // +0x14
     CIntelligentPointer<CThing>                         AssassinTrail;                  // +0x18
@@ -182,7 +184,6 @@ class CTCAssassinRush : public CTCBase { public:           // vtable 0x0126CF2C
     bool                                                FakeCollideWithSomething;       // +0x9F
     long                                                RushDelayFrameCount;            // +0xA0
     bool                                                CompletedExitModes;             // +0xA4
-    virtual ~CTCAssassinRush();
 };
 
 CTCAssassinRush::~CTCAssassinRush()

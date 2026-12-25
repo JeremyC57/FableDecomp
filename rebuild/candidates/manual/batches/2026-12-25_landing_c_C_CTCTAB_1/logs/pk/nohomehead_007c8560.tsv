@@ -1,0 +1,5 @@
+??$_Destroy@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0@Z
+??$_Destroy@PAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@@Z
+??1?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCThingGameObject@@@std@@QAEXPAPAVCThingGameObject@@I@Z

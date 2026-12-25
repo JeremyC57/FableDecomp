@@ -1,5 +1,5 @@
 // CTCSpecialAbilities::CTCSpecialAbilities(CThing& thing) -- construct the hero special-abilities component: no mutex/bed flags, no current ability, an empty undead-follower list, the owning creature, and an ability-availability vector resized to the 20 hero abilities (all available)
-// Leaf: ??0CTCSpecialAbilities
+// Leaf: ??0CTCSpecialAbilities@@QAE@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072C6E0, 159 bytes (176 with padding), `ret 4`.
 // Label correction: catalog "CEngineSubPrimitive2DClockSprite_ctor" (the base constructor 0x00686800 carries that
 //   propagated label; it is CTCBase::CTCBase(CThing&): ParentThing +4, two flag bytes, vtable 0x0125BE0C).  The only
@@ -22,9 +22,12 @@
 // NF75 (round 7, land1117fu q10917): the local CBoolVector / allocator / _STLP_alloc_proxy / __copy_trivial stand-ins are replaced by
 //   the shared STLport std::vector<bool> of stlport/fable_containers.h (Ego_r.pdb CTCSpecialAbilities::AbilityAvailability is
 //   std::vector<bool>); the fill-insert call binds ?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z (0x004676EF).
+#define FABLE_RETAIL_CTCBASE
 extern "C" void* __cdecl malloc(unsigned int size);                                  // 0x00BFEA0E
 
 #include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 
 class CThing;
 class CThingCreatureBase;
@@ -54,18 +57,22 @@ struct CUndeadFollowerList {                    // STLport list<CUndeadFollower>
     ~CUndeadFollowerList();
 };
 
-class CTCBase {
-public:
-    CTCBase(CThing& thing);                     // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                        // +0x04
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-};
 
 enum EHeroAbility { HERO_ABILITY_NULL = 0, NUMBER_OF_HERO_ABILITIES = 20 };
 
 class CTCSpecialAbilities : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnSetInLimbo(bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+private:
+    virtual void OnKill();
+
 public:
     CTCSpecialAbilities(CThing& thing);
     virtual ~CTCSpecialAbilities();

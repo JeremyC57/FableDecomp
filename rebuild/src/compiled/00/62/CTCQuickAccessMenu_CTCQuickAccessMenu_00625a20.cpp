@@ -16,6 +16,9 @@
 // Shape: user body `RemoveFromGlobalTCs(); for (i < Components.size()) delete Components[i]; Components.clear();
 //   ClearObservers(); ClearActionParams(); CList::GPreviousSelected.clear(); ClearBastardChild();`, then the implicit vector
 //   dtor (free of the block) and the base dtor.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
 
@@ -87,18 +90,7 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_b
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();
-};
 class CThing;
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-    void RemoveFromGlobalTCs();                             // 0x00686DF0
-};
 
 namespace NUISystem {
 class CComponent { public: virtual ~CComponent(); };
@@ -166,13 +158,21 @@ template <> inline void std::_List_base<NUISystem::CList*, std::allocator<NUISys
     this->_M_node._M_data->_M_prev = this->_M_node._M_data;
 }
 
-class CTCQuickAccessMenu : public CTCBase { public:
+class CTCQuickAccessMenu : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCQuickAccessMenu();
+    virtual void OnCreate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void GlobalUpdate(bool);
+public:
     bool                                    Active;                       // +0x0C
     std::vector<NUISystem::CComponent*>     Components;                   // +0x10
     bool                                    Quitting;                     // +0x1C
     double                                  LastRenderTime;               // +0x20
     bool                                    FirstRenderFrame;             // +0x28
-    virtual ~CTCQuickAccessMenu();
 };
 
 CTCQuickAccessMenu::~CTCQuickAccessMenu()

@@ -1,0 +1,3 @@
+006259e0.obj ??_7CTCQuickAccessMenu@@6B@ retail 01258b74 slots 28 OK notes 0
+  0 OK 00628610 ??_ECTCQuickAccessMenu@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

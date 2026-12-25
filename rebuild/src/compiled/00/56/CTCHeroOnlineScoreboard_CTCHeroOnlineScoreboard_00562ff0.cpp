@@ -14,6 +14,9 @@
 //   rightmost / count reset through the re-read header) then the header deallocate; list: out-of-line clear, then the
 //   sentinel free; vector: `__destroy_aux(first, last, __false_type())` then the storage free; scoped_ptr: `delete px`.
 //   The `__false_type` temporary is the top byte of the `push ecx` frame word.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 class CThing;
 
@@ -98,17 +101,20 @@ struct CHttpScopedPtr {                                 // scoped_ptr<LHNetworkL
     ~CHttpScopedPtr() { delete px; }
 };
 
-class CTCBase { public:
-    virtual ~CTCBase();                                 // 0x00686830
-    CThing* ParentThing;                                // +0x04
-    bool    ToBeRemoved;                                // +0x08
-    bool    IsInGlobalUpdateTCs;                        // +0x09
-    void RemoveFromGlobalTCs();                         // 0x00686DF0
-};
 
 struct CComponent;
 
-class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 0x0124DB34
+class CTCHeroOnlineScoreboard : public CTCBase {   // vtable 0x0124DB34
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroOnlineScoreboard();
+    virtual bool HasFrameUpdate() const;
+    virtual void GlobalUpdate(bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
     class CActivity { unsigned char _body[0x10]; };
     CHttpScopedPtr    PHttp;                            // +0x0c
     CMap<0x1c>        PictureCache;                     // +0x10 map<long, CCountedPointer<CTexture> >
@@ -125,7 +131,6 @@ class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 
     CComponent*       PClanMenuEntry;                   // +0x5c
     CComponent*       PConnectingMessage;               // +0x60
     CComponent*       PConnectingMessage1;              // +0x64
-    virtual ~CTCHeroOnlineScoreboard();
 };
 
 CTCHeroOnlineScoreboard::~CTCHeroOnlineScoreboard()

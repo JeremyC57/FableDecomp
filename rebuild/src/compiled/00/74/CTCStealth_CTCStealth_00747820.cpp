@@ -1,5 +1,5 @@
 // CTCStealth::CTCStealth(CThing& thing) -- CTCBase(thing), every flag false, speeds zero, timers and handles -1, an empty danger-things vector, then fetch the stealth sub-def
-// Leaf: ??0CTCStealth
+// Leaf: ??0CTCStealth@@QAE@AAVCThing@@@Z
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCStealth@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCStealth@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00747820, length 102 bytes (`ret 4`); stores vtable 0x012689EC (CTCStealth, rtti-vtables.tsv).
 // Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, CDefClassBase::GetSubDef<CStealthDef>(CDefPointer<const CStealthDef>*) @ 0x00748900
@@ -9,6 +9,8 @@
 // DangerThings (STLport vector, 16-byte elements) +0x38, MaxNumberOfDangerThings +0x44, RegionBasedMaxNumberOfDangerThings +0x48.
 // Shape: init list in declaration order; the zeroes share eax, the -1s ecx (`or ecx,-1`); the vector as the STLport _Vector_base +
 // _STLP_alloc_proxy model.
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+namespace NTCMessages { class CMessageBase; }
 class CThing;
 class CStealthDef;
 template<class T> class CDefPointer { public:
@@ -44,14 +46,56 @@ template<class T> struct CVector : CVectorBase<T> { // STLport vector<T> (12 byt
 struct CDangerThing {                               // pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>, 16 bytes
     unsigned char _data[16];
 };
-class CTCBase { public:
+class CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
     virtual ~CTCBase();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
+    virtual void OnRemove();
+    virtual void ConstructFromParams(const CTCParamsBase &);
+    virtual void OnCreate();
+    virtual void InitialActivate();
+    virtual void OnInitialActivate();
+    virtual void RenderUpdate(float);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void BulletTimeFrameUpdate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void Copy(const CTCBase &);
+    virtual void OnDie();
+    virtual void OnKill();
+    virtual void OnLevelUnload();
+    virtual void OnSetInLimbo(bool);
+    virtual bool Validate(CCharString &) const;
+    virtual bool IsFreeForDeletion() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool IsSerialisableForHeroState() const;
+    virtual ETCInterfaceType GetInterfaceType() const = 0;
+    virtual CCharString GetClassTypeName() const = 0;
+    virtual bool IsComponentSerialisable() const;
+    virtual bool IsDriver() const;
+    virtual bool IsCopyable() const;
+    virtual void GlobalUpdate(bool);
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+public:
     CThingDefHolder* ParentThing;                   // +0x04
     bool ToBeRemoved;                               // +0x08
     bool IsInGlobalUpdateTCs;                       // +0x09
     CTCBase(CThing* thing);                         // 0x00686800
 };
-class CTCStealth : public CTCBase { public:                       // vtable 0x012689EC
+class CTCStealth : public CTCBase {   // vtable 0x012689EC
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void OnSetInLimbo(bool);
+public:
     bool  Viewable;                                 // +0x0c
     bool  Smellable;                                // +0x0d
     bool  Hearable;                                 // +0x0e

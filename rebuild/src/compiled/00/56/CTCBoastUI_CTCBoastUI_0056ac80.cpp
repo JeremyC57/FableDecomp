@@ -15,6 +15,9 @@
 // Shape: user body `RemoveFromGlobalTCs(); for (unsigned long i = 0; i < Components.size(); ++i) delete Components[i];
 //   Components.clear();` (size re-read each pass; `jbe` = unsigned), then the implicit member dtors: the vector frees its block,
 //   the map's ~_Rb_tree clears (out-of-line _M_erase when node_count != 0) and ~_Rb_tree_base frees the header.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
 
@@ -117,18 +120,7 @@ class map { public:
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();
-};
 class CThing;
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-    void RemoveFromGlobalTCs();                             // 0x00686DF0
-};
 namespace NUISystem {
 class CComponent { public: virtual ~CComponent(); };
 class CMenuEntry;
@@ -156,7 +148,16 @@ class CQuestManager { public:
     };
 };
 
-class CTCBoastUI : public CTCBase { public:
+class CTCBoastUI : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBoastUI();
+    virtual void OnCreate();
+    virtual void GlobalUpdate(bool);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+public:
     std::map<NUISystem::CMenuEntry*, CQuestManager::CBoast> BoastGroups;   // +0x0C
     bool                                  Active;                         // +0x18
     std::vector<NUISystem::CComponent*>   Components;                     // +0x1C
@@ -164,7 +165,6 @@ class CTCBoastUI : public CTCBase { public:
     bool                                  AllowedToOpen;                  // +0x29
     bool                                  ActivationRequested;            // +0x2A
     bool                                  ActivateLater;                  // +0x2B
-    virtual ~CTCBoastUI();
 };
 
 CTCBoastUI::~CTCBoastUI()

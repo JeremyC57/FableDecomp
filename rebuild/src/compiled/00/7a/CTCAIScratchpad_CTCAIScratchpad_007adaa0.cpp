@@ -22,20 +22,26 @@
 
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma pack(pop)
 
 enum EScriptingStateGroups;                                 // MS forward enum (Ego_r CTCAIScratchpad::ScriptingStateGroup)
 class CAIScratchpadDef;
 
-class CTCAIScratchpad : public CTCBase {                    // vtable 0x0126D07C
+class CTCAIScratchpad : public CTCBase {   // vtable 0x0126D07C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    CTCAIScratchpad(CThing& thing);                         // ??0CTCAIScratchpad@@QAE@AAVCThing@@@Z (0x007ABB80)
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
-protected:
-    virtual void OnSerialise(CPersistContext& context, bool loading);
 private:
     virtual void OnCreate();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+public:
+    CTCAIScratchpad(CThing& thing);                         // ??0CTCAIScratchpad@@QAE@AAVCThing@@@Z (0x007ABB80)
+protected:
+private:
 public:
     unsigned long         ThankingPhrase;                   // +0x0C
     unsigned long         IgnoringPhrase;                   // +0x10

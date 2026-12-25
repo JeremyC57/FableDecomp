@@ -19,6 +19,9 @@
 //   deallocate; `~_Rb_tree` = inline clear(), then `~_Rb_tree_base` frees the header) and CDefPointer's inline release
 //   (`if (Object) { Object->ReleaseReference(); Object = 0; }`, the pointee's inline `if (--m_refCount == 0)
 //   Destroy();` keeping the pointer in ecx; spelled with `--Object->m_refCount` the member is re-read after the decrement).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
 
 enum EObjectAugmentationType { OBJECT_AUGMENTATION_TYPE_NONE };
@@ -300,15 +303,19 @@ struct AttackParticleAndEndPoints {                         // Ego_r.pdb, 24 byt
     CIntelligentPointer<CThing> ParticleEffect;             // +0x10
 };
 
-class CTCBase {
-public:
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* PThing;                                         // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCObjectAugmentations : public CTCBase {             // vtable 0x0126A3A4
+class CTCObjectAugmentations : public CTCBase {   // vtable 0x0126A3A4
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCObjectAugmentations();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnInitialActivate();
+    virtual void OnSetInLimbo(bool);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
 public:
     typedef std::map<EObjectAugmentationType, CObjectAugmentationSoundSet> CSoundMap;
     CDefPointer<const CObjectAugmentationsDef>               PDef;                          // +0x0C
@@ -323,7 +330,6 @@ public:
     long                                                     CurPeriod;                     // +0x60
     bool                                                     InStrikeAction;                // +0x64
     CIntelligentPointer<CThing>                              ProjectileTrailEffect;         // +0x65
-    virtual ~CTCObjectAugmentations();
 private:
     void ClearAllParticleEffects();                         // 0x007674A0
 };

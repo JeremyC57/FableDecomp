@@ -1,0 +1,3 @@
+004d63ba.obj ??_7CTCDestroyThingOnSpecialAbilityFinish@@6B@ retail 0123e20c slots 28 OK notes 0
+  0 OK 004d9564 ??_ECTCDestroyThingOnSpecialAbilityFinish@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

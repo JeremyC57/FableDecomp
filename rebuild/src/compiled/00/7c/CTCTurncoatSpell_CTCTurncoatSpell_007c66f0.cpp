@@ -10,6 +10,9 @@
 //   its PDB names: Timer (CWillButtonHelperTimer, retail 0x34: PCreature +0x08, WillPowerUpAccumulatedTimings +0x18) +0x0C,
 //   PDef +0x40, PTarget +0x44, PItemRemoved +0x54, TurncoatingEffectOnMe / OnTarget / OnMeOutOfRange +0x74 / +0x7C / +0x84.
 // Shape: empty user body; members in reverse order (CWillButtonHelperTimer's implicit dtor expanded: vector then PCreature).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 
 namespace std {
@@ -75,18 +78,18 @@ public:
     long                         LevelToCast;                            // +0x30
 };
 
-class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCTurncoatSpell : public CTCBase {                   // vtable 0x0126E5C4
+class CTCTurncoatSpell : public CTCBase {   // vtable 0x0126E5C4
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
     virtual ~CTCTurncoatSpell();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CWillButtonHelperTimer                      Timer;                              // +0x0C
     CDefPointer<const CSpecialAbilitiesTurncoatSpellDef> PDef;                      // +0x40
     CIntelligentPointer<CThingCreatureBase>     PTarget;                            // +0x44

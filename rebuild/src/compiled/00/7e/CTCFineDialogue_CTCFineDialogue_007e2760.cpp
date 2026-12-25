@@ -5,15 +5,20 @@
 // (g_vtbl_CInputProcessManager bound to 0x01270274); the vtable it stores is CTCFineDialogue's (reloc_bindings
 // ??_7CTCFineDialogue@@6B@ -> 0x01270274, catalog name CTCFineDialogue::~CTCFineDialogue).
 
-class CTCBase {
-public:
-    virtual ~CTCBase();               // 0x00686830
-    void RemoveFromGlobalTCs();       // 0x00686DF0
-};
 
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CTCFineDialogue : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
     virtual ~CTCFineDialogue();
+    virtual bool HasFrameUpdate() const;
+    virtual void GlobalUpdate(bool);
+
+public:
 };
 
 CTCFineDialogue::~CTCFineDialogue()

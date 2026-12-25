@@ -9,9 +9,15 @@
 // Shape: speed TU; `xor al,al` and both byte initialisers are scheduled before the derived vtable store.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
-class CTCTrespassable : public CTCBase { public:
+class CTCTrespassable : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     bool Trespassable;                                      // +0x0c
     bool IsBeingTrespassedIn;                               // +0x0d
     CTCTrespassable(CThing& parent);

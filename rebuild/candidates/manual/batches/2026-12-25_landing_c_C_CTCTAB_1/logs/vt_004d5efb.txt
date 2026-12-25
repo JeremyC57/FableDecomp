@@ -1,0 +1,3 @@
+004d5efb.obj ??_7CTCAmbientBird@@6B@ retail 0123dc0c slots 28 OK notes 0
+  0 OK 004d9305 ??_ECTCAmbientBird@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

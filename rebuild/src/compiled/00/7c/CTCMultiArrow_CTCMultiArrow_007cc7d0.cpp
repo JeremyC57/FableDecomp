@@ -15,6 +15,7 @@
 // Init is a body call.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 class CBaseObject;
@@ -59,7 +60,17 @@ struct CDefPointerMultiArrow {                      // CDefPointer<const CSpecia
     CDefPointerMultiArrow() : m_pDef(0) {}
 };
 
-class CTCMultiArrow : public CTCBase { public:
+class CTCMultiArrow : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCMultiArrow();   // 0x007CBF60, called by the deleting destructor 0x007CC990
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CDefPointerMultiArrow                      PDef;   // +0x0c
     long                                       NumberOfShots;   // +0x10
     long                                       NumberInVolley;  // +0x14

@@ -1,0 +1,7 @@
+007e7640.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+007e7640.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+007e7640.obj ??_7CTCFireheartMinigame@@6B@ retail 012709cc slots 28 OK notes 0
+  0 OK 007e7eb0 ??_ECTCFireheartMinigame@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

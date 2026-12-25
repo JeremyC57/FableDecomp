@@ -1,0 +1,3 @@
+0072f040.obj ??_7CTCActionUseBuyHouse@@6B@ retail 01266a7c slots 32 OK notes 0
+  0 OK 0072f040 ??_ECTCActionUseBuyHouse@@UAEPAXI@Z ??_G bytes EQ (91)
+GATE2 OK

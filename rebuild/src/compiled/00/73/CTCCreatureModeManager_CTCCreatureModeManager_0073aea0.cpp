@@ -16,6 +16,7 @@ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 
 class CThing;
 class CAnimateThing;
@@ -92,6 +93,17 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _V
 }
 
 class CTCCreatureModeManager : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCCreatureModeManager();
+protected:
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnCreate();
+    virtual void InitialActivate();
+
 public:
     class CModeBase {
     public:
@@ -115,7 +127,6 @@ public:
         bool          Active;                               // +0x18
     };
     CTCCreatureModeManager(CThing& thing);
-    virtual ~CTCCreatureModeManager();
     void RemoveAllModes();
     bool AddMode(unsigned long modeType);                   // 0x0073AE10
     std::list<CCountedPointer<CModeBase> > PModes;          // +0x0C

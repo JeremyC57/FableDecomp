@@ -1,0 +1,3 @@
+0071a810.obj ??_7CTCMapwho@@6B@ retail 01265a3c slots 28 OK notes 0
+  0 OK 0071a810 ??_ECTCMapwho@@UAEPAXI@Z ??_G bytes EQ (58)
+GATE2 OK

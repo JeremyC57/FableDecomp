@@ -1,0 +1,4 @@
+007676a0.obj ??_7CTCObjectAugmentations@@6B@ retail 0126a3a4 slots 28 OK notes 0
+  0 OK 0076c790 ??_ECTCObjectAugmentations@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 0069004d is in .text but no manifest function start (A4.1)
+GATE2 OK

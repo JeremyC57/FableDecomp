@@ -12,9 +12,16 @@
 // through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CEngineInternalPrimitive2DClockSprite;
 
-class CTCJackPillar : public CTCBase { public:
+class CTCJackPillar : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+public:
     CTCJackPillar(CThing& argument);
 };
 

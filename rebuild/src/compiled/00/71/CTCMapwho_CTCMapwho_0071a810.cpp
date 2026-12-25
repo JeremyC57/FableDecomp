@@ -1,6 +1,6 @@
 // CTCMapwho::~CTCMapwho() -- scalar deleting destructor: remove the thing from the mapwho when it is in (NThingMap::CThingMapManager::RemoveThing), run ~CTCBase and free the block when bit 0 of the flags is set
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071A810, length 58 bytes (the `??_G`; the catalog's "vector_deleting_destructor" label is the usual propagated name).
-// Leaf: ??_GCTCMapwho
+// Leaf: ??_GCTCMapwho@@UAEPAXI@Z
 // Callees: the CTCBase world-map accessor @ 0x00686D30 (`this` unused), NThingMap::CThingMapManager::RemoveThing @ 0x00637A10
 // (manager at world map +0x10), CTCBase::~CTCBase @ 0x00686830, operator delete @ 0x00BFE9BC. Vtable: CTCMapwho @ 0x01265A3C.
 // Layout: local model with the engine/CTCMapwho.h offsets (the generated header has no base, vptr or destructor).
@@ -8,6 +8,7 @@
 // after the manager load); its vtable store is scheduled between the bit test and the branch; the `??_G` is pulled into
 // the TU by a `new CTCMapwho` factory with the constructor inline; the destructor and RemoveFromMapwho are `__forceinline`
 // (otherwise the `??_G` collapses to `call ??1CTCMapwho ; delete`).
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
 class CThing;
 struct CThingMapCell;
@@ -18,20 +19,14 @@ class CTCMapwho;
 //   place of the global-scope stand-in `struct CThingMapManager { void DestroyMapwhoNode(CTCMapwho*); }` (untabled).
 #define FABLE_RETAIL_CTHINGMAPMANAGER
 #include "engine/CThingMapManager.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 
 class CWorldMap { public:
     unsigned char     _pad_0x00[0x10];
     NThingMap::CThingMapManager* m_pThingMapManager; // +0x10
 };
 
-class CTCBase { public:
-    CTCBase(CThing* owner);                        // 0x00686800
-    virtual ~CTCBase();                            // 0x00686830
-    CThing* m_pThing;                              // +0x04
-    long    m_baseWord;                            // +0x08
-protected:
-    CWorldMap& GetWorldMap();   // 0x00686D30
-};
 
 struct CMapwhoNode {
     CTCMapwho*     PMapwho;                        // +0x00
@@ -41,7 +36,17 @@ struct CMapwhoNode {
     CMapwhoNode() : PMapwho(0), PNext(0), PPrevious(0), PCell(0) { }
 };
 
-class CTCMapwho : public CTCBase { public:
+class CTCMapwho : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    FABLE_FORCEINLINE virtual ~CTCMapwho()
+    {
+        RemoveFromMapwho();
+    }
+    virtual void OnDie();
+public:
     CMapwhoNode   TLNode;                          // +0x0c
     CMapwhoNode   TRNode;                          // +0x1c
     CMapwhoNode   BLNode;                          // +0x2c
@@ -49,7 +54,7 @@ class CTCMapwho : public CTCBase { public:
     unsigned long SearchID;                        // +0x4c
     unsigned char InMapwho : 1;                    // +0x50 bit 0
     CTCMapwho(CThing* owner)
-        : CTCBase(owner), SearchID(0)
+        : CTCBase(*owner), SearchID(0)
     {
         InMapwho = 0;
         TLNode.PMapwho = this;
@@ -63,10 +68,6 @@ class CTCMapwho : public CTCBase { public:
             CWorldMap* map = (&GetWorldMap());
             map->m_pThingMapManager->RemoveThing(*this);
         }
-    }
-    FABLE_FORCEINLINE virtual ~CTCMapwho()
-    {
-        RemoveFromMapwho();
     }
 };
 

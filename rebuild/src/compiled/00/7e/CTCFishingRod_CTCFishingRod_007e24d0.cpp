@@ -17,22 +17,21 @@
 //   CTCHeroPodium model (0x00771F30): CBaseClass -> CBaseClassNonCopyable -> CTCBase.
 // Shape: the class declares no destructor; the constructor is defined here (as the CTCFishingRod TU does) so the vftable,
 //   the scalar deleting destructor and with them the implicit destructor are emitted.
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"
 #include "engine/CBaseClassNonCopyable.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CFishingRodDef;
 
-class CTCBase : public CBaseClassNonCopyable {
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCFishingRod : public CTCBase {                      // vtable 0x01270104
+class CTCFishingRod : public CTCBase {   // vtable 0x01270104
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
 public:
     CTCFishingRod(CThing& parent);
     CDefPointer<const CFishingRodDef> PDef;                 // +0x0C

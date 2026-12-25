@@ -10,9 +10,15 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
-class CTCMoneyReceiver : public CTCBase { public:        // 0x10 bytes
+class CTCMoneyReceiver : public CTCBase {   // 0x10 bytes
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     long AmountOfMoneyWanted;                       // +0x0c
     static long GetDefaultAmountOfMoneyWanted();    // 0x007898F0 (returns 50)
     CTCMoneyReceiver(CThing& owner);

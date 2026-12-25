@@ -15,10 +15,10 @@
 // Leaf: ??0CTCCarrying@@QAE@AAVCThing@@@Z
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCCarrying@@QAE@AAVCThing@@@Z).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 struct SCarrySlot;                                      // pair<long, CIntelligentPointer<CThing> >
@@ -46,7 +46,18 @@ struct CRetailList_CIntelligentPointer {                // retail std::list<CInt
     CRetailList_CIntelligentPointer(const CRetailAllocator& al = CRetailAllocator());   // 0x004B8920
 };
 
-class CTCCarrying : public CTCBase { public:
+class CTCCarrying : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCCarrying();   // 0x004E74F8, called by the deleting destructor 0x004E74DC
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnKill();
+    virtual void OnCreate();
+    virtual void OnSetInLimbo(bool);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+public:
     CVectorMap_CarrySlots           CarrySlots;         // +0x0c
     bool                            BypassFilters;      // +0x1c
     void*                           Key;                // +0x20

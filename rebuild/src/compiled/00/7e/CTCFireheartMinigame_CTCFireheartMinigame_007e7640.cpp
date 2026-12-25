@@ -18,6 +18,7 @@
 // passes the PDef address formed for its zero store.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 class CThing;
 class CFireheartMinigameDef;
 
@@ -58,7 +59,16 @@ template <class T> struct CRetailVector {                   // STLport vector (1
 };
 class CEnginePrimitiveHandle;
 
-class CTCFireheartMinigame : public CTCBase { public:                     // vtable 0x012709CC
+class CTCFireheartMinigame : public CTCBase {   // vtable 0x012709CC
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCFireheartMinigame();   // 0x007E7ED0, called by the deleting destructor 0x007E7EB0
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+public:
     CThing*  Markers[4][4];                                 // +0x0c
     bool     InSession;                                     // +0x4c
     bool     ForceQuit;                                     // +0x4d

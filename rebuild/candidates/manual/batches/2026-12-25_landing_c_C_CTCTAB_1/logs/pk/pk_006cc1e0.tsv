@@ -1,0 +1,12 @@
+# leaf ??1CTCCreatureNavigation@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAEPAPAVCNavigatorBase@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCNavigatorBase@@@std@@QAEXPAPAVCNavigatorBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCSteeringAgent@@@std@@QAEXPAPBVCSteeringAgent@@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAEAAPAVCNavigatorBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAE@XZ
+EQ	EQ	004df554	b,c	pickany	14	14	n	n	??1?$_Vector_base@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAE@XZ
+NEQ	NEQ	004df54f	b,c	pickany	14	5	n	n	??1?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
+EQ	EQ	006cd7f0	t	pickany	30	30	n	y	??_GCTCCreatureNavigation@@UAEPAXI@Z

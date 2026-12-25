@@ -1,0 +1,3 @@
+00771a90.obj : error LNK2005: "public: __thiscall CTCOpinionSource::CTCOpinionSource(class CThing &)" (??0CTCOpinionSource@@QAE@AAVCThing@@@Z) already defined in 00771360.obj
+007aff70.obj : error LNK2005: "public: __thiscall CTCBoss::CTCBoss(class CThing &)" (??0CTCBoss@@QAE@AAVCThing@@@Z) already defined in 007aefd0.obj
+007e24d0.obj : error LNK2005: "public: __thiscall CTCFishingRod::CTCFishingRod(class CThing &)" (??0CTCFishingRod@@QAE@AAVCThing@@@Z) already defined in 007e2450.obj

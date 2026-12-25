@@ -10,9 +10,15 @@
 // Shape: the 64-bit zero is two dword stores of one `xor eax,eax` register before the vtable store.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
-class CTCThingUIDDummyForSerialisation : public CTCBase { public:   // vtable 0x0126A724
+class CTCThingUIDDummyForSerialisation : public CTCBase {   // vtable 0x0126A724
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+public:
     unsigned __int64 ThingUID;                              // +0x10
     CTCThingUIDDummyForSerialisation(CThing& thing);
 };

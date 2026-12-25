@@ -1,0 +1,8 @@
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$_Vector_base@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAE@XZ
+??A?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAEAAPAVCNavigatorBase@@I@Z
+?begin@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAEPAPAVCNavigatorBase@@XZ
+?deallocate@?$allocator@PAVCNavigatorBase@@@std@@QAEXPAPAVCNavigatorBase@@I@Z
+?deallocate@?$allocator@PBVCSteeringAgent@@@std@@QAEXPAPBVCSteeringAgent@@I@Z
+?size@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QBEIXZ

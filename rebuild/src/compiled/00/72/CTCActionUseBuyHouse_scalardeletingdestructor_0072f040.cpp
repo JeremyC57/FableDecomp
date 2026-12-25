@@ -1,5 +1,5 @@
 // CTCActionUseBuyHouse::`scalar_deleting_destructor'(unsigned int) -- leave the global update list, release both def pointers, ~CTCBase, free if asked
-// Leaf: ??_GCTCActionUseBuyHouse
+// Leaf: ??_GCTCActionUseBuyHouse@@UAEPAXI@Z
 // Naming (NF457, r454b unit with 0x0072E690): the in-class CTCActionUseBuyHouse constructor takes `CThing&`, ??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z as both PDB name sets spell it (the out-of-line row 0x0072E690; this TU emits it as a COMDAT for the vftable helper below); same bytes.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072F040, length 91 bytes.
 // Callees: CTCBase::RemoveFromGlobalTCs @ 0x00686DF0 (landed; `this` in ecx), the def objects' virtual
@@ -19,17 +19,12 @@
 // emitted out of line in this TU (it inlines in 0x007EBDD0's): it is written as an empty
 // `__forceinline` destructor of a `__declspec(novtable)` model so it inlines without a vtable store.
 #include "fable_compiler.h"
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; class CThing; enum ETCInterfaceType; enum EWhenToActivate;
+namespace NTCMessages { class CMessageBase; }
 class CThing;
 
-class CTCBase { public:                                      // engine/CTCBase.h layout (0xc bytes)
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    CTCBase(CThing* thing);                           // 0x00686800
-    virtual ~CTCBase();                               // 0x00686830
-public:
-    void RemoveFromGlobalTCs();   // 0x00686DF0
-};
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 
 class CDefPointeeBase { public:                                    // counted definition object
     virtual void Destroy();                                 // slot 0
@@ -53,18 +48,33 @@ class CDefPointer { public:
 };
 
 struct __declspec(novtable) CTCActionUseBase : CTCBase {   // 0x14 bytes
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void OnActionUse(CThing &);
+    virtual EWhenToActivate GetWhenToActivate() const;
+    virtual bool IsUsableWhileThingPerformingAction() const;
+    virtual bool IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess() const;
     CDefPointer<CDefPointeeBase> PActionUseDef;             // +0x0c
     bool                         Usable;                    // +0x10
     CTCActionUseBase(CThing* owner);                        // 0x004DA939
     FABLE_FORCEINLINE ~CTCActionUseBase() { }
 };
 
-struct CTCActionUseBuyHouse : CTCActionUseBase {            // vtable 0x01266A7C
+struct CTCActionUseBuyHouse : CTCActionUseBase {   // vtable 0x01266A7C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCharString GetClassTypeName() const;
+    FABLE_FORCEINLINE virtual ~CTCActionUseBuyHouse() { RemoveFromGlobalTCs(); }
+    virtual void OnCreate();
+    virtual void OnActionUse(CThing &);
+    virtual void GlobalUpdate(bool);
     CDefPointer<CDefPointeeBase> PDef;                      // +0x14
     bool                         WaitingForConfirmation;    // +0x18
     long                         HouseQuestion;             // +0x1c
     CTCActionUseBuyHouse(CThing& owner) : CTCActionUseBase(&owner), WaitingForConfirmation(false) { }
-    FABLE_FORCEINLINE virtual ~CTCActionUseBuyHouse() { RemoveFromGlobalTCs(); }
 };
 
 CTCActionUseBuyHouse* CreateActionUseBuyHouse(CThing* owner)

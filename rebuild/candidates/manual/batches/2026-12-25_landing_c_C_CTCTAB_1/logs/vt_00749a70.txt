@@ -1,0 +1,7 @@
+00749a70.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00749a70.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00749a70.obj ??_7CTCNoise@@6B@ retail 01268a74 slots 28 OK notes 0
+  0 OK 00749a50 ??_ECTCNoise@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

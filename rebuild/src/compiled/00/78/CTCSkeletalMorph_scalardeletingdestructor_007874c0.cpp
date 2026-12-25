@@ -17,20 +17,15 @@
 // 2026-11-20 pick-any rule's declaration-only route): this TU is /O2, so with the body visible it emits speed-mode copies of ~CCountedPointer
 // and ReleaseData (53 bytes each, measured) where retail kept the clothing TU's /Os bodies (0x005BA4F1: 5 bytes, 0x005BA0F8: 44 bytes).
 // The leaf is the same either way (`call` the destructor).
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
 #include "engine/CCountedPointer.h"
+#include "engine/CTCBase.h"
+class CCharString; class CTCBase; enum ETCInterfaceType;
 class C3DSkeletalMorph;
 class CThing;
 
-class CTCBase { public:                                   // engine/CTCBase.h offsets, modelled polymorphic
-    virtual void v00();
-    CThing* ParentThing;                           // +0x04
-    bool    ToBeRemoved;                           // +0x08
-    bool    IsInGlobalUpdateTCs;                   // +0x09
-    CTCBase(CThing& owner);                        // 0x00686800
-    virtual ~CTCBase();                                    // 0x00686830
-};
 
 struct CSkeletalMorphArray {                       // CArray<CTCSkeletalMorph::CSkeletalMorph>, 0x0c bytes
     void* m_pData;
@@ -41,12 +36,19 @@ struct CSkeletalMorphArray {                       // CArray<CTCSkeletalMorph::C
 };
 
 
-class CTCSkeletalMorph : public CTCBase { public:                // vtable 0x0126B6F4
+class CTCSkeletalMorph : public CTCBase {   // vtable 0x0126B6F4
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    FABLE_FORCEINLINE virtual ~CTCSkeletalMorph() { }
+    virtual void OnCreate();
+    virtual void Copy(const CTCBase &);
+public:
     bool                         Changed;          // +0x0c
     CSkeletalMorphArray          Morphs;           // +0x10
     CCountedPointer<C3DSkeletalMorph> PSkeletalMorph; // +0x1c
     CTCSkeletalMorph(CThing& owner) : CTCBase(owner) { }
-    FABLE_FORCEINLINE virtual ~CTCSkeletalMorph() { }
 };
 
 CTCSkeletalMorph* Create_CTCSkeletalMorph(CThing& owner)

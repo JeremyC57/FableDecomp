@@ -1,0 +1,5 @@
+004e0cdf.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e0cdf.obj ??_7CTCPreCalculatedNavigationRoute@@6B@ retail 01242444 slots 28 OK notes 0
+  0 OK 004e2bab ??_ECTCPreCalculatedNavigationRoute@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

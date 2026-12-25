@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004d40bf   RELOCATION_MATCH PASS   CTCBlacksmiths
+004d6379   RELOCATION_MATCH PASS   CTCDestroyThingOnActionFinish
+0076d930   RELOCATION_MATCH PASS   CTCBandit
+007babc0   RELOCATION_MATCH PASS   CTCTavern
+
+WINS: 4
+  004d40bf RELOCATION_MATCH CTCBlacksmiths::??0CTCBlacksmiths@@QAE@AAVCThing@@@Z
+  004d6379 RELOCATION_MATCH CTCDestroyThingOnActionFinish::??0CTCDestroyThingOnActionFinish@@QAE@AAVCThing@@@Z
+  0076d930 RELOCATION_MATCH CTCBandit::??0CTCBandit@@QAE@AAVCThing@@@Z
+  007babc0 RELOCATION_MATCH CTCTavern::??0CTCTavern@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+004d49dd   WARN RELOC_NAME: ?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SAJXZ -> 007898f0 labelled '_global::ReturnConst_50_007898f0'
+004d49dd   RELOCATION_MATCH PASS   CTCMoneyReceiver
+004d63ba   RELOCATION_MATCH PASS   CTCDestroyThingOnSpecialAbilityFinish
+00771140   RELOCATION_MATCH PASS   CTCThingUIDDummyForSerialisation
+007e1ac0   RELOCATION_MATCH PASS   CTCInfoDisplay
+
+WINS: 4
+  004d49dd RELOCATION_MATCH CTCMoneyReceiver::??0CTCMoneyReceiver@@QAE@AAVCThing@@@Z
+  004d63ba RELOCATION_MATCH CTCDestroyThingOnSpecialAbilityFinish::??0CTCDestroyThingOnSpecialAbilityFinish@@QAE@AAVCThing@@@Z
+  00771140 RELOCATION_MATCH CTCThingUIDDummyForSerialisation::??0CTCThingUIDDummyForSerialisation@@QAE@AAVCThing@@@Z
+  007e1ac0 RELOCATION_MATCH CTCInfoDisplay::??0CTCInfoDisplay@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+004d5769   RELOCATION_MATCH PASS   CTCGeneratesExperienceOnKilling
+007315f0   RELOCATION_MATCH PASS   CTCJackPillar
+0077f570   RELOCATION_MATCH PASS   CTCHeroCentreDoorMarker
+
+WINS: 3
+  004d5769 RELOCATION_MATCH CTCGeneratesExperienceOnKilling::??0CTCGeneratesExperienceOnKilling@@QAE@AAVCThing@@@Z
+  007315f0 RELOCATION_MATCH CTCJackPillar::??0CTCJackPillar@@QAE@AAVCThing@@@Z
+  0077f570 RELOCATION_MATCH CTCHeroCentreDoorMarker::??0CTCHeroCentreDoorMarker@@QAE@AAVCThing@@@Z

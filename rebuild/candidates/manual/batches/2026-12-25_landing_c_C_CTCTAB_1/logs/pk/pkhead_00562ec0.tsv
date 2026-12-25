@@ -1,0 +1,23 @@
+# leaf ??0CTCHeroOnlineScoreboard@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CHttpScopedPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAUCActivity@@@@QAE@PAUCActivity@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@U?$SListNode@$0BM@@@@@QAE@PAU?$SListNode@$0BM@@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CNodeAllocProxy@U?$SListNode@$0BM@@@@@QAEPAU?$SListNode@$0BM@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@U?$SListNode@$0BE@@@@@QAE@PAU?$SListNode@$0BE@@@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$CNodeAllocProxy@U?$SListNode@$0BE@@@@@QAEPAU?$SListNode@$0BE@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@U?$STreeNode@$0BM@@@@@QAE@PAU?$STreeNode@$0BM@@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CNodeAllocProxy@U?$STreeNode@$0BM@@@@@QAEPAU?$STreeNode@$0BM@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@U?$STreeNode@$0BI@@@@@QAE@PAU?$STreeNode@$0BI@@@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$CNodeAllocProxy@U?$STreeNode@$0BI@@@@@QAEPAU?$STreeNode@$0BI@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@U?$STreeNode@$0CA@@@@@QAE@PAU?$STreeNode@$0CA@@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CNodeAllocProxy@U?$STreeNode@$0CA@@@@@QAEPAU?$STreeNode@$0CA@@@I@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@UCActivity@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CList@$0BM@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CList@$0BE@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CTreeBase@$0BM@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CTreeBase@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CTreeBase@$0CA@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CMap@$0BM@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CMap@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CMap@$0CA@@@QAE@XZ
+EQ	EQ	0056a740	t	pickany	30	30	n	y	??_GCTCHeroOnlineScoreboard@@UAEPAXI@Z

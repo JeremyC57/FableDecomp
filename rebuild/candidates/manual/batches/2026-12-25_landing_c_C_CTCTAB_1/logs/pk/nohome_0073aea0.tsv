@@ -1,0 +1,13 @@
+??$_Destroy@PAW4EMode@NCreatureMode@@@std@@YAXPAW4EMode@NCreatureMode@@0@Z
+??$_Destroy@W4EMode@NCreatureMode@@@std@@YAXPAW4EMode@NCreatureMode@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@PAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@1@@Z
+??1?$_Vector_base@W4EMode@NCreatureMode@@V?$allocator@W4EMode@NCreatureMode@@@std@@@std@@QAE@XZ
+??1?$vector@W4EMode@NCreatureMode@@V?$allocator@W4EMode@NCreatureMode@@@std@@@std@@QAE@XZ
+??C?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QBEPAVCModeBase@CTCCreatureModeManager@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@XZ
+?begin@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@2@XZ
+?clear@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@I@Z
+?deallocate@?$allocator@W4EMode@NCreatureMode@@@std@@QAEXPAW4EMode@NCreatureMode@@I@Z
+?empty@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QBE_NXZ
+?front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@XZ

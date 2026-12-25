@@ -18,6 +18,9 @@
 // Shape: user body `if (PNavigator) { RemoveAgentListFromLists(&Agents); PNavigator = 0; for (i < size) { delete
 //   PossibleNavigators[i]; PossibleNavigators[i] = 0; } }` (size re-read each pass, `jb`/`jbe` = unsigned), then the implicit
 //   member dtors in reverse order: Agents (free), PThingToNotAvoid, PossibleNavigators (free), and the base dtor.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
 
@@ -70,18 +73,7 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();
-};
 class CThing;
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-    void RemoveFromGlobalTCs();                             // 0x00686DF0
-};
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -105,7 +97,18 @@ class CNavigatorExternalInterface { public:
     static void __fastcall RemoveAgentListFromLists(std::vector<const CSteeringAgent*>* agents);   // 0x00A47D80
 };
 
-class CTCCreatureNavigation : public CTCBase { public:
+class CTCCreatureNavigation : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCCreatureNavigation();
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnSetInLimbo(bool);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+public:
     CNavigatorBase*                         PNavigator;                   // +0x0C
     std::vector<CNavigatorBase*>            PossibleNavigators;           // +0x10
     CNavigationInput                        NavigationTarget;             // +0x1C
@@ -119,7 +122,6 @@ class CTCCreatureNavigation : public CTCBase { public:
     bool                                    GotNavigationTarget;          // +0x56
     float                                   ProximityForDirectApproach;   // +0x58
     float                                   CurrentSpeed;                 // +0x5C
-    virtual ~CTCCreatureNavigation();
 };
 
 CTCCreatureNavigation::~CTCCreatureNavigation()

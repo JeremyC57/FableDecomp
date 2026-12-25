@@ -26,6 +26,8 @@ class CThing;
 #include "engine/CDefClassBase.h"
 #include "engine/CDefPointer.h"
 #include "engine/CTurncoatDef.h"
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+namespace NTCMessages { class CMessageBase; }
 struct CThingDefs {
     unsigned char _pad[0x70];
     CDefClassBase* m_pDefinition;                       // +0x70
@@ -71,14 +73,55 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
-class CTCBase { public:
+class CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCBase();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
+    virtual void OnRemove();
+    virtual void ConstructFromParams(const CTCParamsBase &);
+    virtual void OnCreate();
+    virtual void InitialActivate();
+    virtual void OnInitialActivate();
+    virtual void RenderUpdate(float);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void BulletTimeFrameUpdate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void Copy(const CTCBase &);
+    virtual void OnDie();
+    virtual void OnKill();
+    virtual void OnLevelUnload();
+    virtual void OnSetInLimbo(bool);
+    virtual bool Validate(CCharString &) const;
+    virtual bool IsFreeForDeletion() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool IsSerialisableForHeroState() const;
+    virtual ETCInterfaceType GetInterfaceType() const = 0;
+    virtual CCharString GetClassTypeName() const = 0;
+    virtual bool IsComponentSerialisable() const;
+    virtual bool IsDriver() const;
+    virtual bool IsCopyable() const;
+    virtual void GlobalUpdate(bool);
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+public:
     CTCBase(CThing& parent);                            // 0x00686800
-    virtual void v00();
     CThingDefs* ParentThing;                            // +0x04
     unsigned char _pad_0x08[0x4];
 };
 
-class CTCTurncoat : public CTCBase { public:
+class CTCTurncoat : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCTurncoat();   // 0x007C7960, called by the deleting destructor 0x007C8100
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+public:
     long                WillTurncoatTimer;              // +0x0c
     float               CurrentTurncoatedness;          // +0x10
     CDefPointer<const CTurncoatDef> PDef;               // +0x14
@@ -92,7 +135,6 @@ class CTCTurncoat : public CTCBase { public:
     CRetailVector<CIntelligentPointer<CThing> > TurncoatStageEffects;   // +0x3c
     float               CreatureTurncoatResistance;     // +0x48
     CTCTurncoat(CThing& parent);
-    virtual void v00();
 };
 
 CTCTurncoat::CTCTurncoat(CThing& parent)

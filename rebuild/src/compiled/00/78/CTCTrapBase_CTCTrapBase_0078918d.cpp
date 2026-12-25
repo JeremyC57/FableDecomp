@@ -26,6 +26,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+enum ETCInterfaceType;
 
 
 struct CRetailAllocator {                   // std::allocator<T> (empty)
@@ -60,7 +61,22 @@ struct CDefPointerTrapDef {
     CDefPointerTrapDef() : Object(0) { }
 };
 
-class CTCTrapBase : public CTCBase { public:
+class CTCTrapBase : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCTrapBase();   // 0x007891F8, called by the deleting destructor 0x007894B7
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual bool HasFrameUpdate() const;
+    virtual void BulletTimeFrameUpdate();
+protected:
+    virtual void InitTrap();
+    virtual void UpdateTrap() = 0;
+    virtual void TriggerTrap() = 0;
+    virtual void ResetTrap() = 0;
+public:
     CRetailVector       HitThings;          // +0x0C vector<pair<CIntelligentPointer<CThing>, long> >
     CRetailVector       ImmuneThings;       // +0x18
     CIntelligentPointer<CThing> PObstruction;       // +0x24
@@ -79,3 +95,5 @@ CTCTrapBase::CTCTrapBase(CThing& thing)
 {
     Active = true;
 }
+
+#pragma optimize("", on)   // the copy of CIntelligentPointer<T>'s deleting destructor gets the setting that Fable.exe has for it; the function above is not affected

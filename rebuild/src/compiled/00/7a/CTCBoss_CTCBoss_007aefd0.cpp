@@ -20,6 +20,7 @@
 #include "fable_compiler.h"
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
+class CCharString; enum ETCInterfaceType;
 #pragma pack(pop)
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -92,7 +93,13 @@ class CDefClassBase { public:
 };
 
 class CTCEntityEvents;
-class CTCBoss : public CTCBase {                // vtable 0x0126D494
+class CTCBoss : public CTCBase {   // vtable 0x0126D494
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
 public:
     CDefPointer<const CBossDef> PBossDef;       // +0x0c
     long GenericCounter;                        // +0x10
@@ -107,7 +114,6 @@ public:
     CTCBoss(CThing& owner);
     virtual ~CTCBoss();
     void ClearEffects();
-    virtual void FrameUpdate();
 };
 
 CTCBoss::CTCBoss(CThing& owner)

@@ -1,0 +1,5 @@
+004d8b3c.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004d8b3c.obj ??_7CTCTavernTankard@@6B@ retail 0123edcc slots 28 OK notes 0
+  0 OK 004d8b82 ??_ECTCTavernTankard@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

@@ -14,6 +14,9 @@
 //   landed row) emits the vtable, whose ??_G calls this implicit ??1 out of line.
 // Shape: implicit member destruction in reverse order: ~CCountedPointer (Data then Info zeroed), CDefPointer::Release, the
 //   STLport vector<long> (trivial _Destroy, `if (_M_start) free`).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 
 namespace std {
@@ -62,16 +65,17 @@ class CFactionDef;
 class COpinionSet;
 enum EOpinionDeedType { };                                   // enumerator names not needed here
 
-class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
 
-class CTCOpinionSource : public CTCBase {                   // vtable 0x0126A81C
+class CTCOpinionSource : public CTCBase {   // vtable 0x0126A81C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnRemove();
+    virtual void OnKill();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
 public:
     CTCOpinionSource(CThing& thing);                        // 0x00771360
     std::vector<long>                 DefStack;                         // +0x0C

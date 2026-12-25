@@ -16,7 +16,10 @@
 // Layout: Ego_r.pdb CTCHeroReceiveItems (0xB8, retail 0xAC); CIntelligentPointer and C3DVector 1-aligned; no engine header.
 // Shape: user-written dtor whose body is RemoveFromGlobalTCs(); CEnginePrimitiveHandle's inline virtual dtor (Clear():
 //   NotifyReleased on the last reference, then Data.Reset(0)), then its CIVCountedPointer member's Release and ~CBaseClass.
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -74,10 +77,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_b
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -124,13 +123,6 @@ template <class T> class CDefPointer { public:
     ~CDefPointer() { Release(); }
 };
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-    void RemoveFromGlobalTCs();                             // 0x00686DF0
-};
 
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
@@ -189,7 +181,18 @@ class CEnginePrimitiveHandle : public CBaseClass { public:  // vtable 0x0122F598
 };
 
 class CThingObject;
-class CTCHeroReceiveItems : public CTCBase { public:       // vtable 0x0126EBFC
+class CTCHeroReceiveItems : public CTCBase {   // vtable 0x0126EBFC
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroReceiveItems();
+    virtual void OnKill();
+    virtual void GlobalUpdate(bool);
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:
     std::list<std::pair<CIntelligentPointer<CThingObject>, bool> >  Items;                      // +0x0C
     std::vector<long>                                               PickedUpItems;              // +0x10
     CIntelligentPointer<CThingObject>                               PCurrentItem;               // +0x1C
@@ -208,7 +211,6 @@ class CTCHeroReceiveItems : public CTCBase { public:       // vtable 0x0126EBFC
     CRightHandedSet                                                 CurrentItemRHSet;           // +0x84
     CEnginePrimitiveHandle                                          ItemPrimitiveHandle;        // +0x9C
     CEnginePrimitiveHandle                                          BackgroundPrimitiveHandle;  // +0xA4
-    virtual ~CTCHeroReceiveItems();
 };
 
 CTCHeroReceiveItems::~CTCHeroReceiveItems()

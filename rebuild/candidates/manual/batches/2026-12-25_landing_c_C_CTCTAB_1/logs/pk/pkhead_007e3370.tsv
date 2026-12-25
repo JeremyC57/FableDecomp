@@ -1,0 +1,6 @@
+# leaf ??1CTCCameraCollision@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCCameraCollisionDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	007e31a0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCCameraCollisionDef@@@@QAEXXZ
+EQ	EQ	007e3200	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCCameraCollisionDef@@@@QAE@XZ
+EQ	EQ	007e3020	b	strong	32	32	n	n	??0CTCCameraCollision@@QAE@AAVCThing@@@Z
+EQ	EQ	007e3350	t	pickany	30	30	n	n	??_GCTCCameraCollision@@UAEPAXI@Z

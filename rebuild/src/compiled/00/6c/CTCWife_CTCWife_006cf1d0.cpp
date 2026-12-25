@@ -1,5 +1,5 @@
 // CTCWife::~CTCWife() -- wife component dtor: un-pause the game (event 9, false) for each of a pending divorce, dowry or sex scene, end a pending screen fade-out, leave the global TC list, then destroy the seen-clothing set, the gifts map and the marriage def pointer and run ~CTCBase
-// Leaf: ??1CTCWife
+// Leaf: ??1CTCWife@@UAE@XZ
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Flags: /GS
@@ -17,7 +17,10 @@
 //   on a byte slot, the out-of-line SendPauseEvent(bool&) form keeps the setne normalisation); the event's constant 9 lives in edi; the STLport tree dtor is `clear()` (erase, re-link the header, zero the count) then the header
 //   node released through `free`; the def pointer release is the pointee's inline `Release()` (`if (--RefCount == 0) DeleteThis()`,
 //   through ecx; open-coded in the holder dtor it goes through eax) with the zero store inside the null test.
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* p);          // 0x00BFEA14
 class CThing;
 struct CMemoryBuffer {
@@ -34,7 +37,7 @@ class CGameEvent : public CMemoryBuffer { public:
     bool          Replacement;                     // +0x27
     CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false) { }
     void AddBool(bool value) { reinterpret_cast<CGameEvent*>(this)->AddData(1, &value); }
- public: void AddData(long, void const*); };
+public: void AddData(long, void const*); };
 class CDisplayEngine { public:
     void EndScreenFadeOut();                       // 0x00434C90
 };
@@ -56,16 +59,6 @@ class CWorld {
 public:
     CPlayer const* PeekMyPlayer() const;   // 0x0049D9D0 (Ego_r.pdb ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ)
 private:              // 0x0049D9D0
-};
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                           // +0x04
-    bool ToBeRemoved;                              // +0x08
-    bool IsInGlobalUpdateTCs;                      // +0x09
-    virtual ~CTCBase();                                    // 0x00686830
-    void RemoveFromGlobalTCs();                    // 0x00686DF0
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80
 };
 // NF108 (2026-11-19, q4185): the local CLongLongTree / SLongLongNode stand-ins replaced by the shared STLport std::map<long, long>
 //   (stlport/fable_map.h): its inline clear() calls _M_erase 0x004DA2AC as
@@ -90,7 +83,21 @@ struct CDefPointerHeroMarriage {
         }
     }
 };
-class CTCWife : public CTCBase { public:                         // vtable 0x0125ED5C
+class CTCWife : public CTCBase {   // vtable 0x0125ED5C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCWife();
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void GlobalUpdate(bool);
+public:
     CDefPointerHeroMarriage PHeroMarriageDef;      // +0x0c
     long OpinionAttitude;                          // +0x10
     unsigned char AttitudeUpdateCounter;           // +0x14
@@ -113,8 +120,6 @@ class CTCWife : public CTCBase { public:                         // vtable 0x012
     unsigned char _pad84[0x98 - 0x84];
     std::set<long> ThingsSeenThePlayerWear;        // +0x98
     unsigned char _padA4[0xec - 0xa4];
-    virtual void v01();
-    ~CTCWife();
     FABLE_FORCEINLINE void SendUnpauseEvent()
     {
         CGameEvent gameEvent(9);

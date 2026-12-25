@@ -12,6 +12,9 @@
 // Layout: Ego_r.pdb CTCForcePushed (0x50); no engine header. CIntelligentPointer is packed (pack(1), as the PDB offsets show).
 // Shape: user-written dtor whose body is the kill of the particle; CDefPointer's inline Release reads the pointer once;
 //   STLport ~vector of a pointer type only frees the block.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -43,10 +46,6 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 } // namespace std
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass { public:
-protected:
-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
-};
 class CBaseObjectPointer;
 class CBaseObject;
 class CThing { public:                                      // retail flag byte +0x91 (Dead bit 0)
@@ -105,15 +104,19 @@ template <class T> class CDefPointer { public:
 
 #include "engine/C3DVector.h"
 
-class CTCBase : public CBaseClassNonCopyable { public:
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 class CSpecialAbilitiesForcePushDef;
-class CTCForcePushed : public CTCBase { public:            // vtable 0x0126C09C
+class CTCForcePushed : public CTCBase {   // vtable 0x0126C09C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCForcePushed();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+public:
     CIntelligentPointer<CThing>                     PThingCausingForcePush;     // +0x0C
     CIntelligentPointer<CThing>                     PParticle;                  // +0x14
     C3DVector                                       PositionForcePushStarted;   // +0x1C
@@ -124,7 +127,6 @@ class CTCForcePushed : public CTCBase { public:            // vtable 0x0126C09C
     bool                                            StartedMoving;              // +0x3D
     CDefPointer<const CSpecialAbilitiesForcePushDef> PDef;                      // +0x40
     std::vector<CThing*>                            Emitters_created;           // +0x44
-    virtual ~CTCForcePushed();
 };
 
 CTCForcePushed::~CTCForcePushed()

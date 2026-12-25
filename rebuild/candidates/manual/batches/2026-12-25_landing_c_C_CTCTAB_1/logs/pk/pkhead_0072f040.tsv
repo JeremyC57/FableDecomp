@@ -1,0 +1,6 @@
+# leaf ??_GCTCActionUseBuyHouse@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCDefPointeeBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCDefPointeeBase@@@@QAE@XZ
+NEQ	NEQ	004da967	b	pickany	35	32	n	n	??1CTCActionUseBase@@UAE@XZ
+NEQ	NEQ	0072e690	b,c	pickany	33	47	n	n	??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?CreateActionUseBuyHouse@@YAPAUCTCActionUseBuyHouse@@PAVCThing@@@Z

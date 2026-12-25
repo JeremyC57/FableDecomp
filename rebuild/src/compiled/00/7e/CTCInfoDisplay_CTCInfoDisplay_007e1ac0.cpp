@@ -11,14 +11,25 @@
 // Shape: one zero register (ebx) for the two bytes before the string constructors and the two words after them.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 
 class CCharString { public:
     void* PStringData;
     CCharString();                                  // 0x0099E4B0
+    ~CCharString();                                 // 0x0099EAE0
 };
 
 struct CTCInfoDisplay : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+
     bool        Forward;                            // +0x0c
     bool        Backward;                           // +0x0d
     CCharString TextTag;                            // +0x10

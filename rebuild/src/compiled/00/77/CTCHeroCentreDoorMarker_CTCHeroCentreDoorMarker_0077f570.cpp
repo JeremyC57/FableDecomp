@@ -21,11 +21,22 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma pack(pop)
 
 enum EHeroCentreDoorType { HERO_CENTRE_DOOR_TYPE_0 };
 
-struct CTCHeroCentreDoorMarker : CTCBase {                  // vtable 0x0126B044
+struct CTCHeroCentreDoorMarker : CTCBase {   // vtable 0x0126B044
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroCentreDoorMarker();   // 0x0077F5C0, called by the deleting destructor 0x0077FED0
+    virtual void OnInitialActivate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
     float Radius;                                           // +0x0c
     EHeroCentreDoorType DoorType;                           // +0x10
     bool HeroInsideRadius;                                  // +0x14

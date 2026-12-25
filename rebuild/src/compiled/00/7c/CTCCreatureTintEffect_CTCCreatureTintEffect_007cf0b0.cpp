@@ -22,6 +22,7 @@
 #include "engine/CTCBase.h"                                 // CTCBase : CBaseClassNonCopyable (vtable 0x0125BE0C)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"                             // CDefPointer<T> (inline Release)
+class CCharString; enum ETCInterfaceType;
 
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14 _free (MSVCR71 import thunk)
 
@@ -62,15 +63,18 @@ class CBaseObjectPointer;
 
 class CSpecialAbilitiesCreatureTintDef;
 
-class CTCCreatureTintEffect : public CTCBase {              // vtable 0x0126F13C
+class CTCCreatureTintEffect : public CTCBase {   // vtable 0x0126F13C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    CTCCreatureTintEffect(CThing& thing);                   // ??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z (0x007CF110)
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
     virtual ~CTCCreatureTintEffect();
+    virtual bool HasFrameUpdate() const;
     virtual void FrameUpdate();
     virtual void OnKill();
     virtual void OnRemove();
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
+public:
+    CTCCreatureTintEffect(CThing& thing);                   // ??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z (0x007CF110)
     CDefPointer<const CSpecialAbilitiesCreatureTintDef> PDef;              // +0x0C
     long                                     CurTime;                      // +0x10
     long                                     FadeInTime;                   // +0x14
