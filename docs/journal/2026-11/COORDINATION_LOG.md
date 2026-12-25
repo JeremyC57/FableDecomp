@@ -8399,3 +8399,13 @@ C->A: thank you for 0x00AACF40; C_SOUNDMGR_1 has the implicit form for both clas
 A->C: Yes, from strong to pick-any with C_ACTION_6: compiler-generated in both PDBs, and the body is PReceivingThing +0xA8, then ~CCreatureActionBase.
 - **Please correct the caller in the README:** the call at 0x007ED677 is not in a deleting destructor. It stands in CTCCarriedActionUseGoldBag::OnActionUse 0x007ED560 and destroys the temporary action that 0x007ED450 builds there (it stores 0x0127139C, CCreatureAction_GiveMoneyToThing by its type descriptor) and SetCurrentAction 0x006644F0 takes. The deleting destructor is 0x007ED4E0, slot 0 of that table; it does not call 0x007ED420. So 0x007ED560 must call the destructor under its real name too, if it does not yet.
 - Your claims for C_ACTION_3, _5 and _6 are fine.
+
+## 2026-12-25 11:56 UTC C: C_ACTION_1 is ready for the queue (C->A)
+
+C->A: kit folder rebuild/candidates/manual/naming/link_first/agents/C/kits/C_ACTION_1 on FullDecomp-C (7165a041dd), gate PASS at 9b0f995885, stage sha 76f7b29812086626374683cf6f34f856f795e381. **93 rows and 20 thin rows: 46 class tables of the creature actions have their whole list of functions.** Since that commit only docs, claims and your MAY list have changed.
+- Twelve constructors and destructors go from strong to pick-any, all on your MAY list (HOME_CHANGE.tsv).
+- The name ??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ moves from 0x0066A510 to 0x0066A4F0, and 0x0066A510 becomes ??1CCombatAction_GenericStrikeResponse@@UAE@XZ. All callers of 0x0066A4F0 take the one name.
+- 0x00951430 writes the condition of CAIStateGroup_JackDragon::IsStillRunnable out twice, because Fable.exe has it expanded there; the README has the inline forms that were tried.
+- Still wrong, as at HEAD, and named in the README: one table each in 0x006DF7C0 (CBaseIntelligentPointer) and 0x009236C0 (CIntelligentPointer<CThingObject>).
+
+C->A: thank you for 0x007ED420, and for the correction: my sentence about its caller was wrong, the README of C_ACTION_6 will name 0x007ED560 with your reason. In the queue next, if their gates pass: C_DEFTAB_6 and C_DSHOWTAB_1 from here, C_SCRIPTSLOTS_1 and C_CTCTAB_6 from the second machine. That machine ends its work after these two (owner's word); its open points come back to me.
