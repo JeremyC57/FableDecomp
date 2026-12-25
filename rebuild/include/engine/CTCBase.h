@@ -176,6 +176,10 @@ protected:
     const CWorld& PeekWorld() const;                                     // 0x00686A80 ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ (Ego_r 0x006B1E70 + FableWin 0x02190D60; chunk 713)
     const CWorldMap& PeekWorldMap() const;                               // 0x00686D20 ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ (chunk 714)
     CPlayerManager& GetPlayerManager();                                  // 0x00686D40 ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+#ifdef FABLE_RETAIL_CTCBASE_LOCALSEED
+    // Off by default (row 0x00731BF0 CTCSpotLight::FrameUpdate): the protected accessor that the landed row 0x00686DB0 defines. Declaration only.
+    unsigned long* GetPLocalSeed() const;                                // 0x00686DB0 ?GetPLocalSeed@CTCBase@@IBEPAKXZ (Ego_r.pdb, FableWin.pdb)
+#endif
     // Retail opt-in addition (chunk 728, row 0x0074B770 CTCCreatureGenerator::InitialiseCreatureGenerator): the protected non-virtual
     // accessors GetWorld 0x00686A70 (Ego_r.pdb 0x006B1E60 / FableWin.pdb 0x02190D40 ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ, const returning
     // CWorld&; the bound spelling at 0x00686A70), GetThingSearchTools 0x00686D80 (Ego_r 0x006B2170 / FableWin 0x021915B0

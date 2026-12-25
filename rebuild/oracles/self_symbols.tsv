@@ -34344,3 +34344,4 @@ address	symbol	status	leaf_given
 0041c4a0	??1CEnginePrimitiveHandle@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveHandle@@UAE@XZ
 005bb32e	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
 005bb9e4	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	RELOCATION_MATCH	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
+00731bf0	?FrameUpdate@CTCSpotLight@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCSpotLight@@UAEXXZ

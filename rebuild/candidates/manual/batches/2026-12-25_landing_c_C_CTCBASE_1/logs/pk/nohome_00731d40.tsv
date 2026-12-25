@@ -1,0 +1,6 @@
+??0?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCSpotLightDef@@@@QAE@W4ENullDef@@@Z
+??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+??1?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAE@XZ
+??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ

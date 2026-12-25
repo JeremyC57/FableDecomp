@@ -1,0 +1,11 @@
+??0?$CAllocProxy@PAUCIntelligentPointerThing@@@@QAE@PAUCIntelligentPointerThing@@@Z
+??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??0?$CRetailVector@UCIntelligentPointerThing@@@@QAE@XZ
+??0C3DVector@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z

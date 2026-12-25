@@ -1,0 +1,6 @@
+# leaf ??1CTCSpotLight@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAE@XZ
+EQ	EQ	00732440	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXXZ
+EQ	EQ	00732530	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpotLightDef@@@@QAE@XZ
+EQ	EQ	00732690	c	pickany	30	30	n	y	??_GCTCSpotLight@@UAEPAXI@Z

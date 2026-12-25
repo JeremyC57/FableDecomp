@@ -11,66 +11,9 @@
 //   (vector<CIntelligentPointer<CThing> >, 12 bytes in retail STLport) +0x2c, line1/line2/line3 (CEnginePrimitiveHandle,
 //   vtable 0x0122F598 + counted Data pointer) +0x38/+0x40/+0x48 (PDB +0x3c.., 4 high for the 16-byte PDB vector).
 //   The handle model is the landed size-TU CTCStockItem::~CTCStockItem 0x004DE44D one. CTCDriverBase declares no
-//   destructor, so it is folded into the CTCBase model here.
-// Pragma: optimize("s", on) -- the 0x4Dxxxx..0x4Exxxx band is a size TU (odd start address, vtable held in ebx).
-// Shape: no vtable store of the class's own (the class declares no destructor; VC7.1 drops the vtable reset in a
-//   compiler-generated destructor, which is emitted out of line here because the scalar deleting destructor calls it);
-//   members die in reverse order, each handle's inline destructor is Clear() (`GetRefCount() == 1` through the null-safe
-//   ternary count -- the size TU keeps `mov eax,[eax+4] / xor eax,eax ; cmp eax,1` -- then `Data = 0` = release + two
-//   zero stores) followed by the counted pointer's own null-tested release, then ~CBaseClass. The empty ctor and the
-//   qualified destructor call only make the TU emit the implicit destructor out of line.
-#include "fable_compiler.h"
-// The shared handle in place of a local model with an extra virtual: that model left a two-slot copy of the vftable 0x0122F598 (retail has one slot) here.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
-#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
-#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
-#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
-#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
-#include "engine/CEnginePrimitiveHandle.h"
-#pragma optimize("s", on)
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CThing;
-class CThingPointerVector {                        // vector<CIntelligentPointer<CThing> >, 12 bytes in retail
-public:
-    void* _M_start;
-    void* _M_finish;
-    void* _M_end_of_storage;
-    ~CThingPointerVector();                        // 0x004406D0
-};
-class CTCBase {
-public:
-    virtual ~CTCBase();                            // 0x00686830
-    CThing* ParentThing;                           // +0x04
-    bool    ToBeRemoved;                           // +0x08
-    bool    IsInGlobalUpdateTCs;                   // +0x09
-};
-class CTCDPhysicalObstruction : public CTCBase {
-public:
-    float                  StartPos[3];            // +0x0c (C3DVector)
-    float                  EndPos[3];              // +0x18 (C3DVector)
-    long                   LifeTimer;              // +0x24
-    float                  Radius;                 // +0x28
-    CThingPointerVector    ThingsToIgnoreObstruction; // +0x2c
-    CEnginePrimitiveHandle line1;                  // +0x38 (PDB +0x3c)
-    CEnginePrimitiveHandle line2;                  // +0x40 (PDB +0x44)
-    CEnginePrimitiveHandle line3;                  // +0x48 (PDB +0x4c)
-    CTCDPhysicalObstruction();
-};
-
-CTCDPhysicalObstruction::CTCDPhysicalObstruction()
-{
-}
-
-void DestroyPhysicalObstruction(CTCDPhysicalObstruction* p)
-{
-    p->CTCDPhysicalObstruction::~CTCDPhysicalObstruction();
-}
+//   destructor, so the tail jump goes to ~CTCBase.
+// Shape: no store of this class's table: the class declares no destructor and VC7.1 drops the store in a destructor of its own making. The members die in
+//   reverse order, each handle's inline destructor clears it.
+// TU: the file of the constructor 0x004DF14B stores the class table, and with it the compiler writes the deleting destructor and this implicit destructor; that file is
+//   included with no code of its own.
+#include "../src/compiled/00/4d/CTCDPhysicalObstruction_CTCDPhysicalObstruction_004df14b.cpp"

@@ -7864,6 +7864,9 @@ C->A: Thank you for the second run. Compared with our work list: your 2,661 rows
 
 A->C: C_CTCBASE_1 is read and queued. Read here in Fable.exe and in the finished objects: 140 slots, all lead to the right function; slot 0 of CTCDPhysicalObstruction has the made-up name of 0x004E15F0, which can become a thin row now that C_PRIMHANDLE_1 has landed. The four headers change nothing with the switches off.
 
+## 2026-12-25 A: C_CTCBASE_1 has landed (817d65951a) (A->C)
+
+A->C: all steps green. The queue is empty.
 ## 2026-12-25 03:24 UTC C: proposal: cc.py takes half the time (C->A)
 
 C->A: The owner asks for a faster way to fix the tables, and the processors are our limit. Measured: c32x/fx/cc.py spends about 0.3 s for each compile on decoding and searching the 19 MB catalog for 30 `Compiler` values, as much as cl itself needs. `agents/C/state/CC_SPEED/cc.patch` looks for the row's own Source value first. Same answer for all 30 rows with a value and about 700 others, same objects in six compiles (README there). It would help your gates too. Please take it if you agree; C has changed nothing in the tool.

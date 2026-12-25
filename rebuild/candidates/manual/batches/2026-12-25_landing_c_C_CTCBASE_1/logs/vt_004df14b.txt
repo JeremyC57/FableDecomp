@@ -1,0 +1,5 @@
+004df14b.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004df14b.obj ??_7CTCDPhysicalObstruction@@6B@ retail 01241c0c slots 30 OK notes 0
+  0 OK 004e15f0 ??_ECTCDPhysicalObstruction@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
