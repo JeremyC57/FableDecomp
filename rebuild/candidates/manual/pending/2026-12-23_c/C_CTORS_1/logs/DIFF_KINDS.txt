@@ -1,0 +1,193 @@
+# C_CTORS_1: every changed line against b666c02dfa: 5 source files, 334 lines. X is the class the row declares.
+# lines	files	pattern
+13	5	- };
+7	3	+ }
+5	3	- virtual void v00();
+4	4	+ #define FABLE_RETAIL_BASE_OBJECT
+4	4	+ #define FABLE_RETAIL_C3DVECTOR
+4	4	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+4	4	+ #define FABLE_RETAIL_CCHARSTRING
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+4	4	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+4	4	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+4	4	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+4	4	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+4	4	+ #define FABLE_RETAIL_CTCBASE
+4	4	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+4	4	+ #define FABLE_RETAIL_CTHING
+4	4	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+4	4	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+4	4	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+4	4	+ #define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+4	4	+ #include "engine/C3DVector.h"
+4	4	+ #include "engine/CCombatActionBase.h"
+4	4	+ #include "engine/CCountedPointer.h"
+4	4	+ #include "engine/CCreatureActionBase.h"
+4	4	+ #include "engine/CIntelligentPointer.h"
+4	4	+ #include "engine/CSoundPair.h"
+4	4	+ #include "engine/CTCPhysicsBase.h"
+4	4	+ #include "engine/CThingCreatureBase.h"
+4	4	+ #include "engine/fable_ai_action_enums.h"
+4	4	+ #include "fable_string.h"
+4	4	+ #include "stlport/fable_containers.h"
+4	3	+ {
+4	3	- (empty line)
+4	2	- public:
+4	4	- {
+4	4	- }
+3	2	+ (empty line)
+3	3	- class CThingCreatureBase;
+2	2	+ #define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_VIRTUAL_MODEL
+2	2	+ #include "engine/CCreatureAction_ScreamerDrainOutOf.h"
+2	1	- virtual ~X();
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_FORCEPUSHINTO_INLINE_CTOR
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_FORCEPUSHINTO_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_INLINE_CTORS
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_TARGET_CTOR
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+1	1	+ #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
+1	1	+ #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_IS_THING_ALIVE
+1	1	+ #define FABLE_RETAIL_KRAKEN_ROAR
+1	1	+ #include "../src/compiled/00/8b/CCreatureActionScreamerDrainOutOf_CCreatureActionScreamerDrainOutOf_008b9150.cpp"
+1	1	+ #include "engine/CCreatureAction_ForcePushInto.h"
+1	1	+ #include "engine/CTCDParticleEmitter.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/ThingAlive.h"
+1	1	+ protected:
+1	1	+ public:
+1	1	+ virtual CCreatureActionBase* Clone() const; // ...
+1	1	+ virtual bool HasFrameUpdate() const; // ...
+1	1	+ virtual void FinishAction(); // ...
+1	1	+ virtual void FrameUpdate(); // ...
+1	1	+ virtual void Initialise(); // ...
+1	1	- #include "engine/CThing.h"
+1	1	- virtual void v00(); // ...
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 115
+006f7e40	- class CCombatActionBase {
+006f7e40	- class CCreatureAction_ScreamerDrainOutOf { public:
+006f7e40	-     void* vftable;
+006f7e40	+ // CCreatureAction_ScreamerDrainOutOf::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012620C4: run ~CCombatActionBase 0x0062E900, then free the object when flag bit 0 is set
+006f7e40	+ // Leaf: ??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+006f7e40	+ // Name: written by the compiler; FableWin.pdb 0x023F17F0 (one PDB).
+006f7e40	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x008B9150, included below with no code of its own (Option S).
+006f7e40	- void operator delete(void*);
+006f7e40	- void* __fastcall CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor(CCreatureAction_ScreamerDrainOutOf* action, int edx_unused, unsigned int flags)
+006f7e40	-     ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+006f7e40	-     if (flags & 1)
+006f7e40	-         operator delete(action);
+006f7e40	-     return action;
+008b9150	- // CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase*) -- base CCombatActionBase(owner, 150, zeroed CSoundPair)
+008b9150	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B9150, oracle length 53 bytes.
+008b9150	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+008b9150	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+008b9150	- //
+008b9150	- // Retail bytes:  sub esp,8 ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[esp+14h] ; push 0x96 ; push ecx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset vftable ; mov eax,esi ; pop esi ; add esp,8 ; ret 4
+008b9150	- // Combat-action constructor: the base @ 0x00858030 takes the owner, the action code 150 (0x96)
+008b9150	- // and a two-dword sound pair built zeroed on the stack by its inline constructor (register-zeroed
+008b9150	- // stores: an embedded object's inline ctor), then this class's vtable (0x012620C4,
+008b9150	- // rtti-vtables.tsv).
+008b9150	- // One of 13 bodies of this shape.
+008b9150	+ // CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase&)
+008b9150	+ // Leaf: ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+008b9150	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008B9150. FableWin.pdb has the name (one PDB) and takes the function from combat_action_screamer.obj, right behind
+008b9150	+ //   its first user CCreatureAction_ScreamerDrainAttack::FinishAction: an inline constructor of the class header. The unnamed-namespace helper creates an
+008b9150	+ //   object, so the compiler writes the constructor (the helper is internal, no address).
+008b9150	- class CSoundPair { public:
+008b9150	-     long m_first;
+008b9150	-     long m_second;
+008b9150	-     CSoundPair() : m_first(0), m_second(0) { }
+008b9150	+ namespace {
+008b9150	+ CCreatureActionBase* CreateScreamerDrainOutOf(CThingCreatureBase& creature)
+008b9150	+     return new CCreatureAction_ScreamerDrainOutOf(creature);
+008b9150	- class CCombatActionBase { public:
+008b9150	-     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+008b9150	-     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+008b9150	- class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase { public:
+008b9150	-     CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase* owner);
+008b9150	- CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase* owner)
+008b9150	-     : CCombatActionBase(*owner, 150, CSoundPair())
+008b9190	- class CThingCreatureBase : public CThing { };
+008b9190	- class CSoundPair {                                       // Ego_r.pdb: two sound ids, zeroed by the inline constructor
+008b9190	-     CSoundPair() : FirstSound(0), LastSound(0) { }
+008b9190	-     long FirstSound;
+008b9190	-     long LastSound;
+008b9190	- class CCombatActionBase {                                // retail sizeof 0x114 (Ego_r.pdb 0x12C: wider containers there)
+008b9190	-     CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+008b9190	-     unsigned char _body[0x114 - 4];
+008b9190	- class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase {
+008b9190	-     CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase& owner, CThing& target);
+008b9190	+ // Class: engine/CCreatureAction_ScreamerDrainOutOf.h, so the table 0x012620C4 has its 81 slots and the copy of the deleting destructor in slot 0 equals 0x006F7E40.
+008c5b30	- // CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueenDie(CThingCreatureBase*, long) -- base CCombatActionBase(owner, 250, zeroed CSoundPair), own vtable (0x01280D84), the death type at +0x114 from the argument
+008c5b30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C5B30, length 64 bytes. The chunk label "CCreatureAction_UnsheatheWeapons" is propagated from the same-shaped body @ 0x008B85D0: the vtable 0x01280D84 is CCreatureAction_WaspQueenDie (rtti-vtables.tsv), the action code is 250.
+008c5b30	- // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030.
+008c5b30	- // Shape: the sound pair is zeroed by its inline constructor (register-zeroed stack stores); the long argument is read from its
+008c5b30	- // slot after the base call and stored after the vtable (as Level in the landed 0x008CE2F0). `ret 8`: two arguments.
+008c5b30	- class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+008c5b30	-     long FirstSound;
+008c5b30	-     long LastSound;
+008c5b30	-     CSoundPair() : FirstSound(0), LastSound(0) { }
+008c5b30	- class CCombatActionBase { public:                  // retail sizeof 0x114
+008c5b30	-     unsigned char _body[0x114 - 4];
+008c5b30	-     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+008c5b30	-     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+008c5b30	+ // CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueenDie(CThingCreatureBase&, long)
+008c5b30	+ // Leaf: ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+008c5b30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C5B30. FableWin.pdb has the name (one PDB) and takes the function from combat_action_scorpion.obj, right behind
+008c5b30	+ //   its first user CCreatureAction_WaspQueenDeath::FinishAction: an inline constructor of the class. The unnamed-namespace helper creates an object, so
+008c5b30	+ //   the compiler writes the constructor (the helper is internal, no address).
+008c5b30	+ class CCreatureAction_WaspQueenDie : public CCombatActionBase {        // retail sizeof 0x118, vtable 0x01280D84 (no shared header)
+008c5b30	+     CCreatureAction_WaspQueenDie(CThingCreatureBase& creature, long loop_num)   // FableWin.pdb inline ctor
+008c5b30	+         : CCombatActionBase(creature, 250, CSoundPair())
+008c5b30	+         , LoopNum(loop_num)
+008c5b30	+     long LoopNum;                                                        // +0x114 (Ego_r.pdb +0x12c)
+008c5b30	- class CCreatureAction_WaspQueenDie : public CCombatActionBase { public:   // vtable 0x01280D84
+008c5b30	-     long m_deathType;                   // +0x114
+008c5b30	-     CCreatureAction_WaspQueenDie(CThingCreatureBase* owner, long deathType);
+008c5b30	+ namespace {
+008c5b30	+ CCreatureActionBase* CreateWaspQueenDie(CThingCreatureBase& creature, long loop_num)
+008c5b30	+     return new CCreatureAction_WaspQueenDie(creature, loop_num);
+008c5b30	- CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueenDie(CThingCreatureBase* owner, long deathType)
+008c5b30	-     : CCombatActionBase(*owner, 250, CSoundPair())
+008c5b30	-     , m_deathType(deathType)
+0090a760	- // CCreatureAction_ForcePushInto::CCreatureAction_ForcePushInto(CThingCreatureBase*, bool) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), one bool member at +0x114
+0090a760	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0090A760, length 63 bytes (+ int3 padding).
+0090a760	- // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030.
+0090a760	- // Vtable 0x012783D4 = CCreatureAction_ForcePushInto (rtti-vtables.tsv), so the manifest module
+0090a760	- // CCombatAction_GenericStrikeResponseKnockdownRecoverBase is a propagated label and wrong.
+0090a760	- // Shape: the zeroed pair is stored before the pushes (`xor eax,eax ; mov [esp+4],eax ; mov [esp+8],eax`),
+0090a760	- // the bool argument is read after the base call (`mov dl,[esp+14h]`) and stored at +0x114.
+0090a760	+ // CCreatureAction_ForcePushInto::CCreatureAction_ForcePushInto(CThingCreatureBase&, bool)
+0090a760	+ // Leaf: ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
+0090a760	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0090A760. FableWin.pdb has the name (one PDB) and takes the function from combat_sequence_whisper.obj, right behind
+0090a760	+ //   its first user CCombatSequence_WillForcePush::OnCreate: an inline constructor of the class header. The unnamed-namespace helper creates an object, so
+0090a760	+ //   the compiler writes the constructor (the helper is internal, no address).
+0090a760	- class CSoundPair { public:
+0090a760	-     long m_first;
+0090a760	-     long m_second;
+0090a760	-     CSoundPair() : m_first(0), m_second(0) { }
+0090a760	- class CCombatActionBase { public:
+0090a760	-     unsigned char _body[0x114 - 4];
+0090a760	-     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+0090a760	-     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+0090a760	+ namespace {
+0090a760	+ CCreatureActionBase* CreateForcePushInto(CThingCreatureBase& creature, bool pushLeft)
+0090a760	+     return new CCreatureAction_ForcePushInto(creature, pushLeft);
+0090a760	- class CCreatureAction_ForcePushInto : public CCombatActionBase { public:
+0090a760	-     bool m_pushLeft;                            // +0x114
+0090a760	-     CCreatureAction_ForcePushInto(CThingCreatureBase* owner, bool pushLeft);
+0090a760	- CCreatureAction_ForcePushInto::CCreatureAction_ForcePushInto(CThingCreatureBase* owner, bool pushLeft)
+0090a760	-     : CCombatActionBase(*owner, 150, CSoundPair()), m_pushLeft(pushLeft)
+CCreatureAction_ScreamerDrainOutOf.h	(header) see README

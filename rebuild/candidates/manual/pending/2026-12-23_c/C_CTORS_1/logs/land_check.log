@@ -1,0 +1,102 @@
+[gate_slot] slot 1 00:00:15 nice -n 10 bash $S/wt_cb4_t/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_CTORS_1/land_check.sh $S/lanes/CB4/run_C_CTORS_1
+[step 0] 00:00:20 +2s
+[step 0b] 00:00:51 +33s
+[step 0e] 00:01:02 +44s
+header snapshot: 5 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 00:01:04 +46s
+include_gate: 5 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 11 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 00:01:11 +53s
+header policy: 5 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 00:01:13 +55s
+oracle edits 1
+rows: 0; owners: 5
+[step 2] 00:01:14 +56s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 00:01:17 +59s
+strict headers: 5 rows, 5 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 5 owners, 0 the regrade refuses
+[step 3] 00:01:20 +62s
+table lines 4 to apply; 0 adds already in the table
+{'add': 4} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 0 replaced (in-place rows) 4
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 735, now 735; widened or new 0
+respelt selves 4; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 00:01:25 +67s
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13770 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 39 landed candidate objects
+orphan check: preprocessor cache 58 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39 hits (19 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScreamerDrainOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 00:01:44 +86s
+# residual binders: 0
+[step 4] 00:01:51 +93s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 00:02:38 +140s
+CALLTARGETS C_CTORS_1: 10 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 00:02:40 +142s
+ROWDATA C_CTORS_1: 5 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 00:02:40 +142s
+header includers to check 8 via 1 headers
+header equivalence: 8 includers, 2 differ (kit rows only: yes)
+[step 4w] 00:03:00 +162s
+datum witnesses: none
+[step 4p] 00:03:00 +162s
+einit proc anchors: none; einit thunks: none
+[step 5] 00:03:00 +162s
+006f7e40 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+008b9150 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+008b9190 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008c5b30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0090a760 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 5 NOADDR 9 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 1 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 00:03:51 +213s
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 00:04:05 +227s
+new-self definers (N4_TOOLS3): 25 landed objects outside the kit define 4 of the 4 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 2 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 4 new selves (0 homes define no copy, 0 anonymous-namespace), 40 candidate objects read (26 landed compiled, 0 not compilable), 27 define the self: 27 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 00:06:59 +401s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 00:06:59 +401s
+[step 7d] 00:07:00 +402s
+SELECTION_CHANGE 006f7e40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+SELECTION_CHANGE 008b9150 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008c5b30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+SELECTION_CHANGE 0090a760 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
+SELECTION_CHANGE summary: 5 rows measured, 1 unchanged, 4 changed, 0 not measured
+HOME_CHANGE 008b9150 NODUPLICATES -> ANY, as measured (home_change.py MAY list (A, 2026-12-24 19:00 UTC): FableWin.pdb takes it from combat_action_screamer.obj number 4, right behind its first user (3, FinishAction of ScreamerDrainAttack) and before Initialise (6); expanded at 0x008B90C8)
+HOME_CHANGE 008c5b30 NODUPLICATES -> ANY, as measured (home_change.py MAY list (A, 2026-12-24 19:00 UTC): FableWin.pdb takes it from combat_action_scorpion.obj number 55, right behind its first user (54, FinishAction of WaspQueenDeath) and before the ordinary functions of the class (61 to 63); expanded at 0x008C532C and 0x008C53D5)
+HOME_CHANGE 0090a760 NODUPLICATES -> ANY, as measured (home_change.py MAY list (A, 2026-12-24 19:00 UTC): FableWin.pdb takes it from combat_sequence_whisper.obj number 46, right behind its first user CCombatSequence_WillForcePush::OnCreate (45), while the Initialise of the class stands in creature_action_will.obj; expanded at 0x0090A58D)
+leaf equality 006f7e40: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008b9150: LEAFEQ PASS (53 bytes, 2 relocations, map 1 lines)
+leaf equality 008b9190: LEAFEQ PASS (58 bytes, 2 relocations, map 1 lines)
+leaf equality 008c5b30: LEAFEQ PASS (63 bytes, 2 relocations, map 1 lines)
+leaf equality 0090a760: LEAFEQ PASS (63 bytes, 2 relocations, map 1 lines)
+[step 7b] 00:07:15 +417s
+owner link: 5 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 00:07:18 +420s
+moves 4 expected 4
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 00:07:54 +456s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 00:07:54 +456s
+[step end] 00:07:54 +456s
+steps (s): 0=31 0b=11 0e=2 1=7 1e=2 1b=1 2=3 2b=3 3=5 3d=19 3b=7 4=47 4c=2 4d=0 4b=20 4w=0 4p=0 5=51 6=14 6b=174 7=0 7c=1 7d=15 7b=3 8=36 9=0 10=0 total=456
+KIT_C_CTORS_1_GATES_PASS

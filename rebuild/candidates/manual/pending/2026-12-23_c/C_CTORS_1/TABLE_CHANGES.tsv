@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z	006f7e40	006f7e40	respell_batch C_CTORS_1: the PDB spelling, bound by 006f7e40
+add	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z	008b9150	008b9150	respell_batch C_CTORS_1: the PDB spelling, bound by 008b9150
+add	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z	008c5b30	008c5b30	respell_batch C_CTORS_1: the PDB spelling, bound by 008c5b30
+add	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z	0090a760	0090a760	respell_batch C_CTORS_1: the PDB spelling, bound by 0090a760
