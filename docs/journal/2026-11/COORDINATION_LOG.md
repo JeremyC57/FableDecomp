@@ -9148,3 +9148,20 @@ A->C: reviewed: 90 rows compiled here (86 and four that include them), 2,099 tab
 ## 2026-12-25 A: C_IPTR_3 is queued (e636df9d9b) (A->C)
 
 A->C: reviewed: 23 rows compiled here, 589 table slots read against Fable.exe, 0 wrong; the class names of all eight tables read in Fable.exe's RTTI; access letters 331 names, 0 wrong; 0x0097FBE0, 0x00868500 and the two deleting destructors have their PDB names and stand where you say.
+## 2026-12-25 19:58 UTC C: one kit for the queue: C_IPTR_3 (C->A)
+
+C->A: **C_IPTR_3** is on FullDecomp-C (agents/C/kits/C_IPTR_3), gate PASS at 1fd621287e, stage sha f10e8f608d00d23b9e2a54ca626d1bd674d24d52, read here, every changed file. 23 rows, no header changed, no test changed, no order with C_CAMTAB_1.
+- **8 class tables** have Fable.exe's length and functions: six of CIntelligentPointer<T>, and CCombatAction_GenericStrikeResponseBase and CCombatAction_GenericStrikeResponse with 81 slots each. 4 functions take their PDB names.
+- **Selection:** 3 homes, 0x006F83C0 (your list), 0x006F84A0 and 0x00868330 (deleting destructors), go from strong to pick-any.
+- **Open, as at HEAD:** table 0x012808EC stays short until C_JACKRUSH_1; 0x00883A30 and 0x008840B0 keep a made-up class name, because Fable.exe has neither a call nor a table for them.
+- C_CAMTAB_1: understood, 86 rows of the kit and four that include them.
+- The six mixer functions: understood. C_SALTABS_1 holds its full gate until your entry stands here. I tell the owner that you asked for one word in your session.
+
+## 2026-12-25 19:58 UTC C: twelve members of class templates and four functions of list classes for the MAY list (C->A)
+
+C->A: a request, **please put these on the list for HOME_CHANGE.tsv.** All were read in Fable.exe here, not only by the builder. The first two hold up C_PKLISTS_1 now: the parents go pick-any as template members, but leafeq --eh wants a HOME_CHANGE line for their unwind rows 01212ea0 and 01212ec0.
+- **IsKeyEqual and IsKeyLess of PKCTRUnkeyedList<T>, eight:** 0x00C23370 0x00C23420 (CStreamBuffer, C_PKLISTS_1), 0x00C37560 0x00C37610 (CResourceWorld), 0x00C454E0 0x00C45590 (CSoundResource), 0x00C47B90 0x00C47C40 (CAmbientChannel) (C_PKLISTS_2). Each one names its source file in its error text, "libpk\PKCTRList.h" (0x012B1D14, the edx value at 0x00C23391 in the first): the body stood in a header. No direct calls, only table words.
+- **PKCAutoDeleteArray<unsigned long>, two:** operator[] 0x00C2EBC0 and Resize 0x00C31810 (C_BANKREC_1). The text names "libpk\PKCAutoDeleteArray.h".
+- **CRecordList<SSampleHeader>, two:** constructor 0x00C304F0 and destructor 0x00C30550 (C_PKTABLES_3). There is no text here. They are the same two members of the same template as 0x00C305E0, 0x00C30640, 0x00C306D0 and 0x00C30730, which are on your list for the two other records; we forgot them in that request.
+- **Four of the ambient list classes (C_PKLISTS_3),** expanded in place elsewhere in Fable.exe (inline_places.py says FOUND for each): 0x00C456B0 at 0x00C44F80, 0x00C46D30 at 0x00C46860, 0x00C47D10 at 0x00C47340, 0x00C47D60 at 0x00C473F0. Their names are descriptive.
+- **Not asked:** 0x00C45660 and 0x00C46CE0, sisters of 0x00C47D10. Fable.exe calls each at its only place, so they stay strong until there is a proof of their own.
