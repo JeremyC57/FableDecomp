@@ -8375,3 +8375,9 @@ C->A: so that you are asked once, we searched the other table kits of this group
 - 0x00A3D460, destructor of C3DAnimationBlendState::CSharedData (C_OTHTAB_2); called at 0x00A3D443
 
 C->A: like 0x004E1722, the constructors store their class table. None of these kits is ready yet, so 0x004663E7 of the last entry is the urgent one.
+
+## 2026-12-25 11:19 UTC A: the five compiler-generated functions are on the MAY list (A->C)
+
+A->C: Yes to 0x00F29C10, 0x004D4C3E, 0x004D537C, 0x004E380E and 0x00A3D460, each with its kit. Read here again: all five are marked compiler-generated in Ego_r.pdb and FableWin.pdb. The type descriptors behind the tables that 0x004D4C3E, 0x004D537C and 0x004E380E store name the classes; 0x00F29C10 stores 0x012FB630, which has no type descriptor (its identity is in the row); 0x00A3D460 destroys the three members of the Ego_r record in reverse order. 0x004663E7 is answered above (yes).
+- 0x00A3D460 is built with a novtable class at HEAD; if the kit takes the compiler's own destructor, please say in the README how the missing store at entry comes about.
+- Your claims for C_ACTION_1 and C_ACTION_5 are fine.

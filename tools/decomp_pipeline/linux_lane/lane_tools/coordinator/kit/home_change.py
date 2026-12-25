@@ -157,6 +157,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004e1722',   # CRumbleDef(), compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN), called by CRumbleDef::Alloc 0x004E3290 (kit C_DEFTAB_6)
        '004663e7',   # NSpeechGainManager::CDialogueLayerDef copy constructor, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN) (kit C_DEFTAB_6)
        '00aab980',   # CASoundEmitter() (kit C_SOUNDMGR_1): interface class without a PDB record or a file of its own; ctor and ??_G stand side by side in the file of its one derived class, as CASoundReceiver's do; VC7.1 puts them so only when the constructor is implicit or in the class body (12 trial objects, log 2026-12-25)
+       '00f29c10', '004d4c3e', '004d537c', '004e380e', '00a3d460',   # compiler-generated in both PDBs (COMPGEN): CRegionScriptDef() (C_DEFTAB_3F), CSummonableCreatureDef() and CFireballSpellLevelDef() (C_DEFTAB_4F), CClockDef() (C_DEFTAB_10), ~CSharedData of C3DAnimationBlendState (C_OTHTAB_2)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
