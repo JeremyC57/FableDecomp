@@ -30,6 +30,6 @@
 #include "engine/CArenaRoundDef.h"
 #include "engine/CPersistContext.h"
 
-// Slot 1 of the wrapper table is the home 0x00F35170: declared only, so this object holds no copy of it.
+// Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F35170: declared only, so this object holds no copy of it.
 template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
 template void CPersistContext::TransferVectorOfSubComponents<CArenaRoundDef>(const char* name, std::vector<CArenaRoundDef>& value);

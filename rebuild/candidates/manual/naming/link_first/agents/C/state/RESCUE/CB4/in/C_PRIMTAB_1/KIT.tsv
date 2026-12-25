@@ -8,3 +8,5 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00bddfb0	NAMES	self	self	hand_port	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ	00bddfb0	
 00bde020	NAMES	self	self	hand_port	?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	
 00bdfa10	NAMES	self	self	hand_port	??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z	00bdfa10	
+00bdebf0	NAMES	self	self	hand_port	?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z	00bdebf0	
+00bdebf0	NAMES	self	self	hand_port	?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z	00bdebf0	

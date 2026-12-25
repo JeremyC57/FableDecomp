@@ -1,0 +1,2 @@
+address	field	old	new
+00bdebf0	Module	CQuadTreeElement	CLocalDetailCacheMap::CQuadTreeElement

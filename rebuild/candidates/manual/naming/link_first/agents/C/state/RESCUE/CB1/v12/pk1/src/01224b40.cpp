@@ -11,9 +11,6 @@
 // with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
 // exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
 // real identifier is not recoverable. One of 36 bodies of this shape.
-class CDefaultAllocator { public:
-    CDefaultAllocator();                 // 0x00C166F0
-    ~CDefaultAllocator();                // 0x00C16620, reached through the atexit thunk
-};
+#include "libpk/CDefaultAllocator.h"
 
 CDefaultAllocator g_DefaultAllocator;

@@ -4,6 +4,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00ca7360	C_DSHOWTAB_1	self	self	hand_port	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	00ca7360	
 00cab120	C_DSHOWTAB_1	self	self	hand_port	??_GCEnumMediaTypes@@UAEPAXI@Z	00cab120	
 00cab6d0	C_DSHOWTAB_1	self	self	hand_port	??_GCMediaSample@@UAEPAXI@Z	00cab6d0	
+00cac570	C_DSHOWTAB_1	self	self	hand_port	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	
 00cac9d0	C_DSHOWTAB_1	self	self	hand_port	?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	00cac9d0	
 00cafce0	C_DSHOWTAB_1	self	self	hand_port	??0CRendererPosPassThru@@QAE@PBGPAUIUnknown@@PAJPAUIPin@@@Z	00cafce0	
 00cad300	C_DSHOWTAB_1	self	self	hand_port	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	00cad300	

@@ -17,6 +17,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_CLEAR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_KRAKEN_ROAR
@@ -32,6 +33,6 @@
 CCreatureAction_BlockBase::CCreatureAction_BlockBase(CThingCreatureBase& owner, CThingCreatureBase& target, long actionCode, long blowStrength)
     : CCombatActionBase(owner, target, actionCode, CSoundPair())
     , BlowStrength(blowStrength)
-    , MovementDirection()
 {
+    MovementDirection.Clear();
 }

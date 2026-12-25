@@ -20,6 +20,7 @@
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
@@ -36,7 +37,7 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCreatureAction_Die.h"
 CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase& owner, bool violent)
-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, CCharString("STANDARD_DIE", -1)), owner.GetSoundPair(CCharString("DEATH", -1)), 100, 250)
+    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_DIE"), owner.GetSoundPair("DEATH"), 100, 250)
     , Flip(violent)
 {
 }

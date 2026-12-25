@@ -27,3 +27,8 @@
 CAppearanceDef::CAppearanceDef()
 {
 }
+
+namespace {
+// Scaffolding, not retail. Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x0046CDFC, as Fable.exe does.
+void KillOne(CAppearanceDef* p) { p->CAppearanceDef::~CAppearanceDef(); }
+}

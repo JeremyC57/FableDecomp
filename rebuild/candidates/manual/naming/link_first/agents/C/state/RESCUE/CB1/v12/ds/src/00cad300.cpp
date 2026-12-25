@@ -6,8 +6,8 @@
 //   Callees: this->GetTypeInfo (IDispatch slot 4, +0x10), ITypeInfo::Invoke (slot 11, +0x2C), ITypeInfo::Release; GUID_NULL
 //   0x012C0694.
 // Identity: IDispatch slot 6 of the IMediaPosition table in both pass-through vtables (cells 0x012BF910 / 0x012BF9C0);
-//   ctlutil.cpp's CMediaPosition body. Placeholder label.
-// Shape: `IID_NULL != riid` puts GUID_NULL in esi and riid in edi for the memcmp intrinsic; pti is homed in the dead riid slot.
+//   ctlutil.cpp's CMediaPosition body.
+// Shape: `!(GUID_NULL == riid)` puts GUID_NULL in esi and riid in edi for the memcmp intrinsic; pti is homed in the dead riid slot.
 // ---- DirectShow BaseClasses model (strmbase, DX9 SDK era, UNICODE build; combase.h / wxutil.h) ----
 #include "engine/CPosPassThru.h"
 extern "C" const GUID GUID_NULL;                  // 0x012C0694
