@@ -5548,3 +5548,4 @@ date	account	item	kind	status	note
 2026-12-25	C	0097fa00,00843c10,00915890	naming	claimed	kit C_ACTION_9 (builder CB2): move over from C_SIG_3 and C_SIG_5
 2026-12-25	C	008ccd70,008df510,008e06e0	naming	claimed	kit C_ACTION_10 (builder CB2): move over from C_SIG_4
 2026-12-25	C	00917130	naming	claimed	kit C_ACTION_9 (builder CB2): caller of 0x00915890
+2026-12-25	C	00c2bf30,00c2bf40,00c2bf60,00c2bf70	naming	claimed	kit C_PKTABLES_1 (builder CB1): destructors and deleting destructors of two visitor classes; slot 1 of the class tables 0x012B44B8 and 0x012B44C0
