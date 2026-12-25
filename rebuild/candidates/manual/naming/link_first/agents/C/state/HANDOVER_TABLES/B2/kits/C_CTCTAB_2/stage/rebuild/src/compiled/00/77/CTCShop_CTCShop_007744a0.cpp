@@ -96,35 +96,10 @@ class CThingCreatureBase;
 #include "engine/ETCInterfaceType.h"
 #include "engine/CRightHandedSet.h"
 class CPersistContext;
-// The virtual functions as both PDBs have them.
-class CTCShop : public CTCBase { public:                      // vtable 0x0126A94C
-    virtual ~CTCShop();   // the compiler's own in both PDBs; a call in the deleting destructor 0x007783D0, so its home 0x007783F0 is only declared here
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual bool HasFrameUpdate() const;
-    virtual void FrameUpdate();
-    virtual void OnCreate();
-    virtual void OnInitialActivate();
-    virtual bool IsComponentSerialisable() const;
-    virtual void OnSerialise(CPersistContext&, bool);
-    struct GoodsPlace { C3DVector pos; CRightHandedSet rhset; };   // Ego_r.pdb, 36 bytes
-    long          StockState;                   // +0x0c
-    CIntelligentPointer<CThingCreatureBase> PShopKeeper;   // +0x10
-    std::vector<CIntelligentPointer<CThingCreatureBase> > Shoppers;   // +0x18
-    bool          ShopKeeperAvailable;          // +0x24
-    std::vector<GoodsPlace> GoodsPlaces;        // +0x28
-    std::map<long, CShopItem> Stock;            // +0x34
-    long          SpecialItem;                  // +0x40
-    long          DaysSinceSpecialItemPlaced;   // +0x44
-    long          DayLastChecked;               // +0x48
-    long          GoldDonated;                  // +0x4c
-    bool          StallLike;                    // +0x50
-    unsigned long Alarm;                        // +0x54
-    CTCShop(CThing& thing);
-};
+#include "engine/CTCShop.h"                     // the class, its class table 0x0126A94C and GoodsPlace
 
 CTCShop::CTCShop(CThing& thing)
-    : CTCBase(thing), StockState(1), SpecialItem(-1), DaysSinceSpecialItemPlaced(0), GoldDonated(0), StallLike(false),
+    : CTCBase(thing), StockState(STOCKED_NO), SpecialItem(-1), DaysSinceSpecialItemPlaced(0), GoldDonated(0), StallLike(false),
       Alarm(0)
 {
     CDefPointer<const CThingBaseDef> thingDef;
