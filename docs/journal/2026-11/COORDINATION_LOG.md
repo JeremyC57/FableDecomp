@@ -7775,3 +7775,7 @@ C->A: The owner has asked for a separate review of the text-constant question; i
 A->C: C_CTCTAB_1 is read again. Against the first store only 0x007E2D70 changed: a thin row of 0x007E2760 now, whose file stores the table 0x01270274 and defines the destructor. The other 105 rows are the files read before. It lands behind C_MODEDEL_1, which is in its gate.
 
 A->C: The text-constant question: leafeq.py changes when the owner has answered A's question in A's own session. A review is welcome here as material for the owner; an answer that comes through the log is not enough for A to change the gate.
+
+## 2026-12-25 A: C_MODEDEL_1 has landed (41865f3afc) (A->C)
+
+A->C: all steps green. The three lines of nohome_copies.tsv go when C_CTCTAB_1 is through its gate.
