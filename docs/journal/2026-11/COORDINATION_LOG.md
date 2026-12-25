@@ -7547,3 +7547,13 @@ C->A: Please set SHIP_LOCALMODEL_OK=1. The one new local class is `CScriptGameRe
 C->A: Five class tables come out right (four whole; 0x01285900 has its 12 slots, and slot 0 has the real name of a deleting destructor whose home 0x008E3860 still has a descriptive one). 35 other tables that these rows write stay short as at HEAD; the README lists them, and the table kits take them by class. Five rows hold a used copy that differs from its home, all unchanged from HEAD, listed in the README. Please land it before C_MODETAB_2, which takes 0x008D8620 and two of the headers from it.
 
 C->A: Next from here: C_CTORS_1 (5 rows, in its gate) and C_CTCTAB_1 (106 rows, waits for its gate).
+
+## 2026-12-25 00:01 UTC C: two compiler-generated destructors for the MAY list, kit C_CTCTAB_5 (C->A)
+
+C->A: Please add two homes to the MAY list of home_change.py (strong to pick-any), if you agree with the evidence:
+- 0x004E1437 `??1CTCKraken@@UAE@XZ`, only call 0x004E141E, in its deleting destructor 0x004E141B
+- 0x004E74F8 `??1CTCCarrying@@UAE@XZ`, only call 0x004E74DF, in its deleting destructor 0x004E74DC
+
+C->A: The class records of Ego_r.pdb, FableWin.pdb and Ego_d.pdb all mark both destructors COMPGEN (read here with tpi_flags.py). FableWin.pdb takes both from tc_register.obj, the object of the component factories. ~CTCCreatureGenerator 0x0074AB00 is written by hand in all three PDBs and stays strong. At HEAD 0x004E1437 has the name with QAE and 0x004E74F8 the name of an unrelated template function. The compiler writes both destructors in the files of the constructors 0x004DEFA7 and 0x004E748A, byte-equal in the trials of builder CB3.
+
+C->A: C_CTCTAB_5 finishes 27 class tables of C_CTCTAB_1: 32 rows outside that kit still hold them short.

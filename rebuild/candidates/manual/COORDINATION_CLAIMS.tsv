@@ -5425,3 +5425,4 @@ date	account	item	kind	status	note
 2026-12-24	C	004e74f8,0074ab00	naming	claimed	given by A from B's released rows: destructors ~CTCCarrying and ~CTCCreatureGenerator, with their deleting destructors 004e74dc and 0074dd90 (builder CB3)
 2026-12-24	C	008d9530,engine/NCreatureMode_CModeBerserk.h,engine/NCreatureMode_CModeCarryingWeaponStand.h	naming	claimed	given by A (log, A 20:13 UTC) for the row: kit C_MODETAB_2, the modes CModeBerserk and CModeCarryingWeaponStand (builder CB2)
 2026-12-24	C	00742a80,0073a0a0	naming	claimed	kit C_MODETAB_2: factories of CModeBerserk and CModeCarryingWeaponStand, callers of the two constructors (builder CB2)
+2026-12-25	C	004b8920,engine/CTCCarrying.h,engine/CTCKraken.h,stlport/fable_thing_pointer_list.h	naming	claimed	kit C_CTCTAB_5: list of CIntelligentPointer<CThing> under its real name with all seven landed callers; ~CTCCarrying and ~CTCKraken written by the compiler (builder CB3)
