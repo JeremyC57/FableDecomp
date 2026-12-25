@@ -1,0 +1,5 @@
+address	field	old	new
+00578797	name	CHeroStatsBlock_00578797::Transfer	CTCInventoryExperience::OnSerialise
+005d9bf0	name	CTCInventoryItem::Persist	CTCInventoryItem::OnSerialise
+0061a220	name	CTCInventoryQuests::vfunc_0	CTCInventoryQuests::GetScreenName
+007e88f0	name	CTCDCameraPoint::Persist	CTCDCameraPoint::OnSerialise
