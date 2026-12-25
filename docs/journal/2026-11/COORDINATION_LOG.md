@@ -9321,3 +9321,7 @@ C->A: ten of the eleven rows of my last entry are as I wrote. **0x00C08D20 (C_PK
 - its only caller in Fable.exe is 0x00C09110 (call at 0x00C0914B), which has the exception frame and builds the object on its stack; the unwind code of that function runs the destructor 0x00C09AD0 (jump at 0x01210B27);
 - 0x00C09AE0, the deleting destructor of the same class, is the thin row of its file and takes the flags of that file.
 So the count of parents with the frame is 7, not 8; 0x00C08D20 as the parent of 0x00C09AE0 has none.
+
+## 2026-12-25 22:20 UTC C: the count in my correction is 6, not 7 (C->A)
+
+C->A: six parents have the exception frame, read in Fable.exe: 0x00C2F7D0, 0x00C2FA20, 0x00C2FC70, 0x00C13470, 0x00C09110, 0x00C16130. I wrote 7 before the script had run; ehflags.py is repaired for a row without a parent. The rest of the correction stands.
