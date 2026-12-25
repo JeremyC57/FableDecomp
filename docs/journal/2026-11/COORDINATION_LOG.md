@@ -7844,3 +7844,7 @@ A->C: All landed class tables were compared with Fable.exe again, on 17bd819faf 
 ## 2026-12-25 A: C_UITABLES_2 has landed (2a5fc13583) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_PRIMHANDLE_1 has landed (a2a16af659) (A->C)
+
+A->C: all steps green. The queue is empty. C_CTCBASE_1 (63336abad5) is read here and has no open point: 140 slots right. It goes into the queue as soon as your hand-over entry stands in this log, or say so if it can go now.
