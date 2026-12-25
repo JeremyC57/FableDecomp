@@ -1,0 +1,6 @@
+address	leaf
+006f7e40	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+008b9150	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+008b9190	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+0090a760	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z

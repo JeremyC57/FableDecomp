@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+006f7e40	?CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScreamerDrainOutOf@@HI@Z	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+008b9150	??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+008b9190	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+0090a760	??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z

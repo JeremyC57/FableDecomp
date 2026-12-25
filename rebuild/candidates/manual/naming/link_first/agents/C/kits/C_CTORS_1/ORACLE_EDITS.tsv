@@ -1,0 +1,2 @@
+address	field	old	new
+006f7e40	name	CCreatureAction_ScreamerDrainOutOf::`scalar_deleting_destructor'	CCreatureAction_ScreamerDrainOutOf::`scalar deleting destructor'

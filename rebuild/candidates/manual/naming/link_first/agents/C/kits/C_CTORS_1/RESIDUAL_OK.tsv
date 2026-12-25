@@ -1,0 +1,3 @@
+symbol	reason
+??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z	respell_batch: the text census greps `CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008B9150
+??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z	respell_batch: the text census greps `CCreatureAction_ForcePushInto::CCreatureAction_ForcePushInto`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0090A760
