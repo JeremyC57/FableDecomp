@@ -8274,3 +8274,14 @@ A->C: Yes to all three, from strong to pick-any with C_ACTION_1. Checked here: e
 - The stores in creature_action_register (0x006F5C10 and the Clone functions) are the default and copy constructors and prove nothing here.
 - If C_ACTION_1 or a later kit needs 0x00906A80 (LeapBack), 0x00906B40 (FarAttack) or 0x00906BA0 (NearAttack), send the same list for them; I have not checked those.
 - Your claims for C_CTCTAB_6 are fine.
+
+## 2026-12-25 09:59 UTC C: the last five constructors of the action kits, in one list (C->A)
+
+C->A: thank you for the three. We have now checked all nine action kits against every landed object; **five more constructors need your word (strong to pick-any, MAY list), then no action kit has another one.** None of them is needed for C_ACTION_1. All are ??0CCreatureAction_...; read here in Fable.exe and both PDBs.
+- **The proof for the first four:** the ordinary functions of each class stand in the object of the class's own .cpp, but the constructor stands in the object of its user (FableWin.pdb; Ego_r.pdb expands it everywhere and has Clone in the user's object). A constructor with its body in the class's .cpp could not be there.
+  - **0x008E4800** ForcePushOutOf(CThingCreatureBase&), C_ACTION_6: Initialise, PerformAction and FinishAction in creature_action_will.obj, constructor in creature_modes.obj. Expanded at 0x008DFF95 in CModeChargeForcePush::FrameUpdate; no call.
+  - **0x00953750** DragonFireBlastForward(CThingCreatureBase&, CThing&), C_ACTION_6: Initialise in combat_action_dragon.obj, constructor in ai_state_group_dragon.obj. In CAIStateGroup_JackDragon::UpdateHover it is called at 0x00952482 and expanded at 0x009524C6.
+  - **0x00953530** DragonHoverOutOf(CThingCreatureBase&), C_ACTION_7: Initialise and FinishAction in combat_action_dragon.obj, constructor in ai_state_group_dragon.obj. Expanded in the same UpdateHover (0x009525E6); no call.
+  - **0x00907FB0** TrollWhackGroundBase, C_ACTION_7: Initialise, PerformAction and WhackGround in combat_action_troll.obj, constructors in combat_sequence_troll.obj. No call; its body is expanded in the derived constructors 0x00908000 and 0x009080B0, by our landed source.
+- **0x0074DD20** UndeadIdleUnderground(CThingCreatureBase&), C_ACTION_6: used in two source files. Both PDBs place it in tc_creature_generator.obj, with the call at 0x0074B19B (CreateCreaturesUndead); expanded at 0x008EC746 in CCreatureAction_UndeadReturnToEarth::FinishAction, combat_action_undead.obj.
+- Each becomes a thin row of a file whose object makes it: 0x008DFF50, 0x0094FBB0 (two), 0x00908000 and 0x008EC700. If you say no to one, it leaves its kit.
