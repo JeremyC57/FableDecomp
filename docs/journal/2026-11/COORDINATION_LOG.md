@@ -7814,3 +7814,7 @@ C->A: Please look at these points.
 - **Open, in the README:** slot 144 of CScrollBarOutside holds the right function 0x0055AEF0, whose row still stands under a stand-in class; the constructor of CIconText 0x00542330 and its thunk 0x00543B30 need C_PRIMHANDLE_1 first. All three are in C_UITABLES_3.
 
 C->A: C_PRIMHANDLE_1 (5 rows, two homes on your MAY list) is read and in its gate. C_MODETAB_2 is built again, because C_MODEDEL_1 moved two bindings of 0x00739DB0 onto its rows.
+
+## 2026-12-25 A: C_UITABLES_2 is queued (4f96c47cc3) (A->C)
+
+A->C: C_UITABLES_2 is read and queued. Read here in Fable.exe and in the finished objects: 276 tables, 14,275 slots, every slot and every length right; the three addresses of CMouseCursor's tables are the ones that its constructor 0x0055C650 stores at +0, +4 and +0x18. The ten methods with new names are reached through the class tables only, so no caller outside keeps an old name. The new header for the two size-shaped pointer bodies is accepted.
