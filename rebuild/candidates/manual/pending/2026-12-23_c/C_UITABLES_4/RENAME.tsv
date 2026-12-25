@@ -1,0 +1,12 @@
+old	new	address	note
+?CHoverable_ProcessEvent@@YIXPAXHH@Z	?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	0055b9d0	the self (respell_batch)
+??0?$map@VCWideString@@_N@std@@QAE@XZ	??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ	005953e2	the call / reference to 0x00486055 (respell_batch)
+??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@XZ	??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	005953e2	the call / reference to 0x0059B32A (respell_batch)
+?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00599d5c	the call / reference to 0x005955AB (respell_batch)
+?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	0059a238	the call / reference to 0x0040F0A0 (respell_batch)
+?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238	the self (respell_batch)
+?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	0059a238	the call / reference to 0x0059B039 (respell_batch)
+?Update@CFrontEndManager@@QAEXH@Z	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	0059b5c2	the self (respell_batch)
+?Dtor@CFrontEndManager@@QAEXXZ	??1CFrontEndManager@NUISystem@@UAE@XZ	0059b641	the call / reference to 0x005954AD (respell_batch)
+?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z	0059b641	the self (respell_batch)
+?EditActive_013b8ab0@@3_NA	?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA	00689df0	the call / reference to 0x013B8AB0 (respell_batch)
