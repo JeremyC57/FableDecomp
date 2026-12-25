@@ -5489,3 +5489,6 @@ date	account	item	kind	status	note
 2026-12-25	C	00987f10	naming	claimed	kit C_PRIMTAB_2 (builder CB4)
 2026-12-25	C	00bb1db0	naming	claimed	kit C_SHADERTAB_1 (builder CB4)
 2026-12-25	C	004e2de7,004e32c2	naming	claimed	kit C_DEFTAB_6 (builder CB4): shared headers in place of local base classes with an empty constructor
+2026-12-25	C	0041c680,0041c690,0041c6a0,0041c6b0,0041c6c0,0041c6d0,0041c6e0,0041c6f0,0052d700,0052d710,00540d30,00540d40,00540d50,00540d60,00550c10,00550c20,00555120,00555130,00555140,0052e2f0	naming	claimed	kit C_UITABLES_3 (builder CB1): thunks and small functions of its classes become thin rows
+2026-12-25	C	0054da50,0054da60	naming	claimed	taken from ED1, whose kit E1_CALLS_3 landed (e3c039524f); kit C_UITABLES_3 (builder CB1)
+2026-12-25	C	00596763,00597bf2,00598463,00598a1c,00599e3f,00596cce,00597006,005955ab,00599d5c,005953e2,0059a238,0059b5c2,engine/CFrontEndManager.h,engine/CUserProfileManager.h	naming	claimed	kit C_UITABLES_4 (builder CB1): CFrontEndManager, with the unit of B_PROFILES_1 (given by A from B's hand-over)
