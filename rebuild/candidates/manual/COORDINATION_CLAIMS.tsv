@@ -5534,3 +5534,7 @@ date	account	item	kind	status	note
 2026-12-25	C	008c91b0,engine/CCreatureAction_BanditKingStuck.h,engine/CCreatureAction_BanditKingUnstuck.h,engine/CCreatureAction_BanditKingStuckGetHit.h	naming	claimed	kit C_ACTION_2 (builder CB2): one new header, switches off by default; the Unstuck header after C_ACTION_1
 2026-12-25	C	engine/CThingCreatureBase.h	naming	claimed	kits C_ACTION_10 and C_HDRDECL_1 (builder CB2): one opt-in declaration each, off by default; the later kit takes the head
 2026-12-25	C	0096c010	naming	claimed	moves from C_ACTION_8 to C_ACTION_10 (builder CB2)
+2026-12-25	C	00b84470,engine/CEngineSubPrimitiveRenderer.h	naming	claimed	kit C_PRIMTAB_2: one switch, off by default (C_CALLERNAMES_5 takes the header from HEAD later)
+2026-12-25	C	00458017,00476d9d,engine/CSpecialAbilitiesThunderLightningStormDef.h	naming	claimed	kit C_DEFTAB_3F: class tables of definitions; one switch, off by default
+2026-12-25	C	0046cdfc	naming	claimed	kit C_DEFTAB_3G: thin row of 0x0046A130
+2026-12-25	C	009fc550,009fc690,009fc750,00a0b060	naming	claimed	kit C_OTHTAB_1: resource lists and banks in one unit, thin row of 0x00A0AFE0
