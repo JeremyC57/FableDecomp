@@ -1,0 +1,30 @@
+addr       parity           behav  name
+008ca780   RELOCATION_MATCH PASS   CCreatureAction_NymphTeleportLimboBase
+008ca860   RELOCATION_MATCH PASS   CCreatureAction_NymphTeleportOutOfLimbo
+008ca9e0   WARN STANDIN_LEAF ??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z (catalog CCreatureAction_NymphTeleportOutOfLimbo::`scalar_deleting_destructor'; names another function)
+008ca9e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  008ca780 RELOCATION_MATCH CCreatureAction_NymphTeleportLimboBase::??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z
+  008ca860 RELOCATION_MATCH CCreatureAction_NymphTeleportOutOfLimbo::??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z
+  008ca9e0 RELOCATION_MATCH CCreatureAction_NymphTeleportOutOfLimbo::??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+addr       parity           behav  name
+008ca7c0   RELOCATION_MATCH PASS   CCreatureAction_NymphTeleportLimboBase
+008ca960   WARN STANDIN_LEAF ??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z (catalog CCreatureAction_NymphTeleportLimboBase::`scalar_deleting_destructor'; names another function)
+008ca960   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008caad0   RELOCATION_MATCH PASS   CCreatureAction_NymphTeleportOutOfLimbo
+
+WINS: 3
+  008ca7c0 RELOCATION_MATCH CCreatureAction_NymphTeleportLimboBase::??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
+  008ca960 RELOCATION_MATCH CCreatureAction_NymphTeleportLimboBase::??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+  008caad0 RELOCATION_MATCH CCreatureAction_NymphTeleportOutOfLimbo::??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z
+addr       parity           behav  name
+008ca800   RELOCATION_MATCH PASS   CCreatureAction_NymphTeleportIntoLimbo
+008ca9c0   WARN STANDIN_LEAF ??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z (catalog CCreatureAction_NymphTeleportIntoLimbo::`scalar_deleting_destructor'; names another function)
+008ca9c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cab70   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  008ca800 RELOCATION_MATCH CCreatureAction_NymphTeleportIntoLimbo::??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@AAVCThingCreatureBase@@@Z
+  008ca9c0 RELOCATION_MATCH CCreatureAction_NymphTeleportIntoLimbo::??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+  008cab70 RELOCATION_MATCH CCreatureAction_NymphTeleportIntoLimbo::?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ

@@ -47712,3 +47712,10 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCAreaOfEffectAttackDef@@UAEPAXI@Z	004e3fb4	004e3fb4
 ?Copy@CWhisperBattleDef@@UAEXPBVCDefClassBase@@@Z	004e4648	004e4648
 ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z	007e81b0	007e81b0
+??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z	008ca780	008ca780
+??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z	008ca7c0	008ca7c0
+??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z	008ca860	008ca860
+??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z	008ca960	008ca960
+??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z	008ca9c0	008ca9c0
+??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z	008ca9e0	008ca9e0
+?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	008cab70	008cab70

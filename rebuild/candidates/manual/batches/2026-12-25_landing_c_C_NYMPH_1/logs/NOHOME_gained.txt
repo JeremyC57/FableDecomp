@@ -1,0 +1,4 @@
+008ca780,008ca7c0,008ca800,008ca860,008ca960,008ca9c0,008ca9e0,008caad0,008cab70	??1CCreatureAction_NymphTeleportLimboBase@@UAE@XZ	listed: unbooked, unreached
+008ca960,008ca9c0,008ca9e0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+008caad0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+008caad0,008cab70	??0CCreatureAction_NymphTeleportLimboBase@@QAE@ABV0@@Z	listed: unbooked, unreached

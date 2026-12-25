@@ -20,6 +20,11 @@ class CAnimationEntry;
 #pragma pack(push, 1)
 class CCreatureAction_NymphTeleportLimboBase : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHTELEPORTLIMBOBASE_CONSTRUCTORS
+    // Opt-in (account C, 2026-12-25), off by default: the constructors as in Ego_r.pdb and FableWin.pdb.
+    CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase& owner);   // 0x008CA780
+    CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008CA7C0
+#endif
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x008CA930 ?IsToEvadeAllHits@CCreatureAction_NymphTeleportLimboBase@@UBE_NXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008CA940 ?IsToFaceTarget@CCreatureAction_NymphTeleportLimboBase@@UBE_NXZ
     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x008CA950 ?GetIsToFaceTargetCone@CCreatureAction_NymphTeleportLimboBase@@UBEMXZ
@@ -27,7 +32,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_NymphTeleportLimboBase) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_NymphTeleportLimboBase) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_NymphTeleportLimboBase {

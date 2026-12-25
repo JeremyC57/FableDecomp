@@ -1,0 +1,7 @@
+# leaf ??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_NymphTeleportLimboBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_NymphTeleportLimboBase@@UAE@XZ
+EQ	EQ	008ca960	b,c	pickany	30	30	n	n	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+EQ	EQ	008ca9e0	b,c	pickany	30	30	n	y	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?ReferenceConstructor@?A0xa6771609@@YAPAXABVCCreatureAction_NymphTeleportOutOfLimbo@@@Z

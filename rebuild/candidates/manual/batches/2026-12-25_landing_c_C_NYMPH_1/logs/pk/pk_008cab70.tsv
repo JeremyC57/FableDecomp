@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_NymphTeleportLimboBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_NymphTeleportLimboBase@@UAE@XZ
+EQ	EQ	008ca960	b,c	pickany	30	30	n	n	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@ABV0@@Z
+EQ	EQ	008ca9c0	b,c	pickany	30	30	n	y	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z

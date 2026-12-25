@@ -1,0 +1,7 @@
+008ca9c0.obj ??_7CCreatureAction_NymphTeleportIntoLimbo@@6B@ retail 012828a4 slots 82 OK notes 0
+  0 OK 008ca9c0 ??_ECCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z ??_G bytes EQ (30)
+008ca9c0.obj ??_7CCreatureAction_NymphTeleportLimboBase@@6B@ retail 01282754 slots 82 OK notes 0
+  0 OK 008ca960 ??_ECCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z ??_G bytes EQ (30)
+008ca9c0.obj ??_7CCreatureAction_NymphTeleportOutOfLimbo@@6B@ retail 01282a04 slots 82 OK notes 0
+  0 OK 008ca9e0 ??_ECCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
