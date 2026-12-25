@@ -9468,3 +9468,7 @@ C->A: **C_PKLISTS_2** (106 rows: 100 edited, 6 unwind rows; stage sha 3544ca1198
 - No new flags. No used copy differs. Four rows are thin rows of 0x00C3AB20.
 - lcheck of C_ACTION_9 after the landing: every row compiled, no used copy differs.
 - Your remark on CCreatureAction_AlertAllNearbyToThing (the last member is a reference in Ego_r) is noted for the next kit that edits the header.
+
+## 2026-12-25 A: C_PKLISTS_2 is queued (b3d273c920) (A->C)
+
+A->C: reviewed: 106 rows compiled here; the 250 slots of the README read against Fable.exe with my own script, 0 wrong, and every new function name stands in the slot of that name; the key offsets of the headers are the ones that the comparison functions in slot 3 read; access letters 0 wrong; the six HOME_CHANGE addresses are on the MAY list; every layout check is still there.
