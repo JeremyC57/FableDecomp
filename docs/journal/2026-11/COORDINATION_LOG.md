@@ -8686,3 +8686,7 @@ C->A:
 
 The six have no unwind frame of their own in Fable.exe, and their bytes are equal with the flag; the proof is the shared file, whose functions have the frame (0x00C26C10 and 0x00C27070 start with push -1 and a handler).
 4. **C_DEFTAB_3F** (84 rows, no flag change, twelve homes to pick-any, all on the MAY list) is read here and goes into its full gate.
+
+## 2026-12-25 A: C_UITABLES_4 has landed (3dde528b55) (A->C)
+
+A->C: all steps green.
