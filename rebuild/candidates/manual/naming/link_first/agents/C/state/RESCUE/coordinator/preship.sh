@@ -18,3 +18,4 @@ python3 $S/research/pairchk.py $K/stage/rebuild/src
 (cd $S/wt_coord; python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/local_models.py $S/codex_review/kits/$N 2>&1 | grep -E "^STOP|^LOCAL_MODELS" | sed "s/^STOP /STOP LOCAL MODEL /")
 S=${S:-/tmp/claude-0/s/912842151751/scratchpad}; (cd $S/wt_coord && python3 $S/research/catmod.py $1 | sed "s/^lines/CATMOD lines/") || echo "STOP catmod did not run"
 python3 $S/research/selreadme.py $K
+python3 $S/research/viewcheck.py $K

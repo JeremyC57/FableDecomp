@@ -22,7 +22,11 @@ public:
  ~CSampleRef();
  void Bind(CSoundSample*,long,long,long);
  void Release();
+#ifdef FABLE_RETAIL_CSAMPLEREF_GETSAMPLE
+ struct CSample* Sample;                             // the sample of libpk/CCustomDriver.h; CSoundSample is an older name of it (Bind)
+#else
  CSoundSample* Sample;
+#endif
  long Key1,Key2,Key3;
 };
 #if defined(FABLE_RETAIL_LIBPK_LIST_KEYS) || defined(FABLE_RETAIL_CSAMPLEREF_GETSAMPLE)   // the keys of the list by sample (libpk/CSoundEventLists.h)

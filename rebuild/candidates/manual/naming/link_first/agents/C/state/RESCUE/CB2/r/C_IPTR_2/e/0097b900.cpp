@@ -12,12 +12,8 @@
 //          virtual slot 29 (+0x74, the current enemy), CanCreatureSeeCreature @ 0x008645E0 (`__fastcall`; manifest
 //          "BeginInputLoading" is wrong), CAIStateGroupBase::GetPWorld @ 0x008FCFC0, CCombatManager::RegisterCombatant
 //          @ 0x006EDC50.
-// Layout: Ego_r.pdb CAIStateGroup_ScorpionKing with the retail 12-byte STLport vector (TrapThings +0x1c, so
-//          bIsRangeAttack +0x28, ChargeCount +0x2c, PEnemy +0x30, EnemyKnockDownFrame +0x38, HealthAtLastTailStrike +0x3c
 // Shape: the arena search's out-pointer is initialised to 0 and the name is a named CCharString in a block (the filter
-//          is a temporary copied from it); GetPFirstThing gets a same-TU noinline stand-in that does not let the out
-//          pointer's address escape -- with an external declaration VC loads the arena pointer into edi before the name
-//          destructor and the IP base ctor (and the frame grows by 4), retail reloads it after.
+//          is a temporary copied from it); the body of GetPFirstThing is visible (engine/CThingSearchTools.h).
 // Name fix (agentNF6 2026-11-10): NCreatureAI::IsAwareOfThing 0x008645E0 is ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (Ego_r.pdb / FableWin.pdb), was a free CanCreatureSeeCreature(const CThing*, const CThing*, bool).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS

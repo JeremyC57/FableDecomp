@@ -158,3 +158,9 @@ owner	old	new	target
 012163b0	__ehhandler$??1CActionParamCountedPointer_00c5eef0@@QAE@XZ	__ehhandler$??1CSalOutputNull@@UAE@XZ	-
 012163b0	??_7CActionParamCountedPointer_00c5eef0@@6B@	??_7CSalOutputNull@@6B@	-
 012163b0	??_7CActionParamBase_00c5eef0@@6B@	??_7CCodaObjectBase@@6B@	-
+00c3ee10	__ehhandler$?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z	__ehhandler$?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	-
+00c3efa0	__ehhandler$??0CLimitedMixBuffer@@QAE@XZ	__ehhandler$??0CSalMixerLimiter@@QAE@XZ	-
+00c3f030	__ehhandler$??1CLimitedMixBuffer@@UAE@XZ	__ehhandler$??1CSalMixerLimiter@@UAE@XZ	-
+00c577b0	__ehhandler$??1CActionParamCountedPointer_00c577b0@@QAE@XZ	__ehhandler$??1CSalOutputOpenAL@@UAE@XZ	-
+00c5d790	__ehhandler$??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	__ehhandler$??1CSalOutputMM@@UAE@XZ	-
+00c5eef0	__ehhandler$??1CActionParamCountedPointer_00c5eef0@@QAE@XZ	__ehhandler$??1CSalOutputNull@@UAE@XZ	-

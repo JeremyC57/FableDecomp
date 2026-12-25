@@ -7,7 +7,7 @@
 //   stores scheduled after the pushes; PTarget is built from a null pointer (`push 0` into SetPItem); GlobalIndex
 //   comes from the second argument slot.
 // Layout: Ego_r.pdb puts PTarget/GlobalIndex at +0xb4/+0xbc (PDB CCreatureActionBase 0xb4 bytes, retail 0xa8):
-//   +0xa8/+0xb0 here; no engine header exists for this class.
+//   +0xa8/+0xb0 here; class: engine/CCreatureAction_FireMissileTest.h.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

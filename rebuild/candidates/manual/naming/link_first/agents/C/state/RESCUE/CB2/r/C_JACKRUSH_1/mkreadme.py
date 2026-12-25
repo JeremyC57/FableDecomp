@@ -35,7 +35,7 @@ The class table of CCombatAction_StrikeResponseJackOfBladesIntoRush has its 81 f
 [intro]
 Account C link-first kit, from A's list of wrong class tables. No function changes: every row's own bytes are Fable.exe's before and after.
 [more]
-**Not a plain rename.** 0x008C2530 (the constructor) and 0x008C3C10 (Clone) wrote local classes with one virtual function. So their objects held the class table 0x012808EC with 1 slot in place of 81. They take the shared headers now. 0x008C3A70, 0x008C3A80 and 0x008C3A90 were free functions with made-up names; they are functions of the class and stand in the table.
+**Not a plain rename.** 0x008C2530 (the constructor) and 0x008C3C10 (Clone) wrote local classes with one virtual function. So their objects held the class table 0x012808EC with 1 slot in place of 81. They take the shared headers now. 0x008C3A70, 0x008C3A80 and 0x008C3A90 were free functions with made-up names; they are functions of the class and stand in the table. 0x008C3B10, slot 0 of the table, was landed as a free function under a made-up name; the compiler writes it with the table, so it is a thin row of 0x008C2530 now, with the same bytes.
 
 **Tables, before and after.** {n} table, read in Fable.exe up to the next word that is no code address.
 
@@ -48,13 +48,13 @@ Account C link-first kit, from A's list of wrong class tables. No function chang
 {ren}
 0x008C3C10 calls the copy constructor of CCombatAction_GenericStrikeResponseBase (0x006F83C0) under its real name now; before it had a made-up class for it. That was the open caller of C_IPTR_3, so this kit goes after it.
 
-**Header.** engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h gets one switch, off by default: FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSEJACKOFBLADESINTORUSH, with the constructor and the other virtual functions of the class. Only the five rows of the kit set it.
+**Header.** engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h gets one switch, off by default: FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSEJACKOFBLADESINTORUSH, with the constructor and the other virtual functions of the class. Only the rows of the kit set it.
 
-**Tests.** The tests of 0x008C3A70, 0x008C3A80 and 0x008C3A90 call a virtual member function in place of the free function; they check the same value as before. The other two are not changed. All five pass.
+**Tests.** The tests of 0x008C3A70, 0x008C3A80 and 0x008C3A90 call a virtual member function in place of the free function; they check the same value as before. The other three are not changed. All six pass.
 [open]
 - Nothing.
 [subject]
 land: the class table of CCombatAction_StrikeResponseJackOfBladesIntoRush has its whole list of functions
 [body]
-The constructor and Clone of this strike response wrote a class table with one function in place of 81, and three functions of the table were landed as free functions with made-up names. All five rows use the shared class now. No function changes.
+The constructor and Clone of this strike response wrote a class table with one function in place of 81, and four functions of the table were landed as free functions with made-up names. All six rows use the shared class now. No function changes.
 ''')

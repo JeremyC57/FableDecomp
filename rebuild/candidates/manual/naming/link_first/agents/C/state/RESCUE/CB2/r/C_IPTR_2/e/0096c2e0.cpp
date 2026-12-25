@@ -10,13 +10,8 @@
 //          PeekThingSearchTools 0x008FD000, GetPFirstThing<HasScriptName> 0x0056D050, CBaseIntelligentPointer
 //          0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10, CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) 0x00668B60,
 //          interface 0xAD's 0x007AED40 (manifest "CWorld::DrawGetEnvironment" is propagated).
-// Shape: the const-thing pointer is a named local in its own block (an unnamed temporary lets VC use the ctor's eax
-//          `this` and tail-merge the two latch exits); GetInterface uses a separate `long type` key local.
-// Layout: Ego_r.pdb CAIStateGroup_Thunder (pack 1): PArenaCentre +0x14, bIsRangeAttack +0x1c, PTargetThing +0x1d, HitCount +0x28.
-// beh71 bind668 (2026-12-09): the out-of-line pointer constructor 0x00668B60 is the shared
-// CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
-// FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
-// ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
+// Shape: the first target pointer is a named local in its own block (with an unnamed temporary VC7.1 merges the two exits that latch the
+//          target); VC7.1 itself leaves its constructor out of line there (0x00668B60) and expands the others.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -47,6 +42,7 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
 #define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFSTRINGTABLE

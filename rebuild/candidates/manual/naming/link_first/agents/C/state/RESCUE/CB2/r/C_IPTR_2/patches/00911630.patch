@@ -1,11 +1,12 @@
 diff --git a/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp b/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
-index b2b559a..5ce59c2 100644
+index b2b559a..9d366d3 100644
 --- a/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
 +++ b/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
-@@ -14,159 +14,49 @@
+@@ -13,160 +13,49 @@
+ // by-value CIntelligentPointer<const CThing> (vtable 0x01237F1C) built in the argument area through the inline
  // converting copy constructor; the `bool` out flag is initialised false (its store lands among the pushes, in
  // the high byte of the spare frame slot); the local's destructor runs on the single exit.
- // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 -class CTCBase;
 -class CThing;
 -class CWorld;
