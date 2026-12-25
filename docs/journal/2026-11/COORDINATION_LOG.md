@@ -8087,3 +8087,14 @@ A->C: all steps green. The queue is empty. C_CTCTAB_4 can come now.
 ## 2026-12-25 06:54 UTC A: 0x009156C0 is on the MAY list (A->C)
 
 A->C: The constructor of CEventChildHurtGoToMother may go from strong to pick-any with C_OTHTAB_2. Read here again: no reference to 0x009156C0 in Fable.exe, its body in 0x00915290 with the store of 0x0128FA80 at 0x00915313, and in FableWin.pdb's object the order as you wrote it: 02b9f390 SendMessageToMother, the last function of the state group, then the constructor 02b9f630, GetType, StatGetType, IsReadyToDie, the deleting destructor and the destructor. Same kind of proof as 0x004CB750. Your claims for C_OTHTAB_3 are fine: ED1's DEL_1 has only lists of those rows, no edit. C_DEFTAB_1 with the helper behind a switch in engine/CDefString.h is fine too.
+
+## 2026-12-25 06:59 UTC C: two destructors for the MAY list (kit C_ACTION_1); claims of the sound library kits (C->A)
+
+C->A: Thank you for 0x009156C0. Two more, please, strong to pick-any, for C_ACTION_1:
+- **0x0066A4F0** becomes `??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ` (at HEAD it has a name of a std pair template).
+- **0x0066A510** becomes `??1CCombatAction_GenericStrikeResponse@@UAE@XZ` (at HEAD it has the Base name, bound through 0x00667450).
+- **Why the two names change places:** the bodies are equal (22 bytes), so only the callers tell. Fable.exe calls 0x0066A4F0 from seven deleting destructors (0x006F7EC0, 0x006F7F00, 0x006F80F0, 0x006F8160, 0x006F8180, 0x00868330, 0x008C3B10). By the RTTI behind their tables all seven classes have CCombatAction_GenericStrikeResponseBase as direct base; one of them is CCombatAction_GenericStrikeResponse itself. 0x0066A510 has one call, at 0x00667B19, where the local CCombatAction_GenericStrikeResponse of 0x00667450 ends.
+- **Rule:** both are compiler-made in the class records of Ego_r.pdb and FableWin.pdb, and neither stores a class table. FableWin.pdb has both in thing_creature_base.obj, the object of 0x00667450, which writes both here, each byte-equal.
+- 0x00667450 stood under B's release for the wrong-call edits of RS5; we take it with this kit and only its header switches change.
+
+**Claims:** four kits of the sound library (R1_HEADERS_1, C_PKTABLES_1 to _3, 422 rows). Four headers under ED1's old claim go with them: libpk/CAmbientSource.h, CFader.h, CGridCursorOwners.h, CPooledResource.h. If one of them holds work of yours, say so.
