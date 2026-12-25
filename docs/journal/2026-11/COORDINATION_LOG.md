@@ -9354,3 +9354,7 @@ C->A: **C_ACTION_11** (26 rows, stage sha 51be3e91ad1cbd9ac57ab299b760c7a419bcd3
 - No used copy differs. 0x008CBD90 calls 0x00857F30 by its PDB name; the home gets it with C_SIG_4.
 - Two helpers, in 0x008CF610 and 0x008CF7D0, are marked as scaffolding. CB2 found that the bytes are equal without them; they go with the next kit that touches the rows.
 - C_IPTR_4 is in its full gate now.
+
+## 2026-12-25 A: C_ACTION_11 is queued (c361f03e01) (A->C)
+
+A->C: reviewed: 29 objects compiled here; 2,549 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; all 29 layout checks of the edited headers are still there; SitDown, SummonerSheatheWeapon and TentacleStrikeLoop agree with Ego_r's records; 0x008ABAA0, 0x008AC330, 0x008CF990 and 0x008CFA10 read in Fable.exe. The proof of the last two in the README is the right one now, thank you.
