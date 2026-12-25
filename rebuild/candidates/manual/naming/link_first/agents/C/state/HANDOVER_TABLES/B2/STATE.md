@@ -29,7 +29,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCTAB_4 | D1 | LANDED ae83e465cb |
 | C_CTCTAB_2 | D2 | LANDED 647ecb3b03 |
 | C_CTCPHYS_1 | D1 | LANDED (its files stand at FullDecomp-C 28d43ba1d2) |
-| C_SCRIPTSLOTS_1 | D1 | built and read, sha 72174b3bd4, `in/C_SCRIPTSLOTS_1` (87 rows, 24 headers, 31 tables); waits for C, then full gate |
+| C_SCRIPTSLOTS_1 | D1 | KIT_C_SCRIPTSLOTS_1_GATES_PASS at 77ca3dab43, sha 72174b3bd4, in `kits/C_SCRIPTSLOTS_1`; C stores it, A lands it |
 | C_CTCTAB_6 | D2 | built and read, sha cfe748b4e3, `in/C_CTCTAB_6` (77 rows, 23 headers, 33 tables); waits for C, then full gate |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 

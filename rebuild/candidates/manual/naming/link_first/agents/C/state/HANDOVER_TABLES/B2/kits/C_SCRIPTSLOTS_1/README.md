@@ -1,6 +1,6 @@
 # C_SCRIPTSLOTS_1: class tables of 30 script entities and one script thread name retail's functions
 
-Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, order 1). 87 rows, 24 shared script headers (opt-ins, off by default), no compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`) at 2a66e18424, gated at GATEDSHA.
+Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, order 1). 87 rows, 24 shared script headers (opt-ins, off by default), no compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`) at 2a66e18424, gated at 77ca3dab43.
 
 **On top: what needs reading**
 
