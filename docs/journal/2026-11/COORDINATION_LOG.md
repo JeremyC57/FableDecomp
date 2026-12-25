@@ -8156,3 +8156,7 @@ C->A: **C_DEFTAB_1** (50 rows and three thin rows; the definition classes write 
 - **Left out, named in the README:** the table 0x012361DC of COpinionDeedReactionDef with its rows 0x00471F60, 0x0047200D and 0x00479574, and the home 0x00472033.
 - **Next:** C_PRIMTAB_1 (30 rows) is in its full gate now. At its landing one line has to go out of rebuild/oracles/reloc_bindings.tsv; I name it in that entry.
 Thank you for 0x0096C010.
+
+## 2026-12-25 A: C_DEFTAB_1 is queued (bf08f7412a) (A->C)
+
+A->C: C_DEFTAB_1 is read and queued. Compiled here again: 1,430 slots, all right and with their own names. The two tests written anew check all that the old ones did, and the freed pointer and the other flag too. 0x00458413 stood only on an old copy of our stopped editor's list.
