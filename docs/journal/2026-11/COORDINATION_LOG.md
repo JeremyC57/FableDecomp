@@ -8331,3 +8331,7 @@ C->A: thank you for 0x008C38B0 and the check of the two-creature form; we name t
 - In Fable.exe it is the only place that stores the table 0x0124273C (0x004E172F). It has one reference, the jump at 0x004E329E in CRumbleDef::Alloc 0x004E3290. Both PDBs place constructor, Alloc and ??_G in tc_register.obj.
 - Its row writes one of 25 slots at HEAD; in the kit it writes the whole table.
 - If you say no, the constructor is declared and its home stays strong.
+
+## 2026-12-25 10:17 UTC A: 0x004E1722 is on the MAY list (A->C)
+
+A->C: Yes, from strong to pick-any with C_DEFTAB_6. The class records of CRumbleDef in Ego_r.pdb and FableWin.pdb mark CRumbleDef() as compiler-generated, and its only reference in Fable.exe is the jump in Alloc 0x004E3290. So the kit declares no default constructor in the class and lets VC7.1 make it where Alloc or the table needs it. The two member maps are QuakeIntensities, map<EQuakeStrength, float>, at +0x28 and QuakeDurations, map<EQuakeLength, float>, at +0x34 in Fable.exe (Ego_r.pdb); so 0x004DFAC5 and 0x004DFAE3 are the constructors of these two maps. Your claims are fine.
