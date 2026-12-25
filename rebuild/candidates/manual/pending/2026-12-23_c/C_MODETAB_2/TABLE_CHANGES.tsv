@@ -1,0 +1,100 @@
+action	symbol	target	witness	note
+rewitness	??0CBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	008d7c20	respell_batch C_MODETAB_2: the witness is respelt; 1 binders remain
+delete	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	00740160	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00740160,00740250,008c3700,008d7d60,008d82b0)
+delete	??0CModeBerserk@@QAE@PAVCThing@@@Z	007409c0	00742a80	respell_batch C_MODETAB_2: every binder of this spelling is respelt (007409c0,00742a80)
+delete	??0CModeStandBase@@QAE@PAVCThing@@@Z	00861e00	00740340	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00740340)
+delete	??_7CAnimFilter@@6B@	0122ffcc	008d86e0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d86e0)
+delete	??_7CModeBase@@6B@	012673cc	007420e0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (007420e0,0084b840)
+delete	??_7CModeBase@NCreatureMode@@6B@	012673cc	008d71d0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d71d0)
+delete	??_7CModeBerserk@@6B@	01267f00	007409c0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (007409c0)
+delete	?BaseFrameUpdate@CModeBerserk@@QAEXXZ	0073ac50	008d9530	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d9530)
+delete	?CModeBriarRoseConcentrate_dtor@@YIXPAUCModeBriarRoseConcentrate@@@Z	00743120	00743100	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00743100)
+delete	?CModeBriarRoseTeleportInvulnerable_dtor@@YIXPAUCModeBriarRoseTeleportInvulnerable@@@Z	008c36d0	008c36b0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008c36b0)
+delete	?CModeGuildmasterPowerUpHeal_dtor@@YIXPAUCModeGuildmasterPowerUpHeal@@@Z	00743530	00743510	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00743510)
+delete	?CModeGuildmasterPowerUpShield_dtor@@YIXPAUCModeGuildmasterPowerUpShield@@@Z	00743600	007435e0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (007435e0)
+delete	?CModeGuildmasterPowerUpSpeed_dtor@@YIXPAUCModeGuildmasterPowerUpSpeed@@@Z	007436d0	007436b0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (007436b0)
+delete	?CModeIceTrollGroundSmashIcicleAssault_dtor@@YIXPAUCModeIceTrollGroundSmashIcicleAssault@@@Z	00743fe0	00743fc0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00743fc0)
+delete	?CModeJackOfBladesFloat_dtor@@YIXPAUCModeJackOfBladesFloat@@@Z	00740420	00740400	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00740400)
+delete	?CModeJackOfBladesScream_dtor@@YIXPAUCModeJackOfBladesScream@@@Z	00740540	00740520	respell_batch C_MODETAB_2: every binder of this spelling is respelt (00740520)
+delete	?CModeOutOfActionBase_dtor@@YIXPAUCModeOutOfActionBase@@@Z	008d7580	0073da30	respell_batch C_MODETAB_2: every binder of this spelling is respelt (0073da30)
+delete	?CModeScorpionKingTailPlunge_dtor@@YIXPAUCModeScorpionKingTailPlunge@@@Z	008e37c0	008e37a0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008e37a0)
+delete	?CModeScorpionKingVulnerable_dtor@@YIXPAUCModeScorpionKingVulnerable@@@Z	008e3a20	008e3a00	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008e3a00)
+rewitness	?DestructMember_00739db0@@YIXPAX@Z	00739db0	008e3610	respell_batch C_MODETAB_2: the witness is respelt; 1 binders remain
+rewitness	?DestructSecondMember@@YIXPAX@Z	00739db0	00868100	respell_batch C_MODETAB_2: the witness is respelt; 1 binders remain
+delete	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	00861d00	008d6a10	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d6a10)
+delete	?Dtor@CModeBasic@@QAEXXZ	00739e20	0073ebc0	respell_batch C_MODETAB_2: every binder of this spelling is respelt (0073ebc0)
+delete	?Dtor@CModeSitBase@@QAEXXZ	008d71d0	008e3570	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008e3570)
+rewitness	?FrameUpdate@CModeBase@@UAEXXZ	0073ac50	008d88a0	respell_batch C_MODETAB_2: the witness is respelt; 1 binders remain
+delete	?GetOutOfActionRecoveryFrames@CThingCreatureBase@@QAEJXZ	00662020	008d6650	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d6650,008d6670)
+delete	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ	006a1440	008d9530	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d9530)
+delete	?GetWeaponClass@WeaponMethods@@QBEJXZ	005da7f0	008d9530	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d9530)
+delete	?h2@FableDestValV_008d6a30_inner@@QAIXD@Z	007e4330	008d6a30	respell_batch C_MODETAB_2: every binder of this spelling is respelt (008d6a30)
+add	?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ	00662020	00662020	respell_batch C_MODETAB_2: the PDB spelling, bound by 00662020
+add	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	00739ee0	00739ee0	respell_batch C_MODETAB_2: the PDB spelling, bound by 00739ee0
+add	??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z	0073da30	0073da30	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073da30
+add	??_GCModeStandFront@NCreatureMode@@UAEPAXI@Z	0073e3e0	0073e3e0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073e3e0
+add	??_GCModeStandLeft@NCreatureMode@@UAEPAXI@Z	0073e4d0	0073e4d0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073e4d0
+add	??_GCModeStandRight@NCreatureMode@@UAEPAXI@Z	0073e5c0	0073e5c0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073e5c0
+add	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	0073e9d0	0073e9d0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073e9d0
+add	??_GCModeBasic@NCreatureMode@@UAEPAXI@Z	0073ebc0	0073ebc0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073ebc0
+add	??_GCModeAttracted@NCreatureMode@@UAEPAXI@Z	0073f210	0073f210	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073f210
+add	??_GCModeCheering@NCreatureMode@@UAEPAXI@Z	0073f3b0	0073f3b0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073f3b0
+add	??_GCModeCook@NCreatureMode@@UAEPAXI@Z	0073f7c0	0073f7c0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073f7c0
+add	??_GCModeUnderwater@NCreatureMode@@UAEPAXI@Z	0073fb00	0073fb00	respell_batch C_MODETAB_2: the PDB spelling, bound by 0073fb00
+add	??_GCModeStunned@NCreatureMode@@UAEPAXI@Z	00740220	00740220	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740220
+add	??_GCModeDazed@NCreatureMode@@UAEPAXI@Z	00740310	00740310	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740310
+add	??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z	00740400	00740400	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740400
+add	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ	00740420	00740400	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740400
+add	??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z	00740520	00740520	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740520
+add	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ	00740540	00740520	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740520
+add	??0CModeBerserk@NCreatureMode@@QAE@AAVCThing@@@Z	007409c0	007409c0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007409c0
+add	??_7CModeBerserk@NCreatureMode@@6B@	01267f00	007409c0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007409c0
+add	??_GCModeBerserk@NCreatureMode@@UAEPAXI@Z	00740a60	00740a60	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740a60
+add	??_GCModeEatingAtTable@NCreatureMode@@UAEPAXI@Z	00740e70	00740e70	respell_batch C_MODETAB_2: the PDB spelling, bound by 00740e70
+add	??_GCModeDrunk@NCreatureMode@@UAEPAXI@Z	007411b0	007411b0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007411b0
+add	??_GCModeRollAround@NCreatureMode@@UAEPAXI@Z	00741560	00741560	respell_batch C_MODETAB_2: the PDB spelling, bound by 00741560
+add	??_GCModeSummonerDie@NCreatureMode@@UAEPAXI@Z	00741700	00741700	respell_batch C_MODETAB_2: the PDB spelling, bound by 00741700
+add	??_GCModeDragonLanded@NCreatureMode@@UAEPAXI@Z	00741980	00741980	respell_batch C_MODETAB_2: the PDB spelling, bound by 00741980
+add	??_GCModeDragonGetHit@NCreatureMode@@UAEPAXI@Z	00741a60	00741a60	respell_batch C_MODETAB_2: the PDB spelling, bound by 00741a60
+add	??_GCModeDragonRearUp@NCreatureMode@@UAEPAXI@Z	00741b30	00741b30	respell_batch C_MODETAB_2: the PDB spelling, bound by 00741b30
+add	??_GCModeDragonHover@NCreatureMode@@UAEPAXI@Z	00741c10	00741c10	respell_batch C_MODETAB_2: the PDB spelling, bound by 00741c10
+add	??_GCModeBriarRoseConcentrate@NCreatureMode@@UAEPAXI@Z	00743100	00743100	respell_batch C_MODETAB_2: the PDB spelling, bound by 00743100
+add	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ	00743120	00743100	respell_batch C_MODETAB_2: the PDB spelling, bound by 00743100
+add	??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z	00743510	00743510	respell_batch C_MODETAB_2: the PDB spelling, bound by 00743510
+add	??1CModeGuildmasterPowerUpHeal@NCreatureMode@@UAE@XZ	00743530	00743510	respell_batch C_MODETAB_2: the PDB spelling, bound by 00743510
+add	??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z	007435e0	007435e0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007435e0
+add	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ	00743600	007435e0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007435e0
+add	??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z	007436b0	007436b0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007436b0
+add	??1CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAE@XZ	007436d0	007436b0	respell_batch C_MODETAB_2: the PDB spelling, bound by 007436b0
+add	??_GCModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEPAXI@Z	00743fc0	00743fc0	respell_batch C_MODETAB_2: the PDB spelling, bound by 00743fc0
+add	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ	00743fe0	00743fc0	respell_batch C_MODETAB_2: the PDB spelling, bound by 00743fc0
+add	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	00848db0	00848db0	respell_batch C_MODETAB_2: the PDB spelling, bound by 00848db0
+add	??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z	0084b820	0084b820	respell_batch C_MODETAB_2: the PDB spelling, bound by 0084b820
+add	??_GCModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEPAXI@Z	008c36b0	008c36b0	respell_batch C_MODETAB_2: the PDB spelling, bound by 008c36b0
+add	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ	008c36d0	008c36b0	respell_batch C_MODETAB_2: the PDB spelling, bound by 008c36b0
+add	??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z	008c37c0	008c37c0	respell_batch C_MODETAB_2: the PDB spelling, bound by 008c37c0
+add	?FrameUpdate@CModeOutOfActionBase@NCreatureMode@@UAEXXZ	008d6620	008d6620	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6620
+add	?GetParticleEffectIndex@CModeDazed@NCreatureMode@@EBEJXZ	008d6650	008d6650	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6650
+add	?GetModeDurationSeconds@CModeDazed@NCreatureMode@@EBEMXZ	008d6660	008d6660	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6660
+add	?GetParticleEffectIndex@CModeStunned@NCreatureMode@@EBEJXZ	008d6670	008d6670	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6670
+add	?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ	008d6680	008d6680	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6680
+add	?OnDeactivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d6a10	008d6a10	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6a10
+add	?OnActivate@CModeDragonHover@NCreatureMode@@UAEXXZ	008d6a30	008d6a30	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d6a30
+add	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008d7510	008d7510	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d7510
+add	?FrameUpdate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ	008d77a0	008d77a0	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d77a0
+add	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	008d9530	008d9530	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d9530
+add	?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ	008d9740	008d9740	respell_batch C_MODETAB_2: the PDB spelling, bound by 008d9740
+add	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z	008e3570	008e3570	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e3570
+add	??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z	008e3660	008e3660	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e3660
+add	??_GCModeScorpionKingTailPlunge@NCreatureMode@@UAEPAXI@Z	008e37a0	008e37a0	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e37a0
+add	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ	008e37c0	008e37a0	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e37a0
+add	??_GCModeScorpionKingExhausted@NCreatureMode@@UAEPAXI@Z	008e3820	008e3820	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e3820
+add	??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z	008e3860	008e3860	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e3860
+add	??_GCModeScorpionKingVulnerable@NCreatureMode@@UAEPAXI@Z	008e3a00	008e3a00	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e3a00
+add	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ	008e3a20	008e3a00	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e3a00
+add	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ	008e7a00	008e7a00	respell_batch C_MODETAB_2: the PDB spelling, bound by 008e7a00
+add	??_GCModeSitChairStudious@NCreatureMode@@UAEPAXI@Z	009108e0	009108e0	respell_batch C_MODETAB_2: the PDB spelling, bound by 009108e0
+add	??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z	00938180	00938180	respell_batch C_MODETAB_2: the PDB spelling, bound by 00938180
+add	??1CAnimFilterOf2Groups@@UAE@XZ	00739dd0	00938180	respell_batch C_MODETAB_2: the PDB spelling, bound by 00938180
+add	??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z	00938250	00938250	respell_batch C_MODETAB_2: the PDB spelling, bound by 00938250
+add	??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z	0094b5d0	0094b5d0	respell_batch C_MODETAB_2: the PDB spelling, bound by 0094b5d0

@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	addr:0073ff40	C_MODETAB_2	slot 0 of the CModeSitChair vftable 0x01267B74 that 0x0073FEA0 stores (reached by the leaf through its class table); equal to retail; the row 0x0073FF40 takes this name in C_MODETAB_3
