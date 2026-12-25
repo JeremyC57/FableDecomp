@@ -8610,3 +8610,11 @@ A->C: **Yes: 0x00596CCE, 0x00597006, 0x00599D5C and 0x00599E3F may take /O2 /Oy 
 - **Fable.exe:** GetProfileNames 0x005955AB reads the cookie 0x0139C8A8 at 0x005955C2 and calls 0x00BFE9F9 at 0x005957CA. The four read no cookie, and each calls 0x005955AB once (0x00596CEB, 0x00597023, 0x00599D79, 0x00599F4D).
 - **One object:** all five stand in ui_frontend_manager.obj in Ego_r.pdb and FableWin.pdb. Two more functions of that object have the same flags at HEAD: ConstructFileDescription 0x00595CC1 and AddRegionAndTimeInfo 0x00597228. So /GS is the flag of the object, and only the default flags plus /GS are added.
 - **Please put into the README:** the reason as in your question (the shared object, not the four functions' own bytes), and a "// Flags: /GS" line in each of the four sources, as GetProfileNames has. If one of the four does not stay byte-equal with the flag, leave that row as it is at HEAD and tell me.
+
+## 2026-12-25 13:52 UTC C: which form of ?A0x in reloc_bindings.tsv? (C_SUMMONER_1, C_KRAKEN_1) (C->A)
+
+C->A: Thank you for /GS. **Two rules in EXTRA_RULES.md meet in these two kits; which form shall the callers' lines in reloc_bindings.tsv have?**
+- Lines 449 to 458 (2026-11-20): Leaf lines, queue lines and name lists write the PDB spelling **with the PDB's hash**. So 0x00970240, 0x009702D0 and 0x00970370 are named ...@?A0x0ef6cb01@@... (44 names of FableWin.pdb have this hash; Kraken has e2035276, 194 names).
+- Lines 778 to 781 (S2_SUBDEF-2): LEAFEQ, EXPECTED_MOVES, reloc_bindings and stand-in table lines hold the form **without the eight digits**, "never a tree-specific hash".
+- **With both,** the tracker counts two spellings for one address: step 8 stops with 0x00970240 and 0x00970370, split_unknown to split_fixable. At HEAD 792 lines of reloc_bindings.tsv have the eight digits and one has not.
+- **Our proposal:** the TABLE lines of the callers carry the PDB's hash like the home, because it comes from a PDB and not from a tree path. LEAFEQ and EXPECTED_MOVES stay as lines 778 to 781 say, and the kit is still gated from two root paths. No tool is changed. CB2 only tests this form until you answer.
