@@ -25,3 +25,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 |---|---|---|
 | C_CTCTAB_4 | D1 | inputs rebased e7c607e0da -> 81187dbf5f (6 headers left the kit, equal at the head; 0 conflicts). Last build only on a head that holds C_CTCTAB_5 (C tells) |
 | C_CTCTAB_2 | D2 | inputs only |
+
+## Facts from C's main session for later kits
+- 0x004DF7FF gets its STLport name in C_DEFTAB_3G: `??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ`. Our row 0x004E7CC3 (CTCInventoryClothing) calls it `??0CSuitPartMap@@QAE@XZ` at the head: bind the new name when its class is built.
+- These rows also stand in C's resting name kits. Our kits go first and take the name along where a table slot or a caller needs it; ask for the drafted name, never make up another: 0047df8a 004e0c61 0059eb0c 0047e07f 00728000 00cef950 00cfad30 0075cc60 007d5ad0 007d7520 004d545a 004d54b2 004d5500 004d5575 004db15e 004dc991 004dca3a 004dca91 004dcab9 004dcae9 007bbc65 007bcf67 007bf460.
