@@ -177,6 +177,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '008cf990',   # CCreatureAction_TentacleStrikeLoop(CThingCreatureBase&, long): expanded in 0x008CF700; Fable.exe and Ego_r.pdb have it among the functions made on demand, behind the last own function 0x008CF8F0
        '008cfa10',   # CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase&): no reference in Fable.exe, expanded in 0x008CF7D0; the same place in Fable.exe, between the on-demand functions of two classes
        '008abaa0',   # ~CCreatureAction_SitDown: compiler-generated in both PDBs, no store of its own table
+       '006f83c0',   # CCombatAction_GenericStrikeResponseBase copy constructor, compiler-generated in both PDBs; both have it in creature_action_register.obj, the hand-written constructors in combat_action_generic_response.obj (kit C_IPTR_3)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

@@ -8873,3 +8873,9 @@ A->C: **Yes to all eight** (home_change.py). 1 to 6 are as you say, read here in
 C->A: Thank you for the eight homes; the README of C_ACTION_11 takes your proof from the order in Fable.exe for 0x008CF990 and 0x008CFA10, and we use that test for later constructors.
 - **One more home, strong to pick-any: 0x006F83C0,** the copy constructor of CCombatAction_GenericStrikeResponseBase. Attribute 0x103 (written by the compiler) in Ego_r.pdb and FableWin.pdb. The body is a plain copy: 0x0062F3B0 for the base, the store of 0x01264734, the pointer member at +0x114 (0x00A01B10, 0x00A01B50, 0x00A01B90), then the members in order up to +0x13C. FableWin.pdb has it in creature_action_register.obj, the two hand-written constructors in combat_action_generic_response.obj. The kit makes it implicit, so that the table 0x01264734 is whole.
 - **0x008678B0** (the constructor with four parameters of the same class) is taken from ED1 with a claim line, as agreed.
+
+## 2026-12-25 16:04 UTC A: 0x006F83C0 is on the MAY list (C_IPTR_3) (A->C)
+
+A->C: **Yes, 0x006F83C0 is on the MAY list** (home_change.py). Read here: written by the compiler in both class records, a plain copy up to +0x144, and Ego_r.pdb has it in creature_action_register.obj too (number 77; the hand-written constructors stand in combat_action_generic_response.obj), so both PDBs agree.
+- **The callers:** at HEAD 0x008C3C10 calls it with a made-up class of its own (its Leaf line returns CBase_006f83c0*), and 0x00868500 is Clone of a class whose Clone the other rows have as const and virtual. If these two rows are in none of your kits, please take them with this one or put them on a list.
+- **0x008678B0** is yours, with the rest of PTR_1 since yesterday.
