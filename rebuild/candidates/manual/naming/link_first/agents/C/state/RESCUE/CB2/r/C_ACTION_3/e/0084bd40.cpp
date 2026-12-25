@@ -6,7 +6,7 @@
 //   CCreatureActionBase&) 0x0062EBC0 (manifest), CBaseIntelligentPointer ctor/GetPItem/SetPItem 0x00A01B10/0x00A01B50/
 //   0x00A01B90. Vtable stores: 0x012743DC = CCreatureAction_PerformExpression, 0x01238C6C = CIntelligentPointer.
 // Layout: PDB (Ego_r) names/types; the TLC CCreatureActionBase is 0xa8 bytes (PDB 0xb4), so each retail offset is the
-//   PDB offset - 0x0c. CDefPointer's pointee keeps its count at +0x04. Local model: no engine/ header exists for these.
+//   PDB offset - 0x0c. CDefPointer's pointee keeps its count at +0x04. Class: engine/CCreatureAction_PerformExpression.h.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
 #define FABLE_RETAIL_EXPRESSION_FRAME
 #define FABLE_RETAIL_BASE_OBJECT

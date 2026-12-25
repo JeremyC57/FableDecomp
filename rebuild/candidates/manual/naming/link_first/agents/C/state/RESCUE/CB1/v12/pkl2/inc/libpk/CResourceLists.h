@@ -18,12 +18,7 @@
 #include "libpk/PKCTRKeyedList.h"
 #include "libpk/PKCTRRedblackTree.h"
 
-struct CSoundResource {                                   // only what the lists read; 0x00C377B0 adds to the peak
-    const unsigned long& GetNumber() const { return m_number; }
-    unsigned char _pad00[8];
-    unsigned long m_number;                                 // +0x08
-    float Peak;                                             // +0x0C
-};
+#include "libpk/CAmbientSoundList.h"                       // CSoundResource and the list of the sounds of one emitter
 // One place of a sound in a map: made by the map system, at most one for each handle.
 #ifdef FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
 class CAllocationRegistry;
@@ -74,13 +69,6 @@ class CResourceSoundList : public PKCTRKeyedList<CSoundResource, unsigned long, 
 public:
     CResourceSoundList(PKCTRAllocator* allocator) : PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>(&m_tree), m_tree(allocator) { }
     virtual ~CResourceSoundList() { }
-    PKCTRRedblackTree m_tree;                 // +0x08
-};
-
-class CAmbientSoundList : public PKCTRUnkeyedList<CSoundResource> {   // table 0x012B7CE8, over 0x012B7C58
-public:
-    CAmbientSoundList(PKCTRAllocator* allocator) : PKCTRUnkeyedList<CSoundResource>(&m_tree), m_tree(allocator) { }
-    virtual ~CAmbientSoundList() { }
     PKCTRRedblackTree m_tree;                 // +0x08
 };
 

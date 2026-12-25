@@ -1,3 +1,16 @@
+# 25 Dec 19:46: C_PKTABLES_1 sha ab03ff4f48 accepted, full gate runs in wt_cb4_t ($L/gate_C_PKTABLES_1.out, land_check.log); then selreadme, passed.sh C_PKTABLES_1 $S/wt_cb4_t, message with sha + GATED_AT. C_PKLISTS_1 builds in W (bc_/mk_ log, chain pm/chain_PKL.out). Claims held: engine/CSalMixer.h, libpk/CAmbientSoundList.h. C_PKLISTS_3 agreed after C_PKTABLES_5: before its build send rows, headers, /EHsc list, selection list; run take_ed.py on each row; no row that corrects no table.
+# Draft C_BANKREC_1 (v12/rv, generator gen.py): tables 012b4964 6c 74 (three record writers of a bank) with the records and their serialisers.
+
+# STATE CB1, 25 Dec 19:32 UTC
+- C_LISTBASE_1 passed (16ea07bb6f, stage a40a0427…), reported. C_PKTABLES_1: rebuilt after main's word on row-local views (chain $L/pm/chain_PK1.out); next: viewcheck, README Gate line, ready.sh, sha + diff against 3155fcf985 ($L/pm/PK1old/stage), wait, one full gate.
+- `python3 $S/research/viewcheck.py KIT_DIR` before every sha (REVIEW 0). No outer flock round pretrial.sh. repatch.sh takes the folder NAME.
+- A's yes on the 54 list homes: HOME_CHANGE.tsv written for C_PKTABLES_2 and _3; README sections in their readme_items.py. VT_GONE.keep copies in v12/pk2, pk3 (mkkit overwrites).
+- C_PKLISTS_2: new header libpk/CAmbientSoundList.h cut out of its CResourceLists.h (also pk5's copy); objects of pkl2, pk3, pk5 unchanged. TO DO: newhdr.txt + claim + repatch of C_PKLISTS_2 and C_PKTABLES_5.
+- NEW kit C_PKLISTS_3 (v12/pkl3, all.lst): the list classes CAmbientEventList 012b7ca0, CRegionNodeList 012b7df8, CAmbientTriggerList 012b7f88 with CAmbientEmitter 00c44eb0/00c44f80, CAmbientSource 00c47340/00c473f0, CRegionMap 00c467d0/00c46860/00c36cf0/00c465f0/00c466f0, and the item functions 00c47170 00c471c0 00c474b0 00c474d0 00c62140 00c62180 00c62340 00c62500 00c621b0. All EQUAL. Base: PK1 PKL1 PKL2 PK3 PK5. Its /EHsc list: flagrows.tsv (11). PK3's OPEN_CALLERS 01215387 012153c0 0121568b 012156ab become this kit's.
+- C_SALTABS_1: the owner said yes (25 Dec, account C's chat, by main): "If the retail game left those sound functions to the compiler, we can do it that way", for 00c3f660 00c3f680 00c3f7b0 00c3f7f0 00c3efa0 00c3f030 only. All six strong -> pick-any; HOME_CHANGE.tsv and build only after A has them on the MAY list (main tells me). README: quote; two derived destructors are bare jumps; 00c3f030 stores no table; three constructors: same bytes in both forms, proof = type records of CODAApiDbg.lib (0x103, against 0x3 for CSalMixer). 00c3efa0's text must become the implicit constructor (now written) - switch in engine/CSalMixer.h.
+- Order (main): PKTABLES_1, PKLISTS_1, PKTABLES_2, SOUNDMGR_1, PKLISTS_2, PKTABLES_3, PKTABLES_5, SALTABS_1; then PKLISTS_3, PKTABLES_4.
+- pk4 (NOTES.txt): event manager group, stream queues (new CStreamQueues.h), CPooledResource (12 slots, 00c26740 00c26600 00c26620 00c26650 00c26680 00c266a0 00c26670 00c266b0 00c266d0 00c26610 00c26550 00c266e0), 00c21ba0, 00c34320 (??0CQuadHolder) all EQUAL.
+
 # STATE CB1, 25 Dec 18:32 UTC
 - C_DEFTAB_4F passed and handed over. C_PKTABLES_1: accepted 3155fcf985, full gate in wt_cb4_t ($L/gate_C_PKTABLES_1.out; then selreadme.py, passed.sh, one line to main).
 - C_PKLISTS_1 building in W (bc_/mk_C_PKLISTS_1.log, chain $L/pm/chain_PKL.out). README $L/k/C_PKLISTS_1.README.md.

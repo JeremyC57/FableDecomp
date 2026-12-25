@@ -77,7 +77,7 @@ The two operators of CSampleRef and `GetSample` are one unit now. Both operators
 - **Tables.** @@TABLES@@
 - **Copies that the rows use.** @@COPIES@@
 - **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
+- **Selection change (step 7d).** @@SELG@@ Of these 0x00C23370 0x00C23420 (IsKeyEqual and IsKeyLess of PKCTRUnkeyedList, one pair per item class) have an unwind row of their own (0x01212EA0, 0x01212EC0), and the check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they stand there and on the list of account A. Proof: each of them pushes the file name d:/dev/audio/ver_fable_1.5_b/libpk/PKCTRList.h (with backslashes) in its own error text in Fable.exe, so its body stood in that header.
 - **Tests.** @@TESTS@@
 - **Rows that include the headers or a changed source (--headers).** @@INCL@@
 - **Local models.** @@LOCALS@@

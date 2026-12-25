@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointerConstCreature@@6B@	0125aaec	0097fbe0	respell_batch C_IPTR_3: every binder of this spelling is respelt (0097fbe0)
+delete	??_7CIntelligentPointer_01238c6c@@6B@	01238c6c	00883a30	respell_batch C_IPTR_3: every binder of this spelling is respelt (00883a30,008840b0)
+delete	?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z	00868330	00868330	respell_batch C_IPTR_3: every binder of this spelling is respelt (00868330)
+delete	?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004be000	007f8890	respell_batch C_IPTR_3: every binder of this spelling is respelt (007f8890)
+delete	?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004bde90	007f8890	respell_batch C_IPTR_3: every binder of this spelling is respelt (007f8890)
+delete	?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	007f8890	respell_batch C_IPTR_3: every binder of this spelling is respelt (007f8890)
+add	?OnInitialActivate@CTCHero@@UAEXXZ	006ca4e0	006ca4e0	respell_batch C_IPTR_3: the PDB spelling, bound by 006ca4e0
+add	??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z	006f84a0	006f84a0	respell_batch C_IPTR_3: the PDB spelling, bound by 006f84a0
+add	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	00730070	00730070	respell_batch C_IPTR_3: the PDB spelling, bound by 00730070
+add	??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z	00868330	00868330	respell_batch C_IPTR_3: the PDB spelling, bound by 00868330
+add	?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ	00868500	00868500	respell_batch C_IPTR_3: the PDB spelling, bound by 00868500
+add	??0CIntelligentPointer_01238c6c@@QAE@J@Z	00883a30	00883a30	respell_batch C_IPTR_3: the PDB spelling, bound by 00883a30
+add	??0CIntelligentPointer_01238c6c@@QAE@XZ	008840b0	008840b0	respell_batch C_IPTR_3: the PDB spelling, bound by 008840b0
+add	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	008f5490	008f5490	respell_batch C_IPTR_3: the PDB spelling, bound by 008f5490
+add	?AIAction_RunAwayFrom@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCreatureActionBase@@@Z	0097fbe0	0097fbe0	respell_batch C_IPTR_3: the PDB spelling, bound by 0097fbe0

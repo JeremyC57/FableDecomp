@@ -9,7 +9,7 @@
 // Shape: the landed SnapDragon/DragonLand base call (implicit "SWORD_SWING" CCharString temporary, CSoundPair through
 //   the hidden pointer, string destroyed after the base); after the class vtable store the member pointer at +0x114 is
 //   addressed once in edi: out-of-line base constructor, then the inline CIntelligentPointer constructor's vtable store.
-// No engine header exists for this class; the retail CCombatActionBase is 0x114 bytes.
+// Class: engine/CCreatureAction_DragonRearUpFull.h; the retail CCombatActionBase is 0x114 bytes.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

@@ -25,6 +25,7 @@ for _i,_f in enumerate(('Ego_r.pdb','FableWin.pdb','Ego_d.pdb')):
         for _n in set(ren.values()):   # an unnamed namespace: each PDB has the hash of its own build
             if '?A0x' in _n and _n not in pdb[_i] and re.search(re.sub(rb'\\\?A0x[0-9a-f]{8}',rb'\\?A0x[0-9a-f]{8}',re.escape(_n.encode('latin-1')))+rb'\0',_m): pdb[_i].add(_n)
         _m.close()
+sx={q[0]:q[1] for q in tsv(R+'src_extra.tsv')} if os.path.exists(R+'src_extra.tsv') else {}
 PN=('Ego_r.pdb','FableWin.pdb','Ego_d.pdb'); desc={q[1]:q for q in tsv(X+'DESCRIPTIVE.tsv') if q[0]=='add'}
 def und(ns):
     ns=list(ns); o=subprocess.run(['llvm-undname','--no-access-specifier','--no-calling-convention','--no-member-type']+ns,capture_output=True,text=True).stdout.split('\n'); d={}
@@ -50,7 +51,7 @@ HE='No shared header is edited.' if not _h else f'Shared headers: {len(_h)-_n} e
 w(f"## 1. What changes\n"); w(f"{len(rows)} rows. {len(ren)} functions take another name; the others keep theirs and only call by better names. {HE}\n")
 w(f"**Own names.** The names are shortened (no `class`, no allocator); the exact spellings are in logs/{K}.tsv.\n"); w('| Row | At HEAD | Kit | Source |\n|---|---|---|---|')
 for a,n in sorted(ren.items()):
-    s=src(n) or ('descriptive: '+desc[a][3] if a in desc else 'SOURCE?'); w(f"| {ax(a)} | {('`'+sh(slf.get(a,'?'),90)+'`')} | `{sh(n)}` | {s} |")
+    s=src(n) or sx.get(a) or ('descriptive: '+desc[a][3] if a in desc else 'SOURCE?'); w(f"| {ax(a)} | {('`'+sh(slf.get(a,'?'),90)+'`')} | `{sh(n)}` | {s} |")
 w('\n**Called names.** Calls and data of the kit\'s rows that take the name of the address they have in Fable.exe (calls to the rows above not repeated):\n'); w('| Target | Name | Rows |\n|---|---|---|')
 for (t,b),(old,ow) in sorted(call.items()): w(f"| {ax(t)} | `{sh(b,120)}` | {', '.join(ax(a) for a in sorted(ow)) if len(ow)<9 else str(len(ow))+' rows'} |")
 ce=[q for q in tsv(X+'CATALOG_EDITS.tsv')[1:]]

@@ -1,7 +1,0 @@
-address	from	to	rule
-0056d6e0	NODUPLICATES	ANY	implicit destructor: Ego_r.pdb has ~CPhysicsState as compiler-generated, no body is written (home_change.py MAY list)
-007187c0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in tc_scripted_control.obj, the object of its user SetUpCamera, and Update in cm_scripting_controls.obj (home_change.py MAY list)
-008aae80	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in game_script_interface_actions.obj, the object of its user CameraCircleAroundPos, and Update in cm_scripting_controls.obj (home_change.py MAY list)
-008aaef0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in game_script_interface_actions.obj, the object of its user CameraCircleAroundThing, and Update in cm_scripting_controls.obj (home_change.py MAY list)
-0084fcf0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in cm_move_on_cylinder.obj; the leaf constructors 0x00850580 (cm_camera_point_base.obj) and 0x0085C950 (cm_move_on_cylinder.obj) both expand it (home_change.py MAY list)
-0056e2d0	NODUPLICATES	ANY	destructor written in the class: FableWin.pdb has it in game_camera_manager.obj, the class's functions Update, OnInit and OnDie in cm_camera_point_base.obj (home_change.py MAY list)

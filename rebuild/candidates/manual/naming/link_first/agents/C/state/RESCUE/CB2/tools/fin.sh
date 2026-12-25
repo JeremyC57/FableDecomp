@@ -5,6 +5,10 @@ bash $L/tools/after.sh $K
 . $L/e_g.sh; export L FABLE_EXE
 python3 $L/tools/lcl.py $K > $L/r/$K/lcl.tsv; python3 $L/tools/mkchecks.py $K || echo "FIN: mkchecks MISSING"
 python3 $L/r/mktabs.py $K 2>&1 | tail -3 | cut -c1-300; cd $L/r/$K; python3 $L/r/$K/mkreadme.py 2>&1 | tail -4 | cut -c1-400
-python3 $L/tools/rkreadme.py $K | tail -3 | cut -c1-300; python3 $L/tools/selchange.py $K | tail -2 | cut -c1-300; python3 $L/tools/selins.py $K; python3 $L/tools/fillchk.py $K
+python3 $L/tools/rkreadme.py $K | tail -3 | cut -c1-300; python3 $L/tools/selchange.py $K | tail -2 | cut -c1-300; python3 $L/tools/fillchk.py $K; python3 $L/tools/selins.py $K; python3 $L/tools/after_note.py $K
 if [ -f $X/logs/edits.patch ]; then mkdir -p $L/keep/$K; cp $X/logs/edits.patch $L/keep/$K/edits.patch && cmp $X/logs/edits.patch $L/keep/$K/edits.patch && rm "$X/logs/edits.patch"; fi
+(cd $S/wt_cb2_g; python3 $S/research/viewcheck.py $X | grep -v '^old' | tail -5 | cut -c1-250)   # main, 2026-12-25 18:52: REVIEW must be 0 or explained
+python3 $L/tools/slotcnt.py $(find $X/stage -name "*.h" -o -name "*.cpp") $X/README.md | cut -c1-250   # slot numbers against Fable.exe (main, 2026-12-25 19:0x)
+python3 $L/tools/cmtstale.py $(find $X/stage -name "*.h" -o -name "*.cpp" | grep -v /tests/)   # comments the kit makes wrong (main, 2026-12-25 19:4x)
+python3 $L/tools/retbytes.py $(find $X/stage -name "*.cpp" | grep -v /tests/) | cut -c1-300   # comments against the bytes (main, 2026-12-25 19:4x): BAD must be 0
 find $X -type f -size +390k | sed 's/^/FIN BIG /'; bash $L/tools/hashes.sh $K | tail -2; echo "FIN DONE $K $(date +%T)"

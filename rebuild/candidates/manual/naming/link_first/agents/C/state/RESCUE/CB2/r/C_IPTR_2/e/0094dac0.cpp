@@ -8,13 +8,8 @@
 // the component straight into ecx for its virtual slot 29 +0x74 GetEnemy), the physics-position accessor
 // @ 0x006A4D00 (x2), CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor (vtable 0x0123E7D8),
 // CAIStateGroupBase::GetWorld @ 0x008FCFC0 (result unused: the frame getter @ 0x0049D870 ignores `this`).
-// Shape: the XY delta assigned member by member (x first) and its length kept on the FPU (`fld st(0) ; fmul st(1)`,
-// fsqrt) against TROLL_MAX_THROWING_DISTANCE (+0x24). CAIStateGroup_TrollBase members are the PDB names
-// (rebuild/include/engine/CAIStateGroup_TrollBase.h; flattened base, so modelled locally).
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-// Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
-//   keeps the member's address (this of SetPItem) after the source's GetPItem call and colours the registers as retail; the
-//   inline `SetPItem(other.GetPItem())` form evaluates the inlined member's `this` first.
+// Shape: the XY delta is a C2DVector and its length is kept on the FPU (`fld st(0) ; fmul st(1)`, fsqrt) against
+// TROLL_MAX_THROWING_DISTANCE (+0x24).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

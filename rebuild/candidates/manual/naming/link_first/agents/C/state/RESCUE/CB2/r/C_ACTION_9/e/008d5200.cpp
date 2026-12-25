@@ -7,7 +7,7 @@
 //   the argument slots (-1.0f immediate); after the vtable store PTarget (addressed once in edi) runs its base
 //   constructor, vtable store and SetPItem(target); GlobalIndex is the last initialiser (third argument slot).
 // Layout: Ego_r.pdb puts PTarget/GlobalIndex at +0xb4/+0xbc (PDB CCreatureActionBase 0xb4 bytes, retail 0xa8):
-//   +0xa8/+0xb0 here; no engine header exists for this class.
+//   +0xa8/+0xb0 here; class: engine/CCreatureAction_FireMissileTest.h.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

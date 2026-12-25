@@ -4,8 +4,8 @@
 // Label: the manifest's "CDrawAutoPickups" is propagated (family J100: five byte-identical two-argument forwarding constructors;
 //   retail has no identical-code folding).
 // Callees: CCreatureAction_DragonFireBlastBase::CCreatureAction_DragonFireBlastBase(CThingCreatureBase&, CThing&) 0x00953630.
-// Layout: the base 0x00953630 builds the CCombatActionBase part, stores its own vtable 0x01293F9C and constructs its CIntelligentPointer PShot (+0x114). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
-//   with the vptr as a data word); the class adds no members.
+// Layout: the base 0x00953630 builds the CCombatActionBase part, stores its own vtable 0x01293F9C and constructs its CIntelligentPointer PShot (+0x114). Classes: engine/CCreatureAction_DragonFireBlastLeft.h
+//   and the headers of its bases; the class adds no members.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTLEFT
 #define FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE

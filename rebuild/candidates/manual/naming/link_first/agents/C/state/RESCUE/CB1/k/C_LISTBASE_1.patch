@@ -223,6 +223,22 @@ index 14c5a42db1..c24492df04 100644
      CParsedItem item;
      CStringParser parser(&buffer[0]);
      CCharString levelName;
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp b/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp
+index c3608db718..67212c27a3 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp
+@@ -31,11 +31,6 @@
+ // CWorldMap::GetMapNavigationAreaUpdateInfo(long,const C2DBoxI&,const CCharString&,CNavigationAreaUpdate&) const -- collect map navigation geometry and topology weights.
+ // Leaf: ?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
+ // Flags: /Gr
+-// Coordinator edit (pass 33 rows kit g42, 2026-12-14): FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 (stlport/fable_containers.h, inline
+-//   budget: "both 004046b0 destructor spellings expand clear/free in full") added below, so this object's pick-any copy of
+-//   ~list<CStringParserCommentBoundaries> is retail 0x004046B0's 62-byte body, not the 5-byte `jmp ~_List_base` forwarder (pass 33 RECONCILE:
+-//   pk_all NEQ). The row's own bytes are unchanged (measured). Codex text otherwise unchanged.
+-#define FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29
+ #define FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGPHYSICAL
 diff --git a/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp b/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp
 index f48ecc419e..01fec5f7c5 100644
 --- a/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp
@@ -236,7 +252,7 @@ index f48ecc419e..01fec5f7c5 100644
  #define FABLE_RETAIL_CSTRINGPARSER
  #define FABLE_RETAIL_CPERSISTCONTEXT
 diff --git a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
-index b3b03f03fe..7d52ee9c36 100644
+index b3b03f03fe..f50b5492cc 100644
 --- a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
 +++ b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
 @@ -17,13 +17,13 @@
@@ -255,22 +271,22 @@ index b3b03f03fe..7d52ee9c36 100644
  //   GFSerialiseMapBinaryOut 0x00756540 (mode 3, save stream) / GFSerialiseMapBinaryIn 0x007565E0 (mode 2, load stream), __fastcall.
  // Literals: "[" 0x01235434, "]" 0x01235430, ";" 0x0123542C, "] " 0x012353BC, ";\r\n" 0x012353B8, "" 0x0122D70E, the three error
  //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
-@@ -96,11 +96,12 @@ template <class _T1, class _T2> struct pair {
+@@ -96,11 +96,9 @@ template <class _T1, class _T2> struct pair {
  template <class _Arg1, class _Arg2, class _Result> struct binary_function { };
  template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> { };
  template <class _Pair> struct _Select1st { };
 -template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport 4.6 list: the sentinel node pointer
-+template <class _Tp, class _Alloc> class _List_base {                 // STLport 4.6: the sentinel node pointer and its destructor
- public:
+-public:
 -    ~list();                                           // 0x004046B0 for CStringParserCommentBoundaries (out of line)
-+    ~_List_base();                                     // 0x004046B0 for CStringParserCommentBoundaries (out of line)
-     void* _M_node;
- };
-+template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
+-    void* _M_node;
+-};
++} // namespace std
++#include "stlport/fable_list_base_decl.h"            // std::list with ~_List_base 0x004046B0 out of line
++namespace std {
  struct _Rb_tree_node_base {
      typedef bool _Color_type;
      typedef _Rb_tree_node_base* _Base_ptr;
-@@ -155,7 +156,7 @@ public:
+@@ -155,7 +153,7 @@ public:
      iterator end() { return iterator(this->_M_header._M_data); }
      pair<iterator, bool> insert_unique(const value_type& __x);   // 0x00756250
      size_type erase(const key_type& __x);              // 0x00756C60
@@ -279,7 +295,7 @@ index b3b03f03fe..7d52ee9c36 100644
      template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
  private:
      template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;   // 0x00756350
-@@ -175,7 +176,7 @@ public:
+@@ -175,7 +173,7 @@ public:
      iterator end() { return _M_t.end(); }
      pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
      size_type erase(const key_type& __x) { return _M_t.erase(__x); }
@@ -288,7 +304,7 @@ index b3b03f03fe..7d52ee9c36 100644
      iterator find(const key_type& __x) { return _M_t.find(__x); }
  };
  }
-@@ -232,11 +233,9 @@ protected:
+@@ -232,11 +230,9 @@ protected:
      void CleanOutLine(long start, long end);              // 0x009BB0D0
  };
  
@@ -303,7 +319,7 @@ index b3b03f03fe..7d52ee9c36 100644
  
  template <class T> class CPersistTraits {
  public:
-@@ -244,6 +243,11 @@ public:
+@@ -244,6 +240,11 @@ public:
      void TransferIn(CPersistContext& context, CStringParser& parser, T& value);         // 0x0040E510 for CCharString
      void TransferOut(CPersistContext& context, CCharString& out, const T& value);       // 0x0040E630 for CCharString
  };
@@ -315,7 +331,7 @@ index b3b03f03fe..7d52ee9c36 100644
  // CPersistTraits<std::pair<T1, T2> > (Ego_r: DefaultVal pair at +0, TransferIn/TransferOut by reference). The two members
  // are given their real shape in the TU, never inlined (GOTCHAS 24l: the same-TU bodies fix the found-branch pair copy).
  template <class T1, class T2> class CPersistTraits<std::pair<T1, T2> > {
-@@ -252,22 +256,21 @@ public:
+@@ -252,22 +253,21 @@ public:
      __declspec(noinline) void TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value)   // 0x00755F40
      {
          if (parser.ReadAsSymbol() == "(") {
@@ -430,7 +446,7 @@ index 4c8e47fa2a..88a367a94f 100644
 -template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, std::_Select1st<std::pair<CCharString const, std::pair<long, long> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, long> > > >::clear();
 +template void std::map<CCharString, std::pair<long, long> >::clear();
 diff --git a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
-index 774d9c522a..c1af769671 100644
+index 774d9c522a..fd28679c2a 100644
 --- a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
 +++ b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
 @@ -13,7 +13,7 @@
@@ -469,7 +485,7 @@ index 774d9c522a..c1af769671 100644
      FABLE_FORCEINLINE bool operator==(const char* text) const
      {
          if (PStringData == 0) {
-@@ -66,16 +68,20 @@ public:
+@@ -66,17 +68,16 @@ public:
          }
          return PStringData->Data == text;
      }
@@ -482,17 +498,16 @@ index 774d9c522a..c1af769671 100644
  namespace std {
  template <class _Tp> class allocator { };
 -template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport list<CStringParserCommentBoundaries> (4 bytes)
-+template <class _Tp, class _Alloc> class _List_base {                 // STLport 4.6: the sentinel node pointer and its destructor
- public:
-+    ~_List_base();                                     // 0x004046B0 for CStringParserCommentBoundaries (out of line)
-     void* _M_node;
+-public:
+-    void* _M_node;
 -    ~list();                                           // 0x004046B0
- };
-+template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
+-};
  } // namespace std
++#include "stlport/fable_list_base_decl.h"            // std::list with ~_List_base 0x004046B0 out of line
  struct CCursorPos {
      bool InQuotes;                                     // +0x00
-@@ -112,22 +118,6 @@ template <> struct CPersistTraits<bool> {              // empty traits (retail `
+     long StringPos;                                    // +0x04
+@@ -112,22 +113,6 @@ template <> struct CPersistTraits<bool> {              // empty traits (retail `
              out += "FALSE";
      }
  };
@@ -515,7 +530,7 @@ index 774d9c522a..c1af769671 100644
  namespace std {
  // allocator<_Tp>: declared above with list
  template <class _Value, class _Tp, class _MaybeReboundAlloc>
-@@ -260,6 +250,22 @@ public:
+@@ -260,6 +245,22 @@ public:
      template <class _Tp, class _Key> void TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue);
  };
  
@@ -563,6 +578,62 @@ index 09270bde53..77f93c46b4 100644
  #include "engine/CStringParser.h"
  #include "engine/CAFile.h"
  #include "engine/C3DSkeletalMorph.h"
+diff --git a/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp b/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
+index f65bd6b4e5..d12c0570e2 100644
+--- a/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
++++ b/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
+@@ -1,6 +1,5 @@
+ // CAFile::GetAbsoluteFilePath(const CCharString& basePath, const CCharString& relativePath) -- resolve a backslash path relative to the folder of basePath: drop basePath's last component, then walk relativePath's folders ("..": drop one more, otherwise append) and finally append its file name
+ // Leaf: ?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z
+-// Flags: /Oa
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00998250, 800 bytes (incl. int3 padding). FableWin.pdb
+ //   `?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z`: a public static `__fastcall` returning CCharString (hidden
+ //   result in ecx, basePath in edx, relativePath on the stack), `ret 4`. Callers: the CWideString overload 0x00998C30.
+@@ -66,43 +65,7 @@ public:
+     long Start;                                         // +0x00
+     long End;                                           // +0x04
+ };
+-namespace std {
+-class _List_node_base
+-{
+-public:
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> class _List_node : public _List_node_base
+-{
+-public:
+-    _Tp _M_data;
+-};
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list
+-{
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    _List_node_base* _M_node;                           // +0x00 the sentinel
+-    void clear()
+-    {
+-        _Node* __cur = (_Node*)_M_node->_M_next;
+-        while (__cur != _M_node) {
+-            _Node* __tmp = __cur;
+-            __cur = (_Node*)__cur->_M_next;
+-            free(__tmp);
+-        }
+-        _M_node->_M_next = _M_node;
+-        _M_node->_M_prev = _M_node;
+-    }
+-    ~list()
+-    {
+-        clear();
+-        if (_M_node)
+-            free(_M_node);
+-    }
+-};
+-} // namespace std
++#include "stlport/fable_containers.h"                 // std::list; ~_List_base<CStringParserCommentBoundaries> 0x004046B0
+ 
+ class CParsedItem                                       // 12 bytes
+ {
 diff --git a/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp b/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
 index 99b687a970..f64ceb5f18 100644
 --- a/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
@@ -661,73 +732,3 @@ index dd96675a81..2b9717e405 100644
  template<> _List_base<CStringParserCommentBoundaries, allocator<CStringParserCommentBoundaries> >::~_List_base() {
      clear();
      _M_node.deallocate(_M_node._M_data,1);
-diff --git a/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp b/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp
---- a/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp
-+++ b/rebuild/src/compiled/00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp
-@@ -31,11 +31,6 @@
- // CWorldMap::GetMapNavigationAreaUpdateInfo(long,const C2DBoxI&,const CCharString&,CNavigationAreaUpdate&) const -- collect map navigation geometry and topology weights.
- // Leaf: ?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
- // Flags: /Gr
--// Coordinator edit (pass 33 rows kit g42, 2026-12-14): FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 (stlport/fable_containers.h, inline
--//   budget: "both 004046b0 destructor spellings expand clear/free in full") added below, so this object's pick-any copy of
--//   ~list<CStringParserCommentBoundaries> is retail 0x004046B0's 62-byte body, not the 5-byte `jmp ~_List_base` forwarder (pass 33 RECONCILE:
--//   pk_all NEQ). The row's own bytes are unchanged (measured). Codex text otherwise unchanged.
--#define FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29
- #define FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
- #define FABLE_RETAIL_CTHING
- #define FABLE_RETAIL_CTHINGPHYSICAL
-diff --git a/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp b/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
---- a/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
-+++ b/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
-@@ -1,6 +1,5 @@
- // CAFile::GetAbsoluteFilePath(const CCharString& basePath, const CCharString& relativePath) -- resolve a backslash path relative to the folder of basePath: drop basePath's last component, then walk relativePath's folders ("..": drop one more, otherwise append) and finally append its file name
- // Leaf: ?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z
--// Flags: /Oa
- // Retail: Fable.exe (TLC, VC7.1) @ 0x00998250, 800 bytes (incl. int3 padding). FableWin.pdb
- //   `?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z`: a public static `__fastcall` returning CCharString (hidden
- //   result in ecx, basePath in edx, relativePath on the stack), `ret 4`. Callers: the CWideString overload 0x00998C30.
-@@ -66,43 +65,7 @@
-     long Start;                                         // +0x00
-     long End;                                           // +0x04
- };
--namespace std {
--class _List_node_base
--{
--public:
--    _List_node_base* _M_next;
--    _List_node_base* _M_prev;
--};
--template <class _Tp> class _List_node : public _List_node_base
--{
--public:
--    _Tp _M_data;
--};
--template <class _Tp> class allocator { public: allocator() { } };
--template <class _Tp, class _Alloc = allocator<_Tp> > class list
--{
--public:
--    typedef _List_node<_Tp> _Node;
--    _List_node_base* _M_node;                           // +0x00 the sentinel
--    void clear()
--    {
--        _Node* __cur = (_Node*)_M_node->_M_next;
--        while (__cur != _M_node) {
--            _Node* __tmp = __cur;
--            __cur = (_Node*)__cur->_M_next;
--            free(__tmp);
--        }
--        _M_node->_M_next = _M_node;
--        _M_node->_M_prev = _M_node;
--    }
--    ~list()
--    {
--        clear();
--        if (_M_node)
--            free(_M_node);
--    }
--};
--} // namespace std
-+#include "stlport/fable_containers.h"                 // std::list; ~_List_base<CStringParserCommentBoundaries> 0x004046B0
- 
- class CParsedItem                                       // 12 bytes
- {

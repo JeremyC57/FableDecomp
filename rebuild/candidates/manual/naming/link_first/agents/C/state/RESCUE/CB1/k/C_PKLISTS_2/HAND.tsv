@@ -117,3 +117,9 @@ owner	old	new	target
 01215710	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	-
 01215730	__ehhandler$?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	-
 01215730	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	-
+00c37560	__ehhandler$?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	-
+00c37610	__ehhandler$?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	-
+00c454e0	__ehhandler$?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	-
+00c45590	__ehhandler$?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	-
+00c47b90	__ehhandler$?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	-
+00c47c40	__ehhandler$?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	-

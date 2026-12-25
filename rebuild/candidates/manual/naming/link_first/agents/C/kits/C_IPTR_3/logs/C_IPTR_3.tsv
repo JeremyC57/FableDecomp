@@ -1,0 +1,24 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005ea9b0	CB2	self	self	hand_port	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	
+0066aef0	CB2	self	self	hand_port	?CreatePAttachedEmitter@CTCSoundPlayer@@AAEPAVCThingSoundEmitter@@_N@Z	0066aef0	
+006ca4e0	CB2	self	self	hand_port	?OnInitialActivate@CTCHero@@UAEXXZ	006ca4e0	
+006d5180	CB2	self	self	hand_port	?RemoveFollower@CTCFollowed@@QAEXAAVCThing@@@Z	006d5180	
+006f83c0	CB2	self	self	hand_port	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z	006f83c0	
+006f84a0	CB2	self	self	hand_port	??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z	006f84a0	
+00730070	CB2	self	self	hand_port	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	00730070	
+0076cc00	CB2	self	self	hand_port	?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0076cc00	
+0078c4c0	CB2	self	self	hand_port	?CreateStartingEffect@CTCBerserk@@QAEXXZ	0078c4c0	
+007cc2b0	CB2	self	self	hand_port	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	007cc2b0	
+007df130	CB2	self	self	hand_port	?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z	007df130	
+007f8890	CB2	self	self	hand_port	?AttachParticles@CTCParticleAttacher@@QAEXXZ	007f8890	
+0080ca20	CB2	self	self	hand_port	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	0080ca20	
+0085aa90	CB2	self	self	hand_port	?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z	0085aa90	
+008678b0	CB2	self	self	hand_port	??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	008678b0	
+00867950	CB2	self	self	hand_port	??0CCombatAction_GenericStrikeResponseBase@@QAE@XZ	00867950	
+00867990	CB2	self	self	hand_port	??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	00867990	
+00868330	CB2	self	self	hand_port	??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z	00868330	
+00868500	CB2	self	self	hand_port	?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ	00868500	
+00883a30	CB2	self	self	hand_port	??0CIntelligentPointer_01238c6c@@QAE@J@Z	00883a30	
+008840b0	CB2	self	self	hand_port	??0CIntelligentPointer_01238c6c@@QAE@XZ	008840b0	
+008f5490	CB2	self	self	hand_port	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	008f5490	
+0097fbe0	CB2	self	self	hand_port	?AIAction_RunAwayFrom@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCreatureActionBase@@@Z	0097fbe0	

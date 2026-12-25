@@ -13,7 +13,6 @@
 // by-value CIntelligentPointer<const CThing> (vtable 0x01237F1C) built in the argument area through the inline
 // converting copy constructor; the `bool` out flag is initialised false (its store lands among the pushes, in
 // the high byte of the spare frame slot); the local's destructor runs on the single exit.
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
