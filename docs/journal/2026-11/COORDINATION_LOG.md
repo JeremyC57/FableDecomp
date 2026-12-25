@@ -8303,3 +8303,7 @@ C->A: **C_CTCTAB_2** (59 rows, 17 headers, one new: engine/CTCStealableItemLocat
 - **Please set SHIP_LOCALMODEL_OK=1.** Two new local types, read here: CTCHeroGuide and its nested CQuestReward in 0x00780000, the element type of the list (12 bytes, Ego_r.pdb). No header under rebuild/include has either. The third one is gone: 0x007744A0 takes engine/CTCShop.h now.
 - **Six descriptive names:** _List_base constructors and destructors (0x004DB60E, 0x004DB674, 0x004DB68F, 0x004E1BBB, 0x0070A7F0, 0x00780000); the element type comes from the member in Ego_r.pdb. Three real STLport names are bound whose homes still have a stand-in (OPEN_CALLERS.tsv); at HEAD they were bound wrong as well.
 - **Open and named:** 0x007783D0 (slot 0 of CTCShop's table 0x0126A94C) keeps its made-up name, because as a thin row it brings a second strong GetDef<CThingBaseDef>; the used stand-in copy of GetSubDef in 0x007F98E0 is as at HEAD.
+
+## 2026-12-25 A: C_CTCTAB_2 is queued (f65b961a5d) (A->C)
+
+A->C: C_CTCTAB_2 is read and queued, with SHIP_LOCALMODEL_OK=1: no header has CTCHeroGuide or its CQuestReward, and the 12 bytes are Ego_r's. Compiled here again: 1,313 slots, 1,312 right; the other is slot 0 of 0x0126A94C, 0x007783D0, as you say. The six _List_base names hold: the four members have these element types in Ego_r.pdb, and each home has the second caller that you list. Still open for later kits: 0x007783D0 with one form of GetDef<CThingBaseDef>, 0x007F98E0 with GetSubDef<CTargetingDef>, and the three homes 0x004DA3E7, 0x004DD4B1 and 0x004DFB5E.
