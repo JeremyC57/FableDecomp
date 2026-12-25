@@ -13,15 +13,12 @@
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CDYNAMICLIST_MEMBERS
 #define FABLE_RETAIL_CDYNAMICLIST_OVERRIDES
-#include "fable_compiler.h"
 #include "engine/NUISystem_CDynamicList.h"
 namespace NUISystem {
-// inline here, so that the deleting destructor of this unit expands it as 0x00541870 does
-FABLE_FORCEINLINE CDynamicList::~CDynamicList()
+// 0x00541350, a thin row of this file: the deleting destructor expands it, so every unit that writes the class's tables needs the body.
+CDynamicList::~CDynamicList()
 {
 }
-
-// not part of the retail body: the expanded destructor stores the class tables, and with them VC7.1 writes the deleting destructor and its thunks
 
 CDynamicList::CDynamicList(long def)
     : CChangingStateComponent(def)

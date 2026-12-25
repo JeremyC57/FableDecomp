@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/7d/stdvectorCShoveHaPennyRegionDef_Minsertoverflow_007d23b0.cpp
++++ b/rebuild/src/compiled/00/7d/stdvectorCShoveHaPennyRegionDef_Minsertoverflow_007d23b0.cpp
+@@ -19,38 +19,18 @@
+ //   +0x1C, GlobalIndex +0x20, the Setup / Template / DefaultValsApplied bits at +0x24, an out-of-line user copy
+ //   constructor 0x0046644C and the implicit assignment; CShoveHaPennyRegionDef (0x30, vtable 0x0124383C): Start
+ //   +0x28, Score +0x2C, implicit copy constructor / assignment / destructor.
+-class CResourceList;
+-class CResource {                                          // 28 bytes
+-public:
+-    virtual ~CResource();                                  // 0x009FC550 (labelled "~CMemoryBlock")
+-    long           m_refCount;                             // +0x04
+-    CResourceList* ResourceList;                           // +0x08
+-    CResource*     PrevResource;                           // +0x0C
+-    CResource*     NextResource;                           // +0x10
+-    unsigned long  ResourceSize;                           // +0x14
+-    unsigned long  LastUsedFrame;                          // +0x18
+-};
+-class CDefPointeeBase : public CResource {                 // vtable 0x01230BA0
+-public:
+-    ~CDefPointeeBase() { }
+-};
+-class CDefinitionManager;
+-#pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {             // 0x25 bytes
+-public:
+-    CDefinitionManager* PDefManager;                       // +0x1C
+-    unsigned long       GlobalIndex;                       // +0x20
+-    unsigned char       Setup : 1;                         // +0x24 bit 0
+-    unsigned char       Template : 1;                      // +0x24 bit 1
+-    unsigned char       DefaultValsApplied : 1;            // +0x24 bit 2
+-    CDefClassBase(const CDefClassBase& other);             // 0x0046644C
+-};
+-#pragma pack(pop)
+-class CShoveHaPennyRegionDef : public CDefClassBase {      // 0x30 bytes, vtable 0x0124383C
+-public:
+-    float Start;                                           // +0x28
+-    float Score;                                           // +0x2C
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
++#include "fable_compiler.h"
++#include "engine/CShoveHaPennyRegionDef.h"
++
++#pragma optimize("s", on)
++namespace {
++// Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
++// the one of Fable.exe is written for size.
++CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
++}
++#pragma optimize("", on)
+ 
+ inline void* operator new(unsigned int, void* where) { return where; }
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E

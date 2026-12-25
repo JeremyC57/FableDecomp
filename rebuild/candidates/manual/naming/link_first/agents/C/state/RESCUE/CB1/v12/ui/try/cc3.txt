@@ -1,0 +1,60 @@
+005414a0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005415f0 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    005415f0.obj ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ retail 01246e44 slots 150 BAD notes 0
+      147 BAD 005414a0 ?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z want ?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z
+00542140 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00542330 GATE2 BAD | NEWNEQ  | GONE 1 KEPT 0
+    00542330.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+005424b0 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 2
+    005424b0.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+      93 BAD 00543a90 ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+      143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+00543a90 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00544010 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00545720 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00545720.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+00545840 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00545840.obj ??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@ retail 0124786c slots 149 BAD notes 0
+      142 BAD 00545f00 ?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z want ?AddChildDynamically@CSpellContainer@NUISystem@@;?AddChildDynamically@CSpe
+00545f00 GATE2 OK | NEWNEQ  | GONE 0 KEPT 2
+005460c0 GATE2 OK | NEWNEQ  | GONE 3 KEPT 0
+00546690 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005466b0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00546b00 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00546b00.obj ??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@ retail 01247dc4 slots 147 BAD notes 0
+      43 BAD 00546690 ?Initialise@CZoomingComponent@NUISystem@@UAEXXZ want ?Initialise@CZoomingComponent@@QAEXXZ
+      142 BAD 005466b0 ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z want ?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z
+00546d30 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00546f40 GATE2 BAD | NEWNEQ  | GONE 3 KEPT 0
+    00546f40.obj ??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@ retail 012482cc slots 142 BAD notes 0
+      43 BAD 00547160 ?Initialise@CScrollingComponent@NUISystem@@UAEXXZ want ?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ;Initialise
+00547160 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00547360 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00547600 GATE2 BAD | NEWNEQ  | GONE 0 KEPT 0
+    00547600.obj ??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 012485ac slots 143 BAD notes 0
+      43 BAD 00547360 ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CSwappingStateComponent@@QAEXXZ
+0054c1d0 GATE2 BAD | NEWNEQ  | GONE 4 KEPT 0
+    0054c1d0.obj ??_7CListArrow@NUISystem@@6BCUIInterface@1@@ retail 01248f94 slots 151 BAD notes 0
+      43 BAD 0054c250 ?Initialise@CListArrow@NUISystem@@UAEXXZ want ?ChangeCameraAngle@@YIXPAUCListArrow@@@Z
+0054c250 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0054e3d0 GATE2 OK | NEWNEQ  | GONE 2 KEPT 0
+0054e450 GATE2 OK | NEWNEQ  | GONE 0 KEPT 1
+00550d50 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005517e0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00555180 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+005551d0 GATE2 OK | NEWNEQ  | GONE 2 KEPT 0
+00555390 GATE2 OK | NEWNEQ  | GONE 0 KEPT 10
+00558540 GATE2 OK | NEWNEQ  | GONE 1 KEPT 0
+00558ec0 GATE2 OK | NEWNEQ  | GONE 1 KEPT 0
+00559360 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00559520 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00559830 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+00559a10 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0055a9c0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0055aa20 GATE2 OK | NEWNEQ  | GONE 4 KEPT 0
+0055aba0 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0055c600 GATE2 OK | NEWNEQ  | GONE 0 KEPT 0
+0055c650 GATE2 BAD | NEWNEQ  | GONE 1 KEPT 0

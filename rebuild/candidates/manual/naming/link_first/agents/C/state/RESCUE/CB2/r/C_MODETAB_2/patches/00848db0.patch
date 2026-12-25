@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionGetInBed_PerformAction_00848db0.cpp b/rebuild/src/compiled/00/84/CCreatureActionGetInBed_PerformAction_00848db0.cpp
+index faf4458..2891473 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionGetInBed_PerformAction_00848db0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionGetInBed_PerformAction_00848db0.cpp
+@@ -24,8 +24,13 @@
+ //   IS_THING_ALIVE (engine/CThing.h PASS30) replaces the row-local helper. The mode / filter / bed component models stay as HEAD had them
+ //   (engine/CTCBed.h declares no StartGetInBedAnimation and keeps Empty private; no CModeSleepBed header): debt, not this row's naming.
+ //   Was ?PerformAction@CCreatureAction_GetInBed@@QAEXXZ (a non-virtual row-local spelling).
++// Class (account C, 2026-12-24): the shared engine/NCreatureMode_CModeSleepBed.h in place of the local copies; the class table 0x01275760 has retail's 12 slots.
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
+ #define FABLE_RETAIL_CMODEBASE_CTOR
++#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
++#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_CTOR
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -50,6 +55,7 @@
+ #define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+ #define FABLE_RETAIL_CCREATUREACTION_GETINBED
+ class CTCBase;
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #include "rebuild_abi.h"
+ #include "fable_string.h"
+ #include "engine/C3DVector.h"
+@@ -63,22 +69,7 @@ class CTCBase;
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CCreatureAction_GetInBed.h"
+ 
+-class CAnimFilterOfGroup { public:                     // 12 bytes
+-    unsigned char _body[0xc];
+-    CAnimFilterOfGroup(const CCharString& group);   // 0x0073E8F0
+-};
+-#include "engine/CTCCreatureModeManager.h"
+-namespace NCreatureMode {   // plan 3 kit S2_01: RTTI .?AVCModeSleepBed@NCreatureMode@@ at vftable 0x01275760 (was a global stand-in)
+-struct CModeSleepBed : CTCCreatureModeManager::CModeBase {   // retail sizeof 0x34, vtable 0x01275760
+-    CAnimFilterOfGroup AnimFilter;              // +0x1c
+-    CCharString SleepAnimName;                  // +0x28
+-    long GetInAnim;                             // +0x2c
+-    long SleepAnim;                             // +0x30
+-    CModeSleepBed(CThing& creature, const CCharString& animName, const CCharString& group)   // 0x0084B7C0 ??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z: retail builds AnimFilter from the third argument
+-        : CTCCreatureModeManager::CModeBase(creature), AnimFilter(group), SleepAnimName(animName), GetInAnim(0), SleepAnim(0) {}
+-    virtual unsigned long GetType() const;
+-};
+-}
++#include "engine/NCreatureMode_CModeSleepBed.h"
+ using NCreatureMode::CModeSleepBed;
+ class CTCBed { public:
+     unsigned char _pad[0xc];

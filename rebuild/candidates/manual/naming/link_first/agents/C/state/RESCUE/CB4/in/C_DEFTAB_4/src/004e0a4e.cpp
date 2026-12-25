@@ -11,5 +11,7 @@
 
 void CBoastingPodiumDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CBoastingPodiumDef*)other;
+    const CBoastingPodiumDef& source = *(const CBoastingPodiumDef*)other;
+    CDefClassBase::operator=(source);
+    HeroOnPodiumRadius = source.HeroOnPodiumRadius;
 }

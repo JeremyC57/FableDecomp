@@ -702,7 +702,7 @@ order	builder	group	class	fault	table	name	slots_exe	slots_ours	wrong_rows
 2	CB4	DEF	A	short	0124390c	??_7CHeroExperienceDef@@6B@	25	1	004eb9e8
 2	CB4	DEF	A	short	01243974	??_7CObjectAugmentationsDef@@6B@	25	1	004ebba3
 2	CB4	DEF	A	short	012439dc	??_7CCardPositionsDef@N004ebdf1@@6B@	25	1	004ebdf1
-2	CB4	DEF	A	short	0125871c	??_7CUIStateDef@@6B@	26	1	00630350
+2	CB4	DEF	A	short	0125871c	??_7CUIStateDef@@6B@	25	1	00630350
 2	CB2	IPTR	A	long	01237f1c	??_7CIntelligentPointer_CThingConst@@6B@	1	2	005ed070,00852750,00852d10,00852d90,008530b0,00853120,00853190,008678b0
 2	CB2	IPTR	A	long	01237f1c	??_7CConstIntelligentPointer@@6B@	1	2	00857e40,00857f30,00858030
 2	CB2	IPTR	A	long	01238c6c	??_7CIntelligentPointer_01238c6c@@6B@	1	2	00883a30,008840b0
@@ -1047,7 +1047,7 @@ order	builder	group	class	fault	table	name	slots_exe	slots_ours	wrong_rows
 2	CB4	OTHER	A	short	012659a8	??_7CActionTalkBase@NTCScriptedControl@@6B@	7	1	00717950
 2	CB4	OTHER	A	short	012659fc	??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@	7	1	00717bc0
 2	CB4	OTHER	A	short	01267bbc	??_7CModeSitListen@@6B@	12	1	0090f830
-2	CB4	OTHER	A	short	01267f00	??_7CModeBerserk@@6B@	12	1	007409c0
+2	CB2	MODE	A	short	01267f00	??_7CModeBerserk@@6B@	12	1	007409c0
 2	CB4	OTHER	A	short	01268af0	??_7?$CPersistContext_TransferableVector@VCDefIndex@@@@6B@	4	1	0074de50
 2	CB4	OTHER	A	short	0126cb54	??_7CMessageOnMeshReplaced@NTCMessages@@6B@	2	1	007a69f0
 2	CB4	OTHER	A	short	0126cf04	??_7CScriptModuleCameraOnAStick@NCameraModes@@6B@	9	1	007ab450
@@ -1069,7 +1069,7 @@ order	builder	group	class	fault	table	name	slots_exe	slots_ours	wrong_rows
 2	CB4	OTHER	A	short	012775b4	??_7CSACCombat@NCameraModes@@6B@	32	1	008733d0
 2	CB4	OTHER	A	short	012776ac	??_7CFirstPerson@NCameraModes@@6B@	24	1	008738f0
 2	CB4	OTHER	A	short	01277784	??_7CPCMouseLook@NCameraModes@@6B@	24	1	00874e00
-2	CB4	OTHER	A	short	012856e4	??_7CModeCarryingWeaponStand@@6B@	13	1	008d7c20
+2	CB2	MODE	A	short	012856e4	??_7CModeCarryingWeaponStand@@6B@	13	1	008d7c20
 2	CB4	OTHER	A	short	0128d6f4	??_7CActionPlayAnimation@NTCScriptedControl@@6B@	6	1	009034f0
 2	CB4	OTHER	A	short	0128d728	??_7CActionPlayCombatAnimation@@6B@	6	1	00903590
 2	CB4	OTHER	A	short	0128d7bc	??_7CActionDropGenericBox@@6B@	6	1	009036a0
@@ -1131,7 +1131,6 @@ order	builder	group	class	fault	table	name	slots_exe	slots_ours	wrong_rows
 2	CB1	UI	A	short	0124bf90	??_7CHoverable@NUISystem@@6BIComponentA@1@@	8	1	0055ba20,0055bc30
 2	CB1	UI	A	short	0124bfb4	??_7CHoverable@NUISystem@@6BCComponentRoot@1@@	146	1,66	0055ba20,0055bc30
 2	CB1	UI	A	short	0124c208	??_7CMouseCursor@NUISystem@@6BCObserver@@@	8	1	0055c650,0055c8d0
-2	CB1	UI	A	short	0125871c	??_7CUIStateDef@NUISystem@@6B@	26	25	006250b0,00625160
 2	CB1	UI	A	short	0122f5ac	??_7CSprite@NUISystem@@6BCDrawableInterface@1@@	8	1	0041b800
 2	CB1	UI	A	short	0122f5d4	??_7CSprite@NUISystem@@6BCComponentInterface@1@@	149	1	0041b800
 2	CB1	UI	A	short	01245dbc	??_7CChangingStateComponent@NUISystem@@6BIComponentA@1@@	8	1	0052cc50

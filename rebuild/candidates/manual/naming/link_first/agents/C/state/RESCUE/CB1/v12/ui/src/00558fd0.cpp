@@ -11,15 +11,6 @@
 // Layout / shape: the landed 0x00559040 model (three-vptr CHoverable base, PActions +0x16c retail = PDB +0x19c minus the
 //   0x30 bytes the retail CHoverable base is smaller); the user destructor is `delete PActions;`, the STLport list
 //   destructor inline (out-of-line clear, then `if (_M_node) free`).
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_CDRAGGABLEINTO_OVERRIDES
-#include "engine/NUISystem_CDraggableInto.h"
-#include "engine/NUISystem_CountedPointerSizeBodies.h"
-namespace NUISystem {
-CDraggableInto::~CDraggableInto()
-{
-    delete PActions;
-}
-}
+// TU: the destructor stands beside the constructor 0x00558EC0 in one translation unit: the class's deleting destructor expands it, so each unit that writes the
+//   class's tables needs its body, and the body may be defined once only. That unit is included below; this row has no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCDraggableInto_CDraggableInto_00558ec0.cpp"

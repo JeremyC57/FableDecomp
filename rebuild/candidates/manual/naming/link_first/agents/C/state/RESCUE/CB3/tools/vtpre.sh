@@ -1,7 +1,7 @@
 # vtpre.sh KIT: before the build: compiles every row of in/KIT and compares its class tables with HEAD's (vtgate2 + vtbetter), as gate step 6 does. -> nv/vtp/KIT.txt
 K=$1; source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/ht.sh; O=$L/nv/vtp/$K; T=$O/t; mkdir -p $O/h $O/n $T/rebuild; R=$L/nv/vtp/$K.txt; : > $R
 W0=$W; for x in BASE ghidra_out tools; do ln -sfn $L/ht/$x $T/$x; done; cp -as $L/ht/rebuild/include $L/ht/rebuild/src $L/ht/rebuild/oracles $L/ht/rebuild/manifest $T/rebuild/ 2>/dev/null
-[ -d $L/in/$K/hdr ] && (cd $L/in/$K/hdr; find . -name '*.h' | while read f; do d=$(find $T/rebuild/include -path "*/${f#./}" | head -1); [ -z "$d" ] && d=$T/rebuild/include/${f#./}; rm -f "${d:?}"; cp $f $d; done)
+[ -d $L/in/$K/hdr ] && (cd $L/in/$K/hdr; find . -name '*.h' | while read f; do d=$(find $T/rebuild/include -path "*/${f#./}" | head -1); [ -z "$d" ] && d=$T/rebuild/include/engine/${f#./}; rm -f "${d:?}"; cp $f $d; done)
 W=$L/ht python3 - $K $T $O <<'P'
 import os,sys,re,subprocess
 L=os.environ['L'];LT=os.environ['LT']; os.chdir(L+'/ht'); sys.path[:0]=[LT+'/naming_batch']; import census_pairs as CP
@@ -27,6 +27,9 @@ for r in rows:
     out=[]
     for o,e in ((h,''),(n,ex)):
         p=subprocess.run(['python3','-B',LT+'/coordinator/vtgate2.py',o],capture_output=True,text=True,env=dict(os.environ,W=G,FABLE_ROOT=G,VTG_EXTRA=e)); open(o+'.vt','w').write(p.stdout); out.append(p.stdout)
+    tb=[set(re.findall(r'(\?\?_7\S+) retail',x)) for x in out]; vg={tuple(l.split('\t')[:2]) for l in open(I+'VT_GONE.tsv')} if os.path.exists(I+'VT_GONE.tsv') else set()
+    left=[x for x in tb[0]-tb[1] if (r,x) not in vg]
+    if left: print(r,'GONE without a line in VT_GONE.tsv:',' '.join(left),flush=True)
     if out[1].rstrip().endswith('GATE2 OK'): print(r,'OK',flush=True); continue
     p=subprocess.run(['python3','-B',LT+'/coordinator/vtbetter.py',r,h+'.vt',n+'.vt'],capture_output=True,text=True,env=dict(os.environ,VTG_HEAD_BINDINGS=hb))
     print(r,'BETTER' if p.returncode==0 else 'STOP',p.stdout.strip().replace('\n',' || ')[:600],p.stderr[-200:],flush=True)

@@ -1,4 +1,0 @@
-address	from	to	rule
-008b9150	NODUPLICATES	ANY	home_change.py MAY list (A, 2026-12-24 19:00 UTC): FableWin.pdb takes it from combat_action_screamer.obj number 4, right behind its first user (3, FinishAction of ScreamerDrainAttack) and before Initialise (6); expanded at 0x008B90C8
-008c5b30	NODUPLICATES	ANY	home_change.py MAY list (A, 2026-12-24 19:00 UTC): FableWin.pdb takes it from combat_action_scorpion.obj number 55, right behind its first user (54, FinishAction of WaspQueenDeath) and before the ordinary functions of the class (61 to 63); expanded at 0x008C532C and 0x008C53D5
-0090a760	NODUPLICATES	ANY	home_change.py MAY list (A, 2026-12-24 19:00 UTC): FableWin.pdb takes it from combat_sequence_whisper.obj number 46, right behind its first user CCombatSequence_WillForcePush::OnCreate (45), while the Initialise of the class stands in creature_action_will.obj; expanded at 0x0090A58D

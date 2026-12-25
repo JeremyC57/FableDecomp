@@ -7,7 +7,7 @@ ITEMS=['**0x0041E61B is the free function `ShowErrorMessage(ERRORMESSAGE_TYPE)`*
 '**0x0045DEE9 `TransferMap` keeps its one parameter.** The function ends in `ret 4` and reads one argument.']
 DIRECTION='No old name is in a PDB where the new one is not.'
 SIGS='One differs: `CPersistContext::TransferMap` 0x0045DEE9 has one parameter in Fable.exe (item 5). The PDB builds pass the name of the field, and a default value, too.'
-OPEN='Sixteen rows keep a wrong name of their own; the kit changes only names that they call. They are the deleting destructors 0x007DD1C0, 0x004E281F, 0x00771030, 0x00A19B20 and 0x00AC3960, the list destructors 0x00B0F790, 0x00B0F810, 0x00B3A850 and 0x00B3A8C0, the state-group members 0x009445F0, 0x00944D10 and 0x00944690, the slot-34 function 0x006A9D10, and 0x006773F0, 0x007B5740 and 0x00ABFCD0. 0x006B8390, the landed caller of 0x00881860, has the wrong own name `_Cons_val_pair_ulong_CAnimationEntry`.'
+OPEN='Fourteen rows keep a wrong name of their own; the kit changes only names that they call. They are the deleting destructors 0x004E281F, 0x00A19B20 and 0x00AC3960, the list destructors 0x00B0F790, 0x00B0F810, 0x00B3A850 and 0x00B3A8C0, the state-group members 0x009445F0, 0x00944D10 and 0x00944690, the slot-34 function 0x006A9D10, and 0x006773F0, 0x007B5740 and 0x00ABFCD0. 0x006B8390, the landed caller of 0x00881860, has the wrong own name `_Cons_val_pair_ulong_CAnimationEntry`.'
 SUBJECT='NROWS heap, sort and list rows take their STLport and PDB names'
 BODY='Heap, sort and list functions had stand-in names, and callers used other names than the homes. They take the STLport 4.6 names with their element types, or the names of the PDBs. No shared header changes.'
 

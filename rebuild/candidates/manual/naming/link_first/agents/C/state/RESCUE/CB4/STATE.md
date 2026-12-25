@@ -50,3 +50,50 @@ C_ALLOC_2 = persist rows (28 + 8 callers), C_ALLOC_3 = the other containers (+ c
 - r/DEF_RENAMES.tsv = 180 wrong home names of DEF; r/defask.txt = 52 rows claimed by main; 0047200d needs copies_before.py on the new name (else C_COPYHOMES_1).
 - in/C_DEFTAB_3 (hand rows done), C_DEFTAB_4, C_DEFTAB_5 (dt5hdr.py), C_DEFTAB_6 (r/dt6.py; trials with r/qk.sh KIT ROW, own folder qk/KIT, headers and changed units of the kit included).
 - 0x006F5C10 and the tables 01261f7c 012625e4 01262874 belong to CB2. 012944d4 with 009551a0 009566c0 009568e0 00956960 are mine. 0x004EBE96 is a proven name (no descriptive line). Search the PDB files with strings before writing "in none".
+
+## 22:25 UTC 24.12.
+- main: finish C_SIG_1, C_CTORS_1, C_MAPCTOR_1, C_DEFTAB_1 first; NO new kits written until two of them are in their gate. All C_DEFTAB_6 claims granted (48 rows, 9 headers).
+- C_SIG_1: step 6 stopped on 008e31a0 (table 0x01285900 lost). Cure: 008d8620 + 00741b60 = CB2's text of C_MODETAB_2 with new NCreatureMode_CModeDragonFireBeam.h and a switch in NCreatureMode_CModeDragonHover.h (hdr/, NEW, VT_GONE line). queue: `pt x`, `s1`. After LANDING tell CB2 (both rows and both headers from HEAD) and CB3.
+- queue now: pre ct C_CTORS_1, C_SIG_1, C_MAPCTOR_1, C_DEFTAB_1, table tool run 1 (tt/run1.sh).
+- C_DEFTAB_6: all trials SAME (00630350 cured with a local object as scaffold); comments cleaned (r/dt6c.py). ED2's texts for its rows are at HEAD already (E2_HOME_1, _4). No landed row names the old UAE spelling of the 20 wrapper slots (census cache, 22:21). CPersistContext.h (554 rows) with 00455f3c/fa0/fa8/fb4 and CSubDefClassBase.h (284 rows; its switch COPY_FORCEINLINE serves 16 rows, so it stays in C_DEFTAB_6): CPersistContext goes into a small kit of its own; measure equiv time first and tell main.
+- 22:35: 00705fe0 00706e00 00709970 (C_CALLERNAMES_5) and 007ece60 (C_R2PLAIN_5) given to CB3 C_CTCTAB_3; texts r/out_cb3. C_CTORS_1 accepted, full gate running in wt_cb4_t (r/gate_ct.out). 0x01265BB0 row 0071e130 goes to CB3.
+- 22:46: C_CTORS_1 GATES_PASS at e1b1e6835d (sha b630a77f), landing by main.
+- 22:41: queue8.sh now; line type 'test x KIT' = r/pretest.sh. dt4.sh stopped, rerun later. C_CTORS_1 gate restarted, header assert pinned, new sha b630a77f.
+- 22:50: C_CTORS_1 HELD (6b listed one outside copy that differs, 0x008B9190); that row joined (5 rows, header switch _TARGET_CTOR); queue: test, pt, ct before MAPCTOR. New sha to main after pre-check + eqt (r/ct.inc), then gate. NEVER git fetch (only main fetches). Before every sha: read "OUTSIDE COPIES THAT DIFFER" (first line of r/KIT.after.out), othernames.py KIT, eqt with incusers.py.
+- 22:55 main: go on with the queue; order SIG_1 + CTORS_1, MAPCTOR_1, DEFTAB_1, table tool. Sha only with step 6 0 stopped, outside copies 0, header comparison clean (python3 $S/research/hdreq.py KIT = gate step 4b alone). SIG_1: tell main what 006ddae0 and 0077c3e0 show in the real step 6 (a wrong slot named by the kit is no pass). 00aee560 claimed. 004e06c3: C_DEL1_1 first, C_MAPCTOR_2 after it from HEAD. main tells CB2/CB3 when C_SIG_1 has landed.
+- 22:58 main: 006ddae0 and 0077c3e0 stay open work in C_SIG_1 (README names tables + CB3's kit; real step 6 must say BETTER). pt.sh corrected (no '-' names). No interim reports.
+- 23:0x: 00731bf0 (R2PLAIN_4), 00771030 007dd1c0 (R2PLAIN_3) given to CB3; texts r/out_cb3.
+- 23:14: C_DEFTAB_6 header comparison: 5756 rows, 13.5 min at nice 19, 0 differ after pinning asserts of CPrizeScoreDef.h (24) and CCardPositionsDef.h (36).
+
+Note from main, 23:2x UTC: the three UI definition tables in the last line of lanes/TABLES_BRIEF.md belong to C_DEFTAB_6.
+
+## 23:33 UTC
+- C_SIG_1: sha 84ae9654a59dd42a52c82e392d01af229ef05040 sent to main 23:31. Wait for main's word, then `(nohup setsid flock $L/G.lock bash $L/tools/gates_t.sh C_SIG_1 > $L/r/gate_X.out 2>&1 &)`. README edited after that sha (outside stage, sha unchanged). When LANDED: write to CB2 (C_MODETAB_2 waits for it; CB2 takes 008D8620 and the two DragonFireBeam/Hover headers out of that kit); main tells CB2/CB3 too.
+- C_MODETAB_1 (CB2) is on origin/FullDecomp-C: C_SIG_5 waits now only for C_SIG_3 landed (header NCreatureMode_CModeSitFloor.h from HEAD).
+- queue8 builds C_CTORS_1 (5 rows) since 23:27; then C_MAPCTOR_1, C_DEFTAB_1, tt/run1.sh.
+0125871c is 25 slots, slot 25 = L"Prerequisites" at 01258780 (one reference by code): 006250b0 00625160 are whole at HEAD.
+- 23:35 gate C_SIG_1 started (r/gate_X.out); queue holds at r/waitg.sh; after pass: GATED_AT + README, tell main (main stores and tells CB2/CB3).
+- C_DEFTAB_6 also: 00431be0 00431dd0 00432e00 (new hdr NUISystem_CUIIconsDef.h, claims asked 23:40), 006301a0 (CUIDef.h, no header edit); drafts in in/C_DEFTAB_6/src, trial `r/qk.sh C_DEFTAB_6 00431be0 00431dd0 00432e00 006301a0` after the gate.
+- table tool: tt/run1s.sh = sample of 5 (in queue), tt/run1.sh on hold.
+- order: C_CTORS_1 (usedcopies on 008b9190 before its sha), C_MAPCTOR_1, C_DEFTAB_1, C_DEFTAB_6.
+- main: claims 00431dd0 00432e00 + engine/NUISystem_CUIIconsDef.h granted (C_DEFTAB_6). README must say: 0x006250B0 and 0x00625160 were on the list by mistake (table 0x0125871C has 25 slots; slot 25 was the text L"Prerequisites" at 0x01258780). If step 6 expects 26 slots for 00630350: stop, send main its output, add no slot.
+- main does not get a second hand-back: put news into the next SendMessage.
+- 23:47 C_CTORS_1 (5 rows) sha 49a1144d686e8169a1b5dd9ca39229073a625c1b sent to main; gate on main's word. C_SIG_1 in the full gate (step 4, 23:45).
+- 23:49 main accepted C_CTORS_1 (49a1144d); its gate waits behind C_SIG_1 on G.lock (gates_t.sh, r/gate_Y.out), same tree wt_cb4_t. No build or trial while both gates run and load > 16.
+- C_DEFTAB_6: 55 rows now (dt6b.py writes the homes, names, rows); took 004d405a (from _3) and 00f344c0 (from C_R2PLAIN_2) because they hold its tables; new switch CSUBDEFCLASSBASE_CTOR_FORCEINLINE; C_CPERSIST_1 = the four CPersistContext rows with their headers; 4 CFireHeartPatternDef wrappers left out (no unit writes their table, 00f342b0). Trial: r/qkb.sh (like qk.sh, in wt_cb4), out r/d6t.out
+- 00f25cb0 moved from _3 to C_DEFTAB_6 (slot 0 of CArenaWaveDef): 56 rows; second trial r/d6t2.out
+- 23:57 C_SIG_1 GATES_PASS at 3f10b4bf42, told main (main stores, tells CB2/CB3). C_CTORS_1 gate running (r/gate_Y.out). C_DEFTAB_6 now 56 rows; C_ALLOC_1 lost 004e9c39 004ebdf1 007d26e0, C_R2PLAIN_5 lost 004e069f, _4 lost 004e069f (old texts in in/moved).
+- main 00:0x: C_SIG_1 goes to A; main tells CB2/CB3 on landing. C_DEFTAB_6 closed at 56 rows (all claimed); later finds go on a list. No build while two gates run and load > 16 (CB3's C_CTCTAB_1 waits for the second gate slot).
+- Row moves between own kits: 004d405a 00f25cb0 (_3 -> _6), 00f344c0 (C_R2PLAIN_2 -> _6), 004e9c39 004ebdf1 007d26e0 (C_ALLOC_1 -> _6), 004e069f (C_R2PLAIN_5, _4 -> _6), 00455f3c 00455fa0 00455fa8 00455fb4 (_6 -> C_CPERSIST_1).
+- Hand-backs can reach CB3 in place of main: gate results and questions ALWAYS by SendMessage to main.
+- 00:08 C_CTORS_1 GATES_PASS at 6ad24129ef, told main by SendMessage. Two of four are through; next C_MAPCTOR_1 (pt running, then build).
+- C_DEFTAB_6: 55 rows; 00f344c0 left it after three forms (R2_BACK.tsv), all others SAME on trial. Next: prep.sh C_DEFTAB_6 (no build running), header comparison again (CSubDefClassBase.h unchanged since 23:14 text; NUISystem_CUIIconsDef.h new).
+- recs2.py corrected 00:09: it left an old CATALOG_EDITS.tsv in in/KIT when the present names need no line (C_SIG_1's line of 17:37). pt.sh corrected: "$G" quoted (kits without VT_GONE.tsv gave false ST6 STOP).
+- before each sha also: cd $S/wt_coord && python3 $S/research/catmod.py KIT (main).
+
+## 2026-12-25 00:20
+- C_SIG_1 LANDED (ff8506a19f). C_CTORS_1 gate passed, in A's queue.
+- C_SIG_4: 008c8c30 008c8f70 008c91e0 gone to CB2's C_ACTION_2 (order of main), with them the homes 008c94d0 008c95b0 008c9620 (names; their only callers are those rows). Texts and names: in/moved/C_SIG_4_to_CB2. 008c94d0 and 008c95b0 stay rows of C_SIG_4 only for their call of 00857f30: cut again from HEAD after C_ACTION_2 landed. 008c9620 is out. Item 3 of the README ("34 constructors", "27 ... 0x008C9620") must be counted again.
+- 00:3x C_CPERSIST_1 inputs complete (rows names NEW desc tests readme_items); trial `qk.sh C_CPERSIST_1` + prep.sh open. C_DEFTAB_6: prep.sh clean (55 claimed, headers claimed); notes for README: 007d26e0 calls 0x007D2670 by the form with the value argument (STLport resize(n, x)); 0042d9e0 AAE is right in the new object.
+- CB2 took also 008c98e0; confirmed the six rows.
+- 00:30 C_DEFTAB_2F: 76 rows now (dt2s0/dt2make rerun; readme_items.py in the kit). C_DEFTAB_4: Copy homes rewritten member by member over CDefClassBase::operator= (all SAME so far, r/d4a.out), Transfer homes from r/dt18gen.py + four by hand (trials r/d4b.out, r/d4c.out). Without a shared header still: 004de891 CSummonableCreatureDef, 004530bb CGuildMasterDef, 004def0f CTeleporterDef, 004dd9dd CSmokeGeneratorDef; header without decl: 004e0f1b CDrunkennessDef, 004d4110 CStockItemDef; 00452bb4 CCombatAbilityUseProjectileWeaponDef (members of CombatAbility).

@@ -1,0 +1,5 @@
+EQ	00558b00	pickany	5	5	n	n	??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+EQ	00558660	strong	60	60	n	n	??1CKeyRedefiner@NUISystem@@UAE@XZ
+EQ	00558b10	pickany	8	8	n	n	??_ECKeyRedefiner@NUISystem@@W3AEPAXI@Z
+EQ	00558b20	pickany	8	8	n	n	??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z
+EQ	00558b30	pickany	81	81	n	n	??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z

@@ -5,8 +5,8 @@
 //   vtables 0x012470CC / 0x012470A8 / 0x012470A0.
 // Callees: CChangingStateComponent::CChangingStateComponent(long) 0x0052CC50 (the manifest's CDraggableInto is propagated), CWideString::CWideString()
 //   0x0099AED0, CBaseClass::CBaseClass() 0x0099A2D0 (both handles), CIconText::GetDataFromDef() 0x00541FD0.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY   // only declared: the destructor 0x0041C4A0 is a strong function of its own row
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

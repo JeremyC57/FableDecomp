@@ -1,0 +1,2 @@
+address	from	to	rule
+004c6fb0	NODUPLICATES	ANY	compiler-generated default constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); retail expands it in 0x0071E130 and calls it nowhere; no landed copy outside

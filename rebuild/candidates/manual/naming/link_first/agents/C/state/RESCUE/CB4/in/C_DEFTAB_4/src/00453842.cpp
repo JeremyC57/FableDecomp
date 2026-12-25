@@ -11,5 +11,9 @@
 
 void CSmashableDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CSmashableDef*)other;
+    const CSmashableDef& source = *(const CSmashableDef*)other;
+    CDefClassBase::operator=(source);
+    Smashable = source.Smashable;
+    ReplacementObject_Val = source.ReplacementObject_Val;
+    SmashParticleEmitter = source.SmashParticleEmitter;
 }

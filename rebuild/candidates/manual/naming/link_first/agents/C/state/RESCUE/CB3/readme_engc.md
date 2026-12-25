@@ -2,7 +2,7 @@
 
 Account C kit (builder CB3), from A's comparison of the class tables with Fable.exe after C_TREEFILER_1. 12 rows and 4 shared headers: 0x00B33B50, 0x00B3CB30, 0x00B3EA70 and 0x00BACC50 have text of their own, 8 rows are thin rows. No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at BASESHA, gated at GATEDSHA. No row is joined: `OWNERS.tsv` has the twelve rows only.
 
-**The home 0x00B98B10 goes from strong to pick-any** (`HOME_CHANGE.tsv`). It is the constructor of `CEngineSubPrimitiveBoundingBox`. The programmers wrote it: the PDB does not flag it as compiler-generated. The reason for the change is that it is an inline function of the landed header `engine/CEngineSubPrimitiveBoundingBox.h`, so every object that uses it holds a pick-any copy. FableWin.pdb shows the same: it has the constructor from `Engine_Primitive_Manager_Animated_Meshes.obj`, an object of another class, while `GetParent` of this class stands in `Engine_Primitive_Manager_Occlusion_Base.obj`. Fable.exe calls it at 0x00B9A5BE, 0x00BA12C4, 0x00BAC062 and 0x00BD7373 and expands it elsewhere. Four landed objects outside this kit hold a copy, all four identical: 0x00B9A4A0, 0x00BA1140 and 0x00BD71B0 call theirs, 0x00B9C130 does not. The class tables in the object of 0x00B98B10 had a deleting destructor of 30 bytes where Fable.exe has 28; as a thin row of 0x00B9C130, the class's own deleting destructor, they are right.
+**The home 0x00B98B10 goes from strong to pick-any** (`HOME_CHANGE.tsv`). It is the constructor of `CEngineSubPrimitiveBoundingBox`. The programmers wrote it: the PDB does not flag it as compiler-generated. The reason for the change is that it is an inline function of the landed header `engine/CEngineSubPrimitiveBoundingBox.h`, so every object that uses it holds a pick-any copy. FableWin.pdb shows the same: it has the constructor from `Engine_Primitive_Manager_Animated_Meshes.obj`, an object of another class, while `GetParent` of this class stands in `Engine_Primitive_Manager_Occlusion_Base.obj`. Fable.exe calls it at 0x00B9A5BE, 0x00BA12C4, 0x00BAC062 and 0x00BD7373 and expands it elsewhere. Four landed objects outside this kit hold a copy, all four identical: 0x00B9A4A0, 0x00BA1140 and 0x00BD71B0 call theirs, 0x00B9C130 does not. The class tables in the object of 0x00B98B10 had a deleting destructor of 30 bytes where Fable.exe has 28; as a thin row of 0x00B9C130, the class's own deleting destructor, they are right. 0x00B9A4A0 also holds the constructor and was tried first; with it the row's object got a copy of `ClipBoundingBox` 0x00B9C2E0 that is called and differs from Fable.exe, so 0x00B9C130 is the included row.
 
 **1. 0x00BACC50 is written anew on the shared classes.** It had local models of seven classes (among them `CEngineSubPrimitiveBase`, `CEnginePrimitiveOcclusionInfo` and the pointer to it) and was a member of a made-up class `CEnginePrimitiveOcclusionGroupManager_Methods`. It is `CEnginePrimitiveOcclusionGroupManager::RenderPrimitive` now, with the inline `SetupOcclusionInfo` and the constructor of `CEngineSubPrimitiveBoundingBox` from the headers. Same 184 bytes. Two existing switches force two inline functions (`SetupOcclusionInfo`, `CIVCountedPointer::Reset`) into the function, where Fable.exe has them; without either one VC7.1 calls it. 0x00B9A4A0 sets the same two for the same reason.
 
@@ -83,19 +83,19 @@ The functions of `CEngineResourceManager` and `RenderSubPrimitive` stood in the 
 
 | Table | Slots in Fable.exe | At HEAD | Now | Rows |
 |---|---|---|---|---|
-| 0x0129A054 `CPixelShader` | 3 | 3 slots, 1 unnamed | right | 0x00B33B50 0x00B38870 0x00B38CC0 0x00B38D10 |
-| 0x012A1308 `CEnginePrimitiveOcclusionGroupManager` | 13 | 13 slots, 1 wrong, 2 unnamed | right | 0x00B33B50 0x00B38870 0x00B38CC0 0x00B38D10 |
-| 0x012A1348 `CEnginePrimitiveRenderer{for `CEngineComponent'}` | 13 | 13 slots, 5 wrong, 1 unnamed | right | 0x00B33B50 0x00B38870 0x00B38CC0 0x00B38D10 |
-| 0x012A1B3C `CEngineResourceManager{for `CEngineComponent'}` | 13 | 13 slots, 5 wrong | right | 0x00B3CB30 0x00B3E340 0x00B3E390 0x00B3E920 0x00B3EA70 |
-| 0x012A3E7C `CEngineSubPrimitiveBase` | 1 | not written | right | 0x00BACC50 |
+| 0x0129A054 `CPixelShader` | 3 | 3 slots, 1 unnamed | right | 0x00B33AE0 0x00B33B50 0x00B38870 0x00B38CC0 0x00B38D10 |
+| 0x012A1308 `CEnginePrimitiveOcclusionGroupManager` | 13 | 13 slots, 1 wrong, 2 unnamed | right | 0x00B33AE0 0x00B33B50 0x00B38870 0x00B38CC0 0x00B38D10 |
+| 0x012A1348 `CEnginePrimitiveRenderer{for `CEngineComponent'}` | 13 | 13 slots, 5 wrong, 1 unnamed | right | 0x00B33AE0 0x00B33B50 0x00B38870 0x00B38CC0 0x00B38D10 |
+| 0x012A1B3C `CEngineResourceManager{for `CEngineComponent'}` | 13 | 13 slots, 5 wrong | right | 0x00B3CB30 |
 
-8 more tables have every slot right, as at HEAD.
+0x00B33AE0 and the thin rows of 0x00B33B50 that had another object at HEAD hold these tables because they include the constructor's file now. 9 more tables have every slot right, as at HEAD.
 
 **Effect, measured on the objects before and after** (every section except debug data):
 
-- The three rows with new text keep the bytes of their own function; in 0x00BACC50 the function changes its name. The four rows with a new name, and 0x00B38D10 and 0x00B3E920, hold their function with the same bytes too.
-- 0x00B33B50 (and the three thin rows of it): the table of `CEngineComponent` in `CEnginePrimitiveRenderer` changes in six slots, that of `CEnginePrimitiveOcclusionGroupManager` in two, that of `CPixelShader` in one. The deleting destructor of the occlusion group manager calls the base class's destructor. The copy of 0x00B33520 leaves. The vector's functions that destroy managers get shorter, because they call 0x00B38930 instead of holding it.
-- 0x00B3CB30 (and its four thin rows): the table of `CEngineComponent` in `CEngineResourceManager` changes in five slots; the two vector functions and the wrapper of `__uninitialized_fill_n` get the lengths of Fable.exe's form.
+- No row's own function changes a byte. Names change in 0x00BACC50, 0x00B38870, 0x00B38CC0, 0x00B3E340, 0x00B3E390 and 0x00B3EA70.
+- 0x00B33AE0 and 0x00B98B10 have the objects of 0x00B33B50 and 0x00B9C130 now; their functions are the same bytes and names there.
+- 0x00B33B50 (and the four thin rows of it): the table of `CEngineComponent` in `CEnginePrimitiveRenderer` changes in six slots, that of `CEnginePrimitiveOcclusionGroupManager` in two, that of `CPixelShader` in one. The deleting destructor of the occlusion group manager calls the base class's destructor. The copy of 0x00B33520 leaves. The vector's functions that destroy managers get shorter, because they call 0x00B38930 instead of holding it.
+- 0x00B3CB30: the table of `CEngineComponent` in `CEngineResourceManager` changes in five slots; the two vector functions and the wrapper of `__uninitialized_fill_n` get the lengths of Fable.exe's form.
 - 0x00BACC50: the functions of the local models leave, those of the shared classes come.
 
 **One function, one definition.** 0x00B33B50 defines `AddPrimitiveManager` as an ordinary function in front of the constructor, as Fable.exe has the two. Its home 0x00B33AE0 was a file of its own, so a link of both would have reported the function twice. 0x00B33AE0 includes the constructor's file now. 0x00B33B50 reads the global 0x01436E84 by its landed name `NEngineInternal::GPPrimitiveTypeInfo`, which 0x00B33AE0 used already; before, it was `g_pEnginePrimitiveTypeInfo`.

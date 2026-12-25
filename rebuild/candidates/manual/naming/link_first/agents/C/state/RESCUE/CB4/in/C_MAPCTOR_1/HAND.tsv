@@ -28,6 +28,7 @@ owner	old	new	target
 00451916	?ListNode_AllocateNode_Variant_I@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4ETargetingType@@M@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@1@@Z	004510e8
 004519d9	?ListNode_Init_L@ListNodeOwner_004519d9@@QAEPAU1@KK@Z	??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionAttitudeType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@1@@Z	004519d9
 004519d9	?ListNode_AllocateNode_Variant_L@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@1@@Z	004511cf
+00451a03	?dtor_00451a03@@YIXPAUCActiveFile@@@Z	??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ	00451a03
 00451a1a	?ListNode_Init_M@ListNodeOwner_00451a1a@@QAEPAU1@KK@Z	??0?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinion@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z	00451a1a
 00451a1a	?ListNode_AllocateNode_Variant_M@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinion@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z	0045121c
 00451a5b	?ListNode_Init_N@ListNodeOwner_00451a5b@@QAEPAU1@KK@Z	??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z	00451a5b
@@ -57,8 +58,19 @@ owner	old	new	target
 00454aef	?_Rb_tree_004517bb@map_T_00454aef@std@@QAEXPAD0@Z	??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z	004517bb
 00455cd1	??0CBlendedEffectsMap@@QAE@XZ	??0?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QAE@XZ	0045336d
 00456f71	??0CAttitudeEnabledMap@@QAE@XZ	??0?$map@W4EOpinionAttitudeType@@_NU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ	004534a6
+00456fbc	?COpinionPersonalityDef_scalar_deleting_destructor@@YIPAXPAVCOpinionPersonalityDef@@HI@Z	??_GCOpinionPersonalityDef@@UAEPAXI@Z	00456fbc
+00456fbc	?COpinionPersonalityDef_dtor@@YIXPAVCOpinionPersonalityDef@@@Z	??1COpinionPersonalityDef@@UAE@XZ	00456fd8
+00456fd8	?COpinionPersonalityDef_dtor@@YIXPAVCOpinionPersonalityDef@@@Z	??1COpinionPersonalityDef@@UAE@XZ	00456fd8
+00456fd8	?g_vtbl_01233f8c@@3HB	??_7COpinionPersonalityDef@@6B@	01233f8c
+00456fd8	?member_dtor@@YIXPAX@Z	??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ	00451a03
 00459bb6	??0CScriptSpriteMap@@QAE@XZ	??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	00430345
 00459bb6	??0CGameActionMap@@QAE@XZ	??0?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@QAE@XZ	00454aef
+00459e2a	?CPlayerGuiDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCPlayerGuiDef@@UAEPAXI@Z	00459e2a
 0045a0ee	??0CMember12_00453309@@QAE@XZ	??0?$map@W4EWorldMapNameGraphic@@KU?$less@W4EWorldMapNameGraphic@@@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ	00453309
 004e380e	??0CMember_00430345@@QAE@XZ	??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	00430345
 004e3e2a	??0CTrapTrigger@@QAE@XZ	??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	00430345
+004fb2d0	?CWorldMap_DrawGetGranularity@@YIHPBE@Z	?DrawGetGranularity@CWorldMap@@UBEJXZ	004fb2d0
+0051cdd0	?CWorldMap_GetGranularity@@YIHPBE@Z	?GetGranularity@CWorldMap@@UBEJXZ	0051cdd0
+0051ce00	?CWorldMap_IsMapUsed@@YIEPAVCWorldMap@@HH@Z	?IsMapUsed@CWorldMap@@UBE_NJ@Z	0051ce00
+0051ce20	?CWorldMap_GetMap@@YIPAXPAVCWorldMap@@PAXH@Z	?GetMap@CWorldMap@@UAEAAVCMap@@J@Z	0051ce20
+0051ce40	?CWorldMap_PeekMap@@YIPAXPAVCWorldMap@@PAXH@Z	?PeekMap@CWorldMap@@UBEABVCMap@@J@Z	0051ce40

@@ -9,6 +9,13 @@
 #include "engine/NUISystem_CMouseCursor.h"
 #include "engine/NUISystem_CManager.h"
 namespace NUISystem {
+// 0x0055C510, a thin row of this file: the deleting destructor expands it, so every unit that writes the class's tables needs the body.
+CMouseCursor::~CMouseCursor()
+{
+    CManager::GetInstance()->RemoveObserver(this);
+    CManager::GetInstance()->SetMouseCursor(0);
+}
+
 CMouseCursor::CMouseCursor(long def)
     : CSprite(def)
 {

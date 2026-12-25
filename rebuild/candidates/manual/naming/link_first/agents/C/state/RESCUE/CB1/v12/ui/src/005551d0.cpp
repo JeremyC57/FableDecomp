@@ -10,7 +10,7 @@
 // the two arrow flags, and the three vptrs scheduled last; TopOfList / VisibleListItems / PositionOffset are left to
 // Initialise.
 // Layout: retail CChangingStateComponent is 0x15C bytes; CScrollableList members at Ego_r.pdb offset - 0x30: TopOfList
-// +0x15C, VisibleListItems +0x160, PositionOffset +0x164, ScrollTimer +0x16C, PUpArrow +0x170, PDownArrow +0x174,
+// +0x15C, VisibleListItems +0x160, PositionOffset +0x164, ScrollTimer +0x16C, PUpArrow +0x170, PDownArrow +0x174.
 #define FABLE_RETAIL_CCHANGINGSTATECOMPONENT_COPY_CTOR
 #define FABLE_RETAIL_NUISYSTEM_CCOMPONENT_COPY_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY

@@ -112,3 +112,10 @@
 005414a0	CDynamicList	rebuild/src/compiled/00/54/NUISystemCDynamicList_vfunc147_005414a0.cpp	/d2inlS12
 00542140	CIconText	rebuild/src/compiled/00/54/NUISystemCIconText_vfunc143_00542140.cpp	none
 00558540	CKeyRedefiner	rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_CKeyRedefiner_00558540.cpp	none
+005460a0	CSpellContainer	rebuild/src/compiled/00/54/NUISystemCSpellContainer_scalardeletingdestructor_005460a0.cpp	
+0054e580	CFrontEndScreen	rebuild/src/compiled/00/54/NUISystemCFrontEndScreen_scalardeletingdestructor_0054e580.cpp	
+005562f0	CScrollableList	rebuild/src/compiled/00/55/NUISystemCScrollableList_scalardeletingdestructor_005562f0.cpp	
+005595c0	CScrollBarOutside	rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_scalardeletingdestructor_005595c0.cpp	
+0055ac70	CDraggable	rebuild/src/compiled/00/55/NUISystemCDraggable_scalardeletingdestructor_0055ac70.cpp	
+0055c8b0	CMouseCursor	rebuild/src/compiled/00/55/NUISystemCMouseCursor_vectordeletingdestructor_0055c8b0.cpp	
+0055c8c0	CMouseCursor	rebuild/src/compiled/00/55/NUISystemCMouseCursor_vectordeletingdestructor_0055c8c0.cpp	

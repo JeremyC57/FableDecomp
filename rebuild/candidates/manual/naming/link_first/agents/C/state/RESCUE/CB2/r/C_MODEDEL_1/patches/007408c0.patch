@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
+index d7972ea..d20f6a8 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
+-extern void __fastcall CModeKnockedDown_Destruct(void* mode);
+-void* __fastcall CModeKnockedDown_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 28);
+-    CModeKnockedDown_Destruct(mode);
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeKnockedDown::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007408C0, slot 0 of the class table 0x01267E78 (RTTI .?AVCModeKnockedDown@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740820, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeKnockedDown_CModeKnockedDown_00740820.cpp"

@@ -15,19 +15,6 @@
 //   three vtable stores (as the ??_G 0x005440B0).
 // Layout: NUISystem::CComponent / CChangingStateComponent (retail 0x15C) as the landed ~CChangingStateComponent 0x0052CCF0;
 //   CParticleEffect members from Ego_r.pdb 0x30 lower: PHandle (CParticleEmitter*) +0x15C, EffectIndex +0x160 (retail 0x164 bytes).
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CPARTICLEEMITTER
-#define FABLE_RETAIL_CPARTICLEEMITTER_KILL
-#define FABLE_RETAIL_CPARTICLEEFFECT_OVERRIDES
-#include "engine/NUISystem_CParticleEffect.h"
-#include "engine/CParticleEmitter.h"
-namespace NUISystem {
-CParticleEffect::~CParticleEffect()
-{
-    if (PHandle) {
-        PHandle->Kill();
-        PHandle = 0;
-    }
-}
-}
+// TU: the destructor stands beside the constructor 0x00544010 in one translation unit: the class's deleting destructor expands it, so each unit that writes the
+//   class's tables needs its body, and the body may be defined once only. That unit is included below; this row has no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCParticleEffect_CParticleEffect_00544010.cpp"

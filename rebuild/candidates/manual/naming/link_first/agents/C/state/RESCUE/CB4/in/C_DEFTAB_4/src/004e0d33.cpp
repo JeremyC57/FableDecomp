@@ -12,5 +12,7 @@
 
 void COccupiableDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const COccupiableDef*)other;
+    const COccupiableDef& source = *(const COccupiableDef*)other;
+    CDefClassBase::operator=(source);
+    TypeFlags = source.TypeFlags;
 }

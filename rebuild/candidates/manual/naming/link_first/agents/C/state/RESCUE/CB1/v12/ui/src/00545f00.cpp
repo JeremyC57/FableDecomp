@@ -9,6 +9,7 @@
 // Shape: the walk keeps the child's state map in a local (header re-read for each end() test); each copy evaluates the
 //   slot child's state (right-hand side) before the new child's operator[]; the STLport increment is inline; the
 //   insert position is begin() + index.
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
@@ -17,6 +18,15 @@
 #define FABLE_RETAIL_CSPELLCONTAINER_MEMBERS
 #define FABLE_RETAIL_CSPELLCONTAINER_OVERRIDES
 #include "engine/NUISystem_CSpellContainer.h"
+// Scaffolding: the shared text of the map iterator's operator++, specialized only to give its copy in this object the size shape it has in Fable.exe (0x00429CFB).
+#pragma optimize("s", on)
+template <> inline std::_Rb_tree_iterator<std::pair<const unsigned long,NUISystem::CUIState>,std::_Nonconst_traits<std::pair<const unsigned long,NUISystem::CUIState> > >&
+std::_Rb_tree_iterator<std::pair<const unsigned long,NUISystem::CUIState>,std::_Nonconst_traits<std::pair<const unsigned long,NUISystem::CUIState> > >::operator++()
+{
+    _M_node = _Rb_global_inst::_M_increment(_M_node);
+    return *this;
+}
+#pragma optimize("", on)
 namespace NUISystem {
 void CSpellContainer::AddChildDynamically(CCountedPointer<CComponent>& child, unsigned long index)
 {

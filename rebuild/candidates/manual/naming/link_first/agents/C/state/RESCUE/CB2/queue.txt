@@ -1,0 +1,1 @@
+GO C_MODETAB_2 /tmp/claude-0/s/912842151751/scratchpad/r2/R3

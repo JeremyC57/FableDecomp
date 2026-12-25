@@ -10,7 +10,6 @@
 //   temporary is built (a named local); the temporary's implicit destructor is inline as in family L148 (no user
 //   destructor: a declared one stores the derived vtable first).
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
-#define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -20,6 +19,7 @@
 #define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+#include "fable_compiler.h"
 #include "engine/CHeroSoulsWaveDef.h"
 #include "engine/CHeroSoulsRoundDef.h"
 #include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
@@ -28,6 +28,16 @@ namespace std {
 template <> _STLP_alloc_proxy<CHeroSoulsWaveDef*, CHeroSoulsWaveDef, allocator<CHeroSoulsWaveDef> >::_STLP_alloc_proxy(const allocator<CHeroSoulsWaveDef>&, CHeroSoulsWaveDef*);
 }
 
-inline CHeroSoulsRoundDef::CHeroSoulsRoundDef() { }
+// Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+FABLE_FORCEINLINE CHeroSoulsRoundDef::CHeroSoulsRoundDef() { }
 
-template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long);
+template <> inline void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size)
+{
+    std::vector<CHeroSoulsRoundDef>* vector = TransVector;
+    vector->resize(size, CHeroSoulsRoundDef());
+}
+
+namespace {
+// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+void* ReferenceConstructor(std::vector<CHeroSoulsRoundDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>(value); }
+}

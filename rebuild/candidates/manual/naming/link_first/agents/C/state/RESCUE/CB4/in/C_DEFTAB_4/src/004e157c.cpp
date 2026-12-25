@@ -12,5 +12,8 @@
 
 void CCarriedReadableDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CCarriedReadableDef*)other;
+    const CCarriedReadableDef& source = *(const CCarriedReadableDef*)other;
+    CDefClassBase::operator=(source);
+    TitleTextTag_TablePos = source.TitleTextTag_TablePos;
+    BodyTextTag_TablePos = source.BodyTextTag_TablePos;
 }

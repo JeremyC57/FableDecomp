@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_CSpecialAbilitiesMultiStrikeDef_00457178.cpp
 +++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_CSpecialAbilitiesMultiStrikeDef_00457178.cpp
-@@ -1,45 +1,25 @@
+@@ -1,45 +1,33 @@
  // CSpecialAbilitiesMultiStrikeDef::CSpecialAbilitiesMultiStrikeDef() -- default ctor: def base, own vtable, the Sounds/Animations CDefString arrays (each -1 through the vector constructor iterator) and five empty vectors
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00457178, length 112 bytes (reached by a `jmp` from 0x0045F7BA).
 -// Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370, `vector constructor iterator' @ 0x004038C0 (x2, 4 x 4 bytes)
@@ -60,6 +60,14 @@
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
++// Fidelity: scaffolding, not retail. VC7.1 writes the vector constructor iterator with the setting of the first function that uses it; this one, before the
++// pragma, makes it the 48 bytes of the home 0x004038C0. Never called.
++namespace {
++struct CDefStringArray { CDefString Strings[2]; CDefStringArray(); };
++CDefStringArray::CDefStringArray()
++{
++}
++}
 +#pragma optimize("s", on)
  
  CSpecialAbilitiesMultiStrikeDef::CSpecialAbilitiesMultiStrikeDef()

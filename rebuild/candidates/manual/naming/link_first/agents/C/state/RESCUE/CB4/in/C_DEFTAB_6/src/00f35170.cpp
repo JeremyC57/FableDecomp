@@ -10,7 +10,6 @@
 //   temporary is built (a named local); the temporary's implicit destructor is inline as in family L148 (no user
 //   destructor: a declared one stores the derived vtable first).
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
-#define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -19,6 +18,7 @@
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
 #define FABLE_RETAIL_CARENAROUNDDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CARENAWAVEDEF_IMPLICIT_DTOR
+#include "fable_compiler.h"
 #include "engine/CArenaWaveDef.h"
 #include "engine/CArenaRoundDef.h"
 #include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
@@ -27,6 +27,16 @@ namespace std {
 template <> _STLP_alloc_proxy<CArenaWaveDef*, CArenaWaveDef, allocator<CArenaWaveDef> >::_STLP_alloc_proxy(const allocator<CArenaWaveDef>&, CArenaWaveDef*);
 }
 
-inline CArenaRoundDef::CArenaRoundDef() { }
+// Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+FABLE_FORCEINLINE CArenaRoundDef::CArenaRoundDef() { }
 
-template void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long);
+template <> inline void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size)
+{
+    std::vector<CArenaRoundDef>* vector = TransVector;
+    vector->resize(size, CArenaRoundDef());
+}
+
+namespace {
+// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+void* ReferenceConstructor(std::vector<CArenaRoundDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>(value); }
+}

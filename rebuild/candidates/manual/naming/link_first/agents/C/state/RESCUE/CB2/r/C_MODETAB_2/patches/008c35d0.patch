@@ -1,0 +1,127 @@
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c35d0.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c35d0.cpp
+index 8ba64ea..fd66f45 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c35d0.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c35d0.cpp
+@@ -16,76 +16,53 @@
+ //   0x01238C6C, CIntelligentPointer<CThing>). Timer is left uninitialised.
+ // Layout: PDB (Ego_r) CModeBriarRoseTeleportInvulnerable; retail offsets equal the PDB: CModeStandBase 0x68,
+ //   Filter +0x68 (0xc), Timer +0x74, PTarget +0x78, PEffect +0x80. Local model: no engine/ header for these classes.
+-class CThing;
+-class CBaseObject;
+-
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
+-
+-struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-class CThingCreatureBase;
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
+-
++// Class (account C, 2026-12-24): the shared engine/CModeStandBase.h and engine/CAnimFilterOfGroup.h in place of the local copies; the class table 0x01280228 has retail's 12 slots.
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
+ namespace NCreatureMode {
+-
+-struct CModeBriarRoseTeleportInvulnerable : CModeStandBase {
+-    CAnimFilterOfGroup Filter;                          // +0x68
+-    long Timer;                                         // +0x74
+-    CIntelligentPointer<CThingCreatureBase> PTarget;    // +0x78
+-    CIntelligentPointer<CThing> PEffect;                // +0x80
+-    virtual void v00();
+-    CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target);
++class CModeBriarRoseTeleportInvulnerable : public CModeStandBase {
++public:
++    CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target);// 0x008C35D0
++    virtual unsigned long GetType() const;                               // slot 1, 0x008C3680
++    virtual void FrameUpdate();                                          // slot 3, 0x008E8830
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x008C3690
++    virtual void OnActivate();                                           // slot 5, 0x008E7A00
++    virtual void OnDeactivate();                                         // slot 6, 0x008E7850
++    virtual bool IsRemoveOnDeactivate() const;                           // slot 11, 0x008C36A0
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++    long Timer;                                                          // +0x74
++    CIntelligentPointer<CThingCreatureBase> PTarget;                     // +0x78
++    CIntelligentPointer<CThing> PEffect;                                 // +0x80
+ };
+-
+ CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target)
+-    : CModeStandBase(thing)
+-    , Filter("INVULNERABLE")
+-    , PTarget(&target)
+-    , PEffect()
++    : CModeStandBase(thing), Filter("INVULNERABLE"), PTarget(&target)
+ {
+ }
+-
+-}
+\ No newline at end of file
++}

@@ -12,21 +12,18 @@
 // landed CDraggable's PositionBeforeDrag), then the body call. LastInputTime, the three C2DVectors and the
 // two flags are left to GetDataFromDef.
 // Retail layout = Ego_r.pdb minus 0x30 (retail CChangingStateComponent 0x15C bytes, PDB 0x18C):
-// LastInputTime +0x15C, ZoomCenter +0x160, MinZoom +0x168, MaxZoom +0x170, Panning +0x178, Zooming +0x179,
+// LastInputTime +0x15C, ZoomCenter +0x160, MinZoom +0x168, MaxZoom +0x170, Panning +0x178, Zooming +0x179.
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CZOOMINGCOMPONENT_MEMBERS
 #define FABLE_RETAIL_CZOOMINGCOMPONENT_OVERRIDES
-#include "fable_compiler.h"
 #include "engine/NUISystem_CZoomingComponent.h"
 #include "engine/NUISystem_CManager.h"
 namespace NUISystem {
-// inline here, so that the deleting destructor of this unit expands it as 0x00546C20 does
-FABLE_FORCEINLINE CZoomingComponent::~CZoomingComponent()
+// 0x00546660, a thin row of this file: the deleting destructor expands it, so every unit that writes the class's tables needs the body.
+CZoomingComponent::~CZoomingComponent()
 {
     CManager::GetInstance()->RemoveObserver(this);
 }
-
-// not part of the retail body: the expanded destructor stores the class tables, and with them VC7.1 writes the deleting destructor and its thunks
 
 CZoomingComponent::CZoomingComponent(long def)
     : CChangingStateComponent(def)

@@ -257,128 +257,105 @@ index 9a10f00578..e10fd39a0a 100644
  CMenuEntry::~CMenuEntry()
  {
 diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
-index 3d95875fe5..b2858f296f 100644
+index 3d95875fe5..be070ac10f 100644
 --- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
 +++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
-@@ -8,13 +8,17 @@
+@@ -8,23 +8,7 @@
  //   ??_ECMenuEntry@NUISystem@@UAEPAXI@Z as a weak alias of it (objdump -t: scl 105; no array new in the TU).
  // Was: the stand-in CMenuEntry::ScalarDeletingDestructor calling CMenuEntry::Dtor (?Dtor@CMenuEntry@@QAEXXZ, local struct model,
  //   rebuild/src/compiled/00/53/NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp).
 -// TU: the constructor's TU, as the matched thunk 0x0053E8C0 (CMenuEntry(long) 0x0053DFE0, its own row, not graded here); ~CMenuEntry is
-+// TU: one that needs the class's tables (MakeOne below), as the matched thunk 0x0053E8C0; ~CMenuEntry is
- //   declared only, so the ??_G calls it out of line, as retail does. Only the ??_G is this row.
+-//   declared only, so the ??_G calls it out of line, as retail does. Only the ??_G is this row.
  // Header: engine/NUISystem_CMenuEntry.h.
-+#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/NUISystem_CMenuEntry.h"
- namespace NUISystem {
+-#include "engine/NUISystem_CMenuEntry.h"
+-namespace NUISystem {
 -CMenuEntry::CMenuEntry(long def)
 -    : CClickable(def)
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0053DFE0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CMenuEntry::CMenuEntry(long definition)
-+    : CClickable(definition)
-     , IsAvailable(true)
-     , PUIActionParams(0)
-     , PThingActionParams(0)
-@@ -27,4 +31,11 @@ CMenuEntry::CMenuEntry(long def)
- {
-     GetDataFromDef();
- }
+-    , IsAvailable(true)
+-    , PUIActionParams(0)
+-    , PThingActionParams(0)
+-    , PActions(0)
+-    , PActionsOnSelected(0)
+-    , PActionsOnBack(0)
+-    , PPreActions(0)
+-    , PActionsOnUnselected(0)
+-    , PActionsOnVisible(0)
+-{
+-    GetDataFromDef();
+-}
 -}
 \ No newline at end of file
-+
-+namespace {
-+CMenuEntry* MakeOne(long def)
-+{
-+    return new CMenuEntry(def);
-+}
-+}
-+}
++// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0053DFE0 ??0CMenuEntry@NUISystem@@QAE@J@Z
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp"
 diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp
-index f6a114bfdd..fe411f52af 100644
+index f6a114bfdd..cb819d55ad 100644
 --- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp
 +++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8c0.cpp
-@@ -6,15 +6,19 @@
+@@ -6,25 +6,9 @@
  //   the catalog's "vfunc_0"), and its jump target 0x0053E8E0 is slot 0 of the primary vtable 0x0124662C, the class's ??_G. VC7.1 names
  //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
  //   WBI@ = 24); objdump -t of this object shows the leaf.
 -// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CMenuEntry(long) (0x0053DFE0: CClickable(long) 0x0055B460, the vptrs, IsAvailable and the eight action-list pointers, then GetDataFromDef 0x0053DA30).
 -//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
-+// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
-+//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
  // Callees: ??_GCMenuEntry@NUISystem@@UAEPAXI@Z 0x0053E8E0 (bound as its ??_E alias).
  // Header: engine/NUISystem_CMenuEntry.h.
  // Twin: 0x0053E8D0 is the other adjustor thunk of the same vtable set (same TU).
-+#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/NUISystem_CMenuEntry.h"
- namespace NUISystem {
+-#include "engine/NUISystem_CMenuEntry.h"
+-namespace NUISystem {
 -CMenuEntry::CMenuEntry(long def)
 -    : CClickable(def)
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0053DFE0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CMenuEntry::CMenuEntry(long definition)
-+    : CClickable(definition)
-     , IsAvailable(true)
-     , PUIActionParams(0)
-     , PThingActionParams(0)
-@@ -27,4 +31,11 @@ CMenuEntry::CMenuEntry(long def)
- {
-     GetDataFromDef();
- }
+-    , IsAvailable(true)
+-    , PUIActionParams(0)
+-    , PThingActionParams(0)
+-    , PActions(0)
+-    , PActionsOnSelected(0)
+-    , PActionsOnBack(0)
+-    , PPreActions(0)
+-    , PActionsOnUnselected(0)
+-    , PActionsOnVisible(0)
+-{
+-    GetDataFromDef();
+-}
 -}
 \ No newline at end of file
-+
-+namespace {
-+CMenuEntry* MakeOne(long def)
-+{
-+    return new CMenuEntry(def);
-+}
-+}
-+}
++// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0053DFE0 ??0CMenuEntry@NUISystem@@QAE@J@Z
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp"
 diff --git a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp
-index f956469367..9984b3fa9c 100644
+index f956469367..70b671b6fe 100644
 --- a/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp
 +++ b/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vectordeletingdestructor_0053e8d0.cpp
-@@ -6,15 +6,19 @@
+@@ -6,25 +6,9 @@
  //   the catalog's "vfunc_0"), and its jump target 0x0053E8E0 is slot 0 of the primary vtable 0x0124662C, the class's ??_G. VC7.1 names
  //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
  //   WBI@ = 24); objdump -t of this object shows the leaf.
 -// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CMenuEntry(long) (0x0053DFE0: CClickable(long) 0x0055B460, the vptrs, IsAvailable and the eight action-list pointers, then GetDataFromDef 0x0053DA30).
 -//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
-+// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
-+//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
  // Callees: ??_GCMenuEntry@NUISystem@@UAEPAXI@Z 0x0053E8E0 (bound as its ??_E alias).
  // Header: engine/NUISystem_CMenuEntry.h.
  // Twin: 0x0053E8C0 is the other adjustor thunk of the same vtable set (same TU).
-+#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/NUISystem_CMenuEntry.h"
- namespace NUISystem {
+-#include "engine/NUISystem_CMenuEntry.h"
+-namespace NUISystem {
 -CMenuEntry::CMenuEntry(long def)
 -    : CClickable(def)
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0053DFE0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CMenuEntry::CMenuEntry(long definition)
-+    : CClickable(definition)
-     , IsAvailable(true)
-     , PUIActionParams(0)
-     , PThingActionParams(0)
-@@ -27,4 +31,11 @@ CMenuEntry::CMenuEntry(long def)
- {
-     GetDataFromDef();
- }
+-    , IsAvailable(true)
+-    , PUIActionParams(0)
+-    , PThingActionParams(0)
+-    , PActions(0)
+-    , PActionsOnSelected(0)
+-    , PActionsOnBack(0)
+-    , PPreActions(0)
+-    , PActionsOnUnselected(0)
+-    , PActionsOnVisible(0)
+-{
+-    GetDataFromDef();
+-}
 -}
 \ No newline at end of file
-+
-+namespace {
-+CMenuEntry* MakeOne(long def)
-+{
-+    return new CMenuEntry(def);
-+}
-+}
-+}
++// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0053DFE0 ??0CMenuEntry@NUISystem@@QAE@J@Z
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053dfe0.cpp"
 diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp
 index 621dd15bf2..d2b48d2d71 100644
 --- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054ded0.cpp
@@ -396,10 +373,10 @@ index 621dd15bf2..d2b48d2d71 100644
  namespace NUISystem {
  CFrontEndButton::~CFrontEndButton()
 diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp
-index 690e28ec76..720893ad10 100644
+index 690e28ec76..0ed1f272ce 100644
 --- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp
 +++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp
-@@ -1,103 +1,26 @@
+@@ -1,103 +1,40 @@
 -// NUISystem::CFrontEndButton::CFrontEndButton(long owner) -- CClickable(owner), the three vtables of the button, empty Actions / ActionsOnDelete vectors and UIActionParams list, then Initialize()
 +// NUISystem::CFrontEndButton::CFrontEndButton(long owner) -- CClickable(owner), the three vtables of the button, empty Actions / ActionsOnDelete vectors and UIActionParams list, then GetDataFromDef()
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x0054E0B0, length 111 bytes.
@@ -420,9 +397,25 @@ index 690e28ec76..720893ad10 100644
 +// Leaf: ??0CFrontEndButton@NUISystem@@QAE@J@Z
 +#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
 +#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 +#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
 +#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
 +#include "engine/NUISystem_CFrontEndButton.h"
++// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
++// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
++#pragma optimize("s", on)
++namespace std {
++template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
++    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
++{
++    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
++    n->_M_next = n;
++    n->_M_prev = n;
++    _M_node._M_data = n;
++}
++}
++#pragma optimize("", on)
  namespace NUISystem {
 -
 -struct CComponentInterface {                 // primary vtable at +0
@@ -514,173 +507,75 @@ index 690e28ec76..720893ad10 100644
 -}
 \ No newline at end of file
 +}
-+// The template members of this object that Fable.exe keeps out of line are size-shaped there (~CCountedPointer<CAction> 0x00429B72, list<CActionParam*> 0x0042A141 and 0x0042AB1C, 0x0042AB01); VC7.1 gives a template member the state at the end of the file.
-+#pragma optimize("s", on)
 diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp
-index 5135b66b62..6cfad82100 100644
+index 5135b66b62..3f6e8848d3 100644
 --- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp
 +++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp
-@@ -8,15 +8,44 @@
+@@ -8,15 +8,7 @@
  //   ??_ECFrontEndButton@NUISystem@@UAEPAXI@Z as a weak alias of it (objdump -t: scl 105; no array new in the TU).
  // Was: the stand-in CFrontEndButton::ScalarDeletingDestructor calling CFrontEndButton::Dtor (?Dtor@CFrontEndButton@@QAEXXZ, local struct
  //   model, rebuild/src/compiled/00/54/NUISystemCFrontEndButton_scalardeletingdestructor_0054e1c0.cpp).
 -// TU: the destructor's TU, the text of row 0x0054DED0 (~CFrontEndButton over the FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS members, /Gr as
 -//   that row; it is its own row, not graded here, and stays a call in the ??_G, as in retail). On the header's opaque default branch (the
 -//   0x0054E1B0 thunk TU) the empty destructor is expanded into the ??_G (DIFFER 50v30). Only the ??_G is this row.
-+// TU: one that needs the class's tables (MakeOne below), as the matched thunks; ~CFrontEndButton (0x0054DED0) is declared only, so the ??_G calls it
-+//   out of line, as retail does. Only the ??_G is this row.
  // Header: engine/NUISystem_CFrontEndButton.h (FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS), stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
-+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
- #define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
-+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
- #define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
-+#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/NUISystem_CFrontEndButton.h"
-+// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
-+// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
-+#pragma optimize("s", on)
-+namespace std {
-+template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
-+    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
-+{
-+    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
-+    n->_M_next = n;
-+    n->_M_prev = n;
-+    _M_node._M_data = n;
-+}
-+}
-+#pragma optimize("", on)
- namespace NUISystem {
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
+-#include "engine/NUISystem_CFrontEndButton.h"
+-namespace NUISystem {
 -CFrontEndButton::~CFrontEndButton()
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0054E0B0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CFrontEndButton::CFrontEndButton(long owner)
-+    : CClickable(owner)
- {
-+    GetDataFromDef();
-+}
-+
-+namespace {
-+CFrontEndButton* MakeOne(long def)
-+{
-+    return new CFrontEndButton(def);
-+}
- }
- }
+-{
+-}
+-}
++// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0054E0B0 ??0CFrontEndButton@NUISystem@@QAE@J@Z
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp"
 diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp
-index 6c3c694dd4..217196f921 100644
+index 6c3c694dd4..ff4e068927 100644
 --- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp
 +++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1a0.cpp
-@@ -6,14 +6,46 @@
+@@ -6,14 +6,9 @@
  //   the catalog's "vfunc_0"), and its jump target 0x0054E1C0 is slot 0 of the primary vtable 0x01249554, the class's ??_G. VC7.1 names
  //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
  //   WBI@ = 24); objdump -t of this object shows the leaf.
 -// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the destructor's TU: ~CFrontEndButton (0x0054DED0) has an empty user body (vptrs, the UIActionParams list and two action vectors, ~CClickable).
 -//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
-+// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
-+//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
  // Callees: ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z 0x0054E1C0 (bound as its ??_E alias).
  // Header: engine/NUISystem_CFrontEndButton.h.
  // Twin: 0x0054E1B0 is the other adjustor thunk of the same vtable set (same TU).
-+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
-+#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
-+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
-+#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
-+#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/NUISystem_CFrontEndButton.h"
-+// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
-+// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
-+#pragma optimize("s", on)
-+namespace std {
-+template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
-+    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
-+{
-+    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
-+    n->_M_next = n;
-+    n->_M_prev = n;
-+    _M_node._M_data = n;
-+}
-+}
-+#pragma optimize("", on)
- namespace NUISystem {
+-#include "engine/NUISystem_CFrontEndButton.h"
+-namespace NUISystem {
 -CFrontEndButton::~CFrontEndButton()
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0054E0B0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CFrontEndButton::CFrontEndButton(long owner)
-+    : CClickable(owner)
- {
-+    GetDataFromDef();
-+}
-+
-+namespace {
-+CFrontEndButton* MakeOne(long def)
-+{
-+    return new CFrontEndButton(def);
-+}
-+}
- }
+-{
+-}
 -}
 \ No newline at end of file
++// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0054E0B0 ??0CFrontEndButton@NUISystem@@QAE@J@Z
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp"
 diff --git a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp
-index d2224ad85c..01ce2eddcc 100644
+index d2224ad85c..789577b7bd 100644
 --- a/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp
 +++ b/rebuild/src/compiled/00/54/NUISystemCFrontEndButton_vectordeletingdestructor_0054e1b0.cpp
-@@ -6,14 +6,46 @@
+@@ -6,14 +6,9 @@
  //   the catalog's "vfunc_0"), and its jump target 0x0054E1C0 is slot 0 of the primary vtable 0x01249554, the class's ??_G. VC7.1 names
  //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
  //   WBI@ = 24); objdump -t of this object shows the leaf.
 -// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the destructor's TU: ~CFrontEndButton (0x0054DED0) has an empty user body (vptrs, the UIActionParams list and two action vectors, ~CClickable).
 -//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
-+// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; here MakeOne below needs it.
-+//   The class's own constructor and destructor stand before the thunks and the ??_G in Fable.exe.
  // Callees: ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z 0x0054E1C0 (bound as its ??_E alias).
  // Header: engine/NUISystem_CFrontEndButton.h.
  // Twin: 0x0054E1A0 is the other adjustor thunk of the same vtable set (same TU).
-+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
-+#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
-+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
-+#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
-+#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/NUISystem_CFrontEndButton.h"
-+// Scaffolding: the shared text of _List_base's constructor, specialized only to give its copy in this object the size shape it has in Fable.exe (0x0042AB01).
-+// The state at the end of a file holds for all template members and for the thunks alike, and the thunks need the speed state (alignment 16).
-+#pragma optimize("s", on)
-+namespace std {
-+template <> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>&)
-+    : _M_node(allocator<_List_node<NUISystem::CActionParam*> >(), 0)
-+{
-+    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
-+    n->_M_next = n;
-+    n->_M_prev = n;
-+    _M_node._M_data = n;
-+}
-+}
-+#pragma optimize("", on)
- namespace NUISystem {
+-#include "engine/NUISystem_CFrontEndButton.h"
+-namespace NUISystem {
 -CFrontEndButton::~CFrontEndButton()
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0054E0B0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CFrontEndButton::CFrontEndButton(long owner)
-+    : CClickable(owner)
- {
-+    GetDataFromDef();
-+}
-+
-+namespace {
-+CFrontEndButton* MakeOne(long def)
-+{
-+    return new CFrontEndButton(def);
-+}
-+}
- }
+-{
+-}
 -}
 \ No newline at end of file
++// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0054E0B0 ??0CFrontEndButton@NUISystem@@QAE@J@Z
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/54/NUISystemCFrontEndButton_CFrontEndButton_0054e0b0.cpp"
 diff --git a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp b/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
 index cc68c7fdee..c8a6c37f28 100644
 --- a/rebuild/src/compiled/00/54/NUISystemCText_CText_0054f5c0.cpp
@@ -1044,130 +939,104 @@ index 2dcefff7a1..fb5763577e 100644
 +}
 +}
 diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
-index a3d43e36b5..0dd5dca975 100644
+index a3d43e36b5..7c3d020566 100644
 --- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
 +++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
-@@ -5,11 +5,9 @@
+@@ -5,41 +5,8 @@
  // Retail 0x00550010, 8 bytes: the VC7.1 adjustor thunk in slot 0 of CText's CObserver vtable 0x01249CA4 (+4); it moves
  // `this` back to the full object and jumps to the deleting destructor ??_G 0x00550030 (Ego_r.pdb names the slot
  // ??_ECText@NUISystem@@UAEPAXI@Z). VC7.1 emits the thunk in the TU that defines the virtual destructor (precedent:
 -// CScrollingViewport 0x0053FC10 / 0x0053FC20), so this source is the destructor's TU: ~CText (0x0054F6E0, landed: clear both
 -// primitive handles and the font, then release the def's font by name through the system font manager) defined here makes
 -// the compiler emit ??_G and both thunks.
-+// CScrollingViewport 0x0053FC10 / 0x0053FC20), and in any other TU that needs the class's tables, as this one does for MakeOne below.
++// CScrollingViewport 0x0053FC10 / 0x0053FC20).
  // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
 -// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
-+// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/NUISystem_CUIDef.h and engine/CDefPointer.h (the constructor's GetDataFromDef).
- #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
- #define FABLE_RETAIL_DEF_CLASS_BASE
-@@ -18,28 +16,30 @@
- #define FABLE_RETAIL_C2DVECTOR
- #define FABLE_RETAIL_C2DBOXF
- #define FABLE_RETAIL_CUIDEF
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DBOXF
+-#define FABLE_RETAIL_CUIDEF
 -#define FABLE_RETAIL_CSYSTEMMANAGER
 -#define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER   // PFontManager at retail +0x84, as ~CText 0x0054F6E0 reads it
- #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
- #define FABLE_RETAIL_CIVCOUNTEDPOINTER
- #define FABLE_RETAIL_CTEXT
- #define FABLE_RETAIL_CTEXT_LAYOUT
-+#define FABLE_RETAIL_CTEXT_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/CDefPointer.h"
- #include "engine/NUISystem_CUIDef.h"
- #include "engine/CText.h"
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CTEXT
+-#define FABLE_RETAIL_CTEXT_LAYOUT
+-#include "engine/CDefPointer.h"
+-#include "engine/NUISystem_CUIDef.h"
+-#include "engine/CText.h"
 -#include "engine/CSystemManager.h"
 -#include "engine/CFontBank.h"
 -class CFontManager {                     // no shared header: only the PDB method this destructor calls
 -public:
 -    void ReleaseFont(const CCharString& name);                       // 0x009E2B40
 -};
- namespace NUISystem {
+-namespace NUISystem {
 -CText::~CText()
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0054F5C0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CText::CText(long id)
-+    : CChangingStateComponent(id), NoRenderNextFrame(0)
- {
+-{
 -    Handle.Clear();
 -    HandleDropShadowBottomRight.Clear();
 -    PFont.Reset(0);
 -    GFGetSystemManager()->GetFontManager()->ReleaseFont(LoadAndReturnDef()->Font.GetString());
-+    GetDataFromDef();
-+    Unavailable = false;
-+}
-+
-+namespace {
-+CText* MakeOne(long def)
-+{
-+    return new CText(def);
-+}
-+}
- }
+-}
 -}
 \ No newline at end of file
++// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The destructor 0x0054F6E0 ??1CText@NUISystem@@UAE@XZ
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/54/NUISystemCText_CText_0054f6e0.cpp"
 diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
-index 1c1390ee34..a16e62bdbf 100644
+index 1c1390ee34..ffdd313896 100644
 --- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
 +++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
-@@ -5,11 +5,9 @@
+@@ -5,41 +5,8 @@
  // Retail 0x00550020, 8 bytes: the VC7.1 adjustor thunk in slot 0 of CText's CActionParam vtable 0x01249C9C (+0x18); it moves
  // `this` back to the full object and jumps to the deleting destructor ??_G 0x00550030 (Ego_r.pdb names the slot
  // ??_ECText@NUISystem@@UAEPAXI@Z). VC7.1 emits the thunk in the TU that defines the virtual destructor (precedent:
 -// CScrollingViewport 0x0053FC10 / 0x0053FC20), so this source is the destructor's TU: ~CText (0x0054F6E0, landed: clear both
 -// primitive handles and the font, then release the def's font by name through the system font manager) defined here makes
 -// the compiler emit ??_G and both thunks.
-+// CScrollingViewport 0x0053FC10 / 0x0053FC20), and in any other TU that needs the class's tables, as this one does for MakeOne below.
++// CScrollingViewport 0x0053FC10 / 0x0053FC20).
  // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
 -// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
-+// Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/NUISystem_CUIDef.h and engine/CDefPointer.h (the constructor's GetDataFromDef).
- #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
- #define FABLE_RETAIL_DEF_CLASS_BASE
-@@ -18,28 +16,30 @@
- #define FABLE_RETAIL_C2DVECTOR
- #define FABLE_RETAIL_C2DBOXF
- #define FABLE_RETAIL_CUIDEF
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DBOXF
+-#define FABLE_RETAIL_CUIDEF
 -#define FABLE_RETAIL_CSYSTEMMANAGER
 -#define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER   // PFontManager at retail +0x84, as ~CText 0x0054F6E0 reads it
- #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
- #define FABLE_RETAIL_CIVCOUNTEDPOINTER
- #define FABLE_RETAIL_CTEXT
- #define FABLE_RETAIL_CTEXT_LAYOUT
-+#define FABLE_RETAIL_CTEXT_OVERRIDES
-+#include "fable_compiler.h"
- #include "engine/CDefPointer.h"
- #include "engine/NUISystem_CUIDef.h"
- #include "engine/CText.h"
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CTEXT
+-#define FABLE_RETAIL_CTEXT_LAYOUT
+-#include "engine/CDefPointer.h"
+-#include "engine/NUISystem_CUIDef.h"
+-#include "engine/CText.h"
 -#include "engine/CSystemManager.h"
 -#include "engine/CFontBank.h"
 -class CFontManager {                     // no shared header: only the PDB method this destructor calls
 -public:
 -    void ReleaseFont(const CCharString& name);                       // 0x009E2B40
 -};
- namespace NUISystem {
+-namespace NUISystem {
 -CText::~CText()
-+// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-+// (0x0054F5C0) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-+FABLE_FORCEINLINE CText::CText(long id)
-+    : CChangingStateComponent(id), NoRenderNextFrame(0)
- {
+-{
 -    Handle.Clear();
 -    HandleDropShadowBottomRight.Clear();
 -    PFont.Reset(0);
 -    GFGetSystemManager()->GetFontManager()->ReleaseFont(LoadAndReturnDef()->Font.GetString());
-+    GetDataFromDef();
-+    Unavailable = false;
-+}
-+
-+namespace {
-+CText* MakeOne(long def)
-+{
-+    return new CText(def);
-+}
-+}
- }
+-}
 -}
 \ No newline at end of file
++// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The destructor 0x0054F6E0 ??1CText@NUISystem@@UAE@XZ
++//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
++#include "../src/compiled/00/54/NUISystemCText_CText_0054f6e0.cpp"

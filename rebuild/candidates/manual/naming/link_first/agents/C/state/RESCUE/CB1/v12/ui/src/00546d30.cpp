@@ -9,15 +9,12 @@
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CTEXTCONTAINER_MEMBERS
 #define FABLE_RETAIL_CTEXTCONTAINER_OVERRIDES
-#include "fable_compiler.h"
 #include "engine/NUISystem_CTextContainer.h"
 namespace NUISystem {
-// inline here, so that the deleting destructor of this unit expands it as 0x00546F00 does
-FABLE_FORCEINLINE CTextContainer::~CTextContainer()
+// its own body is nowhere in Fable.exe: the deleting destructor 0x00546F00 expands it
+inline CTextContainer::~CTextContainer()
 {
 }
-
-// not part of the retail body: the expanded destructor stores the class tables, and with them VC7.1 writes the deleting destructor and its thunks
 
 CTextContainer::CTextContainer(long def)
     : CChangingStateComponent(def)

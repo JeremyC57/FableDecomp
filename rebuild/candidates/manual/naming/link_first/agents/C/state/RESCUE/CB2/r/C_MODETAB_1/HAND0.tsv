@@ -1,7 +1,0 @@
-x
-008d6860	?OnActivate@CModeJackOfBladesDeath@@UAEXXZ	?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	008d6860
-008d6890	?vfunc_6@CClass_008d6890@@QAEXXZ	?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	008d6890
-008d6a80	?OnActivate@CModeHitByEpicSpell@@QAEXXZ	?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6a80
-0073fbd0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@NCreatureMode@@UBE_NXZ	0073fbd0
-00741480	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@NCreatureMode@@UBE_NXZ	00741480
-00868220	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c

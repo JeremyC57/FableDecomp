@@ -1,0 +1,120 @@
+00541350 NEW  ??0CDynamicList@NUISystem@@QAE@J@Z
+005415f0 NEW  ??1CDynamicList@NUISystem@@UAE@XZ
+00541850 NEW  ??0CDynamicList@NUISystem@@QAE@J@Z
+00541850 old  ??1CDynamicList@NUISystem@@UAE@XZ
+00541860 NEW  ??0CDynamicList@NUISystem@@QAE@J@Z
+00541860 old  ??1CDynamicList@NUISystem@@UAE@XZ
+00541870 NEW  ??0CDynamicList@NUISystem@@QAE@J@Z
+00541870 NEW  ??1CDynamicList@NUISystem@@UAE@XZ
+00543b30 old  ??0CIconText@NUISystem@@QAE@J@Z
+00543b40 old  ??0CIconText@NUISystem@@QAE@J@Z
+00543c70 old  ??0CIconText@NUISystem@@QAE@J@Z
+00543cf0 NEW  ??0CParticleEffect@NUISystem@@QAE@J@Z
+00544010 NEW  ??1CParticleEffect@NUISystem@@UAE@XZ
+00544090 NEW  ??1CParticleEffect@NUISystem@@UAE@XZ
+00544090 old  ??0CParticleEffect@NUISystem@@QAE@J@Z
+005440a0 NEW  ??1CParticleEffect@NUISystem@@UAE@XZ
+005440a0 old  ??0CParticleEffect@NUISystem@@QAE@J@Z
+005440b0 NEW  ??1CParticleEffect@NUISystem@@UAE@XZ
+005440b0 NEW  ??0CParticleEffect@NUISystem@@QAE@J@Z
+00546080 NEW  ??0CSpellContainer@NUISystem@@QAE@J@Z
+00546090 NEW  ??0CSpellContainer@NUISystem@@QAE@J@Z
+005460a0 NEW  ??0CSpellContainer@NUISystem@@QAE@J@Z
+005465b0 old  ??0CComponentContainer@NUISystem@@QAE@J@Z
+005465c0 old  ??0CComponentContainer@NUISystem@@QAE@J@Z
+005465d0 NEW  ??0CComponentContainer@NUISystem@@QAE@J@Z
+00546660 NEW  ??0CZoomingComponent@NUISystem@@QAE@J@Z
+00546b00 NEW  ??1CZoomingComponent@NUISystem@@UAE@XZ
+00546c00 NEW  ??0CZoomingComponent@NUISystem@@QAE@J@Z
+00546c00 old  ??1CZoomingComponent@NUISystem@@UAE@XZ
+00546c10 NEW  ??0CZoomingComponent@NUISystem@@QAE@J@Z
+00546c10 old  ??1CZoomingComponent@NUISystem@@UAE@XZ
+00546c20 NEW  ??0CZoomingComponent@NUISystem@@QAE@J@Z
+00546c20 old  ??1CZoomingComponent@NUISystem@@UAE@XZ
+00546ee0 old  ??0CTextContainer@NUISystem@@QAE@J@Z
+00546ef0 old  ??0CTextContainer@NUISystem@@QAE@J@Z
+00546f00 NEW  ??0CTextContainer@NUISystem@@QAE@J@Z
+00547240 old  ??0CScrollingComponent@NUISystem@@QAE@J@Z
+00547250 old  ??0CScrollingComponent@NUISystem@@QAE@J@Z
+00547260 NEW  ??0CScrollingComponent@NUISystem@@QAE@J@Z
+005474c0 NEW  ??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+00547600 NEW  ??1CSwappingStateComponent@NUISystem@@UAE@XZ
+00547980 NEW  ??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+00547980 old  ??1CSwappingStateComponent@NUISystem@@UAE@XZ
+00547990 NEW  ??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+00547990 old  ??1CSwappingStateComponent@NUISystem@@UAE@XZ
+00547ab0 NEW  ??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+00547ab0 NEW  ??1CSwappingStateComponent@NUISystem@@UAE@XZ
+0054c340 old  ??0CListArrow@NUISystem@@QAE@J@Z
+0054c350 old  ??0CListArrow@NUISystem@@QAE@J@Z
+0054c360 NEW  ??0CListArrow@NUISystem@@QAE@J@Z
+0054e560 NEW  ??0CFrontEndScreen@NUISystem@@QAE@J@Z
+0054e570 NEW  ??0CFrontEndScreen@NUISystem@@QAE@J@Z
+0054e580 NEW  ??0CFrontEndScreen@NUISystem@@QAE@J@Z
+00553fd0 old  ??0CTable@NUISystem@@QAE@J@Z
+00553fe0 old  ??0CTable@NUISystem@@QAE@J@Z
+005540d0 old  ??0CTable@NUISystem@@QAE@J@Z
+00555390 old  ??1CScrollableList@NUISystem@@UAE@XZ
+005562d0 old  ??0CScrollableList@NUISystem@@QAE@J@Z
+005562e0 old  ??0CScrollableList@NUISystem@@QAE@J@Z
+005562f0 NEW  ??0CScrollableList@NUISystem@@QAE@J@Z
+00558540 NEW  ??1CKeyRedefiner@NUISystem@@UAE@XZ
+00558660 NEW  ??0CKeyRedefiner@NUISystem@@QAE@J@Z
+00558b10 NEW  ??0CKeyRedefiner@NUISystem@@QAE@J@Z
+00558b10 old  ??1CKeyRedefiner@NUISystem@@UAE@XZ
+00558b20 NEW  ??0CKeyRedefiner@NUISystem@@QAE@J@Z
+00558b20 old  ??1CKeyRedefiner@NUISystem@@UAE@XZ
+00558b30 NEW  ??0CKeyRedefiner@NUISystem@@QAE@J@Z
+00558b30 old  ??1CKeyRedefiner@NUISystem@@UAE@XZ
+00558ec0 NEW  ??1CDraggableInto@NUISystem@@UAE@XZ
+00558fd0 NEW  ??0CDraggableInto@NUISystem@@QAE@J@Z
+00559020 NEW  ??0CDraggableInto@NUISystem@@QAE@J@Z
+00559020 old  ??1CDraggableInto@NUISystem@@UAE@XZ
+00559030 NEW  ??0CDraggableInto@NUISystem@@QAE@J@Z
+00559030 old  ??1CDraggableInto@NUISystem@@UAE@XZ
+00559040 NEW  ??0CDraggableInto@NUISystem@@QAE@J@Z
+00559040 old  ??1CDraggableInto@NUISystem@@UAE@XZ
+005595a0 NEW  ??0CScrollBarOutside@NUISystem@@QAE@J@Z
+005595b0 NEW  ??0CScrollBarOutside@NUISystem@@QAE@J@Z
+005595c0 NEW  ??0CScrollBarOutside@NUISystem@@QAE@J@Z
+0055a380 NEW  ??0CScrollBar@NUISystem@@QAE@J@Z
+0055a390 NEW  ??0CScrollBar@NUISystem@@QAE@J@Z
+0055a3a0 NEW  ??0CScrollBar@NUISystem@@QAE@J@Z
+0055ac50 NEW  ??0CDraggable@NUISystem@@QAE@J@Z
+0055ac60 NEW  ??0CDraggable@NUISystem@@QAE@J@Z
+0055ac70 NEW  ??0CDraggable@NUISystem@@QAE@J@Z
+0055c510 NEW  ??0CMouseCursor@NUISystem@@QAE@J@Z
+0055c650 NEW  ??1CMouseCursor@NUISystem@@UAE@XZ
+0055c8b0 NEW  ??1CMouseCursor@NUISystem@@UAE@XZ
+0055c8b0 NEW  ??0CMouseCursor@NUISystem@@QAE@J@Z
+0055c8c0 NEW  ??1CMouseCursor@NUISystem@@UAE@XZ
+0055c8c0 NEW  ??0CMouseCursor@NUISystem@@QAE@J@Z
+0055c8d0 NEW  ??1CMouseCursor@NUISystem@@UAE@XZ
+0055c8d0 NEW  ??0CMouseCursor@NUISystem@@QAE@J@Z
+MULTI ??0CDynamicList@NUISystem@@QAE@J@Z 00541350 005415f0 00541850 00541860 00541870
+MULTI ??1CDynamicList@NUISystem@@UAE@XZ 00541350 005415f0 00541850 00541860 00541870
+MULTI ??0CIconText@NUISystem@@QAE@J@Z 00542330 00543b30 00543b40 00543c70
+MULTI ??1CParticleEffect@NUISystem@@UAE@XZ 00543cf0 00544010 00544090 005440a0 005440b0
+MULTI ??0CParticleEffect@NUISystem@@QAE@J@Z 00543cf0 00544010 00544090 005440a0 005440b0
+MULTI ??0CSpellContainer@NUISystem@@QAE@J@Z 00545720 00546080 00546090 005460a0
+MULTI ??0CComponentContainer@NUISystem@@QAE@J@Z 005460c0 005465b0 005465c0 005465d0
+MULTI ??0CZoomingComponent@NUISystem@@QAE@J@Z 00546660 00546b00 00546c00 00546c10 00546c20
+MULTI ??1CZoomingComponent@NUISystem@@UAE@XZ 00546660 00546b00 00546c00 00546c10 00546c20
+MULTI ??0CTextContainer@NUISystem@@QAE@J@Z 00546d30 00546ee0 00546ef0 00546f00
+MULTI ??0CScrollingComponent@NUISystem@@QAE@J@Z 00546f40 00547240 00547250 00547260
+MULTI ??0CSwappingStateComponent@NUISystem@@QAE@J@Z 005474c0 00547600 00547980 00547990 00547ab0
+MULTI ??1CSwappingStateComponent@NUISystem@@UAE@XZ 005474c0 00547600 00547980 00547990 00547ab0
+MULTI ??0CListArrow@NUISystem@@QAE@J@Z 0054c1d0 0054c340 0054c350 0054c360
+MULTI ??0CFrontEndScreen@NUISystem@@QAE@J@Z 0054e3d0 0054e560 0054e570 0054e580
+MULTI ??0CTable@NUISystem@@QAE@J@Z 005517e0 00553fd0 00553fe0 005540d0
+MULTI ??0CScrollableList@NUISystem@@QAE@J@Z 00555180 005562d0 005562e0 005562f0
+MULTI ??0CKeyRedefiner@NUISystem@@QAE@J@Z 00558540 00558660 00558b10 00558b20 00558b30
+MULTI ??1CKeyRedefiner@NUISystem@@UAE@XZ 00558540 00558660 00558b10 00558b20 00558b30
+MULTI ??0CDraggableInto@NUISystem@@QAE@J@Z 00558ec0 00558fd0 00559020 00559030 00559040
+MULTI ??1CDraggableInto@NUISystem@@UAE@XZ 00558ec0 00558fd0 00559020 00559030 00559040
+MULTI ??0CScrollBarOutside@NUISystem@@QAE@J@Z 00559360 005595a0 005595b0 005595c0
+MULTI ??0CScrollBar@NUISystem@@QAE@J@Z 00559830 0055a380 0055a390 0055a3a0
+MULTI ??0CDraggable@NUISystem@@QAE@J@Z 0055a9c0 0055ac50 0055ac60 0055ac70
+MULTI ??1CMouseCursor@NUISystem@@UAE@XZ 0055c510 0055c650 0055c8b0 0055c8c0 0055c8d0
+MULTI ??0CMouseCursor@NUISystem@@QAE@J@Z 0055c510 0055c650 0055c8b0 0055c8c0 0055c8d0
+DONE

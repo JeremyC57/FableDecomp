@@ -7,36 +7,6 @@
 //   array new in the TU); FableWin.pdb names the slot-0 entry ??_ECIconText@NUISystem@@UAEPAXI@Z.
 // Was: the free stand-in CIconText_scalar_deleting_destructor (struct CIconText model, rebuild/src/compiled/00/54/
 //   NUISystemCIconText_scalardeletingdestructor_00543c70.cpp).
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed, here by the helper at the end of the file. Only the ??_G is this row.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_C2DVECTOR
-#define FABLE_RETAIL_C2DBOXF
-#define FABLE_RETAIL_CUIDEF
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CICONTEXT_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CIconText.h"
-namespace NUISystem {
-// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-// (0x00542330) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-FABLE_FORCEINLINE CIconText::CIconText(long def)
-    : CChangingStateComponent(def)
-{
-    NoRenderNextFrame = 0;
-    GetDataFromDef();
-    Unavailable = false;
-}
-
-namespace {
-CIconText* MakeOne(long def)
-{
-    return new CIconText(def);
-}
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The destructor 0x005424B0 ??1CIconText@NUISystem@@UAE@XZ
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCIconText_CIconText_005424b0.cpp"

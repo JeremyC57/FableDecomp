@@ -13,11 +13,6 @@
 //   then the STLport vector frees its block under the null test (trivial pair: no element loop), then the base destructor.
 // Layout: NUISystem::CComponent (CUIInterface, CObserver +4, CActionParam +0x18; retail 0x134 bytes) / CChangingStateComponent
 //   (retail 0x15C) as the landed ~CChangingStateComponent 0x0052CCF0; CSwappingStateComponent members from Ego_r.pdb 0x30 lower.
-#define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_MEMBERS
-#define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_OVERRIDES
-#include "engine/NUISystem_CSwappingStateComponent.h"
-namespace NUISystem {
-CSwappingStateComponent::~CSwappingStateComponent()
-{
-}
-}
+// TU: the destructor stands beside the constructor 0x00547600 in one translation unit: the class's deleting destructor expands it, so each unit that writes the
+//   class's tables needs its body, and the body may be defined once only. That unit is included below; this row has no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCSwappingStateComponent_CSwappingStateComponent_00547600.cpp"

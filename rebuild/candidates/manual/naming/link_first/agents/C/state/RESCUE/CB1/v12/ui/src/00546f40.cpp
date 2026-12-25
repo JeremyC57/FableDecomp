@@ -11,6 +11,11 @@
 #define FABLE_RETAIL_CSCROLLINGCOMPONENT_OVERRIDES
 #include "engine/NUISystem_CScrollingComponent.h"
 namespace NUISystem {
+// its own body is nowhere in Fable.exe: the deleting destructor 0x00547260 expands it
+inline CScrollingComponent::~CScrollingComponent()
+{
+}
+
 CScrollingComponent::CScrollingComponent(long def)
     : CChangingStateComponent(def)
 {

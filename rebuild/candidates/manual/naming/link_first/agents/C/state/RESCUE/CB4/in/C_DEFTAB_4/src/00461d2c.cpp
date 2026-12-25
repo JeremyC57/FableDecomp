@@ -17,5 +17,7 @@
 
 void CCombatAbilityBlockProjectileWeaponAttackDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CCombatAbilityBlockProjectileWeaponAttackDef*)other;
+    const CCombatAbilityBlockProjectileWeaponAttackDef& source = *(const CCombatAbilityBlockProjectileWeaponAttackDef*)other;
+    CDefClassBase::operator=(source);
+    CombatAbility = source.CombatAbility;
 }

@@ -10,25 +10,6 @@
 // Shape: the user destructor `delete PActions;` -- the member is loaded and null-tested around the three derived vtable
 //   stores, the list's inline destructor (STLport `~_List_base`: out-of-line clear, then `if (_M_node) free`) and the
 //   operator delete are inlined; then the CHoverable base destructor and the flag-tested delete of the `??_G`.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_CDRAGGABLEINTO_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CDraggableInto.h"
-#include "engine/NUISystem_CountedPointerSizeBodies.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CDraggableInto::~CDraggableInto()
-{
-    delete PActions;
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CDraggableInto* component)
-{
-    component->CDraggableInto::~CDraggableInto();
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00558EC0 ??0CDraggableInto@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCDraggableInto_CDraggableInto_00558ec0.cpp"

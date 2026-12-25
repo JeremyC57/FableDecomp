@@ -1,0 +1,219 @@
+diff --git a/rebuild/include/engine/CCardPositionsDef.h b/rebuild/include/engine/CCardPositionsDef.h
+index 75e6aeb..e1ac346 100644
+--- a/rebuild/include/engine/CCardPositionsDef.h
++++ b/rebuild/include/engine/CCardPositionsDef.h
+@@ -27,12 +27,26 @@ class CCardPositionsDef : public CParentDefClassBase {
+ #endif
+ public:
+     CCardPositionsDef();                             // 0x004F9D15 (??0CCardPositionsDef@@QAE@XZ)
++#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR
++    // The destructor is the compiler's own: the deleting destructor 0x004EBE96 expands it (~vector 0x00440D60, ~CParentDefClassBase 0x00430300).
++#else
+     virtual ~CCardPositionsDef();                       // slot 0 0x004ebe96 (scalar deleting); ~ 0x004F9CFC (??1CCardPositionsDef@@UAE@XZ)
++#endif
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
+     std::vector<C2DVector> Offset;                                   // +0x3C
++#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_COPY_FORCEINLINE
++    // Inline-budget opt-in (row 0x004F9DF8 std::vector::_M_fill_insert and row 0x004EBDF1 std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
++public:
++    FABLE_FORCEINLINE CCardPositionsDef(const CCardPositionsDef& other) : CParentDefClassBase(other), Offset(other.Offset) { }
++#endif
++#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_ASSIGN_FORCEINLINE
++    // Inline-budget opt-in (row 0x004F9DF8 std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
++public:
++    FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& other) { CParentDefClassBase::operator=(other); Offset = other.Offset; return *this; }
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCardPositionsDef) == 0x48);
++FABLE_STATIC_ASSERT_AT(36, sizeof(CCardPositionsDef) == 0x48);
+ #endif // FABLE_RETAIL_DEF_CLASS_BASE
+ #endif // FABLE_ENGINE_CCARDPOSITIONSDEF_H
+diff --git a/rebuild/include/engine/CPrizeScoreDef.h b/rebuild/include/engine/CPrizeScoreDef.h
+index 1655080..6a833e2 100644
+--- a/rebuild/include/engine/CPrizeScoreDef.h
++++ b/rebuild/include/engine/CPrizeScoreDef.h
+@@ -20,7 +20,17 @@ public:
+     virtual unsigned long GetSizeofClass();                  // slot 20
+     float         Score;                                    // +0x28
+     long          Mult;                                     // +0x2C
++#ifdef FABLE_RETAIL_CPRIZESCOREDEF_COPY_FORCEINLINE
++    // Inline-budget opt-in (row 0x004EAC30 std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
++public:
++    FABLE_FORCEINLINE CPrizeScoreDef(const CPrizeScoreDef& other) : CSubDefClassBase(other), Score(other.Score), Mult(other.Mult) { }
++#endif
++#ifdef FABLE_RETAIL_CPRIZESCOREDEF_ASSIGN_FORCEINLINE
++    // Inline-budget opt-in (row 0x004EDB3E std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
++public:
++    FABLE_FORCEINLINE CPrizeScoreDef& operator=(const CPrizeScoreDef& other) { CDefClassBase::operator=(other); Score = other.Score; Mult = other.Mult; return *this; }
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CPrizeScoreDef) == 0x30);
++FABLE_STATIC_ASSERT_AT(24, sizeof(CPrizeScoreDef) == 0x30);
+ #endif // FABLE_RETAIL_DEF_CLASS_BASE
+ #endif // FABLE_ENGINE_CPRIZESCOREDEF_H
+diff --git a/rebuild/include/engine/CShopItemDef.h b/rebuild/include/engine/CShopItemDef.h
+index 13d76d2..009f56c 100644
+--- a/rebuild/include/engine/CShopItemDef.h
++++ b/rebuild/include/engine/CShopItemDef.h
+@@ -21,6 +21,16 @@ public:
+ // Declaration only (elaborated `class`: needs no include); no layout change.
+ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CSHOPITEMDEF_COPY_FORCEINLINE
++    // Inline-budget opt-in (row 0x004E9C39 std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
++public:
++    FABLE_FORCEINLINE CShopItemDef(const CShopItemDef& other) : CSubDefClassBase(other), Type(other.Type), Item(other.Item) { }
++#endif
++#ifdef FABLE_RETAIL_CSHOPITEMDEF_ASSIGN_FORCEINLINE
++    // Inline-budget opt-in (row 0x004ED161 std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
++public:
++    FABLE_FORCEINLINE CShopItemDef& operator=(const CShopItemDef& other) { CDefClassBase::operator=(other); Type = other.Type; Item = other.Item; return *this; }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(20, sizeof(CShopItemDef) == 0x48);
+ #endif // FABLE_ENGINE_CSHOPITEMDEF_H
+diff --git b/rebuild/include/engine/CShoveHaPennyRegionDef.h b/rebuild/include/engine/CShoveHaPennyRegionDef.h
+new file mode 100644
+index 0000000..e9a6cc5
+--- /dev/null
++++ b/rebuild/include/engine/CShoveHaPennyRegionDef.h
+@@ -0,0 +1,29 @@
++#ifndef FABLE_ENGINE_CSHOVEHAPENNYREGIONDEF_H
++#define FABLE_ENGINE_CSHOVEHAPENNYREGIONDEF_H
++// CShoveHaPennyRegionDef : CSubDefClassBase (RTTI of Fable.exe, class table 0x0124383C): one region of the shove ha'penny board. Members and functions
++// from the class record of Ego_r.pdb and FableWin.pdb; sizeof 0x30 (GetSizeofClass 0x004EAFA3). Both records mark the constructors, the destructor and
++// the assignment as compiler-generated, so the class declares none.
++// Needs FABLE_RETAIL_DEF_CLASS_BASE (engine/CSubDefClassBase.h).
++#include "rebuild_abi.h"
++#include "engine/CSubDefClassBase.h"
++class CPersistContext;
++class CShoveHaPennyRegionDef : public CSubDefClassBase {
++public:
++    virtual void Transfer(CPersistContext&);                  // slot 18 0x007D0070
++    virtual void Copy(const CDefClassBase*);                  // slot 19 0x004EAFC9
++    virtual unsigned long GetSizeofClass();                   // slot 20 0x004EAFA3
++    float Start;                                              // +0x28
++    float Score;                                              // +0x2c
++#ifdef FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_COPY_FORCEINLINE
++    // Inline-budget opt-in (row 0x004EAF7E std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
++public:
++    FABLE_FORCEINLINE CShoveHaPennyRegionDef(const CShoveHaPennyRegionDef& other) : CSubDefClassBase(other), Start(other.Start), Score(other.Score) { }
++#endif
++#ifdef FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_FORCEINLINE
++    // Inline-budget opt-in (row 0x007D24F0 std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
++public:
++    FABLE_FORCEINLINE CShoveHaPennyRegionDef& operator=(const CShoveHaPennyRegionDef& other) { CDefClassBase::operator=(other); Start = other.Start; Score = other.Score; return *this; }
++#endif
++};
++FABLE_STATIC_ASSERT(sizeof(CShoveHaPennyRegionDef) == 0x30);
++#endif
+diff --git a/rebuild/include/engine/CSubDefClassBase.h b/rebuild/include/engine/CSubDefClassBase.h
+index e22953b..8620278 100644
+--- a/rebuild/include/engine/CSubDefClassBase.h
++++ b/rebuild/include/engine/CSubDefClassBase.h
+@@ -23,6 +23,11 @@ public:
+ #else
+     CSubDefClassBase();                                                  // 0x0044C0C0
+ #endif
++#ifdef FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
++    // Inline-budget opt-in (rows 0x004EB864, 0x004EDC9B, 0x004663E7 and the _Construct rows 0x004EAC30, 0x004EAF7E, 0x004E9C39): the body of the compiler's own
++    // copy constructor, forced. In a unit compiled for size VC7.1 calls it, where Fable.exe calls ??0CDefClassBase@@QAE@ABV0@@Z 0x0046644C in place.
++    FABLE_FORCEINLINE CSubDefClassBase(const CSubDefClassBase& other) : CDefClassBase(other) { }
++#endif
+ #if defined(FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR) && !defined(FABLE_RETAIL_CSUBDEFCLASSBASE_IMPLICIT_DTOR)
+     // Keep-declared opt-out (Q50-1): the old user-declared inline dtor. NOT the retail model (both PDBs: compiler-generated); listed debt.
+     // Defined only in rows that match only with it (with the implicit dtor VC7.1 swaps two independent loads in their leaf), each to be
+diff --git b/rebuild/include/engine/NSpeechGainManager_CDialogueLayerDef.h b/rebuild/include/engine/NSpeechGainManager_CDialogueLayerDef.h
+new file mode 100644
+index 0000000..1dd9e73
+--- /dev/null
++++ b/rebuild/include/engine/NSpeechGainManager_CDialogueLayerDef.h
+@@ -0,0 +1,24 @@
++#ifndef FABLE_ENGINE_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_H
++#define FABLE_ENGINE_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_H
++// NSpeechGainManager::CDialogueLayerDef : CSubDefClassBase (RTTI of Fable.exe, class table 0x0123543C): one gain layer of CGlobalDef::DialogueLayers. Members and
++// functions from the class records of Ego_r.pdb and FableWin.pdb; sizeof 0x40 (GetSizeofClass 0x00466426).
++// Needs FABLE_RETAIL_DEF_CLASS_BASE (engine/CSubDefClassBase.h).
++#include "rebuild_abi.h"
++#include "engine/CSubDefClassBase.h"
++class CPersistContext;
++namespace NSpeechGainManager {
++class CDialogueLayerDef : public CSubDefClassBase {
++public:
++    virtual void Transfer(CPersistContext&);                  // slot 18 0x0046651B
++    virtual void Copy(const CDefClassBase*);                  // slot 19 0x0046656A
++    virtual unsigned long GetSizeofClass();                   // slot 20 0x00466426
++    float ResponseTimeSecsAttack;                             // +0x28
++    float ResponseTimeSecsRelease;                            // +0x2c
++    float GainLevelHigh;                                      // +0x30
++    float GainLevelMid;                                       // +0x34
++    float GainLevelLow;                                       // +0x38
++    float FocusShiftDistanceThreshold;                        // +0x3c
++};
++FABLE_STATIC_ASSERT(sizeof(CDialogueLayerDef) == 0x40);
++}
++#endif
+diff --git b/rebuild/include/engine/NUISystem_CUIIconsDef.h b/rebuild/include/engine/NUISystem_CUIIconsDef.h
+new file mode 100644
+index 0000000..04ade2a
+--- /dev/null
++++ b/rebuild/include/engine/NUISystem_CUIIconsDef.h
+@@ -0,0 +1,56 @@
++#ifndef FABLE_ENGINE_NUISYSTEM_CUIICONSDEF_H
++#define FABLE_ENGINE_NUISYSTEM_CUIICONSDEF_H
++// NUISystem::CUIIconsDef -- the definition class of the user interface's icon indices.
++// Sources: RTTI .?AVCUIIconsDef@NUISystem@@ (base CParentDefClassBase), vtable 0x01230F54, 25 slots; Ego_r.pdb and FableWin.pdb type records:
++//   Alloc, Transfer, Copy and GetSizeofClass are declared, all four special members are compiler-generated, so none stands here.
++// Slots of its own: 0 0x00431DD0 (deleting destructor), 18 Transfer 0x00431C30, 19 Copy 0x00432C60, 20 GetSizeofClass 0x00431C20.
++// Layout: Ego_r.pdb members in their order, retail offset = Ego_r offset - 4 (CParentDefClassBase has 0x39 bytes in retail); sizeof 0xBC (0x00431C20).
++// Retail-only model: the includer sets FABLE_RETAIL_DEF_CLASS_BASE, FABLE_RETAIL_CPARENTDEFCLASSBASE and FABLE_PDCB_TYPED_MEMBERS.
++#include "rebuild_abi.h"
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/CParentDefClassBase.h"
++class CPersistContext;
++namespace NUISystem {
++class CUIIconsDef : public CParentDefClassBase {
++public:
++    static CDefClassBase* FABLE_FASTCALL Alloc();
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    unsigned long IconFriendRequestReceived;    // +0x3C (Ego_r +0x40)
++    unsigned long IconFriendRequestReceivedOn;    // +0x40 (Ego_r +0x44)
++    unsigned long IconFriendRequestSent;    // +0x44 (Ego_r +0x48)
++    unsigned long IconFriendRequestSentOn;    // +0x48 (Ego_r +0x4C)
++    unsigned long IconGameInviteReceived;    // +0x4C (Ego_r +0x50)
++    unsigned long IconGameInviteReceivedOn;    // +0x50 (Ego_r +0x54)
++    unsigned long IconGameInviteSent;    // +0x54 (Ego_r +0x58)
++    unsigned long IconGameInviteSentOn;    // +0x58 (Ego_r +0x5C)
++    unsigned long IconMute;    // +0x5C (Ego_r +0x60)
++    unsigned long IconMuteOn;    // +0x60 (Ego_r +0x64)
++    unsigned long IconOnline;    // +0x64 (Ego_r +0x68)
++    unsigned long IconOnlineOn;    // +0x68 (Ego_r +0x6C)
++    unsigned long IconPasscodeBlank;    // +0x6C (Ego_r +0x70)
++    unsigned long IconPasscodeFilled;    // +0x70 (Ego_r +0x74)
++    unsigned long IconTV;    // +0x74 (Ego_r +0x78)
++    unsigned long IconTVOn;    // +0x78 (Ego_r +0x7C)
++    unsigned long IconVoice;    // +0x7C (Ego_r +0x80)
++    unsigned long IconVoiceOn;    // +0x80 (Ego_r +0x84)
++    unsigned long IconWait1;    // +0x84 (Ego_r +0x88)
++    unsigned long IconWait2;    // +0x88 (Ego_r +0x8C)
++    unsigned long IconWait3;    // +0x8C (Ego_r +0x90)
++    unsigned long IconWait4;    // +0x90 (Ego_r +0x94)
++    unsigned long IconProgress;    // +0x94 (Ego_r +0x98)
++    unsigned long IconProgressOn;    // +0x98 (Ego_r +0x9C)
++    unsigned long IconA;    // +0x9C (Ego_r +0xA0)
++    unsigned long IconB;    // +0xA0 (Ego_r +0xA4)
++    unsigned long IconX;    // +0xA4 (Ego_r +0xA8)
++    unsigned long IconY;    // +0xA8 (Ego_r +0xAC)
++    unsigned long IconBlank;    // +0xAC (Ego_r +0xB0)
++    unsigned long IconUpArrow;    // +0xB0 (Ego_r +0xB4)
++    unsigned long IconDownArrow;    // +0xB4 (Ego_r +0xB8)
++    unsigned long IconListHighlight;    // +0xB8 (Ego_r +0xBC)
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NUISystem::CUIIconsDef) == 0xBC);
++#endif // FABLE_ENGINE_NUISYSTEM_CUIICONSDEF_H

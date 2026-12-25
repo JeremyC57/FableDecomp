@@ -11,22 +11,6 @@
 // Shape: `??_G` with the destructor inlined; the vtable
 // stores come first, the vector member's inline destructor frees its block under a null test
 // (`push eax ; call free ; add esp,4`), the base destructor runs out of line.
-#define FABLE_RETAIL_C2DVECTOR
-#define FABLE_RETAIL_CDYNAMICLIST_MEMBERS
-#define FABLE_RETAIL_CDYNAMICLIST_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CDynamicList.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CDynamicList::~CDynamicList()
-{
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CDynamicList* component)
-{
-    component->CDynamicList::~CDynamicList();
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x005415F0 ??0CDynamicList@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCDynamicList_CDynamicList_005415f0.cpp"

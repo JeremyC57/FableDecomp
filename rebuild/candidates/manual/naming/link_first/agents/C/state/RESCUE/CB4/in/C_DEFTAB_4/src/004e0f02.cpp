@@ -13,5 +13,7 @@
 
 void CTavernDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CTavernDef*)other;
+    const CTavernDef& source = *(const CTavernDef*)other;
+    CDefClassBase::operator=(source);
+    BedCost = source.BedCost;
 }

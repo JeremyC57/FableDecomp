@@ -14,5 +14,7 @@
 
 void CSpecialAbilitiesDrainLifeDataDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CSpecialAbilitiesDrainLifeDataDef*)other;
+    const CSpecialAbilitiesDrainLifeDataDef& source = *(const CSpecialAbilitiesDrainLifeDataDef*)other;
+    CDefClassBase::operator=(source);
+    Damage = source.Damage;
 }

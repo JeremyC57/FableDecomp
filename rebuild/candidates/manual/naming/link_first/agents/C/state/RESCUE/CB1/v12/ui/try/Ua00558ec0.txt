@@ -1,0 +1,8 @@
+EQ	00429160	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+EQ	00429b72	pickany	5	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+EQ	00559020	pickany	8	8	n	n	??_ECDraggableInto@NUISystem@@W3AEPAXI@Z
+EQ	00559030	pickany	8	8	n	n	??_ECDraggableInto@NUISystem@@WBI@AEPAXI@Z
+EQ	005356a0	pickany	89	89	n	n	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+EQ	005357e0	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+EQ	00558fd0	strong	74	74	n	n	??1CDraggableInto@NUISystem@@UAE@XZ
+EQ	00559040	pickany	95	95	n	n	??_GCDraggableInto@NUISystem@@UAEPAXI@Z

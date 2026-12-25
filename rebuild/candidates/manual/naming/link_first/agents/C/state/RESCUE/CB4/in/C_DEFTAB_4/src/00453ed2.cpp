@@ -18,5 +18,7 @@
 
 void CCombatAbilityFlourishCounterAttackDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CCombatAbilityFlourishCounterAttackDef*)other;
+    const CCombatAbilityFlourishCounterAttackDef& source = *(const CCombatAbilityFlourishCounterAttackDef*)other;
+    CDefClassBase::operator=(source);
+    CombatAbility = source.CombatAbility;
 }

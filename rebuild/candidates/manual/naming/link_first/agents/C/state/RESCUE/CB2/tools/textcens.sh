@@ -14,6 +14,7 @@ for d in und:
     m=re.search(r'(\w+)::(~?\w+)\(',d) or re.search(r'(\w+)::(\w+)$',d)
     if m: pats.add(r'\b%s::%s\b'%m.groups())
 open(L+'/cens/pats.'+K,'w').write('\n'.join(sorted(pats))+'\n')
+if not pats: raise SystemExit      # nothing to look for (an empty pattern file would match every row)
 h=subprocess.run(['grep','-rlEf',L+'/cens/pats.'+K,'rebuild/src/compiled'],capture_output=True,text=True).stdout.split()
 rows={f[-12:-4] for f in h if re.match(r'[0-9a-f]{8}$',f[-12:-4])}
 print('\n'.join(CP.pairs('.',L+'/cens/census/cache',addrs=rows)[1]))

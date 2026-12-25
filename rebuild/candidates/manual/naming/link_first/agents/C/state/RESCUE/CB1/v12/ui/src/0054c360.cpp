@@ -7,22 +7,6 @@
 // Callees: NUISystem::CSprite::~CSprite() 0x0041AB40, operator delete 0x00BFE9BC.
 // Shape (family M126, representative 0x00546F00): the compiler-generated virtual `??_G` with CListArrow's empty inline destructor
 //   (the three vptr stores, then the base destructor).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CLISTARROW_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CListArrow.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CListArrow::~CListArrow()
-{
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CListArrow* component)
-{
-    component->CListArrow::~CListArrow();
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x0054C1D0 ??0CListArrow@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCListArrow_CListArrow_0054c1d0.cpp"

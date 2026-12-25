@@ -6,7 +6,7 @@ if grep -qs CompilerFlags $I/CATALOG_EDITS.tsv; then python3 $L/tools/catcommit.
 ENVF=${ENVF:-$L/cb.sh} bash $L/tools/mk.sh $K $I/KIT.tsv $I/MODEL.tsv "python3 $L/tools/aphdr.py $K" --hand $I/HAND.tsv $([ -d $I/hdr ] && echo --headers) > $L/$K.build.log 2>&1; tail -4 $L/$K.build.log
 grep -q "^BUILT" $L/$K.build.log || { git checkout -q -- .; git checkout -q --detach $B; echo "BUILD STOP $K"; exit 1; }
 [ -f $I/VT_GONE.tsv ] && cp $I/VT_GONE.tsv $L/b/$K/
-bash $RS/RS1/tools/step6.sh $L/b/$K write > $L/$K.step6.txt 2>&1; tail -12 $L/$K.step6.txt; [ -s $L/b/$K/VT_ACCEPT.tsv ] && python3 $L/tools/vtsay.py $K
+bash $RS/RS1/tools/step6.sh $L/b/$K write > $L/$K.step6.txt 2>&1; bash $L/tools/st6fix.sh $K; tail -12 $L/$K.step6.txt; [ -s $L/b/$K/VT_ACCEPT.tsv ] && python3 $L/tools/vtsay.py $K
 [ -n "$NEW" ] && K=$K python3 - $NEW <<'P'
 import sys,os,hashlib
 K=os.environ['K']

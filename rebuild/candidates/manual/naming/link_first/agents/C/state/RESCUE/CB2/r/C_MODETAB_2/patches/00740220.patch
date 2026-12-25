@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeStunned_scalardeletingdestructor_00740220.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeStunned_scalardeletingdestructor_00740220.cpp
+index c56a063..bffa0c3 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeStunned_scalardeletingdestructor_00740220.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeStunned_scalardeletingdestructor_00740220.cpp
+@@ -1,13 +1,5 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
+-// Naming (NF423 gen, 2026-11-25): the callee 0x008D7580 now binds its PDB spelling ??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeStunned_Destruct@@YIXPAX@Z.
+-namespace NCreatureMode { class CModeOutOfActionBase { public: virtual ~CModeOutOfActionBase(); }; }
+-void* __fastcall CModeStunned_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 120);
+-    reinterpret_cast<NCreatureMode::CModeOutOfActionBase*>(mode)->NCreatureMode::CModeOutOfActionBase::~CModeOutOfActionBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeStunned::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeStunned@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740220, slot 0 of the class table 0x01267C74 (RTTI .?AVCModeStunned@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740160, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeStunned_CModeStunned_00740160.cpp"

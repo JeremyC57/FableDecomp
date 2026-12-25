@@ -1,0 +1,625 @@
+diff --git a/rebuild/include/engine/CAnimFilterOf2Groups.h b/rebuild/include/engine/CAnimFilterOf2Groups.h
+index c8a1176..b6203f2 100644
+--- a/rebuild/include/engine/CAnimFilterOf2Groups.h
++++ b/rebuild/include/engine/CAnimFilterOf2Groups.h
+@@ -14,7 +14,12 @@
+ #include "engine/CAnimFilterBase.h"
+ class CAnimFilterOf2Groups : public CAnimFilterBase {
+ public:
++#ifdef FABLE_RETAIL_CANIMFILTEROF2GROUPS_INLINE_CTOR
++    // Opt-in (account C, 2026-12-24, rows 0x0073FEA0, 0x009380E0, 0x009381B0): the constructor 0x0073E9D0 with its body; retail expands it in those rows (the call of 0x0073E040 stands in them).
++    CAnimFilterOf2Groups(const CCharString& group1, const CCharString& group2) { SetCurrentGroupNames(group1, group2); }
++#else
+     CAnimFilterOf2Groups(const CCharString& group1, const CCharString& group2);          // 0x0073E9D0
++#endif
+     virtual bool operator()(const CAnimationEntry& entry) const;                         // slot 0  0x0073EA00
+     virtual CAnimFilterBase* Clone() const;                                              // slot 1  0x0073EA70
+     void SetCurrentGroupNames(const CCharString& group1, const CCharString& group2);     // 0x0073E040
+diff --git a/b/rebuild/include/engine/CAnimFilterOf3Groups.h b/rebuild/include/engine/CAnimFilterOf3Groups.h
+new file mode 100644
+index 0000000..705dcef
+--- /dev/null
++++ b/rebuild/include/engine/CAnimFilterOf3Groups.h
+@@ -0,0 +1,24 @@
++#ifndef FABLE_ENGINE_CANIMFILTEROF3GROUPS_H
++#define FABLE_ENGINE_CANIMFILTEROF3GROUPS_H
++// CAnimFilterOf3Groups (account C, 2026-12-24): the sibling of engine/CAnimFilterOf2Groups.h. RTTI .?AVCAnimFilterOf3Groups@@ : CAnimFilterBase, class table 0x01267480.
++// Members Ego_r.pdb (sizeof 28); the constructor ??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z. No destructor is declared: retail's 0x00739DF0 is the
++// compiler-generated one (it stores no table of this class). Needs FABLE_RETAIL_CCHARSTRING.
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "engine/CAnimFilterBase.h"
++class CAnimFilterOf3Groups : public CAnimFilterBase {
++public:
++    CAnimFilterOf3Groups(const CCharString& group1, const CCharString& group2, const CCharString& group3);   // 0x0073E0D0
++    virtual bool operator()(const CAnimationEntry& entry) const;         // slot 0
++    virtual CAnimFilterBase* Clone() const;                              // slot 1
++private:
++    CCharString   Group1;                                                // +0x04
++    CCharString   Group2;                                                // +0x08
++    CCharString   Group3;                                                // +0x0c
++    unsigned long Group1CRC;                                             // +0x10
++    unsigned long Group2CRC;                                             // +0x14
++    unsigned long Group3CRC;                                             // +0x18
++};
++FABLE_STATIC_ASSERT(sizeof(CAnimFilterOf3Groups) == 0x1c);
++#endif
+diff --git a/rebuild/include/engine/CAnimFilterOfGroup.h b/rebuild/include/engine/CAnimFilterOfGroup.h
+index 4d5210d..11b8202 100644
+--- a/rebuild/include/engine/CAnimFilterOfGroup.h
++++ b/rebuild/include/engine/CAnimFilterOfGroup.h
+@@ -23,14 +23,14 @@ public:
+  CAnimFilterOfGroup(const CCharString& group)
+  {
+   Group = group;
+-#ifdef FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#if defined(FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE) || defined(FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR_CALLS_GETCRC)   // the second: row 0x0096DD10 calls 0x00404310
+   GroupCRC = group.GetCRC();
+ #else
+   GroupCRC = CCRC::Calc(0, group.GetAsCharArray(), group.GetLength());
+ #endif
+  }
+  // no user-declared destructor: retail destroys a stack filter without re-storing this class's vptr (implicit destructor).
+-#else
++#elif !defined(FABLE_RETAIL_CANIMFILTEROFGROUP_IMPLICIT_DTOR)   // rows 0x0084B7C0, 0x00848DB0: the constructor out of line, the destructor implicit
+  virtual ~CAnimFilterOfGroup();
+ #endif
+ #ifdef FABLE_RETAIL_CANIMFILTEROFGROUP_SETCURRENTGROUPNAME_INLINE
+diff --git a/rebuild/include/engine/CTCWillResponse.h b/rebuild/include/engine/CTCWillResponse.h
+index 1169d92..b0c8d4a 100644
+--- a/rebuild/include/engine/CTCWillResponse.h
++++ b/rebuild/include/engine/CTCWillResponse.h
+@@ -19,6 +19,10 @@ public:
+  static bool FABLE_FASTCALL IsThingForcePushable(const CThing*);   // 0x007E4430
+ #endif
+  static void FABLE_FASTCALL SetThingIsForcePushable(CThing*,bool);
++#ifdef FABLE_RETAIL_CTCWILLRESPONSE_EPICSPELLABLE_SET
++ // Opt-in (account C, 2026-12-24, row 0x008D6A30): Ego_r.pdb + FableWin.pdb ?SetThingIsEpicSpellable@CTCWillResponse@@SIXPAVCThing@@_N@Z. Declaration only.
++ static void FABLE_FASTCALL SetThingIsEpicSpellable(CThing*,bool);   // 0x007E4330
++#endif
+  static void FABLE_FASTCALL SetThingAsNotBloodyWillableAtAll(CThing*,bool);
+ private:
+  CDefPointer<const CWillResponseDef> PDef;
+diff --git a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+index 8b6b386..2799393 100644
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -366,6 +366,10 @@ public:
+     // retail at 0x00661E70 (`mov al,[ecx+15Dh] ; shr al,2 ; and al,1`: bit 2 of the +0x15D flag byte). Declaration only: no layout change.
+     bool IsAbortingCurrentAction() const;                            // 0x00661E70
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDPARTICLEINDEX
++    // Opt-in (account C, 2026-12-24, row 0x00662020): Ego_r.pdb 0x0053CE70 + FableWin.pdb 0x01D9A490 ?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ. Declaration only.
++    long GetStunnedParticleIndex() const;                                // 0x00662020
++#endif
+ #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDHEALTHTHRESHOLD
+     // Opt-in (PLAN5 P5C_TCB_1, row 0x00662030): Ego_r.pdb / FableWin.pdb ?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ, out of line in
+     // retail at 0x00662030 (`mov eax,[ecx+0E0h] ; fld [eax+78h]`: the def's StunHealthThreshold). Declaration only: no layout change.
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeBerserk.h b/rebuild/include/engine/NCreatureMode_CModeBerserk.h
+new file mode 100644
+index 0000000..c727892
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeBerserk.h
+@@ -0,0 +1,29 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEBERSERK_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODEBERSERK_H
++// NCreatureMode::CModeBerserk (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x01267F00; names Ego_r.pdb + FableWin.pdb + Ego_d.pdb.
++// Layout: Ego_r.pdb (no STL container, so the offsets are retail's), sizeof 0x74. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's 12 slots.
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++namespace NCreatureMode {
++class CModeBerserk : public CModeStandBase {
++public:
++    CModeBerserk(CThing& thing);                                         // 0x007409C0
++    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);   // 0x00742A80
++    virtual unsigned long GetType() const;                               // slot 1, 0x00740A40
++    virtual void FrameUpdate();                                          // slot 3, 0x008D9530
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00740A50
++    virtual void OnDeactivate();                                         // slot 6, 0x008D6830
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeBerserk) == 0x74);
++#endif
+diff --git a/rebuild/include/engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h b/rebuild/include/engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h
+index 7d6c3d2..351ad25 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h
++++ b/rebuild/include/engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h
+@@ -15,6 +15,12 @@ public:
+     virtual unsigned long GetType() const;
+     virtual bool IsRemoveOnDeactivate() const;                           // 0x008C37B0
+     virtual void FrameUpdate();                                          // 0x008E8940
++#ifdef FABLE_RETAIL_NCREATUREMODE_CMODEBRIARROSETELEPORTINTANGIBLE_VTABLE
++    // Opt-in (account C, 2026-12-24, rows 0x008C3700 and 0x008C37C0, which emit the class table 0x0128026C): slots 4 to 6, names Ego_r.pdb + FableWin.pdb. Declarations only.
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x008C37A0
++    virtual void OnActivate();                                           // slot 5, 0x008E7B90
++    virtual void OnDeactivate();                                         // slot 6, 0x008E7CF0
++#endif
+ protected:
+     CAnimFilterOfGroup AnimFilter;                                       // +0x68
+     unsigned long Timer;                                                 // +0x74
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeCarryingWeaponStand.h b/rebuild/include/engine/NCreatureMode_CModeCarryingWeaponStand.h
+new file mode 100644
+index 0000000..770f815
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeCarryingWeaponStand.h
+@@ -0,0 +1,43 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODECARRYINGWEAPONSTAND_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODECARRYINGWEAPONSTAND_H
++// NCreatureMode::CModeCarryingWeaponStand (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x012856E4; names Ego_r.pdb + FableWin.pdb + Ego_d.pdb.
++// Also here: its base NCreatureMode::CModeCarryingStandBase, shared by the modes that carry something (CModeCarryingPlateStand too). Evidence: RTTI of
++// Fable.exe (CModeCarryingWeaponStand and CModeCarryingPlateStand : CModeCarryingStandBase : CModeStandBase : CModeBase); its class table 0x01267400 has 13
++// slots, slot 12 is _purecall; Ego_r.pdb class record: sizeof 0x68, no members of its own; the three functions with a body have these names in the PDBs.
++// Layout: Ego_r.pdb (no STL container, so the offsets are retail's), sizeof 0x74. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's 13 slots.
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++namespace NCreatureMode {
++class CModeCarryingStandBase : public CModeStandBase {                    // table 0x01267400
++public:
++    CModeCarryingStandBase(CThing& thing) : CModeStandBase(thing) { }    // expanded in 0x008D7C20; own copy 0x0073D980
++    virtual void FrameUpdate();                                          // slot 3, 0x008D88A0
++    virtual void OnDeactivate();                                         // slot 6, 0x008D8960
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;           // slot 9, 0x0073D9A0
++protected:
++    virtual long GetHoldingAnimIndex() const = 0;                        // slot 12 (_purecall in 0x01267400)
++};
++class CModeCarryingWeaponStand : public CModeCarryingStandBase {
++public:
++    CModeCarryingWeaponStand(CThing& thing);                             // 0x008D7C20
++    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);   // 0x0073A0A0
++    virtual unsigned long GetType() const;                               // slot 1, 0x008E35D0
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x008E35E0
++    virtual void OnActivate();                                           // slot 5, 0x008D87C0
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;           // slot 9, 0x008E35F0
++protected:
++    virtual long GetHoldingAnimIndex() const;                            // slot 12, 0x008E3600
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeCarryingWeaponStand) == 0x74);
++#endif
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeDragonGetHit.h b/rebuild/include/engine/NCreatureMode_CModeDragonGetHit.h
+new file mode 100644
+index 0000000..056d3ec
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeDragonGetHit.h
+@@ -0,0 +1,43 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEDRAGONGETHIT_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODEDRAGONGETHIT_H
++// NCreatureMode::CModeDragonGetHit (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x012683E4; names Ego_r.pdb + FableWin.pdb.
++// Needs FABLE_RETAIL_CINTELLIGENTPOINTER.
++// Layout: Ego_r.pdb members, sizeof 0x80 in retail. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's.
++#ifndef FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#endif
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
++namespace NCreatureMode {
++class CModeDragonGetHit : public CModeStandBase {
++public:
++    CModeDragonGetHit(CThing& thing);                                    // 0x007419B0
++    virtual unsigned long GetType() const;                               // slot 1, 0x00741A40
++    virtual void FrameUpdate();                                          // slot 3, 0x008E06E0
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00741A50
++    virtual void OnActivate();                                           // slot 5, 0x008D7510
++    virtual void OnDeactivate();                                         // slot 6, 0x008D69D0
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++    CIntelligentPointer<CThing> PTarget;                                 // +0x74
++    long Timer;                                                          // +0x7c
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeDragonGetHit) == 0x80);
++#endif
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeDragonRearUp.h b/rebuild/include/engine/NCreatureMode_CModeDragonRearUp.h
+new file mode 100644
+index 0000000..884d400
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeDragonRearUp.h
+@@ -0,0 +1,41 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEDRAGONREARUP_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODEDRAGONREARUP_H
++// NCreatureMode::CModeDragonRearUp (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x01268420; names Ego_r.pdb + FableWin.pdb.
++// Layout: Ego_r.pdb members, sizeof 0x78 in retail. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's.
++#ifndef FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#endif
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++namespace NCreatureMode {
++class CModeDragonRearUp : public CModeStandBase {
++public:
++    CModeDragonRearUp(CThing& thing);                                    // 0x00741A90
++    CModeDragonRearUp(CThing& thing, float seconds);                     // 0x008D84F0
++    virtual unsigned long GetType() const;                               // slot 1, 0x00741B10
++    virtual void FrameUpdate();                                          // slot 3, 0x008E0730
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00741B20
++    virtual void OnActivate();                                           // slot 5, 0x008D69F0
++    virtual void OnDeactivate();                                         // slot 6, 0x008D6A10
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++    long Timer;                                                          // +0x74
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeDragonRearUp) == 0x78);
++#endif
+diff --git a/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h b/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h
+index 49dd362..6cf4282 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h
++++ b/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h
+@@ -6,6 +6,12 @@
+ // Needs FABLE_RETAIL_CMODEBASE_VIRTUALS and FABLE_RETAIL_CMODESTANDBASE.
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
++#ifdef FABLE_RETAIL_CMODEGUILDMASTERPOWERUPHEAL_MEMBERS
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++class CThingAICreature;
++#endif
+ namespace NCreatureMode {
+ class CModeGuildmasterPowerUpHeal : public CModeStandBase {
+ public:
+@@ -15,6 +21,18 @@ public:
+     virtual void FrameUpdate();
+     virtual void OnActivate();                                           // 0x008DDD70
+     virtual void OnDeactivate();
++#ifdef FABLE_RETAIL_CMODEGUILDMASTERPOWERUPHEAL_MEMBERS
++    // Opt-in (account C, 2026-12-24, row 0x00742CE0, which emits the class table 0x012685BC): slot 4 and the members (Ego_r.pdb; the same four as CModeGuildmasterPowerUpShield). With it the class has retail's size.
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00742D90
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++    long Timer;                                                          // +0x74
++    std::vector<CIntelligentPointer<CThing> > LightningBeamParticleEmitters;   // +0x78
++    std::vector<CIntelligentPointer<CThingAICreature> > Guards;          // +0x84
++#endif
+ };
+ }
++#ifdef FABLE_RETAIL_CMODEGUILDMASTERPOWERUPHEAL_MEMBERS
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeGuildmasterPowerUpHeal) == 0x90);
++#endif
+ #endif
+diff --git a/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpShield.h b/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpShield.h
+index 2593977..9c963c1 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpShield.h
++++ b/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpShield.h
+@@ -52,7 +52,12 @@ public:
+ #endif
+     CModeGuildmasterPowerUpSpeed(CThing& thing);
+     CModeGuildmasterPowerUpSpeed(CThing& thing, float time);
++#ifdef FABLE_RETAIL_CMODEGUILDMASTERPOWERUPSPEED_IMPLICIT_DTOR
++    // Opt-in (account C, 2026-12-24, row 0x00742E60, which emits the class table 0x01268624): slot 4 0x00742F10 (Ego_r.pdb + FableWin.pdb), and no user-declared destructor, as for the Shield class above. Same layout.
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00742F10
++#else
+     virtual ~CModeGuildmasterPowerUpSpeed();
++#endif
+     virtual unsigned long GetType() const;
+     virtual void FrameUpdate();                                          // 0x008E24F0
+     virtual void OnActivate();
+diff --git a/rebuild/include/engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h b/rebuild/include/engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h
+index ecd51a1..18ac286 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h
++++ b/rebuild/include/engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h
+@@ -26,6 +26,14 @@ public:
+ #ifdef FABLE_RETAIL_ICICLE_ASSAULT_DEACTIVATE
+     virtual void OnDeactivate();
+ #endif
++#ifdef FABLE_RETAIL_ICICLE_ASSAULT_VTABLE
++    // Opt-in (account C, 2026-12-24, rows 0x00743BE0 and 0x008C7C00, which emit the class table 0x01268774): slots 2, 4, 5 and 11 and the two-argument constructor, names Ego_r.pdb + FableWin.pdb. Declarations only.
++    CModeIceTrollGroundSmashIcicleAssault(CThing& thing, CThing& target);// 0x008C7C00
++    virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008D6850
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00743CA0
++    virtual void OnActivate();                                           // slot 5, 0x008D7630
++    virtual bool IsRemoveOnDeactivate() const;                           // slot 11, 0x00743CB0
++#endif
+ #ifdef FABLE_RETAIL_ICICLE_ASSAULT_ALLOC_DECLS
+     // Opt-in (agent BEH58, 2026-12-07, row 0x00743F90 Alloc): declarations only, no layout change, in the PDB spelling (Ego_r + FableWin):
+     // ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z (0x00743BE0), ?GetType@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBEKXZ,
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeJackOfBladesScream.h b/rebuild/include/engine/NCreatureMode_CModeJackOfBladesScream.h
+new file mode 100644
+index 0000000..50c9dd1
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeJackOfBladesScream.h
+@@ -0,0 +1,51 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEJACKOFBLADESSCREAM_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODEJACKOFBLADESSCREAM_H
++// NCreatureMode::CModeJackOfBladesScream (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x01267D5C; names Ego_r.pdb + FableWin.pdb.
++// Needs FABLE_RETAIL_CINTELLIGENTPOINTER.
++// Layout: Ego_r.pdb members, sizeof 0xbc in retail. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's.
++#ifndef FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#endif
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++namespace NCreatureMode {
++class CModeJackOfBladesScream : public CModeStandBase {
++public:
++    CModeJackOfBladesScream(CThing& thing);                              // 0x00740450
++    virtual unsigned long GetType() const;                               // slot 1, 0x00740500
++    virtual void FrameUpdate();                                          // slot 3, 0x008D77A0
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00740510
++    virtual void OnActivate();                                           // slot 5, 0x008D9870
++    virtual void OnDeactivate();                                         // slot 6, 0x008D78E0
++    void SetSwordObject(CThing& sword);                                  // 0x008D7370
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x68
++    CIntelligentPointer<CThing> PSword;                                  // +0x74
++    CRightHandedSet InitialSwordRHS;                                     // +0x7c
++    bool SwordFalling;                                                   // +0x94
++    long SwordFallTimer;                                                 // +0x98
++    CIntelligentPointer<CThing> PEmitter;                                // +0x9c
++    C3DVector SwordFallPos;                                              // +0xa4
++    C3DVector InitialSwordPos;                                           // +0xb0
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeJackOfBladesScream) == 0xbc);
++#endif
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeOutOfActionBase.h b/rebuild/include/engine/NCreatureMode_CModeOutOfActionBase.h
+new file mode 100644
+index 0000000..69cf51e
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeOutOfActionBase.h
+@@ -0,0 +1,48 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEOUTOFACTIONBASE_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODEOUTOFACTIONBASE_H
++// NCreatureMode::CModeOutOfActionBase (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x0126743C, 16 slots; names Ego_r.pdb + FableWin.pdb. Slot 13 is the index that OnActivate 0x008D7270 hands to CTCDParticleEmitter::Create, slot 14 the time that it
++// multiplies with the frame rate, slot 15 what FrameUpdate 0x008D6620 calls at the end; in the PDBs the last three are private and const except Recover.
++// Needs FABLE_RETAIL_CINTELLIGENTPOINTER.
++// Layout: Ego_r.pdb members, sizeof 0x75 in retail. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's.
++#ifndef FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#endif
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
++namespace NCreatureMode {
++class CModeOutOfActionBase : public CModeStandBase {                  // table 0x0126743C, 16 slots
++public:
++    CModeOutOfActionBase(CThing& thing) : CModeStandBase(thing), RecoveryCount(0), Recoverable(true) {}   // expanded in 0x00740160 and 0x00740250
++    virtual ~CModeOutOfActionBase();                                     // 0x008D7580
++    virtual void FrameUpdate();                                          // slot 3, 0x008D6620
++    virtual void OnActivate();                                           // slot 5, 0x008D7270
++    virtual void OnDeactivate();                                         // slot 6, 0x008D8F30
++protected:
++    long RecoveryCount;                                                  // +0x68
++    bool Recoverable;                                                    // +0x6c
++    CIntelligentPointer<CThing> PEmitter;                                // +0x6d
++private:
++    virtual void LeafInit();                                             // slot 12, 0x0073DA10
++    virtual long GetParticleEffectIndex() const;                         // slot 13, 0x0073DA20
++    virtual float GetModeDurationSeconds() const = 0;                    // slot 14
++    virtual void Recover() = 0;                                          // slot 15
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeOutOfActionBase) == 0x78);
++#endif
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeScorpionKingTailPlunge.h b/rebuild/include/engine/NCreatureMode_CModeScorpionKingTailPlunge.h
+new file mode 100644
+index 0000000..5206d90
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeScorpionKingTailPlunge.h
+@@ -0,0 +1,56 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODESCORPIONKINGTAILPLUNGE_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODESCORPIONKINGTAILPLUNGE_H
++// NCreatureMode::CModeScorpionKingTailPlunge (account C, 2026-12-24): the whole class for the rows that define its functions or emit its table.
++// Table 0x01285860; names Ego_r.pdb + FableWin.pdb. TargetPos, TailPos and the pointers behind bRecovering are byte-packed, as in the PDB (TargetPos 137).
++// Needs FABLE_RETAIL_CINTELLIGENTPOINTER.
++// Layout: Ego_r.pdb members, sizeof 0xbc in retail. The base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS and the
++// FABLE_RETAIL_CMODESTANDBASE_* switches below; without them the table would be shorter than retail's.
++// The two C3DVector members stand at odd offsets: the row defines FABLE_RETAIL_C3DVECTOR_PACKED (else the size check below fails).
++#ifndef FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#endif
++#ifndef FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#endif
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/C3DVector.h"
++class CThingCreatureBase;
++namespace NCreatureMode {
++class CModeScorpionKingTailPlunge : public CModeStandBase {
++public:
++    CModeScorpionKingTailPlunge(CThing& thing);                          // 0x008D81F0
++    virtual unsigned long GetType() const;                               // slot 1, 0x008E3780
++    virtual void FrameUpdate();                                          // slot 3, 0x008E0D20
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x008E3790
++    virtual void OnActivate();                                           // slot 5, 0x008D9E30
++    virtual void OnDeactivate();                                         // slot 6, 0x008D7930
++    void SetTarget(CThingCreatureBase& target);                          // 0x008D7430
++private:
++    long RecoveryCount;                                                  // +0x68
++    long DustEffectCounter;                                              // +0x6c
++    long SpikeTime;                                                      // +0x70
++    long SpikeDecisionTime;                                              // +0x74
++    CAnimFilterOfGroup Filter;                                           // +0x78
++    CThingCreatureBase* PCreature;                                       // +0x84
++    bool bRecovering;                                                    // +0x88
++    C3DVector TargetPos;                                                 // +0x89
++    C3DVector TailPos;                                                   // +0x95
++    CIntelligentPointer<CThingCreatureBase> PTarget;                     // +0xa1
++    CIntelligentPointer<CThing> PTailEmitter;                            // +0xa9
++    CIntelligentPointer<CThing> PDustTrailEmitter;                       // +0xb1
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeScorpionKingTailPlunge) == 0xbc);
++#endif
+diff --git a/rebuild/include/engine/NCreatureMode_CModeScreamerAggressive.h b/rebuild/include/engine/NCreatureMode_CModeScreamerAggressive.h
+index 2e5ce50..75d99f5 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeScreamerAggressive.h
++++ b/rebuild/include/engine/NCreatureMode_CModeScreamerAggressive.h
+@@ -18,6 +18,10 @@ public:
+     // (0x00741350) and slot 4 ?GetAnimFilter@CModeScreamerAggressive@NCreatureMode@@UBEABVCAnimFilterBase@@XZ (0x00741360), each in
+     // Ego_r.pdb / FableWin.pdb / Ego_d.pdb; vtable 0x012681EC slots 1 / 4. Declarations only: no layout change.
+     CModeScreamerAggressive(CThing& thing);
++#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESCREAMERAGGRESSIVE_TARGET_CTOR
++    // Opt-in (account C, 2026-12-24, row 0x0096DD10): Ego_r.pdb + FableWin.pdb ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z. Declaration only.
++    CModeScreamerAggressive(CThing& thing, CThing& target);              // 0x0096DD10
++#endif
+     virtual unsigned long GetType() const;                               // 0x00741350
+     virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741360
+ #endif
+diff --git a/rebuild/include/engine/NCreatureMode_CModeSitFloor.h b/rebuild/include/engine/NCreatureMode_CModeSitFloor.h
+index ae2c53d..e074b18 100644
+--- a/rebuild/include/engine/NCreatureMode_CModeSitFloor.h
++++ b/rebuild/include/engine/NCreatureMode_CModeSitFloor.h
+@@ -13,7 +13,7 @@
+ #include "rebuild_abi.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CTCCreatureModeManager.h"
+-#if defined(FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS)
++#if defined(FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITTAVERNSTOOL_CTOR)
+ #include "engine/CAnimFilterOfGroup.h"
+ #endif
+ class CThing;
+@@ -116,10 +116,18 @@ FABLE_STATIC_ASSERT_AT(85, sizeof(CModeSitBench) == 0x38);
+ class CModeSitTavernStool : public CModeSitBase {
+ public:
+     CModeSitTavernStool(CThing& thing);                                  // 0x0094B530
++#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITTAVERNSTOOL_CTOR
++    // Opt-in (account C, 2026-12-24, row 0x0094B530, which emits the class table 0x01292FF8): slot 4, the typed Filter and no user-declared destructor, as for CModeSitBench above. Same layout.
++    virtual unsigned long GetType() const;                               // slot 1, 0x0094B5B0
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x0094B5C0
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x2c
++#else
+     virtual ~CModeSitTavernStool();
+     virtual unsigned long GetType() const;                               // 0x0094B5B0
+ private:
+     unsigned char Filter[0xc];                                           // +0x2c CAnimFilterOfGroup
++#endif
+ };
+ #endif
+ }
+diff --git a/b/rebuild/include/engine/NCreatureMode_CModeSleepBed.h b/rebuild/include/engine/NCreatureMode_CModeSleepBed.h
+new file mode 100644
+index 0000000..956c80f
+--- /dev/null
++++ b/rebuild/include/engine/NCreatureMode_CModeSleepBed.h
+@@ -0,0 +1,32 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODESLEEPBED_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODESLEEPBED_H
++// NCreatureMode::CModeSleepBed (account C, 2026-12-24): the whole class for the rows that emit its table 0x01275760. Base CTCCreatureModeManager::CModeBase (RTTI), members
++// Ego_r.pdb, sizeof 0x34; names Ego_r.pdb + FableWin.pdb. The constructor is inline: 0x00848DB0 expands it, 0x0084B7C0 is its own copy. Needs FABLE_RETAIL_CMODEBASE_CTOR,
++// FABLE_RETAIL_CCHARSTRING, FABLE_RETAIL_CCOUNTEDPOINTER and FABLE_RETAIL_CANIMFILTEROFGROUP_CTOR with _IMPLICIT_DTOR; the table has 12 slots under FABLE_RETAIL_CMODEBASE_VIRTUALS.
++#ifndef FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#endif
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CCountedPointer.h"
++class CCreatureActionBase;
++namespace NCreatureMode {
++class CModeSleepBed : public CTCCreatureModeManager::CModeBase {
++public:
++    CModeSleepBed(CThing& thing, const CCharString& sleepAnimName, const CCharString& group)   // 0x0084B7C0
++        : CTCCreatureModeManager::CModeBase(thing), Filter(group), SleepAnimName(sleepAnimName)
++    {
++    }
++    // slot 0 through the implicit destructor 0x0084B840 (it stores no table of this class)
++    virtual unsigned long GetType() const;                               // slot 1, 0x0084B800
++    virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008D6CB0
++    virtual void FrameUpdate();                                          // slot 3, 0x008D6D40
++    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x0084B810
++private:
++    CAnimFilterOfGroup Filter;                                           // +0x1c
++    CCharString SleepAnimName;                                           // +0x28
++    CCountedPointer<CCreatureActionBase> PRemoveAction;                  // +0x2c
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeSleepBed) == 0x34);
++#endif

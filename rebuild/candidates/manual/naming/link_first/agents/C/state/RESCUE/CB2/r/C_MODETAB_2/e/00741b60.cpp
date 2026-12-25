@@ -1,9 +1,9 @@
-// NCreatureMode::CModeDragonHover::CModeDragonHover(CThing* thing) -- CModeStandBase(thing), own vtable, the "HOVER" filter, a null target pointer, UseHeadTurning = true
-// Leaf: ??0CModeDragonHover
+// NCreatureMode::CModeDragonHover::CModeDragonHover(CThing& thing) -- CModeStandBase(thing), own vtable, the "HOVER" filter, a null target pointer, UseHeadTurning = true
+// Leaf: ??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
 // Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00741B60 (`ret 4`). Vtable 0x0126845C = NCreatureMode::CModeDragonHover (rtti-vtables.tsv).
-// Callees: CModeStandBase::CModeStandBase(CThing*) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated;
+// Callees: CModeStandBase::CModeStandBase(CThing&) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated;
 // 0x008621A0 CModeStandBase::OnActivate sits beside it), CCharString @ 0x0099EBF0 / 0x0099E4B0 / operator= 0x0099EFB0 /
 // ~ 0x0099EAE0, CRC @ 0x004014A0, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 / SetPItem @ 0x00A01B90.
 // Shape: the filter (vtable 0x01267568) is built from an implicit CCharString conversion of the literal (temporary

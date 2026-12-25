@@ -15,5 +15,7 @@
 
 void CHairCardDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CHairCardDef*)other;
+    const CHairCardDef& source = *(const CHairCardDef*)other;
+    CDefClassBase::operator=(source);
+    HairObject = source.HairObject;
 }

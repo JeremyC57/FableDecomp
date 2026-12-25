@@ -23,6 +23,7 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_GETRIGHT_OUTOFLINE
 #define FABLE_RETAIL_CRIGHTHANDEDSET_SET
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
 #include "engine/NCreatureMode_CModeJackOfBladesScream.h"
 namespace NCreatureMode {
 CModeJackOfBladesScream::CModeJackOfBladesScream(CThing& thing)

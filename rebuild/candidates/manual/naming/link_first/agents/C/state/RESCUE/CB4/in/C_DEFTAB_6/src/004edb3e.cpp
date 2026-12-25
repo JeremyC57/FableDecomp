@@ -9,7 +9,7 @@
 //   @ 0x00431F10 (the inline fill), uninitialized_fill_n @ 0x004EDDF9 (tag-less, __fastcall), the base destructor
 //   @ 0x009FC550 after the inline CDefPointeeBase destructor's vtable store 0x01230BA0, _M_insert_overflow @ 0x004EDD13.
 // Layout: CPrizeScoreDef (Ego_r.pdb, 0x30 = `push 30h ; pop ecx ; idiv`): CDefClassBase (0x25 bytes, byte-packed) +
-//   Score +0x28 + Mult +0x2C -- the 0x004ED161 model.
+//   Score +0x28 + Mult +0x2C: engine/CPrizeScoreDef.h with its whole class table.
 // Shape: STLport 4.6 `_M_fill_insert` verbatim under `optimize("y", off)` + `optimize("s", on)`; helpers retail inlined are
 //   `__forceinline`, the out-of-line ones declarations (which keeps the zero-filled tag stores).
 #define FABLE_RETAIL_DEF_CLASS_BASE

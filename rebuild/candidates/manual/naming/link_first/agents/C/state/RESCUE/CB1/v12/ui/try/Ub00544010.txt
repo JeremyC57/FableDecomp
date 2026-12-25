@@ -1,0 +1,4 @@
+EQ	00543cf0	strong	56	56	n	n	??1CParticleEffect@NUISystem@@UAE@XZ
+EQ	005440b0	pickany	77	77	n	n	??_GCParticleEffect@NUISystem@@UAEPAXI@Z
+EQ	00544090	pickany	8	8	n	n	??_ECParticleEffect@NUISystem@@W3AEPAXI@Z
+EQ	005440a0	pickany	8	8	n	n	??_ECParticleEffect@NUISystem@@WBI@AEPAXI@Z

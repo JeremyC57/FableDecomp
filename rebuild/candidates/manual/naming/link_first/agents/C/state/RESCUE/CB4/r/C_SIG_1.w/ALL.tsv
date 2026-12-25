@@ -132,10 +132,12 @@ row	new_names
 006ddae0	??0CTCTrophy@@QAE@AAVCThing@@@Z
 006e7630	??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z
 007026a0	??0CTCQuestCard@@QAE@AAVCThing@@@Z
+00702a30	??_GCTCQuestCard@@UAEPAXI@Z
 007266c0	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
 00741b60	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
 00742fa0	?Alloc@CModeDragonHover@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 007710d0	??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z
+00771120	??_GCTCDegradableBarrier@@UAEPAXI@Z
 0077c3e0	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z
 007a66a0	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
 007a7bf0	?FinishMove@CTCBattleCharge@@AAEXAAVCThingCreatureBase@@_N@Z

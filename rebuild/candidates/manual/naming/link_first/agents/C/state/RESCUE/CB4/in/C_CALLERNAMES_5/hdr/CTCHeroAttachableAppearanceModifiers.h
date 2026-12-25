@@ -66,11 +66,6 @@ private:
 #endif
 public:
 #endif
-#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_HANDLEMESSAGE
-    // Opt-in (row 0x00705FE0; needs ..._TCBASE): the override of CTCBase slot 27 in the class table 0x01264F0C, Ego_r.pdb / FableWin.pdb
-    // ?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z. Declaration only: no layout change.
-    virtual void HandleMessage(const NTCMessages::CMessageBase&);   // 0x00705FE0
-#endif
 #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ADDWITHREPLACE
     // NF91 opt-in (round 7, q11198 row 0x0059D9C2 CTCInventoryTrade::ApplyHairCard): Ego_r.pdb (0x0055BD50) + FableWin.pdb
     // ?AddAppearanceModifierWithReplace@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z (public; the long overload), out of line in retail

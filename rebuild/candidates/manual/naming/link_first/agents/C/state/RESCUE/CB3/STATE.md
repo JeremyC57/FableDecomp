@@ -1,3 +1,11 @@
+## 23:50 UTC state (newest)
+- C_ENGCOMP_1: GATES_PASS at ff54c40358, main told.
+- C_CTCTAB_1: sha e869fc1345 sent 23:50; waits for main's word, then `touch ready/C_CTCTAB_1` (stands in gqt.txt).
+- C_CTCTAB_3 builds (line4), base b666c02dfa; 00687050 joined. README draft readme_ctab3.md. C_CTCBASE_1 behind it in line2.txt (6 rows, inputs tested; draft readme_ctcbase1.md).
+- C_CTCTAB_4: b2b runs; then tokit.py tt/b2 C_CTCTAB_4 tt/B2k.tsv 007ece60, tests from nv/tests4; draft readme_ctab4.md.
+- tt/m2 and tt/t2 have thin slot-0 rows in handsrc (tools/slot0thin.py).
+- Later kit: homes 004e1437 004e74f8 0074ab00 + ??_G 004e141b 004e74dc 0074dd90.
+
 # CB3 state
 env: source $S/lanes/CB3/e.sh ; tools in $L/tools
 Rules read (brief, EXTRA_RULES, RS1 final version, C1, C2). respell_batch --model is on FullDecomp (1cb99597ff).
@@ -307,3 +315,13 @@ Next: UI table drafts again with the fn4 names (uc/ui2.try BAD).
 - (CB2) HAND.tsv needs a line row/old/new/target also for a class table (??_7...) that takes another name in a row, else respell_batch stops with 'objeq_rename and leafeq fail'. tokit.py has to write them (from the reloc pairs of head against new object).
 - 24.12. 21:40: owner's decision (via main): wrong class tables first. Order: C_ENGCOMP_1 (12 rows, rebuilt after step 6b clashes; 00b33ae0, 00b98b10 claimed; HOME_CHANGE 00b98b10 on A's MAY list cee4543e03), C_CTCTAB_1, tool version for CB1/CB2/CB4, then CTC and SCRIPT groups. Name kits rest. Point 12 of BUILDER_BRIEF_2: step 6 alone (vtpre) before each build, VT_GONE lines.
 - 0x0126A6A4, 0x01264C44 with 007710a0 007710d0 00702a50 007026a0 00771120 00702a30 are CB4's (C_SIG_1).
+- 24.12. 22:12: C_CTCTAB_1 built, in post steps; README draft readme_ctab1.md ready (finkit after PREBDONE). Tool fixes: length rule (functions.tsv), prune.py (headers nobody uses left out), incsame ignores empty lines, vtopt "#endif" bug for `class X {public:` on one line, pair.py = step 4 (constructor + destructor in one file, fix5). 26 table lengths: research/VT_LENGTHS.tsv.
+  Runs: tt/k3 (C_CTCTAB_3: 30 tables; hand sources tt/homes; CTCAnimationBase.h needs a claim, switch FABLE_RETAIL_CTCANIMATIONBASE_CONSTRUCT), tt/b2 (22 tables for C_CTCTAB_4; hand sources tt/h4: CTCTalk, CTCBulletTime, CTCSoundAtmosphere; open: CTCHeroMorph (homes 007223b0, 0071e130 made-up names), CTCDExperienceOrb needs CTCDriverBase.h).
+  C_CTCBASE_1 = CTCBase.h + CTCDriverBase.h? + CTCSpotLight.h + rows 00731bf0 00731d40 00731db0; idea: + CTCDPhysicalObstruction.h with 004df14b 004e160c (tested SAME, GATE2 OK; k1/hdr, tt/homes/004df14b.cpp, 004e160c.cpp) and CTCDExperienceOrb. Ask main.
+- 24.12. 22:45: C_CTCTAB_1 pre-check: two tests (007e2760 007874c0) did not link (whole table); tests corrected, REBUILD queued in the line after C_ENGCOMP_1. C_ENGCOMP_1 built (12 rows, step 6 OK), chain in sd; readme_engc.md refreshed. C_CTCTAB_3 inputs ready (68 rows, tests 00686800 00705fe0; draft readme_ctab3.md; Sprite table left out until C_SIG_1 landed); vtpre/uckpre running (nv/pre3.sh, first three rows NOOBJ = old header place, run them again), then put into line2.txt. No HOME_CHANGE line for ??_G/templates (main).
+  Table runs in a row (nv/runq.sh, runq2.sh): b2 (C_CTCTAB_4) -> c1 (C_CTCBASE_1, compares all CTCBase.h includers) -> m2 (76 tables: CTC order 2 + 6 of order 1) -> t2 (C_CTCTAB_2, 27 tables with my hand sources) -> s1 (SCRIPT order 1). nv/mklist.py makes the lists. All claims of C_CTCTAB_3, C_CTCBASE_1 (with CTCDriverBase.h, 004df14b, 004e160c), C_CTCTAB_4 (with 01265bb0) are done. Order: ENGCOMP, CTCTAB_1, CTCTAB_3, CTCBASE_1, CTCTAB_4. 004e0c61: cure nv/ct2/ctchaste_004e0c61.cpp for CB4's C_MAPCTOR_2 (not yet told).
+
+## 00:10 UTC
+- A's MAY list has 004e1437, 004e74f8 (head d9339c6689+). HOME_CHANGE lines: COMPGEN in all three PDBs, deleting destructor only caller. They go into the list kit C_CTCLIST_1 (home 004b8920, 7 callers 004dda37 004ddaed 004ded6f 004defa7 004df2d4 004e748a 0065b400; 004b8920 no HOME_CHANGE line), behind C_CTCTAB_5. Drafts tt/h5/, headers tt/t2/hand.
+- Before every sha: `cd $S/wt_coord && python3 $S/research/catmod.py KIT`.
+- 0056ac10 007e2730: wait for main's word (C_SIG_1 landing).

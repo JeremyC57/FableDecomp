@@ -8,30 +8,7 @@
 //   alias of it (objdump -t: scl 105; no array new in the TU).
 // Was: the stand-in CScrollBar::ScalarDeletingDestructor (?ScalarDeletingDestructor@CScrollBar@@QAEPAXI@Z, local struct model,
 //   rebuild/src/compiled/00/55/NUISystemCScrollBar_scalardeletingdestructor_0055a3a0.cpp).
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed, here by the helper at the end of the file. Only the ??_G is this row.
 // Header: engine/NUISystem_CScrollBar.h.
-#define FABLE_RETAIL_CSCROLLBAR_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CScrollBar.h"
-namespace NUISystem {
-// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-// (0x00559830) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-FABLE_FORCEINLINE CScrollBar::CScrollBar(long def)
-    : CDraggable(def)
-    , PActionsOnDraggedUp(0)
-    , PActionsOnDraggedDown(0)
-    , AmountActionsUp(0)
-    , AmountActionsDown(0)
-    , MaxAmountActionsUp(0)
-    , MaxAmountActionsDown(0)
-{
-    GetDataFromDef();
-}
-
-namespace {
-CScrollBar* MakeOne(long def)
-{
-    return new CScrollBar(def);
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00559830 ??0CScrollBar@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCScrollBar_CScrollBar_00559830.cpp"

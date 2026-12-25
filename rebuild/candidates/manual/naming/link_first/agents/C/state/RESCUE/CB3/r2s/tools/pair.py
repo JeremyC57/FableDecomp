@@ -37,6 +37,13 @@ def merge(tc,td,note):
         body.append(l)
     return [hc+note+hdr+c,body]
 def opt(x): return [re.sub(r'\s*//.*','',l).strip() for l in x if re.match(r'\s*#\s*pragma\s+optimize',l)]
+def landed(r):
+    """the landed object of a destructor that is not in the list, made as mkdb.py makes the others"""
+    import subprocess
+    o=f'{S}/lanes/LK2/lp4/obj/{r}.obj'
+    if os.path.exists(o): return
+    w=next(l.rstrip('\n').split('\t') for l in open(S+'/lanes/LK2/lp4/rows.tsv') if l.startswith(r+'\t'))
+    subprocess.run(['nice','-n','19','python3','-I',os.environ['LT']+'/c32x/fx/cc.py',S+'/wt_gen/rebuild/src/compiled/'+w[1],o]+w[3].split(),capture_output=True,text=True)
 def attempt(c,d,g,tab):
     tc,hc=res(c); td,hd=res(d); cls=DB['self'].get(d,'')[3:].split('@@')[0].split('@')[0] or None
     if '#include "../src/' in td: return None,'the destructor row is a thin row already'
@@ -62,7 +69,7 @@ def attempt(c,d,g,tab):
         return None,z['msg'][:200]
     else: return None,'too many double definitions'
     if not z['own'].startswith('same') or not all(v.startswith('right') for v in z['tabs'].values()): return None,'constructor: %s %s'%(z['own'],' '.join(v for v in z['tabs'].values() if not v.startswith('right')))
-    y=clp.judge(d,t,'pair')
+    landed(d); y=clp.judge(d,t,'pair')
     if not y['own'].startswith('same'): return None,'destructor: '+y['own']
     ob=clp.L.Obj(open(f'{R}cl/{d}.pair.obj','rb').read()); gn='??_G'+DB['self'][d][3:].split('@@')[0]+'@@UAEPAXI@Z'; f=clp.func(ob,{gn})
     if not f: return None,'no '+gn

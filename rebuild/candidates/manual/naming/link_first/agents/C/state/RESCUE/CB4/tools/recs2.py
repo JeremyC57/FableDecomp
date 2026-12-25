@@ -45,4 +45,5 @@ for r,(o,n) in new.items():
     if c and c.replace(' ','')!=q.replace(' ',''): oe.append((r,'name',c,q))
 for f,h,x in(('CATALOG_EDITS','address\tfield\told\tnew',ce),('ORACLE_EDITS','address\tfield\told\tnew',oe),):
     print('==',f); [print(*y,sep='\t') for y in x]
+    if not x and os.path.exists(f'{I}/{f}.tsv'): os.remove(f'{I}/{f}.tsv'); print(f,'of an earlier run removed')   # an old file must not stay when the present names need no line
     if x: open(f'{I}/{f}.tsv','w').write(h+'\n'+''.join('\t'.join(y)+'\n' for y in x))

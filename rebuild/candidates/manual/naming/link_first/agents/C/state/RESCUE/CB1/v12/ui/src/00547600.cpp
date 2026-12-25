@@ -15,15 +15,12 @@
 // vector is three pointers, the PDB's 16 bytes) +0x15C, LastSwapTime +0x168, Seed +0x16C.
 #define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_MEMBERS
 #define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_OVERRIDES
-#include "fable_compiler.h"
 #include "engine/NUISystem_CSwappingStateComponent.h"
 namespace NUISystem {
-// inline here, so that the deleting destructor of this unit expands it as 0x00547AB0 does
-FABLE_FORCEINLINE CSwappingStateComponent::~CSwappingStateComponent()
+// 0x005474C0, a thin row of this file: the deleting destructor expands it, so every unit that writes the class's tables needs the body.
+CSwappingStateComponent::~CSwappingStateComponent()
 {
 }
-
-// not part of the retail body: the expanded destructor stores the class tables, and with them VC7.1 writes the deleting destructor and its thunks
 
 CSwappingStateComponent::CSwappingStateComponent(long def)
     : CChangingStateComponent(def)

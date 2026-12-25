@@ -81,3 +81,5 @@ The machine has 4 processors and the load stood at 24. What brings a kit to the 
 - One build or pre-check per builder at a time. A second one in another tree waits.
 - Before a heavy step look at `cut -d' ' -f1 /proc/loadavg`; above 16, wait for one of your own jobs to end first.
 12. The pre-check does not run step 6 (class tables). After it, read KIT.step6.txt yourself: 0 rows stopped, and every table that leaves a row has its line with the emitter in VT_GONE.tsv. (CB4, C_SIG_1 and C_CTORS_1, 2026-12-24)
+
+(13) Kits with a shared header: before the sha goes to main, compare the preprocessor output of every landed row that can reach the header, switches off (gate step 4b does it, the pre-check does not). Lines added above a FABLE_STATIC_ASSERT move its line number, which stands in a typedef name: use FABLE_STATIC_ASSERT_AT(<old line>, ...).

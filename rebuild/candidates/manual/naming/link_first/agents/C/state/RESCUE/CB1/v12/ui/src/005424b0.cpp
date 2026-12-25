@@ -18,6 +18,7 @@
 //   stores); the CIVCountedPointer release dec-tests the pointee's IVRefCount through a local copy (`dec [ecx+4]`), while the
 //   CDefPointer release calls the pointee's Release() (long from the unsigned count: the `mov edx,edi` copy) on a copy taken
 //   inside the null test.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -38,6 +39,17 @@
 #include "engine/NUISystem_CIconText.h"
 #include "engine/CSystemManager.h"
 #include "engine/CFontBank.h"
+// Scaffolding: the shared text of CCountedPointer<T>::Reset, specialized only to give its copy in this object the size shape it has in Fable.exe
+// (0x0041947A), while ReleaseData (0x004057A0) keeps the speed shape. The state at the end of a file holds for all template members alike, so no shared form gives both.
+#pragma optimize("s", on)
+template <> inline void CCountedPointer<CFontBank>::Reset(CFontBank* data)
+{
+    ReleaseData();
+    Data = data;
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+}
+#pragma optimize("", on)
 class CFontManager {                     // no shared header: only the PDB method this destructor calls
 public:
     void ReleaseFont(const CCharString& name);                       // 0x009E2B40

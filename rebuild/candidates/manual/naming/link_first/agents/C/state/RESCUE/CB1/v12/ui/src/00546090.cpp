@@ -6,43 +6,9 @@
 //   the catalog's "vfunc_0"), and its jump target 0x005460A0 is slot 0 of the primary vtable 0x0124786C, the class's ??_G. VC7.1 names
 //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
 //   WBI@ = 24); objdump -t of this object shows the leaf.
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed, here by the helper at the end of the file. Only the thunk is this row.
 // Callees: ??_GCSpellContainer@NUISystem@@UAEPAXI@Z 0x005460A0 (bound as its ??_E alias).
 // Header: engine/NUISystem_CSpellContainer.h.
 // Twin: 0x00546080 is the other adjustor thunk of the same vtable set (same TU).
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_C2DVECTOR
-#define FABLE_RETAIL_C2DBOXF
-#define FABLE_RETAIL_CUIDEF
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CSPELLCONTAINER_MEMBERS
-#define FABLE_RETAIL_CSPELLCONTAINER_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/CDefPointer.h"
-#include "engine/NUISystem_CUIDef.h"
-#include "engine/NUISystem_CSpellContainer.h"
-namespace NUISystem {
-inline void CSpellContainer::GetDataFromDef()
-{
-    CDefPointer<const CUIDef> def = LoadAndReturnDef();
-    PositionOffset = def->PositionOffset;
-}
-
-// Scaffolding: MakeOne constructs one object, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The constructor
-// (0x00545720) is forced inline, so its copy here is pick-any and equal to its home; the destructor is only declared.
-FABLE_FORCEINLINE CSpellContainer::CSpellContainer(long def)
-    : CChangingStateComponent(def)
-{
-    GetDataFromDef();
-}
-
-namespace {
-CSpellContainer* MakeOne(long def)
-{
-    return new CSpellContainer(def);
-}
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00545720 ??0CSpellContainer@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCSpellContainer_CSpellContainer_00545720.cpp"

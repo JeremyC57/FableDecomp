@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/4e/std_Construct_004eac30.cpp
++++ b/rebuild/src/compiled/00/4e/std_Construct_004eac30.cpp
+@@ -6,24 +6,16 @@
+ // Shape (family M101, representative 0x004EAC30): STLport `new (__p) _T1(__val);` with CPrizeScoreDef's implicit copy constructor
+ //   inline: the base copy, the vtable store, then the members through eax -- a size-optimised module, so the member-wise
+ //   copy constructor is spelled out and `__forceinline` (VC7.1 /Os does not inline it otherwise).
+-// Header debt: the def base is modelled by its retail size (0x25 bytes, packed) with its out-of-line copy constructor.
++// Layout: engine/CPrizeScoreDef.h with its whole class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
++#define FABLE_RETAIL_CPRIZESCOREDEF_COPY_FORCEINLINE
+ #include "fable_compiler.h"
++#include "engine/CSubDefClassBase.h"
+ #pragma optimize("s", on)
++#include "engine/CPrizeScoreDef.h"
++
+ inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-#pragma pack(push, 1)
+-class CDefClassBase {
+-public:
+-    CDefClassBase(const CDefClassBase& other);                          // 0x0046644C
+-    virtual ~CDefClassBase();
+-    unsigned char _base[0x25 - 4];
+-};
+-#pragma pack(pop)
+-class CPrizeScoreDef : public CDefClassBase {
+-public:
+-    FABLE_FORCEINLINE CPrizeScoreDef(const CPrizeScoreDef& other) : CDefClassBase(other), Score(other.Score), Mult(other.Mult) { }
+-    float Score;                                          // +0x28
+-    long Mult;                                            // +0x2c
+-};
+ namespace std {
+ template <class _T1, class _T2> void __fastcall _Construct(_T1* __p, const _T2& __val)
+ {
