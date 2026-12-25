@@ -1,0 +1,10 @@
+# leaf ??_GCTCCarriedActionUseRead@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d696c	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+EQ	EQ	004d6b38	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAEXXZ
+EQ	EQ	004d995f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+EQ	EQ	004d9adf	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAE@XZ
+EQ	EQ	004da967	a2,b	pickany	32	32	n	y	??1CTCActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+EQ	EQ	004db366	b	strong	32	32	n	n	??0CTCCarriedActionUseRead@@QAE@AAVCThing@@@Z
+EQ	EQ	004dcda4	a,b	pickany	32	32	y	y	??1CTCCarriedActionUseRead@@UAE@XZ

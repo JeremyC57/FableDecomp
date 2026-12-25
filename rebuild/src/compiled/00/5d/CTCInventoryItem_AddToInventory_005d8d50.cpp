@@ -6,7 +6,7 @@
 //   engine/NInventory_CTCInventoryBase.h's CThing& overload is protected); move onto the shared headers when those opt-ins exist.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8D50, length 208 bytes (+ int3 padding); speed TU (no frame pointer, `mov dword ptr [..],imm` stores).
 // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 and ~CBaseClass @ 0x0099A2E0 around the NTCMessages::CMessageOnPickup temporary (vtable
-// 0x012554E0; its implicit destructor stores no vtable), CThing::SendMessage(CMessageBase*) @ 0x004C7820, CTCInventoryBase virtual slot 80
+// 0x012554E0; its implicit destructor stores no vtable), CThing::SendMessageW(const NTCMessages::CMessageBase&) @ 0x004C7820, CTCInventoryBase virtual slot 80
 // (+0x140, AddItemToInventory(CThing*, bool, bool, long, bool) @ 0x005BF654 in the clothing vtable), CThing::SetAsGameStatePersisted(bool)
 // @ 0x004C7880, CThing::Kill(bool) @ 0x004C9B80.
 // Layout: engine/CTCInventoryItem.h (PDB) names +0x04 `slot`; it is the CTCBase ParentThing (the message and the kill go through it),
@@ -15,9 +15,11 @@
 // arguments are re-pushed as dwords through ecx), later uses re-read the member; the result rides in bl (`xor bl,bl` / `mov bl,1`);
 // both arms end in their own Kill + epilogue (the persistent arm falls out of the `if`, the other arms share the tail).
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+#include "engine/NTCMessages_CMessageBase.h"
 namespace NTCMessages {
-class CMessageOnPickup : public CBaseClass { public:             // vtable 0x012554E0
-    virtual void v01();                            // slot 1 @ 0x005D8CB0
+class CMessageOnPickup : public CMessageBase { public:             // vtable 0x012554E0
+    CMessageOnPickup() { }                                 // 0x005D8C90, in line here
+    virtual unsigned long GetType() const;                 // slot 1, 0x005D8CB0
 };
 }
 class CThing { public:
@@ -35,7 +37,7 @@ class CThing { public:
     unsigned char KillOnLevelUnload : 1;               // +0x93 bit 2
     unsigned char ActivatedScript : 1;
     unsigned char _93_4 : 4;
-    void SendMessage(CBaseClass* message);             // 0x004C7820
+    void SendMessageW(const NTCMessages::CMessageBase& message);   // 0x004C7820
     void SetAsGameStatePersisted(bool persisted);      // 0x004C7880
     void Kill(bool flag);                              // 0x004C9B80
 };
@@ -72,7 +74,7 @@ bool CTCInventoryItem::AddToInventory(NInventory::CTCInventoryBase& inventory, b
 {
     {
         NTCMessages::CMessageOnPickup message;
-        ParentThing->SendMessage(&message);
+        ParentThing->SendMessageW(message);
     }
     bool added = false;
     CThing* thing = ParentThing;

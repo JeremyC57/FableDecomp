@@ -1,0 +1,5 @@
+004c6fb0.obj ??_7CMessageBase@NTCMessages@@6B@ retail 012398f8 slots 2 OK notes 0
+  0 OK 004c7000 ??_ECMessageBase@NTCMessages@@UAEPAXI@Z ??_G bytes EQ (30)
+004c6fb0.obj ??_7CMessageOnMorphChanged@NTCMessages@@6B@ retail 01265bb0 slots 2 OK notes 0
+  0 OK 0071ee50 ??_ECMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

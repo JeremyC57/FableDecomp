@@ -1,0 +1,6 @@
+# leaf ??_GCTCDExperienceOrb@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CDefPointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CTCDExperienceOrb@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	50	-	n	n	?CreateExperienceOrb@@YAPAVCTCDExperienceOrb@@PAVCThing@@@Z

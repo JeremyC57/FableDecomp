@@ -1,0 +1,3 @@
+address	name	evidence
+0071e130	CTCHeroMorph::DoMorphUpdate	slot 28 of the CTCHeroMorph table 0x01265CF4; Ego_r.pdb and FableWin.pdb ?DoMorphUpdate@CTCHeroMorph@@MAEXXZ
+007edcd0	CTCCarriedActionUseFish::OnActionUseInHand	slot 32 of the CTCCarriedActionUseFish table 0x0123FD5C; Ego_r.pdb and FableWin.pdb ?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z

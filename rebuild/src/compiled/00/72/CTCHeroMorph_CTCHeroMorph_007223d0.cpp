@@ -32,17 +32,15 @@
 #include "fable_string.h"
 #include "stlport/fable_map.h"
 #include "engine/CDateAndTime.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE       // every virtual function of the base, in the order of the FableWin.pdb class record
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAppearanceMorphBase.h"
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 void __cdecl operator delete(void* block);                  // 0x00BFE9BC
 
 class CThing;
-class CTCBase { public:
-    CThing* ParentThing;                                    // +0x04
-    bool ToBeRemoved;                                       // +0x08
-    bool IsInGlobalUpdateTCs;                               // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
-
 struct CCountedItem { };
 #include "engine/CCountedPointer.h"
 
@@ -64,7 +62,21 @@ struct CThingBaseDefPointerVector {                         // vector<CDefPointe
 
 struct CMeshMorphSet;
 
-class CTCHeroMorph : public CTCBase { public:                             // vtable 0x01265CF4
+class CPersistContext;
+class CTCHeroMorph : public CTCAppearanceMorphBase {                      // vtable 0x01265CF4
+public:
+    virtual void OnSerialise(CPersistContext&, bool);
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void Copy(const CTCBase&);
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void DoMorphUpdate();                                                    // 0x0071E130
+public:
+    virtual CTCAppearanceMorphBase::CMeshMorphSet* GetMeshTextureMorphs() const;     // 0x007223A0
+public:
     CCountedPointer<CMeshMorphSet> PMeshMorphSet;           // +0x0c
     std::list<CIntelligentPointer<CThing> > ParticleEmitters;            // +0x14
     std::list<CIntelligentPointer<CThing> > IdleParticleEmitters;        // +0x18

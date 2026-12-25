@@ -1,0 +1,5 @@
+005d9f50.obj ??_7CMessageBase@NTCMessages@@6B@ retail 012398f8 slots 2 OK notes 0
+  0 OK 004c7000 ??_ECMessageBase@NTCMessages@@UAEPAXI@Z ??_G bytes EQ (30)
+005d9f50.obj ??_7CMessageOnPickup@NTCMessages@@6B@ retail 012554e0 slots 2 OK notes 0
+  0 OK 005d9f50 ??_ECMessageOnPickup@NTCMessages@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

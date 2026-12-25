@@ -1,63 +1,44 @@
-// Behaviour test for CThing::SetInLimbo (0x004C8CF0): an unchanged limbo state does nothing; a change stores the
-// bit, refreshes the scan inclusion, notifies every live component (with adding forbidden meanwhile), runs the
-// virtual hook and sends one clear-primitives message.
+// Behaviour test for 0x004C8CF0 CThing::SetInLimbo: runs the row's own function. The same state does nothing; a change stores the bit, refreshes the scan inclusion, tells each live component
+// with adding forbidden, runs the thing's own hook and sends one clear-primitives message.
 #include <cstdio>
-static int g_scanUpdates = 0, g_hooks = 0, g_messages = 0, g_notified = 0; static bool g_hookValue = false, g_notifiedValue = false, g_permittedDuringNotify = true;
-class CThing; static CThing* g_thing; static bool permits(CThing*);
-class CTCBase { public:
-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
-    virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
-    virtual void OnParentInLimbo_slot16(bool inLimbo) { ++g_notified; g_notifiedValue = inLimbo; if (permits(g_thing)) g_permittedDuringNotify = false; }
-    void* ParentThing; bool ToBeRemoved;
-};
-struct SComponentPair { long first; CTCBase* second; };
-class CBaseClass {
-public:  virtual ~CBaseClass() {} CBaseClass() {} };
-namespace NTCMessages { class CMessageClearPrimitives : public CBaseClass { public: CMessageClearPrimitives() { } }; }
-struct CMessage;
-class CThing { public:
-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
-    virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {}
-    virtual void OnInLimboChanged_slot14(bool inLimbo) { ++g_hooks; g_hookValue = inLimbo; }
-    unsigned char _pad04[0x44 - 0x04]; SComponentPair* m_componentsFirst; SComponentPair* m_componentsLast; unsigned char _pad4c[0x91 - 0x4c];
-    unsigned char Dead : 1; unsigned char CreatedByOwnerThingCreation : 1; unsigned char IncludeInThingScans : 1; unsigned char Activated : 1; unsigned char GloballyLoaded : 1; unsigned char InLimbo : 1; unsigned char KillLocked : 1; unsigned char CreatedBySerialisation : 1;
-    unsigned char _pad92;
-    unsigned char NotPausedDuringCutscenes : 1; unsigned char DeathPersistent : 1; unsigned char KillOnLevelUnload : 1; unsigned char ActivatedScript : 1; unsigned char LevelIsUnloading : 1; unsigned char IsAffectedByBulletTimeOverride : 1; unsigned char AddingTCsPermitted : 1;
-    void UpdateThingScanInclusion() { ++g_scanUpdates; }
-    void SendMessageW(CMessage* message) { ++g_messages; (void)message; }
-    void SetInLimbo(bool inLimbo);
-};
-static bool permits(CThing* t) { return t->AddingTCsPermitted != 0; }
-void CThing::SetInLimbo(bool inLimbo)
-{
-    if (InLimbo != inLimbo) {
-        InLimbo = inLimbo;
-        UpdateThingScanInclusion();
-        AddingTCsPermitted = false;
-        for (SComponentPair* it = m_componentsFirst; it != m_componentsLast; ++it) {
-            CTCBase* tc = it->second;
-            if (!tc->ToBeRemoved)
-                tc->OnParentInLimbo_slot16(inLimbo);
-        }
-        AddingTCsPermitted = true;
-        OnInLimboChanged_slot14(inLimbo);
-        NTCMessages::CMessageClearPrimitives message;
-        SendMessageW((CMessage*)&message);
-    }
+#include "engine/CBaseClass.h"
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static int g_order = 0, g_made = 0, g_gone = 0;
+CBaseClass::CBaseClass() { ++g_made; }
+CBaseClass::~CBaseClass() { ++g_gone; }
+namespace NTCMessages {
+class CMessageBase : public CBaseClass { public: virtual unsigned long GetType() const; };
+class CMessageClearPrimitives : public CMessageBase { public: virtual unsigned long GetType() const; };
+unsigned long CMessageBase::GetType() const { return 77; }
+unsigned long CMessageClearPrimitives::GetType() const { return 5; }
 }
-static int fail(const char* why) { std::printf("004c8cf0_TEST FAIL: %s\n", why); return 1; }
+// Components as the function sees them: class table, parent, ToBeRemoved; the list holds {type, component} pairs
+struct SComponent { void** table; void* parent; unsigned char toBeRemoved; };
+static unsigned char g_thing[0x98]; static struct { long type; SComponent* component; } g_list[3]; static SComponent g_tc[3];
+static void MakeThing(void** table)
+{
+    for (int i = 0; i < 3; ++i) { g_tc[i].table = table; g_tc[i].parent = g_thing; g_tc[i].toBeRemoved = i == 1; g_list[i].type = i + 1; g_list[i].component = &g_tc[i]; }
+    *(void**)(g_thing + 0x44) = g_list; *(void**)(g_thing + 0x48) = g_list + 3;
+}
+static int g_told = 0, g_permitted = 0, g_hooks = 0, g_scans = 0, g_sent = 0, g_toldLimbo = 0, g_hookLimbo = 0, g_hookOrder = 0, g_sentOrder = 0; static unsigned long g_type = 0;
+static void __fastcall ComponentLimbo(void*, int, int inLimbo) { ++g_told; ++g_order; g_toldLimbo = inLimbo & 0xff; g_permitted += (g_thing[0x93] & 0x40) != 0; }
+static void __fastcall ThingLimbo(void* self, int, int inLimbo) { if (self == g_thing) ++g_hooks; g_hookOrder = ++g_order; g_hookLimbo = inLimbo & 0xff; CHECK((g_thing[0x93] & 0x40) != 0); }
+class CThing { protected: void UpdateThingScanInclusion(); public: void SendMessageW(const NTCMessages::CMessageBase& message); void SetInLimbo(bool inLimbo); };
+void CThing::UpdateThingScanInclusion() { ++g_scans; CHECK(g_told == (g_scans - 1) * 2); }
+void CThing::SendMessageW(const NTCMessages::CMessageBase& message) { ++g_sent; g_sentOrder = ++g_order; g_type = message.GetType(); }
 int main()
 {
-    static CTCBase tcs[3]; tcs[1].ToBeRemoved = true; static SComponentPair pairs[3]; for (int i = 0; i < 3; ++i) { pairs[i].first = i; pairs[i].second = &tcs[i]; }
-    static CThing thing; g_thing = &thing; thing.m_componentsFirst = pairs; thing.m_componentsLast = pairs + 3; thing.InLimbo = 0; thing.KillLocked = 1; thing.GloballyLoaded = 1; thing.AddingTCsPermitted = 1; thing.KillOnLevelUnload = 1;
-    thing.SetInLimbo(false);
-    if (g_scanUpdates || g_hooks || g_messages || g_notified) return fail("unchanged state acted");
-    thing.SetInLimbo(true);
-    if (!thing.InLimbo || !thing.KillLocked || !thing.GloballyLoaded) return fail("limbo bit / neighbours");
-    if (g_scanUpdates != 1 || g_notified != 2 || !g_notifiedValue || !g_permittedDuringNotify || g_hooks != 1 || !g_hookValue || g_messages != 1) return fail("change sequence");
-    if (!thing.AddingTCsPermitted || !thing.KillOnLevelUnload) return fail("adding flag restored");
-    thing.SetInLimbo(false);
-    if (thing.InLimbo || g_notified != 4 || g_notifiedValue || g_hooks != 2 || g_hookValue || g_messages != 2) return fail("back out of limbo");
-    std::printf("004c8cf0_TEST PASS\n");
-    return 0;
+    static void* components[28]; components[16] = (void*)ComponentLimbo; MakeThing(components);
+    static void* things[64]; things[14] = (void*)ThingLimbo; *(void**)g_thing = things;
+    g_thing[0x91] = 0x5e; g_thing[0x93] = 0x15; CThing* thing = (CThing*)g_thing;
+    thing->SetInLimbo(false);
+    CHECK(g_scans == 0 && g_told == 0 && g_hooks == 0 && g_sent == 0 && g_thing[0x91] == 0x5e && g_thing[0x93] == 0x15);
+    thing->SetInLimbo(true);
+    CHECK(g_thing[0x91] == 0x7e && g_thing[0x93] == 0x55 && g_scans == 1 && g_told == 2 && g_toldLimbo == 1 && g_permitted == 0);
+    CHECK(g_hooks == 1 && g_hookLimbo == 1 && g_sent == 1 && g_type == 5 && g_hookOrder == 3 && g_sentOrder == 4 && g_made == 1 && g_gone == 1);
+    thing->SetInLimbo(false);
+    CHECK(g_thing[0x91] == 0x5e && g_scans == 2 && g_told == 4 && g_toldLimbo == 0 && g_permitted == 0 && g_hooks == 2 && g_hookLimbo == 0 && g_sent == 2);
+    std::printf(g_failed ? "004c8cf0_TEST FAIL\n" : "004c8cf0_TEST PASS\n");
+    return g_failed;
 }

@@ -380,7 +380,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ?AllocateNewThingUID@CThingManager@@QAE_KJ_N0@Z	0051e100	004c7ff0
 ?UpdateCarriedObjects@CTCCarrying@@QAEXXZ	006a1d60	004c8ba0
 ?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ	004c6060	004c9d20
-??_7CMessageClearPrimitives@@6B@	01239a8c	004cb750
 ?AddCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z	004cdc40	004ce4e0
 ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	004cf5c0	004d1000
 ?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z	004cfd40	004d1000
@@ -954,7 +953,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
 ?insert@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@@2@U32@ABU?$pair@VCWideString@@J@2@@Z	005d8626	005d86b2
-??_7CMessageOnPickup@@6B@	012554e0	005d8c90
 ?Release@COwner@@QAEXH@Z	005bc499	005d8e20
 ??_7CTCWeapon@@6B@	012554fc	005da6a0
 ??1CBase_00686830@@QAE@XZ	00686830	006b14f0
@@ -1449,7 +1447,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CScriptModuleGoToLookAt@NCameraModes@@6B@	012657d8	007187c0
 ??_7CTCMapwho@@6B@	01265a3c	0071a670
 ??_7CTCEmoteIcon@@6B@	01265abc	0071afe0
-??_7CMessageOnMorphChanged@@6B@	01265bb0	0071b800
 ??4CDefPointerVector@@QAEAAU0@ABU0@@Z	00721150	0071cd90
 ?InsertionSort_007212d0@@YIXPAUSElement12@@0USCompare@@@Z	007212d0	00721890
 ?UnguardedInsertionSortAux_0071f570@@YIXPAUSElement12@@00USCompare@@@Z	0071f570	00721890
@@ -4432,7 +4429,6 @@ __aullshr	00bfecf0	00779340
 ?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z	008751d0	008754a0
 __imp__SleepEx@8	0143fddc	0098f1e0
 ??_7CMessageClearPrimitives@NTCMessages@@6B@	01239a8c	004c8cf0
-?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	004c7820	004c8cf0
 ??_7CThing@@6B@	01239abc	004c9030
 ?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z	004cc9b0	004ca930
 ?GetCharWidthW@CText@NUISystem@@SII_W@Z	0054f4b0	0054fb10
@@ -4463,7 +4459,6 @@ __imp__SleepEx@8	0143fddc	0098f1e0
 ??_7CShopDef@@6B@	01241f9c	004e06c3
 ?UpdateContextSensitiveItems@CTCInventory@@QAEXXZ	00591b7f	00591e8c
 ??_7CDrawQuickAccessIcons@NPlayerGui@@6B@	0125a704	00652f0a
-?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z	007222f0	0071e180
 ??_7C3DAnimationStateAlpha@@6B@	01265128	00a9f0d0
 ?SetPitch@CSoundPlayParameters@@QAEXM@Z	00c1bb40	00c35770
 ?SetPositional@CSoundPlayParameters@@QAEX_N@Z	00c1bc50	00c35770
@@ -9675,7 +9670,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPFirstLeafThing@CThingSearchTools@@QAE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z	005c0d9d	005bdc77
 ?UpdateItemStatsForThing@CTCInventoryBase_Retail@@QAEXABVCThing@@@Z	005bf414	005bf4ed
 ?SetThingAsActiveWeapon@CTCInventoryWeapons@@QAEXJPAVCComponent@NUISystem@@@Z	005cb2b0	005cb742
-?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z	004c7820	005d8d50
 ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	005d9320
 ?Write2DVector@CDataOutputStream@@QAEXABVC2DVector@@@Z	00993f90	005db3d0
 ?ReadC2DVector@CMemoryDataInputStream@@QAE?AVC2DVector@@XZ	00995030	005dbda0
@@ -10135,7 +10129,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??RCThingFilter_InRegion@@QBE_NABVCThing@@@Z	006a7960	007ea040
 ?push_back@?$CResultList@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	007ea0e0
 ?ApplyBonusItemEffects@CTCHeroStats@@QAEXABVCBonusItemDef@@@Z	0057c4f1	007edbe0
-??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	00843610	007edcd0
 ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z	0065b854	007ee5a0
 ?Construct@CTCDRumble@@AAEXABVC3DVector@@@Z	007f18b0	007f1ac0
 ?GetNPCShortName@CTCHasName@@QAE?AVCWideString@@XZ	007f4990	007f4b60
@@ -38666,7 +38659,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CSpecialAbilitiesLightningSpellDef_dtor@@YIXPAVCSpecialAbilitiesLightningSpellDef@@@Z	00457ca0	00457c84
 ?CSteeringAgent_dtor@@YIXPAVCSteeringAgent@@@Z	00a1c950	00a470e0
 ?CTCBoss_dtor@@YIXPAVCTCBoss@@@Z	007aff70	007aff50
-?CTCBulletTime_dtor@@YIXPAVCTCBulletTime@@@Z	0079d110	0079dc90
 ?CTCBuyableHouse_dtor@@YIXPAVCTCBuyableHouse@@@Z	006c1be0	006c1bc0
 ?CTCCameraCollision_dtor@@YIXPAVCTCCameraCollision@@@Z	007e3370	007e3350
 ?CTCCameraPointScriptedSpline_dtor@@YIXPAVCTCCameraPointScriptedSpline@@@Z	0075fc40	0075fc20
@@ -38688,7 +38680,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z	004c5da0	004c5d80
 ?CTCGuard_dtor@@YIXPAVCTCGuard@@@Z	007b5130	007b5110
 ?CTCHeroExperience_dtor@@YIXPAVCTCHeroExperience@@@Z	006db7e0	006db7c0
-?CTCHeroMorph_dtor@@YIXPAVCTCHeroMorph@@@Z	007223d0	007223b0
 ?CTCHeroPodium_dtor@@YIXPAVCTCHeroPodium@@@Z	00771f30	00771f10
 ?CTCHeroSpecialMovement_dtor@@YIXPAVCTCHeroSpecialMovement@@@Z	007e0b20	007e0b00
 ?CTCInventoryQuests_dtor@@YIXPAVCTCInventoryQuests@@@Z	0061a500	00625090
@@ -47471,3 +47462,17 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	00bde390	00bdebf0
 ?StaticUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z	00bdeb50	00bdebf0
 ??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z	00bdfa10	00bdfa10
+??_GCMessageBase@NTCMessages@@UAEPAXI@Z	004c7000	004c7000
+??0CMessageClearPrimitives@NTCMessages@@QAE@XZ	004cb750	004cb750
+??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z	004cb780	004cb780
+??0CMessageOnPickup@NTCMessages@@QAE@XZ	005d8c90	005d8c90
+??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z	005d9f50	005d9f50
+??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ	0071b800	0071b800
+??_7CMessageOnMorphChanged@NTCMessages@@6B@	01265bb0	0071b800
+?DoMorphUpdate@CTCHeroMorph@@MAEXXZ	0071e130	0071e130
+??_GCTCAppearanceMorphBase@@UAEPAXI@Z	0071ee30	0071ee30
+??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z	0071ee50	0071ee50
+??_GCTCHeroMorph@@UAEPAXI@Z	007223b0	007223b0
+??1CTCHeroMorph@@UAE@XZ	007223d0	007223b0
+??_GCTCBulletTime@@UAEPAXI@Z	0079dc90	0079dc90
+?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z	007edcd0	007edcd0

@@ -9,31 +9,28 @@
 // is CTCDExperienceOrb's.
 // Shape: speed TU; the zero and -1 registers (`xor ecx,ecx ; or eax,-1`) are set up before the vtable store and every
 // initialiser follows it in declaration order (+0x18 is left alone).
-class CThing;
-
-class CTCDriverBase { public:
-    virtual void v00();
-    unsigned char _body[0x8];                // CTCBase: ParentThing +4, flags +8/+9
-    CTCDriverBase(CThing& parent);           // 0x00771200
-};
-
-struct CIndexM1 { long v; CIndexM1() : v(-1) {} };
-struct CZeroWord { long v; CZeroWord() : v(0) {} };
-class CTCDExperienceOrb : public CTCDriverBase { public:
-    long          m_target;                  // +0x0c
-    CIndexM1      m_index10;                 // +0x10
-    CIndexM1      m_index14;                 // +0x14
-    long          LifeTimer;               // +0x18 (not initialised)
-    bool          m_firstUpdate;             // +0x1c
-    bool          m_collected;               // +0x1d
-    virtual void v00();
-    CTCDExperienceOrb(CThing& parent);
-};
+// TU: the destructor 0x00779CD0 is in the same file. Only then the deleting destructor 0x0077ACE0 beside the class table 0x0126ABFC takes it in line (93 bytes), as Fable.exe has it.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CEXPERIENCEDEF_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RESET
+#define FABLE_RETAIL_VT_CTCDEXPERIENCEORB       // every virtual function of the class, in the order of the FableWin.pdb class record
+#include "engine/ETCInterfaceType.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CExperienceDef.h"
+#include "engine/CTCDExperienceOrb.h"
 
 CTCDExperienceOrb::CTCDExperienceOrb(CThing& parent)
     : CTCDriverBase(parent)
-    , m_target(0)
-    , m_firstUpdate(true)
-    , m_collected(false)
+    , ExperiencePoints(-1)
+    , CombinationImmunityTimer(-1)
+    , DecayOverTime(true)
+    , PickedUp(false)
 {
+}
+
+CTCDExperienceOrb::~CTCDExperienceOrb()
+{
+    PDef.Reset(0);
 }

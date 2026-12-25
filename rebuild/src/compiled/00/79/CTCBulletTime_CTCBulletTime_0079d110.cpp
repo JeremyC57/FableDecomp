@@ -11,10 +11,14 @@
 // Layout: engine/CTCBulletTime.h offsets (its opaque member arrays carry no destructors, so the members are re-typed here):
 // DisplacementEffectPrimitive +0x18, PDef +0x20, m_tpLoopingEffect +0x30, LoopSound +0x38, PItemRemoved +0x3c,
 // HitCreatureBlur +0x44, ScreenFilterKey +0x50, CutSceneCancel +0x56.
+#define FABLE_RETAIL_CTCBASE
 #include "fable_compiler.h"
+#include "rebuild_abi.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CDefStringTable { public:
     CCharString GetString(long id) const;             // 0x009D49B0
 };
@@ -61,6 +65,12 @@ public:
 public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
 };
+// Fidelity: scaffolding, not retail. The constructor and the deleting destructor of this pointer class compiled for size, as their homes 0x00655318 and 0x006548A5 are.
+// The functions below still expand the constructor and the destructor.
+#pragma optimize("s", on)
+template <> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer(NParticleEngine::CParticleEmitter* item) : CBaseIntelligentPointer() { SetPItem(item); }
+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<NParticleEngine::CParticleEmitter>) == 8);
+#pragma optimize("", on)
 // NF122 (2026-11-20, q6936): 0x006B83F0 is CEnvironmentSpellEffectInterpolator::ScreenFilterFadeOut(float time, void* handle)
 //   (Ego_r.pdb 0x006F4390 + FableWin.pdb 0x0246D190; CGameScriptInterface::ScreenFilterFadeOut 0x00890200 jumps there), declared by
 //   engine/CEnvironmentSpellEffectInterpolator.h (FADEOUT); was the descriptive CEnvironmentSpellEffects::RemoveFilter_006b83f0(long, void*).
@@ -136,19 +146,21 @@ struct CDefPointer_BulletTimeDef {
     }
     const CSpecialAbilitiesBulletTimeDef* operator->() const { return Object; }
 };
-class CTCBase { public:
-    virtual ~CTCBase();                         // 0x00686830
-    CThing* ParentThing;                        // +0x04
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70
-};
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x0066ADD0 ?StopAttachedSound@CTCSoundPlayer@@QAEXK@Z (was ?StopSample@CTCSoundEmitter@@QAEXK@Z)
 class CTCSoundPlayer { public: void StopAttachedSound(unsigned long); };
-class CTCBulletTime : public CTCBase { public:
+class CTCBulletTime : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBulletTime();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+ public:
     long BulletTimeRemainingTicks;              // +0x0c
     long BulletTimeAbilityLevel;                // +0x10
     void* DisplacementMask;                     // +0x14
@@ -175,7 +187,6 @@ class CTCBulletTime : public CTCBase { public:
 private:
     unsigned long PlaySoundW(const CCharString& sound, bool loop);   // 0x0079CE80 (Ego_r / FableWin ?PlaySoundW@CTCBulletTime@@AAEKABVCCharString@@_N@Z, private)
 public:
-    virtual ~CTCBulletTime();
 };
 
 CTCBulletTime::~CTCBulletTime()

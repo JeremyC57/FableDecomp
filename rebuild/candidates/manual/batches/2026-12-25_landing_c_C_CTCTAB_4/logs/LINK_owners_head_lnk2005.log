@@ -1,0 +1,17 @@
+004dc082.obj : error LNK2005: "public: __thiscall CTCActionUsePickUp::CTCActionUsePickUp(class CThing &)" (??0CTCActionUsePickUp@@QAE@AAVCThing@@@Z) already defined in 004daa54.obj
+004dc0f4.obj : error LNK2005: "public: __thiscall CTCActionUsePutInInventory::CTCActionUsePutInInventory(class CThing &)" (??0CTCActionUsePutInInventory@@QAE@AAVCThing@@@Z) already defined in 004daaa4.obj
+004dc166.obj : error LNK2005: "public: __thiscall CTCActionUseSearch::CTCActionUseSearch(class CThing &)" (??0CTCActionUseSearch@@QAE@AAVCThing@@@Z) already defined in 004daaf4.obj
+004dc1d8.obj : error LNK2005: "public: __thiscall CTCActionUseWindow::CTCActionUseWindow(class CThing &)" (??0CTCActionUseWindow@@QAE@AAVCThing@@@Z) already defined in 004dab44.obj
+004dc24a.obj : error LNK2005: "public: __thiscall CTCActionUseStartExtrapolationMorph::CTCActionUseStartExtrapolationMorph(class CThing &)" (??0CTCActionUseStartExtrapolationMorph@@QAE@AAVCThing@@@Z) already defined in 004dab94.obj
+004dc2f5.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseLamp::CTCCarriedActionUseLamp(class CThing &)" (??0CTCCarriedActionUseLamp@@QAE@AAVCThing@@@Z) already defined in 004dac82.obj
+004dc367.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseDropGenericBox::CTCCarriedActionUseDropGenericBox(class CThing &)" (??0CTCCarriedActionUseDropGenericBox@@QAE@AAVCThing@@@Z) already defined in 004dacd5.obj
+004dc3d9.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseGiveBeer::CTCCarriedActionUseGiveBeer(class CThing &)" (??0CTCCarriedActionUseGiveBeer@@QAE@AAVCThing@@@Z) already defined in 004dad2a.obj
+004dc44b.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseShow::CTCCarriedActionUseShow(class CThing &)" (??0CTCCarriedActionUseShow@@QAE@AAVCThing@@@Z) already defined in 004dad7a.obj
+004dc4bd.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseFish::CTCCarriedActionUseFish(class CThing &)" (??0CTCCarriedActionUseFish@@QAE@AAVCThing@@@Z) already defined in 004dadcd.obj
+004dc5ab.obj : error LNK2005: "public: __thiscall CTCActionUseSwitch::CTCActionUseSwitch(class CThing &)" (??0CTCActionUseSwitch@@QAE@AAVCThing@@@Z) already defined in 004dae81.obj
+004dc805.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseExpression::CTCCarriedActionUseExpression(class CThing &)" (??0CTCCarriedActionUseExpression@@QAE@AAVCThing@@@Z) already defined in 004db085.obj
+004dcb79.obj : error LNK2005: "public: __thiscall CTCActionUseActivateQuest::CTCActionUseActivateQuest(class CThing &)" (??0CTCActionUseActivateQuest@@QAE@AAVCThing@@@Z) already defined in 004db1c2.obj
+004dcc44.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseFishingRod::CTCCarriedActionUseFishingRod(class CThing &)" (??0CTCCarriedActionUseFishingRod@@QAE@AAVCThing@@@Z) already defined in 004db265.obj
+004dcd88.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseRead::CTCCarriedActionUseRead(class CThing &)" (??0CTCCarriedActionUseRead@@QAE@AAVCThing@@@Z) already defined in 004db366.obj
+0071e130.obj : error LNK2005: "public: __thiscall CMessageOnMorphChanged::CMessageOnMorphChanged(void)" (??0CMessageOnMorphChanged@@QAE@XZ) already defined in 0071b800.obj
+007f5620.obj : error LNK2005: "public: __thiscall CTCSoundAtmosphere::CTCSoundAtmosphere(class CThing &)" (??0CTCSoundAtmosphere@@QAE@AAVCThing@@@Z) already defined in 007f5370.obj

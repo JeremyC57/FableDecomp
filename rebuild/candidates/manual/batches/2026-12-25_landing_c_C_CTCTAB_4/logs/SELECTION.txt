@@ -1,0 +1,12 @@
+SELECTION_CHANGE 004c6fb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageBase@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 004c7000 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 004cb750 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageClearPrimitives@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 004cb780 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 005d8c90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageOnPickup@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 005d9f50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 0071b800 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 0071ee30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCAppearanceMorphBase@@UAEPAXI@Z
+SELECTION_CHANGE 0071ee50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 007223b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroMorph@@UAEPAXI@Z
+SELECTION_CHANGE 0079dc90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCBulletTime@@UAEPAXI@Z
+SELECTION_CHANGE summary: 61 rows measured, 50 unchanged, 11 changed, 0 not measured

@@ -1,0 +1,9 @@
+# leaf ??0CTCSoundAtmosphere@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAE@W4ENullDef@@@Z
+NEQ	NEQ	004d9b0f	b,c	pickany	27	24	n	n	??1?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAE@XZ
+NEQ	NEQ	00686960	t	pickany	1	3	n	y	?UnknownCTCSlot1@CTCBase@@UAEXXZ
+EQ	EQ	006867f0	t	pickany	1	1	n	y	?UnknownCTCSlot2@CTCBase@@UAEXXZ
+NEQ	NEQ	00686840	t	pickany	1	3	n	y	?UnknownCTCSlot3@CTCBase@@UAEXXZ
+EQ	EQ	007f5620	c	pickany	30	30	n	y	??_GCTCSoundAtmosphere@@UAEPAXI@Z
+NEQ	NEQ	004db47d	a2,b	pickany	35	32	n	y	??1CTCSoundAtmosphere@@UAE@XZ

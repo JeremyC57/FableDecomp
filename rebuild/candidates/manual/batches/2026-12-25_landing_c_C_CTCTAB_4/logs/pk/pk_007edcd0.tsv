@@ -1,0 +1,5 @@
+# leaf ?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	007df380	b	pickany	22	22	n	n	??1CCreatureAction_UseWallMount@@UAE@XZ

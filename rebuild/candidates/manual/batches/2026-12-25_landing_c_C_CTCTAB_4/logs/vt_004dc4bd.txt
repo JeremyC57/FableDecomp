@@ -1,0 +1,3 @@
+004dc4bd.obj ??_7CTCCarriedActionUseFish@@6B@ retail 0123fd5c slots 33 OK notes 0
+  0 OK 004dc4bd ??_ECTCCarriedActionUseFish@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

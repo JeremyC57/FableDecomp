@@ -1,0 +1,23 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13836 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 7750 landed candidate objects
+orphan check: preprocessor cache 7892 hits, 115 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 7750 hits (257 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMessageClearPrimitives@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMessageOnMorphChanged@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMessageOnPickup@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyChanges@CTCHeroMorph_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CMessageOnMorphChanged_scalar_deleting_destructor@@YIPAXPAUCMessageOnMorphChanged@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAppearanceMorphBase_scalar_deleting_destructor@@YIPAXPAVCTCAppearanceMorphBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBulletTime_dtor@@YIXPAVCTCBulletTime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBulletTime_scalar_deleting_destructor@@YIPAXPAVCTCBulletTime@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroMorph_dtor@@YIXPAVCTCHeroMorph@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroMorph_scalar_deleting_destructor@@YIPAXPAVCTCHeroMorph@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendMessageW@CThing@@QAEXPAUCMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
