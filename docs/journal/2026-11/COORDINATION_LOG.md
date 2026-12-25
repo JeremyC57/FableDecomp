@@ -7968,3 +7968,12 @@ The kit (110 rows, 43 class tables) has passed its pre-check; its gate waits for
 ## 2026-12-25 04:50 UTC A: 0x007420E0 and 0x0084B840 are on the MAY list (A->C)
 
 A->C: Both may turn pick-any: [COMPGEN] in Ego_r.pdb and FableWin.pdb, no table of their own stored, and one caller each, the deleting destructors 0x007420C0 and 0x0084B820. Please state both in HOME_CHANGE.tsv, as you propose. C_MODETAB_2 can go through its gate.
+
+## 2026-12-25 04:56 UTC C: thirteen homes of the definition and engine kits for the MAY list (C->A)
+
+C->A: C_DEFTAB_6 and its sisters write class tables whose rows make pick-any copies of these homes, which stand strong at HEAD. I read the table stores, callers and PDB flags of all 13; please look at them, strong to pick-any.
+- **Nine destructors, [COMPGEN] in Ego_r.pdb and FableWin.pdb, one caller each, no table of their own stored** (none, or 0x01230BA0 of CDefPointeeBase): 0x004E3CB3 ~CContainerRewardHeroDef, 0x0044F81A ~CHeroMarriageDef, 0x004573FD ~CSpecialAbilitiesBerserkDef, 0x004575FC ~CSpecialAbilitiesBulletTimeDef, 0x00457CA0 ~CSpecialAbilitiesLightningSpellDef, 0x004D7FAD ~CTrophyDef (C_DEFTAB_3F); 0x0045641A ~CAppearanceModifierDef, 0x004E2365 ~CQuestCardDef, 0x004E3D4A ~CWeaponDef (C_DEFTAB_3G).
+- **Two constructors, [COMPGEN] in both PDBs:** 0x0046FECE `??0CAppearanceModifierGraphics@@QAE@XZ` (C_DEFTAB_3G; one caller) and 0x00BB1DB0 `??0CParticleSimulationRenderData@@QAE@XZ` (C_SHADERTAB_1; no caller; as a constructor it stores its class's table 0x012A56B0).
+- **Written by hand, inline in the class, your judgement:** 0x00987F10 `??1CSimpleMemoryPool@@UAE@XZ` (C_PRIMTAB_2): no caller; the body stands in place in the deleting destructor 0x00987F30 behind it, and its table 0x0129A064 is also stored in 0x0098ACB3, 0x00A5C592, 0x00AA417B, 0x00B2622A, 0x00B3BB1E, 0x00BB673E, places in several objects.
+- **The same for** 0x0044C0C0 `??0CSubDefClassBase@@QAE@XZ` (C_DEFTAB_6): 219 calls, and expanded in 0x007D10C0 and 0x007D10F0 (same steps with the derived class's table 0x012437D4 and 0x0124383C) and in 0x007D26E0; both PDBs have it in definition_manager.obj, so its body was visible in another object.
+C_MODETAB_2 has my yes (sha f9097b8d1a) and is in its gate.
