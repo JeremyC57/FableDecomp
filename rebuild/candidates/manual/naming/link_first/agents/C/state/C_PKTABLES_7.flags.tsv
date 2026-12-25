@@ -1,0 +1,4 @@
+00c08d20	-	??0PKCBinaryDataWriterStream@@QAE@PAX@Z	c08d20 ['call c0914b']
+00c09ad0	00c09110	??1PKCBinaryDataWriterStream@@UAE@XZ	c09ad0 ['call c09ae3', 'jmp 1210b27']
+00c09ae0	00c08d20	??_GPKCBinaryDataWriterStream@@UAEPAXI@Z	calls 0xc09ad0 at 0x00c09ae3
+00c162c0	00c16130	??_GCSoundPlayer@@UAEPAXI@Z	calls 0xc16130 at 0x00c162c3

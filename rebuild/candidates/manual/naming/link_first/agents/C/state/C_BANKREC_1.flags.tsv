@@ -1,0 +1,3 @@
+00c2f3b0	00c2f7d0	??1CSampleHeaderWriter@@UAE@XZ	c2f3b0 ['call c2f3c3', 'jmp 1213cf6']
+00c2f3e0	00c2fa20	??1CDriverRecordWriter@@UAE@XZ	c2f3e0 ['call c2f3f3', 'jmp 1213d46']
+00c2f410	00c2fc70	??1CEventRecordWriter@@UAE@XZ	c2f410 ['call c2f423', 'jmp 1213d96']
