@@ -1,0 +1,3 @@
+address	from	to	rule
+004c6fb0	NODUPLICATES	ANY	compiler-generated default constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); retail expands it in 0x0071E130 and calls it nowhere; no landed copy outside
+0071b800	NODUPLICATES	ANY	inline in the class; in line in 0x0071E130 (inline_places.py: FOUND), no reference to the address in Fable.exe; FableWin.pdb has it in tc_hero_appearance.obj directly behind its first user DoMorphUpdate, among the class's functions made on demand; Ego_r.pdb has no copy of it

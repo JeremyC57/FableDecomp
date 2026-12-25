@@ -23,9 +23,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 ## Kits
 | Kit | Builder | State |
 |---|---|---|
-| C_CTCTAB_4 | D1 | inputs checked and read by B2. C agreed (claims written): 0071b800, 004c7820 with 004c8cf0 005d8d50 007e8590, slot 0 homes 004c7000 0079dc90 0071ee30, 007eddf0 join. 0071b800 is drafted as pick-any (C agreed); A put it on the MAY list (head 00fc698a43 or later); the strong form is kept as a second draft. NOT built: waits for C_CTCTAB_5 to land, then rebase 81187dbf5f -> new head, and for the full census |
+| C_CTCTAB_4 | D1 | inputs complete, read by B2, saved in `in/C_CTCTAB_4`: 57 rows, 19 headers, 21 tests, all input checks clean; 004cb780 and 005d9f50 join (slot 0). NOT built: waits for C_CTCTAB_5 to land (then rebase 81187dbf5f -> new head and all checks again) and for the full census |
 | C_CTCTAB_2 | D2 | 23 tables. Cut, names, homes and callers agreed by C, claims at 474ecc3918. Inputs complete (60 rows, 17 headers) in `in/C_CTCTAB_2`, notes and README draft in `notes_C_CTCTAB_2`. C's rulings: unused copy ??0COpinionSet may stay in 00684420 only under all five conditions, never in 006866d0 (own file, or the row leaves); real tests where the body text changes; name the six functions without a row. Build as soon as the census is complete, no wait for C_CTCTAB_5. NOT built |
-| C_CTCPHYS_1 | open, drafts in `drafts_later` | CTCPhysicsBase, CTCPhysicsStandard, CTCPhysicsLight; slot 91: 00880800 008803e0 00880510 00880730 (ED1's edits: agents/A/WIP/ED1/SIG_2); switch in CTCPhysicsBase.h off by default, compared for all its readers; 006b14f0 pick-any (on the MAY list). Claimed |
+| C_CTCPHYS_1 | D1 drafts it in `lanes/CB3/phys`, drafts in `drafts_later` | CTCPhysicsBase, CTCPhysicsStandard, CTCPhysicsLight; slot 91: 00880800 008803e0 00880510 00880730 (ED1's edits: agents/A/WIP/ED1/SIG_2); switch in CTCPhysicsBase.h off by default, compared for all its readers; 006b14f0 pick-any (on the MAY list). Claimed |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits
