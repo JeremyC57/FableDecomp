@@ -14,12 +14,8 @@
 //   retail vectors: DashDistance +0x40, RadiusOfEffect +0x4C, PoseDelaySecs +0x88, ChargeDelay +0x8C.
 // Shape: the CTCAssassinRush::Reset sibling (0x007A9B70): each intelligent pointer cleared through the inline operator=
 //   from a CIntelligentPointer(0) temporary; the start position is the implicit C3DVector copy.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -28,11 +24,17 @@ public:
 };
 #include "engine/C3DVector.h"
 class CBaseObject;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x91 - 0x08];
+    unsigned char m_stateFlags;                 // +0x91 (bit 0: dead)
+    const C3DVector& GetPos() const;       // 0x004C73D0
+    void Kill(bool immediately);                // 0x004C9B80
+};
 #pragma pack(push, 1)
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-class CThing;
 #pragma pack(pop)
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {

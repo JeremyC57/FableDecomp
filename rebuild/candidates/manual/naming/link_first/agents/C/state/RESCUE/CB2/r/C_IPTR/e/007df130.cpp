@@ -19,31 +19,52 @@
 //   (`T* p; if (thing->GetInterface(&p, 9)) p->X = v;` -- the landed 0x007504E0 shape: the component lands in eax, the
 //   HasTC/GetTC spelling colours it ecx and rotates the hero lookup's key lea); the hero is tested null / dead through
 //   one fetch; `Trophy = 0` goes through the inline operator= with a converting temporary, after the result is fetched.
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
 class CThing;
 class CTCBase;
 class CBaseObject;
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long   m_presentBits[9];           // +0x20 interface-present bitset
+    CInterfaceMap   m_interfaces;               // +0x44
+    unsigned char   _pad_0x54[0x3d];
+    unsigned char   m_flags91;                  // +0x91 bit 0: dead
+    unsigned char   m_flags92;                  // +0x92
+    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+    {
+        long type = interfaceType;
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            long type = interfaceType;
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+            return true;
+        }
+        return false;
+    }
+    void SetAsGameStatePersisted(bool persisted);   // 0x004C7880
+};
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThingPlayerCreature.h"
 class CThingPlayerCreature;
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
@@ -85,6 +106,14 @@ public:
 private:                 // 0x0049D9D0
 };
 
+class CTCBase { public:
+    virtual void v00();
+    CThing* ParentThing;                        // +0x04
+    bool    ToBeRemoved;                        // +0x08
+    bool    IsInGlobalUpdateTCs;                // +0x09
+protected:
+    CWorld& GetWorld() const;   // 0x00686A70
+};
 class CTCWallMount : public CTCBase { public:
     long                        BoughtForAmount;   // +0x0c
     CIntelligentPointer<CThing> Trophy;            // +0x10

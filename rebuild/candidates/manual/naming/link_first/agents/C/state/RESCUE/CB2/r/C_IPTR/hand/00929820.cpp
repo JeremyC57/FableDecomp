@@ -21,6 +21,8 @@
 // accessor (the `mov ecx,eax` after the argument pushes).
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -122,13 +124,13 @@ void CAIStateGroup_MinionGuardGreetPlayer::Update()
     CThingPlayerCreature* player = CMainGameComponent::Get()->PeekWorld().PeekMyPlayer()->GetPControlledCreature();
     if (player && !(player->IsDead())) {
         CTCVillageMember* member;
-        GetCreature()->GetInterface(&member, TCI_VILLAGE_MEMBER);
+        GetCreature()->GetTC(TCI_VILLAGE_MEMBER, &member);
         float next = (float)(CWorld::GetFrame() + 120);
         CTCVillage* village = member->GetPVillage();
         village->NextGreetFrame = (long)next;
         unsigned long speech;
         const CTCHeroStats* stats;
-        if (((const CThing*)player)->GetInterface(&stats, TCI_HERO_STATS) && stats->Field114 == 0) {
+        if (((const CThing*)player)->PeekTC(TCI_HERO_STATS, &stats) && stats->Field114 == 0) {
             CCharString text;
             CThingCreatureBase* creature = GetCreature();
             float opinion = PeekWorld().GetPOpinions()->GetOpinionValue(creature, 0);
@@ -141,7 +143,7 @@ void CAIStateGroup_MinionGuardGreetPlayer::Update()
             speech = bank.FindIndexBySymbolCRC(text.GetCRC());
         } else {
             CTCCreatureOpinionOfHero* opinionTC;
-            GetCreature()->GetInterface(&opinionTC, TCI_CREATURE_OPINION_OF_HERO);
+            GetCreature()->GetTC(TCI_CREATURE_OPINION_OF_HERO, &opinionTC);
             speech = opinionTC->GetGreetDialogueGroupIndex((EOpinionAttitudeType)0x12);   // 18 = the enum count value; the source enumerator is not proven
         }
         float when;

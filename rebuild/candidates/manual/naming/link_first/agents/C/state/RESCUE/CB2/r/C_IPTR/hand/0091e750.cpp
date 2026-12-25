@@ -27,25 +27,45 @@
 //   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
 //   creature goes by reference as the PDB declares (R489-3).
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#define FABLE_RETAIL_CCHARSTRING
 #include "engine/EAIAction.h"
+class C3DVector { public:
+    float X, Y, Z;
+    C3DVector() { }
+    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
+    float GetLengthSquared() const { return X * X + (Y * Y + Z * Z); }
+};
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CThingPhysical.h"
-#include "engine/CThingCreatureBase.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x3d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    const C3DVector& GetPos() const;    // 0x004C73D0
+    bool HasTC(long interfaceType) const { return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0; }
+    template<class T> bool GetInterface(T** ppOut, long interfaceType) const
+    {
+        bool present = HasTC(interfaceType);
+        if (present) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+        }
+        return present;
+    }
+};
+class CThingPhysical : public CThing { public:
+    const C3DVector& PeekPos() const;       // 0x006A4D00
+};
+class CThingCreatureBase : public CThingPhysical { public:
+};
 
 class CBaseObject;
 struct CBaseIntelligentPointer {
@@ -85,6 +105,11 @@ template<class E, class F> __declspec(noinline) bool CTCEntityEvents::GetEvent(E
 }
 #pragma auto_inline(on)
 
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    ~CCharString();                                      // 0x0099EAE0
+};
 class CSoundPair { public:
     long FirstSound;
     long LastSound;
@@ -121,17 +146,17 @@ struct CAIStateGroup_MinionMotherConsoleChild : CAIStateGroupBase {
 void CAIStateGroup_MinionMotherConsoleChild::Update()
 {
     CTCEntityEvents* events;
-    if (GetCreature()->GetInterface(&events, TCI_ENTITY_EVENTS)) {
+    if (GetCreature()->GetInterface(&events, 0x42)) {
         NEntityEvents::CEventChildHurtGoToMother* event = 0;
         long result = 4;
         while (events->GetEvent(&event, NEntityEvents::CIsEventOfType(0x18)) && result != 1) {
             CThing* child = ((CThing*)event->PChild.GetPItem());
-            if (child != 0 && !(child->IsDead())) {
+            if (child != 0 && !(child->m_flags91 & 1)) {
                 if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(child), 1, 0.0027777f) == 1) {
                     Terminate();
                     return;
                 }
-                if (!(child->IsDead()) &&
+                if (!(child->m_flags91 & 1) &&
                     (child->GetPos() - GetCreature()->PeekPos()).GetLengthSquared() > 9.0f)
                     break;
             }

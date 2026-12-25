@@ -14,6 +14,7 @@
 // the gossip target cleared through a CIntelligentPointer temporary of null.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -165,10 +166,10 @@ void CAIStateGroup_MinionGossip::OnReplace()
     if (message)
         GetWorld().GetPMessageManager()->RemoveMessage(message);
     CTCGossip* gossip;
-    PBrain->PCreature->GetInterfaceV(&gossip, 0xc1);
+    PBrain->PCreature->GetTC(TCI_GOSSIP, &gossip);
     gossip->PGossipTarget = CIntelligentPointerGossip(0);
     CTCCreatureModeManager* modes;
-    PBrain->PCreature->GetInterfaceV(&modes, 0x31);
+    PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
     modes->RemoveMode(0x1b);
     FrameOfLastGossip = CWorld::GetFrame();
 }

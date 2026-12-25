@@ -19,6 +19,10 @@
 // CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
 // FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
 // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #include "fable_compiler.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -56,9 +60,6 @@ struct CTCTargetSource {                                // the interface-8 compo
 };
 #pragma pack(push, 1)
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #include "engine/CIntelligentPointer.h"
 class CThingCreatureBase;
 #pragma pack(pop)

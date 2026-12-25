@@ -1,0 +1,5 @@
+symbol	address	reason
+??1PKCDefaultFileManager@@UAE@XZ	00c1a230	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind rows 0x012122B6, 0x012122BE, 0x012122C9, 0x012122D4 and 0x012122DF have this line at HEAD; their parent 0x00C1A230 gets its own with this kit.
+??0PKCDefaultFileManager@@QAE@PAX@Z	00c1ac40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind rows 0x0121238E, 0x01212396, 0x012123A1, 0x012123A9, 0x012123B4 and 0x012123BF have this line at HEAD; their parent 0x00C1AC40 gets its own with this kit.
+?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	00c2bcf0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind row 0x012137FF has this line at HEAD; its parent 0x00C2BCF0 gets its own with this kit.
+?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	00c2bd40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind row 0x01213811 has this line at HEAD; its parent 0x00C2BD40 gets its own with this kit.

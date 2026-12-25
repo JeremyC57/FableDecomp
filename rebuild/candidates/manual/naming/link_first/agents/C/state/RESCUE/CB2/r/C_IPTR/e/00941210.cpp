@@ -18,6 +18,9 @@
 // Layout: Ego_r.pdb CAIStateGroup_KidWatchHopscotch (PHopscotchBoard +0x14, HopscotchCentre +0x1c, HopscotchRadius +0x28,
 // CreationFrame +0x2c, FramesPerMin +0x34, Fatigued +0x38, ActivationCount +0x3c, ActivationFrequency +0x40);
 // CThingPhysicsMeshInfo from Ego_r.pdb (ToCentre +0x08, BoundingCircleRadius +0x18). The engine header flattens the base.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 class C3DVector { public:
     float X, Y, Z;
     C3DVector() { }
@@ -39,8 +42,6 @@ class CThingCreatureBase : public CThingPhysical { public:
 class CThingObject : public CThing { public: };
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #include "engine/CIntelligentPointer.h"
 class CThing;
 

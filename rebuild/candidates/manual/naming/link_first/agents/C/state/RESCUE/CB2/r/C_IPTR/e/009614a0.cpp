@@ -11,21 +11,12 @@
 // CPlayer::GetHeroThing @ 0x00487DC0, CAIStateGroup_BanditKingLunge::CanLungeAtPlayer(CThing*) @ 0x009613A0,
 // CThing::GetPos @ 0x004C73D0, CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10.
 // Shape: `dist2 < R` gives `fcomp ; test ah,5 ; jp`; PTargetThing = CIntelligentPointer<..>(hero) (vtable 0x01231C4C).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThingPlayerCreature.h"
 #include "engine/C3DVector.h"
 
 #include "engine/CThing.h"
+class CThingPlayerCreature : public CThing { };
 
 class CPlayer
 { public:
@@ -38,10 +29,8 @@ class CPlayer
 #include "engine/CPlayerManager.h"
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-class CThingPlayerCreature;
 
 class CAIBrain
 { public:
@@ -77,7 +66,7 @@ bool CAIStateGroup_BanditKingLunge::IsRunnable()
     if (CanLungeAtPlayer(hero)
         && GetDistanceSquaredXY(hero->GetPos(), PBrain->Creature->GetPos()) < 16.0f)
     {
-        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingPlayerCreature>(hero).GetPItem())));
+        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)(hero).GetPItem()))));
         return true;
     }
     return false;

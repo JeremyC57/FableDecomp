@@ -1,0 +1,7 @@
+symbol	row	use	verdict
+??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	008cdd40	references	ORPHAN
+??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z	00718650	defines	ORPHAN
+??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	00910c30	defines	ORPHAN
+??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	006a0ef0	defines	ORPHAN
+??_GCCreatureAction_UseLamp@@UAEPAXI@Z	008435b0	defines	ORPHAN
+??_GCCreatureAction_UseWallMount@@UAEPAXI@Z	00843610	defines	ORPHAN

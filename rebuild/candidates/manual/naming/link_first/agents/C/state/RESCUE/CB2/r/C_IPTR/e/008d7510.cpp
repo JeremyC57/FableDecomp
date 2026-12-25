@@ -11,6 +11,8 @@
 // Layout: Ego_r.pdb CModeDragonGetHit: Filter +0x68, PTarget +0x74, Timer +0x7c.
 // Shape: `PTarget = CIntelligentPointer<CThing>(hero)`: the 8-byte temporary (base ctor, vtable 0x01238C6C, SetPItem)
 // is copied through an inline operator= (`SetPItem(other.GetPItem())`) and destroyed by the base's out-of-line dtor.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -47,8 +49,6 @@ private: public:
 };
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 class CThing;
 

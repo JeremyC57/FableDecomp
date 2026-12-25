@@ -1,3 +1,6 @@
+00c19f00	=flags	-	/O2 /Oy /W3 /EHsc
+00c19f10	=flags	-	/O2 /Oy /W3 /EHsc
+00c34780	=flags	-	/O2 /Oy /W3 /EHsc
 00c19f20	=flags	-	/O2 /Oy /W3 /EHsc
 00c19f40	=flags	-	/O2 /Oy /W3 /EHsc
 00c1b6b0	=flags	-	/O2 /Oy /W3 /EHsc
@@ -14,14 +17,9 @@
 00c36770	=flags	-	/O2 /Oy /W3 /EHsc
 00c37ec0	=flags	-	/O2 /Oy /W3 /EHsc
 00c37ed0	=flags	-	/O2 /Oy /W3 /EHsc
+00c3c5c0	=flags	-	/O2 /Oy /W3 /EHsc
 00c3c810	=flags	-	/O2 /Oy /W3 /EHsc
 00a3e290	LHA::CAllocator	`scalar deleting destructor'	class LHA::CAllocator with its three virtual functions in the type records of Ego_r.pdb and FableWin.pdb, RTTI .?AVCAllocator@LHA@@; the inline empty destructor puts the class table back, then operator delete when bit 0 is set; the compiled name of the row is ??_GCAllocator@LHA@@UAEPAXI@Z
-00a3f960	CBBBSoundAllocator	Malloc	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 1 of the class table 0x0129D294: the C library's malloc; the compiled name of the row is ?Malloc@CBBBSoundAllocator@@UAEPAXI@Z
-00a3f970	CBBBSoundAllocator	Free	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 2 of the class table 0x0129D294: the C library's free; the compiled name of the row is ?Free@CBBBSoundAllocator@@UAEXPAX@Z
-00a3f990	CBBBSoundPhysicalAllocator	Malloc	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 1 of the class table 0x0129D2A4: the C library's malloc; the compiled name of the row is ?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z
-00a3f9a0	CBBBSoundPhysicalAllocator	Free	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 2 of the class table 0x0129D2A4: the C library's free; the compiled name of the row is ?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z
-00a3f9c0	CBBBSoundAllocator	`scalar deleting destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; the base's empty destructor puts the table 0x0129D264 back, then operator delete when bit 0 is set; the compiled name of the row is ??_GCBBBSoundAllocator@@UAEPAXI@Z
-00a3f9e0	CBBBSoundPhysicalAllocator	`scalar deleting destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; the base's empty destructor puts the table 0x0129D264 back, then operator delete when bit 0 is set; the compiled name of the row is ??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z
 00c16620	CDefaultAllocator	~CDefaultAllocator	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; compiler-generated: puts the base's class table 0x0129D264 back; the compiled name of the row is ??1CDefaultAllocator@@UAE@XZ
 00c166f0	CDefaultAllocator	CDefaultAllocator	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; stores the class table; the compiled name of the row is ??0CDefaultAllocator@@QAE@XZ
 00c16700	CDefaultAllocator	Malloc	Malloc is a virtual function of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class name is descriptive (libpk, no PDB or RTTI); slot 1: the C library's malloc; the compiled name of the row is ?Malloc@CDefaultAllocator@@UAEPAXI@Z

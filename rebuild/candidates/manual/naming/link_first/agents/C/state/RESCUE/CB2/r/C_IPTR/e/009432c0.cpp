@@ -17,20 +17,13 @@
 // `long side = r & 1; bool b = side == 1;` (cmp/sete); MoveAndFace is written in each arm (the common arg-push prefix is
 // hoisted by VC7.1) and GFRandom is called inside each talk arm (hoisted too); the look speed is 0.0027777f (0x3B360A13).
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).
-#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#define FABLE_RETAIL_CCHARSTRING
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CThingCreatureBase.h"
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 enum EAIActionRepeat;                         // MS forward enum
 #include "fable_compiler.h"
 class CTCBase;
@@ -39,16 +32,47 @@ class CRightHandedSet { public:
     C3DVector Forward;
     C3DVector Up;
 };
+class CCharString { public:
+    void* m_pData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    ~CCharString();                             // 0x0099EAE0
+};
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 struct CTCGraphicAppearance {
     bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* pos, CRightHandedSet* set, float scale);   // 0x004C08C0
 };
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x10];
+    CTCGraphicAppearance* PGraphicAppearance;   // +0x64
+    const C3DVector& GetPos() const;       // 0x004C73D0
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        bool found = (m_presentBits[interfaceType >> 5] & (1u << (interfaceType & 31))) != 0;
+        if (found) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+        }
+        return found;
+    }
+};
 bool __fastcall GetDummyObjectRecursive(const CThing* thing, const CCharString& name, long index, unsigned long flags, C3DVector& pos, CRightHandedSet& set);   // 0x00942B30
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingBuilding.h"
 class CThingBuilding;
+class CThingCreatureBase : public CThing { public:
+    unsigned char _pad91[0x170 - 0x68];
+    CBaseIntelligentPointer Workplace;          // +0x170
+};
 class CTCVillage { public:
     unsigned char _pad[0xbc];
     bool LessonOn;                              // +0xBC

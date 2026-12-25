@@ -128,5 +128,5 @@ void CTCHeroReceiveItems::PrepareToShowItems(const C3DVector& position)
     ReceivingItems = true;
     OldItemRHSet.Set(g_ItemUp, C3DVector(0.0f, 0.0f, -1.0f));
     CurrentItemRHSet = OldItemRHSet;
-    PCurrentItem = CIntelligentPointer<CThingObject>(0);
+    PCurrentItem = CIntelligentPointer<CThingObject>((CThingObject*)0);
 }

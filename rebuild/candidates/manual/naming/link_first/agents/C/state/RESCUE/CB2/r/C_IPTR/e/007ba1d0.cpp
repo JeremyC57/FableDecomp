@@ -11,15 +11,17 @@
 // Shape: GetJug is inlined here (`__forceinline`, early-out `return CIntelligentPointer(0)` then `first[index]` through a
 //   named begin pointer: VC7.1 then spills `this` and reuses edi for the vector start like retail); `slot++` gives the
 //   load/inc/store of the reference.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGOBJECT
-#include "stlport/fable_containers.h"
-#include "engine/CThingObject.h"
 class CTCBase;
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCHARSTRING
@@ -27,13 +29,13 @@ class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#include "stlport/fable_containers.h"
+#include "engine/CThingObject.h"
 class C3DVector;
 class CRightHandedSet;
 
 CCharString __fastcall GFIntToCharString(long value);   // 0x0099F830
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "engine/CIntelligentPointer.h"
 class CThingObject;
 struct CJugVector {                                 // retail STLport vector<CIntelligentPointer<CThingObject> > (12 bytes)
@@ -59,7 +61,7 @@ class CTCTavernBar { public:
     FABLE_FORCEINLINE CIntelligentPointer<CThingObject> GetJug(long index) const
     {
         if ((unsigned long)index >= Jugs.size())
-            return CIntelligentPointer<CThingObject>(0);
+            return CIntelligentPointer<CThingObject>((CThingObject*)0);
         CIntelligentPointer<CThingObject>* first = Jugs.first;
         return first[index];
     }
@@ -74,7 +76,7 @@ bool CTCTavernBar::GetEmptyJugSlot(CThing& user, C3DVector& pos, CRightHandedSet
     for (slot = 0; (unsigned long)slot < Jugs.size(); slot++) {
         CIntelligentPointer<CThingObject> jug = GetJug(slot);
         if (jug.GetPItem()) {
-            CThingObject* item = jug.GetPItem();
+            CThingObject* item = jug.Get();
             if (!item->HasTC(TCI_TAVERN_JUG))
                 continue;
             CTCJug* tc = ((CTCJug*)&item->GetTC(TCI_TAVERN_JUG));

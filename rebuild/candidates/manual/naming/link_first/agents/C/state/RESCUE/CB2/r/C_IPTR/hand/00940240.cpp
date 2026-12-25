@@ -14,20 +14,50 @@
 // No engine-header member names beyond the padding; local model.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CTCBase;
 struct CTCVillager;
 class CTCVillage;
 class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+    CInterfaceMap m_interfaces;                 // +0x44
+    bool HasTC(long interfaceType) const
+    {
+        return (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) != 0;
+    }
+    FABLE_FORCEINLINE CInterfaceMap::value_type* FindEntry(long interfaceType)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        CInterfaceMap::value_type* sel;
+        if (it == map->end()) sel = map->end();
+        else if (it->first <= interfaceType) sel = it;
+        else sel = map->end();
+        return sel;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound(type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+            return true;
+        }
+        return false;
+    }
+};
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -72,7 +102,7 @@ struct CAIStateGroup_VillageTaskPickCrops : CAIStateGroupBase {
 void CAIStateGroup_VillageTaskPickCrops::Cleanup()
 {
     if (((CThing*)PTaskThing.GetPItem()) != 0) {
-        bool hasVillager = PBrain->PCreature->HasTC(TCI_VILLAGE_MEMBER);
+        bool hasVillager = PBrain->PCreature->HasTC(0x23);
         if (hasVillager) {
             CTCVillage* village = ((CTCVillageMember*)((CTCVillager*)PBrain->PCreature->FindEntry(0x23)->second))->GetPVillage();
             CThing* creature = PBrain->PCreature;

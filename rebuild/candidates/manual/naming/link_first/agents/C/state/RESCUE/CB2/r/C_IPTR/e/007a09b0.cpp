@@ -18,16 +18,8 @@
 //   +0x98, m_bPlayedSound +0xd8, m_OnhitEveryFrame +0xdc, m_CombatMultiplierTimer +0xe0.
 // Naming wave 17: the CWillButtonHelperTimer ctor is c672's (EHeroAbility, CThing&) one (??0CWillButtonHelperTimer@@QAE@W4EHeroAbility@@AAVCThing@@@Z);
 //   the ability is a cast of the landed value (no enumerator ordinal source) -- name-only.
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "engine/EHeroAbility.h"   // NF34: ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z (Ego_r + FableWin)
@@ -69,8 +61,49 @@ public:
 extern long g_LightningBeamLargeEffect;                 // 0x013BAE14
 extern long g_LightningBeamEffect;                      // 0x013BAE10
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x10 - 0x08];
+    unsigned char ThingType;                            // +0x10 (descriptive)
+    unsigned char _pad11[0x20 - 0x11];
+    unsigned long m_presentBits[9];                     // +0x20
+    CInterfaceMap m_interfaces;                         // +0x44
+    unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+    template<class T> FABLE_FORCEINLINE T* GetTC(long wanted)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(wanted);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        if (it == map->end() || wanted < it->first)
+            it = map->end();
+        return (T*)it->second;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound(type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+            return true;
+        }
+        return false;
+    }
+    template<class T> FABLE_FORCEINLINE T* GetTCConst(long wanted) const
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(wanted);
+        const CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap::value_type* it = map->LowerBound(type);
+        return (T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
+    }
+};
 struct CTCAbilityUser {                                 // interface 0xA7 (descriptive)
     unsigned char _pad00[0x0c];
     bool Active;                                        // +0x0c
@@ -91,11 +124,7 @@ class CTCHeroStats { public:                                   // interface 4
 };
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThingCreatureBase.h"
-class CThing;
 class CThingCreatureBase;
 
 
@@ -193,7 +222,7 @@ CTCWillLightning::CTCWillLightning(CThing& parent)
         effects->GetEffectFromString("LIGHTNING_HAND_EFFECT", PrimaryHandEffect);
         effects->GetEffectFromString("LIGHTNING_HAND_EFFECT_NO_LIGHT", SecondaryHandEffect);
     }
-    m_cbpPlayer = CIntelligentPointer<CThingCreatureBase>(ParentThing);
+    m_cbpPlayer = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)ParentThing);
     long level = 0;
     CThing* caster = ((CThing*)m_cbpPlayer.GetPItem());
     if (caster->HasTC(0x6f))

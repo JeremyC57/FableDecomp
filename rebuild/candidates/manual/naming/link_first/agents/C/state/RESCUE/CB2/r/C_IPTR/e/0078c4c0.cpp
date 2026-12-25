@@ -16,12 +16,11 @@
 // ebp thanks to the GetSubDef stand-in (`dec [ebp+4] ; jne`); found and effect lookups are nested ifs; the effect name is a temporary in the dead out
 // slot; StartUpEffect is assigned from an intelligent-pointer temporary; the emitter is the out-parameter GetInterface.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
 // NF49 (round 7): the def classes come from the shared headers (were local CDefHolder / CBerserkEffectsDef / CCharString / CDefPointeeBase / CDefPointer / CDefClassBase models with same-TU stand-in bodies over made-up FindSubDef / FindEffect callees): the call at
 // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
 // (Ego_r.pdb / FableWin.pdb), its body visible and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10
@@ -44,6 +43,8 @@ class CBaseObject;
 #include "engine/C3DVector.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
 // NF49 (round 7): CreateParticleEffect 0x0072AB70 is the public static __fastcall
 // ?CreateParticleEffect@CTCSpecialAbilities@@SIPAVCThing@@JABVC3DVector@@@Z (Ego_r.pdb / FableWin.pdb), declared by
 // engine/CTCSpecialAbilities.h; was a free stand-in.
@@ -84,7 +85,7 @@ void CTCBerserk::CreateStartingEffect()
             StartUpEffect = CIntelligentPointer<CThing>(CTCSpecialAbilities::CreateParticleEffect(effect, ParentThing->GetPos()));
             if (IS_THING_ALIVE(StartUpEffect)) {
                 CTCDParticleEmitter* emitter;
-                ((CThing*)StartUpEffect.GetPItem())->GetInterface(&emitter, 0x4b);
+                ((CThing*)StartUpEffect.GetPItem())->GetInterface(&emitter, TCI_PARTICLE_EMITTER);
                 emitter->AttachToThing(*ParentThing, 0x28, "", 0, 0.0f);
             }
         }

@@ -1,6 +1,6 @@
 # C_PKTABLES_1: classes of the audio library write whole class tables (part 1)
 
-Account C link-first kit, 140 rows. 114 are edited. The other 26 have no text of their own: they are unwind rows and thin rows that include an edited file, and they come along because their objects change. Most edited texts start from reader R1's drafts and were measured again on the present head.
+Account C link-first kit, 143 rows. 117 are edited. The other 26 have no text of their own: they are unwind rows and thin rows that include an edited file, and they come along because their objects change. Most edited texts start from reader R1's drafts and were measured again on the present head.
 
 The tables belong to the game's audio library (libpk) and to the GameCODA library under it. At HEAD each row wrote such a table with one slot, or with stand-in functions in it, from a class of its own. Now eight new and five changed shared headers hold the classes with all their virtual functions, and no table of these classes in any row of the kit differs from Fable.exe in a slot or in length.
 
@@ -8,15 +8,21 @@ Rows that come along: 0x00C4D790, 0x00C4D7D0, 0x00C4D8C0, 0x012121B4, 0x012121BC
 
 ## The class tables
 
-| CAllocator | 0x0129D264 | 4 | 1 | 0 | 3 | 0 |
+| Class | Table | Rows of the kit that write it | Slots at HEAD | of them wrong | Slots now | of them wrong |
+|---|---|---|---|---|---|---|
+| CAllocator | 0x0129D264 | 6 | 1 | 0 | 3 | 0 |
+| CBBBSoundAllocator | 0x0129D294 | 1 | - | - | 3 | 0 |
+| CBBBSoundPhysicalAllocator | 0x0129D2A4 | 1 | - | - | 3 | 0 |
 | CVtable_012b1aa8 | 0x012B1AA8 | 1 | 1 | 1 | 2 | 0 |
 | CVtable_012b1c90 | 0x012B1C90 | 1 | 1 | 1 | 2 | 0 |
 | CDefaultAllocator | 0x012B2AB8 | 2 | 1 | 1 | 3 | 0 |
 | CNumericEventTriggerVisitor | 0x012B2F90 | 3 | 1 | 1 | 2 | 0 |
 | CTextEventTriggerVisitor | 0x012B2F88 | 3 | 1 | 1 | 2 | 0 |
 | CItemVisitor | 0x012B260C | 5 | 1 | 1 | 2 | 0 |
+| PKCDefaultFileManager | 0x012B30E4 | 3 | 1 | 1 | 2 | 0 |
+| PKCFileManager | 0x012B2FB8 | 6 | 1 | 1 | 2 | 0 |
+| CMapNodeAllocator | 0x012B30EC | 1 | 2 | 0 | 2 | 0 |
 | CForwardingFileManager | 0x012B3224 | 2 | 1 | 1 | 2 | 0 |
-| PKCFileManager | 0x012B2FB8 | 3 | - | - | 2 | 0 |
 | CVtable_012b3804 | 0x012B3804 | 1 | 1 | 1 | 2 | 0 |
 | CVtable_012b380c | 0x012B380C | 1 | 1 | 1 | 2 | 0 |
 | PKCWorkerThread | 0x012B4010 | 2 | 1 | 1 | 2 | 0 |
@@ -34,8 +40,7 @@ Rows that come along: 0x00C4D790, 0x00C4D7D0, 0x00C4D8C0, 0x012121B4, 0x012121BC
 | CAudioFile | 0x012B4F38 | 7 | 1 | 1 | 5 | 0 |
 | CForwardingAudioFile | 0x012B4F60 | 2 | 1 | 1 | 5 | 0 |
 | CSalBufferBase | 0x012B4F74 | 3 | 1 to 2 | 1 | 4 | 0 |
-ONLYOLD 012c2648 {'00c331a0': [1, [('0', '00cd4330', '0 BAD 00cd4330 ?v00@CScriptDefinitionManagerBase@@UAEXXZ want ??_GCScriptDefinitionManager@@UAEPAXI@Z')]]}
-| CSalBuffer | 0x012B4F84 | 1 | - | - | 4 | 0 |
+| CSalBuffer | 0x012B4F84 | 3 | 1 | 1 | 4 | 0 |
 | StreamReader | 0x012B4F9C | 4 | 1 to 4 | 1 to 2 | 4 | 0 |
 | CPKRiffReader | 0x012B4FAC | 2 | 1 | 1 | 4 | 0 |
 | CEmitterAddCellVisitor | 0x012B50E4 | 4 | 1 | 1 | 2 | 0 |
@@ -43,17 +48,27 @@ ONLYOLD 012c2648 {'00c331a0': [1, [('0', '00cd4330', '0 BAD 00cd4330 ?v00@CScrip
 | CAmbientEmitterUpdateVisitor | 0x012B50D4 | 3 | 1 | 1 | 2 | 0 |
 | CAmbientSourceUpdateVisitor | 0x012B5284 | 3 | 1 | 1 | 2 | 0 |
 | CVtable_012b527c | 0x012B527C | 4 | 1 | 1 | 2 | 0 |
-| CCodaRefCounter | 0x012B5860 | 2 | 1 | 1 | 2 | 0 |
+| CCodaRefCounter | 0x012B5860 | 3 | 1 | 1 | 2 | 0 |
+| CVtable_012b7bac | 0x012B7BAC | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b7e40 | 0x012B7E40 | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b7e48 | 0x012B7E48 | 1 | 1 | 1 | 2 | 0 |
 
 A table with stand-in slots at HEAD had the length of the row's own class, mostly one slot. The deleting destructor's slot holds a `??_E` name in our objects and the deleting destructor in Fable.exe: VC7.1 writes the table that way and the linker takes the `??_G` function for it. 0x012B1AB0, the root of the typed lists, is not in this kit.
 
 0x00C331A0 wrote a table under the name `CScriptDefinitionManager`, which belongs to another class (0x012C2648). It is the destructor of CSalBuffer and writes 0x012B4F84.
 
-**Rows outside the kit that hold one of these tables:** @@OUTTAB@@
+**Rows outside the kit that hold one of these tables:**
+
+- Right already: 0x00C10400 (0x012B260C), 0x00C2A2D0 (0x012B4148), 0x00C31F00 (0x012B4E00), 0x00CD3EC0 (0x012C2648).
+- Still short, one slot of a made-up class `T`: 0x00C45070 (0x012B4150, two slots in Fable.exe), 0x00C2BEE0 (0x012B44A8, two), 0x00C2CD40 (0x012B465C, two). They belong to the kit of the 71 rows with that class name.
+- Still short: 0x00CD3F00 and 0x00CD4330 (0x012C2648, three slots). This kit only takes the name off a wrong row; the table itself is no part of it.
+- 0x00A3EF00 builds the two allocators of the game (0x0129D294, 0x0129D2A4). Its own classes have three slots with stand-in names; C_SOUNDMGR_1 gives it a shared header, together with the six functions of the two classes (0x00A3F960 to 0x00A3F9E0).
+
+LHA::CAllocator's table 0x0129D264 is stored at six places in Fable.exe: 0x00A3E29A (row 0x00A3E290), 0x00A3F9C8 and 0x00A3F9E8 (rows 0x00A3F9C0, 0x00A3F9E0), 0x00C16622 (row 0x00C16620), all of this kit and whole now, and 0x00A3E282 and 0x00A3E314 in the destructor 0x00A3E280 and the constructor 0x00A3E310, which have no landed row.
 
 ## Names
 
-86 functions get a new name. libpk has no PDB record and no RTTI, so most of these names are descriptive (rebuild/oracles/descriptive_names.tsv has a line for each). The GameCODA names stand in the vendor's library; only symbol names were read there.
+87 functions get a new name. libpk has no PDB record and no RTTI, so most of these names are descriptive (rebuild/oracles/descriptive_names.tsv has a line for each). The GameCODA names stand in the vendor's library; only symbol names were read there.
 
 | Class | New name | Name kept | Source of the names |
 |---|---|---|---|
@@ -98,7 +113,7 @@ A table with stand-in slots at HEAD had the length of the row's own class, mostl
 | CVtable_012b7e48 | - | 0x00C47590 | descriptive (libpk has no PDB and no RTTI) |
 | IDataStream | 0x00C31E80 0x00C31E90 | - | descriptive (libpk has no PDB and no RTTI) |
 | LHA::CAllocator | 0x00A3E290 | - | RTTI .?AVCAllocator@LHA@@; type records of Ego_r.pdb and FableWin.pdb |
-| PKCDefaultFileManager | 0x00C19F90 0x00C1ABB0 | - | descriptive (libpk has no PDB and no RTTI) |
+| PKCDefaultFileManager | 0x00C19F90 0x00C1ABB0 0x00C1B6B0 | 0x00C1A230 0x00C1AC40 | descriptive (libpk has no PDB and no RTTI) |
 | PKCEventTriggers | 0x00C19D90 | - | descriptive; the overridden function GetEventTriggers and its types are those of LHA::CEventTriggers (PDB type records) |
 | PKCStreamWorkerThread | 0x00C26EE0 | - | descriptive (libpk has no PDB and no RTTI) |
 | PKCThread | 0x00C2A230 0x00C2A270 | - | descriptive (libpk has no PDB and no RTTI) |
@@ -122,14 +137,14 @@ Changed, each by a switch that is off by default:
 - engine/CSalBuffer.h: `FABLE_RETAIL_CSALBUFFER_METHODS`, the constructors, destructors and virtual functions of CCodaRefCounter, CSalBufferBase and CSalBuffer in slot order.
 - engine/CSalOpenALBuffer.h: `FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR` leaves out the declared destructor. Fable.exe destroys the member with no call and no unwind state.
 - libpk/CAudioFile.h: `FABLE_RETAIL_CAUDIOFILE_INLINE_DTOR`, the destructor inline.
-- libpk/PKCDefaultFileManager.h: `FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS`, the class with its base PKCFileManager. Four declarations without a switch are added; they change no landed object (step 4b).
+- libpk/PKCDefaultFileManager.h: `FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS`, the class with its base PKCFileManager. `FABLE_RETAIL_PKCDEFAULTFILEMANAGER_FILE_METHODS` declares four more of its functions.
 - libpk/PKCThread.h: `FABLE_RETAIL_PKCTHREAD_CONSTRUCTORS`, the members and constructors of the thread object and of its two worker threads.
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-16 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before). In Fable.exe each of the eight deleting destructors below is 30 bytes long and calls the implicit destructor. VC7.1 gives these 30 bytes for the same class only with /EHsc; without the flag it expands the destructor into the function, and the result has 31 bytes.
+21 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before). In Fable.exe each of the nine deleting destructors below is 30 bytes long and calls the destructor. Where the body of the destructor is visible, VC7.1 gives these 30 bytes only with /EHsc; without the flag it expands the destructor into the function, and the result has 31 bytes.
 
 | Deleting destructor | calls | at |
 |---|---|---|
@@ -140,28 +155,35 @@ The new headers stood in a local commit for the build only (`add` lines in FILES
 | 0x00C366E0 | 0x00C366D0 | 0x00C366E3 |
 | 0x00C36770 | 0x00C36760 | 0x00C36773 |
 | 0x00C37ED0 | 0x00C37EC0 | 0x00C37ED3 |
+| 0x00C3C600 | 0x00C3C5C0 | 0x00C3C603 |
 | 0x00C3C810 | 0x00C331A0 | 0x00C3C813 |
 
-- The destructors 0x00C2BF30, 0x00C2BF60, 0x00C366D0, 0x00C36760 and 0x00C37EC0 get the flag because the compiler writes no copy of them without it.
-- The constructors 0x00C2BC60, 0x00C2BC80 and 0x00C362D0 get it for the copies that their objects hold with the class table. The object of 0x00C2BC60 holds a copy of 0x00C2BF40, that of 0x00C2BC80 a copy of 0x00C2BF70, that of 0x00C362D0 a copy of 0x00C36770. With /EHsc each copy equals Fable.exe; without it each has 31 bytes and differs. The landed callers of the three constructors, 0x00C2BCF0, 0x00C2BD40 and 0x00C363E0, have the flag already, and an unwind state for the visitor in Fable.exe.
+- The destructors 0x00C19F00, 0x00C19F10, 0x00C2BF30, 0x00C2BF60, 0x00C34780, 0x00C366D0, 0x00C36760 and 0x00C37EC0 are thin rows of files that have the flag at HEAD. Each is called by its deleting destructor (0x00C34780 by 0x00C34790 at 0x00C34793, the others as in the table).
+- The constructors 0x00C2BC60, 0x00C2BC80 and 0x00C362D0 are thin rows of their callers 0x00C2BCF0, 0x00C2BD40 and 0x00C363E0, whose files have the flag at HEAD and an unwind state for the visitor in Fable.exe. The files hold the constructor bodies already.
+- 0x00C3C5C0 is the destructor that 0x00C3C600 calls. Its object holds a copy of 0x00C3C600, which equals Fable.exe only with the flag. Fable.exe calls it at 0x00C3315A as well (in 0x00C33120), and its unwind code jumps to it at 0x012142D3.
 
-The own function of each of the 16 rows is byte-equal to Fable.exe with the flag. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+- 0x00C1B6B0 is a thin row of the destructor 0x00C1A230, whose file has the flag already. Its 30 bytes are equal with it.
+
+The own function of each of the 21 rows is byte-equal to Fable.exe with the flag. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Thin rows
 
 These rows include the file that emits their function together with the class table, and have no code of their own:
 
 - 0x00C16730 of 0x00C166F0
-- 0x00C19F20, 0x00C19F40 of 0x00C19D90
+- 0x00C19F00, 0x00C19F10, 0x00C19F20, 0x00C19F40 of 0x00C19D90
+- 0x00C1B6B0 of 0x00C1A230
 - 0x00C1B970 of 0x00C1B950
 - 0x00C26A80 of 0x00C26C10
 - 0x00C26EE0 of 0x00C27070
-- 0x00C2BF30, 0x00C2BF40 of 0x00C2BC60
-- 0x00C2BF60, 0x00C2BF70 of 0x00C2BC80
+- 0x00C2BC60, 0x00C2BF30, 0x00C2BF40 of 0x00C2BCF0
+- 0x00C2BC80, 0x00C2BF60, 0x00C2BF70 of 0x00C2BD40
+- 0x00C31E80 of 0x00C31E90
 - 0x00C33020 of 0x00C32FC0
 - 0x00C330C0 of 0x00C330A0
-- 0x00C36760, 0x00C36770 of 0x00C362D0
+- 0x00C34780 of 0x00C347B0
 - 0x00C366D0, 0x00C366E0 of 0x00C36340
+- 0x00C362D0, 0x00C36760, 0x00C36770 of 0x00C363E0
 - 0x00C37EC0, 0x00C37ED0 of 0x00C37BF0
 - 0x00C33170 of 0x00C3C3B0
 - 0x00C3C600 of 0x00C3C590
@@ -173,7 +195,8 @@ These rows include the file that emits their function together with the class ta
 - **Tables.** vtgate2.py and vtown.py read the tables of each object against Fable.exe, slot by slot. slot0.py read the name of slot 0's home for every table: @@SLOT0@@
 - **Copies that the rows use.** @@COPIES@@
 - **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELX@@
+- **Selection change (step 7d).** The deleting destructors (`??_G`) go from strong to pick-any by the language rule: @@SELG@@. No other home changes. The nine destructors 0x00C19F00, 0x00C19F10, 0x00C2BF30, 0x00C2BF60, 0x00C31E80, 0x00C34780, 0x00C366D0, 0x00C36760 and 0x00C37EC0 stay strong: each is defined once, in the file of the function that uses it (see Thin rows), and VC7.1 expands it there as Fable.exe does.
+
 - **Tests.** @@TESTS@@
 - **Rows that include the headers or a changed source (--headers).** @@INCL@@
 - **Local models.** @@LOCALS@@
@@ -192,5 +215,5 @@ These rows include the file that emits their function together with the class ta
 
 ## Landing
 
-- Queue subject: land: classes of the audio library write whole class tables, 140 rows
-- Body: 140 rows, 114 of them edited. The visitor, file, allocator, thread, stream and sound buffer classes of the audio library have all slots of their class tables, from eight new and five changed shared headers. The buffer classes get their GameCODA names; the others get descriptive names, since the library has no PDB. 16 rows get the /EHsc flag that their deleting destructors show in Fable.exe.
+- Queue subject: land: classes of the audio library write whole class tables, 143 rows
+- Body: 143 rows, 117 of them edited. The visitor, file, allocator, thread, stream and sound buffer classes of the audio library have all slots of their class tables, from eight new and five changed shared headers. The buffer classes get their GameCODA names; the others get descriptive names, since the library has no PDB. 21 rows get the /EHsc flag that their deleting destructors show in Fable.exe.

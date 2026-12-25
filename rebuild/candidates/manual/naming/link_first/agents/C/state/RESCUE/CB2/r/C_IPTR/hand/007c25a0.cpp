@@ -10,11 +10,6 @@
 //   CBaseClass ctor 0x0099A2D0, push_back 0x0076B120, SetEmitterUpdateParameters 0x006E11A0, ~CParticleUpdateParameters 0x006E2500.
 // Layout: as the landed UpdateEffects 0x007C2480 (same TU); PShotDef +0x38 (CThingShotDef AttachedContinuousEffect +0x48,
 //   UseEndTimeLineOnContinousEffect +0x50, PDB minus 4); CThing appearance +0x64; SHOT_CREATION_DUMMY (was g_CCharString_013bacb4) = "SHOT_CREATION_DUMMY".
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CARRAY_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_CTOR_FORCEINLINE
@@ -32,6 +27,14 @@ extern const float g_epsilon_0129ba3c;                  // 0x0129BA3C (1e-4f)
 //   as the old same-TU stand-in body did). They were the local SVectorParam / CVectorParamVector / CVectorParamMap / CParticleUpdateParameters
 //   stand-ins.
 #include "engine/NParticleEngine_CParticleUpdateParameters.h"
+class CCharString { public:
+    void* m_data;
+    CCharString();                                      // 0x0099E4B0
+    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+    ~CCharString();                                     // 0x0099EAE0
+    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+    const CCharString& operator=(const char* text);           // 0x0099EFE0
+};
 extern const CCharString SHOT_CREATION_DUMMY;              // 0x013BACB4 "SHOT_CREATION_DUMMY"
 class CTCDParticleEmitter {
 public:
@@ -127,9 +130,21 @@ class CThingShotDef { public:
     long          AttachedContinuousSound;              // +0x4c
     bool          UseEndTimeLineOnContinousEffect;      // +0x50
 };
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    const C3DVector& GetPos() const;               // 0x004C73D0
+    unsigned char _pad00[0x20 - 0x08];
+    unsigned long   m_presentBits[9];                   // +0x20
+    unsigned char   _pad44[0x5c - 0x44];
+    void*           PTCDriver;                          // +0x5c
+    struct CTCPhysics* PhysicsTC;                       // +0x60
+    NGraphicAppearance::CTCGraphicAppearance* Appearance;   // +0x64
+    unsigned char   _pad68[0x91 - 0x68];
+    unsigned char   m_flags91;                          // +0x91 bit 0: dead
+    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+};
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
@@ -139,7 +154,7 @@ struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPoi
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->IsDead()))
+        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
             return true;
     }
     return false;
@@ -162,14 +177,14 @@ void CTCShotDefinitionBase::InitAttachedEffects()
     if (!effectType)
         return;
     CThing* effect = CTCDParticleEmitter::Create(effectType, *(&ParentThing->GetPos()), false);
-    if (!effect || (effect->IsDead()))
+    if (!effect || (effect->m_flags91 & 1))
         return;
     {
         CIntelligentPointerThing effectPointer(effect);
         PEffect.SetPItem((CBaseObject*)(((CThing*)effectPointer.GetPItem())));
     }
     CTCDParticleEmitter* emitter;
-    if (effect->HasTC(TCI_PARTICLE_EMITTER))
+    if (effect->HasTC(0x4b))
         emitter = (CTCDParticleEmitter*)effect->PTCDriver;
     CCharString helperName;
     NGraphicAppearance::CTCGraphicAppearance* appearance = ParentThing->Appearance;

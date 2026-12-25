@@ -22,17 +22,36 @@
 //          destructor and the IP base ctor (and the frame grows by 4), retail reloads it after.
 // Name fix (agentNF6 2026-11-10): NCreatureAI::IsAwareOfThing 0x008645E0 is ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (Ego_r.pdb / FableWin.pdb), was a free CanCreatureSeeCreature(const CThing*, const CThing*, bool).
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
+class CCharString { public:
+    void* m_pData;
+    CCharString(const char* text, long length); // 0x0099EBF0
+    CCharString(const CCharString& other);      // 0x0099EC30
+    ~CCharString();                             // 0x0099EAE0
+};
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad9[0x60];
+    long Health;                                // +0xb4 (float bits copied)
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+            return true;
+        }
+        return false;
+    }
+};
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
@@ -124,7 +143,7 @@ bool CAIStateGroup_ScorpionKing::IsRunnable()
     }
     PArenaCentre = CIntelligentPointerThing(arena);
     CTCEnemySource* source;
-    PBrain->PCreature->GetInterface(&source, TCI_TARGETING);
+    PBrain->PCreature->GetInterface(&source, 8);
     CThing* enemy = source->GetEnemy();
     if (enemy != 0) {
         if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)(PBrain->PCreature), enemy, false)) {

@@ -23,6 +23,7 @@
 //          IS_THING_ALIVE is inline, the second the out-of-line template.
 // Layout: engine/CAIStateGroup_MinionGuardReactToBribe.h (PHero +0x14, FrameLastReactedToReceiveing +0x1c,
 //          HasRecievedBribe +0x20); PBrain is the first dword at +0x04; the 0xb4 component's +0x10 / +0x40 are descriptive.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUPBASE
@@ -61,7 +62,6 @@ public:
 };
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #include "engine/CIntelligentPointer.h"
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {

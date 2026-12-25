@@ -12,22 +12,20 @@
 // constructor, so `creature position + away` is built straight into the argument slot; the back-off is `away *= 2.4f`
 // in place after the out-of-line Normalise; the look target converts through a template copy constructor.
 // Layout: Ego_r.pdb CAIStateGroup_MinionReactToEnemy (PEnemy +0x14, CIntelligentPointer<CThingCreatureBase>).
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#define FABLE_RETAIL_CTHINGAICREATURE
 #include "engine/C3DVector.h"
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingPhysical.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CThingAICreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x91 - 0x08];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    const C3DVector& GetPos() const;    // 0x004C73D0
+};
+class CThingPhysical : public CThing { public:
+    const C3DVector& PeekPos() const;       // 0x006A4D00
+};
+class CThingCreatureBase : public CThingPhysical { public:
+};
+class CThingAICreature : public CThingCreatureBase { public: };
 // NF34 name fix: Ego_r.pdb + FableWin.pdb ?IsToAttackTarget@NCreatureAI@@YI_NPAVCThingAICreature@@PBVCThingCreatureBase@@@Z.
 namespace NCreatureAI { bool __fastcall IsToAttackTarget(CThingAICreature* creature, const CThingCreatureBase* target); }   // 0x00864D00
 inline float GetDistanceSquaredXY(const CThing* a, const CThing* b)
@@ -53,7 +51,7 @@ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { p
     template<class U> CIntelligentPointer(const CIntelligentPointer<U>& other) { SetPItem((CBaseObject*)(other.GetPItem())); }
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
 };
-inline bool IsThingAlive(const CBaseIntelligentPointer& thing) { return thing.GetPItem() != 0 && !(((CThing*)thing.GetPItem())->IsDead()); }
+inline bool IsThingAlive(const CBaseIntelligentPointer& thing) { return thing.GetPItem() != 0 && !(((CThing*)thing.GetPItem())->m_flags91 & 1); }
 
 class CAIBrain { public:
     unsigned char _pad[0x18];

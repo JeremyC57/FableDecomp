@@ -16,10 +16,8 @@
 // position at +0xc); both records are plain implicit copies.
 // Layout: PDB NCameraModes::CScriptModuleBase (see 0x005ED070).
 // Naming (NF489 sr489): self ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXPBVCThing@@@Z -> ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CBaseObject;
 
 #include "engine/C3DVector.h"
@@ -58,13 +56,17 @@ struct CPlaceholder {
     C3DVector     Position;                          // +0x0c
 };
 
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x60 - 0x08];
+    CPlaceholder* m_pPlaceholder;                    // +0x60
+    CPlaceholder* GetPlaceholder() const { return m_pPlaceholder; }
+    const C3DVector& GetPosition() const { return m_pPlaceholder->Position; }
+    const CRightHandedSet* GetRHSet() const { return m_pPlaceholder->GetRHSet(); }
+};
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-class CThing;
 
 struct CBase;
 class CGameCameraManager;

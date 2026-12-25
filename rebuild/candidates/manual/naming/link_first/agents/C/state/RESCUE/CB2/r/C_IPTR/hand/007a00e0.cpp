@@ -15,22 +15,47 @@
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAC34 SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME (global, const; initializer 0x0121E620), was g_LeftHandAttachmentName.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 #include "engine/C3DVector.h"
 class CTCBase;
 class CBaseObject;
+class CCharString { public:
+    void* PStringData;
+};
 extern const CCharString PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME;   // 0x013BAC30
 extern const CCharString SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME;    // 0x013BAC34
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 interface-present bitset
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad_0x54[0x3d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+    template<class T> FABLE_FORCEINLINE T* GetTC(long wanted)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(wanted);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        return (T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
+    }
+    template<class T> FABLE_FORCEINLINE T* GetInterface(long wanted)
+    {
+        if (HasTC(wanted))
+            return GetTC<T>(wanted);
+        return 0;
+    }
+    template<class T> FABLE_FORCEINLINE void GetInterface(T** ppOut, long wanted)
+    {
+        if (HasTC(wanted))
+            *ppOut = GetTC<T>(wanted);
+    }
+    const C3DVector& GetPos() const;       // 0x004C73D0
+};
 // NF49 (round 7): CreateParticleEffect 0x0072AB70 is the public static __fastcall
 // ?CreateParticleEffect@CTCSpecialAbilities@@SIPAVCThing@@JABVC3DVector@@@Z (Ego_r.pdb / FableWin.pdb), declared by
 // engine/CTCSpecialAbilities.h; was a free stand-in taking `const C3DVector*` (same register passing: ecx = effect, edx = &pos).
@@ -59,7 +84,7 @@ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { p
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->IsDead()))
+        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
             return true;
     }
     return false;
@@ -115,7 +140,7 @@ void CTCWillLightning::StartHandEffects()
     }
     if (IS_THING_ALIVE(m_tpLeftHandEffect)) {
         CTCDParticleEmitter* emitter = 0;
-        ((CThing*)m_tpLeftHandEffect.GetPItem())->GetInterface(&emitter, TCI_PARTICLE_EMITTER);
+        ((CThing*)m_tpLeftHandEffect.GetPItem())->GetInterface(&emitter, 0x4b);
         emitter->AttachToThing(*(((CThing*)m_cbpPlayer.GetPItem())), 10, SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, 0, 0.0f);
     }
 }

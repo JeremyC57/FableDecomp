@@ -1,0 +1,4 @@
+006a3da0	?Add@CVectorMap_Things@@QAEXABKABUCIntelligentPointer@@@Z	?Add@CVectorMap_Things@@QAEXABKABV?$CIntelligentPointer@VCThing@@@@@Z	006a3da0
+0079fe90	?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z	?Deactivate@CLightningBeam@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	0079fe90
+00812890	??0CGroupMemberData@@QAE@PAVCBaseObject@@_NKK@Z	??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z	00812890
+00960f80	??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCBaseObject@@J_K@Z	??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCThingAICreature@@J_K@Z	00960f80

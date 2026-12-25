@@ -39,5 +39,5 @@ struct CSeatTable_007b85f0 {
 };
 void CSeatTable_007b85f0::SetOccupant(long seat, CThing* occupant)
 {
-    m_occupants[seat] = CIntelligentPointer<CThingObject>(occupant);
+    m_occupants[seat] = CIntelligentPointer<CThingObject>((CThingObject*)occupant);
 }

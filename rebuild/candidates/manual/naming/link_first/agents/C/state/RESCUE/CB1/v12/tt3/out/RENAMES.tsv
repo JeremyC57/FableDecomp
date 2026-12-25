@@ -1,3 +1,0 @@
-home	old_name	pdb_name	pdb_sets	calls_in_exe	table_slots_in_exe	rows_of_this_run
-0059b5c2	?Update@CFrontEndManager@@QAEXH@Z	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	FableWin+Ego_r	0	1	005953e2
-0059a238	?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	FableWin+Ego_r	0	1	005953e2

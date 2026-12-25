@@ -14,10 +14,6 @@
 //   retail vectors: DashDistance +0x40, RadiusOfEffect +0x4C, PoseDelaySecs +0x88, ChargeDelay +0x8C.
 // Shape: the CTCAssassinRush::Reset sibling (0x007A9B70): each intelligent pointer cleared through the inline operator=
 //   from a CIntelligentPointer(0) temporary; the start position is the implicit C3DVector copy.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -26,10 +22,15 @@ public:
 };
 #include "engine/C3DVector.h"
 class CBaseObject;
-#define FABLE_RETAIL_CDEFPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x91 - 0x08];
+    unsigned char m_stateFlags;                 // +0x91 (bit 0: dead)
+    const C3DVector& GetPos() const;       // 0x004C73D0
+    void Kill(bool immediately);                // 0x004C9B80
+};
 #pragma pack(push, 1)
 struct CBaseIntelligentPointer {
     virtual void v00();
@@ -53,7 +54,7 @@ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { p
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->IsDead()))
+        if (!(((CThing*)p.GetPItem())->m_stateFlags & 1))
             return true;
     }
     return false;
@@ -67,6 +68,10 @@ class CSpecialAbilitiesBattleChargeDef { public:
     unsigned char _pad50[0x88 - 0x50];
     float  PoseDelaySecs;                       // +0x88
     float  ChargeDelay;                         // +0x8c
+};
+template <class T> class CDefPointer { public:
+    T* Object;
+    T* operator->() const { return Object; }
 };
 
 class CTCBattleCharge {

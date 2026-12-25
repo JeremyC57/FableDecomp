@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_00843310.cpp b/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_00843310.cpp
+index bc64532..b98cf1e 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_00843310.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_00843310.cpp
+@@ -8,6 +8,8 @@
+ // Callees: CDefStringTable::GetString 0x009D49B0 (CDefString -> CCharString, inline), CCreatureActionBase::GetRandomAnimFromName
+ //   0x006924B0 (protected static __fastcall), CCreatureActionBase ctor 0x00693B30, ~CCharString 0x0099EAE0, CBaseIntelligentPointer
+ //   ctor / SetPItem / GetPItem 0x00A01B10 / 0x00A01B90 / 0x00A01B50, CDefString::operator!= 0x005FA740, SetAnimation 0x00693030.
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
++#define FABLE_RETAIL_CCREATUREACTION_PERFORMEXPRESSIONEXTENDED_IMPLICIT_DTOR
+ #define FABLE_RETAIL_EXPRESSION_FRAME
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+@@ -44,4 +46,8 @@ CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExte
+         SetAnimation(GetRandomAnimFromName(*PCreature, PExpressionDef->AnimationToOtherLoop), -1.0f, 0.0f);
+     else if (PExpressionDef->AnimationLoop != "")
+         SetAnimation(GetRandomAnimFromName(*PCreature, PExpressionDef->AnimationLoop), -1.0f, 0.0f);
+-}
+\ No newline at end of file
++}
++
++namespace {
++void ReferenceDestructor(CCreatureAction_PerformExpressionExtended& action) { action.CCreatureAction_PerformExpressionExtended::~CCreatureAction_PerformExpressionExtended(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++}

@@ -17,10 +17,6 @@
 //   (0) temporary (`item = other.GetPItem(); SetPItem(item);`, the temporary's out-of-line base destructor after);
 //   the start position is the implicit C3DVector copy; both trails go through an inline IS_THING_ALIVE then
 //   `GetPItem()->Kill(true)`.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -29,10 +25,15 @@ public:
 };
 #include "engine/C3DVector.h"
 class CBaseObject;
-#define FABLE_RETAIL_CDEFPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x91 - 0x08];
+    unsigned char m_stateFlags;                 // +0x91 (bit 0: dead)
+    const C3DVector& GetPos() const;       // 0x004C73D0
+    void Kill(bool immediately);                // 0x004C9B80
+};
 #pragma pack(push, 1)
 struct CBaseIntelligentPointer {
     virtual void v00();
@@ -56,7 +57,7 @@ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { p
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->IsDead()))
+        if (!(((CThing*)p.GetPItem())->m_stateFlags & 1))
             return true;
     }
     return false;
@@ -69,6 +70,10 @@ class CSpecialAbilitiesAssassinRushDef { public:
     long   SlowTimeMultiplier;                  // +0x78
     float  RushDelay;                           // +0x7c
     float* DashDistance;                        // +0x80 vector<float> first
+};
+template <class T> class CDefPointer { public:
+    T* Object;
+    T* operator->() const { return Object; }
 };
 
 #pragma pack(push, 1)

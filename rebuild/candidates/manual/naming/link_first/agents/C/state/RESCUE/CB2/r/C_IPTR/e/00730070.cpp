@@ -15,6 +15,7 @@
 //         CThingAICreature HomeBuilding +0x168, WorkBuilding +0x170.
 // Name fix (agentNF6 2026-11-10): CTCVillageMember::GetPVillage 0x007EE540 is ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ (Ego_r.pdb / FableWin.pdb), was GetVillage.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -25,11 +26,6 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
-#include "engine/CThingBuilding.h"
-#include "engine/CThingAICreature.h"
 #include "engine/C3DVector.h"
 class CTCBase;
 #include "engine/CVectorMap.h"
@@ -43,13 +39,18 @@ class CBaseObject;
 class CThingAICreature;
 class CThingBuilding;
 
-inline bool IsAlive(const CThing* thing) { return thing && !(thing->Flags91 & 1); }
+inline bool IsAlive(const CThing* thing) { return thing && !(thing->IsDead()); }
 // FableWin.pdb ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z: the
 // function template (engine/ThingAlive.h's IS_THING_ALIVE<T>), called out of line; NF55 2026-11-17, was a non-template overload.
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);                  // 0x0065F8CA (T = CIntelligentPointer<CThingBuilding>)
 
 class CThingManager;
 class CWorld;
+#include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingAICreature.h"
 class CTCVillage : public CTCBase {
 public:
     void AddThingToVillage(CThing& thing);          // 0x0065B854 ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z (Ego_r.pdb; NF168)
@@ -113,22 +114,22 @@ void CTCDummyVillager::OnInitialActivate()
             if (!IsAlive(c->WorkBuilding.Get()) && IS_THING_ALIVE(WorkBuilding)) {
                 Creature->SetWorkBuilding(WorkBuilding.Get());
                 CThingAICreature* creature = Creature.Get();
-                if (creature->HasTC(0x90))
-                    creature->GetTC(0x90)->OnVillageChanged();
+                if (creature->HasTC(TCI_SHOP_KEEPER))
+                    creature->GetTC(TCI_SHOP_KEEPER)->OnVillageChanged();
             }
             CThingAICreature* c2 = Creature.Get();
             if (!IsAlive(c2->HomeBuilding.Get()) && IS_THING_ALIVE(HomeBuilding))
                 Creature->SetHomeBuilding(HomeBuilding.Get());
-            if (Thing->HasTC(0x23)) {
-                CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(0x23))->GetPVillage();
+            if (Thing->HasTC(TCI_VILLAGE_MEMBER)) {
+                CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(TCI_VILLAGE_MEMBER))->GetPVillage();
                 if (village)
                     village->AddThingToVillage(*Creature.Get());
             }
         }
     }
-    if ((!Creature.Get() || (Creature->Flags91 & 1)) && CanBeRecreated() && GetWorld().PClock->Day >= DayToBeRecreated &&
-        Thing->HasTC(0x23)) {
-        CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(0x23))->GetPVillage();
+    if ((!Creature.Get() || (Creature->IsDead())) && CanBeRecreated() && GetWorld().PClock->Day >= DayToBeRecreated &&
+        Thing->HasTC(TCI_VILLAGE_MEMBER)) {
+        CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(TCI_VILLAGE_MEMBER))->GetPVillage();
         if (village)
             CreateVillager(*village, village->Thing->GetPos(), false);
     }

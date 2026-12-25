@@ -1,0 +1,2234 @@
+# C_DEFTAB_6: every changed line against 41d4f5d872: 73 source files, 3412 lines. X is the class the row declares.
+# lines	files	pattern
+221	58	- };
+128	35	- (empty line)
+111	42	- public:
+58	36	+ (empty line)
+49	40	- }
+46	41	- {
+31	31	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+27	12	- virtual void v00();
+26	22	+ }
+22	22	- class CPersistContext;
+21	21	- virtual ~X(); // ...
+20	20	+ #include "fable_compiler.h"
+20	20	- virtual long Size();
+19	19	+ #define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+16	16	- virtual bool AreDefaultValsApplied(long index) = 0;
+16	16	- virtual bool AreDefaultValsApplied(long index);
+16	16	- virtual long Size() = 0;
+16	16	- virtual void Resize(long count) = 0;
+16	16	- virtual void Resize(long count);
+16	16	- virtual void SetDefaultValsApplied(long index, bool applied) = 0;
+16	16	- virtual void SetDefaultValsApplied(long index, bool applied);
+16	16	- virtual void Transfer(CPersistContext& context); // ...
+16	16	- virtual void Transfer(CPersistContext& context, long index) = 0;
+16	16	- virtual void Transfer(CPersistContext& context, long index);
+16	16	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+16	16	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+16	16	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+13	13	- class CDefinitionManager;
+11	11	+ #define FABLE_RETAIL_CCHARSTRING
+11	11	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+10	10	+ #include "engine/CSubDefClassBase.h"
+9	9	+ #define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
+8	8	+ #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+8	8	- virtual ~X() { }
+8	7	- virtual ~X();
+7	7	+ #define FABLE_RETAIL_STLP_MAP
+7	7	+ #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+7	7	+ #include "engine/CShoveHaPennyRegionDef.h"
+7	7	+ #include "stlport/fable_map.h"
+6	6	+ #define FABLE_PDCB_TYPED_MEMBERS
+6	6	+ {
+5	5	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+5	5	+ #include "../src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Resize_00f28550.cpp"
+5	5	+ #include "engine/CPrizeScoreDef.h"
+5	5	+ #include "fable_string.h"
+5	5	- class CResourceList;
+4	4	+ #define FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND
+4	4	+ #define FABLE_RETAIL_CPARENTDEFCLASSBASE
+4	4	+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+4	4	+ #define FABLE_RETAIL_CSHOPITEMDEF
+4	4	+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+4	4	+ #define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
+4	4	+ #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+4	4	+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+4	4	+ #include "../src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Resize_00f28d90.cpp"
+4	4	+ #include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Resize_00f35170.cpp"
+4	4	+ #include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Resize_00f35970.cpp"
+4	4	+ #include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
+4	4	- private:
+4	4	- virtual long Size() = 0; // ...
+4	4	- virtual void Resize(long n); // ...
+3	3	+ #include "engine/CDefString.h"
+3	3	+ #include "engine/CShopItemDef.h"
+3	3	+ #include "engine/CVectorMap.h"
+3	3	+ #include "engine/NUISystem_CUIIconsDef.h"
+3	3	+ enum EQuakeLength;
+3	3	+ enum EQuakeStrength;
+3	3	- #define FABLE_PDCB_TYPED_MEMBERS
+3	3	- #include "engine/CDefString.h"
+3	3	- #include "engine/CVectorMap.h"
+3	3	- namespace NUISystem {
+3	3	- namespace std {
+2	2	+ #define FABLE_RETAIL_C2DVECTOR
+2	2	+ #define FABLE_RETAIL_CARENAWAVEDEF_IMPLICIT_DTOR
+2	2	+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+2	2	+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
+2	2	+ #define FABLE_RETAIL_CSHOPITEMDEF_ASSIGN_FORCEINLINE
+2	2	+ #define FABLE_RETAIL_CSHOPITEMDEF_COPY_FORCEINLINE
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR
+2	2	+ #include "engine/CArenaWaveDef.h"
+2	2	+ #include "engine/CCardDef.h"
+2	2	+ #include "engine/CHeroSoulsWaveDef.h"
+2	2	+ #include "engine/NSpeechGainManager_CDialogueLayerDef.h"
+2	2	+ #include "engine/NUISystem_CUIStateDef.h"
+2	2	+ #include "stlport/fable_containers.h"
+2	2	+ };
+2	2	- #include "engine/CParentDefClassBase.h"
+2	2	- virtual unsigned long GetSizeofClass();
+2	2	- virtual void Copy(const CDefClassBase*);
+2	1	- virtual void GetInstantiationName();
+2	2	- virtual void Transfer(CPersistContext&);
+1	1	+ #define FABLE_RETAIL_CARENACREATUREDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CARENAROUNDDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CCARDDEF_COPY_EMISSION_PASS33
+1	1	+ #define FABLE_RETAIL_CCARDDEF_CTOR_PASS29
+1	1	+ #define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
+1	1	+ #define FABLE_RETAIL_CDEFPOINTEEBASE_INLINE_COPY_PASS33
+1	1	+ #define FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CHEROSOULSCREATUREDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CMULTISTATICMESHENTRYDEF
+1	1	+ #define FABLE_RETAIL_CPRIZESCOREDEF_ASSIGN_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_CPRIZESCOREDEF_COPY_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_CPRIZESCOREDEF_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CRUMBLEDEF_MAPS
+1	1	+ #define FABLE_RETAIL_CRUMBLEDEF_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_COPY_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF
+1	1	+ #define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDORDERS
+1	1	+ #define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDPACK
+1	1	+ #define FABLE_RETAIL_CUIDEF
+1	1	+ #define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+1	1	+ #define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
+1	1	+ #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER // ...
+1	1	+ #define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26 // ...
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+1	1	+ #include "../src/compiled/00/46/NSpeechGainManagerCDialogueLayerDef_CDialogueLayerDef_004663e7.cpp"
+1	1	+ #include "../src/compiled/00/4e/CMultiStaticMeshEntryDef_CMultiStaticMeshEntryDef_004eb864.cpp"
+1	1	+ #include "../src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp"
+1	1	+ #include "../src/compiled/00/4e/global_ConstructShopItemDef004e9c39_004e9c39.cpp"
+1	1	+ #include "../src/compiled/00/4e/std_Construct_004eac30.cpp"
+1	1	+ #include "../src/compiled/00/4e/std_Construct_004eaf7e.cpp"
+1	1	+ #include "../src/compiled/00/63/NUISystemCUIStateDef_CUIStateDef_00630350.cpp"
+1	1	+ #include "engine/CArenaCreatureDef.h"
+1	1	+ #include "engine/CArenaRoundDef.h"
+1	1	+ #include "engine/CCardPositionsDef.h"
+1	1	+ #include "engine/CFeatDef.h"
+1	1	+ #include "engine/CHeroSoulsCreatureDef.h"
+1	1	+ #include "engine/CHeroSoulsRoundDef.h"
+1	1	+ #include "engine/CMultiStaticMeshEntryDef.h"
+1	1	+ #include "engine/CRumbleDef.h"
+1	1	+ #include "engine/CTavernGameCardBaseDef.h"
+1	1	+ #include "engine/NCreatureActionEvents.h"
+1	1	+ #include "engine/NUISystem_CUIDef.h"
+1	1	+ namespace NUISystem {
+1	1	+ namespace std {
+1	1	+ public:
+1	1	+ virtual unsigned long GetSizeofClass();
+1	1	+ virtual void Copy(const CDefClassBase* other);
+1	1	+ virtual void Transfer(CPersistContext& context);
+1	1	- #define FABLE_RETAIL_C2DVECTOR
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CDATAINPUTSTREAM
+1	1	- #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+1	1	- #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	- #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+1	1	- #define FABLE_RETAIL_CPARENTDEFCLASSBASE
+1	1	- #define FABLE_RETAIL_CPERSISTCONTEXT
+1	1	- #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS
+1	1	- #define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
+1	1	- #define FABLE_RETAIL_CVECTORMAP_CTOR
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+1	1	- #define FABLE_RETAIL_PASS31_CUISTATEDEF_CTOR_BODY
+1	1	- #define FABLE_RETAIL_PDCB_TYPED_MEMBERS
+1	1	- #define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER
+1	1	- #define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26 // ...
+1	1	- #define FABLE_RETAIL_STLP_VECTOR
+1	1	- #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+1	1	- #define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+1	1	- #define FABLE_RETAIL_STLP_VECTOR_ORIGINAL_RESIZE_INSERT_CHAIN_PASS22
+1	1	- #define FABLE_RETAIL_UISTATE_ALIGNED_HOST_PASS31
+1	1	- #define FABLE_RETAIL_UISTATE_VECTOR_TRANSFER_PASS31
+1	1	- #include "engine/CArray.h"
+1	1	- #include "engine/CDefClassBase.h" // ...
+1	1	- #include "engine/CPersistContext.h"
+1	1	- #include "engine/NUISystem_CUIStateDef.h"
+1	1	- #include "fable_string.h"
+1	1	- #include "rebuild_abi.h"
+1	1	- #include "stlport/fable_map.h"
+1	1	- class CArenaCreatureDef;
+1	1	- class CArenaWaveDef;
+1	1	- class CCardDef;
+1	1	- class CCardPositionsDef;
+1	1	- class CHeroSoulsCreatureDef;
+1	1	- class CHeroSoulsWaveDef;
+1	1	- namespace NSpeechGainManager {
+1	1	- struct CSubDefInfoPair;
+1	1	- virtual void v00(); // ...
+1	1	- virtual ~X() { } // ...
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 2046
+00431be0	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00431be0	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only), so the polymorphic bases are written out here.
+00431be0	- class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+00431be0	-     CResource();                                         // 0x009FBEC0
+00431be0	-     unsigned long  IVRefCount;                           // +0x04
+00431be0	-     CResourceList* ResourceList;                         // +0x08
+00431be0	-     CResource*     PrevResource;                         // +0x0C
+00431be0	-     CResource*     NextResource;                         // +0x10
+00431be0	-     unsigned long  ResourceSize;                         // +0x14
+00431be0	-     unsigned long  LastUsedFrame;                        // +0x18
+00431be0	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+00431be0	- #pragma pack(push, 1)
+00431be0	- class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
+00431be0	-     class CSubDefInfo { public:
+00431be0	-         long DefIndex;
+00431be0	-         long OriginalParentDefIndex;
+00431be0	-     CDefClassBase() : PDefManager(0)
+00431be0	-         Setup = false;
+00431be0	-         Template = false;
+00431be0	-         DefaultValsApplied = false;
+00431be0	-     CDefinitionManager* PDefManager;                     // +0x1C
+00431be0	-     unsigned long       GlobalIndex;                     // +0x20
+00431be0	-     unsigned char       Setup : 1;                       // +0x24
+00431be0	-     unsigned char       Template : 1;
+00431be0	-     unsigned char       DefaultValsApplied : 1;
+00431be0	- #pragma pack(pop)
+00431be0	- class CDefString {
+00431be0	-     CDefString() : TablePos(-1) { }
+00431be0	-     long TablePos;
+00431be0	- template <class K, class V> class CKeyPairCompareLess { };
+00431be0	- template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
+00431be0	-     CVectorMap() : Dirty(false) { }
+00431be0	-     CArray<std::pair<K, V> > Data;                       // +0x00
+00431be0	-     TCompare                 Compare;                    // +0x0C
+00431be0	-     bool                     Dirty;                      // +0x0D
+00431be0	- #pragma pack(push, 1)
+00431be0	- class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+00431be0	-     CDefString InstantiationName;                        // +0x25
+00431be0	-     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+00431be0	- #pragma pack(pop)
+00431be0	- class CUIIconsDef : public CParentDefClassBase {               // vtable 0x01230F54
+00431be0	-     CUIIconsDef();
+00431be0	-     unsigned long  IconFriendRequestReceived;               // +0x3C (Ego_r +0x40)
+00431be0	-     unsigned long  IconFriendRequestReceivedOn;             // +0x40 (Ego_r +0x44)
+00431be0	-     unsigned long  IconFriendRequestSent;                   // +0x44 (Ego_r +0x48)
+00431be0	-     unsigned long  IconFriendRequestSentOn;                 // +0x48 (Ego_r +0x4C)
+00431be0	-     unsigned long  IconGameInviteReceived;                  // +0x4C (Ego_r +0x50)
+00431be0	-     unsigned long  IconGameInviteReceivedOn;                // +0x50 (Ego_r +0x54)
+00431be0	-     unsigned long  IconGameInviteSent;                      // +0x54 (Ego_r +0x58)
+00431be0	-     unsigned long  IconGameInviteSentOn;                    // +0x58 (Ego_r +0x5C)
+00431be0	-     unsigned long  IconMute;                                // +0x5C (Ego_r +0x60)
+00431be0	-     unsigned long  IconMuteOn;                              // +0x60 (Ego_r +0x64)
+00431be0	-     unsigned long  IconOnline;                              // +0x64 (Ego_r +0x68)
+00431be0	-     unsigned long  IconOnlineOn;                            // +0x68 (Ego_r +0x6C)
+00431be0	-     unsigned long  IconPasscodeBlank;                       // +0x6C (Ego_r +0x70)
+00431be0	-     unsigned long  IconPasscodeFilled;                      // +0x70 (Ego_r +0x74)
+00431be0	-     unsigned long  IconTV;                                  // +0x74 (Ego_r +0x78)
+00431be0	-     unsigned long  IconTVOn;                                // +0x78 (Ego_r +0x7C)
+00431be0	-     unsigned long  IconVoice;                               // +0x7C (Ego_r +0x80)
+00431be0	-     unsigned long  IconVoiceOn;                             // +0x80 (Ego_r +0x84)
+00431be0	-     unsigned long  IconWait1;                               // +0x84 (Ego_r +0x88)
+00431be0	-     unsigned long  IconWait2;                               // +0x88 (Ego_r +0x8C)
+00431be0	-     unsigned long  IconWait3;                               // +0x8C (Ego_r +0x90)
+00431be0	-     unsigned long  IconWait4;                               // +0x90 (Ego_r +0x94)
+00431be0	-     unsigned long  IconProgress;                            // +0x94 (Ego_r +0x98)
+00431be0	-     unsigned long  IconProgressOn;                          // +0x98 (Ego_r +0x9C)
+00431be0	-     unsigned long  IconA;                                   // +0x9C (Ego_r +0xA0)
+00431be0	-     unsigned long  IconB;                                   // +0xA0 (Ego_r +0xA4)
+00431be0	-     unsigned long  IconX;                                   // +0xA4 (Ego_r +0xA8)
+00431be0	-     unsigned long  IconY;                                   // +0xA8 (Ego_r +0xAC)
+00431be0	-     unsigned long  IconBlank;                               // +0xAC (Ego_r +0xB0)
+00431be0	-     unsigned long  IconUpArrow;                             // +0xB0 (Ego_r +0xB4)
+00431be0	-     unsigned long  IconDownArrow;                           // +0xB4 (Ego_r +0xB8)
+00431be0	-     unsigned long  IconListHighlight;                       // +0xB8 (Ego_r +0xBC)
+00431be0	- inline CUIIconsDef::CUIIconsDef()
+00431be0	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+00431be0	+ // Fidelity: scaffolding, not retail, internal to this TU, never called. VC7.1 writes the compiler-generated constructor with the setting of its first
+00431be0	+ // user, so FirstUse stands before the pragma; ReferenceConstructor then calls it out of line and makes this object emit it as the pick-any copy its callers have.
+00431be0	+ void* FirstUse() { return new NUISystem::CUIIconsDef; }
+00431be0	- void* ReferenceConstructor() { return new NUISystem::CUIIconsDef(); }
+00431be0	+ void* ReferenceConstructor() { return new NUISystem::CUIIconsDef; }
+00431dd0	- // Class: no engine header models NUISystem::CUIIconsDef, so it is declared here (precedent: landed 0x004E4624 CThunderBattleDef::Alloc), members from
+00431dd0	- //   Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at retail offsets (Ego_r - 4); overrides per both PDBs' type records, retail vftable 0x01230F54
+00431dd0	- //   slots 18 / 19 / 20 = Transfer 0x00431C30, Copy 0x00432C60, GetSizeofClass 0x00431C20 (landed rows).
+00431dd0	+ // Class: engine/NUISystem_CUIIconsDef.h (members of Ego_r.pdb at the retail offsets, sizeof 0xBC).
+00431dd0	- class CUIIconsDef : public CParentDefClassBase {
+00431dd0	-     unsigned long IconFriendRequestReceived;    // +0x3C (Ego_r +0x40)
+00431dd0	-     unsigned long IconFriendRequestReceivedOn;    // +0x40 (Ego_r +0x44)
+00431dd0	-     unsigned long IconFriendRequestSent;    // +0x44 (Ego_r +0x48)
+00431dd0	-     unsigned long IconFriendRequestSentOn;    // +0x48 (Ego_r +0x4C)
+00431dd0	-     unsigned long IconGameInviteReceived;    // +0x4C (Ego_r +0x50)
+00431dd0	-     unsigned long IconGameInviteReceivedOn;    // +0x50 (Ego_r +0x54)
+00431dd0	-     unsigned long IconGameInviteSent;    // +0x54 (Ego_r +0x58)
+00431dd0	-     unsigned long IconGameInviteSentOn;    // +0x58 (Ego_r +0x5C)
+00431dd0	-     unsigned long IconMute;    // +0x5C (Ego_r +0x60)
+00431dd0	-     unsigned long IconMuteOn;    // +0x60 (Ego_r +0x64)
+00431dd0	-     unsigned long IconOnline;    // +0x64 (Ego_r +0x68)
+00431dd0	-     unsigned long IconOnlineOn;    // +0x68 (Ego_r +0x6C)
+00431dd0	-     unsigned long IconPasscodeBlank;    // +0x6C (Ego_r +0x70)
+00431dd0	-     unsigned long IconPasscodeFilled;    // +0x70 (Ego_r +0x74)
+00431dd0	-     unsigned long IconTV;    // +0x74 (Ego_r +0x78)
+00431dd0	-     unsigned long IconTVOn;    // +0x78 (Ego_r +0x7C)
+00431dd0	-     unsigned long IconVoice;    // +0x7C (Ego_r +0x80)
+00431dd0	-     unsigned long IconVoiceOn;    // +0x80 (Ego_r +0x84)
+00431dd0	-     unsigned long IconWait1;    // +0x84 (Ego_r +0x88)
+00431dd0	-     unsigned long IconWait2;    // +0x88 (Ego_r +0x8C)
+00431dd0	-     unsigned long IconWait3;    // +0x8C (Ego_r +0x90)
+00431dd0	-     unsigned long IconWait4;    // +0x90 (Ego_r +0x94)
+00431dd0	-     unsigned long IconProgress;    // +0x94 (Ego_r +0x98)
+00431dd0	-     unsigned long IconProgressOn;    // +0x98 (Ego_r +0x9C)
+00431dd0	-     unsigned long IconA;    // +0x9C (Ego_r +0xA0)
+00431dd0	-     unsigned long IconB;    // +0xA0 (Ego_r +0xA4)
+00431dd0	-     unsigned long IconX;    // +0xA4 (Ego_r +0xA8)
+00431dd0	-     unsigned long IconY;    // +0xA8 (Ego_r +0xAC)
+00431dd0	-     unsigned long IconBlank;    // +0xAC (Ego_r +0xB0)
+00431dd0	-     unsigned long IconUpArrow;    // +0xB0 (Ego_r +0xB4)
+00431dd0	-     unsigned long IconDownArrow;    // +0xB4 (Ego_r +0xB8)
+00431dd0	-     unsigned long IconListHighlight;    // +0xB8 (Ego_r +0xBC)
+00431dd0	- FABLE_STATIC_ASSERT(sizeof(NUISystem::CUIIconsDef) == 0xBC);
+00432e00	- // Class: no engine header models NUISystem::CUIIconsDef, so it is declared here (precedent: landed 0x004E4624 CThunderBattleDef::Alloc) on the shared
+00432e00	- //   engine/CParentDefClassBase.h retail model (RTTI: CParentDefClassBase), with the Ego_r.pdb members (ghidra_out/struct_layouts_egor.tsv, all `ulong`) in
+00432e00	- //   Ego_r order; retail offsets = Ego_r - 4 (Ego_r's CParentDefClassBase is 0x3D, retail 0x39 packed); sizeof asserted against the retail push.
+00432e00	+ // Class: engine/NUISystem_CUIIconsDef.h (members of Ego_r.pdb at the retail offsets, sizeof 0xBC).
+00432e00	- class CUIIconsDef : public CParentDefClassBase {
+00432e00	-     static CDefClassBase* FABLE_FASTCALL Alloc();
+00432e00	-     unsigned long IconFriendRequestReceived;    // +0x3C (Ego_r +0x40)
+00432e00	-     unsigned long IconFriendRequestReceivedOn;    // +0x40 (Ego_r +0x44)
+00432e00	-     unsigned long IconFriendRequestSent;    // +0x44 (Ego_r +0x48)
+00432e00	-     unsigned long IconFriendRequestSentOn;    // +0x48 (Ego_r +0x4C)
+00432e00	-     unsigned long IconGameInviteReceived;    // +0x4C (Ego_r +0x50)
+00432e00	-     unsigned long IconGameInviteReceivedOn;    // +0x50 (Ego_r +0x54)
+00432e00	-     unsigned long IconGameInviteSent;    // +0x54 (Ego_r +0x58)
+00432e00	-     unsigned long IconGameInviteSentOn;    // +0x58 (Ego_r +0x5C)
+00432e00	-     unsigned long IconMute;    // +0x5C (Ego_r +0x60)
+00432e00	-     unsigned long IconMuteOn;    // +0x60 (Ego_r +0x64)
+00432e00	-     unsigned long IconOnline;    // +0x64 (Ego_r +0x68)
+00432e00	-     unsigned long IconOnlineOn;    // +0x68 (Ego_r +0x6C)
+00432e00	-     unsigned long IconPasscodeBlank;    // +0x6C (Ego_r +0x70)
+00432e00	-     unsigned long IconPasscodeFilled;    // +0x70 (Ego_r +0x74)
+00432e00	-     unsigned long IconTV;    // +0x74 (Ego_r +0x78)
+00432e00	-     unsigned long IconTVOn;    // +0x78 (Ego_r +0x7C)
+00432e00	-     unsigned long IconVoice;    // +0x7C (Ego_r +0x80)
+00432e00	-     unsigned long IconVoiceOn;    // +0x80 (Ego_r +0x84)
+00432e00	-     unsigned long IconWait1;    // +0x84 (Ego_r +0x88)
+00432e00	-     unsigned long IconWait2;    // +0x88 (Ego_r +0x8C)
+00432e00	-     unsigned long IconWait3;    // +0x8C (Ego_r +0x90)
+00432e00	-     unsigned long IconWait4;    // +0x90 (Ego_r +0x94)
+00432e00	-     unsigned long IconProgress;    // +0x94 (Ego_r +0x98)
+00432e00	-     unsigned long IconProgressOn;    // +0x98 (Ego_r +0x9C)
+00432e00	-     unsigned long IconA;    // +0x9C (Ego_r +0xA0)
+00432e00	-     unsigned long IconB;    // +0xA0 (Ego_r +0xA4)
+00432e00	-     unsigned long IconX;    // +0xA4 (Ego_r +0xA8)
+00432e00	-     unsigned long IconY;    // +0xA8 (Ego_r +0xAC)
+00432e00	-     unsigned long IconBlank;    // +0xAC (Ego_r +0xB0)
+00432e00	-     unsigned long IconUpArrow;    // +0xB0 (Ego_r +0xB4)
+00432e00	-     unsigned long IconDownArrow;    // +0xB4 (Ego_r +0xB8)
+00432e00	-     unsigned long IconListHighlight;    // +0xB8 (Ego_r +0xBC)
+00432e00	- FABLE_STATIC_ASSERT(sizeof(NUISystem::CUIIconsDef) == 0xBC);
+0044c0c0	- // CSubDefClassBase::CSubDefClassBase() -- the definition's default constructor: CResource, the def base defaults, the vtable
+0044c0c0	+ // CSubDefClassBase::CSubDefClassBase() -- the definition base's constructor expanded, then this class's table
+0044c0c0	+ // Linkage: an inline function of engine/CSubDefClassBase.h. Fable.exe has this body expanded in 0x007D10C0, 0x007D10F0 and 0x007D26E0 and calls it elsewhere, so this row holds the pick-any copy.
+0044c0c0	- CSubDefClassBase::CSubDefClassBase()
+0044c0c0	+ namespace {
+0044c0c0	+ // Scaffolding, not retail: a class below it, whose creation makes VC7.1 write the constructor (novtable: it leaves no class table of its own).
+0044c0c0	+ class __declspec(novtable) CAnySubDefClass : public CSubDefClassBase {
+0044c0c0	+ void* MakeOne() { return new CAnySubDefClass; }
+004663e7	+ // Leaf: ??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z
+004663e7	+ namespace {
+004663e7	+ // Fidelity: scaffolding, not retail. Never called; it stands before the pragma, so that VC7.1 writes the copy constructor and the deleting destructor of the
+004663e7	+ // base with the setting of their homes.
+004663e7	+ void FirstUse(CSubDefClassBase* object, const CSubDefClassBase& other) { object->CSubDefClassBase::CSubDefClassBase(other); }
+004663e7	- // NSpeechGainManager::CDialogueLayerDef::CDialogueLayerDef(const CDialogueLayerDef&) -- copy constructor: CDefClassBase copy, own vtable, six float parameters copied
+004663e7	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004663E7, length 63 bytes. Size-optimised TU (odd address in the /Os region).
+004663e7	- // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C. Vtable 0x0123543C = NSpeechGainManager::CDialogueLayerDef
+004663e7	- // (rtti-vtables.tsv).
+004663e7	- // PDB CDialogueLayerDef (64 bytes): ResponseTimeSecsAttack +0x28 .. FocusShiftDistanceThreshold +0x3c after the 0x25-byte
+004663e7	- // CDefClassBase (padded to 0x28). The floats are copied with plain dword moves, so they are modelled as dwords.
+004663e7	- class CDefClassBase { public:
+004663e7	-     unsigned char _body[0x24];                         // +0x04 .. +0x28: CResource links, PDefManager, GlobalIndex, flag bits
+004663e7	-     CDefClassBase(const CDefClassBase& other);         // 0x0046644C
+004663e7	- class CDialogueLayerDef : public CDefClassBase { public:             // vtable 0x0123543C
+004663e7	-     long ResponseTimeSecsAttack;                       // +0x28 (float)
+004663e7	-     long ResponseTimeSecsRelease;                      // +0x2c (float)
+004663e7	-     long GainLevelHigh;                                // +0x30 (float)
+004663e7	-     long GainLevelMid;                                 // +0x34 (float)
+004663e7	-     long GainLevelLow;                                 // +0x38 (float)
+004663e7	-     long FocusShiftDistanceThreshold;                  // +0x3c (float)
+004663e7	-     CDialogueLayerDef(const CDialogueLayerDef& other);
+004663e7	- CDialogueLayerDef::CDialogueLayerDef(const CDialogueLayerDef& other)
+004663e7	-     : CDefClassBase(other),
+004663e7	-       ResponseTimeSecsAttack(other.ResponseTimeSecsAttack), ResponseTimeSecsRelease(other.ResponseTimeSecsRelease),
+004663e7	-       GainLevelHigh(other.GainLevelHigh), GainLevelMid(other.GainLevelMid), GainLevelLow(other.GainLevelLow),
+004663e7	-       FocusShiftDistanceThreshold(other.FocusShiftDistanceThreshold)
+004663e7	+ namespace {
+004663e7	+ void* ReferenceConstructor(const NSpeechGainManager::CDialogueLayerDef& other) { return new NSpeechGainManager::CDialogueLayerDef(other); }
+00466426	- #pragma optimize("s",on)
+00466426	- // Constant-return member: returns 64. __fastcall this=ecx.
+00466426	- struct CDialogueLayerDef { int GetSizeofClass(); };
+00466426	- int CDialogueLayerDef::GetSizeofClass() { return 64; }
+00466426	+ // NSpeechGainManager::CDialogueLayerDef::GetSizeofClass() -- the size of the class, 64 bytes
+00466426	+ // Leaf: ?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ
+00466426	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00466426; slot 20 of its class table. Name: Ego_r.pdb 0x00473048, FableWin.pdb 0x01A0A7F3.
+00466426	+ #pragma optimize("s", on)
+00466426	+ unsigned long NSpeechGainManager::CDialogueLayerDef::GetSizeofClass()
+00466426	+     return sizeof(*this);
+0046642a	- #pragma optimize("s",on)
+0046642a	+ // NSpeechGainManager::CDialogueLayerDef::`scalar deleting destructor'(unsigned int) -- slot 0 of its class table: end the object, then free it when flag bit 0 is set
+0046642a	+ // Leaf: ??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z
+0046642a	+ // Name: written by the compiler; FableWin.pdb 0x01A0A8EB has it. The landed name was that of another class, CLandscapeBackgroundPatch.
+0046642a	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004663E7, included below with no code of its own (Option S).
+0046642a	- // vector deleting destructor @ 0x0046642a (CLandscapeBackgroundPatch)
+0046642a	- // this in ecx, flags on stack; sets vftable, calls dtor, conditionally frees, returns this; ret 4
+0046642a	- class CResource {
+0046642a	- class CLandscapeBackgroundPatch { public:
+0046642a	-     void** vftable;
+0046642a	- extern void* g_CLandscapeBackgroundPatch_vftable; // vtable @ 0x1230ba0
+0046642a	- void* __fastcall CDialogueLayerDef_vector_dtor(
+0046642a	-     CLandscapeBackgroundPatch* thisptr, int /*edx*/, unsigned int flags)
+0046642a	-     thisptr->vftable = (void**)&g_CLandscapeBackgroundPatch_vftable;
+0046642a	-     ((CResource*)(thisptr))->CResource::~CResource();
+0046642a	-     if (flags & 1) {
+0046642a	-         operator delete(thisptr);
+0046642a	-     return thisptr;
+004d405a	- // CShopItemDef::CShopItemDef() -- base definition constructor, own vtable, the CShopItem member at +0x2c built out of line, Type cleared
+004d405a	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CShopItemDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase.
+004d405a	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D405A, length 30 bytes.
+004d405a	- // Callees: the definition base constructor @ 0x0044C0C0 (shared by the 265-body "CShoveHaPennyRegionDef"
+004d405a	- // family: a propagated label for the common def base), CShopItem::CShopItem @ 0x004D4033
+004d405a	- // (Quantity 0, PriceMultiplier 1, MaxStock 0, RestockPeriod 1, the three remaining floats 0 --
+004d405a	- // the member layout of engine/CShopItemDef.h at +0x2c..+0x48). This class's vtable is 0x0123B644
+004d405a	- // (rtti-vtables.tsv: CShopItemDef).
+004d405a	- // Shape: base, vtable, the member constructor, then `and dword ptr [esi+28h],0` -- the Type
+004d405a	- // (+0x28) is assigned in the body AFTER the member is built, and the `and ..,0` zero store marks
+004d405a	- // the size-optimised def module (#pragma optimize("s", on)).
+004d405a	+ // CShopItemDef::CShopItemDef() -- the base constructor out of line, the class table, the CShopItem member at +0x2c out of line, Type cleared
+004d405a	+ // Leaf: ??0CShopItemDef@@QAE@XZ
+004d405a	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D405A, 30 bytes, thiscall, plain `ret`; class table 0x0123B644 (RTTI .?AVCShopItemDef@@ : CSubDefClassBase).
+004d405a	+ // Callees: CSubDefClassBase::CSubDefClassBase 0x0044C0C0, CShopItem::CShopItem 0x004D4033.
+004d405a	- class CSubDefClassBase { public:
+004d405a	-     unsigned char _body[0x24];              // +0x04..+0x28
+004d405a	-     CSubDefClassBase();                             // 0x0044C0C0
+004d405a	- class CShopItem { public:                          // +0x2c..+0x48: Quantity, PriceMultiplier, MaxStock, RestockPeriod, ...
+004d405a	-     float Quantity;                         // +0x00
+004d405a	-     float PriceMultiplier;                  // +0x04
+004d405a	-     float MaxStock;                         // +0x08
+004d405a	-     long  RestockPeriod;                    // +0x0c
+004d405a	-     float RestockPeriodRandomness;          // +0x10
+004d405a	-     float SalesPerDay;                      // +0x14
+004d405a	-     float SalesPerDayRandomness;            // +0x18
+004d405a	-     CShopItem();                            // 0x004D4033
+004d405a	- class CShopItemDef : public CSubDefClassBase { public:            // vtable 0x0123B644
+004d405a	-     long      Type;                         // +0x28
+004d405a	-     CShopItem Item;                         // +0x2c
+004d405a	-     CShopItemDef();
+004d405a	-     : CSubDefClassBase()
+004d405a	-     , Item()
+004d8427	- // Leaf: ?CShopItemDef_scalar_deleting_destructor@@YIPAXPAVCShopItemDef@@HI@Z
+004d8427	- #pragma optimize("s", on)
+004d8427	- class CResource {
+004d8427	- class CShopItemDef
+004d8427	- { public:
+004d8427	-     void* vftable;
+004d8427	- extern void* const g_CShopItemDef_vftable;
+004d8427	- void operator delete(void*);
+004d8427	- void* __fastcall CShopItemDef_scalar_deleting_destructor(CShopItemDef* def, int, unsigned int flags)
+004d8427	-     def->vftable = (void*)&g_CShopItemDef_vftable;
+004d8427	-     ((CResource*)(def))->CResource::~CResource();
+004d8427	-     if (flags & 1)
+004d8427	-         operator delete(def);
+004d8427	-     return def;
+004d8427	+ // CShopItemDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CShopItemDef: end the object, then free it when flag bit 0 is set
+004d8427	+ // Leaf: ??_GCShopItemDef@@UAEPAXI@Z
+004d8427	+ // Name: written by the compiler; Ego_d.pdb has it.
+004d8427	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004E9C39, included below with no code of its own (Option S).
+004dbcb0	- #pragma optimize("s",on)
+004dbcb0	- #include <cstdlib>
+004dbcb0	- void** __fastcall Alloc_24ByteStruct_14(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+004dbcb0	+ // std::_Rb_tree_base of map<EQuakeStrength, float>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+004dbcb0	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+004dbcb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DBCB0, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+004dbcb0	+ // Type: called by the tree constructor 0x004DD583 of map<EQuakeStrength, float>; see 0x004DFAC5. The node is 0x10 bytes plus the value.
+004dbcb0	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+004dbcb0	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+004dbcb0	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+004dbcb0	+ #pragma optimize("s", on)
+004dbcb0	+ template std::_Rb_tree_base<std::pair<EQuakeStrength const, float>, std::allocator<std::pair<EQuakeStrength const, float> > >::_Rb_tree_base(
+004dbcb0	+     const std::allocator<std::pair<EQuakeStrength const, float> >&);
+004dbcfd	- #pragma optimize("s",on)
+004dbcfd	- #include <cstdlib>
+004dbcfd	- void** __fastcall Alloc_24ByteStruct_15(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+004dbcfd	+ // std::_Rb_tree_base of map<EQuakeLength, float>: _Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base constructor: allocate the 0x18-byte header node
+004dbcfd	+ // Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+004dbcfd	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DBCFD, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
+004dbcfd	+ // Type: called by the tree constructor 0x004DD5C4 of map<EQuakeLength, float>; see 0x004DFAE3. The node is 0x10 bytes plus the value.
+004dbcfd	+ // Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`.
+004dbcfd	+ // Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
+004dbcfd	+ // Model: the landed 0x004512B6 form (explicit instantiation of the one member).
+004dbcfd	+ #pragma optimize("s", on)
+004dbcfd	+ template std::_Rb_tree_base<std::pair<EQuakeLength const, float>, std::allocator<std::pair<EQuakeLength const, float> > >::_Rb_tree_base(
+004dbcfd	+     const std::allocator<std::pair<EQuakeLength const, float> >&);
+004dd583	- #pragma optimize("s",on)
+004dd583	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+004dd583	- void __stdcall ListNode_AllocateNode_004dd583(unsigned long variant);
+004dd583	- struct ListNodeOwner_004dd583 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd583* TextureFormat_Handler_18(unsigned long unused,unsigned long variant); };
+004dd583	- ListNodeOwner_004dd583* ListNodeOwner_004dd583::TextureFormat_Handler_18(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd583(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+004dd583	+ // std::_Rb_tree of map<EQuakeStrength, float>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+004dd583	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+004dd583	+ // Leaf: ??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+004dd583	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DD583, 42 bytes, thiscall, `ret 8`, /Os.
+004dd583	+ // Type: called by map<EQuakeStrength, float>::map() 0x004DFAC5; see there.
+004dd583	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+004dd583	+ // Callee: the base constructor 0x004DBCB0.
+004dd583	+ // Model: the landed 0x00451A9C form.
+004dd583	+ #pragma optimize("s", on)
+004dd583	+ template std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >::_Rb_tree(
+004dd583	+     const std::less<EQuakeStrength>&, const std::allocator<std::pair<EQuakeStrength const, float> >&);
+004dd5c4	- #pragma optimize("s",on)
+004dd5c4	- struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+004dd5c4	- void __stdcall ListNode_AllocateNode_004dd5c4(unsigned long variant);
+004dd5c4	- struct ListNodeOwner_004dd5c4 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd5c4* TextureFormat_Handler_19(unsigned long unused,unsigned long variant); };
+004dd5c4	- ListNodeOwner_004dd5c4* ListNodeOwner_004dd5c4::TextureFormat_Handler_19(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd5c4(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+004dd5c4	+ // std::_Rb_tree of map<EQuakeLength, float>: _Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
+004dd5c4	+ //   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
+004dd5c4	+ // Leaf: ??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+004dd5c4	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DD5C4, 42 bytes, thiscall, `ret 8`, /Os.
+004dd5c4	+ // Type: called by map<EQuakeLength, float>::map() 0x004DFAE3; see there.
+004dd5c4	+ // Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`.
+004dd5c4	+ // Callee: the base constructor 0x004DBCFD.
+004dd5c4	+ // Model: the landed 0x00451A9C form.
+004dd5c4	+ #pragma optimize("s", on)
+004dd5c4	+ template std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >::_Rb_tree(
+004dd5c4	+     const std::less<EQuakeLength>&, const std::allocator<std::pair<EQuakeLength const, float> >&);
+004dfac5	- // std::map<T_004dfac5>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD583); kept as the landed by-value method shape returning this
+004dfac5	- // Leaf: ?map@map_T_004dfac5@std@@
+004dfac5	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004dfac5.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD583 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+004dfac5	- #pragma optimize("s",on)
+004dfac5	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+004dfac5	- // __fastcall CTexture* (CDisplayManager*)
+004dfac5	- //
+004dfac5	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+004dfac5	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+004dfac5	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+004dfac5	- // callee-saved register (esi) across the call, and returns `this` cast to
+004dfac5	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+004dfac5	- // are distinct source objects that happen to share the reused slot.
+004dfac5	+ // std::map<EQuakeStrength, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+004dfac5	+ // Leaf: ??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ
+004dfac5	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DFAC5, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+004dfac5	+ // Type: Member: CRumbleDef::QuakeIntensities +0x28; caller 0x004E1722. The member has this type in Ego_r.pdb.
+004dfac5	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+004dfac5	+ // Callee: the tree constructor 0x004DD583.
+004dfac5	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+004dfac5	+ #pragma optimize("s", on)
+004dfac5	+ template std::map<EQuakeStrength, float, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >::map();
+004dfac5	- struct map_T_004dfac5 {
+004dfac5	-     void _Rb_tree_004dd583(char* a, char* b);
+004dfac5	-     map_T_004dfac5* map();
+004dfac5	- std::map_T_004dfac5* std::map_T_004dfac5::map()
+004dfac5	-     char* p;
+004dfac5	-     char* q;
+004dfac5	-     { char a; p = &a; }
+004dfac5	-     { char b; q = &b; }
+004dfac5	-     _Rb_tree_004dd583(p, q);
+004dfac5	-     return (map_T_004dfac5*)this;
+004dfae3	- // std::map<T_004dfae3>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD5C4); kept as the landed by-value method shape returning this
+004dfae3	- // Leaf: ?map@map_T_004dfae3@std@@
+004dfae3	- // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004dfae3.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD5C4 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+004dfae3	- #pragma optimize("s",on)
+004dfae3	- // CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+004dfae3	- // __fastcall CTexture* (CDisplayManager*)
+004dfae3	- //
+004dfae3	- // The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+004dfae3	- // (so both reuse the same [ebp-1] slot), takes the address of each, passes
+004dfae3	- // the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+004dfae3	- // callee-saved register (esi) across the call, and returns `this` cast to
+004dfae3	- // CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+004dfae3	- // are distinct source objects that happen to share the reused slot.
+004dfae3	+ // std::map<EQuakeLength, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+004dfae3	+ // Leaf: ??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ
+004dfae3	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DFAE3, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+004dfae3	+ // Type: Member: CRumbleDef::QuakeDurations +0x34; caller 0x004E1722. The member has this type in Ego_r.pdb.
+004dfae3	+ // Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+004dfae3	+ // Callee: the tree constructor 0x004DD5C4.
+004dfae3	+ // Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+004dfae3	+ #pragma optimize("s", on)
+004dfae3	+ template std::map<EQuakeLength, float, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >::map();
+004dfae3	- struct map_T_004dfae3 {
+004dfae3	-     void _Rb_tree_004dd5c4(char* a, char* b);
+004dfae3	-     map_T_004dfae3* map();
+004dfae3	- std::map_T_004dfae3* std::map_T_004dfae3::map()
+004dfae3	-     char* p;
+004dfae3	-     char* q;
+004dfae3	-     { char a; p = &a; }
+004dfae3	-     { char b; q = &b; }
+004dfae3	-     _Rb_tree_004dd5c4(p, q);
+004dfae3	-     return (map_T_004dfae3*)this;
+004e069f	- // CShopItemDef::Copy(const CDefClassBase* source) -- the virtual def copy: the definition base's assignment (out of line), then Type and the seven-dword CShopItem block from the source cast to this class
+004e069f	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E069F, length 36 bytes.
+004e069f	- // Leaf: Copy
+004e069f	- // Callees: the definition base's operator= @ 0x00431F10 (the landed CCardDef::Copy 0x0067C980 calls the same base).
+004e069f	- // Layout: engine/CShopItemDef.h (Type +0x28, the CShopItem fields flattened at +0x2c..+0x44). Retail copies the
+004e069f	- // CShopItem as ONE 28-byte block (`push 7 ; pop ecx ; rep movsd`), so the seven flattened fields are viewed through a
+004e069f	- // local CShopItem record (the member type the header names in its comments).
+004e069f	- // Shape: the source loaded into esi before the base call and kept, `this` in edi; `push 7 ; pop ecx` = /Os.
+004e069f	+ // CShopItemDef::Copy(const CDefClassBase*) -- assign from a definition of the same class: the base part out of line, then Type and the shop item
+004e069f	+ // Leaf: ?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z
+004e069f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E069F, 36 bytes, thiscall, `ret 4`; slot 19 of its class table. Name: Ego_r.pdb 0x004FA000, FableWin.pdb 0x01BA72A4.
+004e069f	+ // Callee: CDefClassBase::operator= 0x00431F10.
+004e069f	+ // Shape: the compiler's own assignment, expanded; the CShopItem goes as one block of 28 bytes (`push 7 ; pop ecx ; rep movsd`), /Os.
+004e069f	+ void CShopItemDef::Copy(const CDefClassBase* source)
+004e069f	+     *this = *static_cast<const CShopItemDef*>(source);
+004e069f	- class CShopItem { public:                              // CShopItemDef::Item (+0x2c), 0x1c bytes
+004e069f	-     float Quantity;
+004e069f	-     float PriceMultiplier;
+004e069f	-     float MaxStock;
+004e069f	-     long  RestockPeriod;
+004e069f	-     float RestockPeriodRandomness;
+004e069f	-     float SalesPerDay;
+004e069f	-     float SalesPerDayRandomness;
+004e069f	- struct CShopItemDef_Methods : CShopItemDef {
+004e069f	-     CShopItem&       Item()       { return *reinterpret_cast<CShopItem*>(&Item_Quantity); }
+004e069f	-     const CShopItem& Item() const { return *reinterpret_cast<const CShopItem*>(&Item_Quantity); }
+004e069f	-     CDefClassBase&       Base()       { return *reinterpret_cast<CDefClassBase*>(this); }
+004e069f	-     const CDefClassBase& Base() const { return *reinterpret_cast<const CDefClassBase*>(this); }
+004e069f	-     void Copy(const CDefClassBase* source);
+004e069f	- void CShopItemDef_Methods::Copy(const CDefClassBase* source)
+004e069f	-     const CShopItemDef_Methods* other = reinterpret_cast<const CShopItemDef_Methods*>(source);
+004e069f	-     Base() = other->Base();
+004e069f	-     Type = other->Type;
+004e069f	-     Item() = other->Item();
+004e1195	- // CTavernGameCardBaseDef::CTavernGameCardBaseDef() -- def default constructor: CSubDefClassBase base, vtable, then the card-order and card-pack vectors emptied
+004e1195	+ // CTavernGameCardBaseDef::CTavernGameCardBaseDef() -- CSubDefClassBase() 0x0044C0C0, the class table 0x0124258C, then the vectors CardOrders (+0x6C) and CardPack (+0x78) empty
+004e1195	- // Retail: Fable.exe @ 0x004E1195, 40 bytes (/Os def module: unaligned entry), thiscall `ret`, returns this.
+004e1195	- // Identity: the stored vtable 0x0124258C is RTTI .?AVCTavernGameCardBaseDef@@; PDB name set
+004e1195	- // `??0CTavernGameCardBaseDef@@QAE@XZ`; its only caller is the def factory thunk at 0x004E2DC3 (`jmp`). The catalog label
+004e1195	- // CAIStateGroup_HoverHornetQueen is propagated.
+004e1195	- // Callee: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+004e1195	- // Layout: Ego_r.pdb CTavernGameCardBaseDef: CardOrders vector<CCardPositionsDef> +0x6C, CardPack vector<CCardDef>
+004e1195	- // Ego_r +0x7C -> retail +0x78 (STLport vector 12 bytes). engine/CTavernGameCardBaseDef.h is data-only (flattened
+004e1195	- // vptr, Dinkumware vector sizes), so the class is modelled locally.
+004e1195	- // Shape: STLport 4.6 vector() inlined twice; VC7.1 stores the first through esi and the second through `lea eax`.
+004e1195	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E1195, 40 bytes.
+004e1195	+ // Name: Ego_r.pdb 0x004FC105, FableWin.pdb 0x01BB7209.
+004e1195	+ // Class: engine/CTavernGameCardBaseDef.h with the members of Ego_r.pdb and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004e1195	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004e1195	- template <class _Tp> class allocator { public:
+004e1195	-     allocator() {}
+004e1195	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+004e1195	- class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+004e1195	-     _Value _M_data;
+004e1195	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+004e1195	- template <class _Tp, class _Alloc> class _Vector_base { public:
+004e1195	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) {}
+004e1195	-     _Tp* _M_start;
+004e1195	-     _Tp* _M_finish;
+004e1195	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+004e1195	- template <class _Tp, class _Alloc = allocator<_Tp> >
+004e1195	- class vector : protected _Vector_base<_Tp, _Alloc> { public:
+004e1195	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) {}
+004e1195	- #pragma pack(push, 1)
+004e1195	- class CSubDefClassBase { public:                         // packed 0x25 bytes in retail (CDefClassBase ends in a bit-field byte)
+004e1195	-     CSubDefClassBase();                                  // 0x0044C0C0
+004e1195	-     unsigned char _pad04[0x21];                          // CResource / CDefClassBase members, packed to 0x25
+004e1195	- #pragma pack(pop)
+004e1195	- class CTavernGameCardBaseDef : public CSubDefClassBase { public:
+004e1195	-     CTavernGameCardBaseDef();
+004e1195	-     unsigned char                     _pad25[0x47];     // ControlType .. PackOffset (+0x28 .. +0x6B)
+004e1195	-     std::vector<CCardPositionsDef>    CardOrders;       // +0x6C
+004e1195	-     std::vector<CCardDef>             CardPack;         // +0x78
+004e1722	- // CRumbleDef::CRumbleDef() -- the CShoveHaPennyRegionDef-style base constructor, this class's vtable, then the two members at +0x28 and +0x34 constructed out of line
+004e1722	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CRumbleDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CShoveHaPennyRegionDef_Base.
+004e1722	+ // CRumbleDef::CRumbleDef() -- the constructor of the base class, the class table 0x0124273C, then the constructors of the two maps at +0x28 and +0x34
+004e1722	+ // Leaf: ??0CRumbleDef@@QAE@XZ
+004e1722	- // Callees: the def base constructor @ 0x0044C0C0 (labelled CShoveHaPennyRegionDef::CShoveHaPennyRegionDef, propagated), the member constructors @ 0x004DFAC5 (+0x28) and 0x004DFAE3 (+0x34) (both labelled "CDisplayManager::CopyBackBufferToTexture", propagated). Vtable 0x0124273C = CRumbleDef (rtti-vtables.tsv; the chunk label "CFireheartMinigameDef" is propagated). Shape: the size-optimised module, the first member address formed before the vtable store; `this` is returned.
+004e1722	+ // Identity: in Ego_r.pdb and FableWin.pdb the constructor is the compiler's own; Alloc 0x004E3290 jumps here after operator new.
+004e1722	+ // Callees: ??0CSubDefClassBase 0x0044C0C0, std::map<EQuakeStrength, float> 0x004DFAC5 (QuakeIntensities), std::map<EQuakeLength, float> 0x004DFAE3 (QuakeDurations).
+004e1722	+ #include <new>
+004e1722	+ template <> std::map<EQuakeStrength, float>::map();   // 0x004DFAC5
+004e1722	+ template <> std::map<EQuakeLength, float>::map();     // 0x004DFAE3
+004e1722	- struct CDefMember_004dfac5 { unsigned char _body[12]; CDefMember_004dfac5(); };   // 0x004DFAC5
+004e1722	- struct CDefMember_004dfae3 { unsigned char _body[4];  CDefMember_004dfae3(); };   // 0x004DFAE3
+004e1722	- class CSubDefClassBase { public:               // the def base whose constructor is 0x0044C0C0 (the manifest label names a sibling class)
+004e1722	-     unsigned char _pad[0x24];                      // +0x04 .. +0x28
+004e1722	-     CSubDefClassBase();                 // 0x0044C0C0
+004e1722	- class CRumbleDef : public CSubDefClassBase { public:
+004e1722	-     CDefMember_004dfac5    m_28;                 // +0x28 (12 bytes; constructor 0x004DFAC5)
+004e1722	-     CDefMember_004dfae3    m_34;                 // +0x34 (constructor 0x004DFAE3)
+004e1722	-     CRumbleDef();
+004e1722	+ // The compiler writes the constructor where an object is built; this helper is that place, nothing more (Fidelity: scaffolding, not retail).
+004e1722	+ namespace {
+004e1722	+ CRumbleDef* BuildOne(void* place) { return new (place) CRumbleDef; }
+004e1722	- CRumbleDef::CRumbleDef()
+004e1722	-     : CSubDefClassBase()
+004e2de7	- //   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+004e2de7	- //   deleting destructor and this destructor are emitted.
+004e2de7	+ //   16-byte alignment): `#pragma optimize("s", on)`. The class is destroyed once (DestroyOne) so
+004e2de7	+ //   that the destructor is emitted.
+004e2de7	- class CResource {                                        // vtable 0x012354A4
+004e2de7	-     unsigned long  IVRefCount;                           // +0x04
+004e2de7	-     CResourceList* ResourceList;                         // +0x08
+004e2de7	-     CResource*     PrevResource;                         // +0x0c
+004e2de7	-     CResource*     NextResource;                         // +0x10
+004e2de7	-     unsigned long  ResourceSize;                         // +0x14
+004e2de7	-     unsigned long  LastUsedFrame;                        // +0x18
+004e2de7	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+004e2de7	- #pragma pack(push, 1)
+004e2de7	- class CDefClassBase : public CDefPointeeBase {           // 0x25 bytes
+004e2de7	-     CDefinitionManager* PDefManager;                     // +0x1c
+004e2de7	-     unsigned long       GlobalIndex;                     // +0x20
+004e2de7	-     unsigned char       Setup : 1;                       // +0x24
+004e2de7	-     unsigned char       Template : 1;
+004e2de7	-     unsigned char       DefaultValsApplied : 1;
+004e2de7	- class CSubDefClassBase : public CDefClassBase { };
+004e2de7	- #pragma pack(pop)
+004e2de7	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+004e2de7	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004e2de7	- void* MakeOne() { return new CTavernGameCardBaseDef; }
+004e2de7	+ // Scaffolding, not retail: the qualified call makes VC7.1 write the implicit destructor. It needs no constructor, so this unit holds no class table and no constructor of the bases.
+004e2de7	+ void DestroyOne(CTavernGameCardBaseDef* object) { object->CTavernGameCardBaseDef::~CTavernGameCardBaseDef(); }
+004e32a6	- // CRumbleDef::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CRumbleDef::~CRumbleDef (0x004E32C2), and on bit 0 free
+004e32a6	- //   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
+004e32a6	+ // CRumbleDef::`scalar deleting destructor'(unsigned int flags) -- call the destructor 0x004E32C2, free the block when bit 0 of the flag is set
+004e32a6	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004E32A6, 28 bytes, thiscall `ret 4` (vtable slot 0).
+004e32a6	- // Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+004e32a6	- //   `CRumbleDef_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CRumbleDef@@UAE@XZ 0x004E32C2, its only
+004e32a6	- //   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+004e32a6	- //   ??_GCRumbleDef@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+004e32a6	- //   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+004e32a6	- #pragma optimize("s", on)
+004e32a6	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E32A6, length 28 bytes; slot 0 of the class table 0x0124273C.
+004e32a6	+ // TU: VC7.1 writes it with the class table, in the unit of the constructor 0x004E1722; included below with no code of its own (Option S).
+004e32a6	- class CRumbleDef {
+004e32a6	-     CRumbleDef() { }
+004e32a6	- CRumbleDef* Create_CRumbleDef()
+004e32a6	-     return new CRumbleDef;
+004e32c2	- //   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+004e32c2	- //   deleting destructor and this destructor are emitted.
+004e32c2	+ //   16-byte alignment): `#pragma optimize("s", on)`. The class is destroyed once (DestroyOne) so
+004e32c2	+ //   that the destructor is emitted.
+004e32c2	- class CResource {                                        // vtable 0x012354A4
+004e32c2	-     unsigned long  IVRefCount;                           // +0x04
+004e32c2	-     CResourceList* ResourceList;                         // +0x08
+004e32c2	-     CResource*     PrevResource;                         // +0x0c
+004e32c2	-     CResource*     NextResource;                         // +0x10
+004e32c2	-     unsigned long  ResourceSize;                         // +0x14
+004e32c2	-     unsigned long  LastUsedFrame;                        // +0x18
+004e32c2	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+004e32c2	- #pragma pack(push, 1)
+004e32c2	- class CDefClassBase : public CDefPointeeBase {           // 0x25 bytes
+004e32c2	-     CDefinitionManager* PDefManager;                     // +0x1c
+004e32c2	-     unsigned long       GlobalIndex;                     // +0x20
+004e32c2	-     unsigned char       Setup : 1;                       // +0x24
+004e32c2	-     unsigned char       Template : 1;
+004e32c2	-     unsigned char       DefaultValsApplied : 1;
+004e32c2	- class CSubDefClassBase : public CDefClassBase { };
+004e32c2	- #pragma pack(pop)
+004e32c2	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+004e32c2	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004e32c2	- void* MakeOne() { return new CRumbleDef; }
+004e32c2	+ // Scaffolding, not retail: the qualified call makes VC7.1 write the implicit destructor. It needs no constructor, so this unit holds no class table and no constructor of the bases.
+004e32c2	+ void DestroyOne(CRumbleDef* object) { object->CRumbleDef::~CRumbleDef(); }
+004e9c39	- // _global::Construct_ShopItemDef_004e9c39(CShopItemDef*, const CShopItemDef&) -- STLport _Construct: placement copy-construct one CShopItemDef (CDefClassBase base, the item type, the 28-byte CShopItem)
+004e9c39	- // Leaf: Construct_ShopItemDef_004e9c39
+004e9c39	+ // std::_Construct(CShopItemDef*, const CShopItemDef&) -- STLport _Construct: placement copy-construct one CShopItemDef (CDefClassBase base, the item type, the 28-byte CShopItem)
+004e9c39	+ // Leaf: ??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z
+004e9c39	- // (a bare `push edx ; call`), so the memberwise copy constructor is spelled out and __forceinline.
+004e9c39	- // Layout from engine/CShopItemDef.h (PDB: Type +0x28, Item_* +0x2C..+0x44, sizeof 0x48); modelled locally because the
+004e9c39	- // generated header is a flat byte-packed POD (no base class, no virtual), which cannot express the base copy
+004e9c39	- // constructor. CDefClassBase is 0x25 bytes byte-packed (landed 0x006250B0 model).
+004e9c39	+ // (a bare `push edx ; call`), so the header's switch FABLE_RETAIL_CSHOPITEMDEF_COPY_FORCEINLINE spells it out.
+004e9c39	+ // Layout: engine/CShopItemDef.h (Type +0x28, Item +0x2C, 0x48 bytes) with its whole class table.
+004e9c39	- #pragma pack(push, 1)
+004e9c39	- class CDefClassBase { public:
+004e9c39	-     unsigned char _body[0x21];                     // +0x04..+0x25
+004e9c39	-     CDefClassBase(const CDefClassBase& other);     // 0x0046644C
+004e9c39	- #pragma pack(pop)
+004e9c39	- class CShopItem { public:                                 // 28 bytes, POD
+004e9c39	-     float Quantity;                                // +0x00
+004e9c39	-     float PriceMultiplier;                         // +0x04
+004e9c39	-     float MaxStock;                                // +0x08
+004e9c39	-     long  RestockPeriod;                           // +0x0c
+004e9c39	-     float RestockPeriodRandomness;                 // +0x10
+004e9c39	-     float SalesPerDay;                             // +0x14
+004e9c39	-     float SalesPerDayRandomness;                   // +0x18
+004e9c39	- class CShopItemDef : public CDefClassBase { public:              // vtable 0x0123B644
+004e9c39	-     long Type;                                     // +0x28
+004e9c39	-     CShopItem Item;                                // +0x2c
+004e9c39	-     FABLE_FORCEINLINE CShopItemDef(const CShopItemDef& o) : CDefClassBase(o), Type(o.Type), Item(o.Item) { }
+004e9c39	+ template <class _T1, class _T2> void __fastcall _Construct(_T1* __p, const _T2& __val)
+004e9c39	+     new (__p) _T1(__val);
+004e9c39	+ template void __fastcall _Construct<CShopItemDef, CShopItemDef>(CShopItemDef* __p, const CShopItemDef& __val);
+004e9c39	- void __fastcall Construct_ShopItemDef_004e9c39(CShopItemDef* p, const CShopItemDef& value)
+004e9c39	-     new (p) CShopItemDef(value);
+004eac30	- // Header debt: the def base is modelled by its retail size (0x25 bytes, packed) with its out-of-line copy constructor.
+004eac30	+ // Layout: engine/CPrizeScoreDef.h with its whole class table.
+004eac30	- #pragma pack(push, 1)
+004eac30	- class CDefClassBase {
+004eac30	-     CDefClassBase(const CDefClassBase& other);                          // 0x0046644C
+004eac30	-     unsigned char _base[0x25 - 4];
+004eac30	- #pragma pack(pop)
+004eac30	- class CPrizeScoreDef : public CDefClassBase {
+004eac30	-     FABLE_FORCEINLINE CPrizeScoreDef(const CPrizeScoreDef& other) : CDefClassBase(other), Score(other.Score), Mult(other.Mult) { }
+004eac30	-     float Score;                                          // +0x28
+004eac30	-     long Mult;                                            // +0x2c
+004eac59	- // Leaf: ?CPrizeScoreDef_scalar_deleting_destructor@@YIPAXPAVCPrizeScoreDef@@HI@Z
+004eac59	- #pragma optimize("s", on)
+004eac59	- class CResource {
+004eac59	- class CPrizeScoreDef
+004eac59	- { public:
+004eac59	-     void* vftable;
+004eac59	- extern void* const g_CPrizeScoreDef_vftable;
+004eac59	- void operator delete(void*);
+004eac59	- void* __fastcall CPrizeScoreDef_scalar_deleting_destructor(CPrizeScoreDef* def, int, unsigned int flags)
+004eac59	-     def->vftable = (void*)&g_CPrizeScoreDef_vftable;
+004eac59	-     ((CResource*)(def))->CResource::~CResource();
+004eac59	-     if (flags & 1)
+004eac59	-         operator delete(def);
+004eac59	-     return def;
+004eac59	+ // CPrizeScoreDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CPrizeScoreDef: end the object, then free it when flag bit 0 is set
+004eac59	+ // Leaf: ??_GCPrizeScoreDef@@UAEPAXI@Z
+004eac59	+ // Name: written by the compiler; FableWin.pdb 0x01C2E8EC has it.
+004eac59	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004EAC30, included below with no code of its own (Option S).
+004eac7b	- // Leaf: ?CPrizeScoreDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+004eac7b	- #pragma optimize("s",on)
+004eac7b	- struct CMember { int x; };
+004eac7b	+ // CPrizeScoreDef::Transfer(CPersistContext&) -- persist the two members: Score, then Mult
+004eac7b	+ // Leaf: ?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z
+004eac7b	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004EAC7B, thiscall, `ret 4`; slot 18 of the class table 0x012437D4. Name: Ego_r.pdb 0x004FBEFE, FableWin.pdb 0x01C2E8AD.
+004eac7b	+ // Callees: CPersistContext::Transfer<float> 0x00431061, CPersistContext::Transfer<long> 0x00431102.
+004eac7b	+ #pragma optimize("s", on)
+004eac7b	+ class CPersistContext { public:
+004eac7b	+     template <class T> void Transfer(T& value);
+004eac7b	+ void CPrizeScoreDef::Transfer(CPersistContext& context)
+004eac7b	+     context.Transfer(Score);
+004eac7b	+     context.Transfer(Mult);
+004eac7b	- class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+004eac7b	-     template <class T> void Transfer(T& value);             // 0x00431061 Transfer(float&)
+004eac7b	- class CGuildMasterDef { public:
+004eac7b	-     unsigned char pad0[0x28];
+004eac7b	-     CMember m28;
+004eac7b	-     CMember m2c;
+004eac7b	- void __fastcall CPrizeScoreDef_Transfer(CGuildMasterDef* def, void* edx, CPersistContext* ctx)
+004eac7b	-     ctx->Transfer(*(float*)(&def->m28));
+004eac7b	-     ctx->Transfer(*(long*)(&def->m2c));
+004eac7b	- // Stand-in (owner rule 2026-11-05): CPrizeScoreDef_Transfer for CPrizeScoreDef::Transfer; RTTI vtable slot ?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).
+004eaf7e	- // Header debt: the def base is modelled by its retail size (0x25 bytes, packed) with its out-of-line copy constructor.
+004eaf7e	+ // Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
+004eaf7e	- #pragma pack(push, 1)
+004eaf7e	- class CDefClassBase {
+004eaf7e	-     CDefClassBase(const CDefClassBase& other);                          // 0x0046644C
+004eaf7e	-     unsigned char _base[0x25 - 4];
+004eaf7e	- #pragma pack(pop)
+004eaf7e	- class CShoveHaPennyRegionDef : public CDefClassBase {
+004eaf7e	-     FABLE_FORCEINLINE CShoveHaPennyRegionDef(const CShoveHaPennyRegionDef& other) : CDefClassBase(other), Start(other.Start), Score(other.Score) { }
+004eaf7e	-     float Start;                                          // +0x28
+004eaf7e	-     float Score;                                          // +0x2c
+004eafa7	- // Leaf: ?CShoveHaPennyRegionDef_scalar_deleting_destructor@@YIPAXPAVCShoveHaPennyRegionDef@@HI@Z
+004eafa7	- #pragma optimize("s", on)
+004eafa7	- class CResource {
+004eafa7	- class CShoveHaPennyRegionDef
+004eafa7	- { public:
+004eafa7	-     void* vftable;
+004eafa7	- extern void* const g_CShoveHaPennyRegionDef_vftable;
+004eafa7	- void operator delete(void*);
+004eafa7	- void* __fastcall CShoveHaPennyRegionDef_scalar_deleting_destructor(CShoveHaPennyRegionDef* def, int, unsigned int flags)
+004eafa7	-     def->vftable = (void*)&g_CShoveHaPennyRegionDef_vftable;
+004eafa7	-     ((CResource*)(def))->CResource::~CResource();
+004eafa7	-     if (flags & 1)
+004eafa7	-         operator delete(def);
+004eafa7	-     return def;
+004eafa7	+ // CShoveHaPennyRegionDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CShoveHaPennyRegionDef: end the object, then free it when flag bit 0 is set
+004eafa7	+ // Leaf: ??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
+004eafa7	+ // Name: written by the compiler; Ego_d.pdb has it.
+004eafa7	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004EAF7E, included below with no code of its own (Option S).
+004eb864	+ namespace {
+004eb864	+ // Fidelity: scaffolding, not retail. Never called; it stands before the pragma, so that VC7.1 writes the copy constructor and the deleting destructor of the
+004eb864	+ // base with the setting of their homes.
+004eb864	+ void FirstUse(CSubDefClassBase* object, const CSubDefClassBase& other) { object->CSubDefClassBase::CSubDefClassBase(other); }
+004eb864	- class CDefClassBase { public:                             // 0x28 bytes
+004eb864	-     unsigned char _body[0x24];
+004eb864	-     CDefClassBase(const CDefClassBase& other);     // 0x0046644C
+004eb864	- class CMultiStaticMeshEntryDef : public CDefClassBase { public: // vtable 0x012438A4
+004eb864	-     long          m_28;                            // +0x28
+004eb864	-     bool          m_2c;                            // +0x2c
+004eb864	-     bool          m_2d;                            // +0x2d
+004eb864	-     long          m_30;                            // +0x30
+004eb864	-     long          m_34;                            // +0x34
+004eb864	-     CMultiStaticMeshEntryDef(const CMultiStaticMeshEntryDef& other);
+004eb864	- inline CMultiStaticMeshEntryDef::CMultiStaticMeshEntryDef(const CMultiStaticMeshEntryDef& other)
+004eb864	-     : CDefClassBase(other)
+004eb864	-     m_28 = other.m_28;
+004eb864	-     m_2c = other.m_2c;
+004eb864	-     m_2d = other.m_2d;
+004eb864	-     m_30 = other.m_30;
+004eb864	-     m_34 = other.m_34;
+004eb864	- #pragma inline_depth(0)
+004eb864	- #pragma inline_depth()
+004eb8a1	- // Leaf: ?CMultiStaticMeshEntryDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshEntryDef@@HI@Z
+004eb8a1	- #pragma optimize("s", on)
+004eb8a1	- class CResource {
+004eb8a1	- class CMultiStaticMeshEntryDef
+004eb8a1	- { public:
+004eb8a1	-     void* vftable;
+004eb8a1	- extern void* const g_CMultiStaticMeshEntryDef_vftable;
+004eb8a1	- void operator delete(void*);
+004eb8a1	- void* __fastcall CMultiStaticMeshEntryDef_scalar_deleting_destructor(CMultiStaticMeshEntryDef* def, int, unsigned int flags)
+004eb8a1	-     def->vftable = (void*)&g_CMultiStaticMeshEntryDef_vftable;
+004eb8a1	-     ((CResource*)(def))->CResource::~CResource();
+004eb8a1	-     if (flags & 1)
+004eb8a1	-         operator delete(def);
+004eb8a1	-     return def;
+004eb8a1	+ // CMultiStaticMeshEntryDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CMultiStaticMeshEntryDef: end the object, then free it when flag bit 0 is set
+004eb8a1	+ // Leaf: ??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+004eb8a1	+ // Name: written by the compiler; Ego_d.pdb has it; FableWin.pdb has the ??_E form.
+004eb8a1	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004EB864, included below with no code of its own (Option S).
+004ed161	- // Leaf: ?_M_fill_insert@
+004ed161	+ // Leaf: ?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z
+004ed161	- //   Type +0x28 + the POD CShopItem +0x2C (28 bytes, `rep movsd` x7) -- the landed 0x004E9C39 / 0x004E9BDA model, local
+004ed161	- //   because engine/CShopItemDef.h is a flat POD that cannot express the base class.
+004ed161	+ //   Type +0x28 + the POD CShopItem +0x2C (28 bytes, `rep movsd` x7): engine/CShopItemDef.h with its whole class table.
+004ed161	+ #pragma optimize("s", on)
+004ed161	- class CResource {
+004ed161	- class CDefPointeeBase : public CResource {      // vtable 0x01230BA0
+004ed161	-     ~CDefPointeeBase() { }
+004ed161	- #pragma pack(push, 1)
+004ed161	- class CDefClassBase : public CDefPointeeBase {       // 0x25 bytes, byte-packed (landed 0x004E9C39 / 0x004E9BDA model)
+004ed161	-     unsigned char _body[0x21];                       // +0x04..+0x25
+004ed161	-     CDefClassBase(const CDefClassBase& other);       // 0x0046644C
+004ed161	-     CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+004ed161	- #pragma pack(pop)
+004ed161	- class CShopItem { public:                                   // 28 bytes, POD
+004ed161	-     float Quantity;                                  // +0x00
+004ed161	-     float PriceMultiplier;                           // +0x04
+004ed161	-     float MaxStock;                                  // +0x08
+004ed161	-     long  RestockPeriod;                             // +0x0c
+004ed161	-     float RestockPeriodRandomness;                   // +0x10
+004ed161	-     float SalesPerDay;                               // +0x14
+004ed161	-     float SalesPerDayRandomness;                     // +0x18
+004ed161	- class CShopItemDef : public CDefClassBase {          // vtable 0x0123B644, 0x48 bytes
+004ed161	-     long      Type;                                  // +0x28
+004ed161	-     CShopItem Item;                                  // +0x2c
+004ed161	-     FABLE_FORCEINLINE CShopItemDef(const CShopItemDef& o) : CDefClassBase(o), Type(o.Type), Item(o.Item) { }
+004ed161	-     FABLE_FORCEINLINE CShopItemDef& operator=(const CShopItemDef& o)
+004ed161	-         CDefClassBase::operator=(o);
+004ed161	-         Type = o.Type;
+004ed161	-         Item = o.Item;
+004ed161	-         return *this;
+004ed953	- #pragma optimize("y", off)
+004ed953	- #pragma optimize("s", on)
+004ed953	+ #pragma optimize("s", on)
+004ed953	+ namespace {
+004ed953	+ // Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
+004ed953	+ CPrizeScoreDef* FirstUse(const CPrizeScoreDef& other) { return new CPrizeScoreDef(other); }
+004ed953	+ // The one-argument resize is the function 0x004EDA32 of another unit: declared only, so no copy of it or of the constructor 0x007D10C0 is written here.
+004ed953	+ template<> void std::vector<CPrizeScoreDef>::resize(std::vector<CPrizeScoreDef>::size_type newSize);
+004ed953	+ #pragma optimize("y", off)
+004eda32	- #pragma optimize("y", off)
+004eda32	- #pragma optimize("s", on)
+004eda32	+ #pragma optimize("s", on)
+004eda32	+ namespace {
+004eda32	+ // Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
+004eda32	+ CPrizeScoreDef* FirstUse(const CPrizeScoreDef& other) { return new CPrizeScoreDef(other); }
+004eda32	+ #pragma optimize("", on)
+004eda32	+ // The compiler's own constructor, 0x007D10C0. Written with this setting its copy in this object equals the home; expanded in resize, which is built for size,
+004eda32	+ // it calls CSubDefClassBase() 0x0044C0C0, as in Fable.exe.
+004eda32	+ FABLE_FORCEINLINE CPrizeScoreDef::CPrizeScoreDef() { }
+004eda32	+ #pragma optimize("s", on)
+004eda32	+ #pragma optimize("y", off)
+004edb3e	- // Leaf: ?_M_fill_insert@
+004edb3e	+ // Leaf: ?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z
+004edb3e	- //   Score +0x28 + Mult +0x2C -- the 0x004ED161 model.
+004edb3e	+ //   Score +0x28 + Mult +0x2C: engine/CPrizeScoreDef.h with its whole class table.
+004edb3e	+ #pragma optimize("s", on)
+004edb3e	+ namespace {
+004edb3e	+ // Fidelity: scaffolding, not retail. Never called; it stands before the "y" pragma, so that VC7.1 writes the copy constructor and the deleting destructor of the
+004edb3e	+ // class without a frame, as their homes 0x004EDC9B and 0x004EAC59 have none.
+004edb3e	+ void FirstUse(CPrizeScoreDef* object, const CPrizeScoreDef& other) { object->CPrizeScoreDef::CPrizeScoreDef(other); }
+004edb3e	- class CResource {
+004edb3e	- class CDefPointeeBase : public CResource {      // vtable 0x01230BA0
+004edb3e	-     ~CDefPointeeBase() { }
+004edb3e	- #pragma pack(push, 1)
+004edb3e	- class CDefClassBase : public CDefPointeeBase {       // 0x25 bytes, byte-packed (landed 0x004E9C39 / 0x004E9BDA model)
+004edb3e	-     unsigned char _body[0x21];                       // +0x04..+0x25
+004edb3e	-     CDefClassBase(const CDefClassBase& other);       // 0x0046644C
+004edb3e	-     CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+004edb3e	- #pragma pack(pop)
+004edb3e	- class CPrizeScoreDef : public CDefClassBase {        // vtable 0x012437D4, 0x30 bytes (Ego_r.pdb)
+004edb3e	-     float Score;                                     // +0x28
+004edb3e	-     long  Mult;                                      // +0x2c
+004edb3e	-     // copy constructor: the implicit one (under "s" VC7.1 emits it out of line, 0x004EDC9B)
+004edb3e	-     FABLE_FORCEINLINE CPrizeScoreDef& operator=(const CPrizeScoreDef& o)
+004edb3e	-         CDefClassBase::operator=(o);
+004edb3e	-         Score = o.Score;
+004edb3e	-         Mult = o.Mult;
+004edb3e	-         return *this;
+004edc9b	+ namespace {
+004edc9b	+ // Fidelity: scaffolding, not retail. Never called; it stands before the pragma, so that VC7.1 writes the copy constructor and the deleting destructor of the
+004edc9b	+ // base with the setting of their homes.
+004edc9b	+ void FirstUse(CSubDefClassBase* object, const CSubDefClassBase& other) { object->CSubDefClassBase::CSubDefClassBase(other); }
+004edc9b	- class CDefClassBase { public:
+004edc9b	-     unsigned char _body[0x24];                   // +0x04..+0x27 (PDefManager, GlobalIndex, flag bits)
+004edc9b	-     CDefClassBase(const CDefClassBase& other);   // 0x0046644C
+004edc9b	- class CPrizeScoreDef : public CDefClassBase { public:
+004edc9b	-     long Score;                                  // +0x28 (float in the PDB; copied as a dword)
+004edc9b	-     long Mult;                                   // +0x2C
+004edc9b	-     CPrizeScoreDef(const CPrizeScoreDef& other);
+004edc9b	- inline CPrizeScoreDef::CPrizeScoreDef(const CPrizeScoreDef& other)
+004edc9b	-     : CDefClassBase(other), Score(other.Score), Mult(other.Mult)
+004edc9b	- #pragma inline_depth(0)
+004edc9b	- #pragma inline_depth()
+004edf0a	- #pragma optimize("y", off)
+004edf0a	- #pragma optimize("s", on)
+004edf0a	+ #pragma optimize("s", on)
+004edf0a	+ namespace {
+004edf0a	+ // Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
+004edf0a	+ CMultiStaticMeshEntryDef* FirstUse(const CMultiStaticMeshEntryDef& other) { return new CMultiStaticMeshEntryDef(other); }
+004edf0a	+ #pragma optimize("y", off)
+00625160	- // 00625160 NUISystem::CUIStateDef scalar deleting destructor
+00625160	+ // NUISystem::CUIStateDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0125871C: run the destructor, then free the object when flag bit 0 is set
+00625160	- // Flags: /Gr
+00625160	+ // Flags: /O2 /Oy /W3 /Gr
+00625160	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00625160, 70 bytes.
+00625160	+ // TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00630350, included below with no code of its own (Option S).
+00625160	- // Inline-budget: the original transfer expands resize(n), then calls the real constructor, resize(n,value) and ordinary destructor.
+00625160	- template void CPersistContext::TransferVectorOfSubComponents(std::vector<NUISystem::CUIStateDef>&);
+006301a0	- // Shape: the def-dtor model of the landed CUIStateDef::~CUIStateDef 0x00624DC0 (empty user dtor on CDefPointeeBase, the
+006301a0	- //   intermediate def bases with generated dtors store no vtable); STLport containers with inline destructors: vector =
+006301a0	- //   destroy range + `if (start) free(start)`, map = clear() (erase root, reset header links, zero count) + header free.
+006301a0	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+006301a0	- // NF50 (round 7): ActionMap is the shared stlport/fable_map.h map<unsigned long, CCharString> (Ego_r.pdb CUIDef::ActionMap; was the
+006301a0	- // local CRbTree<1>), so its inline destructor's erase call @ 0x00630D90 binds the STLport
+006301a0	- // ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCCharString@@@std@@@2@@Z
+006301a0	- // (nf44 entry 55). CWideString / CCharString come from the shared fable_string.h (the local CWideString stand-in is gone). The other
+006301a0	- // containers, CResource / CDefPointeeBase and the CUIDef layout stay the row's pre-existing local models (NF50 NOTES).
+006301a0	+ // Model: engine/NUISystem_CUIDef.h (FABLE_RETAIL_CUIDEF) with the complete CUIStateDef; the destructor body is empty, the members and the
+006301a0	+ //   compiler-generated destructors of the definition bases do the work, and those bases store no vtable of their own.
+006301a0	- class CResource { public:                                    // engine/CResource.h: the 0x1c-byte root
+006301a0	- class CDefPointeeBase : public CResource { public:                  // vtable 0x01230BA0
+006301a0	-     ~CDefPointeeBase() { }
+006301a0	- template<class T> inline void _Destroy(T* first, T* last)
+006301a0	-     for (; first != last; ++first)
+006301a0	-         first->~T();
+006301a0	- template<class T> struct CRetailVector {                    // STLport vector<T> (12 bytes)
+006301a0	-     T* _M_start;
+006301a0	-     T* _M_finish;
+006301a0	-     T* _M_end_of_storage;
+006301a0	-     ~CRetailVector()
+006301a0	-         _Destroy(_M_start, _M_finish);
+006301a0	-         if (_M_start)
+006301a0	-             free(_M_start);
+006301a0	- struct CRbTreeNode {
+006301a0	-     long         _M_color;                                  // +0x00
+006301a0	-     CRbTreeNode* _M_parent;                                 // +0x04
+006301a0	-     CRbTreeNode* _M_left;                                   // +0x08
+006301a0	-     CRbTreeNode* _M_right;                                  // +0x0c
+006301a0	- template<int Kind> struct CRbTree {                         // STLport map (12 bytes): header node, count, empty compare
+006301a0	-     CRbTreeNode*  _M_header;                                // +0x00
+006301a0	-     unsigned long _M_node_count;                            // +0x04
+006301a0	-     unsigned char _M_key_compare;                           // +0x08
+006301a0	-     void _M_erase(CRbTreeNode* x);                          // 0x00630A10 / 0x00630D90 / 0x0042FE07
+006301a0	-     void clear()
+006301a0	-         if (_M_node_count != 0) {
+006301a0	-             _M_erase(_M_header->_M_parent);
+006301a0	-             _M_header->_M_left = _M_header;
+006301a0	-             _M_header->_M_parent = 0;
+006301a0	-             _M_header->_M_right = _M_header;
+006301a0	-             _M_node_count = 0;
+006301a0	-     ~CRbTree()
+006301a0	-         clear();
+006301a0	-         if (_M_header)
+006301a0	-             free(_M_header);
+006301a0	- class CUIStateDef { public:                                        // 0x7c bytes, virtual destructor in slot 0
+006301a0	-     unsigned char _body[0x78];
+006301a0	- #pragma pack(push, 1)                                       // def classes are byte packed in retail
+006301a0	- struct CParentDefClassBase : CDefPointeeBase {              // 0x39 bytes
+006301a0	-     unsigned char                _pad04[0x29 - 0x04];
+006301a0	-     CRetailVector<unsigned long> SubDefInfoMap;             // +0x29
+006301a0	-     unsigned char                _pad35[0x39 - 0x35];
+006301a0	- class CUIDef : public CParentDefClassBase { public:                       // vtable 0x01259F8C
+006301a0	-     unsigned char              _pad39[3];
+006301a0	-     long                       Type;                        // +0x3c
+006301a0	-     CRetailVector<CUIStateDef> States;                      // +0x40
+006301a0	-     unsigned long              MeshIndex;                   // +0x4c
+006301a0	-     long                       Font;                        // +0x50 CDefString
+006301a0	-     CWideString                TextValue;                   // +0x54
+006301a0	-     float                      Height;                      // +0x58
+006301a0	-     float                      Width;                       // +0x5c
+006301a0	-     long                       ExpansionType;               // +0x60
+006301a0	-     CRbTree<0>                 Sprites;                     // +0x64 map<ETableSprites, long>
+006301a0	-     CRetailVector<long>        Children;                    // +0x70
+006301a0	-     CRetailVector<unsigned long> HorizontalSeparations;     // +0x7c
+006301a0	-     CRetailVector<unsigned long> VerticalSeparations;       // +0x88
+006301a0	-     CRetailVector<unsigned long> NonScrollingChildren;      // +0x94
+006301a0	-     unsigned char              _padA0[0x1a8 - 0xa0];        // MeshType .. Redefiner
+006301a0	-     std::map<unsigned long, CCharString> ActionMap;         // +0x1a8 (stlport/fable_map.h)
+006301a0	-     std::map<unsigned long, unsigned long> ActionMapAliases;            // +0x1b4 map<unsigned long, unsigned long>
+006301a0	-     CRetailVector<unsigned long> ActionOrder;               // +0x1c0
+006301a0	-     unsigned char              _pad1cc[0x1d8 - 0x1cc];      // edit-box settings
+006301a0	-     CWideString                MovieFilename;               // +0x1d8
+006301a0	-     unsigned char              _pad1dc[4];                  // LayerIndependant
+006301a0	-     CRetailVector<unsigned long> SwappingStates;            // +0x1e0
+006301a0	-     CRetailVector<float>       SwappingTimes;               // +0x1ec
+006301a0	-     unsigned char              _pad1f8[0x214 - 0x1f8];      // BastardChild .. RightClickedState
+006301a0	-     CRetailVector<unsigned long> ShapeChildren;             // +0x214
+006301a0	-     unsigned char              _pad220[0x22c - 0x220];      // UseViewArea, PCStyle, Sprite2DFlag
+006301a0	-     ~CUIDef();
+006301a0	- #pragma pack(pop)
+00630350	- // Leaf: ??0CUIStateDef
+00630350	+ // Leaf: ??0CUIStateDef@NUISystem@@QAE@XZ
+00630350	- class CResource { public:
+00630350	-     unsigned char _body[0x18];                     // +0x04..+0x1c
+00630350	-     CResource();                                   // 0x009FBEC0
+00630350	- #pragma pack(push, 1)
+00630350	- struct __declspec(novtable) CDefClassBase : CResource {
+00630350	-     void*         PDefManager;                     // +0x1c
+00630350	-     unsigned long GlobalIndex;                     // +0x20 (not initialised here)
+00630350	-     unsigned char Setup : 1;                       // +0x24
+00630350	-     unsigned char Template : 1;
+00630350	-     unsigned char DefaultValsApplied : 1;
+00630350	-     CDefClassBase() : CResource(), PDefManager(0), Setup(0), Template(0), DefaultValsApplied(0) { }
+00630350	- #pragma pack(pop)
+00630350	- class CDefString { public:
+00630350	-     long TablePos;
+00630350	-     CDefString() : TablePos(-1) { }
+00630350	- template <class T> struct allocator { allocator() { } };
+00630350	- template <class T, class A> struct _STLP_alloc_proxy : A {
+00630350	-     T _M_data;
+00630350	-     _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+00630350	- template <class T> struct _Vector_base {
+00630350	-     T* _M_start;
+00630350	-     T* _M_finish;
+00630350	-     _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+00630350	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+00630350	- template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T> (12 bytes in retail)
+00630350	-     CRetailVector() : _Vector_base<T>(allocator<T>()) { }
+00630350	- struct CKeyPairCompareLess { };
+00630350	- struct CSubDefInfoMap {                            // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, ...>
+00630350	-     CRetailVector<CSubDefInfoPair> Vector;         // +0x00
+00630350	-     CKeyPairCompareLess Compare;                   // +0x0c
+00630350	-     bool                Dirty;                     // +0x0d
+00630350	-     CSubDefInfoMap() : Dirty(false) { }
+00630350	- #pragma pack(push, 1)
+00630350	- struct __declspec(novtable) CParentDefClassBase : CDefClassBase {
+00630350	-     CDefString     InstantiationName;              // +0x25
+00630350	-     CSubDefInfoMap SubDefInfoMap;                  // +0x29
+00630350	-     CParentDefClassBase() { }
+00630350	- #pragma pack(pop)
+00630350	- class C2DVector { public: float X, Y; };
+00630350	- class CRGBFloatColour { public: float R, G, B, A; };
+00630350	- struct CUIStateDef : CParentDefClassBase {         // vtable 0x0125871C
+00630350	-     unsigned long   GraphicIndex;                  // +0x3c
+00630350	-     unsigned long   StateChangeFlag;               // +0x40
+00630350	-     long            StateChangeType;               // +0x44 EStateChangeType
+00630350	-     C2DVector       Position;                      // +0x48
+00630350	-     C2DVector       Zoom;                          // +0x50
+00630350	-     CRGBFloatColour Colour;                        // +0x58
+00630350	-     float           UpdateTime;                    // +0x68
+00630350	-     CRetailVector<unsigned long> ChildrenNotAffected;   // +0x6c
+00630350	-     bool            LinearChange;                  // +0x78
+00630350	-     CUIStateDef();
+00630350	-     StateChangeType = 0;
+00630350	+     StateChangeType = STATE_CHANGE_SIMULTANEOUS;
+00630350	+ namespace {
+00630350	+ // Fidelity: scaffolding, not retail: an object that ends in this unit makes VC7.1 write the destructor as a function, so the copy of
+00630350	+ //   ??_GCUIStateDef@NUISystem@@UAEPAXI@Z has the 70 bytes of its home 0x00625160.
+00630350	+ void ConstructLocal()
+00630350	+     NUISystem::CUIStateDef local;
+007d10c0	- // Header debt: engine/CDefClassBase.h is a flat layout without the base chain / constructor.
+007d10c0	- class CResource {
+007d10c0	-     CResource();                                          // 0x009FBEC0
+007d10c0	-     unsigned char _body[0x18];
+007d10c0	- #pragma pack(push, 1)
+007d10c0	- class __declspec(novtable) CDefClassBase : public CResource {
+007d10c0	-     CDefClassBase() : PDefManager(0) { Setup = 0; Template = 0; DefaultValsApplied = 0; }
+007d10c0	-     CDefinitionManager* PDefManager;                      // +0x1c
+007d10c0	-     unsigned long GlobalIndex;                            // +0x20
+007d10c0	-     unsigned char Setup : 1;                              // +0x24
+007d10c0	-     unsigned char Template : 1;
+007d10c0	-     unsigned char DefaultValsApplied : 1;
+007d10c0	- #pragma pack(pop)
+007d10c0	- class CPrizeScoreDef : public CDefClassBase {
+007d10c0	-     CPrizeScoreDef();
+007d10c0	-     float Score;                                          // +0x28
+007d10c0	-     long Mult;                                            // +0x2c
+007d10c0	- inline CPrizeScoreDef::CPrizeScoreDef()
+007d10c0	+ #pragma optimize("s", on)
+007d10c0	+ namespace {
+007d10c0	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d10c0	+ // the one of Fable.exe is written for size.
+007d10c0	+ CPrizeScoreDef* FirstUse(const CPrizeScoreDef& other) { return new CPrizeScoreDef(other); }
+007d10c0	+ #pragma optimize("", on)
+007d10c0	- #pragma inline_depth(0)
+007d10c0	- #pragma inline_depth()
+007d10f0	- // Header debt: engine/CDefClassBase.h is a flat layout without the base chain / constructor.
+007d10f0	- class CResource {
+007d10f0	-     CResource();                                          // 0x009FBEC0
+007d10f0	-     unsigned char _body[0x18];
+007d10f0	- #pragma pack(push, 1)
+007d10f0	- class __declspec(novtable) CDefClassBase : public CResource {
+007d10f0	-     CDefClassBase() : PDefManager(0) { Setup = 0; Template = 0; DefaultValsApplied = 0; }
+007d10f0	-     CDefinitionManager* PDefManager;                      // +0x1c
+007d10f0	-     unsigned long GlobalIndex;                            // +0x20
+007d10f0	-     unsigned char Setup : 1;                              // +0x24
+007d10f0	-     unsigned char Template : 1;
+007d10f0	-     unsigned char DefaultValsApplied : 1;
+007d10f0	- #pragma pack(pop)
+007d10f0	- class CShoveHaPennyRegionDef : public CDefClassBase {
+007d10f0	-     CShoveHaPennyRegionDef();
+007d10f0	-     float Start;                                          // +0x28
+007d10f0	-     float Score;                                          // +0x2c
+007d10f0	- inline CShoveHaPennyRegionDef::CShoveHaPennyRegionDef()
+007d10f0	+ #pragma optimize("s", on)
+007d10f0	+ namespace {
+007d10f0	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d10f0	+ // the one of Fable.exe is written for size.
+007d10f0	+ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
+007d10f0	+ #pragma optimize("", on)
+007d10f0	- #pragma inline_depth(0)
+007d10f0	- #pragma inline_depth()
+007d22f0	- // Leaf: ??$__uninitialized_copy@
+007d22f0	+ // Leaf: ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+007d22f0	- // Layout: local model (engine/CDefClassBase.h is the flattened POD view; the copy needs the polymorphic class).
+007d22f0	+ // Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
+007d22f0	+ #pragma optimize("s", on)
+007d22f0	+ namespace {
+007d22f0	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d22f0	+ // the one of Fable.exe is written for size.
+007d22f0	+ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
+007d22f0	+ #pragma optimize("", on)
+007d22f0	- class CDefClassBase {
+007d22f0	-     unsigned char _pad04[0x24];                         // +0x04 .. +0x27 (PDefManager +0x1c, GlobalIndex +0x20, flags +0x24)
+007d22f0	-     CDefClassBase(const CDefClassBase& other);          // 0x0046644C
+007d22f0	- class CShoveHaPennyRegionDef : public CDefClassBase {   // 48 bytes, vtable 0x0124383C
+007d22f0	-     float Start;                                        // +0x28
+007d22f0	-     float Score;                                        // +0x2c
+007d2370	- // Leaf: ??$__uninitialized_fill_n@
+007d2370	+ // Leaf: ??$__uninitialized_fill_n@PAVCShoveHaPennyRegionDef@@IV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@IABV1@ABU__false_type@0@@Z
+007d2370	- // Model: local -- the generated engine/CDefClassBase.h is pack(1) at 0x25 bytes, which would put Start at +0x25; retail
+007d2370	- //   has it at +0x28.
+007d2370	+ // Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
+007d2370	+ #pragma optimize("s", on)
+007d2370	+ namespace {
+007d2370	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d2370	+ // the one of Fable.exe is written for size.
+007d2370	+ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
+007d2370	+ #pragma optimize("", on)
+007d2370	- class CDefClassBase {
+007d2370	-     unsigned char       BaseData[0x18];         // +0x04 (base-class subobject)
+007d2370	-     CDefinitionManager* PDefManager;            // +0x1C
+007d2370	-     unsigned long       GlobalIndex;            // +0x20
+007d2370	-     unsigned char       DefaultValsApplied : 1; // +0x24
+007d2370	-     CDefClassBase(const CDefClassBase& other);  // 0x0046644C
+007d2370	- class CShoveHaPennyRegionDef : public CDefClassBase {
+007d2370	-     float Start;                                // +0x28
+007d2370	-     float Score;                                // +0x2C
+007d23b0	- // Leaf: ?_M_insert_overflow@
+007d23b0	+ // Leaf: ?_M_insert_overflow@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXPAVCShoveHaPennyRegionDef@@ABV3@ABU__false_type@2@I_N@Z
+007d23b0	- class CResource {                                          // 28 bytes
+007d23b0	-     long           m_refCount;                             // +0x04
+007d23b0	-     CResourceList* ResourceList;                           // +0x08
+007d23b0	-     CResource*     PrevResource;                           // +0x0C
+007d23b0	-     CResource*     NextResource;                           // +0x10
+007d23b0	-     unsigned long  ResourceSize;                           // +0x14
+007d23b0	-     unsigned long  LastUsedFrame;                          // +0x18
+007d23b0	- class CDefPointeeBase : public CResource {                 // vtable 0x01230BA0
+007d23b0	-     ~CDefPointeeBase() { }
+007d23b0	- #pragma pack(push, 1)
+007d23b0	- class CDefClassBase : public CDefPointeeBase {             // 0x25 bytes
+007d23b0	-     CDefinitionManager* PDefManager;                       // +0x1C
+007d23b0	-     unsigned long       GlobalIndex;                       // +0x20
+007d23b0	-     unsigned char       Setup : 1;                         // +0x24 bit 0
+007d23b0	-     unsigned char       Template : 1;                      // +0x24 bit 1
+007d23b0	-     unsigned char       DefaultValsApplied : 1;            // +0x24 bit 2
+007d23b0	-     CDefClassBase(const CDefClassBase& other);             // 0x0046644C
+007d23b0	- #pragma pack(pop)
+007d23b0	- class CShoveHaPennyRegionDef : public CDefClassBase {      // 0x30 bytes, vtable 0x0124383C
+007d23b0	-     float Start;                                           // +0x28
+007d23b0	-     float Score;                                           // +0x2C
+007d23b0	+ #pragma optimize("s", on)
+007d23b0	+ namespace {
+007d23b0	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d23b0	+ // the one of Fable.exe is written for size.
+007d23b0	+ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
+007d23b0	+ #pragma optimize("", on)
+007d24f0	- // Leaf: ?_M_fill_insert@
+007d24f0	+ // Leaf: ?_M_fill_insert@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXPAVCShoveHaPennyRegionDef@@IABV3@@Z
+007d24f0	- class CResource {                                          // 28 bytes
+007d24f0	-     long           m_refCount;                             // +0x04
+007d24f0	-     CResourceList* ResourceList;                           // +0x08
+007d24f0	-     CResource*     PrevResource;                           // +0x0C
+007d24f0	-     CResource*     NextResource;                           // +0x10
+007d24f0	-     unsigned long  ResourceSize;                           // +0x14
+007d24f0	-     unsigned long  LastUsedFrame;                          // +0x18
+007d24f0	-     CResource(const CResource& other);                     // 0x0046649A
+007d24f0	- class CDefPointeeBase : public CResource {                 // vtable 0x01230BA0
+007d24f0	-     ~CDefPointeeBase() { }
+007d24f0	- #pragma pack(push, 1)
+007d24f0	- class CDefClassBase : public CDefPointeeBase {             // 0x25 bytes
+007d24f0	-     CDefinitionManager* PDefManager;                       // +0x1C
+007d24f0	-     unsigned long       GlobalIndex;                       // +0x20
+007d24f0	-     unsigned char       Setup : 1;                         // +0x24 bit 0
+007d24f0	-     unsigned char       Template : 1;                      // +0x24 bit 1
+007d24f0	-     unsigned char       DefaultValsApplied : 1;            // +0x24 bit 2
+007d24f0	-     CDefClassBase(const CDefClassBase& other);             // 0x0046644C
+007d24f0	- #pragma pack(pop)
+007d24f0	- class CShoveHaPennyRegionDef : public CDefClassBase {      // 0x30 bytes, vtable 0x0124383C
+007d24f0	-     float Start;                                           // +0x28
+007d24f0	-     float Score;                                           // +0x2C
+007d24f0	+ #pragma optimize("s", on)
+007d24f0	+ // The body of the landed home 0x0046644C (the shared header declares it): with it VC7.1 sees that the construction of x_copy leaves the vector alone. A second strong definition, as before this kit.
+007d24f0	+ __declspec(noinline) CDefClassBase::CDefClassBase(const CDefClassBase& other)
+007d24f0	+     : CDefPointeeBase(other), PDefManager(other.PDefManager), GlobalIndex(other.GlobalIndex),
+007d24f0	+       Setup(other.Setup), Template(other.Template), DefaultValsApplied(other.DefaultValsApplied)
+007d24f0	+ #pragma optimize("", on)
+007d24f0	+ #pragma optimize("s", on)
+007d24f0	+ namespace {
+007d24f0	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d24f0	+ // the one of Fable.exe is written for size.
+007d24f0	+ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
+007d24f0	+ #pragma optimize("", on)
+007d24f0	- __declspec(noinline) CResource::CResource(const CResource& other)            // 0x0046649A
+007d24f0	-     : m_refCount(other.m_refCount), ResourceList(other.ResourceList), PrevResource(other.PrevResource),
+007d24f0	-       NextResource(other.NextResource), ResourceSize(other.ResourceSize), LastUsedFrame(other.LastUsedFrame)
+007d24f0	- __declspec(noinline) CDefClassBase::CDefClassBase(const CDefClassBase& other)  // 0x0046644C
+007d24f0	-     : CDefPointeeBase(other), PDefManager(other.PDefManager), GlobalIndex(other.GlobalIndex),
+007d24f0	-       Setup(other.Setup), Template(other.Template), DefaultValsApplied(other.DefaultValsApplied)
+007d26e0	- // Leaf: resize
+007d26e0	+ // Leaf: ?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z
+007d26e0	- class CResource { public:                                           // vtable 0x012354A4, 0x1c bytes
+007d26e0	-     unsigned char _resource[0x18];                           // +0x04 refcount, resource list links, size, last used frame
+007d26e0	-     CResource();                                             // 0x009FBEC0
+007d26e0	- class CDefPointeeBase : public CResource { public:                         // vtable 0x01230BA0
+007d26e0	-     CDefPointeeBase() { }
+007d26e0	- class CDefClassBase : public CDefPointeeBase { public:                     // vtable 0x01230BCC
+007d26e0	-     CDefinitionManager* PDefManager;                         // +0x1c
+007d26e0	-     unsigned long       GlobalIndex;                         // +0x20 (left uninitialised)
+007d26e0	-     unsigned char       Setup : 1;                           // +0x24 bit 0
+007d26e0	-     unsigned char       Template : 1;                        // +0x24 bit 1
+007d26e0	-     unsigned char       DefaultValsApplied : 1;              // +0x24 bit 2
+007d26e0	-     CDefClassBase() : PDefManager(0)
+007d26e0	-         Setup = 0;
+007d26e0	-         Template = 0;
+007d26e0	-         DefaultValsApplied = 0;
+007d26e0	- class CShoveHaPennyRegionDef : public CDefClassBase { public:              // vtable 0x0124383C, 0x30 bytes
+007d26e0	-     float Start;                                             // +0x28
+007d26e0	-     float Score;                                             // +0x2c
+007d26e0	+ #pragma optimize("s", on)
+007d26e0	+ namespace {
+007d26e0	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d26e0	+ // the one of Fable.exe is written for size.
+007d26e0	+ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
+007d26e0	+ #pragma optimize("", on)
+007d26e0	- template<class T> struct vector {                            // STLport vector: start/finish/end
+007d26e0	+ template <class T> class allocator;
+007d26e0	+ template <class T, class A = allocator<T> > class vector { public:                            // STLport vector: start/finish/end
+007d26e0	- template struct std::vector<CShoveHaPennyRegionDef>;
+007d26e0	+ template class std::vector<CShoveHaPennyRegionDef>;
+007d7a00	- #pragma pack(push, 1)
+007d7a00	- class CResource { public:
+007d7a00	-     unsigned char _body[0x18];                  // +0x04..+0x1b
+007d7a00	-     CResource();                                // 0x009FBEC0
+007d7a00	- struct __declspec(novtable) CDefinitionBase : CResource {   // abstract: no vtable store of its own
+007d7a00	-     long          m_defIndex;                   // +0x1c
+007d7a00	-     long          m_reserved;                   // +0x20 (not initialised here)
+007d7a00	-     unsigned char m_flags : 3;                  // +0x24 low three bits
+007d7a00	-     CDefinitionBase() : CResource(), m_defIndex(0), m_flags(0) { }
+007d7a00	- class CDefString { public:                             // a name index into the def string table
+007d7a00	-     long m_index;
+007d7a00	-     CDefString() : m_index(-1) { }
+007d7a00	- struct __declspec(novtable) CCardDefBase : CDefinitionBase {   // abstract: the card members
+007d7a00	-     CDefString    m_name;                       // +0x25
+007d7a00	-     long*         m_first;                      // +0x29 retail vector<long>: first
+007d7a00	-     long*         m_last;                       // +0x2d                      last
+007d7a00	-     long*         m_end;                        // +0x31                      end
+007d7a00	-     unsigned char m_pad35;                      // +0x35
+007d7a00	-     unsigned char m_flag;                       // +0x36
+007d7a00	-     CCardDefBase() : CDefinitionBase(), m_name(), m_first(0), m_last(0), m_end(0), m_flag(0) { }
+007d7a00	- class CCardDef : public CCardDefBase { public:                // vtable 0x01243A44
+007d7a00	-     CCardDef();
+007d7a00	- #pragma pack(pop)
+007d7a00	- inline CCardDef::CCardDef()
+007d7a00	-     : CCardDefBase()
+007d7a00	+ #pragma optimize("s", on)
+007d7a00	+ namespace {
+007d7a00	+ // Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
+007d7a00	+ // the one of Fable.exe is written for size.
+007d7a00	+ CCardDef* FirstUse(const CCardDef& other) { return new CCardDef(other); }
+007d7a00	- #pragma inline_depth(0)
+007d7a00	- #pragma inline_depth()
+00f25cb0	- // CUnprovenDef_00f25cb0::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the member, then the base's inline destructor and the next base's), then free this when bit 0 of flags is set
+00f25cb0	- // Leaf: ??_GCUnprovenDef_00f25cb0@@UAEPAXI@Z
+00f25cb0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00F25CB0, 46 bytes, thiscall, `ret 4`, returns this.
+00f25cb0	- // Identity (descriptive): no reference reaches it (an out-of-line COMDAT); it destroys a 12-byte container at +0x2C through 0x00F25CE0 (landed as a CRetailVector stand-in over 0x3c-byte polymorphic elements) and runs CDefPointeeBase's inline destructor (vptr 0x01230BA0) and ~CResource 0x009FC550: a def class of the def-system TU around 0x00F25CB0, unnamed by the PDB name sets.
+00f25cb0	- // Callees: 0x00F25CE0 (the member's destructor), the CDefPointeeBase vptr (0x01230BA0), CResource::~CResource 0x009FC550, operator delete 0x00BFE9BC.
+00f25cb0	- // Shape (family K050, representative 0x00996F00): an implicit destructor stores no vptr of its own; the base's user-declared
+00f25cb0	- //   inline destructor does (the vptr store sits between the member destructor and the base call). A `new` of the class
+00f25cb0	- //   makes VC7.1 emit the vtable and the ??_G COMDAT.
+00f25cb0	- class CResource {                                        // RTTI base of CDefPointeeBase
+00f25cb0	-     CResource();
+00f25cb0	-     unsigned char _resource[8];                          // +0x04 (not touched here)
+00f25cb0	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+00f25cb0	-     CDefPointeeBase() { }
+00f25cb0	- class CUnprovenMember_00f25cb0 {                            // descriptive: the 12-byte container destroyed by 0x00F25CE0
+00f25cb0	-     CUnprovenMember_00f25cb0();
+00f25cb0	-     ~CUnprovenMember_00f25cb0();                            // 0x00F25CE0 (destroys its 0x3c-byte polymorphic elements)
+00f25cb0	-     unsigned char _body[12];
+00f25cb0	- class CUnprovenDef_00f25cb0 : public CDefPointeeBase {      // descriptive: the def class owning the member at +0x2C
+00f25cb0	-     unsigned char _pad_0x0c[0x2c - 0x0c];
+00f25cb0	-     CUnprovenMember_00f25cb0 Member;                        // +0x2C
+00f25cb0	- CUnprovenDef_00f25cb0* MakeDef_00f25cb0() { return new CUnprovenDef_00f25cb0; }
+00f25cb0	+ // CArenaWaveDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012FB2F0: end the object, then free it when flag bit 0 is set
+00f25cb0	+ // Leaf: ??_GCArenaWaveDef@@UAEPAXI@Z
+00f25cb0	+ // Name: written by the compiler; Ego_r.pdb 0x00CFAAE0 has it, FableWin.pdb 0x03B5C6E0 has the ??_E form. The landed name was made from the address.
+00f25cb0	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00F28550, included below with no code of its own (Option S).
+00f27ea0	+ // Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F28550: declared only, so this object holds no copy of it.
+00f27ea0	+ template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Resize(long size);
+00f28010	- // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Size() -- the element count `TransVector->size()` (signed (last - first) / sizeof(T))
+00f28010	- // Leaf: Size
+00f28010	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28010, a slot of the no-RTTI vtable at 0x012FB598
+00f28010	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f28010	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@...`).
+00f28010	- // The wrapper is the one the "Waves" vector (Transfer 0x00F27EA0, called by the owner round def's Transfer 0x00F27E60 with "NumWaves"/"Waves").
+00f28010	- // Element: CArenaWaveDef, 0x3C bytes in retail (Ego_r.pdb says 64: its STLport vector members are 12 bytes in
+00f28010	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f28010	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f28010	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f28010	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f28010	- // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
+00f28010	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Size -- slot 0 of the wrapper's class table: the element count of the wrapped vector
+00f28010	+ // Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ
+00f28010	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f28010	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28550, included below with no code of its own (Option S).
+00f28010	- class CArenaWaveDef {                                  // 0x3C bytes; CDefClassBase-derived sub-component def
+00f28010	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f28010	-     void*              PDefManager;                  // +0x1C
+00f28010	-     unsigned long      GlobalIndex;                  // +0x20
+00f28010	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f28010	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f28010	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f28010	-     unsigned char      _body[0x3C - 0x25];
+00f28010	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f28010	-     T* _M_start;
+00f28010	-     T* _M_finish;
+00f28010	-     T* _M_end_of_storage;
+00f28010	-     long size() const { return _M_finish - _M_start; }
+00f28010	-     T& operator[](long index) { return _M_start[index]; }
+00f28010	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f28010	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f28010	-     vector<T>* TransVector;                          // +0x4
+00f28010	- template <class T>
+00f28010	- long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+00f28010	-     return TransVector->size();
+00f28010	- template long CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Size();
+00f28030	- // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::AreDefaultValsApplied(long index) -- reads element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f28030	- // Leaf: AreDefaultValsApplied
+00f28030	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28030, a slot of the no-RTTI vtable at 0x012FB598
+00f28030	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f28030	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@...`).
+00f28030	- // The wrapper is the one the "Waves" vector (Transfer 0x00F27EA0, called by the owner round def's Transfer 0x00F27E60 with "NumWaves"/"Waves").
+00f28030	- // Element: CArenaWaveDef, 0x3C bytes in retail (Ego_r.pdb says 64: its STLport vector members are 12 bytes in
+00f28030	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f28030	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f28030	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f28030	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f28030	- // Shape: an `unsigned char` bitfield read (`mov al ; shr al,2 ; and al,1`) returned as bool.
+00f28030	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::AreDefaultValsApplied -- slot 2 of the wrapper's class table: the flag DefaultValsApplied of one element
+00f28030	+ // Leaf: ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z
+00f28030	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f28030	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28550, included below with no code of its own (Option S).
+00f28030	- class CArenaWaveDef {                                  // 0x3C bytes; CDefClassBase-derived sub-component def
+00f28030	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f28030	-     void*              PDefManager;                  // +0x1C
+00f28030	-     unsigned long      GlobalIndex;                  // +0x20
+00f28030	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f28030	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f28030	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f28030	-     unsigned char      _body[0x3C - 0x25];
+00f28030	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f28030	-     T* _M_start;
+00f28030	-     T* _M_finish;
+00f28030	-     T* _M_end_of_storage;
+00f28030	-     long size() const { return _M_finish - _M_start; }
+00f28030	-     T& operator[](long index) { return _M_start[index]; }
+00f28030	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f28030	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f28030	-     vector<T>* TransVector;                          // +0x4
+00f28030	- template <class T>
+00f28030	- bool CPersistContext_TransferableVectorOfSubComponents<T>::AreDefaultValsApplied(long index)
+00f28030	-     return (*TransVector)[index].DefaultValsApplied;
+00f28030	- template bool CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::AreDefaultValsApplied(long index);
+00f28050	- // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::SetDefaultValsApplied(long index, bool applied) -- stores `applied` into element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f28050	- // Leaf: SetDefaultValsApplied
+00f28050	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28050, a slot of the no-RTTI vtable at 0x012FB598
+00f28050	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f28050	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@...`).
+00f28050	- // The wrapper is the one the "Waves" vector (Transfer 0x00F27EA0, called by the owner round def's Transfer 0x00F27E60 with "NumWaves"/"Waves").
+00f28050	- // Element: CArenaWaveDef, 0x3C bytes in retail (Ego_r.pdb says 64: its STLport vector members are 12 bytes in
+00f28050	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f28050	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f28050	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f28050	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f28050	- // Shape: the element is bound to a named reference first, so VC forms the element address (`add eax,edx`)
+00f28050	- // and addresses the bitfield byte as [eax+0x24]; the direct `(*TransVector)[index].DefaultValsApplied = applied`
+00f28050	- // folds +0x24 into a `lea` and loads the vector before the index (37 bytes v 38).
+00f28050	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::SetDefaultValsApplied -- slot 3 of the wrapper's class table: set the flag DefaultValsApplied of one element
+00f28050	+ // Leaf: ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z
+00f28050	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f28050	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28550, included below with no code of its own (Option S).
+00f28050	- class CArenaWaveDef {                                  // 0x3C bytes; CDefClassBase-derived sub-component def
+00f28050	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f28050	-     void*              PDefManager;                  // +0x1C
+00f28050	-     unsigned long      GlobalIndex;                  // +0x20
+00f28050	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f28050	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f28050	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f28050	-     unsigned char      _body[0x3C - 0x25];
+00f28050	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f28050	-     T* _M_start;
+00f28050	-     T* _M_finish;
+00f28050	-     T* _M_end_of_storage;
+00f28050	-     long size() const { return _M_finish - _M_start; }
+00f28050	-     T& operator[](long index) { return _M_start[index]; }
+00f28050	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f28050	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f28050	-     vector<T>* TransVector;                          // +0x4
+00f28050	- template <class T>
+00f28050	- void CPersistContext_TransferableVectorOfSubComponents<T>::SetDefaultValsApplied(long index, bool applied)
+00f28050	-     T& def = (*TransVector)[index];
+00f28050	-     def.DefaultValsApplied = applied;
+00f28050	- template void CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::SetDefaultValsApplied(long index, bool applied);
+00f28080	- // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+00f28080	- // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
+00f28080	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28080, a slot of the no-RTTI vtable at 0x012FB598
+00f28080	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f28080	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@...`).
+00f28080	- // The wrapper is the one the "Waves" vector (Transfer 0x00F27EA0, called by the owner round def's Transfer 0x00F27E60 with "NumWaves"/"Waves").
+00f28080	- // Element: CArenaWaveDef, 0x3C bytes in retail (Ego_r.pdb says 64: its STLport vector members are 12 bytes in
+00f28080	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f28080	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f28080	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f28080	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f28080	- // Shape: plain virtual call through the element (thiscall, context pushed, `ret 8`).
+00f28080	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Transfer -- slot 4 of the wrapper's class table: hand the context to the virtual Transfer of one element
+00f28080	+ // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+00f28080	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f28080	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28550, included below with no code of its own (Option S).
+00f28080	- class CArenaWaveDef {                                  // 0x3C bytes; CDefClassBase-derived sub-component def
+00f28080	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f28080	-     void*              PDefManager;                  // +0x1C
+00f28080	-     unsigned long      GlobalIndex;                  // +0x20
+00f28080	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f28080	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f28080	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f28080	-     unsigned char      _body[0x3C - 0x25];
+00f28080	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f28080	-     T* _M_start;
+00f28080	-     T* _M_finish;
+00f28080	-     T* _M_end_of_storage;
+00f28080	-     long size() const { return _M_finish - _M_start; }
+00f28080	-     T& operator[](long index) { return _M_start[index]; }
+00f28080	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f28080	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f28080	-     vector<T>* TransVector;                          // +0x4
+00f28080	- template <class T>
+00f28080	- void CPersistContext_TransferableVectorOfSubComponents<T>::Transfer(CPersistContext& context, long index)
+00f28080	-     (*TransVector)[index].Transfer(context);
+00f28080	- template void CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Transfer(CPersistContext& context, long index);
+00f28550	- class CResource {                                   // RTTI base of CDefPointeeBase
+00f28550	-     unsigned char _res[0x18];
+00f28550	- class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+00f28550	- class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+00f28550	-     CDefClassBase();                                 // 0x0042D9E0
+00f28550	-     CDefinitionManager* PDefManager;                 // +0x1c
+00f28550	-     unsigned long       GlobalIndex;                 // +0x20
+00f28550	-     unsigned char       Flags;                       // +0x24
+00f28550	- template <class _Tp> class allocator {
+00f28550	-     allocator() { }
+00f28550	-     allocator(const allocator&) { }
+00f28550	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00f28550	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00f28550	-     _Value _M_data;
+00f28550	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p);   // out of line (0x00F285C0)
+00f28550	- template <class _Tp, class _Alloc> class _Vector_base {
+00f28550	-     _Tp* _M_start;
+00f28550	-     _Tp* _M_finish;
+00f28550	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00f28550	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
+00f28550	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00f28550	- class vector : public _Vector_base<_Tp, _Alloc> {
+00f28550	-     typedef unsigned int size_type;
+00f28550	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00f28550	-     ~vector();                                        // out of line
+00f28550	-     void resize(size_type __new_size, const _Tp& __x);   // out of line
+00f28550	+ template <> _STLP_alloc_proxy<CArenaCreatureDef*, CArenaCreatureDef, allocator<CArenaCreatureDef> >::_STLP_alloc_proxy(const allocator<CArenaCreatureDef>&, CArenaCreatureDef*);
+00f28550	- class CArenaWaveDef : public CDefClassBase {                 // retail 0x3c bytes, vtable 0x012FB2F0
+00f28550	-     long  NumWaveCreatures;                                   // +0x28
+00f28550	-     std::vector<CArenaCreatureDef> Creatures;                     // +0x2c
+00f28550	-     bool  ShortWave;                                  // +0x38
+00f28550	- class CPersistContext_TransferableVectorBase {
+00f28550	- template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorBase {
+00f28550	-     std::vector<T>* PVector;                         // +0x04
+00f28550	- template <class T> void CPersistContext_TransferableVectorOfSubComponents<T>::Resize(long n)
+00f28550	+ // Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+00f28550	+ FABLE_FORCEINLINE CArenaWaveDef::CArenaWaveDef() { }
+00f28550	+ template <> inline void CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Resize(long size)
+00f28550	-     std::vector<T>* vec = PVector;
+00f28550	-     vec->resize(n, T());
+00f28550	+     std::vector<CArenaWaveDef>* vector = TransVector;
+00f28550	+     vector->resize(size, CArenaWaveDef());
+00f28550	- template void CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Resize(long);
+00f28550	+ namespace {
+00f28550	+ // Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+00f28550	+ void* ReferenceConstructor(std::vector<CArenaWaveDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>(value); }
+00f28610	+ // Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F28D90: declared only, so this object holds no copy of it.
+00f28610	+ template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Resize(long size);
+00f28780	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Size() -- the element count `TransVector->size()` (signed (last - first) / sizeof(T))
+00f28780	- // Leaf: Size
+00f28780	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28780, a slot of the no-RTTI vtable at 0x012FB5AC
+00f28780	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f28780	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@...`).
+00f28780	- // The wrapper is the one the "Waves" vector (Transfer 0x00F28610, called by the owner round def's Transfer 0x00F285D0).
+00f28780	- // Element: CHeroSoulsWaveDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f28780	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f28780	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f28780	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f28780	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f28780	- // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
+00f28780	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Size -- slot 0 of the wrapper's class table: the element count of the wrapped vector
+00f28780	+ // Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ
+00f28780	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f28780	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28D90, included below with no code of its own (Option S).
+00f28780	- class CHeroSoulsWaveDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f28780	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f28780	-     void*              PDefManager;                  // +0x1C
+00f28780	-     unsigned long      GlobalIndex;                  // +0x20
+00f28780	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f28780	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f28780	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f28780	-     unsigned char      _body[0x38 - 0x25];
+00f28780	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f28780	-     T* _M_start;
+00f28780	-     T* _M_finish;
+00f28780	-     T* _M_end_of_storage;
+00f28780	-     long size() const { return _M_finish - _M_start; }
+00f28780	-     T& operator[](long index) { return _M_start[index]; }
+00f28780	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f28780	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f28780	-     vector<T>* TransVector;                          // +0x4
+00f28780	- template <class T>
+00f28780	- long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+00f28780	-     return TransVector->size();
+00f28780	- template long CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Size();
+00f287a0	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::AreDefaultValsApplied(long index) -- reads element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f287a0	- // Leaf: AreDefaultValsApplied
+00f287a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F287A0, a slot of the no-RTTI vtable at 0x012FB5AC
+00f287a0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f287a0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@...`).
+00f287a0	- // The wrapper is the one the "Waves" vector (Transfer 0x00F28610, called by the owner round def's Transfer 0x00F285D0).
+00f287a0	- // Element: CHeroSoulsWaveDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f287a0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f287a0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f287a0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f287a0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f287a0	- // Shape: an `unsigned char` bitfield read (`mov al ; shr al,2 ; and al,1`) returned as bool.
+00f287a0	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::AreDefaultValsApplied -- slot 2 of the wrapper's class table: the flag DefaultValsApplied of one element
+00f287a0	+ // Leaf: ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z
+00f287a0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f287a0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28D90, included below with no code of its own (Option S).
+00f287a0	- class CHeroSoulsWaveDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f287a0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f287a0	-     void*              PDefManager;                  // +0x1C
+00f287a0	-     unsigned long      GlobalIndex;                  // +0x20
+00f287a0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f287a0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f287a0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f287a0	-     unsigned char      _body[0x38 - 0x25];
+00f287a0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f287a0	-     T* _M_start;
+00f287a0	-     T* _M_finish;
+00f287a0	-     T* _M_end_of_storage;
+00f287a0	-     long size() const { return _M_finish - _M_start; }
+00f287a0	-     T& operator[](long index) { return _M_start[index]; }
+00f287a0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f287a0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f287a0	-     vector<T>* TransVector;                          // +0x4
+00f287a0	- template <class T>
+00f287a0	- bool CPersistContext_TransferableVectorOfSubComponents<T>::AreDefaultValsApplied(long index)
+00f287a0	-     return (*TransVector)[index].DefaultValsApplied;
+00f287a0	- template bool CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::AreDefaultValsApplied(long index);
+00f287c0	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::SetDefaultValsApplied(long index, bool applied) -- stores `applied` into element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f287c0	- // Leaf: SetDefaultValsApplied
+00f287c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F287C0, a slot of the no-RTTI vtable at 0x012FB5AC
+00f287c0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f287c0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@...`).
+00f287c0	- // The wrapper is the one the "Waves" vector (Transfer 0x00F28610, called by the owner round def's Transfer 0x00F285D0).
+00f287c0	- // Element: CHeroSoulsWaveDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f287c0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f287c0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f287c0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f287c0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f287c0	- // Shape: the element is bound to a named reference first, so VC forms the element address (`add eax,edx`)
+00f287c0	- // and addresses the bitfield byte as [eax+0x24]; the direct `(*TransVector)[index].DefaultValsApplied = applied`
+00f287c0	- // folds +0x24 into a `lea` and loads the vector before the index (37 bytes v 38).
+00f287c0	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::SetDefaultValsApplied -- slot 3 of the wrapper's class table: set the flag DefaultValsApplied of one element
+00f287c0	+ // Leaf: ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z
+00f287c0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f287c0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28D90, included below with no code of its own (Option S).
+00f287c0	- class CHeroSoulsWaveDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f287c0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f287c0	-     void*              PDefManager;                  // +0x1C
+00f287c0	-     unsigned long      GlobalIndex;                  // +0x20
+00f287c0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f287c0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f287c0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f287c0	-     unsigned char      _body[0x38 - 0x25];
+00f287c0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f287c0	-     T* _M_start;
+00f287c0	-     T* _M_finish;
+00f287c0	-     T* _M_end_of_storage;
+00f287c0	-     long size() const { return _M_finish - _M_start; }
+00f287c0	-     T& operator[](long index) { return _M_start[index]; }
+00f287c0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f287c0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f287c0	-     vector<T>* TransVector;                          // +0x4
+00f287c0	- template <class T>
+00f287c0	- void CPersistContext_TransferableVectorOfSubComponents<T>::SetDefaultValsApplied(long index, bool applied)
+00f287c0	-     T& def = (*TransVector)[index];
+00f287c0	-     def.DefaultValsApplied = applied;
+00f287c0	- template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::SetDefaultValsApplied(long index, bool applied);
+00f287f0	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+00f287f0	- // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
+00f287f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F287F0, a slot of the no-RTTI vtable at 0x012FB5AC
+00f287f0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f287f0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@...`).
+00f287f0	- // The wrapper is the one the "Waves" vector (Transfer 0x00F28610, called by the owner round def's Transfer 0x00F285D0).
+00f287f0	- // Element: CHeroSoulsWaveDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f287f0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f287f0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f287f0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f287f0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f287f0	- // Shape: plain virtual call through the element (thiscall, context pushed, `ret 8`).
+00f287f0	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Transfer -- slot 4 of the wrapper's class table: hand the context to the virtual Transfer of one element
+00f287f0	+ // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+00f287f0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f287f0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F28D90, included below with no code of its own (Option S).
+00f287f0	- class CHeroSoulsWaveDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f287f0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f287f0	-     void*              PDefManager;                  // +0x1C
+00f287f0	-     unsigned long      GlobalIndex;                  // +0x20
+00f287f0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f287f0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f287f0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f287f0	-     unsigned char      _body[0x38 - 0x25];
+00f287f0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f287f0	-     T* _M_start;
+00f287f0	-     T* _M_finish;
+00f287f0	-     T* _M_end_of_storage;
+00f287f0	-     long size() const { return _M_finish - _M_start; }
+00f287f0	-     T& operator[](long index) { return _M_start[index]; }
+00f287f0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f287f0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f287f0	-     vector<T>* TransVector;                          // +0x4
+00f287f0	- template <class T>
+00f287f0	- void CPersistContext_TransferableVectorOfSubComponents<T>::Transfer(CPersistContext& context, long index)
+00f287f0	-     (*TransVector)[index].Transfer(context);
+00f287f0	- template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Transfer(CPersistContext& context, long index);
+00f28d90	- class CResource {                                   // RTTI base of CDefPointeeBase
+00f28d90	-     unsigned char _res[0x18];
+00f28d90	- class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+00f28d90	- class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+00f28d90	-     CDefClassBase();                                 // 0x0042D9E0
+00f28d90	-     CDefinitionManager* PDefManager;                 // +0x1c
+00f28d90	-     unsigned long       GlobalIndex;                 // +0x20
+00f28d90	-     unsigned char       Flags;                       // +0x24
+00f28d90	- template <class _Tp> class allocator {
+00f28d90	-     allocator() { }
+00f28d90	-     allocator(const allocator&) { }
+00f28d90	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00f28d90	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00f28d90	-     _Value _M_data;
+00f28d90	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p);   // out of line (0x00F28E00)
+00f28d90	- template <class _Tp, class _Alloc> class _Vector_base {
+00f28d90	-     _Tp* _M_start;
+00f28d90	-     _Tp* _M_finish;
+00f28d90	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00f28d90	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
+00f28d90	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00f28d90	- class vector : public _Vector_base<_Tp, _Alloc> {
+00f28d90	-     typedef unsigned int size_type;
+00f28d90	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00f28d90	-     ~vector();                                        // out of line
+00f28d90	-     void resize(size_type __new_size, const _Tp& __x);   // out of line
+00f28d90	+ template <> _STLP_alloc_proxy<CHeroSoulsCreatureDef*, CHeroSoulsCreatureDef, allocator<CHeroSoulsCreatureDef> >::_STLP_alloc_proxy(const allocator<CHeroSoulsCreatureDef>&, CHeroSoulsCreatureDef*);
+00f28d90	- class CHeroSoulsWaveDef : public CDefClassBase {                 // retail 0x38 bytes, vtable 0x012FB498
+00f28d90	-     long  NumWaveCreatures;                                   // +0x28
+00f28d90	-     std::vector<CHeroSoulsCreatureDef> Creatures;                     // +0x2c
+00f28d90	- class CPersistContext_TransferableVectorBase {
+00f28d90	- template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorBase {
+00f28d90	-     std::vector<T>* PVector;                         // +0x04
+00f28d90	- template <class T> void CPersistContext_TransferableVectorOfSubComponents<T>::Resize(long n)
+00f28d90	+ // Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+00f28d90	+ FABLE_FORCEINLINE CHeroSoulsWaveDef::CHeroSoulsWaveDef() { }
+00f28d90	+ template <> inline void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Resize(long size)
+00f28d90	-     std::vector<T>* vec = PVector;
+00f28d90	-     vec->resize(n, T());
+00f28d90	+     std::vector<CHeroSoulsWaveDef>* vector = TransVector;
+00f28d90	+     vector->resize(size, CHeroSoulsWaveDef());
+00f28d90	- template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Resize(long);
+00f28d90	+ namespace {
+00f28d90	+ // Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+00f28d90	+ void* ReferenceConstructor(std::vector<CHeroSoulsWaveDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>(value); }
+00f2d270	- // Leaf: ??0CFeatDef
+00f2d270	+ // Leaf: ??0CFeatDef@@QAE@ABV0@@Z
+00f2d270	- // No engine header exists for CFeatDef: modelled locally from struct_layouts_egor.tsv.
+00f2d270	+ // Class: engine/CFeatDef.h with its whole class table.
+00f2d270	- class CDefClassBase { public:
+00f2d270	-     unsigned char _body[0x24];                                            // +0x04..+0x28
+00f2d270	-     CDefClassBase(const CDefClassBase& other);                             // 0x0046644C
+00f2d270	- class CDefString { public:
+00f2d270	-     long TablePos;
+00f2d270	- class CFeatDef : public CDefClassBase { public:                                         // vtable 0x012FB778
+00f2d270	-     CDefString FeatName;                                                  // +0x28
+00f2d270	-     CDefString Verb;                                                      // +0x2c
+00f2d270	-     float      TimeLimit;                                                 // +0x30
+00f2d270	-     long       TargetNumber;                                              // +0x34
+00f2d270	-     long       GoldReward;                                                // +0x38
+00f2d270	-     long       XPReward;                                                  // +0x3c
+00f2d270	-     CDefString ItemReward;                                                // +0x40
+00f2d270	-     bool       NoBlocking;                                                // +0x44
+00f2d270	-     long       KN_AttackType;                                             // +0x48 EFeatAttackType
+00f2d270	-     bool       KN_Perfect;                                                // +0x4c
+00f2d270	-     long       KN_CreatureType;                                           // +0x50
+00f2d270	-     CDefString GF_FromRegion;                                             // +0x54
+00f2d270	-     CDefString GF_ToRegion;                                               // +0x58
+00f2d270	-     bool       GF_NoTeleporting;                                          // +0x5c
+00f2d270	-     CDefString CO_ItemName;                                               // +0x60
+00f2d270	-     CFeatDef(const CFeatDef& other);
+00f2d270	-     : CDefClassBase(other)
+00f2d270	+     : CSubDefClassBase(other)
+00f2d6e0	+ // Scaffolding, not retail. Slot 1 of the two wrapper tables are the homes 0x00F35170 and 0x00F35970: declared only, so this object holds no copy of them.
+00f2d6e0	+ template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
+00f2d6e0	+ template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
+00f349f0	+ // Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F35170: declared only, so this object holds no copy of it.
+00f349f0	+ template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
+00f34b60	- // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Size() -- the element count `TransVector->size()` (signed (last - first) / sizeof(T))
+00f34b60	- // Leaf: Size
+00f34b60	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34B60, a slot of the no-RTTI vtable at 0x01301C68
+00f34b60	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f34b60	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@...`).
+00f34b60	- // The wrapper is the one the "ArenaRounds" vector (Transfer 0x00F349F0 builds this wrapper for its text-load arm).
+00f34b60	- // Element: CArenaRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f34b60	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f34b60	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f34b60	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f34b60	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f34b60	- // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
+00f34b60	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Size -- slot 0 of the wrapper's class table: the element count of the wrapped vector
+00f34b60	+ // Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ
+00f34b60	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f34b60	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35170, included below with no code of its own (Option S).
+00f34b60	- class CArenaRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f34b60	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f34b60	-     void*              PDefManager;                  // +0x1C
+00f34b60	-     unsigned long      GlobalIndex;                  // +0x20
+00f34b60	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f34b60	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f34b60	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f34b60	-     unsigned char      _body[0x38 - 0x25];
+00f34b60	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f34b60	-     T* _M_start;
+00f34b60	-     T* _M_finish;
+00f34b60	-     T* _M_end_of_storage;
+00f34b60	-     long size() const { return _M_finish - _M_start; }
+00f34b60	-     T& operator[](long index) { return _M_start[index]; }
+00f34b60	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f34b60	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f34b60	-     vector<T>* TransVector;                          // +0x4
+00f34b60	- template <class T>
+00f34b60	- long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+00f34b60	-     return TransVector->size();
+00f34b60	- template long CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Size();
+00f34b80	- // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::AreDefaultValsApplied(long index) -- reads element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f34b80	- // Leaf: AreDefaultValsApplied
+00f34b80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34B80, a slot of the no-RTTI vtable at 0x01301C68
+00f34b80	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f34b80	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@...`).
+00f34b80	- // The wrapper is the one the "ArenaRounds" vector (Transfer 0x00F349F0 builds this wrapper for its text-load arm).
+00f34b80	- // Element: CArenaRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f34b80	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f34b80	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f34b80	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f34b80	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f34b80	- // Shape: an `unsigned char` bitfield read (`mov al ; shr al,2 ; and al,1`) returned as bool.
+00f34b80	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::AreDefaultValsApplied -- slot 2 of the wrapper's class table: the flag DefaultValsApplied of one element
+00f34b80	+ // Leaf: ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z
+00f34b80	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f34b80	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35170, included below with no code of its own (Option S).
+00f34b80	- class CArenaRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f34b80	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f34b80	-     void*              PDefManager;                  // +0x1C
+00f34b80	-     unsigned long      GlobalIndex;                  // +0x20
+00f34b80	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f34b80	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f34b80	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f34b80	-     unsigned char      _body[0x38 - 0x25];
+00f34b80	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f34b80	-     T* _M_start;
+00f34b80	-     T* _M_finish;
+00f34b80	-     T* _M_end_of_storage;
+00f34b80	-     long size() const { return _M_finish - _M_start; }
+00f34b80	-     T& operator[](long index) { return _M_start[index]; }
+00f34b80	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f34b80	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f34b80	-     vector<T>* TransVector;                          // +0x4
+00f34b80	- template <class T>
+00f34b80	- bool CPersistContext_TransferableVectorOfSubComponents<T>::AreDefaultValsApplied(long index)
+00f34b80	-     return (*TransVector)[index].DefaultValsApplied;
+00f34b80	- template bool CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::AreDefaultValsApplied(long index);
+00f34ba0	- // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::SetDefaultValsApplied(long index, bool applied) -- stores `applied` into element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f34ba0	- // Leaf: SetDefaultValsApplied
+00f34ba0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34BA0, a slot of the no-RTTI vtable at 0x01301C68
+00f34ba0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f34ba0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@...`).
+00f34ba0	- // The wrapper is the one the "ArenaRounds" vector (Transfer 0x00F349F0 builds this wrapper for its text-load arm).
+00f34ba0	- // Element: CArenaRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f34ba0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f34ba0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f34ba0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f34ba0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f34ba0	- // Shape: the element is bound to a named reference first, so VC forms the element address (`add eax,edx`)
+00f34ba0	- // and addresses the bitfield byte as [eax+0x24]; the direct `(*TransVector)[index].DefaultValsApplied = applied`
+00f34ba0	- // folds +0x24 into a `lea` and loads the vector before the index (37 bytes v 38).
+00f34ba0	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::SetDefaultValsApplied -- slot 3 of the wrapper's class table: set the flag DefaultValsApplied of one element
+00f34ba0	+ // Leaf: ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z
+00f34ba0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f34ba0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35170, included below with no code of its own (Option S).
+00f34ba0	- class CArenaRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f34ba0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f34ba0	-     void*              PDefManager;                  // +0x1C
+00f34ba0	-     unsigned long      GlobalIndex;                  // +0x20
+00f34ba0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f34ba0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f34ba0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f34ba0	-     unsigned char      _body[0x38 - 0x25];
+00f34ba0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f34ba0	-     T* _M_start;
+00f34ba0	-     T* _M_finish;
+00f34ba0	-     T* _M_end_of_storage;
+00f34ba0	-     long size() const { return _M_finish - _M_start; }
+00f34ba0	-     T& operator[](long index) { return _M_start[index]; }
+00f34ba0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f34ba0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f34ba0	-     vector<T>* TransVector;                          // +0x4
+00f34ba0	- template <class T>
+00f34ba0	- void CPersistContext_TransferableVectorOfSubComponents<T>::SetDefaultValsApplied(long index, bool applied)
+00f34ba0	-     T& def = (*TransVector)[index];
+00f34ba0	-     def.DefaultValsApplied = applied;
+00f34ba0	- template void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::SetDefaultValsApplied(long index, bool applied);
+00f34bd0	- // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+00f34bd0	- // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
+00f34bd0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34BD0, a slot of the no-RTTI vtable at 0x01301C68
+00f34bd0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f34bd0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@...`).
+00f34bd0	- // The wrapper is the one the "ArenaRounds" vector (Transfer 0x00F349F0 builds this wrapper for its text-load arm).
+00f34bd0	- // Element: CArenaRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f34bd0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f34bd0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f34bd0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f34bd0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f34bd0	- // Shape: plain virtual call through the element (thiscall, context pushed, `ret 8`).
+00f34bd0	+ // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Transfer -- slot 4 of the wrapper's class table: hand the context to the virtual Transfer of one element
+00f34bd0	+ // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+00f34bd0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f34bd0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35170, included below with no code of its own (Option S).
+00f34bd0	- class CArenaRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f34bd0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f34bd0	-     void*              PDefManager;                  // +0x1C
+00f34bd0	-     unsigned long      GlobalIndex;                  // +0x20
+00f34bd0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f34bd0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f34bd0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f34bd0	-     unsigned char      _body[0x38 - 0x25];
+00f34bd0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f34bd0	-     T* _M_start;
+00f34bd0	-     T* _M_finish;
+00f34bd0	-     T* _M_end_of_storage;
+00f34bd0	-     long size() const { return _M_finish - _M_start; }
+00f34bd0	-     T& operator[](long index) { return _M_start[index]; }
+00f34bd0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f34bd0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f34bd0	-     vector<T>* TransVector;                          // +0x4
+00f34bd0	- template <class T>
+00f34bd0	- void CPersistContext_TransferableVectorOfSubComponents<T>::Transfer(CPersistContext& context, long index)
+00f34bd0	-     (*TransVector)[index].Transfer(context);
+00f34bd0	- template void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Transfer(CPersistContext& context, long index);
+00f35170	- class CResource {                                   // RTTI base of CDefPointeeBase
+00f35170	-     unsigned char _res[0x18];
+00f35170	- class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+00f35170	- class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+00f35170	-     CDefClassBase();                                 // 0x0042D9E0
+00f35170	-     CDefinitionManager* PDefManager;                 // +0x1c
+00f35170	-     unsigned long       GlobalIndex;                 // +0x20
+00f35170	-     unsigned char       Flags;                       // +0x24
+00f35170	- template <class _Tp> class allocator {
+00f35170	-     allocator() { }
+00f35170	-     allocator(const allocator&) { }
+00f35170	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00f35170	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00f35170	-     _Value _M_data;
+00f35170	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p);   // out of line (0x00F351E0)
+00f35170	- template <class _Tp, class _Alloc> class _Vector_base {
+00f35170	-     _Tp* _M_start;
+00f35170	-     _Tp* _M_finish;
+00f35170	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00f35170	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
+00f35170	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00f35170	- class vector : public _Vector_base<_Tp, _Alloc> {
+00f35170	-     typedef unsigned int size_type;
+00f35170	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00f35170	-     ~vector();                                        // out of line
+00f35170	-     void resize(size_type __new_size, const _Tp& __x);   // out of line
+00f35170	+ template <> _STLP_alloc_proxy<CArenaWaveDef*, CArenaWaveDef, allocator<CArenaWaveDef> >::_STLP_alloc_proxy(const allocator<CArenaWaveDef>&, CArenaWaveDef*);
+00f35170	- class CArenaRoundDef : public CDefClassBase {                 // retail 0x38 bytes, vtable 0x012FB288
+00f35170	-     long  NumWaves;                                   // +0x28
+00f35170	-     std::vector<CArenaWaveDef> Waves;                     // +0x2c
+00f35170	- class CPersistContext_TransferableVectorBase {
+00f35170	- template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorBase {
+00f35170	-     std::vector<T>* PVector;                         // +0x04
+00f35170	- template <class T> void CPersistContext_TransferableVectorOfSubComponents<T>::Resize(long n)
+00f35170	+ // Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+00f35170	+ FABLE_FORCEINLINE CArenaRoundDef::CArenaRoundDef() { }
+00f35170	+ template <> inline void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size)
+00f35170	-     std::vector<T>* vec = PVector;
+00f35170	-     vec->resize(n, T());
+00f35170	+     std::vector<CArenaRoundDef>* vector = TransVector;
+00f35170	+     vector->resize(size, CArenaRoundDef());
+00f35170	- template void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long);
+00f35170	+ namespace {
+00f35170	+ // Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+00f35170	+ void* ReferenceConstructor(std::vector<CArenaRoundDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>(value); }
+00f351f0	+ // Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F35970: declared only, so this object holds no copy of it.
+00f351f0	+ template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
+00f35360	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Size() -- the element count `TransVector->size()` (signed (last - first) / sizeof(T))
+00f35360	- // Leaf: Size
+00f35360	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F35360, a slot of the no-RTTI vtable at 0x01301C7C
+00f35360	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f35360	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@...`).
+00f35360	- // The wrapper is the one the "HeroSoulsRounds" vector (Transfer 0x00F351F0 builds this wrapper for its text-load arm).
+00f35360	- // Element: CHeroSoulsRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f35360	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f35360	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f35360	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f35360	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f35360	- // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
+00f35360	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Size -- slot 0 of the wrapper's class table: the element count of the wrapped vector
+00f35360	+ // Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ
+00f35360	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f35360	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35970, included below with no code of its own (Option S).
+00f35360	- class CHeroSoulsRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f35360	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f35360	-     void*              PDefManager;                  // +0x1C
+00f35360	-     unsigned long      GlobalIndex;                  // +0x20
+00f35360	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f35360	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f35360	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f35360	-     unsigned char      _body[0x38 - 0x25];
+00f35360	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f35360	-     T* _M_start;
+00f35360	-     T* _M_finish;
+00f35360	-     T* _M_end_of_storage;
+00f35360	-     long size() const { return _M_finish - _M_start; }
+00f35360	-     T& operator[](long index) { return _M_start[index]; }
+00f35360	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f35360	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f35360	-     vector<T>* TransVector;                          // +0x4
+00f35360	- template <class T>
+00f35360	- long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+00f35360	-     return TransVector->size();
+00f35360	- template long CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Size();
+00f35380	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::AreDefaultValsApplied(long index) -- reads element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f35380	- // Leaf: AreDefaultValsApplied
+00f35380	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F35380, a slot of the no-RTTI vtable at 0x01301C7C
+00f35380	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f35380	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@...`).
+00f35380	- // The wrapper is the one the "HeroSoulsRounds" vector (Transfer 0x00F351F0 builds this wrapper for its text-load arm).
+00f35380	- // Element: CHeroSoulsRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f35380	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f35380	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f35380	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f35380	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f35380	- // Shape: an `unsigned char` bitfield read (`mov al ; shr al,2 ; and al,1`) returned as bool.
+00f35380	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::AreDefaultValsApplied -- slot 2 of the wrapper's class table: the flag DefaultValsApplied of one element
+00f35380	+ // Leaf: ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z
+00f35380	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f35380	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35970, included below with no code of its own (Option S).
+00f35380	- class CHeroSoulsRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f35380	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f35380	-     void*              PDefManager;                  // +0x1C
+00f35380	-     unsigned long      GlobalIndex;                  // +0x20
+00f35380	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f35380	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f35380	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f35380	-     unsigned char      _body[0x38 - 0x25];
+00f35380	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f35380	-     T* _M_start;
+00f35380	-     T* _M_finish;
+00f35380	-     T* _M_end_of_storage;
+00f35380	-     long size() const { return _M_finish - _M_start; }
+00f35380	-     T& operator[](long index) { return _M_start[index]; }
+00f35380	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f35380	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f35380	-     vector<T>* TransVector;                          // +0x4
+00f35380	- template <class T>
+00f35380	- bool CPersistContext_TransferableVectorOfSubComponents<T>::AreDefaultValsApplied(long index)
+00f35380	-     return (*TransVector)[index].DefaultValsApplied;
+00f35380	- template bool CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::AreDefaultValsApplied(long index);
+00f353a0	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::SetDefaultValsApplied(long index, bool applied) -- stores `applied` into element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+00f353a0	- // Leaf: SetDefaultValsApplied
+00f353a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F353A0, a slot of the no-RTTI vtable at 0x01301C7C
+00f353a0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f353a0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@...`).
+00f353a0	- // The wrapper is the one the "HeroSoulsRounds" vector (Transfer 0x00F351F0 builds this wrapper for its text-load arm).
+00f353a0	- // Element: CHeroSoulsRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f353a0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f353a0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f353a0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f353a0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f353a0	- // Shape: the element is bound to a named reference first, so VC forms the element address (`add eax,edx`)
+00f353a0	- // and addresses the bitfield byte as [eax+0x24]; the direct `(*TransVector)[index].DefaultValsApplied = applied`
+00f353a0	- // folds +0x24 into a `lea` and loads the vector before the index (37 bytes v 38).
+00f353a0	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::SetDefaultValsApplied -- slot 3 of the wrapper's class table: set the flag DefaultValsApplied of one element
+00f353a0	+ // Leaf: ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z
+00f353a0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f353a0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35970, included below with no code of its own (Option S).
+00f353a0	- class CHeroSoulsRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f353a0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f353a0	-     void*              PDefManager;                  // +0x1C
+00f353a0	-     unsigned long      GlobalIndex;                  // +0x20
+00f353a0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f353a0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f353a0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f353a0	-     unsigned char      _body[0x38 - 0x25];
+00f353a0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f353a0	-     T* _M_start;
+00f353a0	-     T* _M_finish;
+00f353a0	-     T* _M_end_of_storage;
+00f353a0	-     long size() const { return _M_finish - _M_start; }
+00f353a0	-     T& operator[](long index) { return _M_start[index]; }
+00f353a0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f353a0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f353a0	-     vector<T>* TransVector;                          // +0x4
+00f353a0	- template <class T>
+00f353a0	- void CPersistContext_TransferableVectorOfSubComponents<T>::SetDefaultValsApplied(long index, bool applied)
+00f353a0	-     T& def = (*TransVector)[index];
+00f353a0	-     def.DefaultValsApplied = applied;
+00f353a0	- template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::SetDefaultValsApplied(long index, bool applied);
+00f353d0	- // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+00f353d0	- // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
+00f353d0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F353D0, a slot of the no-RTTI vtable at 0x01301C7C
+00f353d0	- // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+00f353d0	- // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@...`).
+00f353d0	- // The wrapper is the one the "HeroSoulsRounds" vector (Transfer 0x00F351F0 builds this wrapper for its text-load arm).
+00f353d0	- // Element: CHeroSoulsRoundDef, 0x38 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+00f353d0	- // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+00f353d0	- // Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+00f353d0	- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+00f353d0	- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+00f353d0	- // Shape: plain virtual call through the element (thiscall, context pushed, `ret 8`).
+00f353d0	+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Transfer -- slot 4 of the wrapper's class table: hand the context to the virtual Transfer of one element
+00f353d0	+ // Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+00f353d0	+ // Name: private virtual in Ego_r.pdb and FableWin.pdb; the landed name had it public.
+00f353d0	+ // TU: a member of a class template; VC7.1 writes it beside the class table, in the unit of 0x00F35970, included below with no code of its own (Option S).
+00f353d0	- class CHeroSoulsRoundDef {                                  // 0x38 bytes; CDefClassBase-derived sub-component def
+00f353d0	-     unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+00f353d0	-     void*              PDefManager;                  // +0x1C
+00f353d0	-     unsigned long      GlobalIndex;                  // +0x20
+00f353d0	-     unsigned char      Setup : 1;                    // +0x24 bit 0
+00f353d0	-     unsigned char      Template : 1;                 // +0x24 bit 1
+00f353d0	-     unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+00f353d0	-     unsigned char      _body[0x38 - 0x25];
+00f353d0	- template <class T> struct vector {                 // STLport, 12 bytes in retail
+00f353d0	-     T* _M_start;
+00f353d0	-     T* _M_finish;
+00f353d0	-     T* _M_end_of_storage;
+00f353d0	-     long size() const { return _M_finish - _M_start; }
+00f353d0	-     T& operator[](long index) { return _M_start[index]; }
+00f353d0	- class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+00f353d0	- template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+00f353d0	-     vector<T>* TransVector;                          // +0x4
+00f353d0	- template <class T>
+00f353d0	- void CPersistContext_TransferableVectorOfSubComponents<T>::Transfer(CPersistContext& context, long index)
+00f353d0	-     (*TransVector)[index].Transfer(context);
+00f353d0	- template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Transfer(CPersistContext& context, long index);
+00f35970	- class CResource {                                   // RTTI base of CDefPointeeBase
+00f35970	-     unsigned char _res[0x18];
+00f35970	- class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+00f35970	- class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+00f35970	-     CDefClassBase();                                 // 0x0042D9E0
+00f35970	-     CDefinitionManager* PDefManager;                 // +0x1c
+00f35970	-     unsigned long       GlobalIndex;                 // +0x20
+00f35970	-     unsigned char       Flags;                       // +0x24
+00f35970	- template <class _Tp> class allocator {
+00f35970	-     allocator() { }
+00f35970	-     allocator(const allocator&) { }
+00f35970	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00f35970	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00f35970	-     _Value _M_data;
+00f35970	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p);   // out of line (0x00F359E0)
+00f35970	- template <class _Tp, class _Alloc> class _Vector_base {
+00f35970	-     _Tp* _M_start;
+00f35970	-     _Tp* _M_finish;
+00f35970	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00f35970	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
+00f35970	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00f35970	- class vector : public _Vector_base<_Tp, _Alloc> {
+00f35970	-     typedef unsigned int size_type;
+00f35970	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00f35970	-     ~vector();                                        // out of line
+00f35970	-     void resize(size_type __new_size, const _Tp& __x);   // out of line
+00f35970	+ template <> _STLP_alloc_proxy<CHeroSoulsWaveDef*, CHeroSoulsWaveDef, allocator<CHeroSoulsWaveDef> >::_STLP_alloc_proxy(const allocator<CHeroSoulsWaveDef>&, CHeroSoulsWaveDef*);
+00f35970	- class CHeroSoulsRoundDef : public CDefClassBase {                 // retail 0x38 bytes, vtable 0x012FB430
+00f35970	-     long  NumWaves;                                   // +0x28
+00f35970	-     std::vector<CHeroSoulsWaveDef> Waves;                     // +0x2c
+00f35970	- class CPersistContext_TransferableVectorBase {
+00f35970	- template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorBase {
+00f35970	-     std::vector<T>* PVector;                         // +0x04
+00f35970	- template <class T> void CPersistContext_TransferableVectorOfSubComponents<T>::Resize(long n)
+00f35970	+ // Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+00f35970	+ FABLE_FORCEINLINE CHeroSoulsRoundDef::CHeroSoulsRoundDef() { }
+00f35970	+ template <> inline void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size)
+00f35970	-     std::vector<T>* vec = PVector;
+00f35970	-     vec->resize(n, T());
+00f35970	+     std::vector<CHeroSoulsRoundDef>* vector = TransVector;
+00f35970	+     vector->resize(size, CHeroSoulsRoundDef());
+00f35970	- template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long);
+00f35970	+ namespace {
+00f35970	+ // Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+00f35970	+ void* ReferenceConstructor(std::vector<CHeroSoulsRoundDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>(value); }
+CPersistContext_TransferableVectorOfSubComponentsGenericType.h	(header) see README
+CPrizeScoreDef.h	(header) see README
+CRumbleDef.h	(header) see README
+CShopItemDef.h	(header) see README
+CShoveHaPennyRegionDef.h	(header) see README
+CSubDefClassBase.h	(header) see README
+NSpeechGainManager_CDialogueLayerDef.h	(header) see README
+NUISystem_CUIIconsDef.h	(header) see README

@@ -6,3 +6,5 @@
 0084b300	?CCreatureAction_UseLamp_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_UseLamp@@UAEPAXI@Z	0084b300
 0084b330	?CCreatureAction_UseWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z	0084b330
 00910c90	?CCreatureAction_DeclarePlayerACriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	00910c90
+006df970	??_GCBase_005cc091_Derived_006df970@@QAEPAXI@Z	??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z	006df970
+0084b620	??_GCCreatureAction_PerformExpressionExtended@@QAEPAXI@Z	??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	0084b620

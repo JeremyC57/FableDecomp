@@ -29,6 +29,8 @@ symbol	row	use	verdict
 ??0CCreatureAction_OrderSecuritySweep@@QAE@AAVCThingCreatureBase@@@Z	00911300	references	ORPHAN
 ??0CCreatureAction_OrderSecuritySweep@@QAE@AAVCThingCreatureBase@@@Z	00936c70	references	ORPHAN
 ??0CCreatureAction_OrderSecuritySweep@@QAE@AAVCThingCreatureBase@@@Z	009378f0	references	ORPHAN
+??0CCreatureAction_PerformExpressionExtended@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@J_NKJJ@Z	00846dd0	references	ORPHAN
+??0CCreatureAction_PerformExpressionExtended@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@J_NKJJ@Z	00847520	references	ORPHAN
 ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N3JJ@Z	00716de0	references	ORPHAN
 ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	00712900	references	ORPHAN
 ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	00843940	references	ORPHAN
@@ -55,12 +57,12 @@ symbol	row	use	verdict
 ??0CCreatureAction_Talk@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0062a920	references	ORPHAN
 ??0CCreatureAction_Talk@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	007eafb0	references	ORPHAN
 ??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	008cdd40	references	ORPHAN
+??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	006deee0	references	ORPHAN
 ??1CCreatureAction_SheatheTrophy@@UAE@XZ	006dd980	defines	ORPHAN
 ??1CCreatureAction_SheatheTrophy@@UAE@XZ	006df9b0	defines	ORPHAN
 ??1CCreatureAction_SheatheTrophy@@UAE@XZ	006dfce0	defines	ORPHAN
 ??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z	00718650	defines	ORPHAN
 ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	00910c30	defines	ORPHAN
-??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	0084c4e0	defines	ORPHAN
 ??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z	008546c0	defines	ORPHAN
 ??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	006a0ef0	defines	ORPHAN
 ??_GCCreatureAction_UseLamp@@UAEPAXI@Z	008435b0	defines	ORPHAN

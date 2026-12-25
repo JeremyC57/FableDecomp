@@ -17,13 +17,21 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 class CThing;
 class CBaseObject;
 
+class CCharStringData { public:
+    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+    unsigned long m_length;                // +4  (StringLength)
+};
 
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
+class CCharString { public:
+    CCharStringData* m_pData;
+    CCharString();                         // 0x0099E4B0
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+    ~CCharString();                        // 0x0099EAE0
+    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+};
 
 class CCRC {
 public:

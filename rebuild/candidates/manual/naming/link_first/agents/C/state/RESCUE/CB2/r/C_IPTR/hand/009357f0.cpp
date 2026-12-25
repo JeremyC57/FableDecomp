@@ -17,6 +17,7 @@
 //          expression (VC7.1 sums Z first).
 // Layout: no engine header for this class; modelled locally on the PDB CAIStateGroupBase (PBrain +0x04), the hero
 //          intelligent pointer at +0x14.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
 #include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -101,7 +102,7 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_MinionFaceHero : CAIStateGroupBase {
-    CBaseIntelligentPointer PHero;              // +0x14
+    CIntelligentPointer<CThing> PHero;              // +0x14
     virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
@@ -112,12 +113,12 @@ void CAIStateGroup_MinionFaceHero::Update()
         unsigned long fps = CMainGameComponent::GetConstantFPS();
         if (CWorld::GetFrame() - start > fps * 6)
             break;
-        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PHero), 0xf, 0.0027777f) != 2) {
+        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PHero, 0xf, 0.0027777f) != 2) {
             Terminate();
             return;
         }
         CTCPerceiveThing* perceive;
-        if (GetCreature()->GetInterface(&perceive, TCI_PERCEIVE_THING) && perceive->IsPlayerLineOfSight()
+        if (GetCreature()->GetTC(TCI_PERCEIVE_THING, &perceive) && perceive->IsPlayerLineOfSight()
             && IS_THING_ALIVE(PHero)) {
             CThing* creature = GetCreature();
             const C3DVector& hero = ((CThing*)PHero.GetPItem())->GetPos();

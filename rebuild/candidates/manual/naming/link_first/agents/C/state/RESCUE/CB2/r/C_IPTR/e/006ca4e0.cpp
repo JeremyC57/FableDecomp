@@ -13,8 +13,6 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
 class CThing;
 class CBaseObject;
 
@@ -24,11 +22,6 @@ class CBaseObject;
 #include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 
-template<class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-};
 
 class CDefClassBase {
 public:
@@ -48,6 +41,10 @@ public:
     CThing* GetPThingWithUID(unsigned __int64 uid);           // 0x0051ED80
 };
 
+#define FABLE_RETAIL_CDEFPOINTER
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
 
 // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
 // block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCHero stays the row's local

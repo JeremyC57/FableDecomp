@@ -23,6 +23,7 @@
 // Name fix (agentNF26, 2026-11-12): CThingCreatureBase::IsInMeleeAsAttacker 0x00662410 is ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
 //   (Ego_r.pdb + FableWin.pdb; body GetCombatManager().IsAttacker(*this)); was IsRegisteredCombatant (in neither PDB).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -133,7 +134,7 @@ void CAIStateGroup_RangedCombatUsePreferredFirePoint::OnReplace()
         CTCSinglePersonOccupiable* point;
         CThing* thing = ((CThing*)PFirePoint.GetPItem());
         if (thing->HasTC(TCI_SINGLE_PERSON_OCCUPIABLE))
-            ((CTCSinglePersonOccupiable*)thing->FindEntry(0xac)->second)->SetOccupier(0);
+            ((CTCSinglePersonOccupiable*)&thing->GetTC(TCI_SINGLE_PERSON_OCCUPIABLE))->SetOccupier(0);
         else
             point->SetOccupier(0);
         PFirePoint = CIntelligentPointerThing(0);
@@ -143,7 +144,7 @@ void CAIStateGroup_RangedCombatUsePreferredFirePoint::OnReplace()
         if (creature->IsInMeleeAsAttacker())
             GetCreature()->GetCombatManager().DeregisterCombatant(*GetCreature());
         CTCCreatureModeManager* modes;
-        if (GetCreature()->GetInterface(&modes, TCI_ENTITY_MODE_MANAGER))
+        if (GetCreature()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes))
             modes->RemoveMode(0x19);
     }
 }

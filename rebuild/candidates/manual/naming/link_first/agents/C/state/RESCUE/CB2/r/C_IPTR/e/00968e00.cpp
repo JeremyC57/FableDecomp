@@ -13,19 +13,9 @@
 // (0x00967650) models it.
 // Shape: the workplace is reached through an inline `GetCreature()` getter and a cast to the creature view (retail
 // `lea ecx,[eax+170h]`; the direct member chain gives `add ecx,170h`); one nested `if` with a single `return false`.
-#define FABLE_RETAIL_CTHINGBUILDING
-#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThingAICreature.h"
 class CTCBase;
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -34,17 +24,17 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CThing;
 class CBaseObject;
 class CThingBuilding;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThingBuilding.h"
-#include "engine/CThingObject.h"
 // The (T*) constructor of CIntelligentPointer<CThingBuilding> (0x0050F380) on the incomplete CThingBuilding: the header's body
 // static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
 template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
 
-class CThingAICreature;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThingAICreature : public CBaseObject { public:
+    unsigned char _pad[0x170 - 0x08];
+    CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+};
 class CThingObject;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
@@ -96,7 +86,7 @@ bool CAIStateGroup_TavernKeeper::IsRunnable()
         if (IS_THING_ALIVE(PPub) && village != 0 && (IS_THING_ALIVE(PBar) || GetBar())) {
             CTCTavernBar* bar;
             ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);
-            bar->PKeeper = CIntelligentPointer<CThingAICreature>(PBrain->PCreature);
+            bar->PKeeper = CIntelligentPointer<CThingAICreature>((CThingAICreature*)(PBrain->PCreature));
             return true;
         }
     }

@@ -15,6 +15,7 @@
 //         CThingAICreature HomeBuilding +0x168, WorkBuilding +0x170.
 // Name fix (agentNF6 2026-11-10): CTCVillageMember::GetPVillage 0x007EE540 is ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ (Ego_r.pdb / FableWin.pdb), was GetVillage.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING

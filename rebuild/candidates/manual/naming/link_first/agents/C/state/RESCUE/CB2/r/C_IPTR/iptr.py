@@ -64,7 +64,11 @@ def headers(t):
             if q not in d: d.append(q)
     d=[q for q in d if '#define FABLE_RETAIL_%s\n'%q not in t]
     return ''.join('#define FABLE_RETAIL_%s\n'%q for q in d),''.join('#include "engine/%s.h"\n'%n for n in w)
-CC_=lambda e,ob,a: subprocess.run(['python3','-I',C.CC,e,ob]+C.fl(a),capture_output=True,text=True,cwd=G,env=env,timeout=200)
+def CC_(e,ob,a):   # a compile over its time is ended with everything it started (own process group)
+    p=subprocess.Popen(['python3','-I',C.CC,e,ob]+C.fl(a),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,cwd=G,env=env,start_new_session=True)
+    try: x,y=p.communicate(timeout=40)
+    except subprocess.TimeoutExpired: os.killpg(p.pid,9); p.communicate(); raise
+    return subprocess.CompletedProcess(p.args,p.returncode,x,y)
 rep=open(R+'/report.tsv','a')
 for a in rows:
     h=C.cc(a,'head'); old=P_.get(a+'#self'); X_=C.sect(h); own=[v for k,v in X_.items() if k[1].startswith('.text') and lead(k)==C.N(old)][0]; m_=lambda v:(v[0],v[3],[q[0] for q in v[4]])
@@ -102,14 +106,21 @@ for a in rows:
         if re.search(r'\w*IntelligentPointer\w*(?:<\w+>)?\(const \w*IntelligentPointer[^)]*&[^)]*\)\s*;',b): ool.append('COPY_OUTOFLINE')
         if re.search(r'(?<!~)\bC\w*IntelligentPointer\w*\((?!const \w*IntelligentPointer)\w[^)]*\)\s*;',b): ool.append('CTOR_OUTOFLINE')
     if ool: o=sorted(set(ool)); V=[[w for w in v if w.split('_')[0] not in [x.split('_')[0] for x in o]]+o for v in V]+V
-    best=None; hd=None; V=[(v,None) for v in V]; k_=0
+    if os.environ.get('MORE'):
+        M=[x+y+w for x in (['ASSIGN'],['ASSIGN','ASSIGN_DIRECT'],['ASSIGN','ASSIGN_FORCEINLINE'],[]) for y in ([],['FORCEINLINE_CTOR']) for w in ([],['COPY'],['GET_ORIGINAL_CHAIN'])]
+        V=V+[v for v in M if v not in V]
+    best=None; casts=0; hd=None; V=[(v,None) for v in V]; k_=0
     while k_<len(V):
         v,hd=V[k_]; k_+=1
         D=''.join('#define FABLE_RETAIL_%s\n'%(w[1:] if w[0]=='@' else 'CINTELLIGENTPOINTER_'+w) for w in v)
         if already: z=t.replace('@@HDR@@\n',fw,1); z=z.replace('#include "engine/CIntelligentPointer.h"',D+'#include "engine/CIntelligentPointer.h"',1)
         else: z=t.replace('@@HDR@@\n','#define FABLE_RETAIL_CINTELLIGENTPOINTER\n'+D+'#include "engine/CIntelligentPointer.h"\n'+fw,1)
+        dd=[l for l in z.split('\n') if re.match(r'#define FABLE_RETAIL_CINTELLIGENTPOINTER',l)]   # a header above may take engine/CIntelligentPointer.h in: the switches stand before the first include
+        if re.search(r'(?m)^#include "(?!fable_compiler|rebuild_abi)',z[:z.index(dd[0]+'\n')] if dd else ''):
+            for q in dict.fromkeys(dd): z=z.replace(q+'\n','')
+            i=re.search(r'(?m)^(?!//)',z).start(); z=z[:i]+'\n'.join(dict.fromkeys(dd))+'\n'+z[i:]
         if hd:
-            i=re.search(r'(?m)^(?!//)',z).start(); z=z[:i]+hd[0]+z[i:]; j=z.index('#include "engine/CIntelligentPointer.h"\n')+len('#include "engine/CIntelligentPointer.h"\n'); z=z[:j]+hd[1]+z[j:]
+            i=re.search(r'(?m)^(?!//)',z).start(); z=z[:i]+hd[0]+z[i:]; j=z.index('#include "engine/CIntelligentPointer.h"\n')+len('#include "engine/CIntelligentPointer.h"\n'); kp=z.find('#pragma pack(push'); j=kp if 0<=kp<j else j; z=z[:j]+hd[1]+z[j:]
         e=R+'/e/%s.cpp'%a; ob=R+'/e/%s.obj'%a; open(e,'w').write(z)
         if os.path.exists(ob): os.remove(ob)
         r=CC_(e,ob,a)
@@ -119,6 +130,12 @@ for a in rows:
                 hd=headers(z); V=[(w,hd) for w,_ in V]; k_=0; continue
             pn=r'(?m)^[^\n/]*\binline\s+void\s*\*\s*(?:__cdecl\s+)?operator new\([^)]*,[^)]*\)\s*\{[^}]*\}[^\n]*\n'
             if any('C2084' in l and 'operator new' in l for l in er) and re.search(pn,t): t=re.sub(pn,'',t); k_=0; continue
+            mm=re.search(r'\\%s\.cpp\((\d+)\) : error C(2440|2664|2679)'%a,er[0]) if er else None
+            if mm and casts<6:   # the row hands a base class pointer to the pointer of a derived class: the same pointer with its type
+                ln=z.split('\n')[int(mm[1])-1]; w=re.sub(r'(CIntelligentPointer<(const )?(\w+)>(?: \w+)?)\((?!\(\3|\(const \3)([^;]*?)\)(?=[;,)]|$)',lambda q:'%s((%s%s*)(%s))'%(q[1],q[2] or '',q[3],q[4]) if not re.match(r'[\w&]+$',q[4]) else '%s((%s%s*)%s)'%(q[1],q[2] or '',q[3],q[4]),ln)
+                q=re.match(r'(\s*)(?:this->)?(\w+) = (?!\(|CIntell)([^;]+);(.*)$',ln); y=q and re.search(r'CIntelligentPointer<(const )?(\w+)>\s+%s;'%q[2],z)
+                if w==ln and y: w='%s%s = (%s%s*)%s;%s'%(q[1],q[2],y[1] or '',y[2],q[3],q[4])
+                if w!=ln and ln in t: t=t.replace(ln,w); casts+=1; k_=0; continue
             best=best or ('COMPILE',v+(['HEADERS'] if hd else []),(er[0] if er else 'timeout')[-170:]); break
         Q=C.sect(ob); eq=[k for k,w in Q.items() if k[1].startswith('.text') and m_(w)==m_(own)]
         if eq:

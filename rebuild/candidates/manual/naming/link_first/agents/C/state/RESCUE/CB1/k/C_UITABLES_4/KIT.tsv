@@ -21,3 +21,11 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0059b039	C_UITABLES_4	binder	binder	hand_port	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	0059a238	
 0059b32a	C_UITABLES_4	binder	binder	hand_port	??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	005953e2	
 013b8ab0	C_UITABLES_4	binder	binder	hand_port	?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA	00689df0	
+0044c72b	C_UITABLES_4	self	self	hand_port	?InitAndCompile@CGameDefinitionManager@@UAEXXZ	0044c72b	
+005ad571	C_UITABLES_4	self	self	hand_port	?ConstructTradeDescription@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@JK_N0@Z	005ad571	
+005b76d1	C_UITABLES_4	self	self	hand_port	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005b76d1	
+005b8743	C_UITABLES_4	self	self	hand_port	?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z	005b8743	
+005ce0e6	C_UITABLES_4	self	self	hand_port	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005ce0e6	
+005d1f0c	C_UITABLES_4	self	self	hand_port	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005d1f0c	
+009aef60	C_UITABLES_4	self	self	hand_port	?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z	009aef60	
+009af480	C_UITABLES_4	self	self	hand_port	?DoCompilePathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@ABVCCharString@@@Z	009af480	

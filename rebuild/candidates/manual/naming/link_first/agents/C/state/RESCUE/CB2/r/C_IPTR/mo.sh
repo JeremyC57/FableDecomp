@@ -1,0 +1,1 @@
+. /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e.sh; cd /tmp/claude-0/s/912842151751/scratchpad/wt_cb2_h; MORE=1 python3 /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_IPTR/iptr.py 00713850 007446b0 0076cc00 0078e820 00793d20 00902233 00933310 00941210 00956ce0 00952e80 00959a60 009357f0  >> /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_IPTR/run.log 2>&1

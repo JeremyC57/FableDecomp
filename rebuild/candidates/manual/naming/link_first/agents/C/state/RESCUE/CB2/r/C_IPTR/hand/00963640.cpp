@@ -25,14 +25,16 @@
 //          temporaries and the frame words shift by 4 (out +0x18 / temps +0x10 instead of retail's shared +0x14).
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    CCharString(const CCharString& other);      // 0x0099EC30
+    ~CCharString();                             // 0x0099EAE0
+};
 static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
 class CCreatureDef { public:
     virtual void v00();
@@ -45,6 +47,26 @@ class CCreatureDef { public:
 //   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
 template <class T> struct CDefNonConst { typedef T Type; };
 template <class T> struct CDefNonConst<const T> { typedef T Type; };
+template <class T> class CDefPointer { public:
+    typename CDefNonConst<T>::Type* Object;
+    CDefPointer() : Object(0) { }
+    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
+    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+    CDefPointer& operator=(const CDefPointer& other)
+    {
+        if (Object != other.Object) {
+            if (Object) {
+                if (--Object->RefCount == 0)
+                    Object->Destroy();
+                Object = 0;
+            }
+            Object = other.Object;
+            if (Object)
+                ++Object->RefCount;
+        }
+        return *this;
+    }
+};
 class CDefinitionManager { public:
     CDefPointer<const CCreatureDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
 };
@@ -73,9 +95,28 @@ template <> bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreat
     return false;
 }
 #pragma auto_inline(on)
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x1c];
+    CDefClassBase* m_pDef;                      // +0x70
+    unsigned char _pad74[0x91 - 0x74];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+            return true;
+        }
+        return false;
+    }
+};
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
@@ -159,10 +200,10 @@ struct CAIStateGroup_VersusScorpionKing : CAIStateGroupBase {
 bool CAIStateGroup_VersusScorpionKing::IsRunnable()
 {
     CTCEnemySource* source;
-    PBrain->PCreature->GetInterface(&source, TCI_TARGETING);
+    PBrain->PCreature->GetInterface(&source, 8);
     CThing* enemy = source->GetEnemy();
     CDefPointer<const CCreatureDef> def;
-    if (enemy != 0 && !(enemy->IsDead())) {
+    if (enemy != 0 && !(enemy->m_flags91 & 1)) {
         if (enemy->m_pDef->GetSubDef(&def) && def->CreatureType == 0x80000) {
             CThing* centre;
             bool missing;

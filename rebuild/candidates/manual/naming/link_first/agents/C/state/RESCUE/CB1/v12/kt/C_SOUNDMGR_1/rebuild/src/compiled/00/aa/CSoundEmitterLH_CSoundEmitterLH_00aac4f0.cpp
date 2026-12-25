@@ -16,12 +16,5 @@
 //   declares no destructor (no 0x0129E684 store), so the tail is ~CBaseClass.
 // Layout: the landed ctors 0x00AAC530 / 0x00AAC580: manager +0x04, position +0x08, ActiveSounds +0x14 (4-byte STLport
 //   list), three flag bytes +0x18..+0x1A, emitter id +0x1C (member names descriptive: no PDB).
-// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h.
-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
-#include "engine/CSoundEmitterLH.h"
-
-CSoundEmitterLH::~CSoundEmitterLH()
-{
-    StopAllSamples();
-}
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): one file with 0x00AAC530 (Option S); this file has no code of its own.
+#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"

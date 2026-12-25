@@ -14,13 +14,15 @@
 //        (user copy ctor) and the value is the `enemy` parameter slot itself; the removal temporary's inline ctor takes
 //        the pointer by reference (read from the slot after the base ctor).
 // Layout: Ego_r.pdb CTCEnemy matches retail up to EnemyThings +0x10 (STLport list: the sentinel pointer).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
 class CBaseObject;
 class CTCBase;
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 class CThing;
 
@@ -72,5 +74,5 @@ void CTCEnemy::RemoveEnemyThing(const CThing* enemy)
             }
         }
     }
-    EnemyThings.remove(CIntelligentPointer<const CThing>(enemy));
+    EnemyThings.remove(enemy);
 }

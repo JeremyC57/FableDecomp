@@ -12,6 +12,8 @@
 // Shape: GetEmptyJugSlot's body over function-local pos/rh/pointIndex (C3DVector and CRightHandedSet without constructors)
 //   and a register slot counter; on success the claimed point is handed straight back through OnActionUse.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -69,7 +71,7 @@ class CTCTavernBar { public:
     FABLE_FORCEINLINE CIntelligentPointer<CThingObject> GetJug(long index) const
     {
         if ((unsigned long)index >= Jugs.size())
-            return CIntelligentPointer<CThingObject>(0);
+            return CIntelligentPointer<CThingObject>((CThingObject*)0);
         CIntelligentPointer<CThingObject>* first = Jugs.first;
         return first[index];
     }
@@ -88,7 +90,7 @@ bool CTCTavernBar::HasEmptyJugSlot(CThing& user)
     for (long slot = 0; (unsigned long)slot < Jugs.size(); ++slot) {
         CIntelligentPointer<CThingObject> jug = GetJug(slot);
         if (jug.GetPItem()) {
-            CThingObject* item = jug.GetPItem();
+            CThingObject* item = jug.Get();
             if (!item->HasTC(TCI_TAVERN_JUG))
                 continue;
             CTCJug* tc = ((CTCJug*)&item->GetTC(TCI_TAVERN_JUG));
