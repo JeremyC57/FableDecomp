@@ -5446,3 +5446,4 @@ date	account	item	kind	status	note
 2026-12-25	C	0044c3aa,0044fa51,0044fa6d,004e017a,004e11f8	naming	claimed	kit C_DEFTAB_3F (builder CB4); the CTattooDef rows come out of C_DEL1_1
 2026-12-25	C	engine/CChestDef.h	naming	claimed	kit C_DEFTAB_10 (builder CB4): one switch, off by default
 2026-12-25	C	0074dcd0,0074dcf0,engine/CCreatureAction_SummonerFlameSlice.h	naming	claimed	kit C_ACTION_1 (builder CB2): two homes of the table 0x01268F44 take their PDB names; one switch in the header, off by default
+2026-12-25	C	0041a8d0,0054a5d0,005540f0,0055c560,engine/NUISystem_CMouseCursor.h	naming	claimed	kit C_UITABLES_3 (builder CB1): CSprite::Initialise with its callers; out of C_TABFN_4 (CB3) and C_R3PLAIN_3 (CB2)
