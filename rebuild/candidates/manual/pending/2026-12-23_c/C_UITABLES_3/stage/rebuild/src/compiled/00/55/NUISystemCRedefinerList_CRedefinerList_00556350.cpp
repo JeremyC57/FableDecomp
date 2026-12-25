@@ -1,0 +1,35 @@
+// NUISystem::CRedefinerList::CRedefinerList(long) -- the control-redefinition list: CScrollableList(parent), not active, no fade pending, no undefined
+//   controls, no warning / accept components.
+// Leaf: ??0CRedefinerList@NUISystem@@QAE@J@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00556350, length 77 bytes.
+// Callees: NUISystem::CScrollableList::CScrollableList(long) @ 0x00555180 (out of line; it stores the CScrollableList vtables 0x0124A72C / 0x0124A708 /
+//   0x0124A700; the manifest's "CTCHeroPodium::CTCHeroPodium" is propagated). Called by 0x0041D3B2.
+// Label correction: the manifest calls this "CTCWeapon::CTCWeapon"; the vtables it stores at +0, +4 and +0x18, 0x0124A994 / 0x0124A970 / 0x0124A968, are
+//   NUISystem::CRedefinerList's (rtti-vtables.tsv).
+// Layout: Ego_r.pdb CRedefinerList (448 bytes, members from +0x1ac) sits 0x30 above retail; the retail members follow the CScrollableList base at +0x17c
+//   in the PDB order: IsActivated +0x17c, RefreshAfterFade +0x17d, FadeOutTime +0x180, HaveUndefinedControls +0x184, PUndefinedWarning +0x188,
+//   PAcceptButton +0x18c.
+// Shape: one zero register feeds every initialiser in declaration order, the 0.0f FadeOutTime included (VC7.1 shares the integer zero register for a
+//   float zero here); the three derived vtable stores are scheduled after the members.
+#define FABLE_RETAIL_CREDEFINERLIST_OVERRIDES
+#define FABLE_RETAIL_CREDEFINERLIST_PREDEFINERLIST
+#include "engine/NUISystem_CRedefinerList.h"
+namespace NUISystem {
+// the deleting destructor 0x00557360 expands it
+inline CRedefinerList::~CRedefinerList()
+{
+    if (PRedefinerList == this)
+        PRedefinerList = 0;
+}
+
+CRedefinerList::CRedefinerList(long def)
+    : CScrollableList(def)
+    , IsActivated(false)
+    , RefreshAfterFade(false)
+    , FadeOutTime(0.0f)
+    , HaveUndefinedControls(false)
+    , PUndefinedWarning(0)
+    , PAcceptButton(0)
+{
+}
+}
