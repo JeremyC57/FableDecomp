@@ -1,0 +1,4 @@
+# leaf ??1CQuadTreeElement@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCQuadTreeElement@@UAEPAXI@Z

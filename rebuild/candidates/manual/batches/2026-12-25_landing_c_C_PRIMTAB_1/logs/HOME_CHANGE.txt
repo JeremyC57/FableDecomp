@@ -1,0 +1,1 @@
+HOME_CHANGE 00bc5420 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at 474ecc3918)

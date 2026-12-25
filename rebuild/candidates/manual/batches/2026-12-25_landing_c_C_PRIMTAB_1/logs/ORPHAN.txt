@@ -1,0 +1,33 @@
+orphan check: 28 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13832 live self addresses added)
+orphan check: 28 symbols lose their last address
+orphan check: 10330 landed candidate objects
+orphan check: preprocessor cache 10658 hits, 75 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10324 hits (403 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveGroupManager@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnvironmentBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CStateBlocksBase_00b59710@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineComponent@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CQuadTreeElement@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPixelShader_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CQuadTreeElement@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CShaderBase_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVertexShader_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CanRelocateData@CQuadTreeElement@@QBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineEnvironment@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineStateBlocks@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FableVtbl_CEngineComponent_b59730@@3PAPAXA: 0 landed objects define or reference it, 0 not cleared
+  ?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetVertexShader@CShaderResourceCallView@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadStaticContents@CQuadTreeElement@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MeshInfoAtIndex@CMeshDataBankCallView@@QAEPAVC3DMeshInfo_PDB@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterEnable@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineEnvironment@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineStateBlocks@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CQuadTreeElement@CLocalDetailCacheMap@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StaticUpdate@CObjectCacheGroupCollection@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadStaticContents@CQuadTreeElementCalls@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CQuadTreeElement@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@N@Z: 0 landed objects define or reference it, 0 not cleared

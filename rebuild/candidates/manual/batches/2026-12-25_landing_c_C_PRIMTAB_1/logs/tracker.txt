@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	009ccdc0	split_fixable	->	agree_pdb	1	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z
+MOVE	00a24280	split_fixable	->	agree_pdb	1	?PeekStaticMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z
+MOVE	00b28cf0	rtti_identified	->	agree_pdb	1	??_GCEngineStateBlocks@@UAEPAXI@Z
+MOVE	00b59730	split_fixable	->	agree_pdb	1	??1CEngineComponent@@UAE@XZ
+MOVE	00b8cfd0	rtti_identified	->	agree_pdb	1	??_GCEngineEnvironment@@UAEPAXI@Z
+MOVE	00b99d90	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bacd80	split_fixable	->	agree_pdb	1	?AddEnableConsoleVariable@CEnginePrimitiveManager@@QAEXABVCCharString@@@Z
+MOVE	00bdda50	agree_unverified	->	agree_pdb	1	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+MOVE	00bddd10	agree_unverified	->	agree_pdb	1	?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+MOVE	00bddfb0	split_fixable	->	agree_pdb	1	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
+MOVE	00bde020	split_fixable	->	agree_pdb	1	?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+MOVE	00bde390	split_fixable	->	agree_pdb	1	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+MOVE	00bdeb50	split_fixable	->	agree_pdb	1	?StaticUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+MOVE	00bdebf0	agree_unverified	->	agree_pdb	1	?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+MOVE	00bdfa10	agree_unverified	->	agree_pdb	1	??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+MOVE	00bebc30	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	0129a030	split_fixable	->	agree_pdb	1	
+MOVE	0129a054	split_fixable	->	agree_pdb	1	
+MOVE	012a2544	split_fixable	->	agree_pdb	1	
+MOVE	012a7df0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
