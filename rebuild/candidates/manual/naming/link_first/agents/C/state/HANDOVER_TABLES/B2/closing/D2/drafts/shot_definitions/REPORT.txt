@@ -1,0 +1,33 @@
+Result of the table tool for the shot definitions (run of 2026-12-25; HEAD c3e60a59a2)
+TABLE 0123cdc4 ??_7CTCShotDefinitionThrow@@6B@ OPEN
+TABLE 0123ce9c ??_7CTCShotDefinitionThrowPredictive@@6B@ OPEN
+TABLE 0123cf9c ??_7CTCShotDefinitionTearInGround@@6B@ OPEN
+TABLE 0123d0cc ??_7CTCShotDefinitionDragonFireball@@6B@ OPEN
+TABLE 012403f4 ??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ OPEN
+TABLE 01240ccc ??_7CTCShotDefinitionProjectile@NThingShot@@6B@ OK
+TABLE 01240d84 ??_7CTCShotDefinitionSpreadShotProjectile@@6B@ OPEN
+TABLE 01240e3c ??_7CTCShotDefinitionNymphFun@NThingShot@@6B@ OPEN
+TABLE 01240ef4 ??_7CTCShotDefinitionProjectilePredictive@@6B@ OPEN
+TABLE 01240fac ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@ OPEN
+TABLE 01241064 ??_7CTCShotDefinitionFireballSpell@@6B@ OPEN
+TABLE 01241064 ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ OPEN
+TABLE 0126df34 ??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@ OK
+TABLE 0126dfec ??_7CTCShotDefinitionQueenHornetShot@@6B@ OPEN
+TABLE 0126e1a4 ??_7CTCShotDefinitionBase@NThingShot@@6B@ OPEN
+004d545a NO own function NOLEAF GATE2 BAD | header: cl own: own function missing
+004d54b2 NO table: ??_7CTCShotDefinitionThrowPredictive@@6B@ length 21/44
+004d5500 NO own function NOLEAF GATE2 BAD | header: cl own: own function missing
+004d5575 NO own function NOLEAF GATE2 BAD | header: compile: out-of-line definition of 'CTCShotDefinitionDragonFireball' does not match any declaration in 'NThingShot::CTCShotDefinitionDragonF
+004db15e NO compile: initializer 'CTCShotDefinitionBase_Calls' does not name a non-static data member or base class; did you mean the base class 'CTCShotDefinitionBase'?
+004dc991 OK own class (with the PDB name of 007bbc47 007c2480 007c25a0) | header: compile: 'fable_static_assert_58' declared as an array with a negative size (header)
+004dca3a NO table: ??_7CTCShotDefinitionSpreadShotProjectile@@6B@ length 21/44
+004dca62 NO table: ??_7CTCShotDefinitionNymphFun@NThingShot@@6B@ length 21/44
+004dca91 NO table: ??_7CTCShotDefinitionProjectilePredictive@@6B@ length 21/44
+004dcab9 NO table: ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@ length 21/44
+004dcae9 NO table: ??_7CTCShotDefinitionFireballSpell@@6B@ length 21/44
+007bbc65 OK own class (with the PDB name of 007c2480) | header: compile: 'fable_static_assert_18' declared as an array with a negative size (header)
+007bcf67 NO no shared definition of base NThingShot::CTCShotDefinitionSpreadShotProjectile
+007bd7ca NO table: ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ length 21/44
+007bd80a NO table: 0 BAD 004db1a6 ??_ECTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (80; NOTE for template helpers only, BAD otherwise; r | header: compile: 'fable_static_assert_19' declared as an array with a negative size (header)
+007bf2b0 OK own class (with the PDB name of 007c2480 007c25a0) | header: compile: too few template parameters in template redeclaration
+007bf460 NO table: ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ slot 0: ?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ want ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z (1); ??_7?$CIntelligentPointer@VCThing@@@@6B@ slot 0: ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z (1)
