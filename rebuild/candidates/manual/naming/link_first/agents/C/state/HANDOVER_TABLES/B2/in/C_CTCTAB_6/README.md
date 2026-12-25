@@ -17,6 +17,7 @@ Account C kit (second builder machine), from the list of wrong class tables (gro
 | 0x0057846F | 0x0057988C | `~_Rb_tree` of `map<CCharString, unsigned long>` | STLport; member `TutorialSoundHandles` (Ego_r.pdb) | `~list_T_0057988c` |
 
   The first three homes are left out on purpose: the destructors are compiler-made, so a row of the shared class would turn a strong home into a pick-any one.
+- **One slot of four tables names a function whose home has another spelling.** Slot 48 of the `CTCInventoryBase` tables of `CTCInventoryClothing` (0x004E7CC3), `CTCInventoryExperience` (0x0057832D, 0x0057846F), `CTCInventoryMap` (0x00606D20, 0x00606F80) and `CTCInventoryQuests` (0x0061A420, 0x0061A500) is `?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ`. Both PDBs have that name; the home 0x005BE119 is landed as `?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ`. The slot is right in address and name, and stays without a landed definition until the home is renamed; a later kit of C does that.
 - **29 deleting destructors change their COMDAT selection from strong to pick-any.** All are `??_G` (EXTRA_RULES, 2026-12-23), thin rows of the file that stores the class table. No other function of the kit changes its selection, so there is no HOME_CHANGE line.
 - **0x00784B30 keeps `CTCCreatureGroup` and `CTCCreatureGroupBoastingCrowd` in its own file, as at HEAD.** With the shared classes its own function kept its bytes, but the expanded base constructor left a pick-any copy under the name of 0x004E5C2F, which is strong there (step 6b, two clashes). Every other class that a header has comes from the header.
 - **Four rows give copies of template functions the setting of their homes:** 0x0061A220 and 0x007EEBE0 with a closing `#pragma optimize("s", on)`, 0x006DFF30 and 0x004E3401 with an explicit specialization of a pointer class's empty constructor and destructor. No row's own function depends on it.
@@ -34,7 +35,7 @@ Account C kit (second builder machine), from the list of wrong class tables (gro
 - **The destructors 0x0057846F, 0x00606F80 and 0x0061A500** had 270 to 400 lines each, mostly container classes of their own; they use the shared headers now, with the same bytes.
 - **Ten homes with the name that the table needs** (FableWin.pdb): 0x004D3F4D `CTCDNone::DrawPreparePrimitivesForRendering`, 0x007E88F0 `CTCDCameraPoint::OnSerialise`, 0x0075D9A0 `CTCCameraPointBuilding::Validate`, 0x0075D8F0 `CTCCameraPointShapeActivationBase::IsLeafCriteriaMet`, 0x005D9BF0 `CTCInventoryItem::OnSerialise`, 0x005D9380 `CTCInventoryItem::OnCreate`, 0x00578797 `CTCInventoryExperience::OnSerialise`, 0x0057A253 `CTCInventoryExperience::OnItemSelected`, 0x00619F30 `CTCInventoryMap::OnItemSelected`, 0x0061A220 `CTCInventoryQuests::GetScreenName`. No landed row outside the kit uses one of the old names.
 
-**Class tables.** Each of the 33 is wrong in HEAD's object and right in the kit's (slots written, and slots that name the right home, in the object of the row):
+**Class tables.** Each of the 33 is wrong in HEAD's object and right in the kit's, with slot 48 of the four inventory tables open as said at the top (slots written, and slots that name the right home, in the object of the row):
 
 | Table | Class | Row | Slots in Fable.exe | At HEAD | Now |
 |---|---|---|---|---|---|

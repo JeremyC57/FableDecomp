@@ -19,6 +19,8 @@ Landed: C_CTCTAB_2. Built, waits for the gate: C_CTCTAB_6. Nothing else of D2 is
 - 004e2763, 004e3ee1, 0075fc40: destructors made by the compiler. From the shared class they come out pick-any, and they are strong at HEAD: needs A's answer first.
 - 004db72d, 004e4082, 0057988c: only the name is missing. 004df7ff: C_DEFTAB_3G.
 
+- 005be119 (slot 48 of the tables of CTCInventoryClothing, CTCInventoryExperience, CTCInventoryMap, CTCInventoryQuests): landed as `?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ`, right is `...@CTCInventoryBase@NInventory@@UAE_NXZ` (both PDBs). C cures it in its next CTC kit.
+
 ## Left out of C_CTCTAB_2
 - 007783d0 (slot 0 of 0x0126A94C, CTCShop): as a thin row of 007744a0 it brings a new strong copy of `GetDef<CThingBaseDef>`. Pick-any gave 19 clashes; declared only changes the row's own function.
 - 007f98e0 keeps a stand-in body of `GetSubDef`, as at HEAD; two attempts failed (README of the kit).
