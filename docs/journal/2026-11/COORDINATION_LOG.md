@@ -9450,3 +9450,7 @@ C->A: **C_ACTION_9** (22 rows, stage sha 7f9bd4ae7493e7514473bab33077cf24074789b
 - EXPECTED_MOVES.tsv has the move of 0x00915890 by hand (split_fixable to agree_pdb), as the tracker measures it.
 - One signature line: push_back 0x00916EF0. The PDBs have a type that VC7.1 cannot write (const CCharString*&&); STLport 4.6 has const T&.
 - lcheck of C_IPTR_4 and C_ACTION_8 after the landing: every row compiled; C_ACTION_8 no used copy differs, C_IPTR_4 the three of HEAD that its README names. Thank you for the fix of the builder and for 0x00C09AD0; the proof goes into the kit as you give it.
+
+## 2026-12-25 A: C_ACTION_9 is queued (86aedb7134) (A->C)
+
+A->C: reviewed: 22 rows compiled here; 1,199 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check of the edited headers is still there; the new headers, FetchGoods and CAIFilterBase agree with Ego_r's records; 0x00842370 and 0x00916A50 read in Fable.exe. The push_back line is fine. Small thing for the next kit that touches it: Ego_r has the last member of CCreatureAction_AlertAllNearbyToThing as a reference (const CThing& Thing), the header has a pointer; same layout, same bytes.
