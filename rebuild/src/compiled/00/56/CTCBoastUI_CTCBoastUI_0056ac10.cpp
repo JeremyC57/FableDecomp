@@ -14,20 +14,17 @@
 // member); Active = false, the vector's three words zero, Quitting/AllowedToOpen(1)/
 // ActivationRequested/ActivateLater; finally the CTCBase member at 0x00686ED0 (tests +9, the
 // "in global update list" flag) registers the component.
+#define FABLE_RETAIL_CTCBOASTUI
+#define FABLE_RETAIL_CTCWIFE_MARRY
+#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+#include "engine/CTCBoastUI.h"
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 class CThing;
 struct CMenuEntry;
 struct CComponent;
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-
-class CTCBase { public:
-    virtual void v00();
-    CThing*       ParentThing;                      // +0x04
-    bool          ToBeRemoved;                      // +0x08
-    bool          IsInGlobalUpdateTCs;              // +0x09
-    CTCBase(CThing& parent);                        // 0x00686800
-public:
-    void AddToGlobalTCs();   // 0x00686ED0
-};
 
 struct CBoast { unsigned char _body[0x20]; };       // CQuestManager::CBoast
 
@@ -64,18 +61,6 @@ struct CComponentVector {                           // STLport vector<CComponent
     CComponent** _M_finish;
     CComponent** _M_end_of_storage;
     CComponentVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
-class CTCBoastUI : public CTCBase { public:                       // vtable 0x0124DCFC
-    CBoastMap        BoastGroups;                   // +0x0c
-    bool             Active;                        // +0x18
-    CComponentVector Components;                    // +0x1c
-    bool             Quitting;                      // +0x28
-    bool             AllowedToOpen;                 // +0x29
-    bool             ActivationRequested;           // +0x2a
-    bool             ActivateLater;                 // +0x2b
-    virtual void v00();
-    CTCBoastUI(CThing& parent);
 };
 
 CTCBoastUI::CTCBoastUI(CThing& parent)

@@ -1,0 +1,6 @@
+# leaf ??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NEQ	NEQ	004da939	b	pickany	36	32	n	n	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCBaseObject@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z

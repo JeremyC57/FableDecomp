@@ -21,14 +21,13 @@
 // argument is an empty temporary homed in the top byte of the dead parent slot (`lea eax,[ebp+0Bh]`); init-list
 // members in declaration order, ebx zero register; the intelligent pointer's inline derived ctor stores its vtable
 // after the out-of-line base ctor.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;
 #pragma pack(push, 1)
 class CBaseObject;
 class CBaseObjectPointer;
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 class CThingAICreature;
@@ -36,6 +35,7 @@ class CThingAICreature;
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // the _List_base constructors are called out of line
 #include "stlport/fable_containers.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThingBuilding;
 class CThingObject;
 class CThingTrackNode;
@@ -64,7 +64,6 @@ typedef std::list<CIntelligentPointer<CThingMarker> > CMarkerList; // _List_base
 #define FABLE_RETAIL_STLP_SET
 #include "stlport/fable_map.h"
 extern template std::set<long>::set();   // 0x005157F0
-extern template std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::~_Rb_tree();   // 0x004AC140
 typedef std::set<long> CLongSet;
 class CVillageDef;
 struct CVillageDefPointer {
@@ -73,8 +72,20 @@ struct CVillageDefPointer {
 };
 #include "engine/C3DVector.h"
 
-class CTCVillage : public CTCBase { public:
-    ~CTCVillage();                                  // 0x0065B598, a function of its own
+class CTCVillage : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCVillage();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnKill();
+    virtual void OnInitialActivate();
+ public:
     long             TorchTasksUpdateFrame;                  // +0x0c
     long             FrameStartedSecuritySweep;              // +0x10
     C3DVector        PositionPlayerWasInWhenSecuritySweepCalculated; // +0x14
@@ -131,7 +142,6 @@ class CTCVillage : public CTCBase { public:
     CIntelligentPointer<CThingAICreature> GuardWarningHero;            // +0xdc
     bool             CurrentIsHeroCriminal;                  // +0xe4
 
-    virtual void v01();
     CTCVillage(CThing& parent);
     private:
     void InitialiseSecuritySweeps();
@@ -139,6 +149,7 @@ class CTCVillage : public CTCBase { public:
                          // 0x00659085
 };
 
+#pragma optimize("s", on)    // the constructor and ??_GCTCVillage 0x0066126B are compiled for size
 CTCVillage::CTCVillage(CThing& parent)
     : CTCBase(parent)
     , TorchTasksUpdateFrame(0)
@@ -166,3 +177,5 @@ CTCVillage::CTCVillage(CThing& parent)
 {
     InitialiseSecuritySweeps();
 }
+
+#pragma optimize("", on)     // the copies of the set functions get the setting that Fable.exe has for them; the function above is not affected

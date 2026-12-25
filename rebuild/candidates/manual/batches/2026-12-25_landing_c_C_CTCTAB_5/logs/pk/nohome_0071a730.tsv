@@ -1,0 +1,4 @@
+??0CMapwhoNode@NThingMap@@QAE@XZ
+??D?$scoped_ptr@VCThingMapManager@NThingMap@@@boost@@QBEAAVCThingMapManager@NThingMap@@XZ
+?GetThingMapManager@CWorldMap@@QAEAAVCThingMapManager@NThingMap@@XZ
+?IsInMap@CTCMapwho@@QBE_NXZ

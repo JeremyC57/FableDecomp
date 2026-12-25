@@ -1,0 +1,7 @@
+# leaf ??1CTCActionUseBuyHouse@@UAE@XZ  source_a=yes  
+NEQ	NEQ	004d696c	b,c	pickany	27	24	n	n	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCBuyHouseDef@@@@QAEXXZ
+NEQ	NEQ	004d995f	b,c	pickany	27	24	n	n	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCBuyHouseDef@@@@QAE@XZ
+NEQ	NEQ	004da967	b	pickany	35	32	n	n	??1CTCActionUseBase@@UAE@XZ
+EQ	EQ	0072f040	c	pickany	91	91	n	y	??_GCTCActionUseBuyHouse@@UAEPAXI@Z

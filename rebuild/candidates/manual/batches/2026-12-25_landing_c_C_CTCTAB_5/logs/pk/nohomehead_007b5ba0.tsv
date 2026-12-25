@@ -1,0 +1,6 @@
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?IsDead@CThing@@QBE_NXZ
+?Set@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z

@@ -1,0 +1,8 @@
+# leaf ??0CTCSummonSpell@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@QBEPBVCSpecialAbilitiesSummonSpellDef@@XZ
+EQ	EQ	004d67e3	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z

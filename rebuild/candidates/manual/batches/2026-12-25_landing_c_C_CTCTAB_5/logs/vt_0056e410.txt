@@ -1,0 +1,3 @@
+0056e410.obj ??_7CTCBoastUI@@6B@ retail 0124dcfc slots 28 OK notes 0
+  0 OK 0056e410 ??_ECTCBoastUI@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

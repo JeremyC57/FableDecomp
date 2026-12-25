@@ -12,16 +12,42 @@ class C3DSkeletalMorph;
 
 // Ego_d class record 0x2C6DD and Ego_r class layout. The STLport array
 // places PSkeletalMorph at +0x1C, as native 0x00786870 confirms.
+#ifdef FABLE_RETAIL_VT_CTCSKELETALMORPH
+class CCharString; class CTCBase; enum ETCInterfaceType;
+#endif
 class CTCSkeletalMorph : public CTCBase
 {
+#ifdef FABLE_RETAIL_VT_CTCSKELETALMORPH
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
-    virtual ~CTCSkeletalMorph();
-#ifdef FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
-    CTCSkeletalMorph(CThing& thing);
-    virtual void OnCreate();
-    virtual void Copy(const CTCBase&);
+    CTCSkeletalMorph(CThing &);
+public:
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
+    virtual ~CTCSkeletalMorph();
+    virtual void OnCreate();
+    virtual void Copy(const CTCBase &);
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CTCSKELETALMORPH
+    virtual ~CTCSkeletalMorph();
+#endif
+#ifdef FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+#ifndef FABLE_RETAIL_VT_CTCSKELETALMORPH
+    CTCSkeletalMorph(CThing& thing);
+#endif
+#ifndef FABLE_RETAIL_VT_CTCSKELETALMORPH
+    virtual void OnCreate();
+#endif
+#ifndef FABLE_RETAIL_VT_CTCSKELETALMORPH
+    virtual void Copy(const CTCBase&);
+#endif
+#ifndef FABLE_RETAIL_VT_CTCSKELETALMORPH
+    virtual ETCInterfaceType GetInterfaceType() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CTCSKELETALMORPH
+    virtual CCharString GetClassTypeName() const;
+#endif
 #endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType()
     {

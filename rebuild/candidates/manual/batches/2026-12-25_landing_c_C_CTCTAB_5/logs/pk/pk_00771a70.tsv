@@ -1,0 +1,5 @@
+# leaf ??_GCTCOpinionSource@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFactionDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0COpinionSetPointer@@QAE@XZ
+EQ	EQ	00771360	b	strong	91	91	n	n	??0CTCOpinionSource@@QAE@AAVCThing@@@Z

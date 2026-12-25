@@ -1,0 +1,161 @@
+addr       parity           behav  name
+004d56f3   RELOCATION_MATCH PASS   Alloc
+004da939   RELOCATION_MATCH PASS   CTCActionUseBase
+004e15f0   WARN STANDIN_LEAF ??_GCTCDPhysicalObstruction@@UAEPAXI@Z (catalog CTCDPhysicalObstruction::`scalar_deleting_destructor'; names another function)
+004e15f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0056ac10   RELOCATION_MATCH PASS   CTCBoastUI
+0071a670   RELOCATION_MATCH PASS   CTCMapwho
+0072a730   WARN STANDIN_LEAF ??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z (catalog CTCActionUseBuyOrSteal::`scalar_deleting_destructor'; names another function)
+0072a730   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0073af00   RELOCATION_MATCH PASS   CTCCreatureModeManager
+0074dd90   WARN RELOC_NAME: ??1CTCCreatureGenerator@@UAE@XZ -> 0074ab00 labelled 'CTCCreatureGenerator::Destroy'
+0074dd90   WARN STANDIN_LEAF ??_GCTCCreatureGenerator@@UAEPAXI@Z (catalog CTCCreatureGenerator::`scalar_deleting_destructor'; names another function)
+0074dd90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0077fed0   WARN STANDIN_LEAF ??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z (catalog CTCHeroCentreDoorMarker::`scalar_deleting_destructor'; names another function)
+0077fed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007865e0   RELOCATION_MATCH PASS   CTCSkeletalMorph
+0079a620   RELOCATION_MATCH PASS   ~CTCSummonSpell
+007a4090   WARN STANDIN_LEAF ??_GCTCWillLightning@@UAEPAXI@Z (catalog CTCWillLightning::`scalar_deleting_destructor'; names another function)
+007a4090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007b5ba0   RELOCATION_MATCH PASS   ~CTCWaterWader
+007c53d0   WARN STANDIN_LEAF ??_GCTCHealLife@@UAEPAXI@Z (catalog CTCHealLife::`scalar_deleting_destructor'; names another function)
+007c53d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007c6760   RELOCATION_MATCH PASS   CTCTurncoatSpell
+007c8540   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007c95c0   WARN STANDIN_LEAF ??_GCTCFireballSpell@@UAEPAXI@Z (catalog CTCFireballSpell::`scalar_deleting_destructor'; names another function)
+007c95c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007cd810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007e2730   RELOCATION_MATCH PASS   CTCFineDialogue
+0071a790   RELOCATION_MATCH PASS   ~CTCMapwho
+
+WINS: 20
+  004d56f3 RELOCATION_MATCH CTCHitOnCollision::?Alloc@CTCHitOnCollision@@SIPAVCTCBase@@AAVCThing@@@Z
+  004da939 RELOCATION_MATCH CTCActionUseBase::??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+  004e15f0 RELOCATION_MATCH CTCDPhysicalObstruction::??_GCTCDPhysicalObstruction@@UAEPAXI@Z
+  0056ac10 RELOCATION_MATCH CTCBoastUI::??0CTCBoastUI@@QAE@AAVCThing@@@Z
+  0071a670 RELOCATION_MATCH CTCMapwho::??0CTCMapwho@@QAE@AAVCThing@@@Z
+  0072a730 RELOCATION_MATCH CTCActionUseBuyOrSteal::??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z
+  0073af00 RELOCATION_MATCH CTCCreatureModeManager::??0CTCCreatureModeManager@@QAE@AAVCThing@@@Z
+  0074dd90 RELOCATION_MATCH CTCCreatureGenerator::??_GCTCCreatureGenerator@@UAEPAXI@Z
+  0077fed0 RELOCATION_MATCH CTCHeroCentreDoorMarker::??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z
+  007865e0 RELOCATION_MATCH CTCSkeletalMorph::??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z
+  0079a620 RELOCATION_MATCH CTCSummonSpell::??1CTCSummonSpell@@UAE@XZ
+  007a4090 RELOCATION_MATCH CTCWillLightning::??_GCTCWillLightning@@UAEPAXI@Z
+  007b5ba0 RELOCATION_MATCH CTCWaterWader::??1CTCWaterWader@@UAE@XZ
+  007c53d0 RELOCATION_MATCH CTCHealLife::??_GCTCHealLife@@UAEPAXI@Z
+  007c6760 RELOCATION_MATCH CTCTurncoatSpell::??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z
+  007c8540 RELOCATION_MATCH CTCHitOnCollision::??_GCTCHitOnCollision@@UAEPAXI@Z
+  007c95c0 RELOCATION_MATCH CTCFireballSpell::??_GCTCFireballSpell@@UAEPAXI@Z
+  007cd810 RELOCATION_MATCH CTCMultiStrike::??_GCTCMultiStrike@@UAEPAXI@Z
+  007e2730 RELOCATION_MATCH CTCFineDialogue::??0CTCFineDialogue@@QAE@AAVCThing@@@Z
+  0071a790 RELOCATION_MATCH CTCMapwho::??1CTCMapwho@@UAE@XZ
+addr       parity           behav  name
+004d63fb   RELOCATION_MATCH PASS   CTCObstacle
+004dbf76   WARN STANDIN_LEAF ??_GCTCActionUseBase@@UAEPAXI@Z (catalog CTCActionUseBase::`scalar_deleting_destructor'; names another function)
+004dbf76   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e183a   WARN STANDIN_LEAF ??_GCTCAISummon@@UAEPAXI@Z (catalog CTCAISummon::`scalar_deleting_destructor'; names another function)
+004e183a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0056e410   WARN STANDIN_LEAF ??_GCTCBoastUI@@UAEPAXI@Z (catalog CTCBoastUI::`scalar_deleting_destructor'; names another function)
+0056e410   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0072a630   RELOCATION_MATCH PASS   CTCActionUseBuyOrSteal
+0072e690   RELOCATION_MATCH PASS   CTCActionUseBuyHouse
+007442b0   WARN STANDIN_LEAF ??_GCTCCreatureModeManager@@UAEPAXI@Z (catalog CTCCreatureModeManager::`scalar_deleting_destructor'; names another function)
+007442b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00771a70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00781df0   RELOCATION_MATCH PASS   ~CTCBoastingPosition
+0078db00   WARN STANDIN_LEAF ??_GCTCBerserk@@UAEPAXI@Z (catalog CTCBerserk::`scalar_deleting_destructor'; names another function)
+0078db00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0079a6e0   RELOCATION_MATCH PASS   CTCSummonSpell
+007a4310   RELOCATION_MATCH PASS   ~CTCWillEnflame
+007b62e0   WARN STANDIN_LEAF ??_GCTCWaterWader@@UAEPAXI@Z (catalog CTCWaterWader::`scalar_deleting_destructor'; names another function)
+007b62e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007c5560   RELOCATION_MATCH PASS   CTCGhostSword
+007c77d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007c8560   RELOCATION_MATCH PASS   ~CTCHitOnCollision
+007ca830   RELOCATION_MATCH PASS   CTCHeroReceiveItems
+007e0b50   RELOCATION_MATCH PASS   CTCEffectOnDie
+007e2760   RELOCATION_MATCH PASS   ~CTCFineDialogue
+007e2d70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 20
+  004d63fb RELOCATION_MATCH CTCObstacle::??0CTCObstacle@@QAE@AAVCThing@@@Z
+  004dbf76 RELOCATION_MATCH CTCActionUseBase::??_GCTCActionUseBase@@UAEPAXI@Z
+  004e183a RELOCATION_MATCH CTCAISummon::??_GCTCAISummon@@UAEPAXI@Z
+  0056e410 RELOCATION_MATCH CTCBoastUI::??_GCTCBoastUI@@UAEPAXI@Z
+  0072a630 RELOCATION_MATCH CTCActionUseBuyOrSteal::??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z
+  0072e690 RELOCATION_MATCH CTCActionUseBuyHouse::??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z
+  007442b0 RELOCATION_MATCH CTCCreatureModeManager::??_GCTCCreatureModeManager@@UAEPAXI@Z
+  00771a70 RELOCATION_MATCH CTCOpinionSource::??_GCTCOpinionSource@@UAEPAXI@Z
+  00781df0 RELOCATION_MATCH CTCBoastingPosition::??1CTCBoastingPosition@@UAE@XZ
+  0078db00 RELOCATION_MATCH CTCBerserk::??_GCTCBerserk@@UAEPAXI@Z
+  0079a6e0 RELOCATION_MATCH CTCSummonSpell::??0CTCSummonSpell@@QAE@AAVCThing@@@Z
+  007a4310 RELOCATION_MATCH CTCWillEnflame::??1CTCWillEnflame@@UAE@XZ
+  007b62e0 RELOCATION_MATCH CTCWaterWader::??_GCTCWaterWader@@UAEPAXI@Z
+  007c5560 RELOCATION_MATCH CTCGhostSword::??0CTCGhostSword@@QAE@AAVCThing@@@Z
+  007c77d0 RELOCATION_MATCH CTCTurncoatSpell::??_GCTCTurncoatSpell@@UAEPAXI@Z
+  007c8560 RELOCATION_MATCH CTCHitOnCollision::??1CTCHitOnCollision@@UAE@XZ
+  007ca830 RELOCATION_MATCH CTCHeroReceiveItems::??0CTCHeroReceiveItems@@QAE@AAVCThing@@@Z
+  007e0b50 RELOCATION_MATCH CTCEffectOnDie::??0CTCEffectOnDie@@QAE@AAVCThing@@@Z
+  007e2760 RELOCATION_MATCH CTCFineDialogue::??1CTCFineDialogue@@UAE@XZ
+  007e2d70 RELOCATION_MATCH CTCFineDialogue::??_GCTCFineDialogue@@UAEPAXI@Z
+addr       parity           behav  name
+004d95cf   WARN STANDIN_LEAF ??_GCTCObstacle@@UAEPAXI@Z (catalog CTCObstacle::`scalar_deleting_destructor'; names another function)
+004d95cf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1437   RELOCATION_MATCH PASS   ~CTCKraken
+004e1856   RELOCATION_MATCH PASS   ~CTCAISummon
+0065b400   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z -> 0065f1ad labelled '_global::StdList_Ctor_0065f1ad'
+0065b400   WARN RELOC_NAME: ??0CCreatureList@@QAE@ABUCEmptyAllocator@@@Z -> 00512870 labelled 'std::list<T_0x8_00512870>::list'
+0065b400   WARN RELOC_NAME: ??0CThingList@@QAE@ABUCEmptyAllocator@@@Z -> 004b8920 labelled 'std::list<T_0x8_004b8920>::list'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@1@@Z -> 0065f1df labelled '_global::StdList_Ctor_0065f1df'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@1@@Z -> 0065f211 labelled '_global::StdList_Ctor_0065f211'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z -> 0065f243 labelled '_global::StdList_Ctor_0065f243'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@1@@Z -> 0065f25e labelled '_global::StdList_Ctor_0065f25e'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z -> 0065f279 labelled '_global::StdList_Ctor_0065f279'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@1@@Z -> 0065f294 labelled '_global::StdList_Ctor_0065f294'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@1@@Z -> 0065f2af labelled '_global::StdList_Ctor_0065f2af'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@1@@Z -> 0065f2ca labelled '_global::StdList_Ctor_0065f2ca'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@1@@Z -> 0065f2e5 labelled '_global::StdList_Ctor_0065f2e5'
+0065b400   RELOCATION_MATCH PASS   CTCVillage
+0072a680   RELOCATION_MATCH PASS   ~CTCActionUseBuyOrSteal
+0072e6c0   RELOCATION_MATCH PASS   ~CTCActionUseBuyHouse
+0074ab00   WARN STANDIN_LEAF ??1CTCCreatureGenerator@@UAE@XZ (catalog CTCCreatureGenerator::Destroy; names another function)
+0074ab00   RELOCATION_MATCH PASS   Destroy
+0077f5c0   RELOCATION_MATCH PASS   ~CTCHeroCentreDoorMarker
+00782700   WARN STANDIN_LEAF ??_GCTCBoastingPosition@@UAEPAXI@Z (catalog CTCBoastingPosition::`scalar_deleting_destructor'; names another function)
+00782700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007941d0   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+007941d0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007941d0   RELOCATION_MATCH PASS   CTCUnholyPower
+007a09b0   RELOCATION_MATCH PASS   CTCWillLightning
+007a43a0   RELOCATION_MATCH PASS   CTCWillEnflame
+007c4bd0   RELOCATION_MATCH PASS   CTCHealLife
+007c66b0   WARN STANDIN_LEAF ??_GCTCGhostSword@@UAEPAXI@Z (catalog CTCGhostSword::`scalar_deleting_destructor'; names another function)
+007c66b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007c81b0   RELOCATION_MATCH PASS   CTCHitOnCollision
+007c87f0   RELOCATION_MATCH PASS   CTCFireballSpell
+007cbd80   WARN STANDIN_LEAF ??_GCTCHeroReceiveItems@@UAEPAXI@Z (catalog CTCHeroReceiveItems::`scalar_deleting_destructor'; names another function)
+007cbd80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e0b90   RELOCATION_MATCH PASS   ~CTCEffectOnDie
+0071a730   RELOCATION_MATCH PASS   RemoveFromMapwho
+
+WINS: 19
+  004d95cf RELOCATION_MATCH CTCObstacle::??_GCTCObstacle@@UAEPAXI@Z
+  004e1437 RELOCATION_MATCH CTCKraken::??1CTCKraken@@UAE@XZ
+  004e1856 RELOCATION_MATCH CTCAISummon::??1CTCAISummon@@UAE@XZ
+  0065b400 RELOCATION_MATCH CTCVillage::??0CTCVillage@@QAE@AAVCThing@@@Z
+  0072a680 RELOCATION_MATCH CTCActionUseBuyOrSteal::??1CTCActionUseBuyOrSteal@@UAE@XZ
+  0072e6c0 RELOCATION_MATCH CTCActionUseBuyHouse::??1CTCActionUseBuyHouse@@UAE@XZ
+  0074ab00 RELOCATION_MATCH CTCCreatureGenerator::??1CTCCreatureGenerator@@UAE@XZ
+  0077f5c0 RELOCATION_MATCH CTCHeroCentreDoorMarker::??1CTCHeroCentreDoorMarker@@UAE@XZ
+  00782700 RELOCATION_MATCH CTCBoastingPosition::??_GCTCBoastingPosition@@UAEPAXI@Z
+  007941d0 RELOCATION_MATCH CTCUnholyPower::??0CTCUnholyPower@@QAE@AAVCThing@@@Z
+  007a09b0 RELOCATION_MATCH CTCWillLightning::??0CTCWillLightning@@QAE@AAVCThing@@@Z
+  007a43a0 RELOCATION_MATCH CTCWillEnflame::??0CTCWillEnflame@@QAE@AAVCThing@@@Z
+  007c4bd0 RELOCATION_MATCH CTCHealLife::??0CTCHealLife@@QAE@AAVCThing@@@Z
+  007c66b0 RELOCATION_MATCH CTCGhostSword::??_GCTCGhostSword@@UAEPAXI@Z
+  007c81b0 RELOCATION_MATCH CTCHitOnCollision::??0CTCHitOnCollision@@AAE@AAVCThing@@@Z
+  007c87f0 RELOCATION_MATCH CTCFireballSpell::??0CTCFireballSpell@@QAE@AAVCThing@@@Z
+  007cbd80 RELOCATION_MATCH CTCHeroReceiveItems::??_GCTCHeroReceiveItems@@UAEPAXI@Z
+  007e0b90 RELOCATION_MATCH CTCEffectOnDie::??1CTCEffectOnDie@@UAE@XZ
+  0071a730 RELOCATION_MATCH CTCMapwho::?RemoveFromMapwho@CTCMapwho@@QAEXXZ

@@ -1,0 +1,15 @@
+??$_Destroy@J@std@@YAXPAJ@Z
+??$_Destroy@PAJ@std@@YAXPAJ0@Z
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?GetReferenceCount@CEnginePrimitiveHandle@@QBEKXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?deallocate@?$allocator@U?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@I@Z

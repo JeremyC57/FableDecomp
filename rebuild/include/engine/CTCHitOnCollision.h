@@ -7,9 +7,25 @@ class CThingGameObject;
 class C3DVector;
 
 // Ego_d and Ego_r type records; retail vector ends at +0x18.
+#ifdef FABLE_RETAIL_VT_CTCHITONCOLLISION
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCHitOnCollision : public CTCBase
 {
+#ifdef FABLE_RETAIL_VT_CTCHITONCOLLISION
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+private:
+    CTCHitOnCollision(CThing &);
 public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnRemove();
+#endif
+public:
+#ifdef FABLE_RETAIL_CTCHITONCOLLISION_ALLOC
+    // Opt-in (row 0x004D56F3): the factory, a static member in all three PDBs: ?Alloc@CTCHitOnCollision@@SIPAVCTCBase@@AAVCThing@@@Z. Declaration only.
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& owner);
+#endif
     void OnCollision(const C3DVector&, const C3DVector&, CThing&);
 #ifdef FABLE_RETAIL_CTCHITONCOLLISION_SETTERS
     // Opt-in (row 0x008C4680 CCreatureAction_ScorpionCharge::Initialise): FableWin.pdb ?SetPushSidewaysOnHit@CTCHitOnCollision@@QAEX_N@Z (0x02A238E0) and

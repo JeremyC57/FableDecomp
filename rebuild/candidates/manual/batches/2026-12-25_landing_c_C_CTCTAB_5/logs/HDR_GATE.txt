@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b400.cpp: 8 declarations added to the local model of CTCVillage, which has a shared header
+NOTE	rebuild/tests/00/71/CTCMapwho_RemoveFromMapwho_0071a730_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/7e/CTCFineDialogue_CTCFineDialogue_007e2760_test.cpp: gains SHARED_HEADER_AVAILABLE CTCFineDialogue (engine/CTCFineDialogue.h)
+NOTE	rebuild/tests/00/7e/CTCFineDialogue_CTCFineDialogue_007e2760_test.cpp: gains SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+NOTE	rebuild/tests/00/7e/CTCFineDialogue_CTCFineDialogue_007e2760_test.cpp: 3 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/tests/00/7e/CTCFineDialogue_CTCFineDialogue_007e2760_test.cpp: 10 declarations added to the local model of CTCFineDialogue, which has a shared header

@@ -1,0 +1,17 @@
+# leaf ??1CTCHitOnCollision@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCThingGameObject@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCThingGameObject@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThingGameObject@@@std@@QAEXPAPAVCThingGameObject@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCThingGameObject@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@PAPAVCThingGameObject@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCThingGameObject@@PAV1@@std@@YAXPAPAVCThingGameObject@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+EQ	EQ	007c81b0	b,c	strong	56	56	n	n	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z
+EQ	EQ	007c8540	c	pickany	30	30	n	n	??_GCTCHitOnCollision@@UAEPAXI@Z

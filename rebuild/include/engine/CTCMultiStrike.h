@@ -31,19 +31,47 @@ class CHitLocation;
 // Both original PDB full field lists agree on these declarations, access and order.
 // Evidence: rows/007ccf50/ORIGINAL_TYPES.json, CTCMultiStrike in both builds.
 class CHitParameters;
+#ifdef FABLE_RETAIL_VT_CTCMULTISTRIKE
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCMultiStrike : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCMULTISTRIKE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_MULTI_STRIKE; }
     virtual ETCInterfaceType GetInterfaceType() const;
-    static CTCBase* __fastcall Alloc(CThing&);
-    static CCharString __fastcall StatGetClassTypeName();
     virtual CCharString GetClassTypeName() const;
-    CTCMultiStrike(CThing&);
     virtual ~CTCMultiStrike();
     virtual bool HasFrameUpdate() const;
     virtual void FrameUpdate();
     virtual void OnKill();
     virtual void OnRemove();
+#endif
+public:
+    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_MULTI_STRIKE; }
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual ETCInterfaceType GetInterfaceType() const;
+#endif
+    static CTCBase* __fastcall Alloc(CThing&);
+    static CCharString __fastcall StatGetClassTypeName();
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual CCharString GetClassTypeName() const;
+#endif
+    CTCMultiStrike(CThing&);
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual ~CTCMultiStrike();
+#endif
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual bool HasFrameUpdate() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual void FrameUpdate();
+#endif
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual void OnKill();
+#endif
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
+    virtual void OnRemove();
+#endif
     float GetPerHitDamageMultiplier() const;
     void StartMultiHit(const CHitParameters&,CThing*);
     void SetAICasting(long);
@@ -73,7 +101,23 @@ private:
 
 };
 #else
+#ifdef FABLE_RETAIL_VT_CTCMULTISTRIKE
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCMultiStrike : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCMULTISTRIKE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCMultiStrike(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCMultiStrike();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 #ifdef FABLE_RETAIL_CTCMULTISTRIKE_CANCELMOVE
     // Opt-in (PLAN7 Q2, row 0x007CC9B0): Ego_r.pdb / FableWin.pdb ?CancelMove@CTCMultiStrike@@QAEXXZ (public, non-virtual; retail
     // 0x007CC9B0 `mov ecx,[ecx+4] ; push 87h ; call CThing::RemoveTC`). Declaration only: no layout change.
@@ -90,7 +134,9 @@ public:
     void ApplyEffectOnWeapon(CThing* weapon);                // 0x007CCF50
     void RemoveEffectOnWeapon(CThing* weapon);               // 0x007CC9E0
 #ifdef FABLE_RETAIL_CTCMULTISTRIKE_MEMBERS
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
     CTCMultiStrike(CThing& thing);                           // 0x007CD390
+#endif
 #if defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_PASS22_MULTI_STRIKE_WEAPON)
 private:
 #endif
@@ -114,13 +160,17 @@ private:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
     virtual bool HasFrameUpdate() const;  // slot 8, 0x007CD800
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CTCMULTISTRIKE_VSLOTS2
 // agentFAM04 (2026-11-11): retail virtuals and the non-virtual they call (Ego_r.pdb / FableWin.pdb spellings; TLC vtable slots aligned with the Xbox 360 Test PDB order). Declarations only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCMULTISTRIKE
     virtual void OnKill();                                               // slot 14, 0x007CCE00 (tail call to FinalCleanup)
+#endif
 private:
     void FinalCleanup();                                                 // 0x007CCD70 ?FinalCleanup@CTCMultiStrike@@AAEXXZ
 public:

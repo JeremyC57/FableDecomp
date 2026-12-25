@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004E160C now binds its PDB spelling ??1CTCDPhysicalObstruction@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCDPhysicalObstruction_Destruct@@YIXPAX@Z.
-class CTCDPhysicalObstruction { public: virtual ~CTCDPhysicalObstruction(); };
-void* __fastcall CTCDPhysicalObstruction_ScalarDeletingDestructor(void* obstruction, int, unsigned int flags)
-{
-    reinterpret_cast<CTCDPhysicalObstruction*>(obstruction)->CTCDPhysicalObstruction::~CTCDPhysicalObstruction();
-    if (flags & 1)
-        operator delete(obstruction);
-    return obstruction;
-}
+// CTCDPhysicalObstruction::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x004E160C, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCDPhysicalObstruction@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E15F0, slot 0 of the class table 0x01241C0C of CTCDPhysicalObstruction and in no other slot.
+// TU: VC7.1 writes the function beside the class table. The file of the constructor 0x004DF14B stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4d/CTCDPhysicalObstruction_CTCDPhysicalObstruction_004df14b.cpp"

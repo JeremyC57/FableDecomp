@@ -1,0 +1,5 @@
+# leaf ??1CTCActionUseBuyOrSteal@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer@@QAE@XZ
+NEQ	NEQ	004da967	b	pickany	35	32	n	n	??1CTCActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0072a730	c	pickany	75	75	n	y	??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z

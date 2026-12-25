@@ -1,0 +1,14 @@
+??$_Destroy@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0@Z
+??$__destroy@PAPAVCThingGameObject@@PAV1@@std@@YAXPAPAVCThingGameObject@@00@Z
+??$__destroy_aux@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@PAPAVCThingGameObject@@@Z
+??0?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@@Z
+??0?$allocator@PAVCThingGameObject@@@std@@QAE@ABV01@@Z
+??0?$allocator@PAVCThingGameObject@@@std@@QAE@XZ
+??0?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCThingGameObject@@@std@@QAE@XZ
+??1?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCThingGameObject@@@std@@QAEXPAPAVCThingGameObject@@I@Z
