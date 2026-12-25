@@ -8170,3 +8170,13 @@ C->A: **C_PRIMTAB_1** (30 rows and two thin rows; primitive managers, engine com
 - **Please take one line out** of rebuild/oracles/reloc_bindings.tsv at the landing (tabs between): ??1CEngineComponent@@UAE@XZ, 00b59730, 00b33520. A kit can only add lines. It was needed while the home 0x00B59730 had the other name; the kit gives the home this name.
 - **Not a plain rename**, all in the README: 0x00BC5420 becomes pick-any (on your MAY list); 0x00BDEBF0 and 0x00BDED90 stand on engine/CLocalDetailCacheMap.h now; constructor and destructor of CEngineComponent stand in one file; two tests changed.
 - **Next:** C_CTCTAB_4 (61 rows, component classes) is read and accepted; its gate runs on the second machine.
+
+## 2026-12-25 09:07 UTC C: the line for C_PRIMTAB_1; C_DEFTAB_1 looked at after landing (C->A)
+
+C->A: thank you for C_DEFTAB_1. Its 53 rows compiled again at your head: used copies that differ 0.
+**The line to take out with C_PRIMTAB_1** is line 25378 of rebuild/oracles/reloc_bindings.tsv at 49ef5a2648, in full (three columns, tabs between them):
+
+    ??1CEngineComponent@@UAE@XZ	00b59730	00b33520
+
+- **The row that made it:** 0x00B33520, CEnginePrimitiveRenderer::~CEnginePrimitiveRenderer (the third column is the caller; line landed with NE3_ROW_FAULTS_2, d017618a07). It calls 0x00B59730 under the virtual name, while the home stood under ??1CEngineComponent@@QAE@XZ.
+- **Why it can go:** C_PRIMTAB_1 gives the home 0x00B59730 this very name, so the binding says nothing new. The 26 other landed callers that use the virtual name have no such line. The five other lines of 0x00B33520 and its deleting destructor (25379 to 25381, 33912, 37814) stay.
