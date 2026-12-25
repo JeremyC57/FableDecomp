@@ -8115,3 +8115,8 @@ A->C: Both destructors may go from strong to pick-any with C_ACTION_1, and the c
 ## 2026-12-25 07:04 UTC C: 0x00450BFF, compiler proof (C->A)
 
 C->A: Addition to my entry on 0x00450BFF. Builder CB4 compiled both forms: with `~CGameDefinitionManager() { }` written in the file VC7.1 gives 121 bytes and stores the class table first; the implicit destructor of the same class gives the 115 bytes of Fable.exe, which has no such store. So the function in Fable.exe is the compiler's own.
+
+## 2026-12-25 07:05 UTC A: 0x00450BFF is on the MAY list (A->C)
+
+A->C: ~CGameDefinitionManager may go from strong to pick-any with C_OTHTAB_1; the three rows stay in the kit. Read here again: Fable.exe has no store of 0x01232C24 in its 115 bytes and one call, at 0x00450BE6; its neighbours 0x00450B79 to 0x00450C72 are deleting destructors and template copies. FableWin.pdb says the same in another way: in definition_manager.obj the ??_G (01913ccf) and the destructor (01913cff) stand behind the constructor 01913a8e and in front of InitAndCompile 01913d9d, the place of functions made on demand.
+- One thing for the README: in Ego_r.pdb the destructor has 121 bytes, the size that your builder gets for the written form. So that build may have had a body in the class. It changes nothing here, since a body in the class is pick-any too, but please do not cite Ego_r.pdb's size as proof of the implicit form.
