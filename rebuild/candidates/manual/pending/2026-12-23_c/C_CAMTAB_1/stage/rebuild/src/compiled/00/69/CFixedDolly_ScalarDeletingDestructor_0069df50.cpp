@@ -1,0 +1,34 @@
+// NCameraModes::CFixedDolly::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over NCameraModes::CCameraPointModeBase::~CCameraPointModeBase, this copy from one translation unit
+// Leaf: ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
+// Naming (NF529, 2026-11-30; NF523 SELF_TARGET_VERDICTS row_self_wrong; ruling R524-3, NF522 0x00BDE860 form): RTTI (0x0125C48C .?AVCFixedDolly@NCameraModes@@, base
+//   NCameraModes::CCameraPointModeBase@0, ghidra_out/rtti_bases.tsv) and the PDBs (FableWin.pdb ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z (0x022013F0); Ego_d carved names ??_ECFixedDolly@NCameraModes@@UAEPAXI@Z) put the class in namespace NCameraModes. The class is
+//   in engine/NCameraModes_CFixedDolly.h, its base NCameraModes::CCameraPointModeBase in engine/NCameraModes_CCameraPointModeBase.h (NCameraModes::CBase is two levels up). At HEAD the
+//   base was the row-local CBase_0056e2d0. The base destructor is
+//   0x0056E2D0 (FableWin.pdb ??1CCameraPointModeBase@NCameraModes@@MAE@XZ (0x021FEFC0; protected virtual), ??_E/??_G CCameraPointModeBase MAEPAXI in FableWin / Ego_d; RTTI slot 0 of the base vftable 0x0124DDDC is its deleting destructor);
+//   slot 0 of the emitted ??_7CFixedDolly@NCameraModes@@6B@ is now ??_ECFixedDolly@NCameraModes@@UAEPAXI@Z. Was self ??_GCFixedDolly@@UAEPAXI@Z, base dtor CBase_0056e2d0.
+// Item 0 (NF534, 2026-11-30; RHP5-9 / RHP18-1): the `new` helper made this object emit the BASE vftable ??_7CCameraPointModeBase and a
+//   30-byte pick-any ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z, NEQ against retail's 49-byte body at 0x0056E2F0; the helper now
+//   destroys instead of constructing, so only this class's vftable and deleting destructor are emitted (leaf unchanged).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069DF50, oracle length 36 bytes.
+// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+//
+// Retail bytes:  push esi ; mov esi,ecx ; mov dword ptr [esi],offset CFixedDolly::`vftable' ; call CCameraPointModeBase::~CCameraPointModeBase ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+// Compiler-generated deleting destructor for an empty inline `virtual ~CFixedDolly() {}`: installs this
+// class's vtable (0x0125C48C, rtti-vtables.tsv), runs the base destructor @ 0x0056E2D0 (its
+// manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
+// (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+// copy at this address. One of 12 bodies of this shape.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+#include "engine/NCameraModes_CFixedDolly.h"
+
+namespace {
+// Scaffolding, not retail: with this explicit call the compiler emits ~CFixedDolly and expands it in the deleting destructor.
+// Internal to this file; never called.
+void ReferenceDestructor(NCameraModes::CFixedDolly* a) { a->NCameraModes::CFixedDolly::~CFixedDolly(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
+}

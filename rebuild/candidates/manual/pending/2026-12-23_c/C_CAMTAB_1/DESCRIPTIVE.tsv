@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+delete	0056cf20	?dtor_0056cf20@@YIXPAUTreeList@@@Z		was:?dtor_0056cf20@@YIXPAUTreeList@@@Z C_CAMTAB_1: now ??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+delete	00874cc0	?dtor_00874cc0@@YIXPAUTreeList@@@Z		was:?dtor_00874cc0@@YIXPAUTreeList@@@Z C_CAMTAB_1: now ??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+delete	0056d6e0	?DestroyPairMembers_0056d6e0@Pair@@QAEXXZ		was:?DestroyPairMembers_0056d6e0@Pair@@QAEXXZ C_CAMTAB_1: now ??1CPhysicsState@NCameraModes@@QAE@XZ
