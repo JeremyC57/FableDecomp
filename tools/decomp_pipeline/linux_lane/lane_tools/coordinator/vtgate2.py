@@ -82,8 +82,14 @@ def rtti_slots(rv):
     scanner reads on into following data, whose dwords are no code); None when it lists none"""
     d={k:v for k,v in RTV.get(rv,{}).items() if v in MAN or is_code(v)}
     return max(d)+1 if d else None
-def table_end(nx):
-    """(ends, line): the dword after the emitted slots ends the retail table unless it is a manifest function start"""
+def wide2(w):
+    """True for two printable wide letters"""
+    b=struct.pack('<I',w); return b[1]==b[3]==0 and 32<=b[0]<127 and 32<=b[2]<127
+def table_end(nx,nx2=None):
+    """(ends, line): the dword after the emitted slots ends the retail table unless it is a manifest function start; two wide letters that
+    only happen to be one end it too when the dword nx2 behind goes on with wide letters and is no function start (crawl/rtti.py ends_table)"""
+    if nx in MAN and nx2 is not None and wide2(nx) and wide2(nx2) and nx2 not in MAN:
+        return True,'END next dword %08x is wide text that goes on with %08x (it only happens to be a function start)'%(nx,nx2)
     if nx in MAN: return False,'RETAIL_LONGER next dword %08x is a manifest function start'%nx
     if TXT[0]<=nx<TXT[1]: return True,'END next dword %08x is in .text but no manifest function start (A4.1)%s'%(nx,' [heuristic start: after CC / C3 / C2, or a label]' if is_code(nx) else '')
     return True,''
@@ -160,6 +166,11 @@ if sys.argv[1:2]==['--selftest']:
     # A4.1 controls: 0x012318C8 (CInputTypeMouseButtonEvent, 8 slots; then UTF-16 "As" = 0x00730041) ends; a manifest start does not
     chk('A4.1 00730041 (string after 012318c8) ends the table',table_end(0x00730041)[0],True)
     chk('A4.1 00447ab0 (a manifest start) is RETAIL_LONGER',table_end(0x00447ab0)[0],False)
+    # L"Prerequisites" behind the 25 slots of CUIStateDef's table 0x0125871C: L"Pr" is 0x00720050, a function start
+    chk('text behind 0125871c ends the table',table_end(*struct.unpack('<II',rd(0x0125871c+100,8)))[0],True)
+    chk('00720050 before a code address is RETAIL_LONGER',table_end(0x00720050,0x00447ab0)[0],False)
+    chk('00720050 before zero is RETAIL_LONGER',table_end(0x00720050,0)[0],False)
+    chk('00720050 alone is RETAIL_LONGER',table_end(0x00720050)[0],False)
     chk('A4.1 RTTI manifest code slots of 012318c8 end at 8 (slots 8 / 12 are the string)',rtti_slots(0x012318c8),8)
     # chance bytes in .text that equal a locator's address are no class table (account C, 2026-12-25): eight unaligned ones, one aligned one
     chk('one table for NCreatureMode::CModeSitChair',retail_vft('CModeSitChair@NCreatureMode@@'),[0x01267b74])
@@ -295,7 +306,7 @@ for o in sys.argv[1:]:
             nb+=not ok
             if not ok or 'NOTE' in why or '??_G' in why: lines.append(f'  {k} {"OK" if ok else "BAD"} {a} {s} {why}')
         nx=struct.unpack('<I',rd(rv+4*nslot,4))[0]
-        ends,why=table_end(nx); nt=table_stores(rv+4*nslot) if byb else []
+        ends,why=table_end(nx,struct.unpack('<I',rd(rv+4*nslot+4,4).ljust(4,b'\0'))[0]); nt=table_stores(rv+4*nslot) if byb else []
         if nt: ends,why=True,'END next table %08x starts here, stored by the instruction at %08x'%(rv+4*nslot,nt[0])
         if not ends: nb+=1; lines.append('  '+why)
         elif why: lines.append('  '+why)
