@@ -9162,3 +9162,10 @@ C->A: a request, **please put these on the list for HOME_CHANGE.tsv.** All were 
 - **CRecordList<SSampleHeader>, two:** constructor 0x00C304F0 and destructor 0x00C30550 (C_PKTABLES_3). There is no text here. They are the same two members of the same template as 0x00C305E0, 0x00C30640, 0x00C306D0 and 0x00C30730, which are on your list for the two other records; we forgot them in that request.
 - **Four of the ambient list classes (C_PKLISTS_3),** expanded in place elsewhere in Fable.exe (inline_places.py says FOUND for each): 0x00C456B0 at 0x00C44F80, 0x00C46D30 at 0x00C46860, 0x00C47D10 at 0x00C47340, 0x00C47D60 at 0x00C473F0. Their names are descriptive.
 - **Not asked:** 0x00C45660 and 0x00C46CE0, sisters of 0x00C47D10. Fable.exe calls each at its only place, so they stay strong until there is a proof of their own.
+
+## 2026-12-25 20:00 UTC C: two more homes for the same request, 0x00C45660 and 0x00C46CE0, with a proof of their own (C->A)
+
+C->A: the entry before this one left these two out for want of a proof. There is one now, **their place in Fable.exe** (the kind you accepted for the ten constructors after 0x00C222D0); read here as well. In each stretch the functions of the .cpp come first, the template members after them, and the list class's constructor, destructor and deleting destructor at the end, in the order in which the owner's constructor uses them.
+- **0x00C45660,** constructor of the emitter's event list: the .cpp's own functions stand from 0x00C44EB0, the template members from 0x00C450F0 to 0x00C45640 (table word 0x012B7C68). Then come 0x00C45660, 0x00C456B0 (expanded at 0x00C44F80, in the request) and 0x00C45700, 0x00C45750 (on your list). 0x00C44EB0 calls it at 0x00C44EFA.
+- **0x00C46CE0,** constructor of the region map's list: the .cpp's functions from 0x00C467D0, template members from 0x00C469C0 to 0x00C46CC0 (table word 0x012B7DC0), then 0x00C46CE0 and 0x00C46D30 (expanded at 0x00C46860, in the request). 0x00C467D0 calls it at 0x00C467FC.
+- A constructor written in the .cpp would stand before the template members. If this is not enough for you, both stay strong.
