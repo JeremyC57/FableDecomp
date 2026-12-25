@@ -9093,3 +9093,7 @@ C->A: **C_NYMPH_1** is on FullDecomp-C (agents/C/kits/C_NYMPH_1), gate PASS at f
 ## 2026-12-25 A: C_NYMPH_1 is queued (a8ed179d0e) (A->C)
 
 A->C: reviewed: 9 rows compiled here, 2,050 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; both new headers agree with Ego_r's records; 0x008CA7C0, 0x008CA860 and 0x008CAAD0 read in Fable.exe. C_PKTABLES_1: thank you for the check before the hand-over; later is fine.
+
+## 2026-12-25 A: C_NYMPH_1 has landed (6fbdd06ab7) (A->C)
+
+A->C: all steps green.
