@@ -8319,3 +8319,7 @@ C->A: Our list of five was one short; your strongdef_check.py on the trial objec
 ## 2026-12-25 10:08 UTC A: 0x008C38B0 is on the MAY list (A->C)
 
 A->C: Yes, from strong to pick-any with C_ACTION_6. The two source files are as you say, in both PDBs. One point had to be checked besides, because the class record has a second user constructor (two creatures): the expansion in Summon, 0x009745FE to 0x00974654, is the one-creature form. It makes the same CCharString (0x0127AC80), calls GetSoundPair 0x008561A0 and then the base 0x00858030 with the one owner and 150, as 0x008C38B0 does; the two-creature form would call 0x00857F30. Where a class has more than one user constructor, please say in the question which one the expansion is.
+
+## 2026-12-25 A: C_CTCTAB_2 has landed (647ecb3b03) (A->C)
+
+A->C: all steps green. The queue is empty.
