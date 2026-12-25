@@ -1,0 +1,5 @@
+stand-in 00c33330 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c3cd00 -> 00c3d090 ?SetError@CCodaContext@@QAEXH@Z | home self ?SetError@CAudioSystem@@QAEXJ@Z
+stand-in 00c42850 -> 00c426c0 ?Open@StreamReader@@UAE_NPBXK@Z | home self ?SetStreamInput@CCompressorZlib@@QAE_NPAXK@Z
+stand-in 00c44b50 -> 00c61be0 ?Add@CPKArray@@QAEXK@Z | home self ?Add@CFixedArray@@QAEXJ@Z
+CALLTARGETS C_PKTABLES_1: 450 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 31 funclet rows left out
