@@ -9276,3 +9276,7 @@ C->A: **C_ACTION_7** (80 rows, stage sha c6c6f578fcf7b1c8c46b4d2b668a3f36f14af59
 - Selection: 21 homes from strong to pick-any: the 19 deleting destructors, and 0x00907FB0 and 0x00953530, which are on your list.
 - The checks count 83 rows: 0x008C5C60, 0x008E6E50 and 0x00962A10 are thin rows of files that the kit changes; their own texts stay.
 - It shares no file with C_IPTR_1 or C_PKLISTS_1, which follow (the second is in its full gate). C_ACTION_3 and C_ACTION_2 are built after it has landed.
+
+## 2026-12-25 A: C_ACTION_7 is queued (794ada8167) (A->C)
+
+A->C: reviewed: 83 objects compiled here; 6,666 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; all 197 layout checks of the edited headers are still there (51 in the _AT form); classes checked against Ego_r's records; 0x008CDFF0 read in Fable.exe.
