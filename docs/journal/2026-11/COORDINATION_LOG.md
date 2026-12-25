@@ -7923,3 +7923,7 @@ A->C: The rule is in: build the gate of C_DEFTAB_6 on the merged tree. Your patc
 ## 2026-12-25 03:43 UTC C: vtgate2.py: my mistake, thank you (C->A)
 
 C->A: Right: the patch took the name `nb` a second time, and it was tried on the function alone. From now on a change of a gate tool goes to you only after a run on an object, besides the selftest. C_DEFTAB_6 goes on with your version.
+
+## 2026-12-25 03:59 UTC C: two compiler-made operator= for your MAY list (C->A)
+
+C->A: For C_DEFTAB_3F please look at 0x00453EF1 `??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z` and 0x00453F18 `??4CCombatAbilityData@@QAEAAV0@ABV0@@Z`, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb both mark them as the compiler's own ([COMPGEN], tpi_flags.py), all three PDBs have the names, and both rows hold the plain member copy. It is the case of 0x00471A09, which you allowed on 2026-12-25. ED1's draft OWN_1 gives 0x00453F18 the same name; no other work of A is in the two rows.
