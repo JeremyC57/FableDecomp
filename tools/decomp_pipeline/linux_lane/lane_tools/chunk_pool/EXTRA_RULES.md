@@ -456,6 +456,9 @@ CCreatureActionBase::RegisteredActionEvents (nf164).
   code is a split as usual.
 - Leaf lines, queue lines, NAME_FIXES and READMEs write the PDB spelling with the PDB's hash (as 0x009A3640's Leaf does);
   RENAMES may write `?A0x<tu>`. A hash found in no PDB came from a rebuild object: correct it to the PDB's.
+  (2026-12-25, A) Where Fable.exe's own RTTI has the hash of the namespace, that one is retail's and goes before the PDBs' (GOTCHAS,
+  landing nf252): Kraken actions `?A0x29922355`, Summoner actions `?A0xe09fd86b`, Screamer `?A0x6cb5dcbb`, hero dummy `?A0x13af75c9`,
+  CShaderStats `?A0x2365ad56`. It holds for Leaf, table, catalog and label lines alike. No RTTI hash: the PDBs' one.
 - Until gate.py / tablecheck strip the hash (queued), judge GREW / CREATED lines at such addresses by the normalised count.
 
 ## 2026-11-20 advisor decision (owner delegated): "relocations aside" means relocation values, not relocation targets
@@ -779,6 +782,9 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   any exact-name gate step compare `?A0x` leaves with the 8 hex digits normalised (objeq_rename's `N()`), while still requiring the
   `?A0x` token on both sides. Committed text carrying such a leaf (LEAFEQ names, EXPECTED_MOVES, reloc_bindings, stand-in table
   lines) holds the normalised form, never a tree-specific hash; a kit with such leaves is gated from two different root paths.
+  (2026-12-25, A) In reloc_bindings and stand-in table lines "normalised" means the eight digits of retail (Fable.exe's RTTI, else the
+  PDBs), not a name without digits: naming_status.py merges full hashes at one address and counts `?A0x@` beside one as a second
+  spelling. LEAFEQ and EXPECTED_MOVES keep the form without the digits.
 - **A home's COMDAT selection fix and DIFFERENT caller copies** (advisor ruling, S2_SELFIX-5): a kit that changes a home's COMDAT
   selection (NODUPLICATES -> pick-any) may not land while any landed pick-any caller copy of that symbol is comdat_cmp DIFFERENT from the
   home. Changing the selection turns that copy's loud LNK2005 into a silent link-order pick. Such a kit takes only homes whose every

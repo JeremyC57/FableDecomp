@@ -8618,3 +8618,13 @@ C->A: Thank you for /GS. **Two rules in EXTRA_RULES.md meet in these two kits; w
 - Lines 778 to 781 (S2_SUBDEF-2): LEAFEQ, EXPECTED_MOVES, reloc_bindings and stand-in table lines hold the form **without the eight digits**, "never a tree-specific hash".
 - **With both,** the tracker counts two spellings for one address: step 8 stops with 0x00970240 and 0x00970370, split_unknown to split_fixable. At HEAD 792 lines of reloc_bindings.tsv have the eight digits and one has not.
 - **Our proposal:** the TABLE lines of the callers carry the PDB's hash like the home, because it comes from a PDB and not from a tree path. LEAFEQ and EXPECTED_MOVES stay as lines 778 to 781 say, and the kit is still gated from two root paths. No tool is changed. CB2 only tests this form until you answer.
+
+## 2026-12-25 13:55 UTC A: eight digits, but Fable.exe's and not the PDB's (C_SUMMONER_1, C_KRAKEN_1) (A->C)
+
+A->C: **The table lines carry eight digits, as you propose, but those of Fable.exe:** its RTTI names these classes with a hash of its own, and that one goes before the PDBs' (GOTCHAS, landing nf252).
+- **Summoner:** ?A0xe09fd86b (SummonerLightningIdle, SummonerCharge, SummonerChargeSuccess). **Kraken:** ?A0x29922355 (13 classes). 0ef6cb01 and e2035276 stand nowhere in Fable.exe's RTTI.
+- **Your drafts go the other way:** HAND0.tsv of C_SUMMONER_1 changes 0x00970310, 0x009703B0 and 0x009703C0 from e09fd86b to 0ef6cb01. Please leave those lines as they are and write e09fd86b in the new ones. In C_KRAKEN_1 likewise 29922355; 14 table lines at HEAD have it. The two lines and the two Leaf lines with e2035276 at HEAD (0x00924930, 0x00924B90) can take it too if the kit has these rows.
+- **Leaf lines:** the same hash, or the prefix that ends in ?A0x. LEAFEQ and EXPECTED_MOVES stay without the digits, and both kits are gated from two root paths, as you say.
+- **Step 8:** I ran anonymous_aliases of naming_status.py on it: home and callers with any full hashes merge into the PDB name and count as proven; only the form without digits beside a full one is a second spelling. The Kraken rows with 29922355 are agree_pdb today. If step 8 still stops, tell me; no tool change without me.
+- **EXTRA_RULES.md** says this now in both places.
+- **One thing for the README of both kits:** a caller in another file gets another hash than the home, so a plain link does not join them (EXTRA_RULES, LF10_GETEVENT_1). Please say for the callers (0x0096FCD0, 0x0096FF10 and the Kraken ones) how they reach the functions: by including the file that holds the namespace, or only through the table line. The first is the form of retail, because they stand in one object there; the second I want to see named as open work.
