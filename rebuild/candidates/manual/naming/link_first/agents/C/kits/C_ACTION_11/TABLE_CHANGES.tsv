@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	??1CPhysicsMeshInfo@@QAE@XZ	00693ef0	008abaa0	respell_batch C_ACTION_11: every binder of this spelling is respelt (008abaa0)
+add	??_GCCreatureAction_SitDown@@UAEPAXI@Z	008ac330	008ac330	respell_batch C_ACTION_11: the PDB spelling, bound by 008ac330
+add	?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ	008ae2a0	008ae2a0	respell_batch C_ACTION_11: the PDB spelling, bound by 008ae2a0
+add	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z	008cc4c0	008cc4c0	respell_batch C_ACTION_11: the PDB spelling, bound by 008cc4c0
+add	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z	008cc4e0	008cc4e0	respell_batch C_ACTION_11: the PDB spelling, bound by 008cc4e0
+add	?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ	008cf610	008cf610	respell_batch C_ACTION_11: the PDB spelling, bound by 008cf610
+add	?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ	008cf700	008cf700	respell_batch C_ACTION_11: the PDB spelling, bound by 008cf700
+add	?FinishAction@CCreatureAction_TentacleStrikeLoop@@UAEXXZ	008cf7d0	008cf7d0	respell_batch C_ACTION_11: the PDB spelling, bound by 008cf7d0
+add	??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z	008cf920	008cf920	respell_batch C_ACTION_11: the PDB spelling, bound by 008cf920
+add	??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z	008cfa10	008cfa10	respell_batch C_ACTION_11: the PDB spelling, bound by 008cfa10
+add	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z	008cfae0	008cfae0	respell_batch C_ACTION_11: the PDB spelling, bound by 008cfae0
+add	?FrameUpdate@CModeSummonerDie@NCreatureMode@@UAEXXZ	008dfef0	008dfef0	respell_batch C_ACTION_11: the PDB spelling, bound by 008dfef0
+add	??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z	008e4b80	008e4b80	respell_batch C_ACTION_11: the PDB spelling, bound by 008e4b80
+add	??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z	00925250	00925250	respell_batch C_ACTION_11: the PDB spelling, bound by 00925250
+add	??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z	009252c0	009252c0	respell_batch C_ACTION_11: the PDB spelling, bound by 009252c0
