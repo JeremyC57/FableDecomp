@@ -11639,7 +11639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bb1fa	__uninitialized_fill_n<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long> > >*,unsigned int,std::vector<std::pair<long,long>,std::allocator<std::pair<long,long> > > >	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 005bb220	_M_insert	std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, bool>, std::_Select1st<std::pair<EClothingSuitPart const, bool> >, std::less<EClothingSuitPart >, std::allocator<std::pair<EClothingSuitPart const, bool> > >	unknown	undefined	0		0	yes	accepted									
 005bb2a8	insert_unique	std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, bool>, std::_Select1st<std::pair<EClothingSuitPart const, bool> >, std::less<EClothingSuitPart >, std::allocator<std::pair<EClothingSuitPart const, bool> > >	unknown	undefined	0		0	yes	accepted									
-005bb32e	CEnginePrimitiveHandle	CEnginePrimitiveHandle	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
+005bb32e	__default_constructed_aux<CEnginePrimitiveHandle>	std	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
 005bb346	vector	std::vector<CCompositeBlendDesc, std::allocator<CCompositeBlendDesc>>	unknown	undefined	0		0	yes	accepted									
 005bb37d	pair	std::pair<long const, CEnginePrimitiveHandle>	__thiscall	undefined	2	pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,class_CAnimationEntry> *	0	yes	accepted									
 005bb3b3	set	std::set<EClothingSuitPart, std::less<EClothingSuitPart>, std::allocator<EClothingSuitPart>>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CDisplayManager_CopyBackBufferToTexture_005bb3b3.cpp
@@ -11656,7 +11656,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bb80f	GetInterface_0x5c	_unattributed	unknown	undefined	0		0	yes	accepted									
 005bb85a	CMemoryAllocatorVariableSize_InsertOrFind_24Byte	_global	unknown	undefined	0		0	yes	accepted									
 005bb999	GetInterface_0x53	_unattributed	unknown	undefined	0		0	yes	accepted									
-005bb9e4	CEnginePrimitiveHandle	CEnginePrimitiveHandle	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
+005bb9e4	__default_constructed<CEnginePrimitiveHandle>	std	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
 005bb9fa	CEngineTextureMorph	CEngineTextureMorph	__thiscall	undefined	2	CRegisteredTCInfo *,CRegisteredTCInfo *	0	yes	accepted									
 005bba28	`scalar deleting destructor'	CUnprovenRecord_005bbdcc	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
 005bba5b	push_back	std::vector<std::pair<EClothingSuitPart, NUISystem::CComponent *>, std::allocator<std::pair<EClothingSuitPart, NUISystem::CComponent *>>>	unknown	undefined	0		0	yes	accepted									

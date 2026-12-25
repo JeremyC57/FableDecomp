@@ -239,12 +239,12 @@ address	symbol	status	leaf_given
 0041a980	?DrawWithRenderManager@CSprite@@QAEXXZ	RELOCATION_MATCH	DrawWithRenderManager
 0041ac20	?GetDataFromDef@CSprite@NUISystem@@QAEXXZ	RELOCATION_MATCH	GetDataFromDef
 0041bd80	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z
-0041be50	??0CEnginePrimitiveHandle@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveHandle@
+0041be50	??0CEnginePrimitiveHandle@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveHandle@@QAE@XZ
 0041bf60	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z	MATCH	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
 0041c0e0	??4CGraphicFrame@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CGraphicFrame
 0041c150	?UnInitialise@CGraphicFrame@@QAEXXZ	RELOCATION_MATCH	UnInitialise
 0041c260	?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	RELOCATION_MATCH	?GetFrame@CGraphicInfoFrame@@
-0041c500	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	RELOCATION_MATCH	??_G
+0041c500	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
 0041c5c0	?HasState@CChangingStateComponent@NUISystem@@UAE_NK@Z	MATCH	HasState
 0041c5e0	?ChangedStateLastUpdate@CChangingStateComponent@NUISystem@@UAE_NXZ	MATCH	?ChangedStateLastUpdate@CChangingStateComponent@NUISystem@@UAE_NXZ
 0041c640	?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ	MATCH	?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ
@@ -34341,3 +34341,6 @@ address	symbol	status	leaf_given
 0055c8b0	??_ECMouseCursor@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECMouseCursor@NUISystem@@W3AEPAXI@Z
 0055c8c0	??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z
 0055c8d0	??_GCMouseCursor@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMouseCursor@NUISystem@@UAEPAXI@Z
+0041c4a0	??1CEnginePrimitiveHandle@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveHandle@@UAE@XZ
+005bb32e	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
+005bb9e4	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	RELOCATION_MATCH	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z

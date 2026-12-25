@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp: new local class CRecordingPrimitive (no shared header)
+NOTE	rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp: new local class CRecordingPrimitive (no shared header)

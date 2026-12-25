@@ -186539,9 +186539,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bb32e'
-        Module = 'CEnginePrimitiveHandle'
+        Module = 'std'
         Source = '00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp'
         TestSource = '00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005bb32e_TEST PASS'
     }
     [pscustomobject]@{
@@ -345314,9 +345315,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bb9e4'
-        Module = 'CEnginePrimitiveHandle'
+        Module = 'std'
         Source = '00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp'
         TestSource = '00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005bb9e4_TEST PASS'
     }
     [pscustomobject]@{

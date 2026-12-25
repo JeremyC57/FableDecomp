@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0041be50   RELOCATION_MATCH PASS   CEnginePrimitiveHandle
+005bb32e   RELOCATION_MATCH PASS   __default_constructed_aux<CEnginePrimitiveHandle>
+
+WINS: 2
+  0041be50 RELOCATION_MATCH CEnginePrimitiveHandle::??0CEnginePrimitiveHandle@@QAE@XZ
+  005bb32e RELOCATION_MATCH std::??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+0041c4a0   RELOCATION_MATCH PASS   ~CEnginePrimitiveHandle
+005bb9e4   RELOCATION_MATCH PASS   __default_constructed<CEnginePrimitiveHandle>
+
+WINS: 2
+  0041c4a0 RELOCATION_MATCH CEnginePrimitiveHandle::??1CEnginePrimitiveHandle@@UAE@XZ
+  005bb9e4 RELOCATION_MATCH std::??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
+addr       parity           behav  name
+0041c500   WARN STANDIN_LEAF ??_GCEnginePrimitiveHandle@@UAEPAXI@Z (catalog CEnginePrimitiveHandle::`scalar_deleting_destructor'; names another function)
+0041c500   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  0041c500 RELOCATION_MATCH CEnginePrimitiveHandle::??_GCEnginePrimitiveHandle@@UAEPAXI@Z

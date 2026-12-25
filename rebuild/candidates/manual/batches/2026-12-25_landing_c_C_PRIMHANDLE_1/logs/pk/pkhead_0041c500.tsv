@@ -1,0 +1,6 @@
+# leaf ??_GCEnginePrimitiveHandle@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CIVCountedPointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CIVCountedPointer@@QAE@XZ
+EQ	EQ	0041be50	b,c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	45	-	n	n	?MakeOne@?A0x804dcec0@@YAPAXXZ

@@ -1,30 +1,17 @@
-// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
-// Leaf: ??0CEnginePrimitiveHandle@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041BE50, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CEnginePrimitiveHandle::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x0122F598, named
-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
-// members belong to an embedded member object whose inline constructor is inlined here (a plain
-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- the inline default constructor: CBaseClass(), the class table, a null Data pointer
+// Leaf: ??0CEnginePrimitiveHandle@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0041BE50, 25 bytes, /O2 (16-aligned). FableWin.pdb has the name.
+// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
+// Unit: the inline functions of engine/CEnginePrimitiveHandle.h. One handle that is built and destroyed makes VC7.1 emit them all, each equal to its retail body:
+//   this constructor, Clear 0x0041BE70, the destructor 0x0041C4A0 (a thin row of this unit) and the deleting destructor 0x0041C500.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#include "engine/CEnginePrimitiveHandle.h"
 
-struct SZeroed {                        // the zeroed block is one embedded member object
-    long m_00;                          // +0x4
-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
-};
-
-class CEnginePrimitiveHandle : public CBaseClass { public:
-    SZeroed m_data;                        // +0x4
-    CEnginePrimitiveHandle();
-};
-
-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
-    : CBaseClass()
-    , m_data()
-{
+namespace {
+// Fidelity: scaffolding, not retail. The use that emits the inline functions.
+void UseHandle() { CEnginePrimitiveHandle handle; }
 }

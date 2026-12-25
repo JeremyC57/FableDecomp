@@ -1,0 +1,3 @@
+# leaf ??0CEnginePrimitiveHandle@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CIVCountedPointer@@QAE@XZ
+NEQ	NEQ	0041c500	b,c	pickany	28	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

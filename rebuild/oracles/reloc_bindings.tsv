@@ -47411,3 +47411,8 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_ECMouseCursor@NUISystem@@W3AEPAXI@Z	0055c8b0	0055c8b0
 ??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z	0055c8c0	0055c8c0
 ??_GCMouseCursor@NUISystem@@UAEPAXI@Z	0055c8d0	0055c8d0
+??0CEnginePrimitiveHandle@@QAE@XZ	0041be50	0041be50
+??1CEnginePrimitiveHandle@@UAE@XZ	0041c4a0	0041c4a0
+??_GCEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	0041c500
+??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	005bb32e	005bb32e
+??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	005bb9e4	005bb9e4

@@ -1,0 +1,4 @@
+??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
+??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
+??0CEnginePrimitiveHandle@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ

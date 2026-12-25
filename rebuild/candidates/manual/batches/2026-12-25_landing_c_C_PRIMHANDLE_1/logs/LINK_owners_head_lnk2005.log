@@ -1,0 +1,2 @@
+0041c500.obj : error LNK2005: "public: __thiscall CEnginePrimitiveHandle::CEnginePrimitiveHandle(void)" (??0CEnginePrimitiveHandle@@QAE@XZ) already defined in 0041be50.obj
+005bb9e4.obj : error LNK2005: "public: __thiscall CEnginePrimitiveHandle::CEnginePrimitiveHandle(void)" (??0CEnginePrimitiveHandle@@QAE@XZ) already defined in 0041be50.obj

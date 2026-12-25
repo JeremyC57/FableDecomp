@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0041c500.obj : error LNK2005: "public: __thiscall CEnginePrimitiveHandle::CEnginePrimitiveHandle(void)" (??0CEnginePrimitiveHandle@@QAE@XZ) already defined in 0041be50.obj
+005bb9e4.obj : error LNK2005: "public: __thiscall CEnginePrimitiveHandle::CEnginePrimitiveHandle(void)" (??0CEnginePrimitiveHandle@@QAE@XZ) already defined in 0041be50.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_PRIMHANDLE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

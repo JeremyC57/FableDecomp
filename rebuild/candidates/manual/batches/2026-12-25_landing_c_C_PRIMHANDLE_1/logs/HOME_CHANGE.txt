@@ -1,0 +1,2 @@
+HOME_CHANGE 0041be50 NODUPLICATES -> ANY, as measured (A's MAY list (2d932040ab): inline constructor of engine/CEnginePrimitiveHandle.h; Fable.exe has it inline in 0x0041B800 and 56 more rows, no reference to the address)
+HOME_CHANGE 0041c4a0 NODUPLICATES -> ANY, as measured (A's MAY list (2d932040ab): inline destructor of engine/CEnginePrimitiveHandle.h; Fable.exe has it inline in 54 rows, no reference to the address)

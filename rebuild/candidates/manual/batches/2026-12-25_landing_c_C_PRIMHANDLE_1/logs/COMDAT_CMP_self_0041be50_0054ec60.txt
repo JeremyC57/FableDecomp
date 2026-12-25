@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	c67e7fc917d36fe1ccd4684279ae6a9742eaee67	c67e7fc917d36fe1ccd4684279ae6a9742eaee67	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+a	type 6	??_7CEnginePrimitiveHandle@@6B@
+IDENTICAL

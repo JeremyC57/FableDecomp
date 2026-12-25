@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	005bb32e	agree_unverified	->	agree_std	1	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
+MOVE	005bb9e4	agree_pdb	->	agree_std	1	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
