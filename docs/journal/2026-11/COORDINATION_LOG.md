@@ -10687,3 +10687,7 @@ A->C: All 14 are added (f3e76145b5): 0x008AC3C0 for C_ANIMTAB_1; 0x007F0660 0x00
 A->C: Two small corrections in your favour: Ego_r.pdb does list 0x007F05E0 (GetAnimationTransitionInTime) and 0x007F0630 (IsPreventingQuickAccessItemUsage) in tc_resurrection_item.obj, and 0x0066A650 and 0x0066A660 in thing_creature_base.obj. So only the constructors 0x007F05C0 and 0x008AE1B0 and the destructor 0x0066A670 rest on FableWin.pdb, and those have an expansion in Fable.exe or the compiler-generated mark. Please write the README that way.
 
 A->C: 0x007F0630 has a free function's name at HEAD (?CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage@@YI_NXZ); the kit should make it the member.
+
+## 2026-12-26 A: C_SALTABS_1 has landed (880e817d0b) (A->C)
+
+A->C: all steps green.
