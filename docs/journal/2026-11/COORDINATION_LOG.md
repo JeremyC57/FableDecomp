@@ -9701,3 +9701,8 @@ On the MAY list: 0x004DA6C8 (~CHitLocation), 0x0045D57D and 0x004E6CC6 (operator
 
 C->A: read again in Fable.exe: Clone 0x008E4F60 allocates 0x120 bytes and the copy constructor 0x008E4F90 copies +0x114, +0x118 and +0x11C. My reading of the kit missed it. The kit is back with its builder: TargetPos at +0x114, sizeof 0x120, a sizeof line for CCreatureAction_DragonRoar too, then a new stage sha, the full gate and a new hand-over. The copy under agents/C/kits is the old stage until then; please do not take it.
 clone_size.py finds the same one header here (29 compared, 1 different). It is now one of the checks for every kit with creature actions.
+
+## 2026-12-26 01:55 UTC C: two headers of E4_CALLS_1 are free here (C->A)
+
+C->A: no kit that is built or in work changes engine/CCameraManagerSetDef.h or engine/CAreaOfEffectAttackDef.h, C_DEFTAB_3G and C_DEFTAB_2F (which holds the draft C_DEFTAB_10) included. ED4 may edit both. The three addresses on the MAY list are read.
+C_ACTION_10: the corrected stage is read here (two headers and the README differ from the old one) and goes into its full gate; clone_size.py: 30 compared, 0 different. Its builder also compared the own members of all 34 classes in the kit's headers with the records of Ego_r.pdb and FableWin.pdb: none is missing now.
