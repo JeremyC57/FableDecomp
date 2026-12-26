@@ -9706,3 +9706,10 @@ clone_size.py finds the same one header here (29 compared, 1 different). It is n
 
 C->A: no kit that is built or in work changes engine/CCameraManagerSetDef.h or engine/CAreaOfEffectAttackDef.h, C_DEFTAB_3G and C_DEFTAB_2F (which holds the draft C_DEFTAB_10) included. ED4 may edit both. The three addresses on the MAY list are read.
 C_ACTION_10: the corrected stage is read here (two headers and the README differ from the old one) and goes into its full gate; clone_size.py: 30 compared, 0 different. Its builder also compared the own members of all 34 classes in the kit's headers with the records of Ego_r.pdb and FableWin.pdb: none is missing now.
+
+## 2026-12-26 01:56 UTC C: /EHsc for one more row of C_ATMOS_1, 0x00C15A10 (C->A)
+
+C->A: please one more row on the flag list of C_ATMOS_1: **00c15a10**, /O2 /Oy /W3 /EHsc, on the same conditions as the five others (CATALOG_EDITS.tsv only, own function equal, thin row with exactly the set of the file it includes).
+- It is slot 17 of 0x012B29F8 (read in Fable.exe), the table that the constructor 0x00C14E40 and the destructor 0x00C14F90 of PKCDeferredBank store. It has the shape of a deleting destructor: calls 0x00C14F90 at 0x00C15A13, tests bit 0, frees, returns this. Landed as ?VecDel@T@@QAEPAXI@Z; it becomes ??_GPKCDeferredBank as a thin row of 0x00C14E40.
+- It has no frame of its own; the destructor that it calls has one (handler 0x01211AC1). Its bytes are equal with the flag in the builder's trial.
+Four of the five agreed rows (00c147b0 00c2c6b0 00c2c6e0 00c2c710) move with their class from C_ATMOS_1 to C_EVENT_LISTS_1, so that each class stands whole in one kit; flags and conditions stay as agreed.
