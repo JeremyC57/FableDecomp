@@ -5681,3 +5681,4 @@ date	account	item	kind	status	note
 2026-12-26	A	0045d57d,004e6cc6,005c14c4,004daee9,006eba60,00910740,0064f6dc,0066cb00	naming	claimed	E4_CALLS_1 (editor ED4): eight more rows
 2026-12-26	A	rebuild/include/engine/CCameraManagerSetDef.h,rebuild/include/engine/CAreaOfEffectAttackDef.h	naming	claimed	E4_CALLS_1 (editor ED4): one new switch each, declares operator=
 2026-12-26	C	00c2a320	naming	claimed	C_ATMOS_1 (builder CB1): CResourceRegistry::HasEntry takes the shared item class CResourceWorld; no other claim, FREE in ED1, ED2 and ED4
+2026-12-26	A	008181e0,00818180	naming	claimed	E4_CALLS_1 (editor ED4): a stray copy of ~CHitLocation goes out
