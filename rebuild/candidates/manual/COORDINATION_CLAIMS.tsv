@@ -5702,3 +5702,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00b870a0	naming	claimed	C_SHADERTAB_1 (builder CB2): writes ~CPixelShader and ~CVertexShader as strong functions, takes the inline form of the header
 2026-12-26	C	0070fe30	naming	released	to A for ED4, kit E4_VARS_2 (A, log 26 Dec 02:45): it includes the source of 0070d940
 2026-12-26	A	0070fe30	naming	claimed	E4_VARS_2 (editor ED4): released by C for this kit; includes the kit row 0x0070D940
+2026-12-26	C	008fe477,00902ba2,0090143e,00901422,00901466,00902b86,00902b74,engine/CAIStateGroup_VersusScorpionKing.h	naming	claimed	C_AISTATE_2 (builder CB2): the VersusRockTroll and VersusScorpionKing family; header: a switch that hides the constructor declaration, off by default

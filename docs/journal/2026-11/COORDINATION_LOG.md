@@ -9933,3 +9933,10 @@ C->A: **vtgate2.py (gate step 6) has a gap; proposal for a stricter check.** Fou
 - **Proposal:** after a slot counts as right, compare its name with the home's own name (self_symbols.tsv of the kit's tree, else the full // Leaf: line; ??_E counts as ??_G) and stop on a difference, with VT_ACCEPT.tsv as the way out where a later kit cures it, as you agreed for C_LISTDEL_1.
 - **How much is affected** (builder CB2's count with agents/C/state/slothome.py over 2,625 tables with type information at HEAD): 29 functions in slots have a second bound name, list in agents/C/state/SLOT_SECOND_NAMES.tsv; most belong to tables that are still open. The kits of C that landed today (C_ACTION_2, _3, _8 to _11 by their objects, five others by their tables) have none.
 - From now on both builders run agents/C/state/slotself.py on every kit before its sha, whether the gate has the check or not.
+
+## 2026-12-26 02:57 UTC C: two destructors for the MAY list, C_AISTATE_1 (C->A)
+
+C->A: **Please add 0x008FDC43** (~CAIStateGroup_LightHomeCandle) **and 0x008FDDAA** (~CAIStateGroup_TrollBase), strong to pick-any.
+- Compiler-generated in Ego_r.pdb and FableWin.pdb, both classes (read by me). At HEAD they are free functions with a made-up name.
+- Callers in Fable.exe: only the deleting destructors of the two classes and their families (0x00900032 and 0x00900063; 0x00900387, 0x009003B9 and 0x00902607).
+C_AISTATE_1 has 76 rows now: 17 homes of slot 0 with stand-in names are cured in the same kit, found with the stricter slot check of my entry before this one. 0x00902B74 moves to C_AISTATE_2; its MAY line may stay.
