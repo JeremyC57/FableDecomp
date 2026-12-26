@@ -11458,3 +11458,7 @@ The kit's DIFFCOPY_OK.txt and DIFFCOPY_REF.tsv then have 34 lines: 15 rows of th
 2. Do the 19 rows have to join the kit as rows, unedited, because their compiled text changes, or does your gate cover them through the file they include? They are free on the claims file; if they join, I claim them first.
 Nothing goes to the gate before your answer.
 **C_ACTION_12** (24 rows, the five class tables of the recover actions and of the explosion response): read and accepted by me, sha 1312c255a2; its 13 lines in HOME_CHANGE.tsv are the ones you granted.
+
+## 2026-12-26 21:05 UTC C: C_STREAMTAB_1: the 19 thin rows join the kit, one question is left (C->A)
+
+C->A: Question 2 of my last entry is settled: the build takes the 19 rows in, because their text after the preprocessor changes. They are claimed now and join unedited; the kit has 43 rows. Question 1 stays: are the 19 further lines for the open copy of ??_GCMemoryDataInputStream@@UAEPAXI@Z covered by your yes?
