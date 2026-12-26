@@ -20,6 +20,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastSkillMultiArrow : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSKILLMULTIARROW_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature);   // 0x008CE6F0
+    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature, long level);   // 0x008CE900
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008CD460 ?PerformAction@CCreatureAction_CastSkillMultiArrow@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008CDCF0 ?FinishAction@CCreatureAction_CastSkillMultiArrow@@UAEXXZ
@@ -29,8 +35,8 @@ public:
     long          Level;                                     // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastSkillMultiArrow) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastSkillMultiArrow, Level) == 0x114);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_CastSkillMultiArrow) == 0x118);
+FABLE_STATIC_ASSERT_AT(33, offsetof(CCreatureAction_CastSkillMultiArrow, Level) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastSkillMultiArrow {

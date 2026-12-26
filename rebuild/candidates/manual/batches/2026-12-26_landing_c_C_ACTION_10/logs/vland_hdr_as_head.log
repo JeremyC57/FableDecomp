@@ -1,0 +1,158 @@
+addr       parity           behav  name
+00855af0   RELOCATION_MATCH PASS   CCreatureAction_BlockBase
+008bfb00   RELOCATION_MATCH PASS   CCreatureAction_GenericAimProjectileWeapon
+008c5b30   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenDie
+008ccbd0   RELOCATION_MATCH PASS   CCreatureAction_BalverineDropInFromSky
+008cccb0   RELOCATION_MATCH PASS   CCreatureAction_BalverineBreakOffFromCombat
+008ccd70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CBalverineBattleDef (engine/CBalverineBattleDef.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CTCParticleAttacher (engine/CTCParticleAttacher.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BalverineDropInFromSky (engine/CCreatureAction_BalverineDropInFromSky.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BalverineCorneredJumpIntoSky (engine/CCreatureAction_BalverineCorneredJumpIntoSky.h)
+008ccd70   WARN SHARED_HEADER_AVAILABLE CTCWillResponse (engine/CTCWillResponse.h)
+008ccd70   RELOCATION_MATCH PASS   FinishAction
+008ce1b0   RELOCATION_MATCH PASS   CCreatureAction_CastAssassinRush
+008ce340   RELOCATION_MATCH PASS   CCreatureAction_CastBattleCharge
+008ce570   RELOCATION_MATCH PASS   CCreatureAction_BattleChargeMiss
+008df510   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+008df510   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008df510   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008df510   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008df510   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008df510   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008df510   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ScorpionTailWithdraw (engine/CCreatureAction_ScorpionTailWithdraw.h)
+008df510   RELOCATION_MATCH PASS   Recover
+008e4640   RELOCATION_MATCH PASS   CCreatureAction_ScorpionTailPlunge
+008e6a70   RELOCATION_MATCH PASS   CCreatureAction_CastStrengthMultiStrike
+009082d0   RELOCATION_MATCH PASS   CCreatureAction_TrollGetProjectile
+0093afc0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0093afc0   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+0093afc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0093afc0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093afc0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093afc0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditSitRoundCampfire (engine/CAIStateGroup_BanditSitRoundCampfire.h)
+0093afc0   RELOCATION_MATCH PASS   OnReplace
+00953260   RELOCATION_MATCH PASS   CCreatureAction_SnapDragonFast
+0095cb80   RELOCATION_MATCH PASS   CCreatureAction_QueenHornetShootBabies
+0096af60   RELOCATION_MATCH PASS   DisappearJump
+0097c760   RELOCATION_MATCH PASS   CCreatureAction_ScorpionUnblockableLeftTurnAttack
+
+WINS: 18
+  00855af0 RELOCATION_MATCH CCreatureAction_BlockBase::??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z
+  008bfb00 RELOCATION_MATCH CCreatureAction_GenericAimProjectileWeapon::??0CCreatureAction_GenericAimProjectileWeapon@@QAE@XZ
+  008c5b30 RELOCATION_MATCH CCreatureAction_WaspQueenDie::??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+  008ccbd0 RELOCATION_MATCH CCreatureAction_BalverineDropInFromSky::??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z
+  008cccb0 RELOCATION_MATCH CCreatureAction_BalverineBreakOffFromCombat::??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@XZ
+  008ccd70 RELOCATION_MATCH CCreatureAction_BalverineCorneredJumpIntoSky::?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ
+  008ce1b0 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@M_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  008ce340 RELOCATION_MATCH CCreatureAction_CastBattleCharge::??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@MJ@Z
+  008ce570 RELOCATION_MATCH CCreatureAction_BattleChargeMiss::??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
+  008df510 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::?Recover@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ
+  008e4640 RELOCATION_MATCH CCreatureAction_ScorpionTailPlunge::??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z
+  008e6a70 RELOCATION_MATCH CCreatureAction_CastStrengthMultiStrike::??0CCreatureAction_CastStrengthMultiStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+  009082d0 RELOCATION_MATCH CCreatureAction_TrollGetProjectile::??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+  0093afc0 RELOCATION_MATCH CAIStateGroup_BanditSitRoundCampfire::?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ
+  00953260 RELOCATION_MATCH CCreatureAction_SnapDragonFast::??0CCreatureAction_SnapDragonFast@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0095cb80 RELOCATION_MATCH CCreatureAction_QueenHornetShootBabies::??0CCreatureAction_QueenHornetShootBabies@@QAE@AAVCThingCreatureBase@@0@Z
+  0096af60 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?DisappearJump@CAIStateGroup_WhisperPotionCombat@@IAEXXZ
+  0097c760 RELOCATION_MATCH CCreatureAction_ScorpionUnblockableLeftTurnAttack::??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z
+addr       parity           behav  name
+008bfa40   RELOCATION_MATCH PASS   CCreatureAction_GenericFireProjectileWeapon
+008bfb20   RELOCATION_MATCH PASS   CCreatureAction_GenericAimProjectileWeapon
+008c9cc0   RELOCATION_MATCH PASS   CCreatureAction_HobbeLungeAttack
+008ccc10   RELOCATION_MATCH PASS   CCreatureAction_BalverineDropInFromSky
+008cccd0   RELOCATION_MATCH PASS   CCreatureAction_BalverineBreakOffFromCombat
+008ce040   RELOCATION_MATCH PASS   CCreatureAction_CastAssassinRush
+008ce290   RELOCATION_MATCH PASS   CCreatureAction_CastBattleCharge
+008ce3c0   RELOCATION_MATCH PASS   CCreatureAction_CastBattleCharge
+008ce6f0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008ce6f0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008ce6f0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008ce6f0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008ce6f0   RELOCATION_MATCH PASS   CCreatureAction_CastSkillMultiArrow
+008e06e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SnapDragonOutOf (engine/CCreatureAction_SnapDragonOutOf.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e06e0   RELOCATION_MATCH PASS   FrameUpdate
+008e46d0   RELOCATION_MATCH PASS   CCreatureAction_ScorpionSummon
+008f4ef0   RELOCATION_MATCH PASS   CCreatureAction_DragonRetreat
+00910570   RELOCATION_MATCH PASS   StandUp
+00953120   RELOCATION_MATCH PASS   CCreatureAction_DragonRearUpFull
+00953300   RELOCATION_MATCH PASS   CCreatureAction_DragonRoar
+00967a20   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00967a20   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00967a20   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernServer (engine/CAIStateGroup_TavernServer.h)
+00967a20   RELOCATION_MATCH PASS   PutDownJug
+0096c010   RELOCATION_MATCH PASS   CCreatureAction_WhisperJumpIntoSky
+0097c830   RELOCATION_MATCH PASS   CCreatureAction_ScorpionUnblockableRightTurnAttack
+
+WINS: 18
+  008bfa40 RELOCATION_MATCH CCreatureAction_GenericFireProjectileWeapon::??0CCreatureAction_GenericFireProjectileWeapon@@QAE@XZ
+  008bfb20 RELOCATION_MATCH CCreatureAction_GenericAimProjectileWeapon::??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+  008c9cc0 RELOCATION_MATCH CCreatureAction_HobbeLungeAttack::??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
+  008ccc10 RELOCATION_MATCH CCreatureAction_BalverineDropInFromSky::??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008cccd0 RELOCATION_MATCH CCreatureAction_BalverineBreakOffFromCombat::??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@AAVCThingCreatureBase@@0@Z
+  008ce040 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  008ce290 RELOCATION_MATCH CCreatureAction_CastBattleCharge::??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJ@Z
+  008ce3c0 RELOCATION_MATCH CCreatureAction_CastBattleCharge::??0CCreatureAction_CastBattleCharge@@QAE@XZ
+  008ce6f0 RELOCATION_MATCH CCreatureAction_CastSkillMultiArrow::??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@@Z
+  008e06e0 RELOCATION_MATCH NCreatureMode::CModeDragonGetHit::?FrameUpdate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+  008e46d0 RELOCATION_MATCH CCreatureAction_ScorpionSummon::??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z
+  008f4ef0 RELOCATION_MATCH CCreatureAction_DragonRetreat::??0CCreatureAction_DragonRetreat@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
+  00910570 RELOCATION_MATCH CAIStateGroup_MinionListenToStory::?StandUp@CAIStateGroup_MinionListenToStory@@IAEXXZ
+  00953120 RELOCATION_MATCH CCreatureAction_DragonRearUpFull::??0CCreatureAction_DragonRearUpFull@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00953300 RELOCATION_MATCH CCreatureAction_DragonRoar::??0CCreatureAction_DragonRoar@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00967a20 RELOCATION_MATCH CAIStateGroup_TavernServer::?PutDownJug@CAIStateGroup_TavernServer@@QAE_NXZ
+  0096c010 RELOCATION_MATCH CCreatureAction_WhisperJumpIntoSky::??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0097c830 RELOCATION_MATCH CCreatureAction_ScorpionUnblockableRightTurnAttack::??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z
+addr       parity           behav  name
+008bfa60   RELOCATION_MATCH PASS   CCreatureAction_GenericFireProjectileWeapon
+008c5370   RELOCATION_MATCH PASS   FinishAction
+008c9d20   RELOCATION_MATCH PASS   CCreatureAction_HobbeLungeAttack
+008ccc50   RELOCATION_MATCH PASS   CCreatureAction_BalverineLungeAttack
+008ccd10   RELOCATION_MATCH PASS   CCreatureAction_BalverineBreakOffFromCombatLong
+008ce100   RELOCATION_MATCH PASS   CCreatureAction_CastAssassinRush
+008ce2f0   RELOCATION_MATCH PASS   CCreatureAction_CastBattleCharge
+008ce4b0   RELOCATION_MATCH PASS   CCreatureAction_BattleChargeImpact
+008ce900   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008ce900   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008ce900   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008ce900   RELOCATION_MATCH PASS   CCreatureAction_CastSkillMultiArrow
+008e45b0   RELOCATION_MATCH PASS   CCreatureAction_ScorpionTailWithdraw
+008e49c0   RELOCATION_MATCH PASS   CCreatureAction_SnapDragonOutOf
+008f4f40   RELOCATION_MATCH PASS   CCreatureAction_DragonSwoop
+00938a10   RELOCATION_MATCH PASS   GetUpFromSeat
+009531c0   RELOCATION_MATCH PASS   CCreatureAction_SnapDragon
+00953370   RELOCATION_MATCH PASS   CCreatureAction_DragonLand
+00968070   WARN STANDIN_LEAF ??_GCCreatureAction_PutDownJug@@UAEPAXI@Z (catalog CCreatureAction_PutDownJug::`scalar_deleting_destructor'; names another function)
+00968070   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00976f30   RELOCATION_MATCH PASS   CCreatureAction_JackShotFloat
+
+WINS: 17
+  008bfa60 RELOCATION_MATCH CCreatureAction_GenericFireProjectileWeapon::??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+  008c5370 RELOCATION_MATCH CCreatureAction_WaspQueenDie::?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ
+  008c9d20 RELOCATION_MATCH CCreatureAction_HobbeLungeAttack::??0CCreatureAction_HobbeLungeAttack@@QAE@XZ
+  008ccc50 RELOCATION_MATCH CCreatureAction_BalverineLungeAttack::??0CCreatureAction_BalverineLungeAttack@@QAE@XZ
+  008ccd10 RELOCATION_MATCH CCreatureAction_BalverineBreakOffFromCombatLong::??0CCreatureAction_BalverineBreakOffFromCombatLong@@QAE@XZ
+  008ce100 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  008ce2f0 RELOCATION_MATCH CCreatureAction_CastBattleCharge::??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@J@Z
+  008ce4b0 RELOCATION_MATCH CCreatureAction_BattleChargeImpact::??0CCreatureAction_BattleChargeImpact@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
+  008ce900 RELOCATION_MATCH CCreatureAction_CastSkillMultiArrow::??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@J@Z
+  008e45b0 RELOCATION_MATCH CCreatureAction_ScorpionTailWithdraw::??0CCreatureAction_ScorpionTailWithdraw@@QAE@AAVCThingCreatureBase@@0@Z
+  008e49c0 RELOCATION_MATCH CCreatureAction_SnapDragonOutOf::??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008f4f40 RELOCATION_MATCH CCreatureAction_DragonSwoop::??0CCreatureAction_DragonSwoop@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z
+  00938a10 RELOCATION_MATCH CAIStateGroup_UsesSeat::?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
+  009531c0 RELOCATION_MATCH CCreatureAction_SnapDragon::??0CCreatureAction_SnapDragon@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00953370 RELOCATION_MATCH CCreatureAction_DragonLand::??0CCreatureAction_DragonLand@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00968070 RELOCATION_MATCH CCreatureAction_PutDownJug::??_GCCreatureAction_PutDownJug@@UAEPAXI@Z
+  00976f30 RELOCATION_MATCH CCreatureAction_JackShotFloat::??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z

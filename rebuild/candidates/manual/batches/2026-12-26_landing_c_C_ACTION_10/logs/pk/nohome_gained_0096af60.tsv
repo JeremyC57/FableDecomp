@@ -1,0 +1,6 @@
+??1CCreatureAction_BalverineDropInFromSky@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?JumpIntoSky@CAIStateGroup_WhisperPotionCombat@@IAE_NXZ

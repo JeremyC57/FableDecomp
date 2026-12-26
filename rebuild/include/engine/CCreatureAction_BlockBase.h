@@ -22,6 +22,9 @@
 class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_DIRECTION_MEMBER
+#include "engine/C3DVector.h"
+#endif
 class C3DVector;
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_VT_CCREATUREACTION_BLOCKBASE
@@ -67,16 +70,22 @@ public:
 #endif
 public:
     long          BlowStrength;                              // +0x114
+#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_DIRECTION_MEMBER
+    C3DVector     MovementDirection;                         // +0x118, off by default (account C, 2026-12-25): the member in its own type (Ego_r.pdb)
+#else
     float         MovementDirection_X;                       // +0x118 C3DVector::X
     float         MovementDirection_Y;                       // +0x11c C3DVector::Y
     float         MovementDirection_Z;                       // +0x120 C3DVector::Z
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_BlockBase) == 0x124);
 FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_BlockBase, BlowStrength) == 0x114);
+#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_DIRECTION_MEMBER
 FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_BlockBase, MovementDirection_X) == 0x118);
 FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_BlockBase, MovementDirection_Y) == 0x11c);
 FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_BlockBase, MovementDirection_Z) == 0x120);
+#endif
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_VT_CCREATUREACTION_BLOCKBASE

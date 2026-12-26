@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	00855af0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z
+MOVE	008c9cc0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008ccbd0	split_unknown	->	agree_pdb	1	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008ccc10	split_unknown	->	agree_pdb	1	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008cccd0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008e45b0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ScorpionTailWithdraw@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008e46d0	split_fixable	->	agree_pdb	1	??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008e49c0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	009082d0	split_fixable	->	agree_pdb	1	??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	00968070	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PutDownJug@@UAEPAXI@Z
+MOVE	0096c010	agree_unverified	->	agree_pdb	1	??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00976f30	split_fixable	->	agree_pdb	1	??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z
+MOVE	0097c760	split_fixable	->	agree_pdb	1	??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	0097c830	split_fixable	->	agree_pdb	1	??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	01276c2c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

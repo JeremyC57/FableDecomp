@@ -338,6 +338,11 @@ public:
     bool UseMovementInActions:1,UpdateMovementVectorThisFrame:1,AbortingCurrentAction:1,DemonDoor:1,
         Oracle:1,HadFacingAngleYZSetByBodyOrientation:1,UnderInfluenceOfEpicSpell:1,HiddenOnMiniMap:1;
     bool IsShowingDebugInfo:1;
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_UNSHEATHEDEFAULTWEAPON_DECL
+    // Opt-in (account C, 2026-12-25), off by default: declaration only, the name the home 0x00664A50 is bound under (row 0x0093AFC0).
+public:
+    void UnsheatheDefaultWeapon();
+#endif
 #ifdef FABLE_RETAIL_BODY_REORIENT_SLOPE_PASS29
 public:
     void SetHadFacingAngleYZSetByBodyOrientation(bool value) { HadFacingAngleYZSetByBodyOrientation=value; }

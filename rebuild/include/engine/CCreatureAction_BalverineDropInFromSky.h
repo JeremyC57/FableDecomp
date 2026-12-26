@@ -20,6 +20,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BalverineDropInFromSky : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEDROPINFROMSKY_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& owner);   // 0x008CCBD0
+    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& owner, CThing& thing);   // 0x008CCC10
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEDROPINFROMSKY_CTORS
     // Opt-in (row 0x008CCD70): the two ctors of both PDBs. Both retail bodies store this class's vtable 0x0128390C. Declarations only.

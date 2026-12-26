@@ -1,0 +1,10 @@
+# leaf ?DisappearJump@CAIStateGroup_WhisperPotionCombat@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_WhisperJumpIntoSky@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_WhisperPotionCombat@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_WhisperLand@@UAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ	EQ	0096c0e0	c	pickany	30	30	n	y	??_GCCreatureAction_WhisperJumpIntoSky@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	222	-	n	n	?JumpIntoSky@CAIStateGroup_WhisperPotionCombat@@QAE_NXZ

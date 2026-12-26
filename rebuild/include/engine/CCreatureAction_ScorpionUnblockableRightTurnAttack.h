@@ -42,6 +42,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionUnblockableRightTurnAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONUNBLOCKABLERIGHTTURNATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ScorpionUnblockableRightTurnAttack(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x0097C830
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008C4430 ?FinishAction@CCreatureAction_ScorpionUnblockableRightTurnAttack@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097CA50 ?Clone@CCreatureAction_ScorpionUnblockableRightTurnAttack@@UBEPAVCCreatureActionBase@@XZ
@@ -53,7 +58,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionUnblockableRightTurnAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CCreatureAction_ScorpionUnblockableRightTurnAttack) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionUnblockableRightTurnAttack {

@@ -41,6 +41,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_HobbeLungeAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_HOBBELUNGEATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_HobbeLungeAttack(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008C9CC0
+    CCreatureAction_HobbeLungeAttack();   // 0x008C9D20
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C9D90 ?Clone@CCreatureAction_HobbeLungeAttack@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008C9980 ?Initialise@CCreatureAction_HobbeLungeAttack@@UAEXXZ
@@ -50,7 +56,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_HobbeLungeAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_HobbeLungeAttack) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_HobbeLungeAttack {

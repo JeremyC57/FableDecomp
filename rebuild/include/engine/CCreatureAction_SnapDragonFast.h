@@ -42,6 +42,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_SnapDragonFast : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SNAPDRAGONFAST_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_SnapDragonFast(CThingCreatureBase& owner, CThing& thing);   // 0x00953260
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008F5220 ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00953B00 ?Clone@CCreatureAction_SnapDragonFast@@UBEPAVCCreatureActionBase@@XZ
@@ -52,7 +57,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SnapDragonFast) == 0x114);
+FABLE_STATIC_ASSERT_AT(55, sizeof(CCreatureAction_SnapDragonFast) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_SnapDragonFast {

@@ -43,6 +43,9 @@ public:
 protected:
     bool GetValidJumpPosition(C3DVector&);
     void DisappearJump();
+#ifdef FABLE_RETAIL_WHISPER_POTION_COMBAT_JUMP_HELPER
+    bool JumpIntoSky();   // off by default (account C, 2026-12-25, row 0x0096AF60): the first part of DisappearJump, always expanded there. In no PDB; descriptive name of the row. Fable.exe's block order needs it.
+#endif
     std::vector<CIntelligentPointer<CThing> > TrapThings;
     long FrameLastRun;
     C3DVector Jump_to_pos;

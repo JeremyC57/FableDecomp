@@ -17,9 +17,17 @@
 class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
+#include "engine/CIntelligentPointer.h"
+#endif
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BattleChargeMiss : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BattleChargeMiss(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);   // 0x008CE570
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008CEC70 ?PerformAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008CDA30 ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
@@ -27,13 +35,23 @@ public:
     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008CEC90 ?IsToCauseRecoil@CCreatureAction_BattleChargeMiss@@UBE_NXZ
     virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008CEC80 ?IsAbleToBeAttacked@CCreatureAction_BattleChargeMiss@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
+    CIntelligentPointer<CThing> Left;   // the member in its own type
+#else
     unsigned char Left[0x8];                                 // +0x114 CIntelligentPointer<CThing>
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
+    CIntelligentPointer<CThing> Right;   // the member in its own type
+#else
     unsigned char Right[0x8];                                // +0x11c CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BattleChargeMiss) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BattleChargeMiss, Left) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BattleChargeMiss, Right) == 0x11c);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_BattleChargeMiss) == 0x124);
+#ifndef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
+FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_BattleChargeMiss, Left) == 0x114);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_BattleChargeMiss, Right) == 0x11c);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BattleChargeMiss {

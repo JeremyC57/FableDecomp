@@ -8,6 +8,13 @@
 class CThingCreatureBase; class CThing;
 class CCreatureAction_DragonRoar : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONROAR
+    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+public:
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+    virtual void PerformAction();
+#endif
     CCreatureAction_DragonRoar(CThingCreatureBase& creature, CThing& target);   // 0x00953300
 };
 #endif

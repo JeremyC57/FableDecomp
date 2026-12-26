@@ -2060,7 +2060,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCombatSequence_WillPhysicalShield@@6B@	0127a364	008b6490
 ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@	0127a3b4	008b64d0
 ??_7CCreatureAction_PlayCombatAnimation@@6B@	0127a604	008b7f80
-??0CBase_00857e40@@QAE@J@Z	00857e40	008bfa40
 ??_7CCreatureAction_MidAttackSide@@6B@	0127ab3c	008b81e0
 ??_7CCreatureAction_SummonCreatures@@6B@	0127addc	008b83c0
 ??_7CCreatureAction_Charge@@6B@	0127af24	008b84a0
@@ -10113,7 +10112,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_FireMissileWeapon@@QAE@ABV0@@Z	008d6320	008d62f0
 ??0CCombatAction_RecoverFromDazed@@QAE@AAVCThingCreatureBase@@@Z	008e43a0	008de620
 ??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	008e4860	008dffd0
-??0CCreatureAction_SnapDragonOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e49c0	008e06e0
 ??0CCreatureAction_DragonRearUpOutOf@@QAE@AAVCThingCreatureBase@@@Z	008f5020	008e0730
 ??0CCreatureAction_DragonFireBeamOutOf@@QAE@AAVCThingCreatureBase@@@Z	008e4a60	008e0780
 ??0CCreatureAction_DragonStrafeOutOf@@QAE@AAVCThingCreatureBase@@@Z	008e4ad0	008e07f0
@@ -10239,7 +10237,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@XZ	009652c0	00965320
 ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z	0084c9a0	009680d0
 ?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z	00969760	009683a0
-??0CCreatureAction_WhisperLand@@QAE@PAVCThingCreatureBase@@@Z	008ccbd0	0096af60
 ??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbcf0	0096e610
 ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	008afc40	00970610
 ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	006a8560	00982450
@@ -25164,7 +25161,6 @@ _wcscpy	00bfed76	00999850
 ??$GetSubDef@VCKrakenTentacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	007f16b0	007f08b0
 ?Died@CTCWife@@QAEXXZ	006d0020	00832e60
 ?Murdered@CTCWife@@QAEXXZ	006d00a0	00832e60
-??0CCreatureAction_ScorpionTailWithdraw@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e45b0	008df510
 ??_7CAIFilterBase@CAIStateGroupBase@@6B@	0128fd20	00917130
 ?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z	00662a00	00917130
 ?GetPBonfire@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ	009170b0	00917130
@@ -28145,7 +28141,6 @@ _time	00bfed22	008405f0
 ?PeekCurrentStateGroupName@CAIBrain@@QBEPBVCCharString@@XZ	0088b7d0	00922600
 ??_7CCreatureAction_TentacleRise@@6B@	01290304	00925170
 ??_7CCreatureAction_TentacleStrikeInto@@6B@	0129044c	009251e0
-??_7CCreatureAction_StandUp@@6B@	01276c2c	0093afc0
 ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x84831134@@3VCCharString@@A	013bb708	0093afc0
 ?MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS@?A0x84831134@@3JB	013bb70c	0093afc0
 ?RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS@?A0x84831134@@3JB	013bb710	0093afc0
@@ -28271,7 +28266,6 @@ __imp__CoUninitialize@0	01440648	00a3bc20
 ??1CCreatureAction_PlayAnimationBase@@QAE@XZ	00693ef0	0093a5c0
 ?DestroyItem@CAIStateGroup_BanditSitRoundCampfire@@QAEXABVCCharString@@@Z	008fd1b0	0093a5c0
 ??_7CCreatureAction_PutDownJug@@6B@	012964dc	00967a20
-??_7CIntelligentPointerObject@@6B@	0125a858	00967a20
 ?FreeBarPoint@CAIStateGroup_TavernServer@@QAEXXZ	00967110	00967a20
 ??9CShaderConstantRange@@QBE_NABV0@@Z	00987d70	0098b5e0
 ?AllocateLights@CShaderRenderManager@@AAEXKK@Z	0098b420	0098b5e0
@@ -29228,8 +29222,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?GetBrainName@CTCSummonableCreature@@QBE?AVCCharString@@XZ	0079c1c0	0079acc0
 ?GetValidTeleportPos@CTCSummonSpell@@AAE?AVC3DVector@@PBVCThing@@@Z	0079aa90	0079acc0
 ?HasDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z	004be2c0	0079acc0
-??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@@Z	008ccbd0	008ccd70
-??0CCreatureAction_BalverineLungeAttack@N_008ccc10@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008ccc10	008ccd70
 ?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	008cd0d0	008ccd70
 ??0?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@PAVCHoverAnim@CModeHoverBase@NCreatureMode@@@Z	008ebe90	008ea9f0
 ??1?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@XZ	0073d630	008ea9f0
@@ -48026,3 +48018,13 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	008c98e0	008c98e0
 ?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	0043a2a0	00892810
 ?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ	00a643b0	00a643b0
+??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z	008c9cc0	008c9cc0
+??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z	008ccbd0	008ccbd0
+??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008ccc10	008ccc10
+??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@AAVCThingCreatureBase@@0@Z	008cccd0	008cccd0
+??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@@Z	008ce6f0	008ce6f0
+??0CCreatureAction_ScorpionTailWithdraw@@QAE@AAVCThingCreatureBase@@0@Z	008e45b0	008df510
+?FrameUpdate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008e06e0	008e06e0
+??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008e49c0	008e06e0
+??_GCCreatureAction_PutDownJug@@UAEPAXI@Z	00968070	00968070
+??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0096c010	0096c010
