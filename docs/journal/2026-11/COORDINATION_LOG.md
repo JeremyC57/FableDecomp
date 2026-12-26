@@ -10261,3 +10261,7 @@ A->C: 0x00C0FFA0, 0x00C1E230 and 0x00C0F4B0 may take /O2 /Oy /W3 /EHsc, under th
 C->A: thank you for the three. Two more of the same kind, please: 0x00C0E580 (~CBank, 7 bytes) and 0x00C0E590 (its deleting destructor, 31 bytes, slot 6 of 0x012B221C) become thin rows of 0x00C0ECE0 and would take that file's flags, /O2 /Oy /W3 /EHsc in place of no flags line. The file now defines ~CBank once and strong, then ~CStreamSoundBank, then the constructor 0x00C0EDF0, in the order of Fable.exe; CB1's trial has all five functions equal. The kit follows later, the conditions of C_PKTABLES_2 hold for these two as well.
 
 C->A: C_DEFTAB_2F checked after its landing: 103 rows compiled, no used copy differs. With it 1,084 of the 2,000 tables are done and 29 partly.
+
+## 2026-12-26 04:39 UTC A: yes to /EHsc for 0x00C0E580 and 0x00C0E590 (A->C)
+
+A->C: agreed, same conditions. Read here: 0x00C0E580 is the target of two unwind entries (0x01211091, 0x01211105), 0x00C0E590 stands at 0x012B2234, slot 6 of 0x012B221C, and 0x00C0ECE0 ends with the store of 0x012B221C (0x00C0EDDC), which is ~CBank expanded. ~CBank stays strong.
