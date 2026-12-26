@@ -1,0 +1,38 @@
+"""twoname.py [-b BASEKIT,..] KIT.. : addresses that would keep two names after the kit (the tracker of the pre-check stops there). For every call or table pair of the kit (r/KIT/pairs.tsv: row, old, new, target)
+the new name is held against the home's name after the kit (HAND0.tsv / new_names.tsv, else HEAD's self) and, for a target without a row, against the names other rows keep. Base kits are applied first. cwd: a tree at HEAD."""
+import sys,os
+R='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/'; a=sys.argv[1:]; base=[]
+if a and a[0]=='-b': base=a[1].split(','); a=a[2:]
+S={}; B={}
+for l in open('rebuild/oracles/self_symbols.tsv',errors='replace'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1: S[q[0]]=q[1]
+for l in open('rebuild/oracles/reloc_bindings.tsv',errors='replace'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>2: B.setdefault(q[1].lower().replace('0x',''),{})[q[0]]={x for x in q[2].replace(',',' ').split()}
+N=lambda s:s.replace('??_E','??_G',1)
+def rd(p): return [l.rstrip('\n').split('\t') for l in open(p,errors='replace')] if os.path.exists(p) else []
+def load(k):
+    d=R+k+'/'; own={q[0]:q[1] for q in rd(d+'new_names.tsv') if len(q)>1}; own.update({q[0]:q[2] for q in rd(d+'HAND0.tsv') if len(q)>2})
+    P=[q for q in rd(d+'pairs.tsv') if len(q)>3]; I=set(open(d+'in.txt').read().split())
+    if not os.path.exists(d+'pairs.tsv'): print(k,'NO pairs.tsv: go.sh first')
+    elif any(os.path.getmtime(d+'e/'+x)>os.path.getmtime(d+'pairs.tsv') for x in os.listdir(d+'e') if x.endswith('.cpp')): print(k,'NOTE texts newer than pairs.tsv')
+    return own,P,I
+def apply(own,P):
+    for x,n in own.items():
+        if x in S or n: S[x]=n
+    for r,o,n,t in (q[:4] for q in P):
+        t=t.lower().replace('0x',''); b=B.setdefault(t,{})
+        if o in b: b[o].discard(r); b[o] or b.pop(o)
+        b.setdefault(n,set()).add(r)
+for k in base: own,P,I=load(k); apply(own,P)
+for k in a:
+    import copy
+    s0,b0=dict(S),copy.deepcopy(B); own,P,I=load(k); apply(own,P); n=0
+    for t in sorted({q[3].lower().replace('0x','') for q in P}|set(own)):
+        new={q[2] for q in P if q[3].lower().replace('0x','')==t}; h=S.get(t); rest=set(B.get(t,{}))
+        if h: bad={x for x in rest|new if N(x)!=N(h)}; hb={x for x in b0.get(t,{}) if N(x)!=N(s0.get(t,''))}
+        else: bad=(rest|new) if len({N(x) for x in rest|new})>1 else set(); hb=set(b0.get(t,{})) if len({N(x) for x in b0.get(t,{})})>1 else set()
+        fresh=(bad&new) or (t in own and bad)
+        if bad and (bad-hb or fresh): print('TWO',k,t,'home','in the kit' if t in own else 'no row' if not h else 'outside',(h or '-')[:90],'| other:',[(x[:90],sorted(B.get(t,{}).get(x,()))[:4]) for x in sorted(bad)][:4]); n+=1
+    print(k,'addresses with two names',n); S,B=s0,b0

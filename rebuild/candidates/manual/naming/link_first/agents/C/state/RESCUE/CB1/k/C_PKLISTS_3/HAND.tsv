@@ -36,8 +36,6 @@ owner	old	new	target
 00c457a0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCAmbientEventList@@UAEPAXI@Z	00c457a0
 00c457a0	?CLandscapeBackgroundPatch_dtor_00c456b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CAmbientEventList@@UAE@XZ	00c456b0
 00c465f0	?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z	?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z	00c465f0
-00c466f0	?AddGridCorners@CGridCornerAccumulator@@QAEXPBUCGridCoordinate@@@Z	?Visit@CRegionCollector@@UAEXABUCGridCoordinate@@@Z	00c466f0
-00c466f0	?InternVector@CGridCornerAccumulator@@QAEXPBUCGridVector@@H@Z	?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z	00c465f0
 00c467d0	??0CRegionMap@@QAE@MM@Z	??0CRegionMap@@QAE@MM@Z	00c467d0
 00c467d0	??_7CNodeAllocator@@6B@	??_7PKCTRAllocator@@6B@	012b2f60
 00c467d0	??0CRegionList@@QAE@PAVCNodeAllocator@@@Z	??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z	00c46ce0
@@ -112,6 +110,13 @@ owner	old	new	target
 00c62180	?GetHandleTable_00c62150@@YGPAUCHandleTable_00c62180@@J@Z	?GetHandleTable@CAmbientChannel@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z	00c62150
 00c62340	?M@C00c62340@@QAEXXZ	??1CAmbientTrigger@@QAE@XZ	00c62340
 00c62500	?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z	?RemoveHandle@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z	00c62500
+00c37b90	?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z	?DestroyEntry@CSoundEmitter@@QAEXPAX@Z	00c37b90
+00c37b90	??1CPredicateOwner_00c473f0@@QAE@XZ	??1CAmbientSource@@QAE@XZ	00c473f0
+00c2bad0	?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z	?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z	00c2bad0
+00c2bad0	?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z	?DestroyEntry@CSoundEmitter@@QAEXPAX@Z	00c37b90
+00c466f0	?AddGridCorners@CGridCornerAccumulator@@QAEXPBUCGridCoordinate@@@Z	?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z	00c466f0
+00c466f0	?ToVector@CGridCoordinate@@QBE?AUCGridVector@@XZ	?ToC2DVectorF@C2DVectorI@@QAE?AUC2DVectorF@@XZ	00c620b0
+00c466f0	?InternVector@CGridCornerAccumulator@@QAEXPBUCGridVector@@H@Z	?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z	00c465f0
 01214510	__ehhandler$?CheckThingAlive@CScriptContext_00c36cf0@@QAEJPAX@Z	__ehhandler$?CountCells@CGridCursor@@QAEJM@Z	-
 01214510	??0CAliveHelper_00c36cf0@@QAE@PAX0@Z	??0CRegionMap@@QAE@MM@Z	-
 01214510	?Check@CAliveHelper_00c36cf0@@QAEJXZ	?GetCount@CRegionMap@@QBEJXZ	-

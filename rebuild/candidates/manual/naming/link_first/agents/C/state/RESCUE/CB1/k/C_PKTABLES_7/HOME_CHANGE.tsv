@@ -1,2 +1,3 @@
 address	from	to	rule
 00c09ad0	NODUPLICATES	ANY	inline destructor of PKCBinaryDataWriterStream; it stands behind the members of the class template PKCAutoDelete (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, and Fable.exe has it expanded in 0x00C09110 at 0x00C09173 (MAY list, A 2026-12-25)
+00c162a0	NODUPLICATES	ANY	compiler-generated destructor of SThemeRequest (no destructor of its own; VC7.1 makes it for the member at +0x04); expanded in 0x00C161A0 at 0x00C1624B and in 0x00C2D3B0 at 0x00C2D3E7, out of line only for the unwind rows 0x01211CA9, 0x01213AD9, 0x01213B0A

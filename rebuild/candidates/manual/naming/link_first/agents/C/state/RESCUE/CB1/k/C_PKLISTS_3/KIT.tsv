@@ -15,7 +15,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c456b0	C_PKLISTS_3	self	self	hand_port	??1CAmbientEventList@@UAE@XZ	00c456b0	
 00c457a0	C_PKLISTS_3	self	self	hand_port	??_GCAmbientEventList@@UAEPAXI@Z	00c457a0	
 00c465f0	C_PKLISTS_3	self	self	hand_port	?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z	00c465f0	
-00c466f0	C_PKLISTS_3	self	self	hand_port	?Visit@CRegionCollector@@UAEXABUCGridCoordinate@@@Z	00c466f0	
 00c467d0	C_PKLISTS_3	self	self	hand_port	??0CRegionMap@@QAE@MM@Z	00c467d0	
 00c46860	C_PKLISTS_3	self	self	hand_port	??1CRegionMap@@QAE@XZ	00c46860	
 00c469c0	C_PKLISTS_3	self	self	hand_port	??1?$PKCTRList@USRegionNode@@@@UAE@XZ	00c469c0	
@@ -52,11 +51,15 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c62180	C_PKLISTS_3	self	self	hand_port	?ReleaseHandle@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z	00c62180	
 00c62340	C_PKLISTS_3	self	self	hand_port	??1CAmbientTrigger@@QAE@XZ	00c62340	
 00c62500	C_PKLISTS_3	self	self	hand_port	?RemoveHandle@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z	00c62500	
+00c37b90	C_PKLISTS_3	self	self	hand_port	?DestroyEntry@CSoundEmitter@@QAEXPAX@Z	00c37b90	
+00c2bad0	C_PKLISTS_3	self	self	hand_port	?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z	00c2bad0	
+00c466f0	C_PKLISTS_3	self	self	hand_port	?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z	00c466f0	
 00c19250	C_PKLISTS_3	binder	binder	hand_port	??1PKCTRRedblackTree@@UAE@XZ	00c46860	
 00c194f0	C_PKLISTS_3	binder	binder	hand_port	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	00c44eb0,00c45660,00c46ce0,00c47340,00c47d10	
 00c1e750	C_PKLISTS_3	binder	binder	hand_port	?GetOtherDriverCount@CDriverGroup@@QBEKXZ	00c44eb0	
 00c23c10	C_PKLISTS_3	binder	binder	hand_port	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	00c44eb0	
 00c36cf0	C_PKLISTS_3	binder	binder	hand_port	?CountCells@CGridCursor@@QAEJM@Z	00c44eb0	
+00c37b90	C_PKLISTS_3	binder	binder	hand_port	?DestroyEntry@CSoundEmitter@@QAEXPAX@Z	00c2bad0	
 00c45210	C_PKLISTS_3	binder	binder	hand_port	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ	00c45400	
 00c45660	C_PKLISTS_3	binder	binder	hand_port	??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z	00c44eb0	
 00c456b0	C_PKLISTS_3	binder	binder	hand_port	??1CAmbientEventList@@UAE@XZ	00c457a0	
@@ -72,10 +75,12 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c470e0	C_PKLISTS_3	binder	binder	hand_port	?CreateChannels@CAmbientSource@@QAEXXZ	00c47340	
 00c47170	C_PKLISTS_3	binder	binder	hand_port	?ClearTriggers@CAmbientSource@@QAEXXZ	00c473f0	
 00c471c0	C_PKLISTS_3	binder	binder	hand_port	?ClearChannels@CAmbientSource@@QAEXXZ	00c473f0	
+00c473f0	C_PKLISTS_3	binder	binder	hand_port	??1CAmbientSource@@QAE@XZ	00c37b90	
 00c47820	C_PKLISTS_3	binder	binder	hand_port	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ	00c47ab0	
 00c47d60	C_PKLISTS_3	binder	binder	hand_port	??1CAmbientTriggerList@@UAE@XZ	00c47e50	
 00c61b90	C_PKLISTS_3	binder	binder	hand_port	??0CPKArray@@QAE@K@Z	00c44eb0	
 00c61bd0	C_PKLISTS_3	binder	binder	hand_port	??1CPKArray@@QAE@XZ	00c44f80	
+00c620b0	C_PKLISTS_3	binder	binder	hand_port	?ToC2DVectorF@C2DVectorI@@QAE?AUC2DVectorF@@XZ	00c466f0	
 00c62140	C_PKLISTS_3	binder	binder	hand_port	??1CAmbientChannel@@QAE@XZ	00c471c0,00c474d0	
 00c62150	C_PKLISTS_3	binder	binder	hand_port	?GetHandleTable@CAmbientChannel@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z	00c62180	
 00c62180	C_PKLISTS_3	binder	binder	hand_port	?ReleaseHandle@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z	00c471c0	

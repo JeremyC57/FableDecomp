@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToBribe_InitStateGroup_00933300.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToBribe_InitStateGroup_00933300.cpp
+index 461c90f..25ec4af 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToBribe_InitStateGroup_00933300.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToBribe_InitStateGroup_00933300.cpp
+@@ -1,7 +1,14 @@
+-// Leaf: ?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe_Methods@@QAEXHH@Z
+-#include "engine/CAIStateGroup_MinionGuardReactToBribe.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CAIStateGroup_MinionGuardReactToBribe_Methods : CAIStateGroup_MinionGuardReactToBribe {
+-    void InitStateGroup(int world, int creature);
+-};
+-void CAIStateGroup_MinionGuardReactToBribe_Methods::InitStateGroup(int world, int creature){ this->FrameLastReactedToReceiveing = 0x80000000; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingAICreature@@@Z); evidence: RTTI vtable slot + PDB name set.
++// CAIStateGroup_MinionGuardReactToBribe::InitStateGroup(const CWorld&, CThingAICreature&) -- no reaction yet: the frame of the last one is the smallest long
++// Leaf: ?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00933300, 10 bytes, thiscall; slot 13 of the class table 0x0128B26C. Name and access: Ego_r.pdb and FableWin.pdb.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionGuardReactToBribe.h, in place of a stand-in function or class.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_GUARD_REACT_TO_BRIBE_PASS27
++#include "engine/CAIStateGroup_MinionGuardReactToBribe.h"
++
++void CAIStateGroup_MinionGuardReactToBribe::InitStateGroup(const CWorld&, CThingAICreature&)
++{
++    FrameLastReactedToReceiveing = 0x80000000;
++}

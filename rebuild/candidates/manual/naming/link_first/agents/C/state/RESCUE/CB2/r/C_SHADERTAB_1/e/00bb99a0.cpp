@@ -11,8 +11,8 @@
 // Shape: no user destructor (no own vtable store); members destroyed in reverse order through their inline destructors;
 //   each CVertexShader[3] is the eh-vector destructor loop (`mov ebx,3`, pointer walked down by 8); the root dtor is tail-jumped.
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
-#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #define FABLE_RETAIL_CINDEXBUFFER
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

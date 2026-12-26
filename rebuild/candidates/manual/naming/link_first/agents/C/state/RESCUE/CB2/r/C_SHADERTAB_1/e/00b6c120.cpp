@@ -11,7 +11,7 @@
 // Shape: this chunk's CActiveSoundInfo row 0x00AACDA0 (the landed 0x007B6EF0 recipe) with CVertexShader's user copy
 //   constructor (vtable store, Data, `if (Data) ++Data->ReferenceCount`) inline for the fill_len == 1 copy.
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E

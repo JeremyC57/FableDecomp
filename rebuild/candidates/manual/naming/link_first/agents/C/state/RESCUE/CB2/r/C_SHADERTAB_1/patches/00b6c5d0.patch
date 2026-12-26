@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp b/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp
-index df6fc7b..13cbc2c 100644
+index df6fc7b..867a83c 100644
 --- a/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp
 +++ b/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp
 @@ -15,59 +15,16 @@
@@ -9,7 +9,7 @@ index df6fc7b..13cbc2c 100644
 -// engine/CVertexShader.h is a flattened data-only record (no virtuals), so the polymorphic class is modelled locally as in
 -//   the landed 0x00B6CBD0 / 0x00B6C120 / 0x00B6B540 rows.
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
  extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E

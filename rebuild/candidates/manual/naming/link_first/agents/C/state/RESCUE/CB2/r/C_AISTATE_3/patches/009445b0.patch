@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_InitStateGroup_009445b0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_InitStateGroup_009445b0.cpp
+index ebd02d4..be31fa9 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_InitStateGroup_009445b0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_InitStateGroup_009445b0.cpp
+@@ -1,7 +1,17 @@
+-// Leaf: ?InitStateGroup@CAIStateGroup_WorkSawingWood_Methods@@QAEXHH@Z
+-#include "engine/CAIStateGroup_WorkSawingWood.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CAIStateGroup_WorkSawingWood_Methods : CAIStateGroup_WorkSawingWood {
+-    void InitStateGroup(int world, int creature);
+-};
+-void CAIStateGroup_WorkSawingWood_Methods::InitStateGroup(int world, int creature){ this->ActionPointIndex = 0u; this->TookActionPoint = 0; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?InitStateGroup@CAIStateGroup_WorkSawingWood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z); evidence: RTTI vtable slot + PDB name set.
++// CAIStateGroup_WorkSawingWood::InitStateGroup(const CWorld&, CThingAICreature&) -- no action point taken yet
++// Leaf: ?InitStateGroup@CAIStateGroup_WorkSawingWood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009445B0, 11 bytes, thiscall; slot 13 of the class table 0x0128BCBC. Name and access: Ego_r.pdb and FableWin.pdb.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_WorkSawingWood.h, in place of a stand-in function or class.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_CLASS
++#define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_OVERRIDES
++#include "engine/CAIStateGroup_WorkSawingWood.h"
++
++void CAIStateGroup_WorkSawingWood::InitStateGroup(const CWorld&, CThingAICreature&)
++{
++    ActionPointIndex = 0;
++    TookActionPoint = false;
++}

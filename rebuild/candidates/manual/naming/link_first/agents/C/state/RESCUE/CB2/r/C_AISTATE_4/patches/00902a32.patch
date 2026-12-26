@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_Alloc_00902a32.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_Alloc_00902a32.cpp
+index 92acd31..df5be8b 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_Alloc_00902a32.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_Alloc_00902a32.cpp
+@@ -8,6 +8,7 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CREATURE_RANGED_COMBAT2_PASS27
+ #define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBAT2_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBAT2_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_CreatureRangedCombat2.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_CreatureRangedCombat2::Alloc()

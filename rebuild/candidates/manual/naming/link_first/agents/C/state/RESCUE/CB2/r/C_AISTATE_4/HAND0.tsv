@@ -26,3 +26,7 @@
 0091e970	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	0091e970
 0094b730	?M@C0094b730@@QAE_NXZ	?IsPubTime@CAIStateGroup_SitInPub@@ABE_NXZ	0094b730
 00958720	?IsRunnable@CAIStateGroup_MinionReactToTrespassing_Methods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToTrespassing@@UAE_NXZ	00958720
+00902fe8		??0CAIStateGroup_JackOfBladesBase@@QAE@XZ	00902fe8
+0090190f	??1CAggregate_0090190f@@QAE@XZ	??1CAIStateGroup_Thunder@@UAE@XZ	0090190f
+00903265	??1CAggregate_00903265@@QAE@XZ	??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ	00903265
+00903456	??1CAggregate_00903456@@QAE@XZ	??1CAIStateGroup_ScorpionKing@@UAE@XZ	00903456

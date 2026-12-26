@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp
-index 54ad559..df12bb7 100644
+index 54ad559..4b3bdca 100644
 --- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp
 +++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp
 @@ -7,14 +7,11 @@
@@ -15,7 +15,7 @@ index 54ad559..df12bb7 100644
 -    CVertexShaderData* Data;                    // +0x04
 -};
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 +#include "fable_compiler.h"
 +#include "engine/CVertexShader.h"

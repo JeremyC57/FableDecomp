@@ -6,7 +6,7 @@
 // order (the counted pointer first: `dec [eax] ; cmp [eax],0 ; jne ; call [eax+4] ; delete`, both words cleared), then the vertex shader's inlined destructor;
 // no vtable store of this class's own (abstract: `__declspec(novtable)`).
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
 

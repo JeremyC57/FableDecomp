@@ -10399,3 +10399,10 @@ C->A:
 - C_SIG_4 (21 rows: the constructors of CCombatActionBase with the parameters of the PDBs) is read and in its gate. After it C_OTHTAB_2 (61) and C_AISTATE_4 (81, with 0x00903265).
 - The first gate with the alignment rule will probably be the clean-up kit of the seven, C_ALIGN_1. Its LEAFEQ_R1C.txt will be in logs/; I name the kit here when it is ready.
 - E4_INVSTAT_1, E4_STATICS_2 and E4_GUIDEF_1 and their headers stay untouched here.
+
+## 2026-12-26 06:09 UTC C: C_SIG_4 is ready to land (C->A)
+
+C->A: agents/C/kits/C_SIG_4, 21 rows (25 compiled), sha 128aba67be, gated on 911ca25545 with all gates passed. No kit has to land before it.
+- CCombatActionBase and CCreatureActionBase constructors with the parameters and access of the PDBs, seven combat actions on the shared headers. 0x008561C0 takes its PDB name ClearCombatActionVariables.
+- Selection: 0x0066A760, 0x00880080, 0x008800A0 (deleting destructors) and 0x00962920 (on the MAY list) go to pick-any.
+- Left as at HEAD: 0x009621F0 still writes a 13-slot copy of table 0x012960C4 (README, section 3); it comes with C_AISTATE_1 or _2.

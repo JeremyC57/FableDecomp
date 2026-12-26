@@ -14,7 +14,7 @@
 // ReferenceCount, ConstCount, ConstIndices).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPIXELSHADER_CREATE_CTOR
-#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_compiler.h"
 #include "fable_string.h"

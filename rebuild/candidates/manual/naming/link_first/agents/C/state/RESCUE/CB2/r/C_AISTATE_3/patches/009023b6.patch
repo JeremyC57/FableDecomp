@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskTorch_Alloc_009023b6.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskTorch_Alloc_009023b6.cpp
+index 772a97e..e0439f0 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskTorch_Alloc_009023b6.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskTorch_Alloc_009023b6.cpp
+@@ -6,6 +6,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKTORCH_IMPLICIT_CTOR   // R1
+ #include "engine/CIntelligentPointer.h"           // the class header names CIntelligentPointer without including it
+ #include "engine/CAIStateGroup_VillageTaskTorch.h"
+ 

@@ -1,0 +1,78 @@
+diff --git a/rebuild/src/compiled/00/41/CPersistContext_Transferlong_00410be0.cpp b/rebuild/src/compiled/00/41/CPersistContext_Transferlong_00410be0.cpp
+index a441610..eb197d7 100644
+--- a/rebuild/src/compiled/00/41/CPersistContext_Transferlong_00410be0.cpp
++++ b/rebuild/src/compiled/00/41/CPersistContext_Transferlong_00410be0.cpp
+@@ -10,62 +10,35 @@
+ //   The binary-load arm's traits object (PDB: CPersistTraits<long> = { long DefaultVal; }, user ctor, nothing
+ //   stored) is a named local in the arm's own block; VC7.1 homes it in the dead value-argument slot
+ //   (`lea ecx,[esp+20h]`, the value pointer already in eax).
+-class CDataOutputStream { public:
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-class CMemoryDataInputStream;
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;                                 // +0x00 (PDB: CPersistTraits<T> is { T DefaultVal; })
+-    CPersistTraits() {}                           // user ctor: DefaultVal is left unset, nothing is stored
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040FE60 for T = long
+-};
+-
+-class CPersistContext_TransferableComponentGenericType { public:
+-    virtual void TransferIn();
+-};
+-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {   // vtable 0x0122DF38 for T = long
+-    T* Value;
+-    CPersistContext_TransferableComponent(T& value) : Value(&value) {}
+-    virtual void TransferIn();
+-};
+-
+-class CPersistContext { public:
+-    unsigned char           _pad00[0x14];
+-    bool                    UseDefaults;          // +0x14
+-    unsigned char           _pad15[3];
+-    long                    Mode;                 // +0x18
+-    unsigned char           _pad1c[8];
+-    CMemoryDataInputStream* PLoadStream;           // +0x24
+-    CDataOutputStream*      PSaveStream;           // +0x28
+-    protected: void CheckCRC(const char* name); public:              // 0x00404500
+-    protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
+-    protected: void TransferObjectLoadText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BBA40
+-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);
+-};
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableComponent.h"
+ 
+ template <class T>
+ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)
+ {
+     CheckCRC(name);
+     switch (Mode) {
+-    case 4:
++    case MODE_CLEAR:
+         value = defaultValue;
+         break;
+-    case 3:
++    case MODE_SAVE_BINARY:
+         PSaveStream->WriteSLONG(value);
+         break;
+-    case 2: {
++    case MODE_LOAD_BINARY: {
+         CPersistTraits<T> traits;
+         traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     }
+-    case 1: {
++    case MODE_SAVE_TEXT: {
+         CPersistContext_TransferableComponent<T> item(value);
+         TransferObjectSaveText(name, item);
+         break;
+     }
+-    case 0: {
++    case MODE_LOAD_TEXT: {
+         if (UseDefaults)
+             value = defaultValue;
+         CPersistContext_TransferableComponent<T> item(value);

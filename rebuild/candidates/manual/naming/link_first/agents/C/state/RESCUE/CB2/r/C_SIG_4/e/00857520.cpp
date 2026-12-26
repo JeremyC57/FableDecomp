@@ -5,7 +5,7 @@
 //   (Ego_r.pdb / FableWin.pdb const member, DECISIONS_W27 D4) over the STLport vector<const CAnimationEntry*>. Was CThing::..(const CAnimationEntryVector&) (QAE); PCreature is the Ego_r
 //   CIntelligentPointer<CThingCreatureBase>.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00857520, 145 bytes of code (virtual slot 12).
-// Callees: ResetStrikeState @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
+// Callees: ClearCombatActionVariables @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
 //          is propagated), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice through one
 //          `lea ebx,[esi+8]`), CThingCreatureBase::GetAppropriateCombatAnimationFromList(const vector&) @ 0x00666B50,
 //          CCreatureActionBase::SetAnimation(const CAnimationEntry&, float, float) @ 0x00693030,
@@ -54,13 +54,14 @@ class CCombatActionBase : public CCreatureActionBase { public:
     unsigned char _pada8[0xf0 - 0xa8];
     std::vector<const CAnimationEntry*> CombatAnimations; // +0xf0
     unsigned char _padfc[0x114 - 0xfc];
-    void ResetStrikeState();                // 0x008561C0
     virtual void Initialise();
+protected:
+    void ClearCombatActionVariables();      // 0x008561C0
 };
 
 void CCombatActionBase::Initialise()
 {
-    ResetStrikeState();
+    ClearCombatActionVariables();
     long index = PCreature.Get()->GetAppropriateCombatAnimationFromList(CombatAnimations);
     SetAnimation(*CombatAnimations[index], -1.0f, 1.0f);
     CCreatureActionBase::Initialise();

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31.cpp
+index aff0635..78df60b 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31.cpp
+@@ -7,6 +7,8 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONFINDPERSONALSPACE_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONFINDPERSONALSPACE_IMPLICIT_CTOR   // R1
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONFINDPERSONALSPACE_OVERRIDES
+ #include "engine/CAIStateGroup_MinionFindPersonalSpace.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionFindPersonalSpace::Alloc()

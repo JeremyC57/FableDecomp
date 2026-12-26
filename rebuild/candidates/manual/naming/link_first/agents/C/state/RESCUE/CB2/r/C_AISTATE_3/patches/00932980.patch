@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
+index 812bb04..999433d 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsStillValid_00932980.cpp
+@@ -1,8 +1,15 @@
+-// Leaf: ?CAIStateGroup_MinionGuardReactToCriminal_IsStillValid@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CAIStateGroup_MinionGuardReactToCriminal::IsStillValid() const -- whether PHero still points at a thing
++// Leaf: ?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00932980, 14 bytes, thiscall; slot 5 of the class table 0x0128B230. Name and access: Ego_r.pdb and FableWin.pdb.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionGuardReactToCriminal.h, in place of a stand-in function or class.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[0x14]; char sub[4]; };
+-bool __fastcall CAIStateGroup_MinionGuardReactToCriminal_IsStillValid(S* stateGroup){ return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(stateGroup)+0x14))->GetPItem())) ? true : false; }
+\ No newline at end of file
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_IMPLICIT_CTOR   // PHero in its PDB type
++#include "engine/CAIStateGroup_MinionGuardReactToCriminal.h"
++
++bool CAIStateGroup_MinionGuardReactToCriminal::IsStillValid() const
++{
++    return ((int)PHero.GetPItem()) ? true : false;
++}

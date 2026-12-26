@@ -172,7 +172,7 @@ index 12cf460..bfd7eae 100644
      // Opt-in (row 0x00BE65A0): Ego_r.pdb + FableWin.pdb ?RelocateData@CPatchTesselationEdgeStrip@@QAE_NPAX0@Z. Declaration only.
      bool RelocateData(void* oldBase, void* newBase);                     // 0x00BFC590
 diff --git a/rebuild/include/engine/CPixelShader.h b/rebuild/include/engine/CPixelShader.h
-index d294e0b..2519680 100644
+index d294e0b..4ede2fa 100644
 --- a/rebuild/include/engine/CPixelShader.h
 +++ b/rebuild/include/engine/CPixelShader.h
 @@ -18,21 +18,46 @@ class CPixelShaderData : public CBaseClassNonCopyable {
@@ -227,7 +227,7 @@ index d294e0b..2519680 100644
          Data = other.Data;
          Data->AddReference();
      }
-+#ifdef FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#ifdef FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 +    // Opt-in: the same release through a local copy of Data. Always expanded, so the unit's deleting destructor equals its home 0x0098C3D0.
 +    FABLE_FORCEINLINE virtual ~CPixelShader()
 +    {
@@ -282,10 +282,10 @@ index bf18c32..d14659d 100644
      virtual unsigned char* DoLock(unsigned long offset, unsigned long size, unsigned long flags) = 0;   // slot 1
      virtual void DoUnlock() = 0;                                         // slot 2
 diff --git a/rebuild/include/engine/CVertexShader.h b/rebuild/include/engine/CVertexShader.h
-index 31130ee..c2671e9 100644
+index 31130ee..1e6703d 100644
 --- a/rebuild/include/engine/CVertexShader.h
 +++ b/rebuild/include/engine/CVertexShader.h
-@@ -11,23 +11,61 @@ struct IDirect3DVertexDeclaration9;
+@@ -11,20 +11,54 @@ struct IDirect3DVertexDeclaration9;
  struct IDirect3DVertexShader9;
  struct _D3DVERTEXELEMENT9;
  class CVertexShader;
@@ -340,19 +340,12 @@ index 31130ee..c2671e9 100644
 +#endif
  class CVertexShader : public CShaderBase {
  public:
-+#ifdef FABLE_RETAIL_CVERTEXSHADER_CTOR_INLINE
-+    CVertexShader() : Data(0) { }                                       // Opt-in: expanded where retail expands it
-+#else
      CVertexShader();                                                     // 0x00A62FB0 ??0CVertexShader@@QAE@XZ
-+#endif
- #ifdef FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
-     // Retail opt-in (wfE6, row 0x00B73760 CEngineWaterRenderer ctor): FableWin.pdb ??0CVertexShader@@QAE@ABV0@@Z (debug 0x02C93850), inline
-     // in retail: the push_back expansions construct in place `mov [ecx],0129B3D0h ; mov eax,[eax+4] ; mov [ecx+4],eax ; test ; inc [eax+10h]`
-@@ -49,16 +87,33 @@ public:
+@@ -49,16 +83,33 @@ public:
      }
      // The destructor releases through CVertexShaderData::Release: by-value temporaries expand it as
      // `mov esi,[eax+10h] ; dec esi ; mov [eax+10h],esi` (0x00BC14E0); out of line at 0x009BE1E0.
-+#ifdef FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#ifdef FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +    // Opt-in: the same release through a local copy of Data. Always expanded, so the unit's deleting destructor equals its home 0x009C1AE0.
 +    FABLE_FORCEINLINE virtual ~CVertexShader()
 +    {

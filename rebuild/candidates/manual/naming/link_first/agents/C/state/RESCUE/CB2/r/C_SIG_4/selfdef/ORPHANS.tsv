@@ -280,8 +280,10 @@ symbol	row	use	verdict
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00961a50	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00962990	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00962a10	references	ORPHAN
+??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096af60	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096bf10	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096bf90	references	ORPHAN
+??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096c010	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096c0a0	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096c0c0	references	ORPHAN
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0096db60	references	ORPHAN
@@ -1156,6 +1158,8 @@ symbol	row	use	verdict
 ?Initialise@CCombatActionBase@@UAEXXZ	0095cb80	references	ORPHAN
 ?Initialise@CCombatActionBase@@UAEXXZ	0095cc80	references	ORPHAN
 ?Initialise@CCombatActionBase@@UAEXXZ	0095cd00	references	ORPHAN
+?Initialise@CCombatActionBase@@UAEXXZ	0096af60	references	ORPHAN
+?Initialise@CCombatActionBase@@UAEXXZ	0096c010	references	ORPHAN
 ?Initialise@CCombatActionBase@@UAEXXZ	0096c0e0	references	ORPHAN
 ?Initialise@CCombatActionBase@@UAEXXZ	0096c180	references	ORPHAN
 ?Initialise@CCombatActionBase@@UAEXXZ	0096dbc0	references	ORPHAN

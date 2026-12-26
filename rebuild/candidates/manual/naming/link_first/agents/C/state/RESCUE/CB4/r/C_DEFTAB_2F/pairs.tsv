@@ -1,7 +1,0 @@
-004317b0	?Dtor@CUIMiscThingsDef@@QAEXXZ	??1CUIMiscThingsDef@NUISystem@@UAE@XZ	004317d0
-0045470e	?g_CLandscapeBackgroundPatch_vftable@@3PAXA	??_7CDefPointeeBase@@6B@	01230ba0
-00459407	?Dtor@CCreatureAbilityDef@@QAEXXZ	??1CParentDefClassBase@@UAE@XZ	00430300
-004e284b	??0CBase_0044c0c0@@QAE@XZ	??0CSubDefClassBase@@QAE@XZ	0044c0c0
-004e4552	?CMember_dtor@@YIXPAUCMember@@@Z	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	004302cd
-004e5eec	?CMember_dtor@@YIXPAUCMember@@@Z	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	004302cd
-004e5eec	?g_vtbl@@3HB	??_7CDefPointeeBase@@6B@	01230ba0

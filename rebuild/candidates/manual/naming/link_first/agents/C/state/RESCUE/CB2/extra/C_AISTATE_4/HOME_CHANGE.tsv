@@ -25,3 +25,7 @@ address	from	to	rule
 00903095	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class has an Alloc factory, so it is implicit by rule R1 (home_change.py MAY list)
 00903177	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class has an Alloc factory, so it is implicit by rule R1 (home_change.py MAY list)
 00903216	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class has an Alloc factory, so it is implicit by rule R1 (home_change.py MAY list)
+00902fe8	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class has no Alloc factory, so the body is written in the class (home_change.py MAY list)
+0090190f	NODUPLICATES	ANY	destructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records), implicit in the class (home_change.py MAY list)
+00903265	NODUPLICATES	ANY	destructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records), implicit in the class (home_change.py MAY list)
+00903456	NODUPLICATES	ANY	destructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records), implicit in the class (home_change.py MAY list)

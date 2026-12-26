@@ -36,3 +36,9 @@ OPEN='''- The interface of the write stream (0x012B1AA0) keeps its name with an 
 - 0x00C09830, the deleting destructor of the mixer (nothing in Fable.exe refers to it), still calls 0x00C0A9A0 by a stand-in name, as at HEAD.'''
 SUBJECT='the mixer, the sound player and the stream instance of the audio library write whole class tables'
 BODY='The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.'
+ITEMS=ITEMS+['''## Two ordinary destructors that become pick-any
+
+HOME_CHANGE.tsv has a line for each; both stand on the MAY list of home_change.py.
+
+- **0x00C09AD0, `~PKCBinaryDataWriterStream`**, is an inline function of the shared header. It stands behind the members of the class template `PKCAutoDelete` (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, and 0x00C09110 has it expanded at 0x00C09173.
+- **0x00C162A0, `~SThemeRequest`**, is compiler-generated: the class has no destructor of its own, and VC7.1 makes one that adjusts to the file name at +0x04 and jumps to its destructor 0x00C167C0 (8 bytes). It is expanded in `CSoundPlayer::Play` 0x00C161A0 at 0x00C1624B and in `~CInstanceManager` 0x00C2D3B0 at 0x00C2D3E7. Only the unwind rows 0x01211CA9, 0x01213AD9 and 0x01213B0A call 0x00C162A0 itself. The two functions stand about 94 KB apart and belong to two classes; that they come from two source files is inferred from this, not proven. At HEAD the row had the made-up name `_Cons_val_fwd@AllocOuter`.''']

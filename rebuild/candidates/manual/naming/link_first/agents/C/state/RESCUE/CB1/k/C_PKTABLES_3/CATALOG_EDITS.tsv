@@ -107,7 +107,6 @@ address	field	old	new
 00c37a90	Module	NUnprovenLibraryResponse::CDefaultPositionResponse	CSoundEmitter
 00c37ab0	Module	_gapscan	CSoundEmitter
 00c37ac0	Module	_gapscan	CSoundEmitter
-00c37b90	Module	CEntryHost_00c37b90	CSoundEmitter
 00c37bd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
 00c37bd0	Module	CVtable_012b528c	CCreateEntryVisitor
 00c37c40	Module	CSoundEmitter_00c37c40	CSoundEmitter
@@ -138,6 +137,10 @@ address	field	old	new
 00c3b040	Module	CVtable_012b5578	CDriverIndexList
 00c3b090	CompilerFlags	-	/O2 /Oy /W3 /EHsc
 00c3b090	Module	CVtable_012b5578	CDriverIndexList
+00c452c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c452c0	Module	_global	PKCTRUnkeyedList<CSoundResource>
+00c45640	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c45640	Module	CVtable_012b7c58	PKCTRUnkeyedList<CSoundResource>
 00c45700	Module	CVtable_012b7ce8	CAmbientSoundList
 00c45750	Module	CVtable_012b7ce8	CAmbientSoundList
 00c457c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc

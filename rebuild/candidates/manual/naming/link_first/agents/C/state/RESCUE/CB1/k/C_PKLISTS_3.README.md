@@ -1,6 +1,6 @@
 # C_PKLISTS_3: the emitter, the source and the region map of the audio library write whole class tables
 
-Account C link-first kit, 85 rows. 55 are edited. The other 30 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 85 rows. 55 are edited. 30 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -14,7 +14,7 @@ Each table was read from Fable.exe, slot by slot; it ends before the first word 
 
 | Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
 |---|---|---|---|---|---|
-| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C44F80 0x00C45210 0x00C452C0 0x00C456B0 0x00C46860 0x00C469C0 0x00C46AE0 0x00C46D30 0x00C473F0 0x00C47820 0x00C47D60 |
+| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C44F80 0x00C45210 0x00C456B0 0x00C46860 0x00C469C0 0x00C46AE0 0x00C46D30 0x00C473F0 0x00C47820 0x00C47D60 |
 | `PKCTRAllocator` | 0x012B2F60 | 10 | not on the list | 10 | 0x00C467D0 |
 | `CAmbientEventList` | 0x012B7CA0 | 18 | 1 | 18 | 0x00C44F80 0x00C45660 0x00C456B0 |
 | `CAmbientSoundList` | 0x012B7CE8 | 17 | 1 | 17 | 0x00C44EB0 0x00C44F80 |
@@ -48,12 +48,15 @@ None.
 
 ## Functions that hold no table
 
-Eleven rows hold none of the tables. They are here because a row that does calls them by a wrong name, or because such a callee does:
+Thirteen rows hold none of the tables. They are here because a row that does calls them by a wrong name, or because such a callee does:
 
 - 0x00C36CF0 (`CGridCursor::CountCells`) and 0x00C1E750 (`CDriverGroup::GetOtherDriverCount`) are called by the emitter's constructor 0x00C44EB0. 0x00C1E750 was `C_00c1e750::M`. It stands between the constructor 0x00C1E6D0 and `AddDriver` 0x00C1E780 of `CDriverGroup`, and reads the count of the list at +0x14, whose entries 0x00C44C50 turns into the emitter's events.
 - 0x00C465F0 is called by slot 0 of the collector.
 - 0x00C47170 and 0x00C471C0 (`ClearTriggers`, `ClearChannels`) are called by the destructor of `CAmbientSource`.
 - 0x00C62340, 0x00C62500, 0x00C474B0 (`CAmbientTrigger`) and 0x00C62140, 0x00C62180, 0x00C474D0 (`CAmbientChannel`) are called by these two, or by each other. As members of the shared `CAmbientSource` the two functions call them by the names of the shared classes, which the functions did not have at HEAD.
+- 0x00C37B90 (`CSoundEmitter::DestroyEntry`) deletes the entry through the destructor 0x00C473F0 of `CAmbientSource`, and 0x00C2BAD0, slot 0 of the visitor table 0x012B44C0, jumps to 0x00C37B90. They were prepared for C_PKTABLES_3 and wait for this kit, because 0x00C473F0 gets its name here.
+
+The cell that slot 0 of `CRegionCollector` receives is two integers. 0x00C466F0 turns it into two floats with 0x00C620B0, which has landed as `C2DVectorI::ToC2DVectorF`; so the cell is `C2DVectorI` here too. At HEAD this row had a class of its own for it, `CGridCoordinate`. The two functions that scale and add the vectors, 0x00C46F20 and 0x00C46E70, are still called by the stand-in names of HEAD.
 
 ## Names
 
@@ -63,8 +66,8 @@ Renamed functions of the kit:
 
 - 0x00C1E750 `CDriverGroup::GetOtherDriverCount` (at HEAD `?M@C_00c1e750@@QAEKXZ`)
 - 0x00C36CF0 `CGridCursor::CountCells` (at HEAD `?CheckThingAlive@CScriptContext_00c36cf0@@QAEJPAX@Z`)
+- 0x00C37B90 `CSoundEmitter::DestroyEntry` (at HEAD `?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z`)
 - 0x00C45210 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::~PKCTRMultiKeyedList` (at HEAD `??1T@@QAE@XZ`)
-- 0x00C452C0 `PKCTRUnkeyedList<CSoundResource>::~PKCTRUnkeyedList` (at HEAD `??1T@@QAE@XZ`)
 - 0x00C452F0 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::TransferAllFrom` (at HEAD `?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z`)
 - 0x00C45360 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::FindByKey` (at HEAD `?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z`)
 - 0x00C45380 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsEqual` (at HEAD `?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z`)
@@ -72,7 +75,6 @@ Renamed functions of the kit:
 - 0x00C453C0 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsKeyEqual` (at HEAD `?PKCTRList_IsKeyEqual_00c453c0@@YG_NPAUA@@PAUB@@@Z`)
 - 0x00C453E0 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsKeyLess` (at HEAD `?PKCTRList_IsKeyLess_00c453e0@@YGHPAUA@@PAUB@@@Z`)
 - 0x00C45400 `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z`)
-- 0x00C45640 `PKCTRUnkeyedList<CSoundResource>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
 - 0x00C45660 `CAmbientEventList::CAmbientEventList` (at HEAD `??0CVtable_012b7ca0@@QAE@PAX@Z`)
 - 0x00C456B0 `CAmbientEventList::~CAmbientEventList` (at HEAD `??1CVtable_012b7ca0@@QAE@XZ`)
 - 0x00C457A0 `CAmbientEventList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
@@ -116,32 +118,31 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: libpk/CAmbientEventItem.h, libpk/CAmbientEventList.h, libpk/CRegionNodeList.h and libpk/CRegionMap.h. Changed, each by an opt-in that is off by default: libpk/CAmbientEvent.h (FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME), CAmbientTrigger.h (FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME), CAmbientSource.h (FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME), SRegionLookupKey.h (FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR), CGridCursorOwners.h (FABLE_RETAIL_CREGIONMAP_NODES), CGridCursor.h (the declaration of `CountCells`) and CDriverGroup.h (FABLE_RETAIL_CDRIVERGROUP_COUNTS).
+New: libpk/CAmbientEventItem.h, libpk/CAmbientEventList.h, libpk/CRegionNodeList.h and libpk/CRegionMap.h. Changed, each by an opt-in that is off by default: libpk/CAmbientEvent.h (FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME), CAmbientTrigger.h (FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME), SRegionLookupKey.h (FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR), CGridCursorOwners.h (FABLE_RETAIL_CREGIONMAP_NODES), CGridCursor.h (the declaration of `CountCells`) and CDriverGroup.h (FABLE_RETAIL_CDRIVERGROUP_COUNTS). 0x00C47340 and 0x00C473F0 use the switch FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME of libpk/CAmbientSource.h, which C_PKTABLES_3 brought in.
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-11 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C45210, 0x00C452C0, 0x00C45400, 0x00C45640, 0x00C457A0, 0x00C46AE0, 0x00C46CC0, 0x00C46D80, 0x00C47820, 0x00C47AB0, 0x00C47E50.
+9 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C45210, 0x00C45400, 0x00C457A0, 0x00C46AE0, 0x00C46CC0, 0x00C46D80, 0x00C47820, 0x00C47AB0, 0x00C47E50.
 
 All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
-- Four destructors of the base templates (0x00C45210, 0x00C452C0, 0x00C46AE0, 0x00C47820) are called by the unwind code of their file.
+- Three destructors of the base templates (0x00C45210, 0x00C46AE0, 0x00C47820) are called by the unwind code of their file.
 - 0x00C457A0, 0x00C46D80 and 0x00C47E50 stand in slot 4 of the table that the file stores.
-- 0x00C45400, 0x00C45640, 0x00C46CC0 and 0x00C47AB0 are deleting destructors of the base templates. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the four by itself, and each is equal to Fable.exe.
+- 0x00C45400, 0x00C46CC0 and 0x00C47AB0 are deleting destructors of the base templates. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the three by itself, and each is equal to Fable.exe.
 
 The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
-OPEN_CALLERS.tsv names two landed callers outside the kit. Both bind a name that no home had at HEAD. 0x00C37E80 is an unreferenced deleting destructor of `CAmbientSource` on the stand-in class `T`. 0x00C621B0 (`CAmbientChannel::Update`) calls `ReleaseHandle` 0x00C62180 through a local class. Both are rows for a names kit.
+OPEN_CALLERS.tsv names four landed callers outside the kit. All bind a name that no home had at HEAD. 0x00C37990 and 0x00C37DA0 are rows of C_PKTABLES_3, which landed before the functions they call got their names: `CAmbientSource`'s constructor 0x00C47340 and `CSoundEmitter::DestroyEntry` 0x00C37B90. 0x00C37E80 is an unreferenced deleting destructor of `CAmbientSource` on the stand-in class `T`. 0x00C621B0 (`CAmbientChannel::Update`) calls `ReleaseHandle` 0x00C62180 through a local class. All four are rows for a names kit.
 
 ## Thin rows
 
 These rows include the file that emits their function, and have no code of their own:
 
 - 0x00C45210, 0x00C45400, 0x00C456B0, 0x00C457A0 of 0x00C45660
-- 0x00C452C0, 0x00C45640 of 0x00C45700
 - 0x00C46AE0, 0x00C46CC0, 0x00C46D30, 0x00C46D80 of 0x00C46CE0
 - 0x00C474B0 of 0x00C47170
 - 0x00C474D0 of 0x00C471C0
@@ -151,7 +152,7 @@ These rows include the file that emits their function, and have no code of their
 
 LEAFEQ_SITE.tsv has 14 lines for 14 unwind rows of 3 functions. At HEAD each of these functions calls several different destructors in its unwind code by one made-up name. Fable.exe calls a different one at each place. A rename has one new name per old name, so the file names each place, and the gate (leafeq_site.py) reads the target of each one in Fable.exe. The unwind rows of one function all hold its whole unwind block, therefore the same places come once per row: the 14 lines are 6 places. The lines were written by a script from the jump targets in Fable.exe. The tables below show the unwind code of each function in the order of Fable.exe, with every jump of its unwind rows; the target can be read at the address of the jump. "No" in the last column: the rename itself gives the name there, or the function called has another old name.
 
-**0x00C44F80, CAmbientEmitter::~CAmbientEmitter.** Name at HEAD: `??1CRoot_00c44f80@@QAE@XZ`, `??1CRoot_00c44f80@@QAE@XZ`.
+**0x00C44F80, CAmbientEmitter::~CAmbientEmitter.** Name at HEAD: `??1CRoot_00c44f80@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -163,7 +164,7 @@ LEAFEQ_SITE.tsv has 14 lines for 14 unwind rows of 3 functions. At HEAD each of 
 | 6 | 0x012153E4 | 0x00C45210 | `PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::~PKCTRMultiKeyedList` | yes |
 | | the unwind rows, each with its number of lines | 0x012153AA: 1, 0x012153B5: 1, 0x012153C0: 1, 0x012153CB: 1, 0x012153D9: 1, 0x012153E1: 1 | | |
 
-**0x00C47340, CAmbientSource::CAmbientSource.** Name at HEAD: `??1CRoot_00c47340@@QAE@XZ`, `??1CRoot_00c47340@@QAE@XZ`.
+**0x00C47340, CAmbientSource::CAmbientSource.** Name at HEAD: `??1CRoot_00c47340@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -173,7 +174,7 @@ LEAFEQ_SITE.tsv has 14 lines for 14 unwind rows of 3 functions. At HEAD each of 
 | 4 | 0x01215691 | 0x00C47E00 | `CAmbientChannelList::~CAmbientChannelList` | no |
 | | the unwind rows, each with its number of lines | 0x01215670: 1, 0x01215678: 1, 0x01215683: 1, 0x0121568B: 1 | | |
 
-**0x00C473F0, CAmbientSource::~CAmbientSource.** Name at HEAD: `??1CRoot_00c473f0@@QAE@XZ`, `??1CRoot_00c473f0@@QAE@XZ`.
+**0x00C473F0, CAmbientSource::~CAmbientSource.** Name at HEAD: `??1CRoot_00c473f0@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -210,4 +211,4 @@ LEAFEQ_SITE.tsv has 14 lines for 14 unwind rows of 3 functions. At HEAD each of 
 ## Landing
 
 - Queue subject: land: the emitter, the source and the region map of the audio library write whole class tables, 85 rows
-- Body: 85 rows, 55 of them edited. The lists of waiting events, triggers and region nodes, and the three classes that own them, stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 11 rows get the /EHsc flag of the file they stand in.
+- Body: 85 rows, 55 of them edited. The lists of waiting events, triggers and region nodes, and the three classes that own them, stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 9 rows get the /EHsc flag of the file they stand in.

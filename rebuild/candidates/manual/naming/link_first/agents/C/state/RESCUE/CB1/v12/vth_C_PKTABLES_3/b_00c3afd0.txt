@@ -1,0 +1,5 @@
+  NEW_OK ??_7?$PKCTRList@USDriverIndexNode@@@@6B@ 012b54e8
+  NEW_OK ??_7CDriverIndexList@@6B@ 012b5578
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b5530 slots 18 BAD notes 0 | BINDING_BY_KIT 012b5530: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b5530 from the landed bindings; stored by the instruction at 00c3ae99 | BAD the address 012b5530 i
+VTBETTER 00c3afd0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1

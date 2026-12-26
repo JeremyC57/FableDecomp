@@ -79,6 +79,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c73ef0	C_PKTABLES_7	self	self	hand_port	??0CTestToneAudioStream@@QAE@M@Z	00c73ef0	
 00c73f10	C_PKTABLES_7	self	self	hand_port	?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z	00c73f10	
 00c73f80	C_PKTABLES_7	self	self	hand_port	??_GCTestToneAudioStream@@UAEPAXI@Z	00c73f80	
+00c162a0	C_PKTABLES_7	self	self	hand_port	??1SThemeRequest@@QAE@XZ	00c162a0	
 00c08d20	C_PKTABLES_7	binder	binder	hand_port	??0PKCBinaryDataWriterStream@@QAE@PAX@Z	00c09110	
 00c09ad0	C_PKTABLES_7	binder	binder	hand_port	??1PKCBinaryDataWriterStream@@UAE@XZ	00c09ae0	
 00c0b130	C_PKTABLES_7	binder	binder	hand_port	?GetPitch@CAudioParamBlock@@QBEMMG@Z	00c15c00	
@@ -90,7 +91,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c15c00	C_PKTABLES_7	binder	binder	hand_port	?UpdatePitch@CSoundPlayer@@QAEXXZ	00c0ab60	
 00c16130	C_PKTABLES_7	binder	binder	hand_port	??1CSoundPlayer@@UAE@XZ	00c162c0	
 00c167b0	C_PKTABLES_7	binder	binder	hand_port	??0?$PKCAutoDeleteArray@G@@QAE@XZ	00c2d1a0	
-00c167c0	C_PKTABLES_7	binder	binder	hand_port	??1PKCWideString@@QAE@XZ	00c161a0,00c2d3b0	
+00c167c0	C_PKTABLES_7	binder	binder	hand_port	??1PKCWideString@@QAE@XZ	00c161a0,00c162a0,00c2d3b0	
 00c16970	C_PKTABLES_7	binder	binder	hand_port	??4PKCWideString@@QAEAAV0@PBG@Z	00c161a0	
 00c2d1a0	C_PKTABLES_7	binder	binder	hand_port	??0SThemeRequest@@QAE@XZ	00c161a0,00c2d2f0	
 00c2d1e0	C_PKTABLES_7	binder	binder	hand_port	?SetScale@CInstanceManager@@QAEXM@Z	00c15b90	

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupKidReactToBlockage_Alloc_00902450.cpp b/rebuild/src/compiled/00/90/CAIStateGroupKidReactToBlockage_Alloc_00902450.cpp
+index 3a862c0..6d9c3bf 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupKidReactToBlockage_Alloc_00902450.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupKidReactToBlockage_Alloc_00902450.cpp
+@@ -7,6 +7,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUP_KIDREACTTOBLOCKAGE_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_KIDREACTTOBLOCKAGE_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_KidReactToBlockage.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_KidReactToBlockage::Alloc()

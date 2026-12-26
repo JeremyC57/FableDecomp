@@ -3,8 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00857E40, 240 bytes (`ret 4`). Own vtable 0x01259E44.
 // Callees: CCreatureActionBase::CCreatureActionBase(long, long) @ 0x00693DC0, CBaseIntelligentPointer ctor
 //          @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10, malloc @ 0x00BFEA0E
-//          (the STLport list header node), ResetStrikeState @ 0x008561C0 (manifest "CV_ChickenKickingScript::Init"
-//          is propagated; it is a CCombatActionBase member; its name is descriptive).
+//          (the STLport list header node), ClearCombatActionVariables @ 0x008561C0 (manifest "CV_ChickenKickingScript::Init"
+//          is propagated).
 // Vtables: CIntelligentPointer<CThing> 0x01238C6C, CIntelligentPointer<const CThing> 0x01237F1C.
 // Layout (retail; Ego_r.pdb names, STLport list = 4 bytes and vector = 12): PTarget +0xa8, PCameraPoint +0xb0,
 //          PMeleeAbilityDef +0xb8, StrikeEvents +0xbc, SentMissedEvent +0xdf, HasResetMeleeCombatAbilityEffects +0xe0,
@@ -12,11 +12,11 @@
 // Shape: members built in declaration order (default intelligent pointers, the def pointer and the list's null node word,
 //          the vector's end-of-storage word),
 //          then the self-linked header node); the body assigns PTarget from a NULL temporary (built, read through
-//          GetPItem, destroyed) and calls ResetStrikeState.
+//          GetPItem, destroyed) and calls ClearCombatActionVariables.
 // Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table 0x01259E44 has retail's 81 slots.
 #define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_RESETSTRIKESTATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 #define FABLE_RETAIL_CCHARSTRING
@@ -64,5 +64,5 @@ CCombatActionBase::CCombatActionBase(long priority)
     , LastWeaponUsedInStrike(0)
 {
     PTarget = CIntelligentPointer<CThing>(0);
-    ResetStrikeState();
+    ClearCombatActionVariables();
 }

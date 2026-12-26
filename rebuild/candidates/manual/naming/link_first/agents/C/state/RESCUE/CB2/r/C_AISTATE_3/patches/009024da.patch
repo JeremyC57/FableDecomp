@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWorkHammerAnvil_Alloc_009024da.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWorkHammerAnvil_Alloc_009024da.cpp
+index cc9efd5..d92cdb1 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWorkHammerAnvil_Alloc_009024da.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWorkHammerAnvil_Alloc_009024da.cpp
+@@ -9,6 +9,8 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_CLASS
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_IMPLICIT_CTOR   // R1
++#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_OVERRIDES
+ #include "engine/CAIStateGroup_WorkHammerAnvil.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_WorkHammerAnvil::Alloc()

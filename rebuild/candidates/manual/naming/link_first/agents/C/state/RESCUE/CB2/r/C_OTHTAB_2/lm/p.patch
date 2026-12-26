@@ -250,6 +250,43 @@ index a68dceb..c12a119 100644
 -}
 \ No newline at end of file
 +#include "../src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp"
+diff --git a/rebuild/src/compiled/00/70/CAnimateThing_GetProgressFromAlpha_0070be40.cpp b/rebuild/src/compiled/00/70/CAnimateThing_GetProgressFromAlpha_0070be40.cpp
+index 2fbb36e..91ed6e8 100644
+--- a/rebuild/src/compiled/00/70/CAnimateThing_GetProgressFromAlpha_0070be40.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_GetProgressFromAlpha_0070be40.cpp
+@@ -1,27 +1,6 @@
+ // CAnimateThing::GetProgressFromAlpha(float alpha, float totalAlpha) const -- the fraction alpha / totalAlpha while the total lies in [epsilon, 1 + epsilon], else 1
+ // Leaf: ?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070BE40, length 58 bytes (+ int3 padding). __fastcall (`this` unused), `ret 8`,
+-//         result on the FPU stack. Ego_r.pdb: `?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z` (private const).
+-// Callees: none. Globals: the 1e-4f epsilon @ 0x0129BA3C (a non-const global: `epsilon + 1.0f` is computed at run time, the
+-//          landed sources name it DELTA_NOTIONAL_ZERO), 1.0f @ 0x0122DED8.
+-// Identity: the manifest label "SafeDivideFloat" is descriptive. Single caller CAnimateThing::CalcInterpolatedMeshAnim
+-//   (0x0070D940, call site 0x0070DB07, `this` passed in ecx and never read), the Ego_r neighbour of GetProgressFromAlpha
+-//   (CalcMeshAnims / GetProgressFromAlpha / CalcInterpolatedMeshAnim, 0x00575170..0x00576AD0).
+-// Shape: both range tests are `>=` compares (`test ah,1 ; jne` to the shared `return 1.0f` tail), the upper bound written
+-//   `epsilon + 1.0f >= totalAlpha` (the epsilon loaded first, then `fadd 1.0`, then `fcomp` with the argument).
+-extern const float DELTA_NOTIONAL_ZERO;     // 0x0129BA3C (1e-4f)
+-
+-class CAnimateThing {
+-public:
+-    private:
+-    float GetProgressFromAlpha(float alpha, float totalAlpha) const;
+-    public:
+-};
+-
+-float CAnimateThing::GetProgressFromAlpha(float alpha, float totalAlpha) const
+-{
+-    if (totalAlpha >= DELTA_NOTIONAL_ZERO && DELTA_NOTIONAL_ZERO + 1.0f >= totalAlpha)
+-        return alpha / totalAlpha;
+-    return 1.0f;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0070BE40, 58 bytes, thiscall (`this` unused), `ret 8`, result on the FPU stack. Name: Ego_r.pdb and FableWin.pdb (private const), both in animate_thing.obj.
++// Unit (account C, 2026-12-26): Option S thin row of 0x0070D940 CAnimateThing::CalcInterpolatedMeshAnim, its only caller (call site 0x0070DB07), which stands in the same source file in both PDBs
++//   and has a second use of it expanded. That file defines the function; this row has no code of its own.
++#include "../src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp"
 diff --git a/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp b/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp
 index 85a1226..ff22d4c 100644
 --- a/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp
@@ -629,39 +666,39 @@ index aeeb2e3..624b8d1 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp b/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
-index 97e4518..afb60bc 100644
+index 97e4518..75010ad 100644
 --- a/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
 +++ b/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
-@@ -40,7 +40,7 @@
- //   0x00710B00 / _M_insert_overflow 0x00711080, STLport __stable_sort_aux 0x00711B80 (__fastcall, empty comparator),
- //   CAnimateThing::GetMeshBank (inline, out of line 0x0070C0D0), CMeshDataBank::PeekAnimation 0x00A242C0 (x4), C3DAnimationInfo::IsLoaded 0x00A23F50 / TouchAnimation 0x00A26A50 (x2 each),
- //   CAnimSet::GetInterpolatedTime 0x0070C800 (x2), malloc / free / atexit.
--// Globals: CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
-+// Globals: g_primitiveDrawDistanceScale 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
- //   CMainGameComponent::PMainGameComponent 0x013B86A0, DELTA_NOTIONAL_ZERO 0x0129BA3C, 1.0f / 24.0f literals.
- // Headers: engine/CAnimateThing.h (CALCCACHEDANIMS, PROGRESSFROMALPHA), CAnimSet.h (MESHANIM), C3DAnimationTransitionState.h
- //   (SETTERS), C3DAnimationStateAlpha.h (INDEX_CTOR), C3DAnimationBlendState.h (ADDCOMBINATIONBLEND), CAnimateThing_GetMeshBank.h
-@@ -95,7 +95,6 @@
+@@ -95,9 +95,9 @@
  #define FABLE_RETAIL_C3DANIMATIONINFO
  #define FABLE_RETAIL_C3DANIMATIONINFO_ISLOADED
  #define FABLE_RETAIL_CANIMSET_MESHANIM
 -#define FABLE_RETAIL_CANIMSET_GETMESHANIM_INLINE_BODY
  #define FABLE_RETAIL_CANIMATETHING_CALCCACHEDANIMS
  #define FABLE_RETAIL_CANIMATETHING_PROGRESSFROMALPHA
++#define FABLE_RETAIL_CANIMATETHING_PROGRESSFROMALPHA_DECL
  #define FABLE_RETAIL_CANIMATETHING_GETMESHBANK
-@@ -133,19 +132,28 @@
- #include "engine/CAnimSetItPriorityLessThan.h"
- #include "engine/CAnimateThing_GetMeshBank.h"
- 
--#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
--#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
-+extern float g_primitiveDrawDistanceScale;                          // 0x013B8774
- extern bool g_AnimationLOD;                                         // 0x01380BDA (name descriptive)
- namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x013756F7 (name from ONE source: Ego_d.pdb publics
-                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+@@ -106,6 +106,7 @@
+ #define FABLE_RETAIL_CWORLD_MESH_BANK
+ #define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
+ #define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE   // CalcCachedAnims and the size-mode copy of PeekTC have HasTC expanded
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+@@ -141,6 +142,23 @@ namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x01375
                                                                      //   bound NGlobalConsole::DrawProximityFadeOutMeshes / CombatParticleEffects -- an open doubt, see NOTES)
  typedef std::list<CAnimSet>::const_iterator CAnimSetIt;
  
++// CAnimateThing::GetProgressFromAlpha 0x0070BE40 (row 0x0070BE40, a thin row of this file): both PDBs have it in animate_thing.obj; one of its two uses below is expanded in Fable.exe.
++float CAnimateThing::GetProgressFromAlpha(float alpha, float totalAlpha) const
++{
++    if (totalAlpha >= DELTA_NOTIONAL_ZERO && DELTA_NOTIONAL_ZERO + 1.0f >= totalAlpha) return alpha / totalAlpha;
++    return 1.0f;
++}
++
 +// CAnimSet::GetMeshAnim 0x0070C900 (row 0x0070C900, a thin row of this file): both PDBs have it in animate_thing.obj beside this function, and the caller needs its body.
 +CIVCountedPointer<C3DAnimationStateBase> CAnimSet::GetMeshAnim(float fraction) const
 +{
@@ -675,12 +712,74 @@ index 97e4518..afb60bc 100644
  C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAnimation& anim, const CDelayedAnimation& delayed, float alpha) const
  {
      bool beyond_lod = false;
-     if (ParentThing.HasTC(TCI_PHYSICS)) {
--        float distance = (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f) * 24.0f;
-+        float distance = (g_primitiveDrawDistanceScale + 1.0f) * 24.0f;
-         beyond_lod = g_AnimationLOD && !GFWorld3DDistanceSmallerThan(CMainGameComponent::Get()->GetWorld().GetGameLODCentre(), ParentThing.GetPos(), distance);
-     }
-     C3DAnimationBlendState state;
+@@ -226,6 +244,23 @@ C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAn
+ #include "fable_assert.h"
+ #include "fable_string.h"
+ #include "engine/CTCSkeletalMorph.h"
++// The copy that the compiler writes beside CalcCachedAnims is the size-mode function 0x005BB7C4; the call below is expanded.
++#pragma optimize("s", on)
++template<> FABLE_FORCEINLINE bool CThing::PeekTC<const CTCSkeletalMorph>(const CTCSkeletalMorph** result) const
++{
++    if (HasTC(TCI_SKELETAL_MORPH)) {
++        ETCInterfaceType type = TCI_SKELETAL_MORPH;
++        typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++        const CInterfaceMap* map = &Components;
++        const CInterfaceMap::value_type* it = map->LowerBound(type);
++        if (it == map->end() || TCI_SKELETAL_MORPH < it->first)
++            it = map->end();
++        *result = reinterpret_cast<const CTCSkeletalMorph*>(it->second);
++        return true;
++    }
++    return false;
++}
++#pragma optimize("", on)
+ void CAnimateThing::CalcCachedAnims() const
+ {
+     StartAnimState = CalcInterpolatedMeshAnim(CurrentAnim, DelayedAnimQueue.front(), 0.0f);
+diff --git a/rebuild/src/compiled/00/71/C3DAnimationTransitionState_SetStartState_00710560.cpp b/rebuild/src/compiled/00/71/C3DAnimationTransitionState_SetStartState_00710560.cpp
+index 567d2d0..ddb06d9 100644
+--- a/rebuild/src/compiled/00/71/C3DAnimationTransitionState_SetStartState_00710560.cpp
++++ b/rebuild/src/compiled/00/71/C3DAnimationTransitionState_SetStartState_00710560.cpp
+@@ -1,33 +1,6 @@
+-// C3DAnimationTransitionState::SetStartState(const Pointer& value) -- replace the owned counted pointer.
++// C3DAnimationTransitionState::SetStartState(const CIVCountedPointer<C3DAnimationStateBase>&) -- replaces the counted start state
+ // Leaf: ?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z
+-// Identity: proven; PDB SetStartState(CIVCountedPointer<C3DAnimationStateBase>const&); own +8 is StartState not propagated EndState+12; CalcInterpolatedMeshAnim0x70D940 callers.
+-// Storage audit: original CIVCountedPointer<T>::Object storage is CIVCountedPointeeBase*, preserving original template/API identity. Prior selected snapshot/history unchanged.
+-// Layout: shared transition header reused, including its named flattened StartState_Object; counts accessed through real CIVCountedPointeeBase.
+-// Complete-model audit: original field/base/signature revision; unused common declarations pruned. IVRefCount is unsigned long, Release()const returns long, definition pointers store CDefPointeeBase* and default through ENullDef. All helper uncertainty and omitted unused APIs are documented in COMPLETE_INTRUSIVE_MODEL_AUDIT.md. No original full layout is claimed for forward-only pointees.
+-#include "fable_compiler.h"
+-#define CIVCountedPointeeBase CIVCountedPointeeBase_HeaderEvidence
+-#include "engine/CIVCountedPointeeBase.h"
+-#undef CIVCountedPointeeBase
+-#define C3DAnimationTransitionState C3DAnimationTransitionState_HeaderEvidence
+-#include "engine/C3DAnimationTransitionState.h"
+-#undef C3DAnimationTransitionState
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+-#define __forceinline inline
+-#define NOINLINE __attribute__((noinline))
+-typedef __SIZE_TYPE__ PlacementSize;
+-#else
+-#define NOINLINE __declspec(noinline)
+-typedef unsigned int PlacementSize;
+-#endif
+-inline void* operator new(PlacementSize,void* p){return p;}
+-class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
+-template<class T>class CIVCountedPointer{public:CIVCountedPointeeBase* Object;CIVCountedPointer():Object(0){}CIVCountedPointer(const CIVCountedPointer& other):Object(other.Object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CIVCountedPointer(){if(Object){Object->Release();Object=0;}}CIVCountedPointer& operator=(const CIVCountedPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+-class C3DAnimationStateBase:public CIVCountedPointeeBase{};class C3DAnimationTransitionState:public C3DAnimationStateBase{public:CIVCountedPointer<C3DAnimationStateBase> StartState,EndState;float Progress;C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>&,const CIVCountedPointer<C3DAnimationStateBase>&,float);void SetStartState(const CIVCountedPointer<C3DAnimationStateBase>&);};void C3DAnimationTransitionState::SetStartState(const CIVCountedPointer<C3DAnimationStateBase>& value){StartState=value;}
+-
+-#ifdef _MSC_VER
+-typedef char AuditSize_0[(sizeof(CIVCountedPointeeBase)==8)?1:-1];
+-typedef char AuditSize_1[(sizeof(C3DAnimationStateBase)==8)?1:-1];
+-typedef char AuditSize_2[(sizeof(C3DAnimationTransitionState)==20)?1:-1];
+-#endif
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00710560, 55 bytes. Name: Ego_r.pdb 0x00578CF0 and FableWin.pdb 0x01E95F90, both in animate_thing.obj.
++// Unit (account C, 2026-12-26): thin row of 0x0070D940 CAnimateThing::CalcInterpolatedMeshAnim, its only caller (0x0070DADB, 0x0070DDBA). The function stands in the class
++//   body of engine/C3DAnimationTransitionState.h (the class belongs to lib_3d_animation_state.obj, the function to animate_thing.obj in both PDBs), so the caller's object holds it.
++#include "../src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp"
 diff --git a/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp b/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp
 index 5e78d98..e0502f1 100644
 --- a/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp
@@ -3116,3 +3215,82 @@ index f691011..82f48cc 100644
 +//   The implicit destructor is expanded in it: ~vector 0x00B83DF0 of Simulations (+0x08), then the class table 0x012354D0 of CIVCountedPointeeBase.
 +// Thin row: the function stands in the unit of 0x00B81E00, which writes the class table; no code of its own here.
 +#include "../src/compiled/00/b8/CEnginePrimitiveSimulationInfo_CEnginePrimitiveSimulationInfo_00b81e00.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_E2_01229630.cpp b/rebuild/src/compiled/01/22/global_E2_01229630.cpp
+index 66a2c4a..c504f5d 100644
+--- a/rebuild/src/compiled/01/22/global_E2_01229630.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_01229630.cpp
+@@ -1,69 +1,7 @@
+-// _$E2() -- `dynamic atexit destructor for 'CAnimateThing::CalcInterpolatedMeshAnim::sorted_combination_anims'': the function-local static's inlined STLport ~vector (trivially destroyed elements: just free the storage)
++// _$E2() -- `dynamic atexit destructor for 'CAnimateThing::CalcInterpolatedMeshAnim::sorted_combination_anims'': the function-local static's inlined STLport ~vector
+ // Leaf: _$E2
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01229630, 17 bytes, in `.text$yd`: `mov eax,[0x013BAC20] ; test ; je ; push eax ; call free ; pop ecx ; ret`.
+-// Identity (proven): the static vector at 0x013BAC20 is initialised and registers this thunk (0x0070DEB4) inside CAnimateThing::CalcInterpolatedMeshAnim 0x0070D940, which fills it through vector<list<CAnimSet>::const_iterator>::_M_insert_overflow 0x00711080 (landed, agent953 J004); Ego_r.pdb: `CAnimateThing::CalcInterpolatedMeshAnim'::`23'::`dynamic atexit destructor for 'sorted_combination_anims''; the static sits in a nested block in retail (debug scope 23), declared at the top level here (?1).
+-// Static: `static std::vector<std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > > sorted_combination_anims;` in CAnimateThing::CalcInterpolatedMeshAnim (0x0070D940).
++// Identity (proven): the static vector at 0x013BAC20 is initialised and registers this thunk (0x0070DEB4) inside CAnimateThing::CalcInterpolatedMeshAnim 0x0070D940.
+ // Callees: free 0x00BFEA14 (STLport allocator<T>::deallocate behind the _Vector_base null test).
+-// Shape (family M004, representative 0x01229370): VC7.1 emits a function-local static's atexit destructor as the TU's `_$E2`
+-//   in .text$yd; ~vector's _Destroy loop over elements with trivial destructors vanishes, leaving ~_Vector_base's
+-//   `if (_M_start) free(_M_start)`.
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
+-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    _Tp* _M_start;                                       // +0x00
+-    _Tp* _M_finish;                                      // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() { }
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-    unsigned int size() const { return this->_M_finish - this->_M_start; }
+-};
+-template <class _Tp> struct _Const_traits { };
+-template <class _Tp, class _Traits> struct _List_iterator {
+-    _List_iterator() { }
+-    void* _M_node;
+-};
+-}
+-class CAnimSet;
+-class C3DAnimationBlendState {
+-public:
+-    C3DAnimationBlendState();
+-    C3DAnimationBlendState(const C3DAnimationBlendState& other);
+-    ~C3DAnimationBlendState();
+-    long Count;
+-};
+-class CAnimateThing {
+-public:
+-    class CCompleteAnimation;
+-    class CDelayedAnimation;
+-private:
+-    C3DAnimationBlendState CalcInterpolatedMeshAnim(const CCompleteAnimation& anim, const CDelayedAnimation& delayed, float alpha) const;   // 0x0070D940
+-};
+-// Only the local static's atexit destructor is graded; this body just owns the static (the retail one does more).
+-C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAnimation&, const CDelayedAnimation&, float) const
+-{
+-    static std::vector<std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > > sorted_combination_anims;   // 0x013BAC20
+-    C3DAnimationBlendState result;
+-    result.Count = sorted_combination_anims.size();
+-    return result;
+-}
+\ No newline at end of file
++// Unit (account C, 2026-12-26): thin row of 0x0070D940, whose object writes this thunk for its static. The row had a small copy of that function before, a second strong definition of it.
++#include "../src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp"

@@ -1,2 +1,6 @@
 address	from	to	rule
 00c0f000	NODUPLICATES	ANY	inline destructor of the shared header, expanded in 0x00C0EA70 (its dead table store dropped) and kept for the unwind code 0x01211070; MAY list, A 2026-12-24 14:34 UTC
+00c0a160	NODUPLICATES	ANY	inline destructor of libpk/CSoundSystemOwner.h; Fable.exe has it expanded in 0x00C09380 at 0x00C09467; MAY list, A (851f6d273a)
+00c0a660	NODUPLICATES	ANY	inline constructor of libpk/CSoundSystemOwner.h; Fable.exe has it expanded in 0x00C094A0 at 0x00C094C1; MAY list, A (851f6d273a)
+00c0a250	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList (IsKeyEqual); loads the text 0x012B1D14 (PKCTRList.h) at 0x00C0A271; the only references are slot 2 of 0x012B1C98 and of 0x012B1DE0; MAY list, A 2026-12-26
+00c0a300	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList (IsKeyLess); loads the text 0x012B1D14 (PKCTRList.h) at 0x00C0A321; the only references are slot 3 of 0x012B1C98 and of 0x012B1DE0; MAY list, A 2026-12-26

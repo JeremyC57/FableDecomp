@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSitRoundCampfire_Alloc_0090221d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSitRoundCampfire_Alloc_0090221d.cpp
+index dd3c446..296eed2 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSitRoundCampfire_Alloc_0090221d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSitRoundCampfire_Alloc_0090221d.cpp
+@@ -9,6 +9,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_SitRoundCampfire.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_SitRoundCampfire::Alloc()

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e.cpp b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e.cpp
+index 9d2facd..181a221 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e.cpp
+@@ -9,6 +9,11 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_IMPLICIT_CTOR   // R1
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_IceTrollIcicleAssault.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_IceTrollIcicleAssault::Alloc()

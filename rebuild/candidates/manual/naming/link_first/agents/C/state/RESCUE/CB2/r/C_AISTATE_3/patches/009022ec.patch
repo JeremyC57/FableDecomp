@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupStealthSeekEnemy_Alloc_009022ec.cpp b/rebuild/src/compiled/00/90/CAIStateGroupStealthSeekEnemy_Alloc_009022ec.cpp
+index 3cda300..a6d2db9 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupStealthSeekEnemy_Alloc_009022ec.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupStealthSeekEnemy_Alloc_009022ec.cpp
+@@ -9,6 +9,11 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_IMPLICIT_CTOR   // R1
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_StealthSeekEnemy.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_StealthSeekEnemy::Alloc()

@@ -33,7 +33,7 @@ for K in sys.argv[1:]:
     if os.path.exists(R+'try.out'):   # texts without a Leaf line: the name of the proven function
         E=dict(re.findall(r'(?m)^([0-9a-f]{8}) EQUAL (\S+)',open(R+'try.out',errors='replace').read()))
         for a in N: N[a]=N[a] if '@' in N[a] else E.get(a,'')
-    X=R+'selfdef'; shutil.rmtree(X,ignore_errors=True); os.makedirs(X); Q={a:n for a,n in N.items() if '@' in n and '?A0x' not in n}; bad=[a for a,n in N.items() if '@' not in n]
+    X=R+'selfdef'; shutil.rmtree(X,ignore_errors=True); os.makedirs(X); Q={a:n for a,n in N.items() if '@' in n and '?A0x' not in n}; bad=[a for a,n in N.items() if '@' not in n and not ((n or '').startswith('_$E') or '// Leaf: _$E' in open(R+'e/%s.cpp'%a,errors='replace').read())]   # _$E: a static's atexit destructor, a name of its own file
     open(X+'/sym.txt','w').write('\n'.join(sorted(set(Q.values())))+'\n')
     r=subprocess.run(['nice','-n','15','python3',LTr+'/coordinator/kit/orphan_check.py','--symbols',X+'/sym.txt',X,X,'-','-']+sorted(rows),capture_output=True,text=True,env=dict(os.environ,ORPHAN_JOBS='1'))
     D={}

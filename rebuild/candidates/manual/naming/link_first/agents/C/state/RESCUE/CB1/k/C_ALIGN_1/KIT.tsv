@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004799a0	C_ALIGN_1	self	self	hand_port	??0CEngineLocalDetailLayerDef@@QAE@XZ	004799a0	
+004e0860	C_ALIGN_1	self	self	hand_port	??0CExperienceDef@@QAE@XZ	004e0860	
+004e0900	C_ALIGN_1	self	self	hand_port	??0CHeroSuitDef@@QAE@XZ	004e0900	
+004ea1f0	C_ALIGN_1	self	self	hand_port	??0CAnimatingObjectDef@@QAE@XZ	004ea1f0	
+004e27e0	C_ALIGN_1	self	self	hand_port	??1CExperienceDef@@UAE@XZ	004e27e0	
+004d33b0	C_ALIGN_1	self	self	hand_port	??0CKickableDef@@QAE@XZ	004d33b0	
+004d50a0	C_ALIGN_1	self	self	hand_port	??0CCrateStackDef@@QAE@XZ	004d50a0	

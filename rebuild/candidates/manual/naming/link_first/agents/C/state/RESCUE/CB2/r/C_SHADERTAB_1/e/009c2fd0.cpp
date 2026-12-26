@@ -27,7 +27,7 @@
 // Header debt: engine/CRenderManagerCore.h, CShaderDataBank.h (0x13C STLport-sized vs retail 0x128 here) are
 //   flat records (vptr as data), so these two are modelled locally; the vertex shader is that of engine/CVertexShader.h.
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CCountedPointer.h"

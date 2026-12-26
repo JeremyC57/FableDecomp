@@ -1,5 +1,6 @@
 # sd7.sh KIT : sd6.sh on the objects that copychk.sh picked (r/KIT/cc/new, cc/head): a pick-any copy of a strong home outside the kit = CLASH, the thing step 6b stops on. Runs in go.sh after copychk; result r/KIT/sd7.out.
 S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e.sh; K=$1; R=$L/r/$K; D=$R/sd7; export FABLE_ROOT=$S/wt_cb2_h W=$S/wt_cb2_h; cd $W
+mkdir -p $D; hb=$(git rev-parse HEAD); [ "$(cat $D/BASE 2>/dev/null)" = "$hb" ] || { rm -rf "${L:?}/r/${K:?}/sd7/out"; echo $hb > $D/BASE; }   # 2026-12-26: landed objects of an older base are not taken over (00987f10 after C_PRIMTAB_2)
 mkdir -p $D/kit $D/out/lv $D/out/own_head
 python3 - $K <<'P'
 import sys,re,os,shutil
@@ -16,8 +17,9 @@ s=[];o=['thin\tparent'];f=['staged_path\tsha1\tlines\tscratch_location\tkind\the
 for a in rows:
     t=open(R+'e/%s.cpp'%a,encoding='latin-1').read(); m=re.search(r'^// Leaf:\s*(\S+)',t,re.M)
     n=H.get(a) or (m[1] if m else '')
-    if '@' not in n: n=E.get(a,'')
-    if '@' not in n: miss.append(a); continue
+    if '@' not in n and not n.startswith('_$E'): n=E.get(a,'')
+    if n.startswith('_$E') or E.get(a,'').startswith('_$E'): n=n if n.startswith('_$E') else E[a]   # atexit destructor of a static
+    elif '@' not in n: miss.append(a); continue
     s.append('%s\t%s\tRELOCATION_MATCH\t%s'%(a,n,n)); f.append('%s\t-\t1\t-\treplace\t-'%F[a])
     c=[l for l in t.splitlines() if l.strip() and not l.strip().startswith('//')]; p=re.match(r'\s*#\s*include\s*"\.\./src/compiled/\S*?([0-9a-f]{8})\.cpp"',c[0]) if len(c)==1 else None
     ob=R+'cc/new/%s.obj'%a

@@ -1,0 +1,7 @@
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 13 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c452c0
+  STOP NEW_WRONG ??_7?$PKCTRList@UCSoundResource@@@@6B@: ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail 012b4190 slots 16 BAD notes 0 | BINDING_BY_KIT 012b4190: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4190 from the landed bindings; stored by the instruction at 00c2ad06 | BAD the address 012b4190 is no landed class table: onl
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@: ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail 012b7c58 slots 17 BAD notes 0 | BINDING_BY_KIT 012b7c58: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c58 from the landed bindings; stored by the instruction at 00c45429 | BAD the address 012b7c58 is no landed class tab
+VTBETTER 00c452c0 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 1, stopping 2

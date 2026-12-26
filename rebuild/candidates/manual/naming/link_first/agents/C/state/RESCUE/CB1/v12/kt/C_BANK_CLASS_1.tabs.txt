@@ -1,0 +1,1042 @@
+## 00c088c0 obj_old
+GATE2 OK
+## 00c088c0 obj
+GATE2 OK
+## 00c08940 obj_old
+GATE2 OK
+## 00c08940 obj
+GATE2 OK
+## 00c08a00 obj_old
+GATE2 OK
+## 00c08a00 obj
+GATE2 OK
+## 00c08d40 obj_old
+GATE2 OK
+## 00c08d40 obj
+GATE2 OK
+## 00c09110 obj_old
+00c09110.h.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09110 obj
+00c09110.n.obj ??_7PKSerialiseCWriter@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_EPKSerialiseCWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c091a0 obj_old
+00c091a0.h.obj ??_7CPurgeOwnersVisitor@@6B@ retail 012b1b70 slots 2 OK notes 0
+  BOUND 012b1b70 from the landed bindings; stored by the instruction at 00c091b6, 00c09b02
+  1 OK 00c09b20 ??_ECPurgeOwnersVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b1b78 starts here, stored by the instruction at 00c09b8d
+00c091a0.h.obj ??_7CVtable_012b1aa8@@6B@ retail 012b1aa8 slots 2 OK notes 0
+  BOUND 012b1aa8 from the landed bindings; stored by the instruction at 00c097e2, 00c09ab0, 00c09b10
+  1 OK 00c09b40 ??_ECVtable_012b1aa8@@UAEPAXI@Z ??_G by name
+  END next table 012b1ab0 starts here, stored by the instruction at 00c09485
+GATE2 OK
+## 00c091a0 obj
+00c091a0.n.obj ??_7CPurgeOwnersVisitor@@6B@ retail 012b1b70 slots 2 OK notes 0
+  BOUND 012b1b70 from the landed bindings; stored by the instruction at 00c091b6, 00c09b02
+  1 OK 00c09b20 ??_ECPurgeOwnersVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b1b78 starts here, stored by the instruction at 00c09b8d
+00c091a0.n.obj ??_7CVtable_012b1aa8@@6B@ retail 012b1aa8 slots 2 OK notes 0
+  BOUND 012b1aa8 from the landed bindings; stored by the instruction at 00c097e2, 00c09ab0, 00c09b10
+  1 OK 00c09b40 ??_ECVtable_012b1aa8@@UAEPAXI@Z ??_G by name
+  END next table 012b1ab0 starts here, stored by the instruction at 00c09485
+GATE2 OK
+## 00c09380 obj_old
+00c09380.h.obj ??_7CActionBase_00c09380@@6B@ retail 012b1a64 slots 1 BAD notes 0
+  BOUND 012b1a64 from the landed bindings; stored by the instruction at 00c0948c, 00c09762, 00c09770
+  0 BAD 00bfea08 ??_ECActionBase_00c09380@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c09380.h.obj ??_7CContainer_00c09380@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ?v00@CRoot_00c09380@@UAEXXZ want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+00c09380.h.obj ??_7CRoot_00c09380@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c09380@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c09380.h.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+GATE2 BAD
+## 00c09380 obj
+00c09380.n.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 15 OK notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  14 OK 00c0a6b0 ??_ECSoundSystem@@UAEPAXI@Z ??_G by name
+  END next table 012b1e60 starts here, stored by the instruction at 00c0a992
+00c09380.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c09380.n.obj ??_7CSystem@LHA@@6B@ retail 012b1a64 slots 15 OK notes 0
+  BOUND 012b1a64 from the landed bindings; stored by the instruction at 00c0948c, 00c09762, 00c09770
+  14 OK 00c09780 ??_ECSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa0 starts here, stored by the instruction at 00c09173
+00c09380.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c094a0 obj_old
+00c094a0.h.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+??_7CSoundSystemBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CSteeringContainerBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c094a0.h.obj ??_7CSteeringTree@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ??_ECSteeringTree@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+GATE2 BAD
+## 00c094a0 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c094a0.n.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 15 OK notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  14 OK 00c0a6b0 ??_ECSoundSystem@@UAEPAXI@Z ??_G by name
+  END next table 012b1e60 starts here, stored by the instruction at 00c0a992
+00c094a0.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c094a0.n.obj ??_7CSystem@LHA@@6B@ retail 012b1a64 slots 15 OK notes 0
+  BOUND 012b1a64 from the landed bindings; stored by the instruction at 00c0948c, 00c09762, 00c09770
+  14 OK 00c09780 ??_ECSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa0 starts here, stored by the instruction at 00c09173
+00c094a0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c09860 obj_old
+00c09860.h.obj ??_7CRequest_00c09110@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_ECRequest_00c09110@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c09860 obj
+00c09860.n.obj ??_7PKSerialiseCWriter@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_EPKSerialiseCWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK
+## 00c098d0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+GATE2 BAD
+## 00c098d0 obj
+00c098d0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c098f0 obj_old
+GATE2 OK
+## 00c098f0 obj
+GATE2 OK
+## 00c09920 obj_old
+GATE2 OK
+## 00c09920 obj
+GATE2 OK
+## 00c099f0 obj_old
+GATE2 OK
+## 00c099f0 obj
+GATE2 OK
+## 00c09db0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+GATE2 BAD
+## 00c09db0 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c09db0.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c09db0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c09e40 obj_old
+GATE2 OK
+## 00c09e40 obj
+GATE2 OK
+## 00c09e50 obj_old
+GATE2 OK
+## 00c09e50 obj
+GATE2 OK
+## 00c09e60 obj_old
+GATE2 OK
+## 00c09e60 obj
+GATE2 OK
+## 00c09e80 obj_old
+GATE2 OK
+## 00c09e80 obj
+GATE2 OK
+## 00c09ea0 obj_old
+GATE2 OK
+## 00c09ea0 obj
+GATE2 OK
+## 00c09ec0 obj_old
+GATE2 OK
+## 00c09ec0 obj
+GATE2 OK
+## 00c09ed0 obj_old
+GATE2 OK
+## 00c09ed0 obj
+GATE2 OK
+## 00c09ee0 obj_old
+GATE2 OK
+## 00c09ee0 obj
+GATE2 OK
+## 00c09ef0 obj_old
+GATE2 OK
+## 00c09ef0 obj
+GATE2 OK
+## 00c09f00 obj_old
+GATE2 OK
+## 00c09f00 obj
+GATE2 OK
+## 00c09f10 obj_old
+GATE2 OK
+## 00c09f10 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c09f10.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0a160 obj_old
+00c0a160.h.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c0a160.h.obj ??_7CVtable_012b1c98@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ?v00@CVtable_012b1c98@@UAEXXZ want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+GATE2 BAD
+## 00c0a160 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a160.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c0a160.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0a1b0 obj_old
+GATE2 OK
+## 00c0a1b0 obj
+GATE2 OK
+## 00c0a220 obj_old
+GATE2 OK
+## 00c0a220 obj
+GATE2 OK
+## 00c0a240 obj_old
+GATE2 OK
+## 00c0a240 obj
+GATE2 OK
+## 00c0a250 obj_old
+GATE2 OK
+## 00c0a250 obj
+GATE2 OK
+## 00c0a300 obj_old
+GATE2 OK
+## 00c0a300 obj
+GATE2 OK
+## 00c0a3b0 obj_old
+00c0a3b0.h.obj ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@ retail 012b1d44 slots 2 OK notes 0
+  BOUND 012b1d44 from the landed bindings; stored by the instruction at 00c0a3cc
+  1 OK 00c0a430 ??_E?$PKCTRItemAdapter@VCScriptHost@@@@UAEPAXI@Z ??_G by name
+00c0a3b0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c0a3b0 obj
+00c0a3b0.n.obj ??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@ retail 012b1d44 slots 2 OK notes 0
+  BOUND 012b1d44 from the landed bindings; stored by the instruction at 00c0a3cc
+  1 OK 00c0a430 ??_E?$PKCTRItemAdapter@VCStreamSoundBank@@@@UAEPAXI@Z ??_G by name
+00c0a3b0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c0a400 obj_old
+00c0a400.h.obj ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@ retail 012b1d44 slots 2 OK notes 0
+  BOUND 012b1d44 from the landed bindings; stored by the instruction at 00c0a3cc
+  1 OK 00c0a430 ??_E?$PKCTRItemAdapter@VCScriptHost@@@@UAEPAXI@Z ??_G by name
+00c0a400.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c0a400 obj
+00c0a400.n.obj ??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@ retail 012b1d44 slots 2 OK notes 0
+  BOUND 012b1d44 from the landed bindings; stored by the instruction at 00c0a3cc
+  1 OK 00c0a430 ??_E?$PKCTRItemAdapter@VCStreamSoundBank@@@@UAEPAXI@Z ??_G by name
+00c0a400.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c0a410 obj_old
+GATE2 OK
+## 00c0a410 obj
+GATE2 OK
+## 00c0a430 obj_old
+00c0a430.h.obj ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@ retail 012b1d44 slots 2 OK notes 0
+  BOUND 012b1d44 from the landed bindings; stored by the instruction at 00c0a3cc
+  1 OK 00c0a430 ??_E?$PKCTRItemAdapter@VCScriptHost@@@@UAEPAXI@Z ??_G by name
+00c0a430.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c0a430 obj
+00c0a430.n.obj ??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@ retail 012b1d44 slots 2 OK notes 0
+  BOUND 012b1d44 from the landed bindings; stored by the instruction at 00c0a3cc
+  1 OK 00c0a430 ??_E?$PKCTRItemAdapter@VCStreamSoundBank@@@@UAEPAXI@Z ??_G by name
+00c0a430.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c0a470 obj_old
+GATE2 OK
+## 00c0a470 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a470.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c0a470.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0a530 obj_old
+GATE2 OK
+## 00c0a530 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a530.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c0a530.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0a660 obj_old
+00c0a660.h.obj ??_7CVtable_012b1c98@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ?v00@CVtable_012b1c98@@UAEXXZ want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+??_7CVtable_012b1c98_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c0a660 obj
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0a660.n.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G by name
+00c0a660.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0e580 obj_old
+00c0e580.h.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+GATE2 OK
+## 00c0e580 obj
+00c0e580.n.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2488 starts here, stored by the instruction at 00c0fd39
+00c0e580.n.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 OK notes 0
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0e580.n.obj ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 OK notes 0
+  BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9
+  4 OK 00c0fdd0 ??_E?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2560 starts here, stored by the instruction at 00c0ed9b
+00c0e580.n.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  BOUND 012b2248 from the landed bindings; stored by the instruction at 00c0f076
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2288 starts here, stored by the instruction at 00c0f186
+00c0e580.n.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 OK notes 0
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0e580.n.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0e580.n.obj ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 OK notes 0
+  BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6
+  4 OK 00c0f490 ??_E?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2348 starts here, stored by the instruction at 00c0f4fc
+00c0e580.n.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0e580.n.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+00c0e580.n.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0e580.n.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0e580.n.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0e580.n.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0e580.n.obj ??_7CStreamSoundBank@@6B@ retail 012b25a8 slots 7 OK notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  6 OK 00c0ffa0 ??_ECStreamSoundBank@@UAEPAXI@Z ??_G by name
+00c0e580.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c0e590 obj_old
+00c0e590.h.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+GATE2 OK
+## 00c0e590 obj
+00c0e590.n.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2488 starts here, stored by the instruction at 00c0fd39
+00c0e590.n.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 OK notes 0
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0e590.n.obj ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 OK notes 0
+  BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9
+  4 OK 00c0fdd0 ??_E?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2560 starts here, stored by the instruction at 00c0ed9b
+00c0e590.n.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  BOUND 012b2248 from the landed bindings; stored by the instruction at 00c0f076
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2288 starts here, stored by the instruction at 00c0f186
+00c0e590.n.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 OK notes 0
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0e590.n.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0e590.n.obj ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 OK notes 0
+  BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6
+  4 OK 00c0f490 ??_E?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2348 starts here, stored by the instruction at 00c0f4fc
+00c0e590.n.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0e590.n.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+00c0e590.n.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0e590.n.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0e590.n.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0e590.n.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0e590.n.obj ??_7CStreamSoundBank@@6B@ retail 012b25a8 slots 7 OK notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  6 OK 00c0ffa0 ??_ECStreamSoundBank@@UAEPAXI@Z ??_G by name
+00c0e590.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c0e5c0 obj_old
+GATE2 OK
+## 00c0e5c0 obj
+GATE2 OK
+## 00c0e5e0 obj_old
+GATE2 OK
+## 00c0e5e0 obj
+GATE2 OK
+## 00c0e600 obj_old
+GATE2 OK
+## 00c0e600 obj
+GATE2 OK
+## 00c0e6b0 obj_old
+GATE2 OK
+## 00c0e6b0 obj
+GATE2 OK
+## 00c0e6e0 obj_old
+GATE2 OK
+## 00c0e6e0 obj
+GATE2 OK
+## 00c0e700 obj_old
+GATE2 OK
+## 00c0e700 obj
+GATE2 OK
+## 00c0e770 obj_old
+GATE2 OK
+## 00c0e770 obj
+GATE2 OK
+## 00c0e7e0 obj_old
+GATE2 OK
+## 00c0e7e0 obj
+GATE2 OK
+## 00c0e870 obj_old
+GATE2 OK
+## 00c0e870 obj
+GATE2 OK
+## 00c0e8e0 obj_old
+GATE2 OK
+## 00c0e8e0 obj
+GATE2 OK
+## 00c0e950 obj_old
+GATE2 OK
+## 00c0e950 obj
+GATE2 OK
+## 00c0e970 obj_old
+GATE2 OK
+## 00c0e970 obj
+GATE2 OK
+## 00c0e980 obj_old
+GATE2 OK
+## 00c0e980 obj
+GATE2 OK
+## 00c0e9e0 obj_old
+GATE2 OK
+## 00c0e9e0 obj
+GATE2 OK
+## 00c0ea10 obj_old
+GATE2 OK
+## 00c0ea10 obj
+GATE2 OK
+## 00c0ea70 obj_old
+00c0ea70.h.obj ??_7CTorrentVisitor_00c0ea70@@6B@ retail 012b2240 slots 1 BAD notes 0
+  BOUND 012b2240 from the landed bindings; stored by the instruction at 00c0ea8e, 00c0efc8
+  0 BAD 00c0efe0 ?v00@CTorrentVisitor_00c0ea70@@UAEXXZ want ?Visit@CVtable_012b2240@@UAEXPAPAX@Z
+  RETAIL_LONGER next dword 00c0f4b0 is a manifest function start
+GATE2 BAD
+## 00c0ea70 obj
+00c0ea70.n.obj ??_7CDriverVisitor@@6B@ retail 012b2238 slots 2 OK notes 0
+  BOUND 012b2238 from the landed bindings; stored by the instruction at 00c0e5b2, 00c0efb0, 00c0f000
+  1 OK 00c0f010 ??_ECDriverVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2240 starts here, stored by the instruction at 00c0ea8e
+00c0ea70.n.obj ??_7CFindDriverByIndex@@6B@ retail 012b2240 slots 2 OK notes 0
+  BOUND 012b2240 from the landed bindings; stored by the instruction at 00c0ea8e, 00c0efc8
+  1 OK 00c0f4b0 ??_ECFindDriverByIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b2248 starts here, stored by the instruction at 00c0f076
+GATE2 OK
+## 00c0ead0 obj_old
+GATE2 OK
+## 00c0ead0 obj
+GATE2 OK
+## 00c0eaf0 obj_old
+GATE2 OK
+## 00c0eaf0 obj
+GATE2 OK
+## 00c0eb20 obj_old
+GATE2 OK
+## 00c0eb20 obj
+GATE2 OK
+## 00c0eb40 obj_old
+GATE2 OK
+## 00c0eb40 obj
+GATE2 OK
+## 00c0eb70 obj_old
+GATE2 OK
+## 00c0eb70 obj
+GATE2 OK
+## 00c0ec10 obj_old
+GATE2 OK
+## 00c0ec10 obj
+GATE2 OK
+## 00c0ec60 obj_old
+GATE2 OK
+## 00c0ec60 obj
+GATE2 OK
+## 00c0ec90 obj_old
+GATE2 OK
+## 00c0ec90 obj
+GATE2 OK
+## 00c0ece0 obj_old
+00c0ece0.h.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0ece0.h.obj ??_7CCombatAbilityStrafeDef_00c0ece0@@6B@ retail 012b25a8 slots 1 BAD notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  0 BAD 00c0e970 ?v00@CDefBase_00c0ece0@@UAEXXZ want ?Post@CScriptHost@@UAEXXZ
+  RETAIL_LONGER next dword 00c0e980 is a manifest function start
+00c0ece0.h.obj ??_7CDefBase_00c0ece0@@6B@ retail 012b221c slots 1 BAD notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  0 BAD 00bfea08 ?v00@CDefBase_00c0ece0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c0ece0.h.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0ece0.h.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0ece0.h.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0ece0.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0ece0 obj
+00c0ece0.n.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2488 starts here, stored by the instruction at 00c0fd39
+00c0ece0.n.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 OK notes 0
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0ece0.n.obj ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 OK notes 0
+  BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9
+  4 OK 00c0fdd0 ??_E?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2560 starts here, stored by the instruction at 00c0ed9b
+00c0ece0.n.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  BOUND 012b2248 from the landed bindings; stored by the instruction at 00c0f076
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2288 starts here, stored by the instruction at 00c0f186
+00c0ece0.n.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 OK notes 0
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0ece0.n.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0ece0.n.obj ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 OK notes 0
+  BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6
+  4 OK 00c0f490 ??_E?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2348 starts here, stored by the instruction at 00c0f4fc
+00c0ece0.n.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0ece0.n.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+00c0ece0.n.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0ece0.n.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0ece0.n.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0ece0.n.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0ece0.n.obj ??_7CStreamSoundBank@@6B@ retail 012b25a8 slots 7 OK notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  6 OK 00c0ffa0 ??_ECStreamSoundBank@@UAEPAXI@Z ??_G by name
+00c0ece0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c0edf0 obj_old
+00c0edf0.h.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2488 starts here, stored by the instruction at 00c0fd39
+00c0edf0.h.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 OK notes 0
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0edf0.h.obj ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 OK notes 0
+  BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9
+  4 OK 00c0fdd0 ??_E?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2560 starts here, stored by the instruction at 00c0ed9b
+00c0edf0.h.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  BOUND 012b2248 from the landed bindings; stored by the instruction at 00c0f076
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2288 starts here, stored by the instruction at 00c0f186
+00c0edf0.h.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 OK notes 0
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0edf0.h.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0edf0.h.obj ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 OK notes 0
+  BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6
+  4 OK 00c0f490 ??_E?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2348 starts here, stored by the instruction at 00c0f4fc
+00c0edf0.h.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0edf0.h.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0edf0.h.obj ??_7CCombatAbilityStrafeDef_00c0edf0@@6B@ retail 012b25a8 slots 1 BAD notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  0 BAD 00c0e970 ?v00@CDefBase_00c0edf0@@UAEXXZ want ?Post@CScriptHost@@UAEXXZ
+  RETAIL_LONGER next dword 00c0e980 is a manifest function start
+??_7CDefBase_00c0edf0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0edf0.h.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0edf0.h.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0edf0.h.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0edf0.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c0edf0 obj
+00c0edf0.n.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2488 starts here, stored by the instruction at 00c0fd39
+00c0edf0.n.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 OK notes 0
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0edf0.n.obj ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 OK notes 0
+  BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9
+  4 OK 00c0fdd0 ??_E?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2560 starts here, stored by the instruction at 00c0ed9b
+00c0edf0.n.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  BOUND 012b2248 from the landed bindings; stored by the instruction at 00c0f076
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2288 starts here, stored by the instruction at 00c0f186
+00c0edf0.n.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 OK notes 0
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0edf0.n.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0edf0.n.obj ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 OK notes 0
+  BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6
+  4 OK 00c0f490 ??_E?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2348 starts here, stored by the instruction at 00c0f4fc
+00c0edf0.n.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0edf0.n.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+00c0edf0.n.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0edf0.n.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0edf0.n.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0edf0.n.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0edf0.n.obj ??_7CStreamSoundBank@@6B@ retail 012b25a8 slots 7 OK notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  6 OK 00c0ffa0 ??_ECStreamSoundBank@@UAEPAXI@Z ??_G by name
+00c0edf0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c0ef10 obj_old
+GATE2 OK
+## 00c0ef10 obj
+GATE2 OK
+## 00c0efe0 obj_old
+GATE2 OK
+## 00c0efe0 obj
+GATE2 OK
+## 00c0f000 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+GATE2 BAD
+## 00c0f000 obj
+00c0f000.n.obj ??_7CDriverVisitor@@6B@ retail 012b2238 slots 2 OK notes 0
+  BOUND 012b2238 from the landed bindings; stored by the instruction at 00c0e5b2, 00c0efb0, 00c0f000
+  1 OK 00c0f010 ??_ECDriverVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2240 starts here, stored by the instruction at 00c0ea8e
+GATE2 OK
+## 00c0f010 obj_old
+00c0f010.h.obj ??_7CVtable_012b2238@@6B@ retail 012b2238 slots 1 BAD notes 0
+  BOUND 012b2238 from the landed bindings; stored by the instruction at 00c0e5b2, 00c0efb0, 00c0f000
+  0 BAD 00bfea08 ??_ECVtable_012b2238@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00c0f010 is a manifest function start
+GATE2 BAD
+## 00c0f010 obj
+??_7CAnyDriverVisitor@?A0xaa40b4af@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c0f010.n.obj ??_7CDriverVisitor@@6B@ retail 012b2238 slots 2 OK notes 0
+  BOUND 012b2238 from the landed bindings; stored by the instruction at 00c0e5b2, 00c0efb0, 00c0f000
+  1 OK 00c0f010 ??_ECDriverVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2240 starts here, stored by the instruction at 00c0ea8e
+GATE2 BAD
+## 00c0f4b0 obj_old
+GATE2 OK
+## 00c0f4b0 obj
+00c0f4b0.n.obj ??_7CDriverVisitor@@6B@ retail 012b2238 slots 2 OK notes 0
+  BOUND 012b2238 from the landed bindings; stored by the instruction at 00c0e5b2, 00c0efb0, 00c0f000
+  1 OK 00c0f010 ??_ECDriverVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2240 starts here, stored by the instruction at 00c0ea8e
+00c0f4b0.n.obj ??_7CFindDriverByIndex@@6B@ retail 012b2240 slots 2 OK notes 0
+  BOUND 012b2240 from the landed bindings; stored by the instruction at 00c0ea8e, 00c0efc8
+  1 OK 00c0f4b0 ??_ECFindDriverByIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b2248 starts here, stored by the instruction at 00c0f076
+GATE2 OK
+## 00c0ffa0 obj_old
+GATE2 OK
+## 00c0ffa0 obj
+00c0ffa0.n.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  BOUND 012b2440 from the landed bindings; stored by the instruction at 00c0fbe9
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2488 starts here, stored by the instruction at 00c0fd39
+00c0ffa0.n.obj ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b24d0 slots 18 OK notes 0
+  BOUND 012b24d0 from the landed bindings; stored by the instruction at 00c0fd79
+  4 OK 00c0fd90 ??_E?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2518 starts here, stored by the instruction at 00c0fdb9
+00c0ffa0.n.obj ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b2518 slots 18 OK notes 0
+  BOUND 012b2518 from the landed bindings; stored by the instruction at 00c0fdb9
+  4 OK 00c0fdd0 ??_E?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b2560 starts here, stored by the instruction at 00c0ed9b
+00c0ffa0.n.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  BOUND 012b2248 from the landed bindings; stored by the instruction at 00c0f076
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2288 starts here, stored by the instruction at 00c0f186
+00c0ffa0.n.obj ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail 012b22c8 slots 16 OK notes 0
+  BOUND 012b22c8 from the landed bindings; stored by the instruction at 00c0f296
+  4 OK 00c0f380 ??_E?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2308 starts here, stored by the instruction at 00c0f3a6
+00c0ffa0.n.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0ffa0.n.obj ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail 012b2308 slots 16 OK notes 0
+  BOUND 012b2308 from the landed bindings; stored by the instruction at 00c0f3a6
+  4 OK 00c0f490 ??_E?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2348 starts here, stored by the instruction at 00c0f4fc
+00c0ffa0.n.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 OK notes 0
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0ffa0.n.obj ??_7CBank@LHA@@6B@ retail 012b221c slots 7 OK notes 0
+  BOUND 012b221c from the landed bindings; stored by the instruction at 00c0e572, 00c0e580, 00c0e598
+  6 OK 00c0e590 ??_ECBank@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2238 starts here, stored by the instruction at 00c0e5b2
+00c0ffa0.n.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b25a8 starts here, stored by the instruction at 00c0ed00
+00c0ffa0.n.obj ??_7CDeferredTriggerList@@6B@ retail 012b23a0 slots 18 OK notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  4 OK 00c0fba0 ??_ECDeferredTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b23e8 starts here, stored by the instruction at 00c0f8fc
+00c0ffa0.n.obj ??_7CDriverGroupList@@6B@ retail 012b23f0 slots 18 OK notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  4 OK 00c0fbc0 ??_ECDriverGroupList@@UAEPAXI@Z ??_G by name
+  END next table 012b2438 starts here, stored by the instruction at 00c0fafc
+00c0ffa0.n.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0ffa0.n.obj ??_7CStreamSoundBank@@6B@ retail 012b25a8 slots 7 OK notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  6 OK 00c0ffa0 ??_ECStreamSoundBank@@UAEPAXI@Z ??_G by name
+00c0ffa0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c100f0 obj_old
+GATE2 OK
+## 00c100f0 obj
+GATE2 OK
+## 00c10100 obj_old
+GATE2 OK
+## 00c10100 obj
+GATE2 OK
+## 00c12140 obj_old
+GATE2 OK
+## 00c12140 obj
+GATE2 OK
+## 00c16310 obj_old
+GATE2 OK
+## 00c16310 obj
+GATE2 OK
+## 00c164b0 obj_old
+GATE2 OK
+## 00c164b0 obj
+GATE2 OK
+## 00c16580 obj_old
+00c16580.h.obj ??_7PKCCustomDrivers@@6B@ retail 012b2ab0 slots 2 OK notes 0
+  BOUND 012b2ab0 from the landed bindings; stored by the instruction at 00c16588, 00c165c1
+  END next table 012b2ab8 starts here, stored by the instruction at 00c166f2
+GATE2 OK
+## 00c16580 obj
+00c16580.n.obj ??_7PKCCustomDrivers@@6B@ retail 012b2ab0 slots 2 OK notes 0
+  BOUND 012b2ab0 from the landed bindings; stored by the instruction at 00c16588, 00c165c1
+  END next table 012b2ab8 starts here, stored by the instruction at 00c166f2
+GATE2 OK
+## 00c165a0 obj_old
+??_7CCustomDrivers@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c165a0.h.obj ??_7PKCCustomDrivers@@6B@ retail 012b2ab0 slots 2 OK notes 0
+  BOUND 012b2ab0 from the landed bindings; stored by the instruction at 00c16588, 00c165c1
+  END next table 012b2ab8 starts here, stored by the instruction at 00c166f2
+GATE2 BAD
+## 00c165a0 obj
+??_7CCustomDrivers@LHA@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c165a0.n.obj ??_7PKCCustomDrivers@@6B@ retail 012b2ab0 slots 2 OK notes 0
+  BOUND 012b2ab0 from the landed bindings; stored by the instruction at 00c16588, 00c165c1
+  END next table 012b2ab8 starts here, stored by the instruction at 00c166f2
+GATE2 BAD
+## 00c16ce0 obj_old
+GATE2 OK
+## 00c16ce0 obj
+GATE2 OK
+## 00c16d90 obj_old
+GATE2 OK
+## 00c16d90 obj
+GATE2 OK
+## 00c16f00 obj_old
+GATE2 OK
+## 00c16f00 obj
+GATE2 OK
+## 00c17260 obj_old
+GATE2 OK
+## 00c17260 obj
+GATE2 OK
+## 00c172f0 obj_old
+GATE2 OK
+## 00c172f0 obj
+GATE2 OK
+## 00c17400 obj_old
+GATE2 OK
+## 00c17400 obj
+GATE2 OK
+## 00c174a0 obj_old
+GATE2 OK
+## 00c174a0 obj
+GATE2 OK
+## 00c17640 obj_old
+GATE2 OK
+## 00c17640 obj
+GATE2 OK
+## 00c17820 obj_old
+GATE2 OK
+## 00c17820 obj
+GATE2 OK
+## 00c1d7d0 obj_old
+GATE2 OK
+## 00c1d7d0 obj
+GATE2 OK
+## 00c1d810 obj_old
+GATE2 OK
+## 00c1d810 obj
+GATE2 OK
+## 00c1d820 obj_old
+GATE2 OK
+## 00c1d820 obj
+GATE2 OK
+## 00c1d850 obj_old
+GATE2 OK
+## 00c1d850 obj
+GATE2 OK
+## 00c1d880 obj_old
+00c1d880.h.obj ??_7CDisplayElement_00c1d880@@6B@ retail 012b32a0 slots 1 BAD notes 0
+  BOUND 012b32a0 from the landed bindings; stored by the instruction at 00c1d898, 00c1d8b0
+  0 BAD 00c1dd30 ?v00@CDisplayElement_00c1d880@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c1d8c0 is a manifest function start
+GATE2 BAD
+## 00c1d880 obj
+00c1d880.n.obj ??_7CStreamedSample@@6B@ retail 012b32a0 slots 7 OK notes 0
+  BOUND 012b32a0 from the landed bindings; stored by the instruction at 00c1d898, 00c1d8b0
+  0 OK 00c1dd30 ??_ECStreamedSample@@UAEPAXI@Z ??_G by name
+  END next table 012b32bc starts here, stored by the instruction at 00c1db32
+GATE2 OK
+## 00c1d8b0 obj_old
+00c1d8b0.h.obj ??_7CVtable_012b32a0@@6B@ retail 012b32a0 slots 1 BAD notes 0
+  BOUND 012b32a0 from the landed bindings; stored by the instruction at 00c1d898, 00c1d8b0
+  0 BAD 00c1dd30 ??_ECVtable_012b32a0@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c1d8c0 is a manifest function start
+GATE2 BAD
+## 00c1d8b0 obj
+00c1d8b0.n.obj ??_7CStreamedSample@@6B@ retail 012b32a0 slots 7 OK notes 0
+  BOUND 012b32a0 from the landed bindings; stored by the instruction at 00c1d898, 00c1d8b0
+  0 OK 00c1dd30 ??_ECStreamedSample@@UAEPAXI@Z ??_G by name
+  END next table 012b32bc starts here, stored by the instruction at 00c1db32
+GATE2 OK
+## 00c1d8c0 obj_old
+GATE2 OK
+## 00c1d8c0 obj
+GATE2 OK
+## 00c1d930 obj_old
+GATE2 OK
+## 00c1d930 obj
+GATE2 OK
+## 00c1d940 obj_old
+GATE2 OK
+## 00c1d940 obj
+GATE2 OK
+## 00c1d950 obj_old
+GATE2 OK
+## 00c1d950 obj
+GATE2 OK
+## 00c1d9b0 obj_old
+GATE2 OK
+## 00c1d9b0 obj
+GATE2 OK
+## 00c1dd30 obj_old
+GATE2 OK
+## 00c1dd30 obj
+00c1dd30.n.obj ??_7CStreamedSample@@6B@ retail 012b32a0 slots 7 OK notes 0
+  BOUND 012b32a0 from the landed bindings; stored by the instruction at 00c1d898, 00c1d8b0
+  0 OK 00c1dd30 ??_ECStreamedSample@@UAEPAXI@Z ??_G by name
+  END next table 012b32bc starts here, stored by the instruction at 00c1db32
+GATE2 OK
+## 00c1e050 obj_old

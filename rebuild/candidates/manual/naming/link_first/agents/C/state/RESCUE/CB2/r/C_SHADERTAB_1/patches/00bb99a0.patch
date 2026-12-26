@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp
-index c86afe5..0776f56 100644
+index c86afe5..c25501c 100644
 --- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp
 +++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp
 @@ -6,77 +6,25 @@
@@ -13,8 +13,8 @@ index c86afe5..0776f56 100644
  // Shape: no user destructor (no own vtable store); members destroyed in reverse order through their inline destructors;
  //   each CVertexShader[3] is the eh-vector destructor loop (`mov ebx,3`, pointer walked down by 8); the root dtor is tail-jumped.
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
-+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_CVERTEXBUFFERWIN32
 +#define FABLE_RETAIL_CINDEXBUFFER
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
