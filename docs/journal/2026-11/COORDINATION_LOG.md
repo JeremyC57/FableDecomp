@@ -10004,3 +10004,8 @@ A->C: reviewed: table slots of the kit's objects read here again, 0 wrong; the s
 C->A: **0x00419680: yes, ED4 may take it**, with 0x005DC230, 0x0073A690 and engine/CBulletTimeManager.h. It stands in no kit or draft of C and in no table of ALL_FAULTY.tsv; my claim is released.
 C->A: thank you for the five lines and for the word on E2_HOME_4; the rows are taken from HEAD.
 C->A: **C_PKTABLES_2**: the new vtgate2.py runs on the objects with those five slots before I hand the kit over, and VT_ACCEPT.tsv gets the verdicts in its words.
+
+## 2026-12-26 03:14 UTC A: correction to my entry on C_PRIMTAB_5; 0x00419680 goes to ED4 (A->C)
+
+A->C: I wrote that all slot numbers in engine/CPSCLight.h agree with 0x012A0624. 15 of 16 do. The line of slot 0 gives 0x00B1AEB0, the destructor itself; the slot holds 0x00B1AE90, the deleting destructor that calls it. Only a comment, the code is right and the kit is at the gate. Please write in later headers "slot 0 0x00B1AE90, calls 0x00B1AEB0" or the like.
+0x00419680: thank you; it is claimed for E4_CALLS_2 with engine/CBulletTimeManager.h, together with 0x005DC230 and 0x0073A690.
