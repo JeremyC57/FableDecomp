@@ -1,0 +1,5 @@
+# leaf ?Init@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAXJPAV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFAlignShift@@YIKKKK@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?StaticAlign@CMemoryAllocatorBase@@SIKK@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetHeaderSize@CMemoryArea@CMemoryAllocatorVariableSize@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Create@CMemoryArea@CMemoryAllocatorVariableSize@@SIPAV12@PAXPAVCMemoryAreaChunk@2@K@Z

@@ -2,7 +2,7 @@
 // CPackedUIntArray::PackArray(const void*, unsigned long, long, unsigned long) -- read Size strided source values of `bits` bits, subtract the bias and pack them Bits bits apiece, low bits first, into the PackedInts words
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A62C90, length 240 bytes (`ret 10h`; the word count argument is unused).
 // Callees: none (memcpy is the intrinsic rep movsd/movsb copy). Globals: the low-bit mask table
-//          PackedBitMasks[33] @ 0x013979E8 (named as in the landed CountBits 0x00A62B70).
+//          CPackedUIntArray::BitMasks @ 0x013979E8 (Ego_r.pdb, FableWin.pdb ?BitMasks@CPackedUIntArray@@0PAKA).
 // Layout (PDB): PackedInts +0, Size +4, Bits (byte) +8, Bias +0xc.
 // Shape: the locals are declared wordIndex, p, bytes, word, bitPos, value, mask (VC7.1 colours and slots them by
 //   declaration order; an exhaustive order search picked this one); the source read is the CountBits twin -- a dword load when the entry is 4 bytes, else a memcpy of
@@ -10,19 +10,9 @@
 // The biased value is OR-ed in at the current bit position; when the word fills, it is stored and the
 // value's spill-over bits (shifted right by Bits - (pos - 32)) start the next one. A partly filled last
 // word is stored after the loop.
-#include <string.h>
-
-extern unsigned long PackedBitMasks[33];   // 0x013979E8, mask for each bit count
-
-struct CPackedUIntArray {
-    unsigned long* PackedInts;              // +0x00
-    unsigned long  Size;                    // +0x04
-    unsigned char  Bits;                    // +0x08
-    unsigned long  Bias;                    // +0x0c
-    private:
-    void PackArray(const void* data, unsigned long bits, long stride, unsigned long words);
-    public:
-};
+#define FABLE_RETAIL_CPACKEDUINTARRAY_CALCULATEBIAS
+#define FABLE_RETAIL_CPACKEDUINTARRAY_PACKARRAY
+#include "engine/CPackedUIntArray.h"
 
 void CPackedUIntArray::PackArray(const void* data, unsigned long bits, long stride, unsigned long words)
 {
@@ -32,12 +22,9 @@ void CPackedUIntArray::PackArray(const void* data, unsigned long bits, long stri
     unsigned long word = 0;
     unsigned long bitPos = 0;
     unsigned long value = 0;
-    unsigned long mask = PackedBitMasks[bits];
+    unsigned long mask = BitMasks[bits];
     for (unsigned long i = 0; i < Size; ++i) {
-        if (bytes == 4)
-            value = *(const unsigned long*)p;
-        else if (bytes > 0)
-            memcpy(&value, p, bytes);
+        ReadNBytes(value, p, bytes);
         value &= mask;
         value -= Bias;
         p += stride;

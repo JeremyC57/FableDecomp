@@ -1,0 +1,4 @@
+?Create@CMemoryArea@CMemoryAllocatorVariableSize@@SIPAV12@PAXPAVCMemoryAreaChunk@2@K@Z
+?GFAlignShift@@YIKKKK@Z
+?GetHeaderSize@CMemoryArea@CMemoryAllocatorVariableSize@@SIJXZ
+?StaticAlign@CMemoryAllocatorBase@@SIKK@Z

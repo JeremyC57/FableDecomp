@@ -1,18 +1,18 @@
 #include <cstdio>
 
-struct CSingletonTarget { int called; };
-
-static CSingletonTarget g_target = {0};
-CSingletonTarget* g_singleton_13b8790 = &g_target;
-
 class CPlayerGui {
 public:
     void Open();
+    int called;
 };
+// The row reads the player GUI through CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (0x013B8790): the test owns that static.
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+static CPlayerGui* MakeGui() { CPlayerGui* gui = new CPlayerGui; gui->called = 0; return gui; }
+static CPlayerGui& g_target = *MakeGui();
+template<> CCountedPointer<CPlayerGui> CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass(&g_target);
 void CPlayerGui::Open()
 {
-    CSingletonTarget* self = (CSingletonTarget*)this; (void)self;
-    self->called++;
+    called++;
 }
 
 class CTCHeroCentre { public: void OnHeroCloseDoor(); public:

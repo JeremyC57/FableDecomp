@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawChangeText_00645f2e.cpp: 2 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/tests/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0_test.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header

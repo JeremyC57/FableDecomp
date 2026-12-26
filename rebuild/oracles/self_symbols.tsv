@@ -19146,7 +19146,7 @@ address	symbol	status	leaf_given
 00a641a0	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z
 00a64230	?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParserAsBool
 00a64360	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParser@CGenericVar
-00a643b0	?PublishAlignment@CMemoryAllocatorBaseMethods@@QAEXXZ	RELOCATION_MATCH	PublishAlignment
+00a643b0	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ	RELOCATION_MATCH	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
 00a64420	?SetPermanent@CMemoryAreaChunk@@QAEXXZ	MATCH	SetPermanent
 00a64440	?SetDemandPaged@CMemoryAreaChunk@@QAEX_N@Z	MATCH	SetDemandPaged
 00a64460	?SetPTreeRoot@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryArea@@@Z	MATCH	SetPTreeRoot

@@ -1,0 +1,12 @@
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+??D?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEAAVCDrawQuestInfo@NPlayerGui@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetLength@CCharString@@QBEKXZ
+?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?GetString@CCharString@@QBEPBDXZ
+?ReleaseTemporary@CTextEntry@NGameText@@QBEXXZ

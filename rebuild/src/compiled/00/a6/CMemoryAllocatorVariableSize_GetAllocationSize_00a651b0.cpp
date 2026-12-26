@@ -1,27 +1,17 @@
-// CMemoryAllocatorVariableSize::GetAllocationSize(void* block) -- publish the two usage counters to the statistics globals, then read the size (+0x18) of the area header that precedes the block by the aligned header size (`(usage + 0x1f) >> shift << shift`)
+// CMemoryAllocatorVariableSize::GetAllocationSize(void* block) -- publish the alignment to the class statics, then read the size (+0x18) of the area header that precedes the block by the aligned header size (`(usage + 0x1f) >> shift << shift`)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A651B0, length 48 bytes.
 // Leaf: ?GetAllocationSize@CMemoryAllocatorVariableSize@@UAEKPAX@Z
 // Shape: `this` moved to eax so the shift count sits in cl, `ret 4`.
-struct SAreaHeader_00a651b0 {
-    unsigned char _pad00[0x18];
-    long          m_size;                          // +0x18
-};
-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
-
-class CMemoryAllocatorVariableSize { public:
-    unsigned char _pad00[0xc10];
-    unsigned long m_usage;                         // +0xc14: the header size
-    unsigned long m_alignmentShift;                // +0xc18
-    virtual unsigned long GetAllocationSize(void* block);
-};
+// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
+//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
+//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
+#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+#include "engine/CMemoryAllocatorVariableSize.h"
 
 unsigned long CMemoryAllocatorVariableSize::GetAllocationSize(void* block)
 {
-    unsigned long shift = m_alignmentShift;
-    g_LastAllocatorChunkCounter_013d28d8 = shift;
-    unsigned long usage = m_usage;
-    g_LastAllocatorUsage_013d28d4 = usage;
-    SAreaHeader_00a651b0* header = (SAreaHeader_00a651b0*)((char*)block - (((usage + 0x1f) >> shift) << shift));
-    return header->m_size;
+    SetCurrentAlignment();
+    CMemoryArea* area = (CMemoryArea*)((char*)block - CMemoryArea::GetHeaderSize());
+    return area->DataSize;
 }

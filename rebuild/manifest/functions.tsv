@@ -37645,7 +37645,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a641a0	ReadFromParserAsFloat	CGenericVar	__thiscall	bool	2	CGenericVar *,CStringParser *	1	yes	accepted									
 00a64230	ReadFromParserAsBool	_global	__thiscall	bool	2	CGenericVar *,CStringParser *	1	yes	accepted									
 00a64360	ReadFromParser	CGenericVar	__thiscall	bool	2	CGenericVar *,CStringParser *	1	yes	accepted									
-00a643b0	PublishAlignment	CMemoryAllocatorBase	unknown	undefined	0		0			discovered	boundary							
+00a643b0	SetCurrentAlignment	CMemoryAllocatorBase	unknown	undefined	0		0			discovered	boundary							
 00a64420	SetPermanent	CMemoryAreaChunk	unknown	undefined	0		0			discovered	boundary							
 00a64440	SetDemandPaged	CMemoryAreaChunk	unknown	undefined	0		0			discovered	boundary							
 00a64460	SetPTreeRoot	CMemoryAllocatorVariableSize	unknown	undefined	0		0			discovered	boundary							

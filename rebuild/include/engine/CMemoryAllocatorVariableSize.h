@@ -63,6 +63,11 @@ public:
     public:
 #endif
         void Init(void* memory, long size, CMemoryAllocatorVariableSize* parent);   // 0x00A65410
+#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_CONSOLIDATEADJACENT
+        // Retail opt-in (row 0x00A65590): Ego_r.pdb and FableWin.pdb
+        // ?ConsolidateAdjacentFreeAreas@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z. Declaration only.
+        void ConsolidateAdjacentFreeAreas(CMemoryArea* area);
+#endif
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
         // Retail opt-in (row 0x00A65A50): ?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z.
         void FreeArea(CMemoryArea* area);   // 0x00A658E0

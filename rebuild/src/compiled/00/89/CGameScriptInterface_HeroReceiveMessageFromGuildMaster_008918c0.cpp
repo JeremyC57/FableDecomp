@@ -164,7 +164,7 @@ struct CGameUI_Retail {                          // the game UI singleton behind
     CMiniMapDisplay_Retail* GetMiniMapDisplay(); // 0x00437CE0 (+0x160 -> +0x28; the label "CVertexBufferWin32::DoSizeof" is propagated)
     void ShowOnScreenMessage(const CWideString& text, long a, long b, long c);   // 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay)
 };
-extern CGameUI_Retail* g_pGameUI_013b8790;      // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 struct CMainGameComponent_Retail {
     unsigned char    _pad[0x1614c];
     CFontBank_Retail* m_pFontBank;               // +0x1614c
@@ -194,7 +194,7 @@ void CGameScriptInterface::HeroReceiveMessageFromGuildMaster(const CCharString& 
         }
         if (allowed) {
             long id = GetScriptSpriteBySymbol(symbol);
-            ((CPlayerGui*)g_pGameUI_013b8790)->AddGuildSealMessage(text, id, flag);
+            CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().AddGuildSealMessage(text, id, flag);
         }
     }
 }

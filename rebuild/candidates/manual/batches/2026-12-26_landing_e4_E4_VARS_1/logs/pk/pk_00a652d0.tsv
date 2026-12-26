@@ -1,0 +1,6 @@
+# leaf ?GetAllocatedArea@CMemoryAllocatorVariableSize@@UAEPAXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFAlignShift@@YIKKKK@Z
+EQ	EQ	00a643b0	b,c	pickany	24	24	n	n	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?StaticAlign@CMemoryAllocatorBase@@SIKK@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetHeaderSize@CMemoryArea@CMemoryAllocatorVariableSize@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetDataStart@CMemoryArea@CMemoryAllocatorVariableSize@@QBEPAXXZ

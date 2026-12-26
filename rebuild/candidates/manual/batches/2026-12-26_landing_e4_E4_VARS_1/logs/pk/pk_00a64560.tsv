@@ -1,0 +1,2 @@
+# leaf ?GetNoAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKXZ  source_a=yes  
+EQ	EQ	00a643b0	b,c	pickany	24	24	n	n	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ

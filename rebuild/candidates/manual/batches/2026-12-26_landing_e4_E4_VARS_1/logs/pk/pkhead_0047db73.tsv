@@ -1,0 +1,6 @@
+# leaf ?SavedConfirmed@@YIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+EQ	EQ	0040dce0	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z

@@ -1,0 +1,3 @@
+# leaf ?DoEULAThings@EULA@@YIHXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ

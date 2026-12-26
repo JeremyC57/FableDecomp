@@ -1,0 +1,192 @@
+addr       parity           behav  name
+0047db73   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0047db73   RELOCATION_MATCH PASS   SavedConfirmed
+004a0220   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+004a0220   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a0220   WARN RELOC_NAME: ?PrepareForLoad@CDisplayEngine@@QAEXXZ -> 00434ad0 labelled 'CPlayerGui::ForceOpen'
+004a0220   RELOCATION_MATCH PASS   PrepareForLoad
+00645f2e   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00645f2e   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00645f2e   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00645f2e   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+00645f2e   RELOCATION_MATCH PASS   DrawChangeText
+0077d3e0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0077d3e0   WARN SHARED_HEADER_AVAILABLE CTCHeroCentre (engine/CTCHeroCentre.h)
+0077d3e0   RELOCATION_MATCH PASS   OnHeroCloseDoor
+00891a00   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00891a00   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00891a00   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00891a00   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00891a00   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00891a00   RELOCATION_MATCH PASS   SetQuestInfoText
+00892810   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00892810   RELOCATION_MATCH PASS   ShowOnScreenMessage
+00892d80   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00892d80   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00892d80   RELOCATION_MATCH PASS   IsCreatureGenerationEnabledForRegion
+008a8440   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008a8440   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008a8440   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a8440   RELOCATION_MATCH PASS   GetPerceivingHeroEntityList
+00a64db0   RELOCATION_MATCH PASS   GetTotalMemoryAllocated
+00a65210   RELOCATION_MATCH PASS   GetTotalMemoryControlledByAllocator
+00a65330   RELOCATION_MATCH PASS   Validate
+00a65830   RELOCATION_MATCH PASS   NewChunkDemandPaged
+00b3b4f0   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00b3b4f0   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+00b3b4f0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b3b4f0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b3b4f0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b4f0   RELOCATION_MATCH PASS   ResizeHiresTextureMemory
+
+WINS: 13
+  0047db73 RELOCATION_MATCH _global::?SavedConfirmed@@YIXXZ
+  004a0220 RELOCATION_MATCH CWorld::?PrepareForLoad@CWorld@@QAEXXZ
+  00645f2e RELOCATION_MATCH NPlayerGui::CStatBar::?DrawChangeText@CStatBar@NPlayerGui@@IAEXABVC2DVector@@ABVCWideString@@ABVCRGBColour@@@Z
+  0077d3e0 RELOCATION_MATCH CTCHeroCentre::?OnHeroCloseDoor@CTCHeroCentre@@QAEXXZ
+  00891a00 RELOCATION_MATCH CGameScriptInterface::?SetQuestInfoText@CGameScriptInterface@@UBEXPBD@Z
+  00892810 RELOCATION_MATCH CGameScriptInterface::?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+  00892d80 RELOCATION_MATCH CGameScriptInterface::?IsCreatureGenerationEnabledForRegion@CGameScriptInterface@@UBE_NABVCCharString@@@Z
+  008a8440 RELOCATION_MATCH CGameScriptInterface::?GetPerceivingHeroEntityList@CGameScriptInterface@@UBE_NAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+  00a64db0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetTotalMemoryAllocated@CMemoryAllocatorVariableSize@@UAEKXZ
+  00a65210 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetTotalMemoryControlledByAllocator@CMemoryAllocatorVariableSize@@UAEKXZ
+  00a65330 RELOCATION_MATCH CMemoryAllocatorVariableSize::?Validate@CMemoryAllocatorVariableSize@@UAEXXZ
+  00a65830 RELOCATION_MATCH CMemoryAllocatorVariableSize::?NewChunkDemandPaged@CMemoryAllocatorVariableSize@@IAEPAVCMemoryAreaChunk@1@PAXJ@Z
+  00b3b4f0 RELOCATION_MATCH CEngineResourceManager::?ResizeHiresTextureMemory@CEngineResourceManager@@QAE_NJ@Z
+addr       parity           behav  name
+0048f1f4   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0048f1f4   RELOCATION_MATCH PASS   Draw2DText
+005eadc0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eadc0   RELOCATION_MATCH PASS   SetStateAfterYesNoAlt
+00646010   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00646010   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00646010   RELOCATION_MATCH PASS   DrawStatBarOnLeft
+008918c0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008918c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008918c0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+008918c0   RELOCATION_MATCH PASS   HeroReceiveMessageFromGuildMaster
+00891c30   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00891c30   RELOCATION_MATCH PASS   RemoveAllQuestInfoElements
+008929d0   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+008929d0   RELOCATION_MATCH PASS   DisplayGameInfo
+0089d600   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089d600   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089d600   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0089d600   RELOCATION_MATCH PASS   SetCutsceneMode
+00a62c90   RELOCATION_MATCH PASS   PackArray
+00a651b0   RELOCATION_MATCH PASS   GetAllocationSize
+00a65260   RELOCATION_MATCH PASS   GetAllAllocatedAreas
+00a65410   RELOCATION_MATCH PASS   Init
+00b239c0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b239c0   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00b239c0   RELOCATION_MATCH PASS   UpdateTextureMorphCache
+00b3b7f0   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+00b3b7f0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00b3b7f0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b3b7f0   RELOCATION_MATCH PASS   ProcessLoading
+
+WINS: 13
+  0048f1f4 RELOCATION_MATCH CSubtitleRenderer::?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z
+  005eadc0 RELOCATION_MATCH CTCTavernGame::?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z
+  00646010 RELOCATION_MATCH NPlayerGui::CCrimeStatBar::?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  008918c0 RELOCATION_MATCH CGameScriptInterface::?HeroReceiveMessageFromGuildMaster@CGameScriptInterface@@UBEXABVCCharString@@0_N1@Z
+  00891c30 RELOCATION_MATCH CGameScriptInterface::?RemoveAllQuestInfoElements@CGameScriptInterface@@UBEXXZ
+  008929d0 RELOCATION_MATCH CGameScriptInterface::?DisplayGameInfo@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  0089d600 RELOCATION_MATCH CGameScriptInterface::?SetCutsceneMode@CGameScriptInterface@@UBEX_N0@Z
+  00a62c90 RELOCATION_MATCH CPackedUIntArray::?PackArray@CPackedUIntArray@@AAEXPBXKJK@Z
+  00a651b0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetAllocationSize@CMemoryAllocatorVariableSize@@UAEKPAX@Z
+  00a65260 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetAllAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKPAPAXK@Z
+  00a65410 RELOCATION_MATCH CMemoryAreaChunk::?Init@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAXJPAV2@@Z
+  00b239c0 RELOCATION_MATCH CEngine::?UpdateTextureMorphCache@CEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+  00b3b7f0 RELOCATION_MATCH CEngineResourceManager::?ProcessLoading@CEngineResourceManager@@QAEX_NN@Z
+addr       parity           behav  name
+0048f230   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DSprite (engine/CEnginePrimitive2DSprite.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0048f230   RELOCATION_MATCH PASS   DrawTextEmbeddedGraphics
+005eaf30   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eaf30   RELOCATION_MATCH PASS   SetStateAfterYesNo
+0064f6dc   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064f6dc   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0064f6dc   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064f6dc   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+0064f6dc   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DSprite (engine/CEnginePrimitive2DSprite.h)
+0064f6dc   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0064f6dc   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0064f6dc   RELOCATION_MATCH PASS   DrawOracleSymbols
+00891940   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00891940   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00891940   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00891940   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00891940   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00891940   RELOCATION_MATCH PASS   SetQuestInfoName
+008922c0   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+008922c0   RELOCATION_MATCH PASS   SetCutsceneActionMode
+00892a80   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+00892a80   RELOCATION_MATCH PASS   DisplayGameInfoText
+0089eec0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089eec0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0089eec0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089eec0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0089eec0   RELOCATION_MATCH PASS   SetRegionExitAsActive
+00a64560   RELOCATION_MATCH PASS   GetNoAllocatedAreas
+00a651e0   RELOCATION_MATCH PASS   GetAllocationSizeIncludingHeader
+00a652d0   RELOCATION_MATCH PASS   GetAllocatedArea
+00a65590   RELOCATION_MATCH PASS   ConsolidateAdjacentFreeAreas
+00b23ce0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b23ce0   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00b23ce0   RELOCATION_MATCH PASS   AddCustomMorphTexture
+00b52b30   WARN SHARED_HEADER_AVAILABLE CEngineWeatherRenderer (engine/CEngineWeatherRenderer.h)
+00b52b30   RELOCATION_MATCH PASS   WorldFrameUpdate
+
+WINS: 13
+  0048f230 RELOCATION_MATCH CSubtitleRenderer::?DrawTextEmbeddedGraphics@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
+  005eaf30 RELOCATION_MATCH CTCTavernGame::?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z
+  0064f6dc RELOCATION_MATCH NPlayerGui_CDrawQuestInfo::?DrawOracleSymbols@DrawQuestNative@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00891940 RELOCATION_MATCH CGameScriptInterface::?SetQuestInfoName@CGameScriptInterface@@UBEXPBD@Z
+  008922c0 RELOCATION_MATCH CGameScriptInterface::?SetCutsceneActionMode@CGameScriptInterface@@UBEX_NABVCCharString@@@Z
+  00892a80 RELOCATION_MATCH CGameScriptInterface::?DisplayGameInfoText@CGameScriptInterface@@UBEXABVCWideString@@@Z
+  0089eec0 RELOCATION_MATCH CGameScriptInterface::?SetRegionExitAsActive@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z
+  00a64560 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetNoAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKXZ
+  00a651e0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetAllocationSizeIncludingHeader@CMemoryAllocatorVariableSize@@UAEKPAX@Z
+  00a652d0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetAllocatedArea@CMemoryAllocatorVariableSize@@UAEPAXJ@Z
+  00a65590 RELOCATION_MATCH CMemoryAreaChunk::?ConsolidateAdjacentFreeAreas@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z
+  00b23ce0 RELOCATION_MATCH CEngine::?AddCustomMorphTexture@CEngine@@UBEKAAVCTexture@@ABVCCharString@@@Z
+  00b52b30 RELOCATION_MATCH CEngineWeatherRenderer::?WorldFrameUpdate@CEngineWeatherRenderer@@UAEX_N@Z

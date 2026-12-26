@@ -6,7 +6,7 @@
 // Sprite ctor493AC2 exact 16-parameter signature donor49C7E3; full84byte PDB/native layout.
 // Engine nativeVT12A0F3C slot23/+5C = B23BC0 SetPersistentPrimitive(handle&,constprimitive&,ulong), nonconst.
 // Resize443F90; PeekGuiDef438570; alpha255 float1230014 and ftolBFEA70.
-// Leaf: DrawOracleSymbols
+// Leaf: ?DrawOracleSymbols@DrawQuestNative@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 #pragma optimize("y",off)
 #pragma optimize("s",on)
 // NF56 (round 7, queue q10427): OraclePrimitiveHandles is STLport 4.6.2 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h,
@@ -32,7 +32,8 @@ struct CEnginePrimitive2DSprite:CEnginePrimitive {C2DBoxF ClipBox;EEngine2DLayer
 class CEnginePrimitiveHandle { public:int Unrecovered00;CEnginePersistentPrimitiveBase*Data;}; // actual PDB padding0 and CIVCountedPointer Data4
 struct EngineMethods:CIEngine {typedef void(EngineMethods::*SetMethod)(CEnginePrimitiveHandle&,const CEnginePrimitive&,unsigned long);void SetPersistentPrimitive(CEnginePrimitiveHandle&h,const CEnginePrimitive&p,unsigned long f){(this->*static_cast<SetMethod*>(__vftable)[23])(h,p,f);}};
 class CEnginePrimitivePrepareInfo { public:unsigned char Unrecovered00[0x34];EngineMethods*Engine;};
-struct PlayerGuiAlphaView {unsigned char Unrecovered00[0x2a0];float Alpha;};extern PlayerGuiAlphaView*GlobalPlayerGui;
+struct PlayerGuiAlphaView {unsigned char Unrecovered00[0x2a0];float Alpha;};
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 struct GuiOracleDefView {unsigned char Unrecovered00[0x594];C2DVector OracleSymbolPos,OracleSymbolOffset;};GuiOracleDefView* __fastcall PeekGuiDef();namespace NPlayerGui{C2DVector __fastcall GFAnchorToTopRight(const C2DVector&);}using NPlayerGui::GFAnchorToTopRight;/*NF308: PDB scope*/
 struct OracleNode {OracleNode*Next,*Previous;long Graphic;};
 struct OracleList {OracleNode*Head;bool empty()const{return Head->Next==Head;}unsigned long size()const{unsigned long n=0;for(OracleNode*p=Head->Next;p!=Head;p=p->Next)++n;return n;}};
@@ -49,5 +50,5 @@ FABLE_STATIC_ASSERT(offsetof(DrawQuestNative,OraclePrimitiveHandles)==0x44);
 #endif
 void DrawQuestNative::DrawOracleSymbols(const CEnginePrimitivePrepareInfo&info){
  if(OracleSymbols.empty())return;Drawing=true;GuiOracleDefView*def=PeekGuiDef();OraclePrimitiveHandles.resize(OracleSymbols.size());C2DVector position=GFAnchorToTopRight(def->OracleSymbolPos);OracleNode*p=OracleSymbols.Head->Next;if(p==OracleSymbols.Head)return;unsigned long i=0;const C2DVector uvEnd(0,0),uvStart(0,0);
- do{CEnginePrimitive2DSprite sprite(0,C2DVector(position),NativeOracleLayer,p->Graphic,0,NativeSpriteBlend,NativeNoInterpolation,0,0,(unsigned char)(GlobalPlayerGui->Alpha*255.0f),255,255,255,2,uvStart,uvEnd);info.Engine->SetPersistentPrimitive(OraclePrimitiveHandles[i],sprite,0xc0);p=p->Next;position+=def->OracleSymbolOffset;++i;}while(p!=OracleSymbols.Head);
+ do{CEnginePrimitive2DSprite sprite(0,C2DVector(position),NativeOracleLayer,p->Graphic,0,NativeSpriteBlend,NativeNoInterpolation,0,0,(unsigned char)(reinterpret_cast<PlayerGuiAlphaView&>(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get()).Alpha*255.0f),255,255,255,2,uvStart,uvEnd);info.Engine->SetPersistentPrimitive(OraclePrimitiveHandles[i],sprite,0xc0);p=p->Next;position+=def->OracleSymbolOffset;++i;}while(p!=OracleSymbols.Head);
 }

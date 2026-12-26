@@ -43,10 +43,10 @@ class CDisplayManager { public: const C2DExtentsI GetRenderTargetDimensions(); }
 extern CDisplayManager* GPDisplayManager;                    // 0x013B8390
 class CFontBank { public: float GetStringWidth(const CWideString& text) const; };   // 0x0048DA62
 enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
-struct CPlayerGui {
+class CPlayerGui { public:
     void Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour, float scale, EEngine2DLayer layer, bool flag);   // 0x00438010
 };
-extern CPlayerGui* g_pGameUI;                                              // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 struct CCrimeStatBarDef {
     unsigned char   _pad000[0x424];
     CRGBColour      TextColour;                                         // +0x424
@@ -90,7 +90,7 @@ void CCrimeStatBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, c
     textPos.X = (width - Font->GetStringWidth(GFIntToWideString((long)Value))) * 0.5f;
     C2DVector screen;
     GFACoordToVCoord(textPos, screen);
-    CPlayerGui* gameUI = g_pGameUI;
+    CPlayerGui* gameUI = &CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get();
     gameUI->Draw2DText(screen, GFIntToWideString((long)Value), *Font, CRGBColour(textColour.R, textColour.G, textColour.B, alpha), 1.0f, ENGINE_2D_LAYER_SUBTITLE, false);
 }
 }

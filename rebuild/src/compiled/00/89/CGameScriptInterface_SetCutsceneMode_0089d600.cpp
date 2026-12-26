@@ -1,6 +1,6 @@
 // CGameScriptInterface::SetCutsceneMode(bool inCutscene, bool flag) const -- tell the player GUI's subtitle renderer about the cutscene, store the GUI's +0xf8 flag, reset the live hero's kind-0x30 component and forward the mode to the virtual at slot 400
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0089D600, length 142 bytes.
-// Callees: CSubtitleRenderer::SetAsInCutscene @ 0x0049319C (g_pPlayerGui @ 0x013B8790, member at +0x18), CPlayerManager::GetMainPlayer @ 0x00449970
+// Callees: CSubtitleRenderer::SetAsInCutscene @ 0x0049319C (the player GUI singleton @ 0x013B8790, member at +0x18), CPlayerManager::GetMainPlayer @ 0x00449970
 //          (Component +0x08 -> +0x1c), CPlayer::GetPControlledCreature @ 0x00487DC0, the component-map LowerBound @ 0x0040F020,
 //          the kind-0x30 component's reset @ 0x007338A0 (manifest "CAIStateGroup_MinionReactToNoise::Cleanup" is propagated),
 //          this's virtual slot 400 (+0x640, 0x00890B90 SetEnvironmentalEffectsAlwaysUpdate in the landed naming).
@@ -101,16 +101,9 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
     return t && !t->m_dead;
 }
-class CSubtitleRenderer { public: public:
-    void SetAsInCutscene(bool);   // 0x0049319C
-};   // 0x0049319C
-struct CPlayerGuiCalls_Retail {
-    unsigned char _pad[0x18];
-    CSubtitleRenderer m_subtitles;          // +0x18
-    unsigned char _pad19[0xf8 - 0x19];
-    bool m_inCutscene;                             // +0xf8
-};
-extern CPlayerGuiCalls_Retail* g_pPlayerGui;       // 0x013B8790
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENE
+#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
 struct CMainGameComponent_Retail {
     unsigned char _pad[0x1c];
     CPlayerManager* PlayerManager;          // +0x1c
@@ -125,8 +118,8 @@ class CTCCombat { public: public:
 
 void CGameScriptInterface::SetCutsceneMode(bool inCutscene, bool flag) const
 {
-    g_pPlayerGui->m_subtitles.SetAsInCutscene(inCutscene);
-    g_pPlayerGui->m_inCutscene = flag;
+    CPlayerGui::Get().GetSubtitleRenderer().SetAsInCutscene(inCutscene);
+    CPlayerGui::Get().GetSubtitleRenderer().SetCutsceneAsSkippable(flag);
     CThing_Retail* hero = ((CMainGameComponent_Retail*)Component)->PlayerManager->GetMainPlayer().GetPControlledCreature();
     if (hero && !hero->m_dead && hero->HasTC(0x30))
         ((CTCCombat*)GetTC(hero, 0x30))->UnsetBlocking();

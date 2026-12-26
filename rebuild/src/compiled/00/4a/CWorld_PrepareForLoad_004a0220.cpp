@@ -2,7 +2,7 @@
 // Leaf: ?PrepareForLoad@CWorld@@QAEXXZ (Ego_r.pdb)
 // Retail: Fable.exe @ 0x004A0220, 324 bytes, plain `ret`.
 // Body: PlayerManager->GetMainPlayer() (0x00449970)->RemoveMode(0x2B) (0x00634190), ->PrepareForLoad() (0x00487550);
-// g_pPlayerGui (0x013B8790)->GetPHeroInfoScreensManager() (0x00437CD0)->Close() (0x0066E73D, name unconfirmed) and
+// the CPlayerGui singleton (0x013B8790)->GetPHeroInfoScreensManager() (0x00437CD0)->Close() (0x0066E73D, name unconfirmed) and
 // ->PrepareForLoad() (0x00438460); music: ClearUIOverridingMusicSet 0x006BE030, ClearCinematicOverridingMusicSet
 // 0x006BDF90, ClearOverridingMusicSet 0x006BDEF0 (the three 0xA0-byte siblings, in Ego_r.pdb order), EnableDangerMusic(false)
 // 0x006BDE50, ResetMusicEntriesOffsets 0x006BD870 (unconfirmed); PEnvironment->SetEnvironmentStatic?(true) (0x006B32B0,
@@ -30,11 +30,7 @@
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "stlport/fable_containers.h"
 enum EPlayerMode;                                  // MS forward enum (CPlayer::RemoveMode 0x00634190 takes it)
-class CCPPointerInfo { public:
-    long  RefCount;
-    void  (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
+#include "engine/CCountedPointer.h"
 class CPlayer {
 public:
     void RemoveMode(EPlayerMode mode);                         // 0x00634190 (EPlayerMode)
@@ -55,7 +51,7 @@ public:
     NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
     void PrepareForLoad();                              // 0x00438460
 };
-extern CPlayerGui* g_pPlayerGui;                        // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 class CMusicManager {
 public:
     void ResetMusicEntriesOffsets();                    // 0x006BD870 (unconfirmed)
@@ -71,22 +67,6 @@ public:
     void TransitionToDefaultThemeAllChannels(long, float);   // 0x006B3950
 };
 class CAtmosProcess;
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    void Clear()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Info = 0;
-        Data = 0;
-    }
-};
 class CWorldMap {
 public:
     void PrepareForLoad();                              // 0x004FF560
@@ -157,15 +137,15 @@ void CWorld::PrepareForLoad()
 {
     PlayerManager->GetMainPlayer().RemoveMode((EPlayerMode)(0x2b));
     PlayerManager->GetMainPlayer().PrepareForLoad();
-    g_pPlayerGui->GetPHeroInfoScreensManager()->Close();
-    g_pPlayerGui->PrepareForLoad();
+    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->Close();
+    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().PrepareForLoad();
     PMusicManager->ClearUIOverridingMusicSet();
     PMusicManager->ClearCinematicOverridingMusicSet();
     PMusicManager->ClearOverridingMusicSet();
     PMusicManager->EnableDangerMusic(false);
     PMusicManager->ResetMusicEntriesOffsets();
     PEnvironment->SetRainEnabled(true);
-    PAtmosProcessor.Clear();
+    PAtmosProcessor.ReleaseData();
     PEnvironment->TransitionToDefaultThemeAllChannels(1, 0.0f);
     PEnvironment->TransitionToDefaultThemeAllChannels(2, 0.0f);
     PEnvironment->TransitionToDefaultThemeAllChannels(3, 0.0f);

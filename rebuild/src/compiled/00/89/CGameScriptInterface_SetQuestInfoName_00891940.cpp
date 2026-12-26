@@ -99,9 +99,9 @@ class CDrawQuestInfo { public:
 class CPlayerGui { public:
     unsigned char _pad000[0x1c8];
     CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1C8
-    NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo.Data; }
+    NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo; }
 };
-extern CPlayerGui* g_pPlayerGui;                    // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
@@ -114,6 +114,6 @@ void CGameScriptInterface::SetQuestInfoName(const char* symbol) const
     unsigned long tag = bank->FindIndexBySymbolCRC(CCharString(symbol, -1).GetCRC());
     if (tag > 0) {
         CIVCountedPointer<const NGameText::CTextEntry> entry = bank->GetPTextEntry(tag, true);
-        g_pPlayerGui->GetQuestInfo().Name = entry->GetText();
+        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetQuestInfo().Name = entry->GetText();
     }
 }

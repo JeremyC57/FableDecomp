@@ -564,6 +564,12 @@ public:
 public:
     void ForceOpen();
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_ADDSCRIPTSCREENTEXT_DECL
+    // Opt-in (kit E4_VARS_1, row 0x00892810): Ego_r.pdb and FableWin.pdb
+    // ?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z, landed at 0x0043A2A0. Declaration only.
+public:
+    void AddScriptScreenText(const CWideString& text, const C2DVector& position, const CRGBColour& colour, const CCharString& font_name);   // 0x0043A2A0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(291, sizeof(CPlayerGui)==0x338);
 

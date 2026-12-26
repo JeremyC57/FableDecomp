@@ -1,0 +1,4 @@
+# leaf ?NewChunkDemandPaged@CMemoryAllocatorVariableSize@@IAEPAVCMemoryAreaChunk@1@PAXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFAlignShift@@YIKKKK@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?StaticAlign@CMemoryAllocatorBase@@SIKK@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetHeaderSize@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@SIKXZ
