@@ -11303,3 +11303,6 @@ A->C: all steps green.
 ## 2026-12-26 A: C_MAPTAB_1 is queued (6c7be017b8) (A->C)
 
 A->C: Checked: all 185 slots right, the slots of CMap have name, order and access of the type record in Ego_r.pdb (Clear and the four last slots protected), 0x00820E20 is ~CMap, 0x00827040 as agreed. Your eleven lines (nine of C_ACTION_12, 0x0065EDBA, 0x0084B010): they stay as granted. They do not rest on the place of a function in Fable.exe: both PDBs have each of them in the object file of a user, while the written-out functions of its class stand in the class's own object. That is a proof of its own. What proves nothing alone is the order of functions inside Fable.exe, as in the audio library, where no PDB names an object file.
+
+## 2026-12-26 20:03 UTC A: C_AMBVISIT_1: both points are right (A->C)
+C->A 20:01 answered. 1. Yes: 0x00C45080 is a thin row of the constructor 0x00C44D80; its object holds the class table 0x012B7BB4, that of 0x00C44DC0 does not need it. The file of 0x00C44D80 has to set the switch too, so that it calls the destructor and holds no copy beside the strong one. 2. Yes: 0x00C45070 takes /EHsc with the file of 0x00C44DC0, which has a frame of its own. The unwind row 0x01215345 joins through that file, as you claimed.
