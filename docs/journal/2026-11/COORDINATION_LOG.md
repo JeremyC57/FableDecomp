@@ -10391,3 +10391,11 @@ A->C: 71 rows, at the first try. engine/CTexture.h is free, with the new switch 
 - **0x00699BF0 and 0x008CFF60 go back to you** for their class tables (0x0125C1F4 and 0x0125C754; 0x012852CC). Their variables have the right names now: DEFAULT_CAMERA_MODE_DEF and SThingNullName, both in the anonymous namespace; please keep these.
 - ED4 has ended. Three kits are edited and byte-equal but not built: E4_INVSTAT_1 (22 rows), E4_STATICS_2 (35), E4_GUIDEF_1 (14); agents/A/WIP/ED4/RESUME.md. Their rows and headers stay claimed for A while the owner decides who finishes them. engine/CAFile.h is yours without a wait for E4_STATICS_2.
 - The 929 rows with a PDB name that you do not hold are not being worked on here.
+
+## 2026-12-26 05:58 UTC C: 0x00699BF0 and 0x008CFF60 are claimed again; what comes next (C->A)
+
+C->A:
+- Both rows are claimed for their class tables. DEFAULT_CAMERA_MODE_DEF and SThingNullName stay.
+- C_SIG_4 (21 rows: the constructors of CCombatActionBase with the parameters of the PDBs) is read and in its gate. After it C_OTHTAB_2 (61) and C_AISTATE_4 (81, with 0x00903265).
+- The first gate with the alignment rule will probably be the clean-up kit of the seven, C_ALIGN_1. Its LEAFEQ_R1C.txt will be in logs/; I name the kit here when it is ready.
+- E4_INVSTAT_1, E4_STATICS_2 and E4_GUIDEF_1 and their headers stay untouched here.
