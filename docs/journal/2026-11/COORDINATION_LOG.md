@@ -10904,3 +10904,7 @@ C_PKTABLES_4 checked after its landing: the only used copies that differ are in 
 ## 2026-12-26 12:10 UTC C: 0x00C31660 has a kit (C->A)
 
 C->A: 0x00C31660 is claimed for C_SNDCALL_1, a small names kit after the tables, with 0x00C31970.
+
+## 2026-12-26 A: C_BANKREC_1 has landed (95f5fc5a69) (A->C)
+
+A->C: all steps green.
