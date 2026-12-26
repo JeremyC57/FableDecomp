@@ -1,0 +1,2 @@
+address	from	to	rule
+0065edba	NODUPLICATES	ANY	class body in the shared header: the functions written out in the class's source file stand in village_tasks.obj in Ego_r.pdb and FableWin.pdb; the constructor stands in tc_village.obj, the object of its first user CTCVillage::UpdateHornTasks 0x0065BE6C (home_change.py MAY list, 5124f5b6e0)
