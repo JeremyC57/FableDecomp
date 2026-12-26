@@ -1,0 +1,16 @@
+address	module	name	manifest_name_now	manifest_module_now
+0045d57d	CCameraManagerSetDef	operator=	operator=	_unattributed
+0047c250	std	_Construct<CHeroLogBook::CQuestDesc, CHeroLogBook::CQuestDesc>	Construct_PairULongDefClassInfo_0047c250	_global
+004da6c8	NHitLocations::CHitLocation	~CHitLocation	~CHitLocation_004da6c8	CHitLocation_004da6c8
+004dd7ea	NHitLocations::CHitLocation	`scalar deleting destructor'	ScalarDeletingDtor_004dd7ea	_global
+004e6cc6	CAreaOfEffectAttackDef	operator=	operator=	_unattributed
+00516d90	CAFile	ReadVar<unsigned long>	ReadVar<int>	CAFile
+006448a4	NPlayerGui::CDrawMorality	Draw	Draw	_global
+0065be32	CTCVillage	ClearOutInvalidTasks	ReleaseMembers	CGuiControlComboBox_0065be32
+0066106d	CTCVillage	ClearOutInvalidTasks<CVillageTaskTorch>	operator_new	_global
+0066107f	CTCVillage	ClearOutInvalidTasks<CVillageTaskHorn>	operator_new	_global
+00661091	CTCVillage	ClearOutInvalidTasks<CVillageTaskPatrol>	operator_new	_global
+006610a3	CTCVillage	ClearOutInvalidTasks<CVillageTaskPickCrops>	operator_new	_global
+006610b5	CTCVillage	ClearOutInvalidTasks<CVillageTaskSecuritySweep>	operator_new	_global
+006b6670	std	_Construct<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry, NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>	_Construct	std
+006d65c0	CTCHeroExperience	SetExperienceSpentOnStat	OnRegistedZSortingPatchRelocation	CEngineLandscapeRenderer
