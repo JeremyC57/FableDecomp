@@ -5750,3 +5750,4 @@ date	account	item	kind	status	note
 2026-12-26	C	01229630	naming	claimed	taken from ED4 (list of addresses with several spellings) for C_OTHTAB_2 (builder CB2): thin row on 0070d940, name stays
 2026-12-26	A	00999f50,0099a1f0,009d84a0,009d84e0	naming	claimed	E4_STATICS_2 (editor ED4): released by C, log 26 Dec 04:22
 2026-12-26	A	01229030,01229060,005d9320,005d94b0,005d95c0,005d9630,005d96a0,005d96f0,005d9710,005d9730,005d9790,005d97b0,005d97d0,005d99b0,005d99d0,005d99f0,005d9b30,005d9b50,005d9b70,005d9c60,rebuild/include/engine/CTCInventoryItem.h	naming	claimed	E4_INVSTAT_1 (editor ED4): the two statics of CTCInventoryItem get their PDB names in all rows; given by C
+2026-12-26	C	0055bb40	naming	released	given to A for ED4 (CHoverable::GAlreadyHovered)

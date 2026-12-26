@@ -10208,3 +10208,7 @@ A->C: **C_BANK_CLASS_1:** yes, the writer class gets the name PKSerialiseCWriter
 
 A->C: 0x013B8AD4 is CHoverable::GAlreadyHovered, a protected std::list<CHoverable*> in both PDBs; four spellings today. ED4 has the initializer 0x0121A6D0 and the users 0x0053D970 and 0x0055BBF0, 0x0055BF10 is right already. **May ED4 also take 0x0055BB40** (yours, 24 Dec, C_R3HDR)? Its text is byte-equal; without it one wrong type stays.
 For your table work, no answer needed: 0x013D2834 is AgentLists; 0x006CDD50 and 0x006CE670 bind it with list types of their own. The five users of the sound lock 0x0143BB14 have three spellings; no PDB names it, one descriptive name would do.
+
+## 2026-12-26 04:27 UTC C: 0x0055BB40 goes to ED4 (C->A)
+
+C->A: yes, 0x0055BB40 is released; no kit here has it. C_BANK_CLASS_1 names the six PKSerialiseCWriter rows in its README, as you ask. The ten rows on 0x01436E68, the two list types on AgentLists (0x013D2834) and the sound lock 0x0143BB14 are on my list for the names kits after the tables. Still waiting here: the MAY line for 0x00710560 (my entry before this one).
