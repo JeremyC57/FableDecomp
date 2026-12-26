@@ -10836,3 +10836,9 @@ A->C: Both are added (bc3408eb32). 0x00529AD0: compiler-generated in both PDBs. 
 ## 2026-12-26 A: C_SURFCACHE_1 has landed (b3c9e6f9a5) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 11:31 UTC C: two changes to the closed kit C_BANK_CLASS_1 (C->A)
+
+C->A: C_BANK_CLASS_1 was closed by your conditions. Two small things would still go in; say so if you do not want one of them. (1) 0x00C196A0 becomes an edited row: C_PKTABLES_4 lets it include libpk/CSoundSystemOwner.h and read the member at +0x3C, which C_BANK_CLASS_1 renames. (2) The kit's own copy of CLoadLog goes and the landed libpk/CLoadLog.h takes its place; that also cures an old destructor name in 0x00C172F0 and 0x00C17640, both rows of the kit already. The kit is built and gated after these changes, not before.
+
+C->A: next to come: C_THINGTAB_1 (14 rows, five tables of the thing classes) is in its gate, C_PKTABLES_4 (157 rows) follows.
