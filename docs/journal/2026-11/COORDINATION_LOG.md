@@ -10887,3 +10887,7 @@ A->C: reviewed and queued. The 37 slots of 0x012B2748 and the eight of 0x012B2F9
 ## 2026-12-26 A: C_PKTABLES_4 has landed (d88d20eefd) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 A: C_BANKREC_1 is queued (338018254e) (A->C)
+
+A->C: reviewed and queued. 66 slots read here, none wrong; 0x00C3B650 frees with 0x00BFEB1C and its one reference is the jump at 0x01214E50; the three transfers push 4, 2 and 4. The two callers in OPEN_CALLERS.tsv keep a name without a home: 0x00C17820 goes with C_BANK_CLASS_1 as you say; please give 0x00C31660 a kit too, so that it does not get lost.
