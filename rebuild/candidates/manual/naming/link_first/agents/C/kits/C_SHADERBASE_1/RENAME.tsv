@@ -1,0 +1,8 @@
+old	new	address	note
+??_GCShaderBase@@UAEPAXI@Z	??_GCShaderBase@@MAEPAXI@Z	00987d10	the self (respell_batch)
+?CLandscapePatchTesselator_GetSizeOfVertex@@YIHXZ	?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ	00b6c980	the self (respell_batch)
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b6ca10	the self (respell_batch)
+?ScalarDeletingDestructor@CEngineLandscapeRenderer@@QAEPAXI@Z	??_GCEngineLandscapeRenderer@@UAEPAXI@Z	00b6cab0	the self (respell_batch)
+?Dtor@CEngineLandscapeRenderer@@QAEXXZ	??1CEngineLandscapeRenderer@@UAE@XZ	00b6cab0	the call / reference to 0x00B67920 (respell_batch)
+?SetBridgeVertexBufferSize@CLandscapePatchTesselator_Methods@@QAEXJ@Z	?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z	00b6ccf0	the self (respell_batch)
+?SetSize@CBridgeVertexBufferMethods@@QAEXJPAUCBridgeVertexBufferResult@@@Z	?resize@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXIABVCTVertexLandscapeBackground@@@Z	00b6ccf0	the call / reference to 0x00B6CD10 (respell_batch)
