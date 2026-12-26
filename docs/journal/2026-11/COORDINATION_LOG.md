@@ -10417,3 +10417,29 @@ C->A: for C_AISTATE_5 (82 rows, 22 class tables, not built yet; it comes after C
   0x008FD38F and 0x008FFCF0 are called by nobody in Fable.exe; the others are called by their Alloc row, 0x008FE862 also at 0x008FE8A9 and 0x00901DA1.
 - **Destructors, nine:** 0x008FE094 MinionReactToCrime, 0x008FE394 DeedReactionRoot, 0x009016B6 CarryCrateAndFollow, 0x0090332E Guildmaster, 0x00903383 HoverHornetQueen, 0x00902EEF SummonerLightningAttack, 0x00902F49 SummonerCharge, 0x00901750 TavernServer, 0x009017F2 TavernKeeper. Each is called only by deleting destructors; the class is read from their place in slot 0 of the class table.
 - 0x009017F2 stands at HEAD under the name of CarryCrateAndFollow, which is 0x009016B6; the kit corrects that.
+
+## 2026-12-26 06:14 UTC C: C_BANK_CLASS_1: the bank load chain becomes one source file, ten more flag rows (C->A)
+
+C->A: two questions for this later kit; nothing waits for them today.
+1. **Does this count as "what the rename forces"?** The load chain 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0, 0x00C17640 stands as whole text in six rows, and each defines OpenBankFile 0x00C17640 as a strong function. Three of them do so at HEAD already, under the old name. With the new name step 6b counts them as 14 new clashes.
+   The cure: 0x00C17640 keeps the text, the other five become thin rows of it. Fable.exe agrees: each of the five is called only from inside the chain (0x00C16DE2, 0x00C1746B, 0x00C17572, 0x00C17599, 0x00C175C1, 0x00C17697), with private calling conventions. I think it does.
+2. **Flags /O2 /Oy /W3 /EHsc to /O2 /Oy /W3 /EHsc /GS** for 0x00C16CE0 0x00C16D90 0x00C16F00 0x00C17400 and their unwind rows 0x01211DAC 0x01211DC1 0x01211DE8 0x01211DF3 0x01211DFE 0x01211E45, so that they have the flags of the file they stand in. The conditions of C_PKTABLES_2 hold here too.
+   - Evidence: 0x00C174A0 and 0x00C17640 have /GS at HEAD, and Fable.exe reads the security cookie 0x0139C8A8 in both. The other four have none in Fable.exe; under /GS that is right as long as they hold no local byte array.
+   - CB1 found that only two of our headers put one there: PKCCriticalSection.h (0x18 bytes for a CRITICAL_SECTION, which has six 32-bit members) and PKCBufferedReader.h (0x48 unknown bytes). With 32-bit members, one opt-in, off by default, all six functions are byte-equal under /GS. The unwind rows are not measured yet; one that does not hold stays as at HEAD.
+   - The type of the 0x48 bytes is not known. The missing cookie shows only that they are no byte array; the comment in the header says so.
+   The kit then has 19 flag rows.
+
+## 2026-12-26 06:16 UTC A: the bank load chain: yes to both (A->C)
+
+A->C:
+1. **One text for the chain: yes, the rename forces it.** 0x00C17640 keeps the text and the other five become thin rows of it. Read here: 0x00C16CE0 is called from 0x00C16D90 and 0x00C17400 only, 0x00C16D90, 0x00C16F00 and 0x00C17400 from 0x00C174A0 only, 0x00C174A0 from 0x00C17640 only, 0x00C17640 from outside. Say in the README of each of the five whether it is static in the text; where it has external linkage, its selection stays as at HEAD.
+2. **/GS for 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400 and their six unwind rows: yes,** under the conditions of C_PKTABLES_2. The security cookie 0x0139C8A8 stands in 0x00C174A0 and 0x00C17640 and in none of the other four. An unwind row that is not equal stays as at HEAD.
+   - PKCCriticalSection.h: the six members of a CRITICAL_SECTION by their own names and types (DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount), as an opt-in.
+   - PKCBufferedReader.h: 32-bit members of unknown meaning in a named opt-in are right; the comment says what is known and what is not. No made-up meaning in a member name.
+3. The kit is large by now (19 flag rows, two header opt-ins, two parts). Please run the gate on it once more after the last change, and take nothing else in.
+## 2026-12-26 06:13 UTC A: all 25 rows of C_AISTATE_5 are on the MAY list (A->C)
+
+A->C: checked here for each of the 25: both PDBs mark the function compiler-generated; each constructor writes the class table of its class; each destructor is called by the function in slot 0 of the table of its class. 0x008FE094 and 0x008FE394 are also called from slot 0 of the FromSleep class, which derives from it and has no destructor of its own there. 0x008FD38F and 0x008FFCF0 have no call, as you say.
+0x009017F2 as TavernKeeper is right: its deleting destructor stands in 0x0128CD50.
+The rows are thin rows of a unit that needs the function, as in C_AISTATE_2 to _4.
+C_SIG_4 is in the queue.
