@@ -56001,9 +56001,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f7d0'
-        Module = 'CVtable_012b5de0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'CLandscapeBackgroundPatch_00c3f7d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -68399,7 +68400,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ee50'
-        Module = 'CVtable_012b9174'
+        Module = 'CSalOutputNull'
         Source = '00/c5/Clear_Clear_00c5ee50.cpp'
         TestSource = '00/c5/Clear_Clear_00c5ee50_test.cpp'
         PassPattern = 'OK_00c5ee50'
@@ -76838,16 +76839,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f680'
-        Module = '_global'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f680.cpp'
         TestSource = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'PASS_00c3f680'
     }
     [pscustomobject]@{
         Address = '00c3f7f0'
-        Module = '_global'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f7f0.cpp'
         TestSource = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f7f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'PASS_00c3f7f0'
     }
     [pscustomobject]@{
@@ -82629,9 +82632,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f090'
-        Module = 'CVtable_012b5be0'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3f090'
     }
     [pscustomobject]@{
@@ -82644,9 +82648,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f690'
-        Module = 'CVtable_012b5d40'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'PASS_00c3f690'
     }
     [pscustomobject]@{
@@ -82780,21 +82785,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57440'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440_test.cpp'
         PassPattern = 'PASS_00c57440'
     }
     [pscustomobject]@{
         Address = '00c57d60'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60_test.cpp'
         PassPattern = 'PASS_00c57d60'
     }
     [pscustomobject]@{
         Address = '00c59250'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_scalardeletingdestructor_00c59250.cpp'
         TestSource = '00/c5/CMixBuffer_scalardeletingdestructor_00c59250_test.cpp'
         PassPattern = '00c59250_TEST PASS'
@@ -82808,7 +82813,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5da40'
-        Module = 'CVtable_012b8fcc'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40.cpp'
         TestSource = '00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40_test.cpp'
         PassPattern = 'PASS_00c5da40'
@@ -82822,7 +82827,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ef40'
-        Module = 'CVtable_012b9174'
+        Module = 'CSalOutputNull'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40_test.cpp'
         PassPattern = 'PASS_00c5ef40'
@@ -107756,21 +107761,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57400'
-        Module = '_gapscan'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/gapscan_sub00c57400_00c57400.cpp'
         TestSource = '00/c5/gapscan_sub00c57400_00c57400_test.cpp'
         PassPattern = 'PASS_00c57400'
     }
     [pscustomobject]@{
         Address = '00c59240'
-        Module = '_gapscan'
+        Module = 'CSalMixer'
         Source = '00/c5/gapscan_sub00c59240_00c59240.cpp'
         TestSource = '00/c5/gapscan_sub00c59240_00c59240_test.cpp'
         PassPattern = 'PASS_00c59240'
     }
     [pscustomobject]@{
         Address = '00c5d780'
-        Module = '_gapscan'
+        Module = 'CSalOutputMM'
         Source = '00/c5/gapscan_sub00c5d780_00c5d780.cpp'
         TestSource = '00/c5/gapscan_sub00c5d780_00c5d780_test.cpp'
         PassPattern = 'PASS_00c5d780'
@@ -107784,21 +107789,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ee10'
-        Module = '_gapscan'
+        Module = 'CSalOutputNull'
         Source = '00/c5/gapscan_sub00c5ee10_00c5ee10.cpp'
         TestSource = '00/c5/gapscan_sub00c5ee10_00c5ee10_test.cpp'
         PassPattern = 'PASS_00c5ee10'
     }
     [pscustomobject]@{
         Address = '00c5eea0'
-        Module = '_gapscan'
+        Module = 'CSalOutputNull'
         Source = '00/c5/gapscan_sub00c5eea0_00c5eea0.cpp'
         TestSource = '00/c5/gapscan_sub00c5eea0_00c5eea0_test.cpp'
         PassPattern = 'PASS_00c5eea0'
     }
     [pscustomobject]@{
         Address = '00c5eee0'
-        Module = '_gapscan'
+        Module = 'CSalOutputNull'
         Source = '00/c5/gapscan_sub00c5eee0_00c5eee0.cpp'
         TestSource = '00/c5/gapscan_sub00c5eee0_00c5eee0_test.cpp'
         PassPattern = 'PASS_00c5eee0'
@@ -122912,14 +122917,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57ef0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_CMixBuffer_00c57ef0.cpp'
         TestSource = '00/c5/CMixBuffer_CMixBuffer_00c57ef0_test.cpp'
         PassPattern = '00c57ef0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c592c0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_CLimiter_00c592c0.cpp'
         TestSource = '00/c5/CLimiter_CLimiter_00c592c0_test.cpp'
         PassPattern = '00c592c0_TEST PASS'
@@ -123454,7 +123459,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d600'
-        Module = '_gapscan'
+        Module = 'CSalOutputMM'
         Source = '00/c5/gapscan_sub00c5d600_00c5d600.cpp'
         TestSource = '00/c5/gapscan_sub00c5d600_00c5d600_test.cpp'
         PassPattern = 'PASS_00c5d600'
@@ -134343,16 +134348,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f660'
-        Module = 'C3DAnimationUtil'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f660.cpp'
         TestSource = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c3f660_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3f7b0'
-        Module = 'C3DAnimationUtil'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f7b0.cpp'
         TestSource = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f7b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c3f7b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -134429,7 +134436,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c573e0'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c573e0.cpp'
         TestSource = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c573e0_test.cpp'
         PassPattern = '00c573e0_TEST PASS'
@@ -140561,7 +140568,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c595a0'
-        Module = 'CVtable_012b8f64'
+        Module = 'CSalLimiter'
         Source = '00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0.cpp'
         TestSource = '00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0_test.cpp'
         PassPattern = '00c595a0_TEST PASS'
@@ -185120,7 +185127,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d690'
-        Module = '_unattributed'
+        Module = 'CSalOutputMM'
         Source = '00/c5/unattributed_IsBelow00c5d690_00c5d690.cpp'
         TestSource = '00/c5/unattributed_IsBelow00c5d690_00c5d690_test.cpp'
         PassPattern = '00c5d690_TEST PASS'
@@ -185851,7 +185858,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c577b0'
-        Module = '_unattributed'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/unattributed_CActionParamCountedPointer00c577b0_00c577b0.cpp'
         TestSource = '00/c5/unattributed_CActionParamCountedPointer00c577b0_00c577b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185859,7 +185866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5eef0'
-        Module = '_unattributed'
+        Module = 'CSalOutputNull'
         Source = '00/c5/unattributed_CActionParamCountedPointer00c5eef0_00c5eef0.cpp'
         TestSource = '00/c5/unattributed_CActionParamCountedPointer00c5eef0_00c5eef0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186707,7 +186714,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d790'
-        Module = 'CCreatureAction_SummonerFlameSlice'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_00c5d790.cpp'
         TestSource = '00/c5/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_00c5d790_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187021,7 +187028,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f030'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3f030.cpp'
         TestSource = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3f030_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187205,7 +187212,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3efa0'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3efa0.cpp'
         TestSource = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3efa0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192413,7 +192420,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d6b0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_WriteWaveBuffer_00c5d6b0.cpp'
         TestSource = '00/c5/CAudioWaveOut_WriteWaveBuffer_00c5d6b0_test.cpp'
         PassPattern = '00c5d6b0_TEST PASS'
@@ -192604,7 +192611,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5eec0'
-        Module = 'CVtable_012b9174'
+        Module = 'CSalOutputNull'
         Source = '00/c5/CVtable012b9174_CVtable012b9174_00c5eec0.cpp'
         TestSource = '00/c5/CVtable012b9174_CVtable012b9174_00c5eec0_test.cpp'
         PassPattern = '00c5eec0_TEST PASS'
@@ -198060,7 +198067,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ee10'
-        Module = '_unattributed'
+        Module = 'CSalPlatform'
         Source = '00/c3/unattributed_CAnimationOwnerCreateNavigationLayer00c3ee10_00c3ee10.cpp'
         TestSource = '00/c3/unattributed_CAnimationOwnerCreateNavigationLayer00c3ee10_00c3ee10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -202272,7 +202279,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c592d0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_Clear_00c592d0.cpp'
         TestSource = '00/c5/CLimiter_Clear_00c592d0_test.cpp'
         PassPattern = '00c592d0_TEST PASS'
@@ -205459,7 +205466,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d750'
-        Module = 'CLockedHandler_00c5d750'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CLockedHandler00c5d750_CLockedHandler00c5d750_00c5d750.cpp'
         TestSource = '00/c5/CLockedHandler00c5d750_CLockedHandler00c5d750_00c5d750_test.cpp'
         PassPattern = '00c5d750_TEST PASS'
@@ -206833,7 +206840,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57780'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_CVtable012b8ed4_00c57780.cpp'
         TestSource = '00/c5/CVtable012b8ed4_CVtable012b8ed4_00c57780_test.cpp'
         PassPattern = '00c57780_TEST PASS'
@@ -226805,7 +226812,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d610'
-        Module = 'CWaveOutDevice'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CWaveOutDevice_Close_00c5d610.cpp'
         TestSource = '00/c5/CWaveOutDevice_Close_00c5d610_test.cpp'
         PassPattern = '00c5d610_TEST PASS'
@@ -268236,7 +268243,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d7f0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_Initialize_00c5d7f0.cpp'
         TestSource = '00/c5/CAudioWaveOut_Initialize_00c5d7f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -308352,7 +308359,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57c90'
-        Module = 'COpenALVoice'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/COpenALVoice_UnqueueBuffer_00c57c90.cpp'
         TestSource = '00/c5/COpenALVoice_UnqueueBuffer_00c57c90_test.cpp'
         PassPattern = '00c57c90_TEST PASS'
@@ -308387,21 +308394,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c591f0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_CMixBuffer_00c591f0.cpp'
         TestSource = '00/c5/CMixBuffer_CMixBuffer_00c591f0_test.cpp'
         PassPattern = '00c591f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c592f0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_UpdateEnvelope_00c592f0.cpp'
         TestSource = '00/c5/CLimiter_UpdateEnvelope_00c592f0_test.cpp'
         PassPattern = '00c592f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c59570'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_CLimiter_00c59570.cpp'
         TestSource = '00/c5/CLimiter_CLimiter_00c59570_test.cpp'
         PassPattern = '00c59570_TEST PASS'
@@ -334967,7 +334974,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d4b0'
-        Module = '_global'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/global_AddInt128Block00c5d4b0_00c5d4b0.cpp'
         TestSource = '00/c5/global_AddInt128Block00c5d4b0_00c5d4b0_test.cpp'
         PassPattern = '00c5d4b0_TEST PASS'
@@ -350010,7 +350017,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f000'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLimitedMixBuffer_Reset_00c3f000.cpp'
         TestSource = '00/c3/CLimitedMixBuffer_Reset_00c3f000_test.cpp'
         PassPattern = '00c3f000_TEST PASS'
@@ -350432,49 +350439,49 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57420'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/CVtable012b8e20_Create_00c57420.cpp'
         TestSource = '00/c5/CVtable012b8e20_Create_00c57420_test.cpp'
         PassPattern = '00c57420_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57460'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_Initialize_00c57460.cpp'
         TestSource = '00/c5/CVtable012b8ed4_Initialize_00c57460_test.cpp'
         PassPattern = '00c57460_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57af0'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_IsChunkReady_00c57af0.cpp'
         TestSource = '00/c5/CVtable012b8ed4_IsChunkReady_00c57af0_test.cpp'
         PassPattern = '00c57af0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c58000'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd32_00c58000.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd32_00c58000_test.cpp'
         PassPattern = '00c58000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c58040'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd32Gain_00c58040.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd32Gain_00c58040_test.cpp'
         PassPattern = '00c58040_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c580c0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd16_00c580c0.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd16_00c580c0_test.cpp'
         PassPattern = '00c580c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c591c0'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c5/CLimitedMixBuffer_WriteChannel_00c591c0.cpp'
         TestSource = '00/c5/CLimitedMixBuffer_WriteChannel_00c591c0_test.cpp'
         PassPattern = '00c591c0_TEST PASS'
@@ -350537,21 +350544,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d490'
-        Module = 'CVtable_012b5de0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/CVtable012b5de0_MixAddFloat_00c5d490.cpp'
         TestSource = '00/c5/CVtable012b5de0_MixAddFloat_00c5d490_test.cpp'
         PassPattern = '00c5d490_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5d5f0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_Initialize_00c5d5f0.cpp'
         TestSource = '00/c5/CAudioWaveOut_Initialize_00c5d5f0_test.cpp'
         PassPattern = '00c5d5f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5d6a0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_LockChunk_00c5d6a0.cpp'
         TestSource = '00/c5/CAudioWaveOut_LockChunk_00c5d6a0_test.cpp'
         PassPattern = '00c5d6a0_TEST PASS'
@@ -350628,21 +350635,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57f20'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAddFloat_00c57f20.cpp'
         TestSource = '00/c5/CMixBuffer_MixAddFloat_00c57f20_test.cpp'
         PassPattern = '00c57f20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57f60'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAddFloatGain16_00c57f60.cpp'
         TestSource = '00/c5/CMixBuffer_MixAddFloatGain16_00c57f60_test.cpp'
         PassPattern = '00c57f60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57fc0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAddFloatGain_00c57fc0.cpp'
         TestSource = '00/c5/CMixBuffer_MixAddFloatGain_00c57fc0_test.cpp'
         PassPattern = '00c57fc0_TEST PASS'
@@ -352621,14 +352628,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57d80'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_UnlockChunk_00c57d80.cpp'
         TestSource = '00/c5/CVtable012b8ed4_UnlockChunk_00c57d80_test.cpp'
         PassPattern = '00c57d80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c58140'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd16Ramp_00c58140.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd16Ramp_00c58140_test.cpp'
         PassPattern = '00c58140_TEST PASS'
@@ -360823,14 +360830,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57f00'
-        Module = 'CUnprovenAudioBuffer_00C591F0'
+        Module = 'CSalMixer'
         Source = '00/c5/CUnprovenAudioBuffer00C591F0_Clear_00c57f00.cpp'
         TestSource = '00/c5/CUnprovenAudioBuffer00C591F0_Clear_00c57f00_test.cpp'
         PassPattern = '00c57f00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5c050'
-        Module = 'CUnprovenMMXAudioBuffer_00C3F660'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c5/CUnprovenMMXAudioBuffer00C3F660_Clear_00c5c050.cpp'
         TestSource = '00/c5/CUnprovenMMXAudioBuffer00C3F660_Clear_00c5c050_test.cpp'
         PassPattern = '00c5c050_TEST PASS'
@@ -360851,14 +360858,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5c070'
-        Module = 'CUnprovenMMXAudioBuffer_00C3F660'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c5/CUnprovenMMXAudioBuffer00C3F660_MixShortGain_00c5c070.cpp'
         TestSource = '00/c5/CUnprovenMMXAudioBuffer00C3F660_MixShortGain_00c5c070_test.cpp'
         PassPattern = '00c5c070_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5d510'
-        Module = 'CUnprovenSSEAudioBuffer_00C3F7B0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/CUnprovenSSEAudioBuffer00C3F7B0_MixShortGain_00c5d510.cpp'
         TestSource = '00/c5/CUnprovenSSEAudioBuffer00C3F7B0_MixShortGain_00c5d510_test.cpp'
         PassPattern = '00c5d510_TEST PASS'
@@ -365667,7 +365674,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57b60'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_QueueChunk_00c57b60.cpp'
         TestSource = '00/c5/CVtable012b8ed4_QueueChunk_00c57b60_test.cpp'
         PassPattern = '00c57b60_TEST PASS'
@@ -365719,7 +365726,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c579c0'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp'
         TestSource = '00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0_test.cpp'
         PassPattern = '00c579c0_TEST PASS'
@@ -371329,7 +371336,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c593c0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_Process_00c593c0.cpp'
         TestSource = '00/c5/CLimiter_Process_00c593c0_test.cpp'
         PassPattern = '00c593c0_TEST PASS'
@@ -381323,7 +381330,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57410'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/CVtable012b8e20_CVtable012b8e20_00c57410.cpp'
         TestSource = '00/c5/CVtable012b8e20_CVtable012b8e20_00c57410_test.cpp'
         PassPattern = '00c57410_TEST PASS'
@@ -387929,7 +387936,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57800'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_CreateAndPlay_00c57800.cpp'
         TestSource = '00/c5/CVtable012b8ed4_CreateAndPlay_00c57800_test.cpp'
         PassPattern = '00c57800_TEST PASS'
@@ -394241,14 +394248,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57490'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_Close_00c57490.cpp'
         TestSource = '00/c5/CVtable012b8ed4_Close_00c57490_test.cpp'
         PassPattern = '00c57490_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5c090'
-        Module = 'CVtable_012b5d40'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c5/CVtable012b5d40_MixAdd16Ramp_00c5c090.cpp'
         TestSource = '00/c5/CVtable012b5d40_MixAdd16Ramp_00c5c090_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -394256,7 +394263,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d530'
-        Module = 'CVtable_012b5de0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/CVtable012b5de0_MixAdd16Ramp_00c5d530.cpp'
         TestSource = '00/c5/CVtable012b5de0_MixAdd16Ramp_00c5d530_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -416524,7 +416531,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d720'
-        Module = '_global'
+        Module = 'CSalOutputMM'
         Source = '00/c5/global_WaveOutProc_00c5d720.cpp'
         TestSource = '00/c5/global_WaveOutProc_00c5d720_test.cpp'
         PassPattern = '00c5d720_TEST PASS'
@@ -417244,7 +417251,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c574a0'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_LockChunk_00c574a0.cpp'
         TestSource = '00/c5/CVtable012b8ed4_LockChunk_00c574a0_test.cpp'
         PassPattern = '00c574a0_TEST PASS'

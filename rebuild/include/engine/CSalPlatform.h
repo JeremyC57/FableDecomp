@@ -193,7 +193,11 @@ private:
  bool SetSWOutputConfig();
  // Descriptive native-only split helpers; exact original names unavailable.
  bool CreateSwDirectSound(const CPLATFORMDESC*);
+#ifdef FABLE_RETAIL_CSALPLATFORM_CREATE_SW_OPENAL   // 0x00C3EE10 builds CSalOutputOpenAL, no DirectSound output (rows 0x00C3EE10, 0x00C3F9D0; descriptive)
+ bool CreateSwOpenAL(const CPLATFORMDESC*);
+#else
  bool CreateSwBufferedDirectSound(const CPLATFORMDESC*);
+#endif
 #endif
  CSalMixer *m_pMixer;
  CSalXTC m_xtcFront;

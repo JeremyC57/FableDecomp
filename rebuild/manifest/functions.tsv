@@ -46357,11 +46357,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3ec20	CreateHardwareVoiceB	CCodaSystem	unknown	undefined	0		0			discovered	gapscan		chunk 900 split: vtable 0x012B5BC0 slot 5 (cell 0x012B5BD4)					
 00c3ec30	InitializeWithDefaults	CAnimationEnvironment	unknown	undefined	0		0	yes	accepted									
 00c3ec80	CreateSwDirectSound	CSalPlatform	unknown	undefined	0		0	yes	accepted									
-00c3ee10	CreateNavigationLayerAction	CTCHeroStats::CTCHeroStats	unknown	undefined	0		0	yes	accepted									
-00c3efa0	CLimitedMixBuffer	CLimitedMixBuffer	__thiscall	void	1	CArenaRoundDef *	1	yes	accepted									
-00c3f000	Reset	CLimitedMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c3f030	~CLimitedMixBuffer	CLimitedMixBuffer	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
-00c3f090	vfunc_0	CVtable_012b5be0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
+00c3ee10	CreateSwOpenAL	CSalPlatform	unknown	undefined	0		0	yes	accepted									
+00c3efa0	CSalMixerLimiter	CSalMixerLimiter	__thiscall	void	1	CArenaRoundDef *	1	yes	accepted									
+00c3f000	Reset	CSalMixerLimiter	unknown	undefined	0		0			discovered	gapscan							
+00c3f030	~CSalMixerLimiter	CSalMixerLimiter	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
+00c3f090	scalar_deleting_destructor	CSalMixerLimiter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
 00c3f0b0	`vector deleting destructor'	CSalSw3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c3f110	CCombatRenderer_SetRenderScale	_global	unknown	undefined	0		0	yes	accepted									
 00c3f280	GetFallbackSpeakerMode	CAudioOutput_00c3f280	unknown	undefined	0		0	yes	accepted									
@@ -46386,15 +46386,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3f620	~CSalSwVoice	CSalSwVoice	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_CMapUnwindDestructor_00c3f620.cpp
 00c3f630	~CSalSw2DVoice	CSalSw2DVoice	__thiscall	void	1	vector<bool,std::allocator<bool>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\vectorbool_Dtor_00c3f630.cpp
 00c3f640	`scalar deleting destructor'	CSalSwVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f640.cpp
-00c3f660	C3DAnimationUtil	C3DAnimationUtil	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c3f680	TailJmp__CParticleSet_00c3f030_00c3f680	_global	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f680.cpp
-00c3f690	vfunc_0	CVtable_012b5d40	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp
+00c3f660	CSalMixerLimiterMMX	CSalMixerLimiterMMX	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c3f680	~CSalMixerLimiterMMX	CSalMixerLimiterMMX	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f680.cpp
+00c3f690	scalar_deleting_destructor	CSalMixerLimiterMMX	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp
 00c3f6b0	`vector deleting destructor'	CSalSw2DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c3f710	SetRenderScaleWithFallback	CCombatRenderer	unknown	undefined	0		0	yes	accepted									
 00c3f760	CSalSw2DVoice	CSalSw2DVoice	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
-00c3f7b0	C3DAnimationUtil	C3DAnimationUtil	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c3f7d0	vfunc_0	CVtable_012b5de0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp
-00c3f7f0	TailJmp__CParticleSet_00c3f030_00c3f7f0	_global	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f7f0.cpp
+00c3f7b0	CSalMixerLimiterSSE2	CSalMixerLimiterSSE2	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c3f7d0	scalar_deleting_destructor	CSalMixerLimiterSSE2	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp
+00c3f7f0	~CSalMixerLimiterSSE2	CSalMixerLimiterSSE2	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f7f0.cpp
 00c3f800	CTCHeroStats::InitializeActorArrays	CTCHeroStats	unknown	undefined	0		0	yes	accepted									
 00c3f970	Create_CAIStateGroupBase_00c3f970	_global	unknown	undefined	0		0	yes	accepted									
 00c3f9d0	CTCHeroStats::InitializeCombatEnvironment	CTCHeroStats	unknown	undefined	0		0	yes	accepted									
@@ -47093,13 +47093,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57310	~CSalOutputDs	CSalOutputDs	__thiscall	void	1	CDisplayManager *	1	yes	accepted									
 00c57380	CreateBuffer	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
 00c573c0	`scalar deleting destructor'	CSalOutputDs	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c573c0.cpp
-00c573e0	CVtable_012b8e20	CVtable_012b8e20	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c57400	sub_00c57400	_global	unknown	undefined	0		0			discovered	gapscan							
-00c57410	~CVtable_012b8e20	CVtable_012b8e20	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
-00c57420	Create	CVtable_012b8e20	unknown	undefined	0		0			discovered	gapscan							
-00c57440	vfunc_0	CVtable_012b8e20	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp
-00c57460	Initialize	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
-00c57490	Close	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
+00c573e0	CSalOutputOpenALReverb	CSalOutputOpenALReverb	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c57400	GetMinBufferSamples	CSalOutputOpenAL	unknown	undefined	0		0			discovered	gapscan							
+00c57410	~CSalOutputOpenALReverb	CSalOutputOpenALReverb	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
+00c57420	CreateReverbBuffer	CSalOutputOpenALReverb	unknown	undefined	0		0			discovered	gapscan							
+00c57440	scalar_deleting_destructor	CSalOutputOpenALReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp
+00c57460	Create	CSalOutputOpenAL	unknown	undefined	0		0			discovered	gapscan							
+00c57490	Release	CSalOutputOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c574b0	GenSources	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57500	DeleteSources	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57550	SourceI	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
@@ -47109,24 +47109,24 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57690	SourceQueueBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c576e0	SourceUnqueueBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57730	GetEnumValue	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c57780	CVtable_012b8ed4	CVtable_012b8ed4	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
-00c577b0	~CVtable_012b8ed4	CVtable_012b8ed4	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c57800	sub_00c57800	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c579c0	ReleaseBuffer	CVtable_012b8ed4	unknown	undefined	0		0	yes	accepted									
-00c57af0	IsChunkReady	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
-00c57b60	QueueChunk	CVtable_012b8ed4	unknown	undefined	0		0	yes	accepted									
-00c57c90	UnqueueBuffer	COpenALVoice	unknown	undefined	0		0	yes	accepted									
-00c57d60	vfunc_0	CVtable_012b8ed4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp
-00c57d80	UnlockChunk	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
-00c57ef0	~CMixBuffer	CMixBuffer	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c57ef0.cpp
-00c57f00	Clear	CUnprovenAudioBuffer_00C591F0	unknown	undefined	0		0			discovered	gapscan							
-00c57f20	MixAddFloat	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c57f60	MixAddFloatGain16	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c57fc0	MixAddFloatGain	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c58000	MixAdd32	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c58040	MixAdd32Gain	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c580c0	MixAdd16	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c58140	MixAdd16Ramp	CMixBuffer	unknown	undefined	0		0			discovered	gapscan							
+00c57780	CSalOutputOpenAL	CSalOutputOpenAL	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
+00c577b0	~CSalOutputOpenAL	CSalOutputOpenAL	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00c57800	CreateBuffer	CSalOutputOpenAL	unknown	undefined	0		0			discovered	gapscan							
+00c579c0	ReleaseBuffer	CSalOutputOpenAL	unknown	undefined	0		0	yes	accepted									
+00c57af0	FrameIsReady	CSalOutputOpenAL	unknown	undefined	0		0			discovered	gapscan							
+00c57b60	QueueFrame	CSalOutputOpenAL	unknown	undefined	0		0	yes	accepted									
+00c57c90	UnqueueFrame	CSalOutputOpenAL	unknown	undefined	0		0	yes	accepted									
+00c57d60	scalar_deleting_destructor	CSalOutputOpenAL	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp
+00c57d80	FrameUnlock	CSalOutputOpenAL	unknown	undefined	0		0			discovered	gapscan							
+00c57ef0	~CSalMixer	CSalMixer	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c57ef0.cpp
+00c57f00	MixFrameClear	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c57f20	MixFrame	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c57f60	MixFrame	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c57fc0	MixFrame	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c58000	MixFrame	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c58040	MixFrame	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c580c0	MixFrame	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c58140	MixFrameFade	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
 00c581d0	MixMono16	CMixBuffer	__thiscall	void	1	C3DMesh2 *	1	yes	accepted									
 00c58210	MixMono16Ramped	CMixBuffer	unknown	undefined	0		0	yes	accepted									
 00c58270	MixStereoFloat	CMixBuffer	unknown	undefined	0		0	yes	accepted									
@@ -47140,16 +47140,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c58ab0	AudioFormat_DecodeMultiChannel_Shifted	_global	unknown	undefined	0		0	yes	accepted									
 00c58ce0	AudioFormat_DecodeMultiChannelWithDeltas	_global	unknown	undefined	0		0	yes	accepted									
 00c590e0	GetFrame	CSalMixer	__thiscall	void	3	CSalMixer *, short *, unsigned int	3			discovered	gapscan							
-00c591c0	WriteChannel	CLimitedMixBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c591f0	CMixBuffer	CMixBuffer	unknown	undefined	0		0	yes	accepted									
-00c59240	sub_00c59240	_global	unknown	undefined	0		0			discovered	gapscan							
-00c59250	`scalar deleting destructor'	CMixBuffer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c59250.cpp
-00c592c0	~CLimiter	CLimiter	unknown	undefined	0		0	unmeasured	review-low						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\global_CtorSetVtable012b8f64_00c592c0.cpp
-00c592d0	Clear	CLimiter	__thiscall	undefined	1	CEntry *	0	yes	accepted									
-00c592f0	UpdateEnvelope	CLimiter	unknown	undefined	0		0	yes	accepted									
-00c593c0	Process	CLimiter	unknown	undefined	0		0	yes	accepted									
-00c59570	CLimiter	CLimiter	unknown	undefined	0		0	unmeasured	review-medium									
-00c595a0	ScalarDeletingDestructor	CVtable_012b8f64	unknown	undefined	0		0			discovered	gapscan							
+00c591c0	GetFrame	CSalMixerLimiter	unknown	undefined	0		0			discovered	gapscan							
+00c591f0	CSalMixer	CSalMixer	unknown	undefined	0		0	yes	accepted									
+00c59240	Reset	CSalMixer	unknown	undefined	0		0			discovered	gapscan							
+00c59250	scalar_deleting_destructor	CSalMixer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c59250.cpp
+00c592c0	~CSalLimiter	CSalLimiter	unknown	undefined	0		0	unmeasured	review-low						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\global_CtorSetVtable012b8f64_00c592c0.cpp
+00c592d0	Reset	CSalLimiter	__thiscall	undefined	1	CEntry *	0	yes	accepted									
+00c592f0	ProcessAGCSample	CSalLimiter	unknown	undefined	0		0	yes	accepted									
+00c593c0	ProcessFrame	CSalLimiter	unknown	undefined	0		0	yes	accepted									
+00c59570	CSalLimiter	CSalLimiter	unknown	undefined	0		0	unmeasured	review-medium									
+00c595a0	scalar_deleting_destructor	CSalLimiter	unknown	undefined	0		0			discovered	gapscan							
 00c595e0	exp	_global	unknown	undefined	0		0	yes	accepted									
 00c596a0	CSalVoice	CSalVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c596c0	`scalar deleting destructor'	CSalVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c596c0.cpp
@@ -47202,9 +47202,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5bd00	InitParams	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5be20	ScaleAccumulate16MMX_00c5be20	_global	unknown	undefined	0		0	yes	accepted									
 00c5bef0	CUnprovenMixKernel_00c5bef0	_global	unknown	undefined	0		0	yes	accepted									
-00c5c050	Clear	CUnprovenMMXAudioBuffer_00C3F660	unknown	undefined	0		0			discovered	gapscan							
-00c5c070	MixShortGain	CUnprovenMMXAudioBuffer_00C3F660	unknown	undefined	0		0			discovered	gapscan							
-00c5c090	MixAdd16Ramp	CVtable_012b5d40	unknown	undefined	0		0			discovered	gapscan							
+00c5c050	MixFrameClear	CSalMixerLimiterMMX	unknown	undefined	0		0			discovered	gapscan							
+00c5c070	MixFrame	CSalMixerLimiterMMX	unknown	undefined	0		0			discovered	gapscan							
+00c5c090	MixFrameFade	CSalMixerLimiterMMX	unknown	undefined	0		0			discovered	gapscan							
 00c5c0b0	Pow10_00c5c0b0	_global	unknown	undefined	0		0	yes	accepted									
 00c5c130	sal_levelToGain	_global	unknown	undefined	0		0	yes	accepted									
 00c5c1b0	Create	CSalSw2DVoice	unknown	undefined	0		0			discovered	gapscan							
@@ -47233,25 +47233,25 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5d2e0	AccumulateFloatBlockSSE2	_global	unknown	undefined	0		0	yes	accepted									
 00c5d370	AddInt128Block	_global	unknown	undefined	0		0	yes	accepted									
 00c5d3f0	AddInt128Block_00c5d3f0	_global	unknown	undefined	0		0	yes	accepted									
-00c5d490	MixAddFloat	CVtable_012b5de0	unknown	undefined	0		0			discovered	gapscan							
-00c5d4b0	AddInt128Block_00c5d4b0	_global	unknown	undefined	0		0	yes	accepted									
-00c5d510	MixShortGain	CUnprovenSSEAudioBuffer_00C3F7B0	unknown	undefined	0		0			discovered	gapscan							
-00c5d530	MixAdd16Ramp	CVtable_012b5de0	unknown	undefined	0		0			discovered	gapscan							
+00c5d490	MixFrame	CSalMixerLimiterSSE2	unknown	undefined	0		0			discovered	gapscan							
+00c5d4b0	MixFrame	CSalMixerLimiterSSE2	unknown	undefined	0		0	yes	accepted									
+00c5d510	MixFrame	CSalMixerLimiterSSE2	unknown	undefined	0		0			discovered	gapscan							
+00c5d530	MixFrameFade	CSalMixerLimiterSSE2	unknown	undefined	0		0			discovered	gapscan							
 00c5d550	CFireEffectCreationSet	CFireEffectCreationSet	__thiscall	undefined	2	CFireEffectCreationSet *,CFireEffectCreationSet *	0	yes	accepted									
 00c5d570	CVtable_012b8fc8	CVtable_012b8fc8	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted									
 00c5d5b0	`scalar deleting destructor'	CVtable_012b8fc8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
-00c5d5f0	Initialize	CAudioWaveOut	unknown	undefined	0		0			discovered	gapscan							
-00c5d600	sub_00c5d600	_global	unknown	undefined	0		0			discovered	gapscan							
-00c5d610	Close	CWaveOutDevice	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
-00c5d690	IsBelow_00c5d690	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c5d6a0	LockChunk	CAudioWaveOut	unknown	undefined	0		0			discovered	gapscan							
-00c5d6b0	WriteWaveBuffer	CAudioWaveOut	unknown	undefined	0		0	yes	accepted									
+00c5d5f0	Create	CSalOutputMM	unknown	undefined	0		0			discovered	gapscan							
+00c5d600	Release	CSalOutputMM	unknown	undefined	0		0			discovered	gapscan							
+00c5d610	ReleaseBuffer	CSalOutputMM	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
+00c5d690	FrameIsReady	CSalOutputMM	unknown	undefined	0		0			discovered	gapscan							
+00c5d6a0	FrameLock	CSalOutputMM	unknown	undefined	0		0			discovered	gapscan							
+00c5d6b0	FrameUnlock	CSalOutputMM	unknown	undefined	0		0	yes	accepted									
 00c5d700	Decrement	CCountedSection_00c5d700	__thiscall	bool	2	CEngine *,C3DBoundingBox *	1	yes	accepted									
-00c5d750	CLockedHandler_00c5d750	CLockedHandler_00c5d750	__thiscall	undefined	1	CLoadingMemoryFailureHandler *	0	yes	accepted									
-00c5d780	sub_00c5d780	_global	unknown	undefined	0		0			discovered	gapscan							
-00c5d790	~CCreatureAction_SummonerFlameSlice	CCreatureAction_SummonerFlameSlice	__thiscall	undefined	3	CCreatureAction_SummonerFlameSlice *,CThingCreatureBase *,CThing *	0	yes	accepted									
-00c5d7f0	Initialize	CAudioWaveOut	unknown	undefined	0		0	yes	accepted									
-00c5da40	vfunc_0	CVtable_012b8fcc	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5da40.cpp
+00c5d750	CSalOutputMM	CSalOutputMM	__thiscall	undefined	1	CLoadingMemoryFailureHandler *	0	yes	accepted									
+00c5d780	GetMinBufferSamples	CSalOutputMM	unknown	undefined	0		0			discovered	gapscan							
+00c5d790	~CSalOutputMM	CSalOutputMM	__thiscall	undefined	3	CCreatureAction_SummonerFlameSlice *,CThingCreatureBase *,CThing *	0	yes	accepted									
+00c5d7f0	CreateBuffer	CSalOutputMM	unknown	undefined	0		0	yes	accepted									
+00c5da40	scalar_deleting_destructor	CSalOutputMM	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5da40.cpp
 00c5da70	IsWindows9x	_global	unknown	undefined	0		0	yes	accepted									
 00c5db30	CFourierAnalysis	CFourierAnalysis	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CFourierAnalysis_CFourierAnalysis_00c5db30.cpp
 00c5db40	FindDeviceInterface	CDSoundAccelerationQuery	unknown	undefined	0		0	yes	accepted									
@@ -47287,16 +47287,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5ed80	sub_00c5ed80	_global	unknown	undefined	0		0			discovered	gapscan							
 00c5ed90	CSalOutputKS	CSalOutputKS	__thiscall	undefined	1	CSpecialAbilitiesBattleChargeDef *	0	yes	accepted									
 00c5edf0	vfunc_0	CVtable_012b914c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp
-00c5ee10	sub_00c5ee10	_global	unknown	undefined	0		0			discovered	gapscan							
+00c5ee10	Create	CSalOutputNull	unknown	undefined	0		0			discovered	gapscan							
 00c5ee20	Uninitialize	CVtable_012b9174	unknown	undefined	0		0			discovered	gapscan							
-00c5ee50	ReleaseBuffer	CVtable_012b9174	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\Clear_Clear_00c5ee50.cpp
+00c5ee50	ReleaseBuffer	CSalOutputNull	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\Clear_Clear_00c5ee50.cpp
 00c5ee60	IsChunkReady	CVtable_012b9174	unknown	undefined	0		0			discovered	gapscan							
-00c5eea0	sub_00c5eea0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c5eea0	FrameLock	CSalOutputNull	unknown	undefined	0		0			discovered	gapscan							
 00c5eeb0	WriteBuffer	CVtable_012b9174	unknown	undefined	0		0			discovered	gapscan							
-00c5eec0	CVtable_012b9174	CVtable_012b9174	__thiscall	undefined	1	CBaseIntelligentPointer *	0	yes	accepted									
-00c5eee0	sub_00c5eee0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c5eef0	~CActionParamCountedPointer_00c5eef0	_unattributed	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c5ef40	vfunc_0	CVtable_012b9174	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
+00c5eec0	CSalOutputNull	CSalOutputNull	__thiscall	undefined	1	CBaseIntelligentPointer *	0	yes	accepted									
+00c5eee0	GetMinBufferSamples	CSalOutputNull	unknown	undefined	0		0			discovered	gapscan							
+00c5eef0	~CSalOutputNull	CSalOutputNull	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00c5ef40	scalar_deleting_destructor	CSalOutputNull	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
 00c5efa0	CImaAdpcmCodec	CImaAdpcmCodec	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CFourierAnalysis_CFourierAnalysis_00c5efa0.cpp
 00c5efb0	~CImaAdpcmCodec	CImaAdpcmCodec	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\E2_E2_00c5efb0.cpp
 00c5f000	CalculateEncodeAlignment	CImaAdpcmCodec	unknown	undefined	0		0	yes	accepted									
@@ -58804,7 +58804,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ba7990	CCountedPointer<CEngineSimulationBase>::DeleteData	CCountedPointer<CEngineSimulationBase>	unknown	undefined	0		0			discovered	function_partition							
 00c089e0	_global::NullAssertHook	_global	unknown	undefined	0		0			discovered	function_partition							
 00c271b0	_global::FullRange	_global	unknown	undefined	0		0			discovered	function_partition							
-00c5d720	_global::WaveOutProc	_global	unknown	undefined	0		0			discovered	function_partition							
+00c5d720	WaveCallback	CSalOutputMM	unknown	undefined	0		0			discovered	function_partition							
 00c5e330	CSalOutputKS::NotifyProc	CSalOutputKS	unknown	undefined	0		0			discovered	function_partition							
 00ca6f80	_global::EndOfStreamTimer	_global	unknown	undefined	0		0			discovered	function_partition							
 00c5e220	_global::dsEnumDevices	_global	unknown	undefined	0		0			discovered	function_partition							
@@ -58904,7 +58904,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f21880	NScript::CQ_ArenaScript::CRoth::Main	NScript::CQ_ArenaScript::CRoth	unknown	undefined	0		0			discovered	function_partition							
 00aac6c0	CCountedPointer<CSoundEmitterLH::CActiveSound>::DeleteData	CCountedPointer<CSoundEmitterLH::CActiveSound>	unknown	undefined	0		0			discovered	function_partition							
 00c3c4d0	SetRemoteDesc	CSalBufferBase	unknown	undefined	0		0			discovered	function_partition							
-00c574a0	CVtable_012b8ed4::LockChunk	CVtable_012b8ed4	unknown	undefined	0		0			discovered	function_partition							
+00c574a0	FrameLock	CSalOutputOpenAL	unknown	undefined	0		0			discovered	function_partition							
 00c5ee30	CSalOutputNull::CreateBuffer	CSalOutputNull	unknown	undefined	0		0			discovered	function_partition							
 00c5ca00	CSalSw2DVoice::MixChannel	CSalSw2DVoice	unknown	undefined	0		0			discovered	function_partition							
 00c088c0	CParam_012b1b70::Visit	CParam_012b1b70	unknown	undefined	0		0			discovered	function_partition							

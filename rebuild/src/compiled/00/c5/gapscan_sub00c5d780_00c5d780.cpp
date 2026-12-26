@@ -1,9 +1,13 @@
-// Leaf: ?ReturnConstant_00c5d780@T@@QAEHXZ
-// Name: ReturnConstant_00c5d780 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x1180. __fastcall this=ecx.
-struct T { int ReturnConstant_00c5d780(); };
-int T::ReturnConstant_00c5d780() { return 0x1180; }
+// CSalOutputMM::GetMinBufferSamples() -- slot 9: 0x1180 samples
+// Leaf: ?GetMinBufferSamples@CSalOutputMM@@UBEIXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5D780.
+// Name: one source, the GameCODA SDK 2.10 (CODAApi.lib, SalOutputMM.obj): the class whose table 0x012B8FCC holds this function in slot 9.
+// Naming (kit C_SALTABS_1): the self was ?ReturnConstant_00c5d780@T@@QAEHXZ.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "rebuild_abi.h"
+#include "engine/CSalOutputMM.h"
+
+unsigned int CSalOutputMM::GetMinBufferSamples() const
+{
+    return 0x1180;
+}

@@ -1,0 +1,10 @@
+00c3ee10,00c3f660,00c3f680,00c3f690,00c3f7b0,00c3f7d0,00c3f7f0,01215160,0121516b	??2CCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c3efa0,00c3f030,00c3f090,01215180,012151a0	??3@YAXPAX0@Z	listed: unbooked, unreached
+00c3f660,00c3f680,00c3f690,00c3f7b0,00c3f7d0,00c3f7f0	??0CSalCpuInfo@@QAE@XZ	listed: unbooked, unreached
+00c3f660,00c3f680,00c3f690,00c3f7b0,00c3f7d0,00c3f7f0	?HasMMX@CSalCpuInfo@@SA_NXZ	listed: unbooked, unreached
+00c3f660,00c3f680,00c3f690,00c3f7b0,00c3f7d0,00c3f7f0	?HasSSE2@CSalCpuInfo@@SA_NXZ	listed: unbooked, unreached
+00c57460	?IsLoaded@CSalOpenAL@@QBE_NXZ	listed: unbooked, unreached
+00c57780,00c57d60,00c591f0,00c5d750,00c5da40,00c5eec0,00c5ef40	??0CCodaObjectBase@@QAE@XZ	listed: unbooked, unreached
+00c57780,00c57d60,00c5d750,00c5da40,00c5eec0,00c5ef40	??0CSalOutput@@QAE@XZ	listed: unbooked, unreached
+00c5d6b0,00c5d720	?Enter@CSalMutex@@QAEXXZ	listed: unbooked, unreached
+00c5d6b0,00c5d720	?Leave@CSalMutex@@QAEXXZ	listed: unbooked, unreached

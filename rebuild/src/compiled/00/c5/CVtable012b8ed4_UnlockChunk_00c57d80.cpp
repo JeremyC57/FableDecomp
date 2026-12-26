@@ -1,19 +1,8 @@
-// CVtable_012b8ed4::UnlockChunk(void* chunk) -- hand a written chunk to the OpenAL source: unqueue every buffer the source has processed (alGetSourcei AL_BUFFERS_PROCESSED, then UnqueueBuffer per buffer), queue the new chunk (0x00C57B60), and restart the source (alSourcePlay) unless alGetSourcei AL_SOURCE_STATE reports AL_PLAYING
-// Leaf: ?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z
+// CSalOutputOpenAL::FrameUnlock(frame) -- slot 8: takes the finished buffers off the source, queues the new frame, starts the source again when it stands
+// Leaf: ?FrameUnlock@CSalOutputOpenAL@@UAEXPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C57D80, 239 bytes, thiscall `ret 4` (the chunk argument is not read).
-// Identity (descriptive; GameCODA has no PDB or RTTI): the slot after LockChunk of the OpenAL streaming buffer vtable
-//   0x012B8ED4 (reference 0x012B8EF4; derived table 0x012B8E20 at 0x012B8E40), the class of the landed IsChunkReady
-//   0x00C57AF0; it is the counterpart of the DirectSound CDSoundStreamBuffer::UnlockChunk 0x00C57110 (the same slot of
-//   0x012B8D90). The landed UnqueueBuffer 0x00C57C90 names this row as its caller. Catalog gapscan name is a placeholder.
-// Callees: the header inline CSalOpenAL::GetSourceI on ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 (entry +0x68, "alGetSourcei" 0x012B8E64,
-//   resolved through ?ALGetProcAddress@CSalOpenAL 0x00C4D740 or the GetProcAddress import, hoisted into ebx; the row-local stand-in
-//   platform model CAudioContext / g_AudioContext is gone), the
-//   out-of-line ?SourcePlay@CSalOpenAL@@QAEXI@Z 0x00C575F0 on ?g_OpenAL@@3VCSalOpenAL@@A (the same object under B's spelling, through
-//   engine/CSalOpenAL.h; respelt from the stand-in ?SourcePlay@CAudioContext@@QAEXK@Z in NFB30 run play; the header is reached through
-//   engine/CSalOpenALVoice.h because it includes by same-directory lookup), UnqueueBuffer 0x00C57C90 (landed on the descriptive
-//   COpenALVoice over this same object: reached through a cast so it keeps its one spelling), the chunk queue step
-//   0x00C57B60 (descriptive).
-// Shape: `while (processed-- > 0)` gives the memory-counter loop and the trailing decrement; AL_PLAYING is 0x1012.
+// Name: descriptive: neither the SDK nor a PDB has the class (engine/CSalOutputOpenAL.h); the method name is that of slot 8 of CSalOutput.
+// Naming (kit C_SALTABS_1): the self was ?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z.
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
 #define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
 #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
@@ -21,28 +10,16 @@
 #define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
 #define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
 #include "engine/CSalOpenALVoice.h"
-struct COpenALVoice {
-    void UnqueueBuffer();                           // 0x00C57C90
-};
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "engine/CSalOutputOpenAL.h"
 
-class CVtable_012b8ed4 {                            // vtable 0x012B8ED4
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void UnlockChunk(void* chunk);          // 0x00C57D80
-    unsigned char  _pad04[0x600];
-    unsigned long  m_604;                           // +0x604
-    unsigned long  m_source;                        // +0x608 OpenAL source name
-    void QueueChunk();                              // 0x00C57B60 (its defining row's leaf)
-};
-
-void CVtable_012b8ed4::UnlockChunk(void* chunk)
+void CSalOutputOpenAL::FrameUnlock(void*)
 {
     int processed;
     g_OpenAL.GetSourceI(m_source, 0x1016, &processed);
     while (processed-- > 0)
-        ((COpenALVoice*)this)->UnqueueBuffer();
-    QueueChunk();
+        UnqueueFrame();
+    QueueFrame();
     int state;
     g_OpenAL.GetSourceI(m_source, 0x1010, &state);
     if (state != 0x1012)

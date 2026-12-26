@@ -1,0 +1,5 @@
+00c3f030.obj ??_7CSalMixerLimiter@@6B@ retail 012b5be0 slots 11 OK notes 0
+  BINDING_BY_KIT 012b5be0: HEAD binds no such name; HEAD's names of this address: ??_7CLimitedMixBuffer@@6B@
+  BOUND 012b5be0 from the landed bindings; stored by the instruction at 00c3efe2
+  0 OK 00c3f090 ??_ECSalMixerLimiter@@UAEPAXI@Z ??_G by name
+GATE2 OK

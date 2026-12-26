@@ -1,0 +1,191 @@
+addr       parity           behav  name
+00c3ee10   RELOCATION_MATCH PASS   CreateSwOpenAL
+00c3f680   RELOCATION_MATCH PASS   ~CSalMixerLimiterMMX
+00c3f7f0   RELOCATION_MATCH PASS   ~CSalMixerLimiterSSE2
+00c57400   MATCH            PASS   GetMinBufferSamples
+00c57440   WARN STANDIN_LEAF ??_GCSalOutputOpenALReverb@@UAEPAXI@Z (catalog CSalOutputOpenALReverb::scalar_deleting_destructor; names another function)
+00c57440   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c574a0   MATCH            PASS   FrameLock
+00c57800   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57800   RELOCATION_MATCH PASS   CreateBuffer
+00c57b60   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57b60   RELOCATION_MATCH PASS   QueueFrame
+00c57d80   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57d80   RELOCATION_MATCH PASS   FrameUnlock
+00c57f60   RELOCATION_MATCH PASS   MixFrame
+00c58040   MATCH            PASS   MixFrame
+00c591f0   RELOCATION_MATCH PASS   CSalMixer
+00c592d0   MATCH            PASS   Reset
+00c59570   RELOCATION_MATCH PASS   CSalLimiter
+00c5c070   RELOCATION_MATCH PASS   MixFrame
+00c5d4b0   MATCH            PASS   MixFrame
+00c5d5f0   RELOCATION_MATCH PASS   Create
+00c5d690   MATCH            PASS   FrameIsReady
+00c5d720   RELOCATION_MATCH PASS   WaveCallback
+00c5d7f0   RELOCATION_MATCH PASS   CreateBuffer
+00c5eea0   MATCH            PASS   FrameLock
+00c5eef0   RELOCATION_MATCH PASS   ~CSalOutputNull
+0121516b   RELOCATION_MATCH PASS   Unwind@0121516b
+01215280   RELOCATION_MATCH PASS   Unwind@01215280
+012152aa   RELOCATION_MATCH PASS   Unwind@012152aa
+01216310   RELOCATION_MATCH PASS   Unwind@01216310
+00c3f7d0   WARN STANDIN_LEAF ??_GCSalMixerLimiterSSE2@@UAEPAXI@Z (catalog CSalMixerLimiterSSE2::scalar_deleting_destructor; names another function)
+00c3f7d0   RELOCATION_MATCH PASS   scalar_deleting_destructor
+
+WINS: 27
+  00c3ee10 RELOCATION_MATCH CSalPlatform::?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+  00c3f680 RELOCATION_MATCH CSalMixerLimiterMMX::??1CSalMixerLimiterMMX@@UAE@XZ
+  00c3f7f0 RELOCATION_MATCH CSalMixerLimiterSSE2::??1CSalMixerLimiterSSE2@@UAE@XZ
+  00c57400 MATCH CSalOutputOpenAL::?GetMinBufferSamples@CSalOutputOpenAL@@UBEIXZ
+  00c57440 RELOCATION_MATCH CSalOutputOpenALReverb::??_GCSalOutputOpenALReverb@@UAEPAXI@Z
+  00c574a0 MATCH CSalOutputOpenAL::?FrameLock@CSalOutputOpenAL@@UAEPAXXZ
+  00c57800 RELOCATION_MATCH CSalOutputOpenAL::?CreateBuffer@CSalOutputOpenAL@@UAE_NII@Z
+  00c57b60 RELOCATION_MATCH CSalOutputOpenAL::?QueueFrame@CSalOutputOpenAL@@IAEXXZ
+  00c57d80 RELOCATION_MATCH CSalOutputOpenAL::?FrameUnlock@CSalOutputOpenAL@@UAEXPAX@Z
+  00c57f60 RELOCATION_MATCH CSalMixer::?MixFrame@CSalMixer@@UAEXPBMPAHG@Z
+  00c58040 MATCH CSalMixer::?MixFrame@CSalMixer@@UAEXPBHPAHG@Z
+  00c591f0 RELOCATION_MATCH CSalMixer::??0CSalMixer@@QAE@XZ
+  00c592d0 MATCH CSalLimiter::?Reset@CSalLimiter@@QAEXXZ
+  00c59570 RELOCATION_MATCH CSalLimiter::??0CSalLimiter@@QAE@XZ
+  00c5c070 RELOCATION_MATCH CSalMixerLimiterMMX::?MixFrame@CSalMixerLimiterMMX@@UAEXPBFPAHG@Z
+  00c5d4b0 MATCH CSalMixerLimiterSSE2::?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z
+  00c5d5f0 RELOCATION_MATCH CSalOutputMM::?Create@CSalOutputMM@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+  00c5d690 MATCH CSalOutputMM::?FrameIsReady@CSalOutputMM@@UAE_NXZ
+  00c5d720 RELOCATION_MATCH CSalOutputMM::?WaveCallback@CSalOutputMM@@CGXPAUHWAVEOUT__@@IKKK@Z
+  00c5d7f0 RELOCATION_MATCH CSalOutputMM::?CreateBuffer@CSalOutputMM@@UAE_NII@Z
+  00c5eea0 MATCH CSalOutputNull::?FrameLock@CSalOutputNull@@UAEPAXXZ
+  00c5eef0 RELOCATION_MATCH CSalOutputNull::??1CSalOutputNull@@UAE@XZ
+  0121516b RELOCATION_MATCH _global::Unwind@0121516b
+  01215280 RELOCATION_MATCH _global::?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  012152aa RELOCATION_MATCH _global::?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  01216310 RELOCATION_MATCH _global::Unwind@01216310
+  00c3f7d0 RELOCATION_MATCH CSalMixerLimiterSSE2::??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+addr       parity           behav  name
+00c3f090   WARN STANDIN_LEAF ??_GCSalMixerLimiter@@UAEPAXI@Z (catalog CSalMixerLimiter::scalar_deleting_destructor; names another function)
+00c3f090   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c3f690   WARN STANDIN_LEAF ??_GCSalMixerLimiterMMX@@UAEPAXI@Z (catalog CSalMixerLimiterMMX::scalar_deleting_destructor; names another function)
+00c3f690   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c3f9d0   WARN RELOC_NAME: ?Initialize@CSalCpuInfo@@CAXXZ -> 00c52e40 labelled '_global::DetectCpu'
+00c3f9d0   WARN RELOC_NAME: ??0CDSoundAccelerationQuery@@QAE@XZ -> 00c5db30 labelled 'CFourierAnalysis::CFourierAnalysis'
+00c3f9d0   WARN RELOC_NAME: ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ -> 00c3f710 labelled 'CCombatRenderer::SetRenderScaleWithFallback'
+00c3f9d0   RELOCATION_MATCH PASS   CreateSw
+00c57410   RELOCATION_MATCH PASS   ~CSalOutputOpenALReverb
+00c57460   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57460   RELOCATION_MATCH PASS   Create
+00c57780   RELOCATION_MATCH PASS   CSalOutputOpenAL
+00c579c0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c579c0   RELOCATION_MATCH PASS   ReleaseBuffer
+00c57c90   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57c90   RELOCATION_MATCH PASS   UnqueueFrame
+00c57f00   MATCH            PASS   MixFrameClear
+00c57fc0   MATCH            PASS   MixFrame
+00c580c0   MATCH            PASS   MixFrame
+00c59240   MATCH            PASS   Reset
+00c592f0   RELOCATION_MATCH PASS   ProcessAGCSample
+00c595a0   WARN STANDIN_LEAF ??_GCSalLimiter@@UAEPAXI@Z (catalog CSalLimiter::scalar_deleting_destructor; names another function)
+00c595a0   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c5c090   WARN RELOC_NAME: ?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z -> 00c5bef0 labelled '_global::CUnprovenMixKernel_00c5bef0'
+00c5c090   RELOCATION_MATCH PASS   MixFrameFade
+00c5d510   RELOCATION_MATCH PASS   MixFrame
+00c5d600   MATCH            PASS   Release
+00c5d6a0   MATCH            PASS   FrameLock
+00c5d750   RELOCATION_MATCH PASS   CSalOutputMM
+00c5ee10   MATCH            PASS   Create
+00c5eec0   RELOCATION_MATCH PASS   CSalOutputNull
+00c5ef40   WARN STANDIN_LEAF ??_GCSalOutputNull@@UAEPAXI@Z (catalog CSalOutputNull::scalar_deleting_destructor; names another function)
+00c5ef40   RELOCATION_MATCH PASS   scalar_deleting_destructor
+01215180   RELOCATION_MATCH PASS   Unwind@01215180
+0121528e   RELOCATION_MATCH PASS   Unwind@0121528e
+012152b8   RELOCATION_MATCH PASS   Unwind@012152b8
+01216318   RELOCATION_MATCH PASS   Unwind@01216318
+00c59250   WARN STANDIN_LEAF ??_GCSalMixer@@UAEPAXI@Z (catalog CSalMixer::scalar_deleting_destructor; names another function)
+00c59250   RELOCATION_MATCH PASS   scalar_deleting_destructor
+
+WINS: 27
+  00c3f090 RELOCATION_MATCH CSalMixerLimiter::??_GCSalMixerLimiter@@UAEPAXI@Z
+  00c3f690 RELOCATION_MATCH CSalMixerLimiterMMX::??_GCSalMixerLimiterMMX@@UAEPAXI@Z
+  00c3f9d0 RELOCATION_MATCH CSalPlatform::?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  00c57410 RELOCATION_MATCH CSalOutputOpenALReverb::??1CSalOutputOpenALReverb@@UAE@XZ
+  00c57460 RELOCATION_MATCH CSalOutputOpenAL::?Create@CSalOutputOpenAL@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+  00c57780 RELOCATION_MATCH CSalOutputOpenAL::??0CSalOutputOpenAL@@QAE@XZ
+  00c579c0 RELOCATION_MATCH CSalOutputOpenAL::?ReleaseBuffer@CSalOutputOpenAL@@UAEXXZ
+  00c57c90 RELOCATION_MATCH CSalOutputOpenAL::?UnqueueFrame@CSalOutputOpenAL@@IAEXXZ
+  00c57f00 MATCH CSalMixer::?MixFrameClear@CSalMixer@@UAEXXZ
+  00c57fc0 MATCH CSalMixer::?MixFrame@CSalMixer@@UAEXPBMPAHM@Z
+  00c580c0 MATCH CSalMixer::?MixFrame@CSalMixer@@UAEXPBFPAHG@Z
+  00c59240 MATCH CSalMixer::?Reset@CSalMixer@@UAEXXZ
+  00c592f0 RELOCATION_MATCH CSalLimiter::?ProcessAGCSample@CSalLimiter@@AAEXXZ
+  00c595a0 RELOCATION_MATCH CSalLimiter::??_GCSalLimiter@@UAEPAXI@Z
+  00c5c090 RELOCATION_MATCH CSalMixerLimiterMMX::?MixFrameFade@CSalMixerLimiterMMX@@UAEXPBFPAHGF@Z
+  00c5d510 RELOCATION_MATCH CSalMixerLimiterSSE2::?MixFrame@CSalMixerLimiterSSE2@@UAEXPBFPAHG@Z
+  00c5d600 MATCH CSalOutputMM::?Release@CSalOutputMM@@UAEXXZ
+  00c5d6a0 MATCH CSalOutputMM::?FrameLock@CSalOutputMM@@UAEPAXXZ
+  00c5d750 RELOCATION_MATCH CSalOutputMM::??0CSalOutputMM@@QAE@XZ
+  00c5ee10 MATCH CSalOutputNull::?Create@CSalOutputNull@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+  00c5eec0 RELOCATION_MATCH CSalOutputNull::??0CSalOutputNull@@QAE@XZ
+  00c5ef40 RELOCATION_MATCH CSalOutputNull::??_GCSalOutputNull@@UAEPAXI@Z
+  01215180 RELOCATION_MATCH _global::Unwind@01215180
+  0121528e RELOCATION_MATCH _global::?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  012152b8 RELOCATION_MATCH _global::?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  01216318 RELOCATION_MATCH _global::??1CCreatureAction_SummonerFlameSlice@@QAE@XZ
+  00c59250 RELOCATION_MATCH CSalMixer::??_GCSalMixer@@UAEPAXI@Z
+addr       parity           behav  name
+00c3f660   RELOCATION_MATCH PASS   CSalMixerLimiterMMX
+00c3f7b0   RELOCATION_MATCH PASS   CSalMixerLimiterSSE2
+00c573e0   RELOCATION_MATCH PASS   CSalOutputOpenALReverb
+00c57420   MATCH            PASS   CreateReverbBuffer
+00c57490   MATCH            PASS   Release
+00c577b0   RELOCATION_MATCH PASS   ~CSalOutputOpenAL
+00c57af0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57af0   RELOCATION_MATCH PASS   FrameIsReady
+00c57d60   WARN STANDIN_LEAF ??_GCSalOutputOpenAL@@UAEPAXI@Z (catalog CSalOutputOpenAL::scalar_deleting_destructor; names another function)
+00c57d60   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c57f20   MATCH            PASS   MixFrame
+00c58000   MATCH            PASS   MixFrame
+00c58140   MATCH            PASS   MixFrameFade
+00c592c0   RELOCATION_MATCH PASS   ~CSalLimiter
+00c593c0   RELOCATION_MATCH PASS   ProcessFrame
+00c5c050   MATCH            PASS   MixFrameClear
+00c5d490   RELOCATION_MATCH PASS   MixFrame
+00c5d530   RELOCATION_MATCH PASS   MixFrameFade
+00c5d610   RELOCATION_MATCH PASS   ReleaseBuffer
+00c5d6b0   RELOCATION_MATCH PASS   FrameUnlock
+00c5d780   MATCH            PASS   GetMinBufferSamples
+00c5ee50   MATCH            PASS   ReleaseBuffer
+00c5eee0   MATCH            PASS   GetMinBufferSamples
+01215160   RELOCATION_MATCH PASS   Unwind@01215160
+012151a0   RELOCATION_MATCH PASS   Unwind@012151a0
+0121529c   RELOCATION_MATCH PASS   Unwind@0121529c
+012162d0   RELOCATION_MATCH PASS   Unwind@012162d0
+012163b0   RELOCATION_MATCH PASS   Unwind@012163b0
+00c5da40   WARN STANDIN_LEAF ??_GCSalOutputMM@@UAEPAXI@Z (catalog CSalOutputMM::scalar_deleting_destructor; names another function)
+00c5da40   RELOCATION_MATCH PASS   scalar_deleting_destructor
+
+WINS: 27
+  00c3f660 RELOCATION_MATCH CSalMixerLimiterMMX::??0CSalMixerLimiterMMX@@QAE@XZ
+  00c3f7b0 RELOCATION_MATCH CSalMixerLimiterSSE2::??0CSalMixerLimiterSSE2@@QAE@XZ
+  00c573e0 RELOCATION_MATCH CSalOutputOpenALReverb::??0CSalOutputOpenALReverb@@QAE@XZ
+  00c57420 MATCH CSalOutputOpenALReverb::?CreateReverbBuffer@CSalOutputOpenALReverb@@UAE_NI@Z
+  00c57490 MATCH CSalOutputOpenAL::?Release@CSalOutputOpenAL@@UAEXXZ
+  00c577b0 RELOCATION_MATCH CSalOutputOpenAL::??1CSalOutputOpenAL@@UAE@XZ
+  00c57af0 RELOCATION_MATCH CSalOutputOpenAL::?FrameIsReady@CSalOutputOpenAL@@UAE_NXZ
+  00c57d60 RELOCATION_MATCH CSalOutputOpenAL::??_GCSalOutputOpenAL@@UAEPAXI@Z
+  00c57f20 MATCH CSalMixer::?MixFrame@CSalMixer@@UAEXPBMPAH@Z
+  00c58000 MATCH CSalMixer::?MixFrame@CSalMixer@@UAEXPBHPAH@Z
+  00c58140 MATCH CSalMixer::?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z
+  00c592c0 RELOCATION_MATCH CSalLimiter::??1CSalLimiter@@UAE@XZ
+  00c593c0 RELOCATION_MATCH CSalLimiter::?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z
+  00c5c050 MATCH CSalMixerLimiterMMX::?MixFrameClear@CSalMixerLimiterMMX@@UAEXXZ
+  00c5d490 RELOCATION_MATCH CSalMixerLimiterSSE2::?MixFrame@CSalMixerLimiterSSE2@@UAEXPBMPAH@Z
+  00c5d530 RELOCATION_MATCH CSalMixerLimiterSSE2::?MixFrameFade@CSalMixerLimiterSSE2@@UAEXPBFPAHGF@Z
+  00c5d610 RELOCATION_MATCH CSalOutputMM::?ReleaseBuffer@CSalOutputMM@@UAEXXZ
+  00c5d6b0 RELOCATION_MATCH CSalOutputMM::?FrameUnlock@CSalOutputMM@@UAEXPAX@Z
+  00c5d780 MATCH CSalOutputMM::?GetMinBufferSamples@CSalOutputMM@@UBEIXZ
+  00c5ee50 MATCH CSalOutputNull::?ReleaseBuffer@CSalOutputNull@@UAEXXZ
+  00c5eee0 MATCH CSalOutputNull::?GetMinBufferSamples@CSalOutputNull@@UBEIXZ
+  01215160 RELOCATION_MATCH _global::Unwind@01215160
+  012151a0 RELOCATION_MATCH _global::Unwind@012151a0
+  0121529c RELOCATION_MATCH _global::?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  012162d0 RELOCATION_MATCH _global::Unwind@012162d0
+  012163b0 RELOCATION_MATCH _global::Unwind@012163b0
+  00c5da40 RELOCATION_MATCH CSalOutputMM::??_GCSalOutputMM@@UAEPAXI@Z

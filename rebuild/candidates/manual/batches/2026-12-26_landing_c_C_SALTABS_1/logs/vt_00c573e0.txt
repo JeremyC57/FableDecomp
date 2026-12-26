@@ -1,0 +1,5 @@
+00c573e0.obj ??_7CSalOutputOpenALReverb@@6B@ retail 012b8e20 slots 10 OK notes 0
+  BINDING_BY_KIT 012b8e20: HEAD binds no such name; HEAD's names of this address: ??_7C3DAnimationUtil@@6B@, ??_7CVtable_012b8e20@@6B@
+  BOUND 012b8e20 from the landed bindings; stored by the instruction at 00c573e8, 00c57410
+  0 OK 00c57440 ??_ECSalOutputOpenALReverb@@UAEPAXI@Z ??_G by name
+GATE2 OK

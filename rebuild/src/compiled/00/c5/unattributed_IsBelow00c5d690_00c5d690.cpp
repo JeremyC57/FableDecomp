@@ -1,20 +1,14 @@
-// CClass_00c5d690::IsBelow_00c5d690() -- 1 when the unsigned member at +0x14 is below the one at +0x10
+// CSalOutputMM::FrameIsReady() -- slot 6: true while fewer frames are queued than there are
+// Leaf: ?FrameIsReady@CSalOutputMM@@UAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5D690, oracle length 11 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
 // Retail bytes:  mov eax, dword ptr [ecx + 0x14] ; cmp eax, dword ptr [ecx + 0x10] ; sbb eax, eax ; neg eax ; ret 
-// Tiny-body shape `IsBelow` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CClass_00c5d690 {
-    unsigned char _pad[0x10];
-    unsigned long m_limit;                 // +0x10
-    unsigned long m_current;                   // +0x14
-    long IsBelow_00c5d690();
-};
+// Name: one source, the GameCODA SDK 2.10 (CODAApi.lib, SalOutputMM.obj): the class whose table 0x012B8FCC holds this function in slot 6.
+// Naming (kit C_SALTABS_1): the self was ?IsBelow_00c5d690@CClass_00c5d690@@QAEJXZ.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "rebuild_abi.h"
+#include "engine/CSalOutputMM.h"
 
-long CClass_00c5d690::IsBelow_00c5d690()
+bool CSalOutputMM::FrameIsReady()
 {
-    return m_current < m_limit;
+    return m_nFrameCount < m_nFrames;
 }
