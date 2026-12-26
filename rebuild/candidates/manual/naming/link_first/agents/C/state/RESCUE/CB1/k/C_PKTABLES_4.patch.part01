@@ -1,0 +1,2735 @@
+diff --git a/rebuild/include/libpk/CPooledResource.h b/rebuild/include/libpk/CPooledResource.h
+index b302f9c28b..6f4a01c0c1 100644
+--- a/rebuild/include/libpk/CPooledResource.h
++++ b/rebuild/include/libpk/CPooledResource.h
+@@ -8,8 +8,8 @@ class CStreamSoundBank;
+ // DestructorC26550 is NONvirtual; slot0 C26740 returns the id address, not a deleting dtor.
+ class CPooledResource {
+ public:
+-#ifdef FABLE_RETAIL_LIBPK_LIST_KEYS
+- virtual const unsigned long& GetIndexSlot() const;               // the key of CPooledResourceList, as the list compares it (unsigned); same slot
++#if defined(FABLE_RETAIL_LIBPK_LIST_KEYS) || defined(FABLE_RETAIL_CPOOLEDRESOURCE_TABLE)
++ virtual const unsigned long& GetIndexSlot() const;               // 0x00C26740: the key of CPooledResourceList, as the list compares it (unsigned); same slot
+ #else
+  virtual long* GetIndexSlot();
+ #endif
+@@ -21,6 +21,11 @@ public:
+  virtual void SetPositionParameters(CSoundEventManager*,float,float);
+  virtual void ApplyPan(CSoundEventManager*,float);
+  virtual bool GetPositionFlag(CSoundEventManager*);
++#ifdef FABLE_RETAIL_CPOOLEDRESOURCE_TABLE             // opt-in (kit C_PKTABLES_4): slots 9 to 11, as in CSoundControl (libpk/CSoundControl.h)
++ virtual float GetPosition(CSoundEventManager*,long*);                // 0x00C266B0
++ virtual long GetPlaybackKind(CSoundEventManager*);                   // 0x00C266D0
++ virtual bool QueryPlaying(CSoundEventManager*);                      // 0x00C26610
++#endif
+  long m_handle,m_id,m_padding;
+  unsigned long m_size,m_offset,m_tail,m_key;
+  CStreamSoundBank* m_pBank;
+diff --git a/rebuild/include/libpk/CSoundEventGroup.h b/rebuild/include/libpk/CSoundEventGroup.h
+index 8bf947fbe7..5d97cb6db7 100644
+--- a/rebuild/include/libpk/CSoundEventGroup.h
++++ b/rebuild/include/libpk/CSoundEventGroup.h
+@@ -175,7 +175,14 @@ public:
+     unsigned char UnrecoveredState2c[4];
+ #ifdef FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
+     // NF63 (round 7): the state test at 0x00C20840 (state word +0xAC != 0), landed as ?IsActive@CSoundEvent@@QAEJXZ (0x00C123B0 binds it).
++#ifdef FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS         // opt-in (kit C_PKTABLES_4): the four tests of the state word, IsActive const as its row has it
++    long IsActive() const;                                              // 0x00C20840
++    long IsWaiting();                                                   // 0x00C20EF0 (states 2 to 4)
++    long IsPlayingPhysical();                                           // 0x00C20F20 (state 6)
++    long IsVirtualPlayback();                                           // 0x00C20F40 (state 5)
++#else
+     long IsActive();                                                    // 0x00C20840
++#endif
+ #endif
+     bool IsPlaying(CSoundEventManager*);
+     void Stop(CSoundEventManager*);
+diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
+index 0e88c43778..e148801d5d 100644
+--- a/rebuild/include/libpk/CSoundEventManager.h
++++ b/rebuild/include/libpk/CSoundEventManager.h
+@@ -119,21 +119,72 @@ FABLE_STATIC_ASSERT_AT(71, sizeof(CSoundEventManager)==0x890);
+ // R-NFB21-1), FABLE_RETAIL_CFADER_CTOR_DTOR (the +0x7D8 fader) and, to destroy the +0x7BC resources, FABLE_RETAIL_CAUDIORESOURCES_DTOR.
+ // Only slot 0 of the 37-slot table 0x012B2748 is declared (later slots: F-NFB20-2); the owner, helper and timer classes are
+ // forward-declared, each row completes the ones it uses. Descriptive member names (libpk has no PDB or RTTI).
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
++#include "engine/LHA_CEngine.h"
++#include "engine/LHA_CEventPlayOptions.h"
++#include "engine/LHA_CBank.h"
++namespace LHA { class CEventParamsCallback; class CCaptureOutput; class CET; class CReverbParameters; }
++#endif
+ #include "libpk/CSoundEventSet.h"
+ #include "libpk/CFader.h"
+ #include "libpk/CAudioResources.h"
+ #include "engine/C3DVector.h"
+ struct CSoundSystem;                                     // the owner (libpk/CSoundSystem.h; nfb22)
+ struct CSteeringWorldEntry;
+-struct CVtable_012b4030;                                 // +0x7B4 helper: ctor 0x00C26E90, implicit dtor (worker queue +0xC, 0x00C14560)
+-struct CVtable_012b401c;                                 // +0x7B8 helper: ctor 0x00C26A30, implicit dtor (worker queue +0xC, 0x00C14630)
++struct CStreamCompletionQueue;                                 // +0x7B4 helper: ctor 0x00C26E90, implicit dtor (worker queue +0xC, 0x00C14560)
++struct CStreamLoadQueue;                                 // +0x7B8 helper: ctor 0x00C26A30, implicit dtor (worker queue +0xC, 0x00C14630)
+ class CTimerHost;                                        // +0x7C4: ctor 0x00C25B10 (0x18 bytes), dtor 0x00C25C20
+ struct CSoundEventManager {                              // vtable 0x012B2748
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE   // opt-in (kit C_PKTABLES_4): the whole table, as in the branch above
++ virtual void SetHeadroomBits(unsigned int);                                          // +0   0x00C10B30
++ virtual void SetCodaMonitorAllowedPostStopTailDurationMS(unsigned int);              // +4   0x00C10B00
++ virtual void EnableHRTFHemisphereMirroring(bool);                                    // +8   0x00C10A90
++ virtual void SetEventParamsCallback(LHA::CEventParamsCallback*);                     // +12  0x00C10C80
++ virtual int GetSampleRate();                                                         // +16  0x00C10BA0
++ virtual int SetCaptureOutputCallback(LHA::CCaptureOutput*);                          // +20  0x00C10C10
++ virtual void SetInterruptBehaviourIncorporatesPriority(bool);                        // +24  0x00C11200
++ virtual void SetPlatform2DGain(float);                                               // +28  0x00C11120
++ virtual float GetPlatform2DGain();                                                   // +32  0x00C11150
++ virtual int SetOutputConfig(LHA::CEngine::EOutputConfigs);                           // +36  0x00C10D40
++ virtual LHA::CEngine::EOutputConfigs GetOutputConfig();                              // +40  0x00C10DB0
++ virtual int SetRolloffCurve(float);                                                  // +44  0x00C10DD0
++ virtual void SetListenerSpatialData(const LHA::CVector&,const LHA::CVector&,const LHA::CVector&); // +48 0x00C10FE0
++ virtual void SetListenerPos(const LHA::CVector&);                                    // +52  0x00C110A0
++ // VC7.1 lays the overloads of one name out in reverse declaration order, so each group is declared last slot first.
++ virtual int PlayEvent(const LHA::CET&,const LHA::CEventPlayOptions&);                // +64  0x00C133D0
++ virtual int PlayEvent(LHA::CDriver*,float,const LHA::CEventPlayOptions&);            // +60  0x00C12D50
++ virtual int PlayEvent(LHA::CBank&,unsigned int,unsigned int,const LHA::CEventPlayOptions&); // +56 0x00C12E50
++ virtual int FindEvent(unsigned int,LHA::CDriver*);                                   // +72  0x00C119D0
++ virtual int FindEvent(unsigned int,const LHA::CET&);                                 // +68  0x00C11AC0
++ virtual void StopAllEvents();                                                        // +76  0x00C123B0
++ virtual void StopEmitterEvents(unsigned int);                                        // +80  0x00C12520
++ virtual void StopEventsWithUserData(unsigned int);                                   // +84  0x00C12460
++ virtual void EventStop(unsigned int);                                                // +88  0x00C11330
++ virtual void EventRelease(unsigned int);                                             // +92  0x00C114B0
++ virtual void EventSetPan(unsigned int,float);                                        // +96  0x00C115D0
++ virtual void EventSetGain(unsigned int,float);                                       // +100 0x00C113B0
++ virtual void EventSetPitch(unsigned int,float);                                      // +104 0x00C11430
++ virtual void EventSet3DPos(unsigned int,const LHA::CVector&);                        // +108 0x00C11520
++ virtual float EventGetPosition(unsigned int,int&);                                   // +112 0x00C11650
++ virtual int EventGetState(unsigned int);                                             // +116 0x00C11C00
++ virtual unsigned int GetWaitingEventCount();                                         // +120 0x00C125E0
++ virtual unsigned int GetPlayingEventCount();                                         // +124 0x00C12680
++ virtual void SetReverbTailWaitTimeMS(float);                                         // +128 0x00C11710
++ virtual void SetReverbFadeUpTimeMS(float);                                           // +132 0x00C11780
++ virtual void SetReverbFadeDownTimeMS(float);                                         // +136 0x00C117F0
++ virtual bool SetReverbParameters(const LHA::CReverbParameters&);                     // +140 0x00C11860
++ virtual void SetReverbLevel(float,float);                                            // +144 0x00C118E0
++#else
+  virtual void SetHeadroomBits(unsigned int);             // slot 0 (0x00C10B30), LHA::CEngine slot 0 (R-NFB20-1)
++#endif
+ #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_UPDATEPLAYBACKS
+  void UpdatePlaybacks();                                              // 0x00C11F50 (row 0x00C1C110)
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
++ CSoundEventManager(CSoundSystem*,long,long,long,float,float,CSteeringWorldEntry*);      // 0x00C11D00: the three sizes of the event set are whole numbers (0x00C222D0)
++#else
+  CSoundEventManager(CSoundSystem*,float,float,float,float,float,CSteeringWorldEntry*);   // 0x00C11D00
++#endif
+  ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
+  void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
+  CSoundSystem* Owner;                                    // +0x004 (rate float at its +0x70)
+@@ -142,8 +193,8 @@ struct CSoundEventManager {                              // vtable 0x012B2748
+  C3DVector ListenerTop;                                  // +0x020 (0,0,1)
+  CSoundEventSet m_events;                                // +0x02C
+  unsigned char Unrecovered7b0[4];                        // +0x7B0 (not stored by the ctor)
+- CVtable_012b4030* HelperA;                              // +0x7B4
+- CVtable_012b401c* HelperB;                              // +0x7B8
++ CStreamCompletionQueue* HelperA;                              // +0x7B4
++ CStreamLoadQueue* HelperB;                              // +0x7B8
+  CAudioResources* Resources;                             // +0x7BC, constructed in 00C11D00
+  float Gain;                                             // +0x7C0 (1.0)
+  CTimerHost* Timer;                                      // +0x7C4 (50 Hz, the resources as its target)
+@@ -195,28 +246,10 @@ namespace LHA { class CEventPlayOptions; }
+ #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ struct CDriver;
+ namespace LHA { class CET; }
+-#include "libpk/CObjectMap.h"   // CObjectMap::Find 0x00C196A0, CNamedEntry
+-struct CSoundDriverList {
+-    virtual void Slot0() = 0;
+-    virtual void Slot1() = 0;
+-    virtual void Slot2() = 0;
+-    virtual void Slot3() = 0;
+-    virtual long IsValid(unsigned long) = 0;
+-    virtual unsigned long GetCount() = 0;
+-    virtual void Slot6() = 0;
+-    virtual CDriver* GetItem(unsigned long) = 0;
+-};
+-class CNamedEntry { public:        // what CObjectMap::Find returns
+-    virtual void Slot0() = 0;
+-    virtual void Slot1() = 0;
+-    virtual void Slot2() = 0;
+-    virtual void Slot3() = 0;
+-    virtual void Slot4() = 0;
+-    virtual CSoundDriverList* GetList() = 0;
+-};
++#include "libpk/PKCEventTriggers.h"   // PKCEventTriggers::Find 0x00C196A0, CNamedEntry, CSoundDriverList
+ struct CSoundSystem {
+     unsigned char Unrecovered00[0x68];
+-    CObjectMap* EventMap;                    // +0x68
++    PKCEventTriggers* EventMap;                   // +0x68
+ };
+ //
+ //
+@@ -288,8 +321,13 @@ struct CSoundEventManager {
+  virtual long FindPlayingSelectedResource(const void*,const void*); // C11AC0, ret8.
+  virtual long FindPlayingSample(const void*,void*); // C119D0, ret8, keyed sample lookup.
+  virtual void StopAllEvents(); // C123B0, event and pooled-resource walks.
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES   // opt-in (kit C_PKTABLES_4): the names of LHA::CEngine for the slots whose rows still had others
++ virtual void StopEmitterEvents(unsigned int);              // slot 20, 0x00C12520
++ virtual void StopEventsWithUserData(unsigned int);         // slot 21, 0x00C12460
++#else
+  virtual void StopEventsWithField24(void*); // C12520, pointer identity filter.
+  virtual void StopEventsWithField10(void*); // C12460, pointer identity filter.
++#endif
+  virtual void ResetEvent(long); // C11330 forwards event slot1, then world update.
+  virtual void ResetEventPlayback(long); // C114B0 forwards event slot4.
+  virtual void SetEventPan(long,float); // C115D0 forwards event slot7.
+@@ -300,8 +338,16 @@ struct CSoundEventManager {
+  virtual void SetEventGain(long,float); // C113B0 forwards event slot2.
+ #endif
+  virtual void SetEventPlaybackParameter(long,float); // C11430 forwards event slot3.
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
++ virtual void EventSet3DPos(unsigned int,const LHA::CVector&); // slot 27, 0x00C11520
++ virtual float EventGetPosition(unsigned int,int&);         // slot 28, 0x00C11650
++ virtual int EventGetState(unsigned int);                   // slot 29, 0x00C11C00
++ virtual unsigned int GetWaitingEventCount();               // slot 30, 0x00C125E0
++ virtual unsigned int GetPlayingEventCount();               // slot 31, 0x00C12680
++#else
+  virtual void SetEventPosition(long,const C3DVector&); // C11520 forwards slots8 and5.
+ #endif
++#endif
+ #if defined(FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23) || defined(FABLE_RETAIL_STREAMED_TYPED_MANAGER_PASS23)
+  unsigned char Unrecovered04[4];
+  C3DVector ListenerPosition,ListenerFront,ListenerTop;
+@@ -314,6 +360,10 @@ struct CSoundEventManager {
+ #endif
+ #endif
+  CSoundEventSet m_events;
++#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES) && defined(FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL)
++ unsigned long GetNumEvents() { return m_events.Events.m_count; }
++ CSoundEvent* GetEvent(unsigned long index) { return m_events.Events.Get(index); }
++#endif
+ #if defined(FABLE_RETAIL_POSITIONAL_AUDIO_RESOURCES)
+  unsigned char Unrecovered7b0[8];
+  long StreamOwner;
+diff --git a/rebuild/include/libpk/CSoundEventSet.h b/rebuild/include/libpk/CSoundEventSet.h
+index ec85d43a32..00541d0f98 100644
+--- a/rebuild/include/libpk/CSoundEventSet.h
++++ b/rebuild/include/libpk/CSoundEventSet.h
+@@ -259,7 +259,11 @@ struct CSoundEventSet {
+  CVtable_012b3ec8 List;                                        // +0x000
+  unsigned char Unrecovered30[0x334-0x30];                      // parameter blocks, bank arrays, resources (0x00C22520 member teardown)
+  PKCHandleBasedMemoryPool Pool;                                // +0x334 (manager +0x360)
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
++ CSoundEventSet(long,long,long);                               // 0x00C222D0: events, playbacks, pool size
++#else
+  CSoundEventSet(float,float,float);                            // 0x00C222D0
++#endif
+  ~CSoundEventSet();                                            // 0x00C22520 (not virtual)
+ };
+ FABLE_STATIC_ASSERT_AT(55, sizeof(CVtable_012b3ec8)==0x30);
+diff --git a/rebuild/include/libpk/DinkumwareVector.h b/rebuild/include/libpk/DinkumwareVector.h
+index 5b9d92894c..3f57f4a844 100644
+--- a/rebuild/include/libpk/DinkumwareVector.h
++++ b/rebuild/include/libpk/DinkumwareVector.h
+@@ -15,6 +15,19 @@ public:
+     ~vector();                                     // out of line in retail
+ #else
+     ~vector() { _Tidy(); }
++#endif
++#ifdef FABLE_RETAIL_DINKUMWARE_VECTOR_INSERT     // opt-in (kit C_PKTABLES_4): insert of one element, over the called _Insert_n
++    typedef _Ty* iterator;
++    unsigned int size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
++    iterator begin() { return (_Myfirst); }
++    iterator end() { return (_Mylast); }
++    iterator insert(iterator _Where, const _Ty& _Val)
++    {
++        unsigned int _Off = size() == 0 ? 0 : _Where - begin();
++        _Insert_n(_Where, (unsigned int)1, _Val);
++        return (begin() + _Off);
++    }
++    void _Insert_n(iterator _Where, unsigned int _Count, const _Ty& _Val);   // 0x00C14270 (PKCRequest*), 0x00C14080 (PKCStreamRequest*)
+ #endif
+     void _Tidy()
+     {
+diff --git a/rebuild/include/libpk/PKCThread.h b/rebuild/include/libpk/PKCThread.h
+index 4fec7a8111..7ceeadf860 100644
+--- a/rebuild/include/libpk/PKCThread.h
++++ b/rebuild/include/libpk/PKCThread.h
+@@ -18,6 +18,9 @@ public:
+     virtual ~PKCThread();                          // slot 0; 0x00C2A2D0
+     virtual long ProcessNextRequest();             // slot 1; 0x00C2A260
+     void StartThread();                            // 0x00C2A270: CreateThread with the stack size, the handle to +0x0C
++#ifdef FABLE_RETAIL_PKCTHREAD_JOIN
++    void Join();                                   // 0x00C2A2A0: waits for the thread and closes its handle
++#endif
+     CSemaphore m_finished;                         // +0x04
+     unsigned long m_stackSize;                     // +0x08
+     void* m_hThread;                               // +0x0C
+diff --git a/rebuild/src/compiled/00/c0/CSoundSystem_CSoundSystem_00c094a0.cpp b/rebuild/src/compiled/00/c0/CSoundSystem_CSoundSystem_00c094a0.cpp
+index 5b8b9b8f26..13b1224783 100644
+--- a/rebuild/src/compiled/00/c0/CSoundSystem_CSoundSystem_00c094a0.cpp
++++ b/rebuild/src/compiled/00/c0/CSoundSystem_CSoundSystem_00c094a0.cpp
+@@ -27,9 +27,9 @@
+ //   sibling container ctor 0x00C0A6D0 does).
+ #include "libpk/PKCProtectionInstance.h"
+ struct CSoundSystemSetup {
+-    float  A0;              // +0x00
+-    float  A4;              // +0x04
+-    float  A8;              // +0x08
++    long   A0;              // +0x00
++    long   A4;              // +0x04
++    long   A8;              // +0x08
+     int    LimitB;          // +0x0c
+     int    LimitA;          // +0x10
+     int    AgentCount;      // +0x14
+@@ -68,11 +68,14 @@ struct CSBDefaultAgents : CSBAgentsBase {
+     char Pad[0x88];
+ };
+ struct CAudioParamBlock { CAudioParamBlock(CSoundSystem* g); char Pad[0x3c8]; };   // 0x00C0B200
+-struct CSoundEventManager {
+-    CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry);   // 0x00C11D00
+-    char Pad[0x890];
+-};
+-struct CSteeringHelper68 { CSteeringHelper68(CSoundSystem* g); char Pad[8]; };     // 0x00C19E40
++// Naming (kit C_PKTABLES_4, 2026-12-25): the constructor of the event manager 0x00C11D00 takes its three sizes as whole numbers (libpk/CSoundEventManager.h;
++//   floats before), and the +0x68 object is the shared class PKCEventTriggers (was the local CSteeringHelper68).
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
++#define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
++#define FABLE_RETAIL_CFADER_CTOR_DTOR
++#include "libpk/CSoundEventManager.h"
++#include "libpk/PKCEventTriggers.h"
+ // Binder respell (pass 34 r02): the +0x6c object is the shared libpk/PKCCustomDrivers.h class (best-guess name; was the local placeholder
+ //   with a CSoundSystem* parameter); its constructor 0x00C165A0 takes the owner as `void* source`.
+ #include "libpk/PKCCustomDrivers.h"
+@@ -98,7 +101,7 @@ struct CSoundSystem : CSoundSystemBase {
+     CSBAgentsBase*      Agents;         // +0x5c
+     void*               P60;            // +0x60
+     void*               P64;            // +0x64
+-    CSteeringHelper68*  Helper68;       // +0x68
++    PKCEventTriggers*   Helper68;       // +0x68
+     PKCCustomDrivers*   CustomDrivers;  // +0x6c
+     int                 LimitA;         // +0x70
+     int                 LimitB;         // +0x74
+@@ -128,6 +131,6 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
+         Agents = new CSBDefaultAgents(1);
+     Params = new CAudioParamBlock(this);
+     EventManager = new CSoundEventManager(this, record->A4, record->A0, record->A8, 100.0f, 100.0f, entry);
+-    Helper68 = new CSteeringHelper68(this);
++    Helper68 = new PKCEventTriggers(this);
+     CustomDrivers = new PKCCustomDrivers(this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp b/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp
+index 8052e9a131..87ddf7af65 100644
+--- a/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp
++++ b/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp
+@@ -1,61 +1,31 @@
+-// Leaf: ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
++// PKCEventTriggers::GetRange(event) -- slot 4: under the module lock, the largest maximum distance of the drivers of an event, or -1 without the event
++// Leaf: ?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// CAnimationTable_00c199a0::GetMaxDamageInAnimation(key) -- EH-framed under the module's profiling lock (0x0143BB14; @ 0x00C0FFC0 / 0x00C0FFE0, state 0): the animation set is looked up by key (@ 0x00C196A0); -1 when absent; otherwise every animation of every group (slot 5 of the set, slot 5 count / slot 4 count-of-group / slot 6 animation-of-group on the list, all unsigned and re-evaluated each iteration) offers the damage of its +8 record (@ 0x00C1BA70, evaluated again when it wins) and the largest is returned, starting from zero (the running maximum lives in the dead key slot)
+-// Naming (NE3, 2026-12-22): 0x00C1BA70 is called by its name CSoundPlayParameters::GetMaxDist (was GetDamage of a row-local class); 0x00C196A0 by its name CObjectMap::Find (shared libpk/CObjectMap.h); the other names stay.
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C199A0, oracle length 289 bytes. Built under /EHsc.
+-// Retail bytes:  ... sub esp,8 ; push esi ; push edi ; mov esi,ecx ; push offset g_section ; lea ecx,[esp+0Ch] ; call CProfileLock::CProfileLock ; mov eax,[esp+20h] ; xor edi,edi ; push eax ; mov ecx,esi ; mov [esp+1Ch],edi ; call CAnimationTable::Find ; mov esi,eax ; cmp esi,edi ; jne walk ; lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~CProfileLock ; fld dword ptr [-1.0f] ; ... ret 4 ; walk: mov edx,[esi] ; mov ecx,esi ; mov dword ptr [esp+20h],0 ; call [edx+14h] ; mov edx,[eax] ; mov ecx,eax ; call [edx+14h] ; test eax,eax ; jbe done ; push ebx ; push ebp ; outer: mov eax,[esi] ; mov ecx,esi ; xor ebx,ebx ; call [eax+14h] ; mov edx,[eax] ; push edi ; mov ecx,eax ; call [edx+10h] ; test eax,eax ; jbe next ; inner: mov eax,[esi] ; mov ecx,esi ; call [eax+14h] ; mov edx,[eax] ; push ebx ; push edi ; mov ecx,eax ; call [edx+18h] ; lea ebp,[eax+8] ; mov ecx,ebp ; call CSoundPlayParameters::GetMaxDist ; fcomp dword ptr [esp+28h] ; fnstsw ax ; test ah,41h ; jne keep ; mov ecx,ebp ; call CSoundPlayParameters::GetMaxDist ; fstp dword ptr [esp+28h] ; keep: ... inc ebx ; ... cmp ebx,eax ; jb inner ; next: ... inc edi ; ... cmp edi,eax ; jb outer ; pop ebp ; pop ebx ; done: lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~CProfileLock ; fld dword ptr [esp+20h] ; ... ret 4
+-// The manifest label ("Weapon_GetMaxDamageInAnimation") is propagated; the classes are named by address.
+-#include "libpk/PKCProtectionInstance.h"
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+-
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C199A0, 289 bytes, EH-framed; `ret 4`. Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98; 0x00C1BA70 is CSoundPlayParameters::GetMaxDist.
++//   The list and its counts are asked for again in every step, as in Fable.exe.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z.
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+-#include "libpk/CSoundPlayParameters.h"      // GetMaxDist 0x00C1BA70: the function returns the largest maximum distance of a sound group's drivers
+-
+-struct CAnimation_00c199a0 {
+-    unsigned char _pad[8];
+-    CSoundPlayParameters m_params;         // +8
+-};
+-
+-struct IGroupList_00c199a0 {
+-    virtual void Slot0();
+-    virtual void Slot4();
+-    virtual void Slot8();
+-    virtual void SlotC();
+-    virtual unsigned long CountOfGroup(unsigned long group);   // slot 0x10
+-    virtual unsigned long Count();                              // slot 0x14
+-    virtual CAnimation_00c199a0* AnimationOfGroup(unsigned long group, unsigned long index);   // slot 0x18
+-};
+-
+-struct IAnimationSet_00c199a0 {
+-    virtual void Slot0();
+-    virtual void Slot4();
+-    virtual void Slot8();
+-    virtual void SlotC();
+-    virtual void Slot10();
+-    virtual IGroupList_00c199a0* Groups();   // slot 0x14
+-};
+-
+-struct CAnimationTable_00c199a0 {
+-    float GetMaxDamageInAnimation(void* key);
+-};
++#include "libpk/CCustomDriver.h"
++#include "libpk/PKCEventTriggers.h"
++#include "libpk/PKCProtectionInstance.h"
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-float CAnimationTable_00c199a0::GetMaxDamageInAnimation(void* key)
++float PKCEventTriggers::GetRange(const LHA::CET& event)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    IAnimationSet_00c199a0* set = reinterpret_cast<IAnimationSet_00c199a0*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
+-    if (!set)
++    CNamedEntry* entry = Find(event);
++    if (!entry)
+         return -1.0f;
+-    float best = 0.0f;
+-    for (unsigned long group = 0; group < set->Groups()->Count(); ++group) {
+-        for (unsigned long index = 0; index < set->Groups()->CountOfGroup(group); ++index) {
+-            CAnimation_00c199a0* animation = set->Groups()->AnimationOfGroup(group, index);
+-            if (animation->m_params.GetMaxDist() > best)
+-                best = animation->m_params.GetMaxDist();
++    float range = 0.0f;
++    for (unsigned long subEvent = 0; subEvent < entry->GetList()->GetSubEventCount(); ++subEvent) {
++        for (unsigned long variation = 0; variation < entry->GetList()->GetVariationCount(subEvent); ++variation) {
++            CDriver* driver = entry->GetList()->GetDriver(subEvent, variation);
++            if (driver->Params.GetMaxDist() > range)
++                range = driver->Params.GetMaxDist();
+         }
+     }
+-    return best;
+-}
+\ No newline at end of file
++    return range;
++}
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp
+index a34741dd67..ceb00d9ae5 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c14700(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c14700(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CStreamLoadQueue::`scalar deleting destructor' -- calls the destructor 0x00C14700 and frees the queue when bit 0 of the flags is set
++// Leaf: ??_GCStreamLoadQueue@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14720, 30 bytes. Nothing in Fable.exe refers to it: ~CSoundEventManager 0x00C13470 has the delete expanded.
++// Identity: it calls 0x00C14700, the destructor of the queue with the class table 0x012B401C, and then operator delete. The class has no virtual destructor.
++//   VC7.1 writes the function in every file that deletes such an object.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z, a label of a family of like functions.
++// Thin row: the function stands in the file of ~CSoundEventManager 0x00C13470, which deletes the queue; the compiler writes it there.
++// Flags: /O2 /Oy /W3 /EHsc
++#include "../src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp
+index 2702591fc8..09c9ab25fc 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp
+@@ -1,15 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c14740@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c14740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor; no reference found by gtable.py; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c14710(); void* ScalarDeletingDestructor_00c14740(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c14740(unsigned flags) {
+-    this->Dtor_00c14710();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CStreamCompletionQueue::`scalar deleting destructor' -- calls the destructor 0x00C14710 and frees the queue when bit 0 of the flags is set
++// Leaf: ??_GCStreamCompletionQueue@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14740, 30 bytes. Nothing in Fable.exe refers to it: ~CSoundEventManager 0x00C13470 has the delete expanded.
++// Identity: it calls 0x00C14710, the destructor of the queue with the class table 0x012B4030, and then operator delete. The class has no virtual destructor.
++//   VC7.1 writes the function in every file that deletes such an object.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?ScalarDeletingDestructor_00c14740@T@@QAEPAXI@Z, a label of a family of like functions.
++// Thin row: the function stands in the file of ~CSoundEventManager 0x00C13470, which deletes the queue; the compiler writes it there.
++// Flags: /O2 /Oy /W3 /EHsc
++#include "../src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp b/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp
+index 0e95040a91..a264d3ddeb 100644
+--- a/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp
++++ b/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp
+@@ -1,5 +1,5 @@
+-// CObjectMap::Find(const LHA::CET& key) -- resolves a lookup key: picks the scope (the key's own scope record, else the map owner's default at +4 +0x3c), then looks the object up by name when the key carries one, else by its value through the scope's id finder (type 0) or the scope's second finder (type 1); 0 for any other type
+-// Leaf: ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
++// PKCEventTriggers::Find(const LHA::CET& key) -- resolves a lookup key: picks the scope (the key's own scope record, else the map owner's default at +4 +0x3c), then looks the object up by name when the key carries one, else by its value through the scope's id finder (type 0) or the scope's second finder (type 1); 0 for any other type
++// Leaf: ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C196A0, 186 bytes (+ int3 padding), __fastcall `ret 4`, EH-framed.
+ // Identity: the libpk map lookup the landed Resolve rows 0x00C19AD0 / 0x00C19B70 / 0x00C19C10 call as their Find
+@@ -12,10 +12,11 @@
+ //   first and lays it out last, sharing the final epilogue with the default; GetScope's body sits above (the retail TU
+ //   holds it right before this function).
+ // Label correction: the catalog's `TemplateConstruct_AndFindAnimation` is propagated; descriptive names.
+-// Name (strong-copy rows, 2026-12-22): descriptive (libpk has no PDB); the class is the landed home 0x00C19680's CObjectMap, without this row's old address suffix.
++// Name (strong-copy rows, 2026-12-22): descriptive (libpk has no PDB); the class is the one whose slots 1 to 4 call it (kit C_PKTABLES_4; it had a name of its own here before).
+ // Key: LHA::CET (engine/LHA_CET.h, both PDBs). The offsets read here are NumType +4, NumId +8, TextId +0xc and Bank +0x10; FindEvent 0x00C11AC0 passes its CET on.
+ // TU: Option S. This file also holds GetScope 0x00C19680, whose row includes it. Likely one source file, not proven: the two are adjacent, and with GetScope only declared this
+ //   function is 190 v 186 bytes.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z.
+ #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
+ #define FABLE_RETAIL_CSTRING_BUILDERS
+ #define FABLE_RETAIL_CNAMEDSET_FINDBYHASH
+@@ -26,36 +27,33 @@ struct SScopeRecord {                     // the part of the bank read here
+     unsigned char _pad[0xc];
+     unsigned char m_set[4];                // +0x0c
+ };
+-struct CObjectMapOwner {
+-    unsigned char _pad[0x3c];
+-    unsigned char m_defaultSet[4];         // +0x3c
+-};
+ #include "engine/LHA_CET.h"                // the key
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++#define FABLE_RETAIL_PKCEVENTTRIGGERS_DEFAULT_SCOPE
++#include "libpk/PKCEventTriggers.h"
+ 
+ #pragma auto_inline(off)
+-CNamedSet* CObjectMap::GetScope(LHA::CBank* bank)       // 0x00C19680
++CItemDispatcher* PKCEventTriggers::GetScope(LHA::CBank* bank)       // 0x00C19680
+ {
+-    CNamedSet* scope = (CNamedSet*)m_pOwner->m_defaultSet;
++    CItemDispatcher* scope = (CItemDispatcher*)m_pOwner->m_defaultSet;
+     if (bank)
+-        scope = (CNamedSet*)reinterpret_cast<SScopeRecord*>(bank)->m_set;
++        scope = (CItemDispatcher*)reinterpret_cast<SScopeRecord*>(bank)->m_set;
+     return scope;
+ }
+ #pragma auto_inline(on)
+ 
+-CNamedEntry* CObjectMap::Find(const LHA::CET& key)        // 0x00C196A0
++CNamedEntry* PKCEventTriggers::Find(const LHA::CET& key)        // 0x00C196A0
+ {
+-    CNamedSet* scope = GetScope(key.Bank);
++    CItemDispatcher* scope = GetScope(key.Bank);
+     CNamedEntry* result = 0;
+     if (key.TextId) {
+-        result = reinterpret_cast<CNamedEntry*>(scope->Find(key.TextId, 0));
++        result = reinterpret_cast<CNamedEntry*>(reinterpret_cast<CNamedSet*>(scope)->Find(key.TextId, 0));
+     } else {
+         switch (key.NumType) {
+         case LHA::CET::E_TYPE_NUM_ID:
+-            result = reinterpret_cast<CNamedEntry*>(reinterpret_cast<CItemDispatcher*>(scope)->FindItem(key.NumId));
++            result = reinterpret_cast<CNamedEntry*>(scope->FindItem(key.NumId));
+             break;
+         case LHA::CET::E_TYPE_HASHED_TEXT:
+-            result = scope->FindByHash(key.NumId);
++            result = reinterpret_cast<CNamedSet*>(scope)->FindByHash(key.NumId);
+             break;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp b/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp
+index 0ba8577a0c..1dfc74b5e8 100644
+--- a/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp
++++ b/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp
+@@ -1,15 +1,16 @@
+-// CObjectMap::GetScope(LHA::CBank* bank) -- the named set a lookup runs in: the bank's own set (at its +0xc) when the key carries a bank, else the map owner's default set (owner +0x3c)
+-// Leaf: ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
++// PKCEventTriggers::GetScope(LHA::CBank* bank) -- the named set a lookup runs in: the bank's own set (at its +0xc) when the key carries a bank, else the map owner's default set (owner +0x3c)
++// Leaf: ?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19680, 20 bytes (`mov eax,[ecx+4] ; mov ecx,[esp+4] ; add eax,3Ch ;
+ //   test ecx,ecx ; je ; lea eax,[ecx+0Ch] ; ret 4`), thiscall.
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 433 "0xC19680 _Cons_val = object map GetScope"): its four callers are
+-//   the libpk object map's lookups -- CObjectMap::Find 0x00C196A0 (call 0x00C196BE; agent433: "GetScope @ 0x00C19680
++//   the libpk object map's lookups -- PKCEventTriggers::Find 0x00C196A0 (call 0x00C196BE; agent433: "GetScope @ 0x00C19680
+ //   (same TU: key ? key + 0xc : m_4 + 0x3c)") and its siblings at 0x00C19CE8 / 0x00C19D58 / 0x00C19DC8 -- which then
+ //   search the returned set by name or through CNamedSet::FindById 0x00C10140 / FindByHash 0x00C10120. Descriptive
+-//   names (no PDB covers libpk); the map class is agent433's CObjectMap (landed address-suffixed).
++//   names (no PDB covers libpk); the class is that of the event triggers, libpk/PKCEventTriggers.h.
+ // Label correction: the landed row was ConsThis::Cons over a padding struct (catalog "std::_Cons_val<allocator<pair<
+ //   EClothingSuitPart const,long> >, ...>", a propagated game label).
+ // TU (strong-copy rows, 2026-12-22): Option S, one compiland with 0x00C196A0, whose file holds the body; this row adds no code. Likely one source file, not proven (libpk has no
+ //   PDB): the two are adjacent, and Find only matches when the compiler has seen this body.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z.
+ #include "../src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c11d00.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c11d00.cpp
+index 1b15c4c0e3..9161930b4f 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c11d00.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c11d00.cpp
+@@ -1,14 +1,14 @@
+-// CSoundEventManager::CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry) -- libpk sound-event manager: seed the owner, the listener frame (position 0,0,0, front 0,1,0, up 0,0,1), build the event set and the fader (1000 / owner rate), clear the state block, then allocate the two script-module helpers, the audio resources (on the world entry) and the 50 Hz timer host
++// CSoundEventManager::CSoundEventManager(CSoundSystem* g, long a4, long a0, long a8, float w, float h, CSteeringWorldEntry* entry) -- libpk sound-event manager: seed the owner, the listener frame (position 0,0,0, front 0,1,0, up 0,0,1), build the event set and the fader (1000 / owner rate), clear the state block, then allocate the two script-module helpers, the audio resources (on the world entry) and the 50 Hz timer host
+ // Flags: /EHsc
+-// Leaf: ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z
++// Leaf: ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+ // Naming (naming wave 21, DECISIONS_W20_RESOLVED): CAudioOwner -> CSoundSystem, the one class name for vtable 0x012B1E24 (the libpk sound system CreateSoundSystem_00c096e0 0x00C096E0 returns and the landed CSoundManagerLH ctor 0x00A3EF00 drives; descriptive, libpk has no PDB).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C11D00, 507 bytes, speed TU with an EH frame (5 unwind states), `ret 1Ch`.
+ // Name (probable, libpk has no PDB or RTTI): the landed CSoundSystem::CSoundSystem 0x00C094A0 declares and calls this
+-//   `CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry)`, and the
++//   `CSoundEventManager(CSoundSystem* g, long a4, long a0, long a8, float w, float h, CSteeringWorldEntry* entry)`, and the
+ //   landed CSoundEvent sources (sweep1, 2026-10-25) name vtable 0x012B2748 CSoundEventManager from the TraceEvents strings.
+ //   The catalog's "CTCHero::Initialize" and the stale binding `??0CSteeringSolver@@...` are wrong.
+ // Callees: CSoundEventSet ctor 0x00C222D0 (3 floats), CFader::CFader(float) 0x00C26010 (landed), operator new 0x00BFEA1A,
+-//   CVtable_012b4030 / CVtable_012b401c ctors 0x00C26E90 / 0x00C26A30 (landed), CAudioResources::CAudioResources(void*, void*)
++//   CStreamCompletionQueue / CStreamLoadQueue ctors 0x00C26E90 / 0x00C26A30 (landed), CAudioResources::CAudioResources(void*, void*)
+ //   0x00C1C700 (landed), CAudioDevice::GetDefaultRateRatio 0x00C1C0B0 (landed; result discarded), CTimerHost::CTimerHost
+ //   0x00C25B10 (landed spelling ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUSThreadParams_00c355e0@@@Z: 50.0f, 0, the +0x7BC
+ //   resources as the timer target, the {0x3000, 15} thread parameters).
+@@ -21,10 +21,13 @@
+ //   +0x7B4/+0x7B8, resources +0x7BC, +0x7C0 1.0f, timer host +0x7C4, +0x7C8/+0x7CC, w/h +0x7D0/+0x7D4, the fader +0x7D8 (libpk/CFader.h
+ //   ctor/dtor opt-in), flag +0x828, 21-dword state +0x82C, +0x880..+0x88C. The owner CSoundSystem stays a local model (libpk/CSoundSystem.h
+ //   holds a duplicate CSoundEventManager and no layout: R-NFB20-2 (a), PRIORITY nfb22), so strict stays HEADER_POLICY on it until then.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z.
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+ #define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
+ #define FABLE_RETAIL_CFADER_CTOR_DTOR
+ #include "libpk/CSoundEventManager.h"
++#include "libpk/CStreamQueues.h"
+ extern "C" void* __cdecl memset(void* dest, int value, unsigned int count);
+ #pragma intrinsic(memset)
+ 
+@@ -32,8 +35,6 @@ struct CSoundSystem {                                       // local model until
+     unsigned char _pad00[0x70];
+     float Rate;                                             // +0x70
+ };
+-struct CVtable_012b4030 { unsigned char _body[0x40]; CVtable_012b4030(void* owner); };   // 0x00C26E90 (landed)
+-struct CVtable_012b401c { unsigned char _body[0x40]; CVtable_012b401c(void* owner); };   // 0x00C26A30 (landed)
+ struct CAudioDevice {
+     float GetDefaultRateRatio();                            // 0x00C1C0B0 (landed; `this` unused)
+ };
+@@ -48,7 +49,7 @@ public:
+     CTimerHost(float rate, long arg, PKCTimerTarget* target, const SThreadParams_00c355e0* params);   // 0x00C25B10
+ };
+ 
+-CSoundEventManager::CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry)
++CSoundEventManager::CSoundEventManager(CSoundSystem* g, long a4, long a0, long a8, float w, float h, CSteeringWorldEntry* entry)
+     : Owner(g), ListenerPosition(0.0f, 0.0f, 0.0f), ListenerFront(0.0f, 1.0f, 0.0f), ListenerTop(0.0f, 0.0f, 1.0f), m_events(a4, a0, a8), HelperA(0), HelperB(0), Gain(1.0f), Timer(0), Member7c8(0), Member7cc(0),
+       Width(w), Height(h), m_fader(1000.0f / g->Rate)
+ {
+@@ -59,8 +60,8 @@ CSoundEventManager::CSoundEventManager(CSoundSystem* g, float a4, float a0, floa
+     HemisphereMirroringEnabled = true;
+     Member888 = 500;
+     m_nextId = 0;
+-    HelperA = new CVtable_012b4030(this);
+-    HelperB = new CVtable_012b401c(this);
++    HelperA = new CStreamCompletionQueue(this);
++    HelperB = new CStreamLoadQueue(this);
+     Resources = new CAudioResources(this, entry);
+     ((CAudioDevice*)Resources)->GetDefaultRateRatio();
+     SThreadParams_00c355e0 params;
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp
+index 8220055fdf..b1068a19d7 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp
+@@ -1,4 +1,4 @@
+-// CSoundEventManager::~CSoundEventManager() -- EH-framed destructor (vtable 0x012B2748; state 1 at entry): the module's profiling lock (0x0143BB14; @ 0x00C0FFC0 / 0x00C0FFE0, state 2) is held around Shutdown (@ 0x00C123B0), then the four owned parts at +0x7c4 / +0x7bc / +0x7b8 / +0x7b4 are deleted through non-virtual destructors (@ 0x00C25C20, @ 0x00C1C230, and two whose implicit destructors only destroy their PKCWorkerQueue member at +0xc @ 0x00C14630 / 0x00C14560) and cleared, and the members at +0x7d8 (@ 0x00C25E90, state 0) and the event set at +0x2c (@ 0x00C22520) destroyed
++// CSoundEventManager::~CSoundEventManager() -- EH-framed destructor (vtable 0x012B2748; state 1 at entry): the module's profiling lock (0x0143BB14; @ 0x00C0FFC0 / 0x00C0FFE0, state 2) is held around StopAllEvents (@ 0x00C123B0), then the four owned parts at +0x7c4 / +0x7bc / +0x7b8 / +0x7b4 are deleted through non-virtual destructors (@ 0x00C25C20, @ 0x00C1C230, and two whose implicit destructors only destroy their PKCWorkerQueue member at +0xc @ 0x00C14630 / 0x00C14560) and cleared, and the members at +0x7d8 (@ 0x00C25E90, state 0) and the event set at +0x2c (@ 0x00C22520) destroyed
+ // Leaf: ??1CSoundEventManager@@QAE@XZ
+ // Not virtual (R-NFB17-1, run sndsys 2026-12-09; was ??1CSoundEventManager@@UAE@XZ): vtable 0x012B2748 (37 slots) has no
+ //   deleting-destructor slot; the only callers are ~CSoundSystem 0x00C09380's direct call before operator delete (0x00C09418) and the
+@@ -15,47 +15,37 @@
+ //   TracePlaybacks prints "EventId(", "Priority=", "State='Waiting for data'" / "Playing using physical player";
+ //   chunk 431/435's CPanel/CPanelItem names came from propagated UI labels (renamed from 00/c1/C3DMesh2_C3DMesh200c13470dtor_00c13470.cpp).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13470, oracle length 268 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov [esp+0Ch],esi ; mov dword ptr [esi],12B2748h ; mov ebx,1 ; push offset g_section ; lea ecx,[esp+14h] ; mov [esp+24h],ebx ; call CProfileLock::CProfileLock ; mov ecx,esi ; mov byte ptr [esp+20h],2 ; call Shutdown ; lea ecx,[esp+10h] ; mov byte ptr [esp+20h],bl ; call ~CProfileLock ; mov edi,[esi+7C4h] ; xor ebx,ebx ; cmp edi,ebx ; je a ; mov ecx,edi ; call ~CPartA ; push edi ; call operator delete ; add esp,4 ; mov [esi+7C4h],ebx ; a: ... (+7BCh with ~CPartB) ... mov edi,[esi+7B8h] ; cmp edi,ebx ; je c ; lea ecx,[edi+0Ch] ; call ~CPartC::member ; push edi ; call operator delete ; add esp,4 ; mov [esi+7B8h],ebx ; c: ... (+7B4h) ... lea ecx,[esi+7D8h] ; mov byte ptr [esp+20h],bl ; call ~CMember7D8 ; lea ecx,[esi+2Ch] ; mov dword ptr [esp+20h],-1 ; call ~CMember2C ; ... ret
++// Retail bytes:  ... mov [esp+0Ch],esi ; mov dword ptr [esi],12B2748h ; mov ebx,1 ; push offset g_section ; lea ecx,[esp+14h] ; mov [esp+24h],ebx ; call CProfileLock::CProfileLock ; mov ecx,esi ; mov byte ptr [esp+20h],2 ; call StopAllEvents ; lea ecx,[esp+10h] ; mov byte ptr [esp+20h],bl ; call ~CProfileLock ; mov edi,[esi+7C4h] ; xor ebx,ebx ; cmp edi,ebx ; je a ; mov ecx,edi ; call ~CPartA ; push edi ; call operator delete ; add esp,4 ; mov [esi+7C4h],ebx ; a: ... (+7BCh with ~CPartB) ... mov edi,[esi+7B8h] ; cmp edi,ebx ; je c ; lea ecx,[edi+0Ch] ; call ~CPartC::member ; push edi ; call operator delete ; add esp,4 ; mov [esi+7B8h],ebx ; c: ... (+7B4h) ... lea ecx,[esi+7D8h] ; mov byte ptr [esp+20h],bl ; call ~CMember7D8 ; lea ecx,[esi+2Ch] ; mov dword ptr [esp+20h],-1 ; call ~CMember2C ; ... ret
+ // Header port (run sndown, R-NFB20-2 (b) / R-NFB21-1, 2026-12-09; was a local model): the class is the shared libpk/CSoundEventManager.h
+ //   owned-parts branch (FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS, the layout 0x00C11D00 builds): the +0x2C set is libpk/CSoundEventSet.h's
+ //   aggregate (QAE dtor 0x00C22520, R-NFB21-1), the +0x7D8 fader is libpk/CFader.h's (dtor 0x00C25E90 = ??1CFader@@QAE@XZ, was the stand-in
+-//   ??1CMember7D8_00c13470@@QAE@XZ), and the helpers take 0x00C11D00's class names (CVtable_012b4030 +0x7B4, CVtable_012b401c +0x7B8; was
++//   ??1CMember7D8_00c13470@@QAE@XZ), and the helpers take 0x00C11D00's class names (CStreamCompletionQueue +0x7B4, CStreamLoadQueue +0x7B8; was
+ //   CPartD / CPartC_00c13470).
+ // Binder port (run timer, 2026-12-09): the +0x7C4 timer host is the header's forward-declared CTimerHost, completed here; its destructor
+ //   0x00C25C20 is ??1CTimerHost@@QAE@XZ (was the stand-in ??1CPartA_00c13470@@QAE@XZ) and the delete emits ??_GCTimerHost@@QAEPAXI@Z
+ //   (retail's pick-any copy 0x00C13590).
+ // Identity: renamed (sweep1, 2026-10-25) from C3DMesh2_00c13470::~C3DMesh2 (manifest C3DMesh2::~C3DMesh2 propagated): the
+-//   vptr store is the CSoundEventManager vtable 0x012B2748 and the lock-guarded call is its Shutdown 0x00C123B0 (agent433:
+-//   'destructor 0x00C13470 landed as "C3DMesh2", a propagated label'); the worker queues are the landed PKCWorkerQueue
+-//   destructors 0x00C14630 / 0x00C14560. The other parts keep their address names.
++//   vptr store is the CSoundEventManager vtable 0x012B2748 and the lock-guarded call is its StopAllEvents 0x00C123B0 (slot 19) (agent433:
++//   'destructor 0x00C13470 landed as "C3DMesh2", a propagated label'); the worker queues are those of the two workers,
++//   0x00C14630 and 0x00C14560. The other parts keep their address names.
+ #include "libpk/PKCProtectionInstance.h"
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+ #define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
+ #define FABLE_RETAIL_CFADER_CTOR_DTOR
+ #define FABLE_RETAIL_CAUDIORESOURCES_DTOR
+ #include "libpk/CSoundEventManager.h"
+ void __cdecl operator delete(void* block);
++#include "libpk/CStreamQueues.h"             // the two helpers; their destructors are the compiler's
+ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+ 
+ class CTimerHost { public: unsigned char _body[0x18]; ~CTimerHost(); };   // +0x7C4 (ctor 0x00C25B10, dtor 0x00C25C20)
+-struct PKCWorkerQueue_00c14630 { unsigned char _body[4]; ~PKCWorkerQueue_00c14630(); };   // 0x00C14630
+-struct PKCWorkerQueue_00c14560 { unsigned char _body[4]; ~PKCWorkerQueue_00c14560(); };   // 0x00C14560
+-struct CVtable_012b4030 {                  // +0x7B4 helper (ctor 0x00C26E90, 0x40 bytes): implicit destructor, only the +0xc member
+-    unsigned char _pad[0xc];
+-    PKCWorkerQueue_00c14560 m_queue;
+-    unsigned char _pad2[0x40 - 0x10];
+-};
+-struct CVtable_012b401c {                  // +0x7B8 helper (ctor 0x00C26A30, 0x40 bytes)
+-    unsigned char _pad[0xc];
+-    PKCWorkerQueue_00c14630 m_queue;
+-    unsigned char _pad2[0x40 - 0x10];
+-};
+ 
+ CSoundEventManager::~CSoundEventManager()
+ {
+     {
+         PKCProtectionInstance lock(&g_lock_0143bb14);
+-        Shutdown();
++        StopAllEvents();
+     }
+     if (Timer) {                           // each clear sits inside its own test (retail places the store before the join)
+         delete Timer;
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_CountPlayingEvents_00c12680.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_CountPlayingEvents_00c12680.cpp
+index b2b611e225..dbfb24c22a 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_CountPlayingEvents_00c12680.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_CountPlayingEvents_00c12680.cpp
+@@ -1,5 +1,5 @@
+-// CSoundEventManager::CountPlayingEvents() -- under the module lock, counts the active events of the pool at +0x5c that are playing on a physical or a virtual player
+-// Leaf: ?CountPlayingEvents@CSoundEventManager@@QAEJXZ
++// CSoundEventManager::GetPlayingEventCount() -- under the module lock, counts the active events of the pool at +0x5c that are playing on a physical or a virtual player
++// Leaf: ?GetPlayingEventCount@CSoundEventManager@@UAEIXZ
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Flags: /EHsc
+ // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
+@@ -22,39 +22,35 @@
+ //   four callee-saved registers hold this, the index, the pool and the event) read back after the lock destructor;
+ //   `a && (b || c)` gives the je/jne/je chain into the shared increment.
+ // Label correction: the catalog's `Inventory_CountEquippedItems` is propagated.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?CountPlayingEvents@CSoundEventManager@@QAEJXZ. It is slot 31 of the table 0x012B2748, and the slot has this name in the
++//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
++#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
++#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
++#define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
++#define FABLE_RETAIL_CSOUNDEVENTGROUP
++#define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
++#define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
++#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
++#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
++#include "engine/LHA_CEventPlayOptions.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
++#include "libpk/CSoundEventManager.h"
++#include "libpk/CSoundEventGroup.h"
++#include "libpk/CPooledResource.h"
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CSoundEvent {                  // 0xb4 bytes
+-    long IsActive() const;                       // 0x00C20840
+-    long IsPlayingPhysical();              // 0x00C20F20 (state 6)
+-    long IsVirtualPlayback();               // 0x00C20F40 (state 5)
+-    bool IsPlaying() { return IsPlayingPhysical() || IsVirtualPlayback(); }
+-};
+-
+-struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
+-    long m_0;
+-    unsigned long m_count;                 // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
+-};
+-
+-struct CSoundEventManager {
+-    unsigned char _pad[0x5c];              // vtable 0x012B2748, the event set at +0x2c
+-    CSoundEventPool m_events;               // +0x5c
+-    unsigned long GetNumEvents() { return m_events.m_count; }
+-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
+-    long CountPlayingEvents();
+-};
+-
+-long CSoundEventManager::CountPlayingEvents()
++unsigned int CSoundEventManager::GetPlayingEventCount()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    long count = 0;
++    unsigned int count = 0;
+     for (unsigned long i = 0; i < GetNumEvents(); ++i) {
+         CSoundEvent* event = GetEvent(i);
+-        if (event->IsActive() && event->IsPlaying())
++        if (event->IsActive() && (event->IsPlayingPhysical() || event->IsVirtualPlayback()))
+             ++count;
+     }
+     return count;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_CountWaitingEvents_00c125e0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_CountWaitingEvents_00c125e0.cpp
+index 777a98e8b2..263cb9efac 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_CountWaitingEvents_00c125e0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_CountWaitingEvents_00c125e0.cpp
+@@ -1,5 +1,5 @@
+-// CSoundEventManager::CountWaitingEvents() -- EH-framed: under the module lock (critical section @ 0x0143BB14), counts the events of the pool at +0x5c (count at +0x60, element accessor @ 0x00C13620) that are active (@ 0x00C20840) and waiting (@ 0x00C20EF0, state 2..4); the counter lives in the frame
+-// Leaf: ?CountWaitingEvents@CSoundEventManager@@QAEKXZ
++// CSoundEventManager::GetWaitingEventCount() -- EH-framed: under the module lock (critical section @ 0x0143BB14), counts the events of the pool at +0x5c (count at +0x60, element accessor @ 0x00C13620) that are active (@ 0x00C20840) and waiting (@ 0x00C20EF0, state 2..4); the counter lives in the frame
++// Leaf: ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C125E0, oracle length 148 bytes. Built under /EHsc.
+@@ -13,33 +13,33 @@
+ // Label correction: the old row named the class CInventory_00c125e0 and the method CountSelectedBindings (callees
+ //   "IsBound"/"IsSelected") while its `// Leaf:` named the manifest's propagated "GetTexturesInUse", which matched no
+ //   symbol (the grade fell back to the largest function); the catalog's "CVtable_012b2748::vfunc_30" is the slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?CountWaitingEvents@CSoundEventManager@@QAEKXZ. It is slot 30 of the table 0x012B2748, and the slot has this name in the
++//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
++#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
++#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
++#define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
++#define FABLE_RETAIL_CSOUNDEVENTGROUP
++#define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
++#define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
++#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
++#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
++#include "engine/LHA_CEventPlayOptions.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
++#include "libpk/CSoundEventManager.h"
++#include "libpk/CSoundEventGroup.h"
++#include "libpk/CPooledResource.h"
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CSoundEvent {                        // 0xb4 bytes
+-    long IsActive();                        // 0x00C20840
+-    long IsWaiting();                       // 0x00C20EF0 (state 2..4)
+-};
+-
+-struct CSoundEventPool {                    // +0x5c: PKCFrallocStatic<CSoundEvent>
+-    long m_0;
+-    unsigned long m_count;                  // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);  // 0x00C13620
+-};
+-
+-struct CSoundEventManager {
+-    unsigned char _pad[0x5c];               // vtable 0x012B2748, the event set at +0x2c
+-    CSoundEventPool m_events;               // +0x5c
+-    unsigned long CountWaitingEvents();
+-};
+-
+-unsigned long CSoundEventManager::CountWaitingEvents()
++unsigned int CSoundEventManager::GetWaitingEventCount()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    unsigned long count = 0;
+-    for (unsigned long i = 0; i < m_events.m_count; ++i) {
+-        CSoundEvent* event = m_events.Get(i);
++    unsigned int count = 0;
++    for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
++        CSoundEvent* event = m_events.Events.Get(i);
+         if (event->IsActive() && event->IsWaiting())
+             ++count;
+     }
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp
+index 13a47b22ac..cd2d280540 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp
+@@ -14,7 +14,7 @@
+ //   CountWaitingEvents slot 30, CountPlayingEvents slot 31). libpk has no PDB or RTTI: the method name is descriptive. The
+ //   catalog's "Combat_IterateAnimationsForCombo" is propagated.
+ // Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14 (0x0143BB14),
+-//   CObjectMap_00c196a0::Find 0x00C196A0 (the landed spelling; the map pointer sits at +0x68 of the manager's +4 owner),
++//   PKCEventTriggers::Find 0x00C196A0 (the pointer sits at +0x68 of the manager's +4 owner),
+ //   the found object's virtual slot 5 (its entry table) and the table's slots 4 / 5 / 6 (entry count of a group, group
+ //   count, entry (group, index)), and this manager's own slot 18 0x00C119D0 (state of (tag, entry); landed under the
+ //   descriptive CCombatStateTable_00c119d0::ProcessAnimationState).
+@@ -28,44 +28,23 @@
+ extern PKCCriticalSection g_lock_0143bb14;          // 0x0143BB14: the module's critical section
+ 
+ 
+-struct CEntry_00c119d0;                             // the entry type slot 18 takes (landed 0x00C119D0)
+-
+-struct CUnprovenEntryTable_00C11AC0 {               // the object's entry table (no evidence of its class)
+-    virtual void UnprovenSlot00();
+-    virtual void UnprovenSlot01();
+-    virtual void UnprovenSlot02();
+-    virtual void UnprovenSlot03();
+-    virtual unsigned long GetEntryCount(unsigned long group);                    // slot 4
+-    virtual unsigned long GetGroupCount();                                       // slot 5
+-    virtual CEntry_00c119d0* GetEntry(unsigned long group, unsigned long index); // slot 6
+-};
+-
+-struct CObject_00c196a0 {                           // the entry CObjectMap::Find returns
+-    virtual void UnprovenSlot00();
+-    virtual void UnprovenSlot01();
+-    virtual void UnprovenSlot02();
+-    virtual void UnprovenSlot03();
+-    virtual void UnprovenSlot04();
+-    virtual CUnprovenEntryTable_00C11AC0* GetEntryTable();                      // slot 5
+-};
+-
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++#include "libpk/PKCEventTriggers.h"       // the map of the events, 0x00C196A0
+ 
+ struct CUnprovenOwner_00C11AC0 {                    // the manager's +4 owner
+     unsigned char _pad[0x68];
+-    CObjectMap* m_pObjectMap;                       // +0x68
++    PKCEventTriggers* m_pEventTriggers;             // +0x68
+ };
+ 
+ int CSoundEventManager::FindEvent(unsigned int tag, const LHA::CET& et)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CObject_00c196a0* object = reinterpret_cast<CObject_00c196a0*>(reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(et));
+-    if (object == 0)
++    CNamedEntry* entry = reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pEventTriggers->Find(et);
++    if (entry == 0)
+         return -1;
+-    for (unsigned long group = 0; group < object->GetEntryTable()->GetGroupCount(); ++group) {
+-        for (unsigned long index = 0; index < object->GetEntryTable()->GetEntryCount(group); ++index) {
+-            CEntry_00c119d0* entry = object->GetEntryTable()->GetEntry(group, index);
+-            int state = FindEvent(tag, reinterpret_cast<LHA::CDriver*>(entry));   // slot 18 (+72), the driver overload 0x00C119D0
++    for (unsigned long subEvent = 0; subEvent < entry->GetList()->GetSubEventCount(); ++subEvent) {
++        for (unsigned long variation = 0; variation < entry->GetList()->GetVariationCount(subEvent); ++variation) {
++            CDriver* driver = entry->GetList()->GetDriver(subEvent, variation);
++            int state = FindEvent(tag, reinterpret_cast<LHA::CDriver*>(driver));   // slot 18 (+72), the driver overload 0x00C119D0
+             if (state >= 0)
+                 return state;
+         }
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
+index 08c0d2b27e..85cc720c28 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
+@@ -1,25 +1,29 @@
+-// 00c11520 CSoundEventManager::SetEventPosition
++// CSoundEventManager::EventSet3DPos(unsigned int event, const LHA::CVector& position) -- under the module lock, the position of an event
+ // Descriptive libpk names; native slot27 and position-field behavior, no original PDB coverage.
+ // Flags: /EHsc
+-// Leaf: ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
++// Leaf: ?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z
+ // Naming (kit C_PKTABLES_2, 2026-12-25): the event is `struct CSoundEvent` in the callees, as in the landed list functions PKCTRList<CSoundEvent> (was `class`).
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z. It is slot 27 of the table 0x012B2748, and the
++//   slot has this name and these parameters in the class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h).
+ #define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+ #define FABLE_RETAIL_CSOUNDEVENTGROUP
++#include "engine/LHA_CEventPlayOptions.h"
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/CSoundEventGroup.h"
+ #include "libpk/CSoundPosition.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;
+-void CSoundEventManager::SetEventPosition(long key,const C3DVector& position)
++void CSoundEventManager::EventSet3DPos(unsigned int key,const LHA::CVector& position)
+ {
+  PKCProtectionInstance lock(&g_lock_0143bb14);
+  CSoundEvent* const& event=m_events.FindInChildThenSelf(key);
+  if(event){
+   CSoundPosition data;
+   data.Relative=event->GetPositionFlag(this);
+-  data.Position=position;
++  data.Position=reinterpret_cast<const C3DVector&>(position);     // the three words are copied as they are; both classes are three floats
+   event->Set3DPosition(this,data);
+  }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_Shutdown_00c123b0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_Shutdown_00c123b0.cpp
+index 4edd15d37d..f0659f2272 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_Shutdown_00c123b0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_Shutdown_00c123b0.cpp
+@@ -1,5 +1,5 @@
+-// CSoundEventManager::Shutdown() -- under the module lock, stops every active event of the pool at +0x5c (handing it the manager), then detaches every listener the event set at +0x2c still yields (its virtual slot 11, re-queried after each detach)
+-// Leaf: ?Shutdown@CSoundEventManager@@QAEXXZ
++// CSoundEventManager::StopAllEvents() -- under the module lock, stops every active event of the pool at +0x5c (handing it the manager), then detaches every listener the event set at +0x2c still yields (its virtual slot 11, re-queried after each detach)
++// Leaf: ?StopAllEvents@CSoundEventManager@@UAEXXZ
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Flags: /EHsc
+ // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
+@@ -23,45 +23,28 @@
+ //   ebx/ebp are pushed inside the guarded block, `lea esp,[esp]` aligns the loop; the listener loop loads the set's
+ //   vtable before forming its address (`mov eax,[esi+2Ch] ; lea edi,[esi+2Ch]`).
+ // Label correction: the catalog's `C3DMesh2_OnDestructorCleanup` is propagated.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Shutdown@CSoundEventManager@@QAEXXZ. It is slot 19 of the table 0x012B2748, and the slot has this name in the
++//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
++#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
++#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
++#define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
++#define FABLE_RETAIL_CSOUNDEVENTGROUP
++#define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
++#define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
++#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
++#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
++#include "engine/LHA_CEventPlayOptions.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
++#include "libpk/CSoundEventManager.h"
++#include "libpk/CSoundEventGroup.h"
++#include "libpk/CPooledResource.h"
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CSoundEventManager;
+-
+-struct CSoundEvent {                  // 0xb4 bytes
+-    long IsActive();                       // 0x00C20840
+-    void Stop(CSoundEventManager* manager);   // 0x00C21620
+-};
+-
+-struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
+-    long m_0;
+-    unsigned long m_count;                 // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
+-};
+-
+-struct CListener_00c123b0 {
+-    void Detach(CSoundEventManager* manager);   // 0x00C26580
+-};
+-
+-struct CSoundEventSet {                    // +0x2c (polymorphic)
+-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
+-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10();
+-    virtual CListener_00c123b0* GetFirstListener();   // slot 11 (+0x2c)
+-    unsigned char _body[0x2c];
+-};
+-
+-struct CSoundEventManager {
+-    unsigned char _pad[0x2c];              // vtable 0x012B2748 and the first members
+-    CSoundEventSet m_eventSet;              // +0x2c
+-    CSoundEventPool m_events;               // +0x5c
+-    unsigned long GetNumEvents() { return m_events.m_count; }
+-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
+-    void Shutdown();
+-};
+-
+-void CSoundEventManager::Shutdown()
++void CSoundEventManager::StopAllEvents()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     for (unsigned long i = 0; i < GetNumEvents(); ++i) {
+@@ -69,6 +52,6 @@ void CSoundEventManager::Shutdown()
+         if (event->IsActive())
+             event->Stop(this);
+     }
+-    for (CListener_00c123b0* listener = m_eventSet.GetFirstListener(); listener; listener = m_eventSet.GetFirstListener())
+-        listener->Detach(this);
+-}
+\ No newline at end of file
++    for (CPooledResource* resource = m_events.GetFirst(); resource; resource = m_events.GetFirst())
++        resource->Deactivate(this);
++}
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
+index 0b3140fc08..97dbc1aa02 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
+@@ -1,5 +1,5 @@
+-// CSoundEventManager::StopEventsWithField10(void*) -- EH-framed (vtable 0x012B2748 slot 21): under the module's scoped lock over the critical section @ 0x0143BB14, every active event (@ 0x00C20840) of the manager's fixed event pool (event set +0x2C, pool +0x5C, count +0x60, accessor @ 0x00C13620) whose +0x10 key is the argument is stopped with the manager (@ 0x00C21620); then every pooled resource the event set still finds for the key (@ 0x00C21FF0, re-queried after each) is deactivated with the manager (@ 0x00C26580)
+-// Leaf: ?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z
++// CSoundEventManager::StopEventsWithUserData(unsigned int userData) -- EH-framed (vtable 0x012B2748 slot 21): under the module's scoped lock over the critical section @ 0x0143BB14, every active event (@ 0x00C20840) of the manager's fixed event pool (event set +0x2C, pool +0x5C, count +0x60, accessor @ 0x00C13620) whose +0x10 key is the argument is stopped with the manager (@ 0x00C21620); then every pooled resource the event set still finds for the key (@ 0x00C21FF0, re-queried after each) is deactivated with the manager (@ 0x00C26580)
++// Leaf: ?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C12460. Built under /EHsc. Previous header line: CInventory_00c12460::UnbindKey(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, every bound entity of the array at +0x5c (count at +0x60, accessor @ 0x00C13620, bound test @ 0x00C20840) whose word at +0x10 equals the key is released with `this` (@ 0x00C21620); then every observer the observable at +0x2c yields for the key (@ 0x00C21FF0, re-queried after each) is detached from `this` (@ 0x00C26580)
+ // NF63 (round 7): moved onto libpk/CSoundEventManager.h (the header's virtual StopEventsWithField10, EVENT_POSITION_PASS23 slot 21 =
+@@ -9,24 +9,31 @@
+ // ?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z and ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z (were the
+ // address-named CInventory_ / CEntity_ / CEntityArray_ / CObservable_ / CObserver_00c12460 stand-ins). Names of libpk members are
+ // descriptive (no PDB covers libpk); the self was the propagated catalog label Save_WriteInventoryState.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z. It is slot 21 of the table 0x012B2748, and the slot has this name in the
++//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
++#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+ #define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
+ #define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
+ #define FABLE_RETAIL_CSOUNDEVENTGROUP
+ #define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
+ #define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
++#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
+ #define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
++#include "engine/LHA_CEventPlayOptions.h"
+ #include "libpk/PKCProtectionInstance.h"
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/CSoundEventGroup.h"
+ #include "libpk/CPooledResource.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-void CSoundEventManager::StopEventsWithField10(void* key)
++void CSoundEventManager::StopEventsWithUserData(unsigned int id)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
++    void* key = reinterpret_cast<void*>(id);
+     for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
+         CSoundEvent* event = m_events.Events.Get(i);
+         if (event->IsActive() && event->Field10 == key)
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
+index 58456c9b46..3131bdff08 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
+@@ -1,5 +1,5 @@
+-// CSoundEventManager::StopEventsWithField24(void*) -- EH-framed (vtable 0x012B2748 slot 20): under the module's scoped lock over the critical section @ 0x0143BB14, every active event (@ 0x00C20840) of the manager's fixed event pool (event set +0x2C, pool +0x5C, count +0x60, accessor @ 0x00C13620) whose +0x24 key is the argument is stopped with the manager (@ 0x00C21620); then every pooled resource the event set still finds for the key (@ 0x00C21FA0, re-queried after each) is deactivated with the manager (@ 0x00C26580)
+-// Leaf: ?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z
++// CSoundEventManager::StopEmitterEvents(unsigned int emitter) -- EH-framed (vtable 0x012B2748 slot 20): under the module's scoped lock over the critical section @ 0x0143BB14, every active event (@ 0x00C20840) of the manager's fixed event pool (event set +0x2C, pool +0x5C, count +0x60, accessor @ 0x00C13620) whose +0x24 key is the argument is stopped with the manager (@ 0x00C21620); then every pooled resource the event set still finds for the key (@ 0x00C21FA0, re-queried after each) is deactivated with the manager (@ 0x00C26580)
++// Leaf: ?StopEmitterEvents@CSoundEventManager@@UAEXI@Z
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C12520. Built under /EHsc. Previous header line: CInventory_00c12520::UnbindKey(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, every bound entity of the array at +0x5c (count at +0x60, accessor @ 0x00C13620, bound test @ 0x00C20840) whose word at +0x24 equals the key is released with `this` (@ 0x00C21620); then every observer the observable at +0x2c yields for the key (@ 0x00C21FA0, re-queried after each) is detached from `this` (@ 0x00C26580)
+ // NF63 (round 7): moved onto libpk/CSoundEventManager.h (the header's virtual StopEventsWithField24, EVENT_POSITION_PASS23 slot 20 =
+@@ -9,24 +9,31 @@
+ // ?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z and ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z (were the
+ // address-named CInventory_ / CEntity_ / CEntityArray_ / CObservable_ / CObserver_00c12520 stand-ins). Names of libpk members are
+ // descriptive (no PDB covers libpk); the self was the propagated catalog label Save_WriteEquipmentState.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z. It is slot 20 of the table 0x012B2748, and the slot has this name in the
++//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
++#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+ #define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
+ #define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
+ #define FABLE_RETAIL_CSOUNDEVENTGROUP
+ #define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
+ #define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
++#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
+ #define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
++#include "engine/LHA_CEventPlayOptions.h"
+ #include "libpk/PKCProtectionInstance.h"
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/CSoundEventGroup.h"
+ #include "libpk/CPooledResource.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-void CSoundEventManager::StopEventsWithField24(void* key)
++void CSoundEventManager::StopEmitterEvents(unsigned int id)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
++    void* key = reinterpret_cast<void*>(id);
+     for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
+         CSoundEvent* event = m_events.Events.Get(i);
+         if (event->IsActive() && event->Field24 == key)
+diff --git a/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp b/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp
+index 8460630892..1b3659b1f4 100644
+--- a/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp
+@@ -29,8 +29,8 @@ long CSoundEventManager::PlaySoundList(CNamedEntry* source,const CPKVoiceParams*
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     CSoundEvent* last=0;
+-    for (unsigned long index=0; index<source->GetList()->GetCount(); ++index) {
+-        if (!source->GetList()->IsValid(index))
++    for (unsigned long index=0; index<source->GetList()->GetSubEventCount(); ++index) {
++        if (!source->GetList()->GetVariationCount(index))
+             continue;
+         CSoundEvent* event=StartEvent(source->GetList()->GetItem(index),0,params,0);
+         if (!event)
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2f98_CVtable012b2f98_00c19e40.cpp b/rebuild/src/compiled/00/c1/CVtable012b2f98_CVtable012b2f98_00c19e40.cpp
+index 1844c3ba1a..16f282ef04 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2f98_CVtable012b2f98_00c19e40.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2f98_CVtable012b2f98_00c19e40.cpp
+@@ -1,18 +1,12 @@
+-// CVtable_012b2f98::CVtable_012b2f98(void* owner) -- one-argument constructor of a root polymorphic class: installs its vtable and keeps the argument at +4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19E40, length 18 bytes.
+-// Leaf: ??0CVtable_012b2f98
+-// Retail bytes: mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset vftable(0x012B2F98) ; mov [eax+4],ecx ; ret 4
+-// The manifest label "CSBAgents::CSBAgents" is propagated over byte-identical constructor bodies of many
+-// classes (CSBAgents keeps its agent vector at +0xc, sizeof 0x10); the vtable 0x012B2F98 (slots 0x00C19970,
+-// 0x00C19AD0, 0x00C19B70, ...) belongs to the no-RTTI 0x00C1xxxx module, so the class is named by its vtable.
+-// Shape: root polymorphic class (no base constructor), the vtable store first, then the one argument (`ret 4`).
+-struct CVtable_012b2f98 {
+-    virtual void v00();                    // slot 0 = 0x00C19970
+-    void* m_pOwner;                        // +0x04
+-    CVtable_012b2f98(void* owner);
+-};
++// PKCEventTriggers::PKCEventTriggers(CSoundSystem* owner) -- stores the class table 0x012B2F98 and keeps the owner at +4
++// Leaf: ??0PKCEventTriggers@@QAE@PAUCSoundSystem@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19E40, 18 bytes: mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset vftable(0x012B2F98) ; mov [eax+4],ecx ; ret 4.
++//   Called at 0x00C09682, where the sound system builds its parts. Table (kit C_PKTABLES_4): all eight slots, through libpk/PKCEventTriggers.h.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, which has these eight slots in both PDBs.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??0CVtable_012b2f98@@QAE@PAX@Z.
++#include "libpk/PKCEventTriggers.h"
+ 
+-CVtable_012b2f98::CVtable_012b2f98(void* owner)
++PKCEventTriggers::PKCEventTriggers(CSoundSystem* owner)
+     : m_pOwner(owner)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2f98_Hash_00c19970.cpp b/rebuild/src/compiled/00/c1/CVtable012b2f98_Hash_00c19970.cpp
+index 6f90d69072..8094319635 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2f98_Hash_00c19970.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2f98_Hash_00c19970.cpp
+@@ -1,23 +1,18 @@
+-// CVtable_012b2f98::Hash(const char* key) -- hash a C-string key: the Jenkins hash of its characters (seed 0), or 0xFFFFFFFF for a null key
+-// Leaf: ?Hash@CVtable_012b2f98@@UAEKPBD@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19970, 45 bytes, thiscall, `ret 4` on the null path; otherwise the inlined strlen
+-//   loop, then a tail jump into the __fastcall JenkinsHashBuffer with the seed 0 written over the key's argument slot.
+-// Identity (descriptive): slot 0 of the non-RTTI vtable 0x012B2F98 (the libpk string-keyed hash container's hasher);
+-//   libpk has no RTTI or PDB, so the class is named by its vtable. The callee is the hash the landed CString::GetHash
+-//   0x00C0DBB0 calls the same way.
+-// Callee: JenkinsHashBuffer(const char*, unsigned long, unsigned long) __fastcall 0x00C1D500.
++// PKCEventTriggers::GetHashCode(text) -- slot 0: the Jenkins hash of a text (seed 0), or 0xFFFFFFFF for a null pointer
++// Leaf: ?GetHashCode@PKCEventTriggers@@UAEIPBD@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19970, 45 bytes, thiscall `ret 4` on the null path; else the inline strlen loop, then a tail jump into the __fastcall
++//   JenkinsHashBuffer 0x00C1D500 with the seed 0 written over the slot of the argument. CString::GetHash 0x00C0DBB0 calls the same hash the same way.
++//   Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Hash@CVtable_012b2f98@@UAEKPBD@Z.
+ #include <string.h>
++#include "libpk/PKCEventTriggers.h"
+ 
+ unsigned long __fastcall JenkinsHashBuffer(const char* data, unsigned long length, unsigned long seed);   // 0x00C1D500
+ 
+-class CVtable_012b2f98 {
+-public:
+-    virtual unsigned long Hash(const char* key);   // slot 0
+-};
+-
+-unsigned long CVtable_012b2f98::Hash(const char* key)
++unsigned int PKCEventTriggers::GetHashCode(const char* text)
+ {
+-    if (!key)
++    if (!text)
+         return 0xFFFFFFFF;
+-    return JenkinsHashBuffer(key, strlen(key), 0);
+-}
+\ No newline at end of file
++    return JenkinsHashBuffer(text, strlen(text), 0);
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b401c_CVtable012b401c_00c14700.cpp b/rebuild/src/compiled/00/c1/CVtable012b401c_CVtable012b401c_00c14700.cpp
+index f377c0654f..17df2bbc86 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b401c_CVtable012b401c_00c14700.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b401c_CVtable012b401c_00c14700.cpp
+@@ -1,31 +1,13 @@
+-// CVtable_012b401c::~CVtable_012b401c() -- implicit destructor of the sound-event manager's +0x7B8 worker part: destroys its +0xC worker queue
+-// Leaf: ??1CVtable_012b401c@@QAE@XZ
+-// Flags: none
++// CStreamLoadQueue::~CStreamLoadQueue() -- implicit destructor of the sound-event manager's +0x7B8 worker part: destroys its +0xC worker queue
++// Leaf: ??1CStreamLoadQueue@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C14700, 8 bytes: `add ecx,0Ch ; jmp 0x00C14630` (thiscall tail call, no vptr store).
+-// Identity: the class is the landed CVtable_012b401c (vtable 0x012B401C, one slot PostRequest 0x00C26A60; constructor 0x00C26A30
+-//   ??0CVtable_012b401c@@QAE@PAX@Z, bound by the landed CSoundEventManager::CSoundEventManager 0x00C11D00, which stores it at
++// Identity: the class is the landed CStreamLoadQueue (vtable 0x012B401C, one slot PostRequest 0x00C26A60; constructor 0x00C26A30
++//   ??0CStreamLoadQueue@@QAE@PAUCSoundEventManager@@@Z, bound by the landed CSoundEventManager::CSoundEventManager 0x00C11D00, which stores it at
+ //   +0x7B8). CSoundEventManager::~CSoundEventManager 0x00C13470 deletes that +0x7B8 part with this destructor inlined (`lea ecx,[edi+0Ch] ;
+-//   call 0x00C14630`); the queue destructor is the landed PKCWorkerQueue_00c14630::~PKCWorkerQueue_00c14630. The class keeps its landed
+-//   address-derived spelling (one class, one name; libpk has no PDB or RTTI); its only other caller is the unreferenced scalar deleting
+-//   destructor 0x00C14720, landed under the propagated CLandscapeBackgroundPatch label (NAME_FIXES).
+-// Shape: a compiler-generated destructor: a user-written `~CVtable_012b401c() {}` stores the vptr first (`mov [ecx],12B401Ch`), retail
+-//   does not. EmitCVtable012b401cDestructor below only makes the translation unit emit the implicit ??1; it is not a retail function.
+-struct PKCRequest;
+-
+-struct PKCWorkerQueue_00c14630 {                    // 0x30-byte libpk worker queue
+-    unsigned char _body[0x30];
+-    ~PKCWorkerQueue_00c14630();                     // 0x00C14630
+-};
+-
+-class CVtable_012b401c {                        // vtable 0x012B401C
+-public:
+-    virtual void PostRequest(unsigned char flag, PKCRequest* request);   // slot 0 (0x00C26A60)
+-    void*                   m_link[2];          // +0x04 the inner link {vptr, owner}
+-    PKCWorkerQueue_00c14630 m_worker;           // +0x0c
+-    void*                   m_pOwner;           // +0x3c
+-};
+-
+-void EmitCVtable012b401cDestructor(CVtable_012b401c* part)   // emits the implicit ??1; not a retail function
+-{
+-    delete part;
+-}
+\ No newline at end of file
++//   call 0x00C14630`); the worker's destructor is CRequestWorker::~CRequestWorker. Its only other caller is
++//   the deleting destructor 0x00C14720, to which nothing refers.
++// Shape: a compiler-generated destructor. A written `~C() { }` stores the class table first; Fable.exe does not.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??1CVtable_012b401c@@QAE@XZ. The class is that of libpk/CStreamQueues.h; the queue destructor is ~CRequestWorker.
++// Thin row: the function stands in the file of ~CSoundEventManager 0x00C13470, which deletes the queue; the compiler writes it there.
++// Flags: /O2 /Oy /W3 /EHsc
++#include "../src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b4030_CVtable012b4030_00c14710.cpp b/rebuild/src/compiled/00/c1/CVtable012b4030_CVtable012b4030_00c14710.cpp
+index e29ed4b927..35958c26aa 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b4030_CVtable012b4030_00c14710.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b4030_CVtable012b4030_00c14710.cpp
+@@ -1,31 +1,13 @@
+-// CVtable_012b4030::~CVtable_012b4030() -- implicit destructor of the sound-event manager's +0x7B4 worker part: destroys its +0xC worker queue
+-// Leaf: ??1CVtable_012b4030@@QAE@XZ
+-// Flags: none
++// CStreamCompletionQueue::~CStreamCompletionQueue() -- implicit destructor of the sound-event manager's +0x7B4 worker part: destroys its +0xC worker queue
++// Leaf: ??1CStreamCompletionQueue@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C14710, 8 bytes: `add ecx,0Ch ; jmp 0x00C14560` (thiscall tail call, no vptr store).
+-// Identity: the class is the landed CVtable_012b4030 (vtable 0x012B4030, one slot PostRequest 0x00C26EC0; constructor 0x00C26E90
+-//   ??0CVtable_012b4030@@QAE@PAX@Z, bound by the landed CSoundEventManager::CSoundEventManager 0x00C11D00, which stores it at
++// Identity: the class is the landed CStreamCompletionQueue (vtable 0x012B4030, one slot PostRequest 0x00C26EC0; constructor 0x00C26E90
++//   ??0CStreamCompletionQueue@@QAE@PAUCSoundEventManager@@@Z, bound by the landed CSoundEventManager::CSoundEventManager 0x00C11D00, which stores it at
+ //   +0x7B4). CSoundEventManager::~CSoundEventManager 0x00C13470 deletes that +0x7B4 part with this destructor inlined (`lea ecx,[edi+0Ch] ;
+-//   call 0x00C14560`); the queue destructor is the landed PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560. The class keeps its landed
+-//   address-derived spelling (one class, one name; libpk has no PDB or RTTI); its only other caller is the unreferenced scalar deleting
+-//   destructor 0x00C14740, landed under the propagated CLandscapeBackgroundPatch label (NAME_FIXES).
+-// Shape: a compiler-generated destructor: a user-written `~CVtable_012b4030() {}` stores the vptr first (`mov [ecx],12B4030h`), retail
+-//   does not. EmitCVtable012b4030Destructor below only makes the translation unit emit the implicit ??1; it is not a retail function.
+-struct PKCRequest;
+-
+-struct PKCWorkerQueue_00c14560 {                    // 0x30-byte libpk worker queue
+-    unsigned char _body[0x30];
+-    ~PKCWorkerQueue_00c14560();                     // 0x00C14560
+-};
+-
+-class CVtable_012b4030 {                        // vtable 0x012B4030
+-public:
+-    virtual void PostRequest(unsigned char flag, PKCRequest* request);   // slot 0 (0x00C26EC0)
+-    void*                   m_link[2];          // +0x04 the inner link {vptr, owner}
+-    PKCWorkerQueue_00c14560 m_worker;           // +0x0c
+-    void*                   m_pOwner;           // +0x3c
+-};
+-
+-void EmitCVtable012b4030Destructor(CVtable_012b4030* part)   // emits the implicit ??1; not a retail function
+-{
+-    delete part;
+-}
+\ No newline at end of file
++//   call 0x00C14560`); the worker's destructor is CStreamRequestWorker::~CStreamRequestWorker. Its only other caller is
++//   the deleting destructor 0x00C14740, to which nothing refers.
++// Shape: a compiler-generated destructor. A written `~C() { }` stores the class table first; Fable.exe does not.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??1CVtable_012b4030@@QAE@XZ. The class is that of libpk/CStreamQueues.h; the queue destructor is ~CStreamRequestWorker.
++// Thin row: the function stands in the file of ~CSoundEventManager 0x00C13470, which deletes the queue; the compiler writes it there.
++// Flags: /O2 /Oy /W3 /EHsc
++#include "../src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp"
+diff --git a/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14560_PKCWorkerQueue00c14560_00c14560.cpp b/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14560_PKCWorkerQueue00c14560_00c14560.cpp
+index 7b46f57619..1f11ecbd35 100644
+--- a/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14560_PKCWorkerQueue00c14560_00c14560.cpp
++++ b/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14560_PKCWorkerQueue00c14560_00c14560.cpp
+@@ -1,5 +1,5 @@
+-// PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
+-// Leaf: ??1PKCWorkerQueue_00c14560@
++// CStreamRequestWorker::~CStreamRequestWorker() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
++// Leaf: ??1CStreamRequestWorker@@QAE@XZ
+ // DEF62 insn (2026-12-09, RN62-1 best-guess rule): element respelt to the landed descriptive libpk name PKCStreamRequest, the element
+ //   of this queue chain (_Insert_n 0x00C14080): its worker thread pops vector<PKCStreamRequest*> (PKCStreamWorkerThread::ProcessNextRequest 0x00C26F80, erase 0x00C27020; ctor 0x00C27070) and 0x00C26EC0 PostRequest pushes a PKCStreamRequest* through 0x00C27130.
+ //   The queue ctor hands this +0x18 vector to that thread at +0x1c. No PDB / RTTI / string names it (descriptive_names.tsv).
+@@ -24,74 +24,20 @@
+ //   <new> does): a plain declaration adds an EH state-0 store before the vector's inline _Tidy and moves the zero
+ //   register ahead of the lock (the state 2 then stored as an immediate).
+ // Label correction: the catalog's `DetailCache_Cleanup` is propagated; descriptive names.
+-#include "libpk/PKCProtectionInstance.h"
+-void __cdecl operator delete(void* block) throw();   // 0x00BFE9BC (nothrow, as VC7.1 <new> declares it)
+-
+-struct PKCCriticalSection_00c14560 {               // 0x18 bytes: a CRITICAL_SECTION
+-    unsigned char m_section[0x18];
+-    PKCCriticalSection_00c14560();                  // 0x00C1C810
+-    ~PKCCriticalSection_00c14560();                 // 0x00C1C820
+-};
+-
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct PKCThread_00c14560 {                        // polymorphic worker thread
+-    virtual ~PKCThread_00c14560();                  // slot 0: the deleting destructor
+-    void Join();                               // 0x00C2A2A0
+-};
+-
+-struct PKCStreamRequest;
+-
+-namespace std {
+-template<class _Ty> class allocator {
+-public:
+-    void deallocate(_Ty* _Ptr, unsigned int) { operator delete(_Ptr); }
+-};
+-
+-template<class _Ty, class _Ax = allocator<_Ty> > class vector {
+-public:
+-    typedef _Ty* iterator;
+-    ~vector() { _Tidy(); }
+-    unsigned int size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
+-    iterator begin() { return (_Myfirst); }
+-    iterator end() { return (_Mylast); }
+-    iterator insert(iterator _Where, const _Ty& _Val)
+-    {
+-        unsigned int _Off = size() == 0 ? 0 : _Where - begin();
+-        _Insert_n(_Where, (unsigned int)1, _Val);
+-        return (begin() + _Off);
+-    }
+-    void _Insert_n(iterator _Where, unsigned int _Count, const _Ty& _Val);   // 0x00C14080
+-    void _Tidy()
+-    {
+-        if (_Myfirst != 0)
+-            this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
+-        _Myfirst = 0, _Mylast = 0, _Myend = 0;
+-    }
+-    _Ax _Alval;                                // +0x00 (an empty allocator padded to a word)
+-    _Ty* _Myfirst;                             // +0x04
+-    _Ty* _Mylast;                              // +0x08
+-    _Ty* _Myend;                               // +0x0c
+-};
+-}
+-
+-class PKCWorkerQueue_00c14560 {
+-public:
+-    ~PKCWorkerQueue_00c14560();
+-    PKCCriticalSection_00c14560              m_section;     // +0x00
+-    std::vector<PKCStreamRequest*>        m_requests;    // +0x18
+-    PKCSemaphore                    m_semaphore;   // +0x28
+-    PKCThread_00c14560*                      m_pThread;     // +0x2c
+-};
+-
+-PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560()
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??1PKCWorkerQueue_00c14560@@QAE@XZ. It is the destructor of the worker whose constructor is 0x00C27070; the class comes from
++//   libpk/CStreamQueues.h, with the critical section as its base (a local class with local copies of the section, the vector and the thread before).
++#define FABLE_RETAIL_CSTREAMQUEUES_WORKER_MEMBERS
++#define FABLE_RETAIL_DINKUMWARE_VECTOR_INSERT
++#define FABLE_RETAIL_PKCTHREAD_JOIN
++#include "libpk/CStreamQueues.h"
++
++CStreamRequestWorker::~CStreamRequestWorker()
+ {
+     {
+-        PKCProtectionInstance lock((PKCCriticalSection*)&m_section);
++        PKCProtectionInstance lock(this);
+         m_requests.insert(m_requests.end(), 0);
+         m_semaphore.Release();
+     }
+     m_pThread->Join();
+     delete m_pThread;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14630_PKCWorkerQueue00c14630_00c14630.cpp b/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14630_PKCWorkerQueue00c14630_00c14630.cpp
+index 9216034215..2ed38e6d2c 100644
+--- a/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14630_PKCWorkerQueue00c14630_00c14630.cpp
++++ b/rebuild/src/compiled/00/c1/PKCWorkerQueue00c14630_PKCWorkerQueue00c14630_00c14630.cpp
+@@ -1,5 +1,5 @@
+-// PKCWorkerQueue_00c14630::~PKCWorkerQueue_00c14630() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
+-// Leaf: ??1PKCWorkerQueue_00c14630@
++// CRequestWorker::~CRequestWorker() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
++// Leaf: ??1CRequestWorker@@QAE@XZ
+ // DEF62 insn (2026-12-09, RN62-1 best-guess rule): element respelt to the landed descriptive libpk name PKCRequest, the element
+ //   of this queue chain (_Insert_n 0x00C14270): its worker thread pops vector<PKCRequest*> (PKCWorkerThread::ProcessNextRequest 0x00C26B20, erase 0x00C26BC0; ctor 0x00C26C10) and 0x00C26A60 PostRequest pushes a PKCRequest* through 0x00C26CD0.
+ //   The queue ctor hands this +0x18 vector to that thread at +0x1c. No PDB / RTTI / string names it (descriptive_names.tsv).
+@@ -24,74 +24,20 @@
+ //   <new> does): a plain declaration adds an EH state-0 store before the vector's inline _Tidy and moves the zero
+ //   register ahead of the lock (the state 2 then stored as an immediate).
+ // Label correction: the catalog's `DetailCache_Cleanup_Variant` is propagated; descriptive names.
+-#include "libpk/PKCProtectionInstance.h"
+-void __cdecl operator delete(void* block) throw();   // 0x00BFE9BC (nothrow, as VC7.1 <new> declares it)
+-
+-struct PKCCriticalSection_00c14630 {               // 0x18 bytes: a CRITICAL_SECTION
+-    unsigned char m_section[0x18];
+-    PKCCriticalSection_00c14630();                  // 0x00C1C810
+-    ~PKCCriticalSection_00c14630();                 // 0x00C1C820
+-};
+-
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct PKCThread_00c14630 {                        // polymorphic worker thread
+-    virtual ~PKCThread_00c14630();                  // slot 0: the deleting destructor
+-    void Join();                               // 0x00C2A2A0
+-};
+-
+-struct PKCRequest;
+-
+-namespace std {
+-template<class _Ty> class allocator {
+-public:
+-    void deallocate(_Ty* _Ptr, unsigned int) { operator delete(_Ptr); }
+-};
+-
+-template<class _Ty, class _Ax = allocator<_Ty> > class vector {
+-public:
+-    typedef _Ty* iterator;
+-    ~vector() { _Tidy(); }
+-    unsigned int size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
+-    iterator begin() { return (_Myfirst); }
+-    iterator end() { return (_Mylast); }
+-    iterator insert(iterator _Where, const _Ty& _Val)
+-    {
+-        unsigned int _Off = size() == 0 ? 0 : _Where - begin();
+-        _Insert_n(_Where, (unsigned int)1, _Val);
+-        return (begin() + _Off);
+-    }
+-    void _Insert_n(iterator _Where, unsigned int _Count, const _Ty& _Val);   // 0x00C14270
+-    void _Tidy()
+-    {
+-        if (_Myfirst != 0)
+-            this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
+-        _Myfirst = 0, _Mylast = 0, _Myend = 0;
+-    }
+-    _Ax _Alval;                                // +0x00 (an empty allocator padded to a word)
+-    _Ty* _Myfirst;                             // +0x04
+-    _Ty* _Mylast;                              // +0x08
+-    _Ty* _Myend;                               // +0x0c
+-};
+-}
+-
+-class PKCWorkerQueue_00c14630 {
+-public:
+-    ~PKCWorkerQueue_00c14630();
+-    PKCCriticalSection_00c14630              m_section;     // +0x00
+-    std::vector<PKCRequest*>        m_requests;    // +0x18
+-    PKCSemaphore                    m_semaphore;   // +0x28
+-    PKCThread_00c14630*                      m_pThread;     // +0x2c
+-};
+-
+-PKCWorkerQueue_00c14630::~PKCWorkerQueue_00c14630()
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??1PKCWorkerQueue_00c14630@@QAE@XZ. It is the destructor of the worker whose constructor is 0x00C26C10; the class comes from
++//   libpk/CStreamQueues.h, with the critical section as its base (a local class with local copies of the section, the vector and the thread before).
++#define FABLE_RETAIL_CSTREAMQUEUES_WORKER_MEMBERS
++#define FABLE_RETAIL_DINKUMWARE_VECTOR_INSERT
++#define FABLE_RETAIL_PKCTHREAD_JOIN
++#include "libpk/CStreamQueues.h"
++
++CRequestWorker::~CRequestWorker()
+ {
+     {
+-        PKCProtectionInstance lock((PKCCriticalSection*)&m_section);
++        PKCProtectionInstance lock(this);
+         m_requests.insert(m_requests.end(), 0);
+         m_semaphore.Release();
+     }
+     m_pThread->Join();
+     delete m_pThread;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/global_QueryClampedValue00c198c0_00c198c0.cpp b/rebuild/src/compiled/00/c1/global_QueryClampedValue00c198c0_00c198c0.cpp
+index bf32cb4021..0272199ebf 100644
+--- a/rebuild/src/compiled/00/c1/global_QueryClampedValue00c198c0_00c198c0.cpp
++++ b/rebuild/src/compiled/00/c1/global_QueryClampedValue00c198c0_00c198c0.cpp
+@@ -1,28 +1,17 @@
+-// QueryClampedValue_00c198c0(CEntry*, unsigned long) -- EH-framed `__stdcall`: under a scoped lock over the global @ 0x0143BB14, -1 when the index is not below the count of the entry's table (virtual slot 5 of the entry yields the table, its virtual slot 5 the count), else the table's element (virtual slot 4 with the index); the result survives the lock's destructor in esi
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C198C0, oracle length 166 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov esi,[entry] ; mov eax,[esi] ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call [eax+14h] ; mov edx,[eax] ; mov ecx,eax ; call [edx+14h] ; mov edi,[index] ; cmp edi,eax ; jb hit ; ... or eax,-1 ; ... ret 8 ; hit: mov eax,[esi] ; mov ecx,esi ; call [eax+14h] ; mov edx,[eax] ; push edi ; mov ecx,eax ; call [edx+10h] ; lea ecx,[esp+8] ; mov esi,eax ; ...
+-// `this` is not used, so the function is modelled as a `__stdcall` free function (the callee of
+-// the two-argument resolve landed at 0x00C19C10). The manifest label is a description.
++// PKCEventTriggers::GetEntryVariationCount(entry, subEvent) -- under the module lock, the number of variations of a sub-event, or -1 when it is out of range
++// Leaf: ?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C198C0, 166 bytes, EH-framed; `ret 8`; `this` is not used. Called by slot 3 0x00C19C10.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, the function after the slot that calls it.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z.
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CTable_00c198c0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual long Get(unsigned long index); // slot 4
+-    virtual unsigned long Count();         // slot 5
+-};
+-
+-struct CEntry_00c198c0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual CTable_00c198c0* GetTable();   // slot 5
+-};
+-
+-long __stdcall QueryClampedValue_00c198c0(CEntry_00c198c0* entry, unsigned long index)
++int PKCEventTriggers::GetEntryVariationCount(CNamedEntry* entry, unsigned int subEvent)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    if (index >= entry->GetTable()->Count())
++    if (subEvent >= entry->GetList()->GetSubEventCount())
+         return -1;
+-    return entry->GetTable()->Get(index);
+-}
+\ No newline at end of file
++    return entry->GetList()->GetVariationCount(subEvent);
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_GetDamageValue00c19850_00c19850.cpp b/rebuild/src/compiled/00/c1/unattributed_GetDamageValue00c19850_00c19850.cpp
+index d9534fc095..848bc2476f 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_GetDamageValue00c19850_00c19850.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_GetDamageValue00c19850_00c19850.cpp
+@@ -1,24 +1,15 @@
+-// GetDamageValue_00c19850(CHero*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, virtual slot 5 of the argument, then virtual slot 5 of its result, that result returned
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19850, oracle length 102 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[hero] ; mov eax,[ecx] ; mov dword ptr [esp+14h],0 ; call [eax+14h] ; mov edx,[eax] ; mov ecx,eax ; call [edx+14h] ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
+-// A member whose `this` is not read (ecx is overwritten by the argument). The manifest label is
+-// propagated; the names are descriptive.
++// PKCEventTriggers::GetEntrySubEventCount(entry) -- under the module lock, the number of sub-events of an event
++// Leaf: ?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19850, 102 bytes, EH-framed; `ret 4`; `this` is not used. Called by slot 2 0x00C19B70.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, the function after the slot that calls it.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z.
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CHero_00c19850 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual CHero_00c19850* GetExperience();   // slot 5 (the result's slot 5 is the value)
+-};
+-
+-struct CDamageQuery_00c19850 {
+-    long GetDamageValue(CHero_00c19850* hero);
+-};
+-
+-long CDamageQuery_00c19850::GetDamageValue(CHero_00c19850* hero)
++int PKCEventTriggers::GetEntrySubEventCount(CNamedEntry* entry)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return (long)hero->GetExperience()->GetExperience();
+-}
+\ No newline at end of file
++    return entry->GetList()->GetSubEventCount();
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp b/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp
+index be89becf5d..904e29354f 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp
+@@ -1,35 +1,16 @@
+-// Leaf: ?Query@CClothingSuitPartMap_00c19cb0@@QAEJPAX@Z
++// PKCEventTriggers::GetTextEventTriggerCount(bank) -- slot 6: under the module lock, the number of text triggers of a bank
++// Leaf: ?GetTextEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// CClothingSuitPartMap_00c19cb0::Query(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the node found out of line (@ 0x00C19680) answers through virtual slot 15 of its member at +0x10; the result survives the lock's destructor in esi
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19CB0, oracle length 109 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[key] ; push eax ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call Find ; mov edx,[eax+10h] ; lea ecx,[eax+10h] ; call [edx+3Ch] ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
+-// The sibling of 0x00C19D20 with the virtual call on the node's embedded member. The manifest
+-// label is propagated; the class is named by address.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19CB0, 109 bytes, EH-framed; `ret 4`. Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98; the count is that of the bank's list by name.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Query@CClothingSuitPartMap_00c19cb0@@QAEJPAX@Z.
++#include "libpk/CItemList.h"
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+-
+-struct CPartTarget_00c19cb0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+-    virtual long Query();                  // slot 15
+-};
+-
+-struct CNode_00c19cb0 {
+-    unsigned char _pad[0x10];
+-    CPartTarget_00c19cb0 m_target;         // +0x10
+-};
+-
+-struct CClothingSuitPartMap_00c19cb0 {
+-    long Query(void* key);
+-};
+-
+-long CClothingSuitPartMap_00c19cb0::Query(void* key)
++int PKCEventTriggers::GetTextEventTriggerCount(LHA::CBank* bank)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return reinterpret_cast<CNode_00c19cb0*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)))->m_target.Query();
++    return GetScope(bank)->m_names.GetCount();
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp b/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp
+index 1ee678a3d4..7156a5f6df 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp
+@@ -1,29 +1,16 @@
+-// Leaf: ?Query@CClothingSuitPartMap_00c19d20@@QAEJPAX@Z
++// PKCEventTriggers::GetNumEventTriggerCount(bank) -- slot 7: under the module lock, the number of numeric triggers of a bank
++// Leaf: ?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// CClothingSuitPartMap_00c19d20::Query(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the node found out of line (@ 0x00C19680) answers through its virtual slot 15; the result survives the lock's destructor in esi
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19D20, oracle length 107 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[key] ; push eax ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call Find ; mov edx,[eax] ; mov ecx,eax ; call [edx+3Ch] ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
+-// The manifest label is propagated; the class is named by address.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19D20, 107 bytes, EH-framed; `ret 4`. Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98; the count is that of the bank's list by key.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Query@CClothingSuitPartMap_00c19d20@@QAEJPAX@Z.
++#include "libpk/CItemList.h"
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+-
+-struct CNode_00c19d20 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+-    virtual long Query();                  // slot 15
+-};
+-
+-struct CClothingSuitPartMap_00c19d20 {
+-    long Query(void* key);
+-};
+-
+-long CClothingSuitPartMap_00c19d20::Query(void* key)
++int PKCEventTriggers::GetNumEventTriggerCount(LHA::CBank* bank)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return reinterpret_cast<CNode_00c19d20*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)))->Query();
++    return GetScope(bank)->m_items.GetCount();
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_QueryDamage00c19760_00c19760.cpp b/rebuild/src/compiled/00/c1/unattributed_QueryDamage00c19760_00c19760.cpp
+index 59b07ab074..8862f0bd8c 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_QueryDamage00c19760_00c19760.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_QueryDamage00c19760_00c19760.cpp
+@@ -1,35 +1,19 @@
+-// CHeroExperience_00c19760::QueryDamage(IStats*, unsigned long, unsigned long) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the table behind the object's virtual slot 5 is consulted (re-fetched for each use): 0 when the first index is at or beyond its count (slot 5) or the second at or beyond the row length (slot 4 with the first); else the entry (slot 6 with both)
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19760, oracle length 232 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov esi,[esp+20h] ; mov eax,[esi] ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call [eax+14h] ; mov edx,[eax] ; mov ecx,eax ; call [edx+14h] ; mov edi,[esp+24h] ; cmp edi,eax ; jb row ; lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~PKCProtectionInstance ; ... xor eax,eax ... ret 0Ch ; row: mov eax,[esi] ; push ebx ; mov ecx,esi ; call [eax+14h] ; mov edx,[eax] ; push edi ; mov ecx,eax ; call [edx+10h] ; mov ebx,[esp+2Ch] ; cmp ebx,eax ; jb entry ; ... xor eax,eax ... ret 0Ch ; entry: mov eax,[esi] ; mov ecx,esi ; call [eax+14h] ; mov edx,[eax] ; push ebx ; push edi ; mov ecx,eax ; call [edx+18h] ; ... mov esi,eax ... ret 0Ch
+-// `this` is unused; each early return keeps its own epilogue. The manifest label is a
+-// description; the classes are named by address.
++// PKCEventTriggers::GetEntryDriver(entry, subEvent, variation) -- under the module lock, the driver of one variation of a sub-event, or 0 when one of the two is out of range
++// Leaf: ?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19760, 232 bytes, EH-framed; `ret 0Ch`; `this` is not used. Called by slot 1 0x00C19AD0. The list is asked for again before each use.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, the function after the slot that calls it.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?QueryDamage@CHeroExperience_00c19760@@QAEJPAUIStats_00c19760@@KK@Z.
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct IDamageTable_00c19760 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual unsigned long GetRowLength(unsigned long row);   // slot 4
+-    virtual unsigned long GetRowCount();                     // slot 5
+-    virtual long GetEntry(unsigned long row, unsigned long column);   // slot 6
+-};
+-
+-struct IStats_00c19760 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual IDamageTable_00c19760* GetDamageTable();   // slot 5
+-};
+-
+-struct CHeroExperience_00c19760 {
+-    long QueryDamage(IStats_00c19760* stats, unsigned long row, unsigned long column);
+-};
+-
+-long CHeroExperience_00c19760::QueryDamage(IStats_00c19760* stats, unsigned long row, unsigned long column)
++CDriver* PKCEventTriggers::GetEntryDriver(CNamedEntry* entry, unsigned int subEvent, unsigned int variation)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    if (row >= stats->GetDamageTable()->GetRowCount())
++    if (subEvent >= entry->GetList()->GetSubEventCount())
+         return 0;
+-    if (column >= stats->GetDamageTable()->GetRowLength(row))
++    if (variation >= entry->GetList()->GetVariationCount(subEvent))
+         return 0;
+-    return stats->GetDamageTable()->GetEntry(row, column);
+-}
+\ No newline at end of file
++    return entry->GetList()->GetDriver(subEvent, variation);
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp
+index f608b7ba45..20ec582a34 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp
+@@ -1,29 +1,22 @@
+-// CClothingSuitMap_00c19ad0::Resolve(void*, void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, 0 when the key is not found (@ 0x00C196A0), else the entry resolved out of line with the two further arguments (@ 0x00C19760); the result survives the lock's destructor in esi
+-// Leaf: ?Resolve@CClothingSuitMap_00c19ad0@@QAEJPAX00@Z
++// PKCEventTriggers::GetDriver(event, subEvent, variation) -- slot 1: under the module lock, the driver of one variation of a sub-event, or 0 without the event
++// Leaf: ?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19AD0, oracle length 160 bytes. Built under /EHsc.
+-// Retail bytes:  ... call Find ; test eax,eax ; jne hit ; ... xor eax,eax ; ... ret 0Ch ; hit: mov ecx,[b] ; mov edx,[a] ; push ecx ; push edx ; push eax ; mov ecx,esi ; call ResolveEntry ; lea ecx,[esp+4] ; mov esi,eax ; ...
+-// The three-argument sibling of 0x00C19B70 / 0x00C19C10 (miss value 0). The manifest label is
+-// propagated; the class is named by address.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19AD0, 160 bytes, EH-framed; `ret 0Ch`. Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98; 0x00C19760 gives the driver.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Resolve@CClothingSuitMap_00c19ad0@@QAEJPAX00@Z.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
++#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
++#include "libpk/CCustomDriver.h"
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+-
+-struct CEntry_00c19ad0;
+-
+-struct CClothingSuitMap_00c19ad0 {
+-    long ResolveEntry(CEntry_00c19ad0* entry, void* a, void* b);   // 0x00C19760
+-    long Resolve(void* key, void* a, void* b);
+-};
+-
+-long CClothingSuitMap_00c19ad0::Resolve(void* key, void* a, void* b)
++LHA::CDriver* PKCEventTriggers::GetDriver(const LHA::CET& event, unsigned int subEvent, unsigned int variation)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c19ad0* entry = reinterpret_cast<CEntry_00c19ad0*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
++    CNamedEntry* entry = Find(event);
+     if (!entry)
+         return 0;
+-    return ResolveEntry(entry, a, b);
++    return GetEntryDriver(entry, subEvent, variation);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp
+index 89f1c42917..7f404b9cf1 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp
+@@ -1,28 +1,18 @@
+-// Leaf: ?Resolve@CClothingSuitMap_00c19b70@@QAEJPAX@Z
++// PKCEventTriggers::GetSubEventCount(event) -- slot 2: under the module lock, the number of sub-events, or -1 without the event
++// Leaf: ?GetSubEventCount@PKCEventTriggers@@UAEHABVCET@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// CClothingSuitMap_00c19b70::Resolve(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the key is not found (@ 0x00C196A0), else the entry resolved out of line (@ 0x00C19850); the result survives the lock's destructor in esi
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19B70, oracle length 150 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[key] ; push eax ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call Find ; test eax,eax ; jne hit ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; or eax,-1 ; pop esi ; ... ret 4 ; hit: push eax ; mov ecx,esi ; call ResolveEntry ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; ...
+-// The manifest label is propagated; the class is named by address.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19B70, 150 bytes, EH-framed; `ret 4`. Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98; 0x00C19850 gives the count.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Resolve@CClothingSuitMap_00c19b70@@QAEJPAX@Z.
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+-
+-struct CEntry_00c19b70;
+-
+-struct CClothingSuitMap_00c19b70 {
+-    long ResolveEntry(CEntry_00c19b70* entry);   // 0x00C19850
+-    long Resolve(void* key);
+-};
+-
+-long CClothingSuitMap_00c19b70::Resolve(void* key)
++int PKCEventTriggers::GetSubEventCount(const LHA::CET& event)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c19b70* entry = reinterpret_cast<CEntry_00c19b70*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
++    CNamedEntry* entry = Find(event);
+     if (!entry)
+         return -1;
+-    return ResolveEntry(entry);
++    return GetEntrySubEventCount(entry);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp
+index d6601114fd..3d381aafcf 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp
+@@ -1,29 +1,18 @@
+-// CClothingSuitMap_00c19c10::Resolve(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the key is not found (@ 0x00C196A0), else the entry resolved out of line with the second argument (@ 0x00C198C0); the result survives the lock's destructor in esi
+-// Leaf: ?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z
++// PKCEventTriggers::GetVariationCount(event, subEvent) -- slot 3: under the module lock, the number of variations of a sub-event, or -1 without the event
++// Leaf: ?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19C10, oracle length 153 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[key] ; push eax ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call Find ; test eax,eax ; jne hit ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; or eax,-1 ; pop esi ; ... ret 8 ; hit: mov ecx,[arg] ; push ecx ; push eax ; mov ecx,esi ; call ResolveEntry ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; ...
+-// The two-argument sibling of 0x00C19B70. The manifest label is propagated; the class is named
+-// by address.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19C10, 153 bytes, EH-framed; `ret 8`. Table (kit C_PKTABLES_4): the class is that of libpk/PKCEventTriggers.h, table 0x012B2F98; 0x00C198C0 gives the count.
++// Descriptive: libpk has no PDB; the class is named after the interface LHA::CEventTriggers, whose record in both PDBs gives the name and the prototype of this slot.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z.
++#include "libpk/PKCEventTriggers.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+-
+-struct CEntry_00c19c10;
+-
+-struct CClothingSuitMap_00c19c10 {
+-    long ResolveEntry(CEntry_00c19c10* entry, void* argument);   // 0x00C198C0
+-    long Resolve(void* key, void* argument);
+-};
+-
+-long CClothingSuitMap_00c19c10::Resolve(void* key, void* argument)
++int PKCEventTriggers::GetVariationCount(const LHA::CET& event, unsigned int subEvent)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c19c10* entry = reinterpret_cast<CEntry_00c19c10*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
++    CNamedEntry* entry = Find(event);
+     if (!entry)
+         return -1;
+-    return ResolveEntry(entry, argument);
++    return GetEntryVariationCount(entry, subEvent);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp b/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp
+index 359e73b7b6..2e3ba5baff 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp
+@@ -9,16 +9,12 @@
+ // base destructor stores the base vtable inline. The manifest label is propagated; the
+ // method is LHA::CEventTriggers::GetEventTriggers of the PDBs, the class name is descriptive.
+ // The object that GetScope answers is a CItemDispatcher: 0x00C0A6D0 constructs it, at +0x3C of the owner (0x00C094F9) and at +0x0C of a bank (0x00C0EE27).
+-//   Its two lists take the visitors through slot 10, ForEach. CNamedSet, the return type of GetScope, is an older name of the same object (open naming work).
++//   Its two lists take the visitors through slot 10, ForEach. GetScope returns it.
+ #include "libpk/CItemList.h"       // CItemDispatcher and its two lists
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+-#include "libpk/CObjectMap.h"
+ #include "libpk/CEventTriggerVisitors.h"
+-
+-class PKCEventTriggers { public:   // LHA::CEventTriggers of the PDB; this table 0x012B2F98
+-    virtual int GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback);
+-};
++#include "libpk/PKCEventTriggers.h"   // the class, table 0x012B2F98, slot 5
+ 
+ CTextEventTriggerVisitor::~CTextEventTriggerVisitor()  // 0x00C19F00
+ {
+@@ -31,7 +27,7 @@ CNumericEventTriggerVisitor::~CNumericEventTriggerVisitor()  // 0x00C19F10
+ int PKCEventTriggers::GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CItemDispatcher* triggers = reinterpret_cast<CItemDispatcher*>(reinterpret_cast<CObjectMap*>(this)->GetScope(bank));
++    CItemDispatcher* triggers = GetScope(bank);
+     CTextEventTriggerVisitor textVisitor(&callback);
+     CNumericEventTriggerVisitor numericVisitor(&callback);
+     triggers->m_names.ForEach(&textVisitor);
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c26550.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c26550.cpp
+index 53c4adaf4a..fb88c1e4eb 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c26550.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c26550.cpp
+@@ -4,6 +4,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26550, 7 bytes. Caller: 0x00C267E0 (its landed binding ??1CPooledResource@@QAE@XZ).
+ // Identity (descriptive; libpk has no PDB or RTTI): the table it stores is the one the constructor 0x00C266E0 stores, the
+ //   CPooledResource family vtable (libpk/CPooledResource.h: "DestructorC26550 is NONvirtual"). Was a placeholder `struct T` row.
++// Table (kit C_PKTABLES_4, 2026-12-25): the class has all twelve slots of 0x012B3FDC now (it had nine).
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
+ #include "libpk/CPooledResource.h"
+ 
+ CPooledResource::~CPooledResource()
+diff --git a/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp b/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp
+index 67d78291ef..3f16d9aa2d 100644
+--- a/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp
++++ b/rebuild/src/compiled/00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp
+@@ -1,7 +1,9 @@
+-// CMailboxQueue_00c26cd0::PostMessage(CMailboxMessage_00c26cd0* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// CRequestWorker::Push(PKCRequest* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// Leaf: ?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z.
+ // DEF62 insn (2026-12-09, RN62-1): the local VC6-style vector template is now std::vector<PKCRequest*> with its out-of-line
+-//   _Insert_n (0x00C14270), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c26cd0. The parameter type
+-//   and this self are unchanged (FLAGS: the self / Push binder split of this address stays).
++//   _Insert_n (0x00C14270), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c26cd0.
++//   The parameter takes the element type, as the one caller passes it.
+ // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Vendor naming wave V1 (one address, one name): 0x00C2A150 ?Release@PKCSemaphore@@QAEXXZ (was ?Release@CSemaphore@@QAEXXZ)
+@@ -12,14 +14,14 @@
+ // Callees: PKCProtectionInstance::PKCProtectionInstance(queue) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock of the landed mailbox-queue bodies,
+ // e.g. 0x00C48BE0), the VC6 vector's insert(position, count, const T&) @ 0x00C14270 (out of line), PKCSemaphore::Release @ 0x00C2A150.
+ // Label correction: the manifest's "CEditControlCentre::CreateAndSaveNewLevel" (4 parameters) is a propagated name -- the body takes one
+-// argument (`ret 4`) and is the post side of a mailbox queue in the 0x00C0..0x00C4 script/thread module; the class is named by address
++// argument (`ret 4`) and is the post side of a mailbox queue in the 0x00C0..0x00C4 script/thread module; the class is the worker its constructor names
+ // (twin @ 0x00C27130: same body, a different element type, so a different insert instantiation).
+ // Shape: `insert(end(), 1, x)` on the VC6 Dinkumware vector (the empty allocator word at +0x18, _Last at +0x20) written at the call site:
+-// _Last is read through `this` (esi) before the vector address goes to ecx (a push_back member wrapper reads it through ecx); the argument is a derived-message pointer converted to the vector's base-pointer
+-// element, a conversion temporary VC homes in the argument's own dead slot (`mov eax,[esp+1Ch] ; lea edx,[esp+1Ch] ; mov [esp+20h],eax`);
++// _Last is read through `this` (esi) before the vector address goes to ecx (a push_back member wrapper reads it through ecx); the element is handed over as a temporary (the cast), which VC homes
++//  in the argument's own dead slot (`mov eax,[esp+1Ch] ; lea edx,[esp+1Ch] ; mov [esp+20h],eax`);
+ // the EH state-0 store is scheduled among the pushes; the semaphore member's Release, then the lock's destructor at state -1.
+ // Flags: /EHsc
+-struct CMailboxQueue_00c26cd0;
++struct CRequestWorker;
+ 
+ #include "libpk/PKCProtectionInstance.h"
+ 
+@@ -29,8 +31,6 @@ struct PKCRequest {                          // the queue element (was CMailboxM
+     long m_id;
+ };
+ 
+-struct CMailboxMessage_00c26cd0 : PKCRequest {
+-};
+ 
+ namespace std {
+ template <class T> class allocator;
+@@ -49,16 +49,16 @@ public:
+ };
+ }
+ 
+-struct CMailboxQueue_00c26cd0 {
++struct CRequestWorker {
+     unsigned char _pad[0x18];
+     std::vector<PKCRequest*> m_pending;   // +0x18
+     PKCSemaphore m_semaphore;                  // +0x28
+-    void PostMessage(CMailboxMessage_00c26cd0* message);
++    void Push(PKCRequest* message);
+ };
+ 
+-void CMailboxQueue_00c26cd0::PostMessage(CMailboxMessage_00c26cd0* message)
++void CRequestWorker::Push(PKCRequest* message)
+ {
+     PKCProtectionInstance lock((PKCCriticalSection*)this);
+-    m_pending.insert(m_pending.end(), message);
++    m_pending.insert(m_pending.end(), (PKCRequest*)(void*)message);
+     m_semaphore.Release();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp b/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp
+index 1d2e2e9997..8870f0278e 100644
+--- a/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp
++++ b/rebuild/src/compiled/00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp
+@@ -1,7 +1,9 @@
+-// CMailboxQueue_00c27130::PostMessage(CMailboxMessage_00c27130* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// CStreamRequestWorker::Push(PKCStreamRequest* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
++// Leaf: ?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z.
+ // DEF62 insn (2026-12-09, RN62-1): the local VC6-style vector template is now std::vector<PKCStreamRequest*> with its out-of-line
+-//   _Insert_n (0x00C14080), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c27130. The parameter type
+-//   and this self are unchanged (FLAGS: the self / Push binder split of this address stays).
++//   _Insert_n (0x00C14080), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c27130.
++//   The parameter takes the element type, as the one caller passes it.
+ // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Vendor naming wave V1 (one address, one name): 0x00C2A150 ?Release@PKCSemaphore@@QAEXXZ (was ?Release@CSemaphore@@QAEXXZ)
+@@ -12,14 +14,14 @@
+ // Callees: PKCProtectionInstance::PKCProtectionInstance(queue) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock of the landed mailbox-queue bodies,
+ // e.g. 0x00C48BE0), the VC6 vector's insert(position, count, const T&) @ 0x00C14080 (out of line), PKCSemaphore::Release @ 0x00C2A150.
+ // Label correction: the manifest's "CEditControlCentre::CreateAndSaveNewLevel" (4 parameters) is a propagated name -- the body takes one
+-// argument (`ret 4`) and is the post side of a mailbox queue in the 0x00C0..0x00C4 script/thread module; the class is named by address
++// argument (`ret 4`) and is the post side of a mailbox queue in the 0x00C0..0x00C4 script/thread module; the class is the worker its constructor names
+ // (twin @ 0x00C26CD0: same body, a different element type, so a different insert instantiation).
+ // Shape: `insert(end(), 1, x)` on the VC6 Dinkumware vector (the empty allocator word at +0x18, _Last at +0x20) written at the call site:
+-// _Last is read through `this` (esi) before the vector address goes to ecx (a push_back member wrapper reads it through ecx); the argument is a derived-message pointer converted to the vector's base-pointer
+-// element, a conversion temporary VC homes in the argument's own dead slot (`mov eax,[esp+1Ch] ; lea edx,[esp+1Ch] ; mov [esp+20h],eax`);
++// _Last is read through `this` (esi) before the vector address goes to ecx (a push_back member wrapper reads it through ecx); the element is handed over as a temporary (the cast), which VC homes
++//  in the argument's own dead slot (`mov eax,[esp+1Ch] ; lea edx,[esp+1Ch] ; mov [esp+20h],eax`);
+ // the EH state-0 store is scheduled among the pushes; the semaphore member's Release, then the lock's destructor at state -1.
+ // Flags: /EHsc
+-struct CMailboxQueue_00c27130;
++struct CStreamRequestWorker;
+ 
+ #include "libpk/PKCProtectionInstance.h"
+ 
+@@ -29,8 +31,6 @@ struct PKCStreamRequest {                          // the queue element (was CMa
+     long m_id;
+ };
+ 
+-struct CMailboxMessage_00c27130 : PKCStreamRequest {
+-};
+ 
+ namespace std {
+ template <class T> class allocator;
+@@ -49,16 +49,16 @@ public:
+ };
+ }
+ 
+-struct CMailboxQueue_00c27130 {
++struct CStreamRequestWorker {
+     unsigned char _pad[0x18];
+     std::vector<PKCStreamRequest*> m_pending;   // +0x18
+     PKCSemaphore m_semaphore;                  // +0x28
+-    void PostMessage(CMailboxMessage_00c27130* message);
++    void Push(PKCStreamRequest* message);
+ };
+ 
+-void CMailboxQueue_00c27130::PostMessage(CMailboxMessage_00c27130* message)
++void CStreamRequestWorker::Push(PKCStreamRequest* message)
+ {
+     PKCProtectionInstance lock((PKCCriticalSection*)this);
+-    m_pending.insert(m_pending.end(), message);
++    m_pending.insert(m_pending.end(), (PKCStreamRequest*)(void*)message);
+     m_semaphore.Release();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0.cpp b/rebuild/src/compiled/00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0.cpp
+index e8f276663c..afc0d3e402 100644
+--- a/rebuild/src/compiled/00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0.cpp
++++ b/rebuild/src/compiled/00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0.cpp
+@@ -12,6 +12,7 @@
+ //   tail fields), then the two shorts -- the member order of libpk/CPooledResource.h and the inline CPKVoiceParams constructor.
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE      // all twelve slots of 0x012B3FDC (kit C_PKTABLES_4; nine before)
+ #include "libpk/CPooledResource.h"
+ 
+ CPooledResource::CPooledResource()
+diff --git a/rebuild/src/compiled/00/c2/CPooledResource_SetRecord54_00c26650.cpp b/rebuild/src/compiled/00/c2/CPooledResource_SetRecord54_00c26650.cpp
+index f933b85778..bc257f8793 100644
+--- a/rebuild/src/compiled/00/c2/CPooledResource_SetRecord54_00c26650.cpp
++++ b/rebuild/src/compiled/00/c2/CPooledResource_SetRecord54_00c26650.cpp
+@@ -1,26 +1,15 @@
+-// CPooledResource::SetRecord54(long unused, const SUnprovenRecord_00c26650& record) -- copy a 16-byte record into the resource at +0x54
+-// Leaf: ?SetRecord54@CPooledResource@@UAEXJABUSUnprovenRecord_00c26650@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26650, 32 bytes, thiscall, `ret 8`.
+-// Identity (descriptive): slot 5 of the non-RTTI vtable 0x012B3FDC (stored by its constructor 0x00C266E0), the vtable
+-//   of the pooled resource whose IsActive 0x00C265A0 / Release 0x00C265B0 are landed as CPooledResource; its other
+-//   slots are word setters (+0x48, +0x4C, +0x64) of the same two-argument shape. libpk has no PDB or RTTI.
+-// Shape: a POD struct assignment copies the four dwords through edx with ecx = &member (`add ecx,54h`).
+-struct SUnprovenRecord_00c26650 {               // 16 bytes
+-    long m_a;
+-    long m_b;
+-    long m_c;
+-    long m_d;
+-};
++// CPooledResource::Set3DPosition(CSoundEventManager* manager, const CSoundPosition& position) -- keeps the position
++// Leaf: ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26650, 32 bytes; slot 5 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetRecord54@CPooledResource@@UAEXJABUSUnprovenRecord_00c26650@@@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
+ 
+-struct CPooledResource {                        // vtable 0x012B3FDC
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void SetRecord54(long unused, const SUnprovenRecord_00c26650& record);   // slot 5
+-    long          m_handle;                     // +0x04
+-    unsigned char _pad08[0x54 - 0x08];
+-    SUnprovenRecord_00c26650 m_record;          // +0x54
+-};
+-
+-void CPooledResource::SetRecord54(long unused, const SUnprovenRecord_00c26650& record)
++void CPooledResource::Set3DPosition(CSoundEventManager* manager, const CSoundPosition& position)
+ {
+-    m_record = record;
+-}
+\ No newline at end of file
++    m_params.Position = position;
++}
+diff --git a/rebuild/src/compiled/00/c2/CPooledResource_SetStateValues_00c26680.cpp b/rebuild/src/compiled/00/c2/CPooledResource_SetStateValues_00c26680.cpp
+index 3107735ae6..b6ad331b5e 100644
+--- a/rebuild/src/compiled/00/c2/CPooledResource_SetStateValues_00c26680.cpp
++++ b/rebuild/src/compiled/00/c2/CPooledResource_SetStateValues_00c26680.cpp
+@@ -1,26 +1,17 @@
+-// CPooledResource::SetStateValues(long unused, unsigned int a, unsigned int b) -- set the two flagged values of the state block at +0x24 (0x00C20480 then 0x00C204A0)
+-// Leaf: ?SetStateValues@CPooledResource@@UAEXJII@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26680, 32 bytes, thiscall, `ret 0Ch`.
+-// Identity (descriptive): slot 6 of the non-RTTI vtable 0x012B3FDC (see 0x00C26650); libpk has no PDB or RTTI.
+-// Callees: CPKVoiceParams::SetMinDistance(unsigned int) @ 0x00C20480 and CPKVoiceParams::SetMaxDistance(unsigned int) @ 0x00C204A0 (the
+-//   existing reloc-binding spellings: each stores through the block's +8 member and sets dirty bit 4 / 8).
+-// Shape: the member's address is formed once into esi (`lea esi,[ecx+24h]`) and reused for both calls.
+-struct CPKVoiceParams {
+-    void SetMinDistance(float value);           // 0x00C20480 (naming wave 21: CPKVoiceParams, float argument as 0x00C62530 passes it)
+-    void SetMaxDistance(float value);           // 0x00C204A0
+-};
++// CPooledResource::SetPositionParameters(CSoundEventManager* manager, float first, float second) -- keeps the two distances
++// Leaf: ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26680, 32 bytes; slot 6 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetStateValues@CPooledResource@@UAEXJII@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
+ 
+-struct CPooledResource {                        // vtable 0x012B3FDC
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05();
+-    virtual void SetStateValues(long unused, unsigned int a, unsigned int b);   // slot 6
+-    long          m_handle;                     // +0x04
+-    unsigned char _pad08[0x24 - 0x08];
+-    CPKVoiceParams         m_state24;                    // +0x24
+-};
+-
+-void CPooledResource::SetStateValues(long unused, unsigned int a, unsigned int b)
++void CPooledResource::SetPositionParameters(CSoundEventManager* manager, float first, float second)
+ {
+-    m_state24.SetMinDistance(*(const float*)&a);
+-    m_state24.SetMaxDistance(*(const float*)&b);
+-}
+\ No newline at end of file
++    m_params.SetMinDistance(first);
++    m_params.SetMaxDistance(second);
++}
+diff --git a/rebuild/src/compiled/00/c2/CScriptModuleBase_CScriptModuleBasector_00c21ba0.cpp b/rebuild/src/compiled/00/c2/CScriptModuleBase_CScriptModuleBasector_00c21ba0.cpp
+index 659fd2713b..a75323e227 100644
+--- a/rebuild/src/compiled/00/c2/CScriptModuleBase_CScriptModuleBasector_00c21ba0.cpp
++++ b/rebuild/src/compiled/00/c2/CScriptModuleBase_CScriptModuleBasector_00c21ba0.cpp
+@@ -1,4 +1,4 @@
+-// CSoundEvent::CSoundEvent() (was spelled with the propagated game label CScriptModuleBase) -- EH-framed constructor: own vtable (0x012B3674), the group member at +0x18 built out of line (@ 0x00C25C50, state 0 after it), two dwords at +0x30/+0x34 zeroed, the occlusion-manager member at +0x38 built out of line (@ 0x00C34320, trivially destructible), the polymorphic member at +0x78 given its vtable (0x012B37DC) by its inline constructor, three dwords at +0xa0..+0xa8 and the word at +0xac zeroed, then an out-of-line initialisation with 0 (@ 0x00C20720)
++// CSoundEvent::CSoundEvent() -- EH-framed constructor: own vtable (0x012B3674), the group member at +0x18 built out of line (@ 0x00C25C50, state 0 after it), two dwords at +0x30/+0x34 zeroed, the occlusion-manager member at +0x38 built out of line (@ 0x00C34320, trivially destructible), the polymorphic member at +0x78 given its vtable (0x012B37DC) by its inline constructor, three dwords at +0xa0..+0xa8 and the word at +0xac zeroed, then an out-of-line initialisation with 0 (@ 0x00C20720)
+ // Leaf: ??0CSoundEvent@@QAE@XZ
+ // Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
+ // Vendor naming V2 (plan phase 1, one address, one name): 0x00C25C50 is ??0CSampleRef@@QAE@XZ (libpk/CSampleRef.h; was ??0CKey_00c119d0 / ??0CGroup_00c21ba0)
+@@ -8,49 +8,15 @@
+ // register is shared by the state store and the initialisers.
+ // NF53: the +0x18 member is the shared libpk CSampleRef (libpk/CSampleRef.h, 0x10 bytes; ctor 0x00C25C50, out-of-line dtor 0x00C25CA0:
+ //   the one EH state), as in CSoundEvent::Initialise 0x00C21C20 (Bind at +0x18) and the key of 0x00C119D0.
+-#include "libpk/CSampleRef.h"
+-
+-struct COcclusion_00c21ba0 {               // +0x38, 0x40 bytes, trivially destructible
+-    unsigned char _body[0x40];
+-    COcclusion_00c21ba0();                 // 0x00C34320
+-};
+-
+-struct CListener_00c21ba0 {                // +0x78, 0x28 bytes: vtable 0x012B37DC
+-    virtual void v00();
+-    unsigned char _body[0x24];
+-    CListener_00c21ba0() { }
+-};
+-
+-struct CSoundEvent {                 // vtable 0x012B3674 (the twelve slots, as libpk/CSoundEventGroup.h declares them)
+-    virtual long* GetIndexSlot();
+-    virtual void EventStop(struct CSoundEventManager* manager);
+-    virtual void SetUserGain(CSoundEventManager* manager, float gain);
+-    virtual void SetUserPitch(CSoundEventManager* manager, float value);
+-    virtual void EventRelease(CSoundEventManager* manager);
+-    virtual void Set3DPosition(CSoundEventManager* manager, const struct CSoundPosition& position);
+-    virtual void SetPositionParameters(CSoundEventManager* manager, float first, float second);
+-    virtual void ApplyPan(CSoundEventManager* manager, float pan);
+-    virtual bool GetPositionFlag(CSoundEventManager* manager);
+-    virtual float GetPosition(CSoundEventManager* manager, long* remaining);
+-    virtual long GetPlaybackKind(CSoundEventManager* manager);
+-    virtual bool QueryPlaying(CSoundEventManager* manager);
+-    unsigned char _pad[0x14];
+-    CSampleRef m_sample;                   // +0x18
+-    unsigned char _pad28[8];               // +0x28
+-    long m_first;                          // +0x30
+-    long m_second;                         // +0x34
+-    COcclusion_00c21ba0 m_occlusion;       // +0x38
+-    CListener_00c21ba0 m_listener;         // +0x78
+-    long m_a0;                             // +0xa0
+-    long m_a4;                             // +0xa4
+-    long m_a8;                             // +0xa8
+-    short m_ac;                            // +0xac
+-    void CheckState(long expected);                  // 0x00C20720
+-    CSoundEvent();
+-};
++// Table (kit C_PKTABLES_4, 2026-12-25): the virtual player at +0x78 is libpk/CVirtualPlayer.h's, so the row writes all eight slots of 0x012B37DC (one before), and the event
++//   is the class of libpk/CSoundEventGroup.h (a local class with the same members before).
++#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
++#define FABLE_RETAIL_CSOUNDEVENTGROUP
++#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++#include "libpk/CSoundEventGroup.h"
+ 
+ CSoundEvent::CSoundEvent()
+-    : m_sample(), m_first(0), m_second(0), m_occlusion(), m_listener(), m_a0(0), m_a4(0), m_a8(0), m_ac(0)
++    : Sample(), Group(0), Next(0), PositionHolder(), VirtualPlayer(), PhysicalPlayer(0), Channel(0), Dirty(0), State(0)
+ {
+     CheckState(0);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b401c_CVtable012b401c_00c26a30.cpp b/rebuild/src/compiled/00/c2/CVtable012b401c_CVtable012b401c_00c26a30.cpp
+index 0e8a4aeb97..2cee169cdd 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b401c_CVtable012b401c_00c26a30.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b401c_CVtable012b401c_00c26a30.cpp
+@@ -1,5 +1,6 @@
+-// CVtable_012b401c::CVtable_012b401c(void* owner) -- a script-module object holding an inner
+-// polymorphic link {vptr, owner} at +4, a worker constructed from that link at +0x0c, and the owner
++// CStreamLoadQueue::CStreamLoadQueue(CSoundEventManager* owner) -- its handler at +4, the worker that serves the handler at +0xC, and the owner
++// Leaf: ??0CStreamLoadQueue@@QAE@PAUCSoundEventManager@@@Z
++// The handler is a polymorphic link {vptr, owner} at +4; the worker at +0x0c is constructed from its address; the owner stands
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26A30, length 45 bytes (+ int3 padding).
+ // Callee: the EH-framed worker constructor @ 0x00C26C10 (takes the link's address; it builds a
+ // critical section @ 0x00C1C810 and more). Vtables (script module, no RTTI, named by address):
+@@ -8,26 +9,11 @@
+ // declaration order; the owner is kept in edi for the final store at +0x3c. The twin @ 0x00C26E90
+ // is the same shape with vtables 0x012B4030 / 0x012B402C and worker @ 0x00C27070.
+ // The manifest label "CConsoleVariable::CConsoleVariable" is propagated and rejected.
+-struct CLink_012b4018 {                        // vtable 0x012B4018, 8 bytes
+-    virtual void v00();
+-    void* m_pOwner;                            // +0x04
+-    CLink_012b4018(void* owner) : m_pOwner(owner) { }
+-};
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??0CVtable_012b401c@@QAE@PAX@Z. The class is that of libpk/CStreamQueues.h: the link at +0x04 is the landed handler
++//   CStreamLoadHandler, and the worker CRequestWorker takes the handler's interface.
++#include "libpk/CStreamQueues.h"
+ 
+-struct CWorker_00c26c10 {                      // 0x30 bytes
+-    unsigned char _body[0x30];
+-    CWorker_00c26c10(CLink_012b4018* link);    // 0x00C26C10
+-};
+-
+-struct CVtable_012b401c {                      // vtable 0x012B401C
+-    virtual void v00();
+-    CLink_012b4018   m_link;                   // +0x04
+-    CWorker_00c26c10 m_worker;                 // +0x0c
+-    void*            m_pOwner;                 // +0x3c
+-    CVtable_012b401c(void* owner);
+-};
+-
+-CVtable_012b401c::CVtable_012b401c(void* owner)
+-    : m_link(owner), m_worker(&m_link), m_pOwner(owner)
++CStreamLoadQueue::CStreamLoadQueue(CSoundEventManager* owner)
++    : m_handler(owner), m_worker(&m_handler), m_pOwner(owner)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp b/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp
+index 3dc9f3bbb8..819921dca0 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b401c_PostRequest_00c26a60.cpp
+@@ -1,31 +1,20 @@
+-// CVtable_012b401c::PostRequest(unsigned char flag, PKCRequest* request) -- record flag in the request (+0x76) and push the request onto the worker queue at +0xC
+-// Leaf: ?PostRequest@CVtable_012b401c@@UAEXEPAUPKCRequest@@@Z
++// CStreamLoadQueue::PostRequest(unsigned char flag, PKCRequest* request) -- record flag in the request (+0x76) and push the request onto the worker queue at +0xC
++// Leaf: ?PostRequest@CStreamLoadQueue@@UAEXEPAUPKCRequest@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26A60, thiscall, `ret 8`.
+ // Identity (descriptive): slot 0 of the non-RTTI vtable 0x012B401C, stored only by the landed constructor
+-//   CVtable_012b401c::CVtable_012b401c 0x00C26A30 (an inner link at +4, the worker built over it at +0xC by 0x00C26C10,
+-//   the owner at +0x3C). libpk has no PDB or RTTI, so the class is named by its vtable.
++//   CStreamLoadQueue::CStreamLoadQueue 0x00C26A30 (an inner link at +4, the worker built over it at +0xC by 0x00C26C10,
++//   the owner at +0x3C). libpk has no PDB or RTTI, so the class name is descriptive (libpk/CStreamQueues.h).
+ // Callees: the worker queue's push @ 0x00C26CD0 (EH-framed: under its scoped lock the request is appended to the vector at
+ //   +0x18 and the semaphore at +0x28 released; not landed).
+ // Shape: the flag is a byte argument normalised to bool and stored as a short member, `xor edx,edx ; test al,al ; setne dl ; mov word ptr [eax+76h],dx`.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?PostRequest@CVtable_012b401c@@UAEXEPAUPKCRequest@@@Z. The class is that of libpk/CStreamQueues.h.
++#include "libpk/CStreamQueues.h"
+ struct PKCRequest {
+     unsigned char _pad00[0x76];
+     short m_flag;                                 // +0x76
+ };
+ 
+-struct CWorkerQueue_00c26cd0 {                  // the worker at +0xC (0x30 bytes)
+-    unsigned char _body[0x30];
+-    void Push(PKCRequest* request);               // 0x00C26CD0
+-};
+-
+-class CVtable_012b401c {                        // vtable 0x012B401C
+-public:
+-    virtual void PostRequest(unsigned char flag, PKCRequest* request);   // slot 0
+-    void*                   m_link[2];          // +0x04 the inner link {vptr, owner}
+-    CWorkerQueue_00c26cd0 m_worker;             // +0x0c
+-    void*                   m_pOwner;           // +0x3c
+-};
+-
+-void CVtable_012b401c::PostRequest(unsigned char flag, PKCRequest* request)
++void CStreamLoadQueue::PostRequest(unsigned char flag, PKCRequest* request)
+ {
+     request->m_flag = flag != 0;
+     m_worker.Push(request);
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4030_CVtable012b4030_00c26e90.cpp b/rebuild/src/compiled/00/c2/CVtable012b4030_CVtable012b4030_00c26e90.cpp
+index 3a8c91e1b9..85bf33861e 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4030_CVtable012b4030_00c26e90.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4030_CVtable012b4030_00c26e90.cpp
+@@ -1,5 +1,6 @@
+-// CVtable_012b4030::CVtable_012b4030(void* owner) -- a script-module object holding an inner
+-// polymorphic link {vptr, owner} at +4, a worker constructed from that link at +0x0c, and the owner
++// CStreamCompletionQueue::CStreamCompletionQueue(CSoundEventManager* owner) -- its handler at +4, the worker that serves the handler at +0xC, and the owner
++// Leaf: ??0CStreamCompletionQueue@@QAE@PAUCSoundEventManager@@@Z
++// The handler is a polymorphic link {vptr, owner} at +4; the worker at +0x0c is constructed from its address; the owner stands
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26E90, length 45 bytes (+ int3 padding).
+ // Callee: the EH-framed worker constructor @ 0x00C27070 (takes the link's address; it builds a
+ // critical section @ 0x00C1C810 and more). Vtables (script module, no RTTI, named by address):
+@@ -8,26 +9,11 @@
+ // declaration order; the owner is kept in edi for the final store at +0x3c. The twin @ 0x00C26A30
+ // is the same shape with vtables 0x012B401C / 0x012B4018 and worker @ 0x00C26C10.
+ // The manifest label "CConsoleVariable::CConsoleVariable" is propagated and rejected.
+-struct CLink_012b402c {                        // vtable 0x012B402C, 8 bytes
+-    virtual void v00();
+-    void* m_pOwner;                            // +0x04
+-    CLink_012b402c(void* owner) : m_pOwner(owner) { }
+-};
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??0CVtable_012b4030@@QAE@PAX@Z. The class is that of libpk/CStreamQueues.h: the link at +0x04 is the landed handler
++//   CStreamCompletionHandler, and the worker CStreamRequestWorker takes the handler's interface.
++#include "libpk/CStreamQueues.h"
+ 
+-struct CWorker_00c27070 {                      // 0x30 bytes
+-    unsigned char _body[0x30];
+-    CWorker_00c27070(CLink_012b402c* link);    // 0x00C27070
+-};
+-
+-struct CVtable_012b4030 {                      // vtable 0x012B4030
+-    virtual void v00();
+-    CLink_012b402c   m_link;                   // +0x04
+-    CWorker_00c27070 m_worker;                 // +0x0c
+-    void*            m_pOwner;                 // +0x3c
+-    CVtable_012b4030(void* owner);
+-};
+-
+-CVtable_012b4030::CVtable_012b4030(void* owner)
+-    : m_link(owner), m_worker(&m_link), m_pOwner(owner)
++CStreamCompletionQueue::CStreamCompletionQueue(CSoundEventManager* owner)
++    : m_handler(owner), m_worker(&m_handler), m_pOwner(owner)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp b/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp
+index 7cd7f36d92..5daa00efa8 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp
+@@ -1,31 +1,20 @@
+-// CVtable_012b4030::PostRequest(unsigned char flag, PKCStreamRequest* request) -- record flag in the request (+0x16) and push the request onto the worker queue at +0xC
+-// Leaf: ?PostRequest@CVtable_012b4030@@UAEXEPAUPKCStreamRequest@@@Z
++// CStreamCompletionQueue::PostRequest(unsigned char flag, PKCStreamRequest* request) -- record flag in the request (+0x16) and push the request onto the worker queue at +0xC
++// Leaf: ?PostRequest@CStreamCompletionQueue@@UAEXEPAUPKCStreamRequest@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26EC0, thiscall, `ret 8`.
+ // Identity (descriptive): slot 0 of the non-RTTI vtable 0x012B4030, stored only by the landed constructor
+-//   CVtable_012b4030::CVtable_012b4030 0x00C26E90 (an inner link at +4, the worker built over it at +0xC by 0x00C27070,
+-//   the owner at +0x3C). libpk has no PDB or RTTI, so the class is named by its vtable.
++//   CStreamCompletionQueue::CStreamCompletionQueue 0x00C26E90 (an inner link at +4, the worker built over it at +0xC by 0x00C27070,
++//   the owner at +0x3C). libpk has no PDB or RTTI, so the class name is descriptive (libpk/CStreamQueues.h).
+ // Callees: the worker queue's push @ 0x00C27130 (EH-framed: under its scoped lock the request is appended to the vector at
+ //   +0x18 and the semaphore at +0x28 released; not landed).
+ // Shape: the flag is a byte argument normalised to bool and stored as a bool member, `test al,al ; setne dl ; mov byte ptr [eax+16h],dl`.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?PostRequest@CVtable_012b4030@@UAEXEPAUPKCStreamRequest@@@Z. The class is that of libpk/CStreamQueues.h.
++#include "libpk/CStreamQueues.h"
+ struct PKCStreamRequest {
+     unsigned char _pad00[0x16];
+     bool m_flag;                                 // +0x16
+ };
+ 
+-struct CWorkerQueue_00c27130 {                  // the worker at +0xC (0x30 bytes)
+-    unsigned char _body[0x30];
+-    void Push(PKCStreamRequest* request);               // 0x00C27130
+-};
+-
+-class CVtable_012b4030 {                        // vtable 0x012B4030
+-public:
+-    virtual void PostRequest(unsigned char flag, PKCStreamRequest* request);   // slot 0
+-    void*                   m_link[2];          // +0x04 the inner link {vptr, owner}
+-    CWorkerQueue_00c27130 m_worker;             // +0x0c
+-    void*                   m_pOwner;           // +0x3c
+-};
+-
+-void CVtable_012b4030::PostRequest(unsigned char flag, PKCStreamRequest* request)
++void CStreamCompletionQueue::PostRequest(unsigned char flag, PKCStreamRequest* request)
+ {
+     request->m_flag = flag != 0;
+     m_worker.Push(request);
+diff --git a/rebuild/src/compiled/00/c2/NUnprovenLibraryResponseCDefaultStateResponse_Evaluate_00c266b0.cpp b/rebuild/src/compiled/00/c2/NUnprovenLibraryResponseCDefaultStateResponse_Evaluate_00c266b0.cpp
+index 20ef7b06e3..5a4ace19f3 100644
+--- a/rebuild/src/compiled/00/c2/NUnprovenLibraryResponseCDefaultStateResponse_Evaluate_00c266b0.cpp
++++ b/rebuild/src/compiled/00/c2/NUnprovenLibraryResponseCDefaultStateResponse_Evaluate_00c266b0.cpp
+@@ -1,5 +1,16 @@
+-// NUnprovenLibraryResponse::CDefaultStateResponse::Evaluate(void*,int*) -- Return the default response and its integer output.
+-// Leaf: ?Evaluate@CDefaultStateResponse@NUnprovenLibraryResponse@@UAEMPAXPAH@Z
+-// Identity: descriptive. Own virtual table012b3fdc slot9 identified by constructor vptr stores (00c266e0 or00c37cc0); target ignores receiver and first native-width argument, writes signed output 0 and returns float 0.0f. No original library PDB coverage; class/method/argument semantics remain descriptive ABI projections. Constant is actual compiler literal, not an invented external variable.
+-// Layout: only virtual interface slots are projected; no instance data is accessed or size claimed. No applicable engine header.
+-namespace NUnprovenLibraryResponse{class CDefaultStateResponse{public:virtual void UnknownSlot0(){}virtual void UnknownSlot1(){}virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void UnknownSlot4(){}virtual void UnknownSlot5(){}virtual void UnknownSlot6(){}virtual void UnknownSlot7(){}virtual void UnknownSlot8(){}virtual float Evaluate(void*,int*);};float CDefaultStateResponse::Evaluate(void*,int* out){*out=0;return 0.0f;}}
+\ No newline at end of file
++// CPooledResource::GetPosition(CSoundEventManager* manager, long* remaining) -- a resource that waits for its data has played nothing
++// Leaf: ?GetPosition@CPooledResource@@UAEMPAUCSoundEventManager@@PAJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C266B0, 19 bytes; slot 9 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Evaluate@CDefaultStateResponse@NUnprovenLibraryResponse@@UAEMPAXPAH@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
++
++float CPooledResource::GetPosition(CSoundEventManager* manager, long* remaining)
++{
++    *remaining = 0;
++    return 0.0f;
++}
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c26610_00c26610.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c26610_00c26610.cpp
+index e7d30a16fb..00637a8e6e 100644
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c26610_00c26610.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c26610_00c26610.cpp
+@@ -1,9 +1,15 @@
+-// Leaf: ?ReturnTrue_00c26610@T@@QAE_NH@Z
+-// Name: ReturnTrue_00c26610 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnTrue) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool ReturnTrue_00c26610(int a0); };
+-bool T::ReturnTrue_00c26610(int a0) { return true; }
+\ No newline at end of file
++// CPooledResource::QueryPlaying(CSoundEventManager* manager) -- always true
++// Leaf: ?QueryPlaying@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26610, 5 bytes; slot 11 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?ReturnTrue_00c26610@T@@QAE_NH@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
++
++bool CPooledResource::QueryPlaying(CSoundEventManager* manager)
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c26670_00c26670.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c26670_00c26670.cpp
+index 1cee4b2640..0b6308f50b 100644
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c26670_00c26670.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c26670_00c26670.cpp
+@@ -1,10 +1,15 @@
+-// Member getter at this+0x60. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x60];
+-    char field;
+-    char Get(int a0);
+-};
+-#pragma pack(pop)
+-char T::Get(int a0) { return this->field; }
+\ No newline at end of file
++// CPooledResource::GetPositionFlag(CSoundEventManager* manager) -- whether the position is relative to the listener
++// Leaf: ?GetPositionFlag@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26670, 6 bytes; slot 8 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Get@T@@QAEDH@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
++
++bool CPooledResource::GetPositionFlag(CSoundEventManager* manager)
++{
++    return m_params.Position.Relative;
++}
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c266d0_00c266d0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c266d0_00c266d0.cpp
+index 826f05fdbf..f58ca8924a 100644
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c266d0_00c266d0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c266d0_00c266d0.cpp
+@@ -1,9 +1,15 @@
+-// Leaf: ?ReturnZero_00c266d0@T@@QAEHH@Z
+-// Name: ReturnZero_00c266d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int ReturnZero_00c266d0(int a0); };
+-int T::ReturnZero_00c266d0(int a0) { return 0; }
+\ No newline at end of file
++// CPooledResource::GetPlaybackKind(CSoundEventManager* manager) -- kind 0
++// Leaf: ?GetPlaybackKind@CPooledResource@@UAEJPAUCSoundEventManager@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C266D0, 5 bytes; slot 10 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?ReturnZero_00c266d0@T@@QAEHH@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
++
++long CPooledResource::GetPlaybackKind(CSoundEventManager* manager)
++{
++    return 0;
++}
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c26740_00c26740.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c26740_00c26740.cpp
+index 614d6ab77e..16d0d97d3c 100644
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c26740_00c26740.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c26740_00c26740.cpp
+@@ -1,16 +1,15 @@
+-// Leaf: ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c26740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x8. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x8];
+-    Sub field;
+-    Sub* GetMemberAddress_00c26740();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c26740() { return &this->field; }
+\ No newline at end of file
++// CPooledResource::GetIndexSlot() -- answers the address of the id, the key of the resource lists
++// Leaf: ?GetIndexSlot@CPooledResource@@UBEABKXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26740, 4 bytes; slot 0 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
++
++const unsigned long& CPooledResource::GetIndexSlot() const
++{
++    return reinterpret_cast<const unsigned long&>(m_id);      // the header has the id as a long, the lists compare it unsigned
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SetDword00c26600_00c26600.cpp b/rebuild/src/compiled/00/c2/unattributed_SetDword00c26600_00c26600.cpp
+index 6d21700ddc..2b4df0b4a6 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SetDword00c26600_00c26600.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SetDword00c26600_00c26600.cpp
+@@ -1,19 +1,15 @@
+-// CClass_00c26600::SetDword_00c26600(long unused0, long value) -- stores argument 2 into the dword member at +0x48
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26600, oracle length 10 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, dword ptr [esp + 8] ; mov dword ptr [ecx + 0x48], eax ; ret 8
+-// Tiny-body shape `SetDword` synthesised from the instruction pattern (the class comes from the
+-// vtable-slot/manifest label when it is a plain class name, else the method is landed under a
+-// descriptive placeholder); member names are descriptive. 
+-struct CClass_00c26600 {
+-    unsigned char _pad[0x48];
+-    long m_value;                          // +0x48
+-    void SetDword_00c26600(long unused0, long value);
+-};
++// CPooledResource::SetUserGain(CSoundEventManager* manager, float gain) -- keeps the gain for the time when the sample has come
++// Leaf: ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26600, 10 bytes; slot 2 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
+ 
+-void CClass_00c26600::SetDword_00c26600(long unused0, long value)
++void CPooledResource::SetUserGain(CSoundEventManager* manager, float gain)
+ {
+-    m_value = value;
+-}
+\ No newline at end of file
++    m_params.Gain = gain;
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SetDword00c26620_00c26620.cpp b/rebuild/src/compiled/00/c2/unattributed_SetDword00c26620_00c26620.cpp
+index 5c853ede9f..bf75d929a9 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SetDword00c26620_00c26620.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SetDword00c26620_00c26620.cpp
+@@ -1,19 +1,15 @@
+-// CClass_00c26620::SetDword_00c26620(long unused0, long value) -- stores argument 2 into the dword member at +0x4c
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26620, oracle length 10 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, dword ptr [esp + 8] ; mov dword ptr [ecx + 0x4c], eax ; ret 8
+-// Tiny-body shape `SetDword` synthesised from the instruction pattern (the class comes from the
+-// vtable-slot/manifest label when it is a plain class name, else the method is landed under a
+-// descriptive placeholder); member names are descriptive. 
+-struct CClass_00c26620 {
+-    unsigned char _pad[0x4c];
+-    long m_value;                          // +0x4c
+-    void SetDword_00c26620(long unused0, long value);
+-};
++// CPooledResource::SetUserPitch(CSoundEventManager* manager, float pitch) -- keeps the pitch
++// Leaf: ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26620, 10 bytes; slot 3 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
+ 
+-void CClass_00c26620::SetDword_00c26620(long unused0, long value)
++void CPooledResource::SetUserPitch(CSoundEventManager* manager, float pitch)
+ {
+-    m_value = value;
+-}
+\ No newline at end of file
++    m_params.Pitch = pitch;
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SetDword00c266a0_00c266a0.cpp b/rebuild/src/compiled/00/c2/unattributed_SetDword00c266a0_00c266a0.cpp
+index 99dbd85b7b..066ca7bd43 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SetDword00c266a0_00c266a0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SetDword00c266a0_00c266a0.cpp
+@@ -1,19 +1,15 @@
+-// CClass_00c266a0::SetDword_00c266a0(long unused0, long value) -- stores argument 2 into the dword member at +0x64
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C266A0, oracle length 10 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, dword ptr [esp + 8] ; mov dword ptr [ecx + 0x64], eax ; ret 8
+-// Tiny-body shape `SetDword` synthesised from the instruction pattern (the class comes from the
+-// vtable-slot/manifest label when it is a plain class name, else the method is landed under a
+-// descriptive placeholder); member names are descriptive. 
+-struct CClass_00c266a0 {
+-    unsigned char _pad[0x64];
+-    long m_value;                          // +0x64
+-    void SetDword_00c266a0(long unused0, long value);
+-};
++// CPooledResource::ApplyPan(CSoundEventManager* manager, float pan) -- keeps the pan
++// Leaf: ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C266A0, 10 bytes; slot 7 of the table 0x012B3FDC.
++// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
++//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z, on a local class.
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
++#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
++#include "libpk/CPooledResource.h"
+ 
+-void CClass_00c266a0::SetDword_00c266a0(long unused0, long value)
++void CPooledResource::ApplyPan(CSoundEventManager* manager, float pan)
+ {
+-    m_value = value;
+-}
+\ No newline at end of file
++    m_params.Pan = pan;
++}
+diff --git a/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp b/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp
+index 207f57ddde..bba0b6fd76 100644
+--- a/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp
++++ b/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp
+@@ -1,5 +1,5 @@
+-// COcclusion_00c21ba0::COcclusion_00c21ba0() -- the base, a cleared generation at +0x10, two float ranges (1..10 and 0..0) at +0x14 / +0x1c built out of line, cleared words at +0x24 / +0x28, four 1.0f factors at +0x2c..+0x38, two cleared shorts at +0x3c / +0x3e
+-// Leaf: ??0COcclusion_00c21ba0@@QAE@XZ
++// CQuadHolder::CQuadHolder() -- the position (0x00C20390), a cleared generation at +0x10, two float ranges (1..10 and 0..0) at +0x14 / +0x1c built out of line, cleared words at +0x24 / +0x28, four 1.0f factors at +0x2c..+0x38, two cleared shorts at +0x3c / +0x3e
++// Leaf: ??0CQuadHolder@@QAE@XZ
+ // Name fix (PB1, kit PB1_TOKRESP_2): self respelt by token rename from ??0CEnginePrimitiveOcclusionManager@@QAE@XZ to
+ //   ??0COcclusion_00c21ba0@@QAE@XZ, the spelling the landed caller 0x00C21BA0 binds here. ??0CEnginePrimitiveOcclusionManager@@QAE@XZ is
+ //   proven at 0x00B2F760 (agree_pdb), so here it is a propagated label; no PDB or map name for this address: the cheaper edit takes the
+@@ -8,40 +8,14 @@
+ // Callees: the base constructor @ 0x00C20390 (the manifest label "CNavigationLayer" is propagated), the range constructor @ 0x00C1BD20 twice (two floats: the
+ // label "CDateAndTime" is propagated; it stores the pair). Shape: no vtable store (`__declspec(novtable)`), 1.0f lives in ebx (pushed for the first range and stored four times), the zero register in edi
+ // (the second range's two arguments, the words and the shorts); the +0x10 store is scheduled between the first range's `lea ecx` and its call.
+-struct COcclusionBase_00c20390 {
+-    virtual void v00();
+-    unsigned char _pad[0xc];                       // +0x04 .. +0x10
+-    COcclusionBase_00c20390();                     // 0x00C20390
+-};
++// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??0COcclusion_00c21ba0@@QAE@XZ, a name after the caller. The object is the member at +0x38 of CSoundEvent, and the shared
++//   headers have it as CQuadHolder (libpk/CSoundPosition.h); its first member is the position, which has no class table, so the row needs no novtable class.
++#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++#define FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
++#include "libpk/CSoundPosition.h"
+ 
+-struct SFloatRange_00c1bd20 {                      // 8 bytes
+-    float m_min;
+-    float m_max;
+-    SFloatRange_00c1bd20(float min, float max);    // 0x00C1BD20
+-};
+-
+-struct __declspec(novtable) COcclusion_00c21ba0 : COcclusionBase_00c20390 {   // no vtable store of its own in retail
+-    long                 m_generation;             // +0x10
+-    SFloatRange_00c1bd20 m_distanceRange;          // +0x14
+-    SFloatRange_00c1bd20 m_fadeRange;              // +0x1c
+-    long                 m_a;                      // +0x24
+-    long                 m_b;                      // +0x28
+-    float                m_factor0;                // +0x2c
+-    float                m_factor1;                // +0x30
+-    float                m_factor2;                // +0x34
+-    float                m_factor3;                // +0x38
+-    short                m_countA;                 // +0x3c
+-    short                m_countB;                 // +0x3e
+-    COcclusion_00c21ba0();
+-};
+-
+-COcclusion_00c21ba0::COcclusion_00c21ba0()
+-    : COcclusionBase_00c20390()
+-    , m_generation(0)
+-    , m_distanceRange(1.0f, 10.0f)
+-    , m_fadeRange(0.0f, 0.0f)
+-    , m_a(0), m_b(0)
+-    , m_factor0(1.0f), m_factor1(1.0f), m_factor2(1.0f), m_factor3(1.0f)
+-    , m_countA(0), m_countB(0)
++CQuadHolder::CQuadHolder()
++    : Value(), m_mode(0), Distance(1.0f, 10.0f), Fade(0.0f, 0.0f), Reserved24(0), m_pan(0.0f), m_baseGain(1.0f), m_userGain(1.0f), m_basePitch(1.0f), m_userPitch(1.0f),
++      Flags(0), Reserved3e(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp b/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp
+index 598949e6aa..ac4bba143e 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210bae_01210bae.cpp

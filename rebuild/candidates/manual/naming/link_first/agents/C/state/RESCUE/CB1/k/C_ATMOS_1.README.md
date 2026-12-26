@@ -164,15 +164,17 @@ After this kit two landed headers have no user any more: libpk/CEventScript.h an
 
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_SOUNDMGR_1, C_PKTABLES_7 and C_EVENT_LISTS_1, which land before it.
 
-The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
+Headers that another kit of account C changes too, with the order: libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1; before C_BANK_CLASS_1), libpk/CResourceRegistry.h (after C_PKTABLES_3).
 
 ## Compiler flags
 
-2 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C15A10, 0x00C38680.
+2 rows get new flags in the catalog (CATALOG_EDITS.tsv):
+
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C15A10, 0x00C38680
 
 Two rows get the flags /O2 /Oy /W3 /EHsc of the file they stand in (CATALOG_EDITS.tsv; A's yes of 2026-12-26, 01:32 and 01:58 UTC). 0x00C38680 calls 0x00C38470 and 0x00C15A10 calls 0x00C14F90 (at 0x00C15A13); both callees have a frame.
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 

@@ -11,6 +11,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_BODY
 #include "fable_string.h"
 #include "engine/CDefString.h"
 #include "engine/CAnimComponentStrikeResponseAnim.h"

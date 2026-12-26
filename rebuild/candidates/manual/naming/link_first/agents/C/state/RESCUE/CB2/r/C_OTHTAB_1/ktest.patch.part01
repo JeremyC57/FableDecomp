@@ -1,0 +1,3207 @@
+diff --git a/rebuild/src/compiled/00/44/CGameDefinitionManager_CGameDefinitionManager_0044c6c2.cpp b/rebuild/src/compiled/00/44/CGameDefinitionManager_CGameDefinitionManager_0044c6c2.cpp
+index 7c3b04a..9cd7616 100644
+--- a/rebuild/src/compiled/00/44/CGameDefinitionManager_CGameDefinitionManager_0044c6c2.cpp
++++ b/rebuild/src/compiled/00/44/CGameDefinitionManager_CGameDefinitionManager_0044c6c2.cpp
+@@ -2,7 +2,6 @@
+ // Flags:
+ // Leaf: ??0CGameDefinitionManager@@QAE@XZ
+ #pragma optimize("s",on)
+-#pragma optimize("y",off)
+ #include "rebuild_abi.h"
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefPointer.h"
+@@ -36,25 +35,30 @@ class CDefinitionManager:public CResourceList {
+  unsigned char unreadManagerState[sizeof(CDefinitionManagerFields)-sizeof(CResourceList)];
+ public:
+  CDefinitionManager(const CWideString&,void(__fastcall*)(const CCharString&));
++ CDefinitionManager(const CDefinitionManager&);   // for the scaffold below: declared only, so this object holds no copy of the base classes
+  virtual ~CDefinitionManager();
+  virtual void InitAndCompile();
+ };
+ class CGlobalDef;class CEngineDef;class CEnvironmentDef;class CHeroStatsDef;
+ // Layout: InitAndCompile stores GLOBAL/ENGINE/ENVIRONMENT/HERO_STATS definitions
+ // into d0/d4/d8/dc. Original GetDef template donor order proves their const types.
+-// Member spellings do not survive either PDB; the four explicit fallback names
+-// are not claimed as recovered original names. See NAMING_EVIDENCE.md.
++// Member spellings do not survive either PDB; the four names are descriptive, as in engine/CGameDefinitionManager.h.
++// The destructor is the compiler's own: 0x00450BFF stores no class table. This object writes it (0x00450BFF) and the deleting destructor 0x00450BE3.
+ class CGameDefinitionManager:public CDefinitionManager {
+- CDefPointer<const CGlobalDef> CUnprovenField_0044c6c2_d0;
+- CDefPointer<const CEngineDef> CUnprovenField_0044c6c2_d4;
+- CDefPointer<const CEnvironmentDef> CUnprovenField_0044c6c2_d8;
+- CDefPointer<const CHeroStatsDef> CUnprovenField_0044c6c2_dc;
++ CDefPointer<const CGlobalDef> PGlobalDef;
++ CDefPointer<const CEngineDef> PEngineDef;
++ CDefPointer<const CEnvironmentDef> PEnvironmentDef;
++ CDefPointer<const CHeroStatsDef> PHeroStatsDef;
+ protected:static void __fastcall ErrorCallback(const CCharString&);
+ public:
+  CGameDefinitionManager();
+- virtual ~CGameDefinitionManager();
+  virtual void InitAndCompile();
+ };
++namespace {
++// The first user of the class table. It has no frame pointer, so the compiler writes the deleting destructor 0x00450BE3 as in Fable.exe.
++void* FirstUse(const CGameDefinitionManager& other){return new CGameDefinitionManager(other);}   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
++}
++#pragma optimize("y",off)
+ CGameDefinitionManager::CGameDefinitionManager():CDefinitionManager(L"game.bin",ErrorCallback){SetMaximumMemory(0x80000);}
+ FABLE_STATIC_ASSERT(sizeof(CResourceList)==sizeof(CResourceListFields));
+ FABLE_STATIC_ASSERT(sizeof(CDefinitionManager)==0xd0);
+diff --git a/rebuild/src/compiled/00/45/CGameDefinitionManager_scalardeletingdestructor_00450be3.cpp b/rebuild/src/compiled/00/45/CGameDefinitionManager_scalardeletingdestructor_00450be3.cpp
+index 3e7c140..b4486a5 100644
+--- a/rebuild/src/compiled/00/45/CGameDefinitionManager_scalardeletingdestructor_00450be3.cpp
++++ b/rebuild/src/compiled/00/45/CGameDefinitionManager_scalardeletingdestructor_00450be3.cpp
+@@ -1,12 +1,6 @@
+-#pragma optimize("s",on)
+-// CGameDefinitionManager::`scalar deleting destructor'
+-// this in ecx (__fastcall), flags on stack. Calls scalar dtor then optional delete.
+-extern void __fastcall CGameDefinitionManager_dtor(void* manager);
+-
+-void* __fastcall CGameDefinitionManager_scalar_deleting_destructor(void* manager, int /*edx*/, unsigned int flags)
+-{
+-    CGameDefinitionManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CGameDefinitionManager::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01232C24: calls the destructor 0x00450BFF, then
++// operator delete 0x00BFE9BC if bit 0 of the flags is set.
++// Leaf: ??_GCGameDefinitionManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450BE3, 28 bytes, thiscall `ret 4` (built for size). Name: both PDBs hold ??_E of the class (Ego_r.pdb 0x00455179,
++// FableWin.pdb 0x01913CCF); a class without an array delete gets the scalar form.
++#include "../src/compiled/00/44/CGameDefinitionManager_CGameDefinitionManager_0044c6c2.cpp"
+diff --git a/rebuild/src/compiled/00/45/CGameDefinitionManager_CGameDefinitionManager_00450bff.cpp b/rebuild/src/compiled/00/45/CGameDefinitionManager_CGameDefinitionManager_00450bff.cpp
+index 35545ad..45f03b4 100644
+--- a/rebuild/src/compiled/00/45/CGameDefinitionManager_CGameDefinitionManager_00450bff.cpp
++++ b/rebuild/src/compiled/00/45/CGameDefinitionManager_CGameDefinitionManager_00450bff.cpp
+@@ -1,52 +1,7 @@
+ // CGameDefinitionManager::~CGameDefinitionManager() -- release the four cached def pointers (+0xdc, +0xd8, +0xd4, +0xd0, in reverse declaration order), then run the CDefinitionManager base destructor (tail jump)
+-// Leaf: ??1CGameDefinitionManager
++// Leaf: ??1CGameDefinitionManager@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00450BFF, length 115 bytes (a size-optimised TU: unaligned start, `and dword ptr [m],0`).
+-// Callees: each def's virtual slot 1 (Destroy) when its count reaches zero, CDefinitionManager::~CDefinitionManager @ 0x009B02E0
+-// (catalog "CDefinitionManager::Cleanup").
+-// Layout: Ego_r.pdb has no CGameDefinitionManager members; the retail object holds four CDefPointer<...> words at +0xd0..+0xdc past
+-// the CDefinitionManager base, so they are named descriptively.
+-// Shape: no vtable store (the classes are modelled without virtuals); each member is a CDefPointer whose `__forceinline` destructor
+-// releases through CDefBase::Release (`dec [ecx+4] ; jne ; call [eax+4]`) and nulls the field (`and [edi],0`, kept in the size TU);
+-// pragma optimize("s", on).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
+-struct CDefBase : CDefVirtual {
+-    long m_count;                          // +4
+-    void Release()
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-};
+-struct CDefPointer {
+-    CDefBase* m_p;
+-    FABLE_FORCEINLINE ~CDefPointer()           // forced: the size TU would call it out of line
+-    {
+-        if (m_p) {
+-            m_p->Release();
+-            m_p = 0;
+-        }
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    unsigned char _body[0xd0];
+-    ~CDefinitionManager();                 // 0x009B02E0
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    CDefPointer m_pDef0;                   // +0xd0
+-    CDefPointer m_pDef1;                   // +0xd4
+-    CDefPointer m_pDef2;                   // +0xd8
+-    CDefPointer m_pDef3;                   // +0xdc
+-    ~CGameDefinitionManager();
+-};
+-
+-CGameDefinitionManager::~CGameDefinitionManager()
+-{
+-}
+\ No newline at end of file
++// Name: Ego_r.pdb 0x00454C5E, FableWin.pdb 0x01913CFF. The destructor is virtual: slot 0 of the class table 0x01232C24 is the deleting destructor 0x00450BE3.
++// Callees: each def's virtual slot 1 (Destroy) when its count reaches zero, CDefinitionManager::~CDefinitionManager @ 0x009B02E0.
++// Class: as in the unit of the constructor 0x0044C6C2. The function stores no class table, so the destructor is the compiler's own.
++#include "../src/compiled/00/44/CGameDefinitionManager_CGameDefinitionManager_0044c6c2.cpp"
+diff --git a/rebuild/src/compiled/00/46/CResource_CResource_0046649a.cpp b/rebuild/src/compiled/00/46/CResource_CResource_0046649a.cpp
+index b6be4ef..e6dcf75 100644
+--- a/rebuild/src/compiled/00/46/CResource_CResource_0046649a.cpp
++++ b/rebuild/src/compiled/00/46/CResource_CResource_0046649a.cpp
+@@ -1,37 +1,21 @@
+ // CResource::CResource(const CResource& other) -- compiler-generated copy constructor: base CIVCountedPointeeBase (its vtable, the reference count), then CResource's vtable and its five words
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046649A, length 57 bytes (+13 int3 padding).
+-// Leaf: ??0CResource
+-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CIVCountedPointeeBase::`vftable' ; mov edx,[ecx+4] ;
+-//                mov [eax+4],edx ; mov dword ptr [eax],offset CResource::`vftable' ; mov edx,[ecx+8] ; mov [eax+8],edx ; ... ;
+-//                mov ecx,[ecx+18h] ; mov [eax+18h],ecx ; ret 4
++// Leaf: ??0CResource@@QAE@ABV0@@Z
++// Shape: `this` in eax, the argument in ecx; the base table 0x012354D0 and the reference count first, then the own table 0x012354A4 and the five words, one mov pair each.
+ // Vtables (rtti-vtables.tsv): 0x012354D0 = CIVCountedPointeeBase, 0x012354A4 = CResource. Members are the PDB ones
+ // (engine/CResource.h: +8 ResourceList, +0xC PrevResource, +0x10 NextResource, +0x14 ResourceSize, +0x18 LastUsedFrame;
+-// the unnamed +4 word is the counted-pointee base's reference count). The generated header holds the vptr as a plain
+-// word, so a local polymorphic model is used.
++// the unnamed +4 word is the counted-pointee base's reference count).
+ // Shape: the base vtable store survives in a copy constructor (the source words read after it may alias `this`,
+ // so the store is not dead -- a default constructor drops it); the implicit copy constructor moves every member,
+ // floats included, with integer moves. VC7.1 emits the implicit copy constructor out of line, so the placement-new
+ // helper only makes the TU emit it -- it is not part of the retail body.
+-class CResourceList;
+-
+-// engine/CIVCountedPointeeBase.h names the count IVRefCount (+4); its generated header flattens the vptr.
+-class CIVCountedPointeeBase { public:               // vtable 0x012354D0
+-    virtual ~CIVCountedPointeeBase();
+-    long IVRefCount;                           // +0x04
+-};
+-
+-class CResource : public CIVCountedPointeeBase { public:   // vtable 0x012354A4, 0x1C bytes
+-    CResourceList* ResourceList;             // +0x08
+-    CResource*     PrevResource;             // +0x0C
+-    CResource*     NextResource;             // +0x10
+-    unsigned long  ResourceSize;             // +0x14
+-    unsigned long  LastUsedFrame;            // +0x18
+-    virtual ~CResource();
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ 
++#pragma optimize("s", on)   // size-optimised unit, as 0x004664FF
+ inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+ 
+-void CopyResourceInto_0046649a(void* where, const CResource& other)
++void CopyResourceInto(void* where, const CResource& other)   // Fidelity: scaffolding, not retail; makes the compiler write the function
+ {
+     new (where) CResource(other);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp b/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
+index 1b84e08..57fdbb4 100644
+--- a/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
++++ b/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
+@@ -10,16 +10,16 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase() { }
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++void* MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
+ {
+     return new CIVCountedPointeeBase;
+ }
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp
+index e68b0b0..e981bba 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp
+@@ -1,8 +1,5 @@
+ // CGameCameraManager::~CGameCameraManager() -- the camera manager's destructor: clear the three camera-list iterators and the default camera-mode def, then destroy the debug-point list, the registered-mode map, the def pointers, both camera lists, the observed thing, the quake list, the script-module / mode counted pointers, the camera-point list and the tools' scan list
+ // Leaf: ??1CGameCameraManager@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00699BF0, 624 bytes (610 without padding), thiscall `ret`. Vtables: CGameCameraManager
+ //   0x0125C754 (rtti-vtables.tsv), CAIGameCameraBase 0x0125C1F4 (the inline base dtor's store at the end).
+ // Callees: _List_base<pair<C3DVector, CRGBColour> >::~_List_base 0x0069CDB0 (DebugPoints, out of line), _Rb_tree::_M_erase
+@@ -16,302 +13,52 @@
+ // Label: catalog "CGameCameraManager_Destructor" -- CGameCameraManager::~CGameCameraManager (non-deleting).
+ // Layout: retail is 0x24 bytes narrower than Ego_r.pdb (0x160 vs 0x184; retail CTools 0x20, STLport vector 12, list 4, map 12) -- as the
+ //   landed CGameCameraManager rows (PDef +0x134, UsingCameraManually +0x12c, PObservedThing +0x100); PDB member names.
+-// Shape: the body's three iterator stores and the default-def release through the pointee's inline ReleaseTemporary()
+-//   over the ref-count base's two inline accessors (DecRef, then GetRefCount: the second-base pointer materialised once,
+-//   `add eax,4`, the decremented value forwarded to the test, as the landed 0x0083E0D0 family), the null store after it; then the implicit member-wise destruction
+-//   over STLport 4.6 containers (the member def pointers release through a local copy: `dec [ecx+4] ; jne`).
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-void __cdecl operator delete(void* p);                 // 0x00BFE9BC
+-
+-class CWorld;
+-class CThing;
+-class CThingGameObject;
+-
+-class CDefVirtual {
+-public:
+-    virtual void v00();
+-    virtual void Destroy() const;                      // slot 1: runs when the last reference goes
+-};
+-class CRefCounted {                                    // second base: the count sits at +4 behind the vptr
+-public:
+-    mutable long RefCount;                             // +0x04
+-    void DecRef() const { --RefCount; }
+-    long GetRefCount() const { return RefCount; }
+-};
+-class CDefPointeeBase : public CDefVirtual, public CRefCounted {
+-public:
+-    void ReleaseTemporary() const                      // inlined into CDefPointer::Clear
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-class CCameraModeDef : public CDefPointeeBase { };
+-class CCameraManagerDef : public CDefPointeeBase { };
+-class CCameraManagerSetDef : public CDefPointeeBase { };
+-
+-template <class T> class CDefPointer {
+-public:
+-    T* Object;
+-    ~CDefPointer()
+-    {
+-        T* old = Object;                               // a local copy: the decrement goes through the register
+-        if (old) {
+-            if (--old->RefCount == 0)
+-                old->Destroy();
+-            Object = 0;
+-        }
+-    }
+-    void Clear()
+-    {
+-        if (Object)
+-            Object->ReleaseTemporary();
+-        Object = 0;
+-    }
+-};
+-
+-namespace { extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF; }   // 0x013BA8D8
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CBaseObjectPointer;
++// Shape: the body stores the three iterators and resets the default def, as in FableWin.exe (0x021FCEB0: Reset(0)); the rest is the
++//   compiler's member-wise destruction. The count of a def pointer is dropped through the pointee's own inline Release.
++// Class (account C, 2026-12-26): engine/CGameCameraManager.h and engine/CAIGameCameraBase.h, so both class tables have all slots of Fable.exe.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_CDEFPOINTER_RESET
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_SCAN_THINGS_PASS30
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCAMERA_CTORS
++#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_MEMBERS
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_STRING_CAGE
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_TYPED_COMPOSITES
++#define FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGE_INIT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_REMOVECOMBATCAMERAMODE
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETCAMERAMANAGERDEF_MODES
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETUPMAINCAMERAMANAGERSETDEF
+ #include "engine/CIntelligentPointer.h"
+-
+-#include "engine/C3DVector.h"
+-class CRGBColour {
+-public:
+-    unsigned long Colour;
+-};
+-class C2DVector {
+-public:
+-    float X, Y;
+-};
+-
+-namespace NCameraModes {
+-enum EMode { MODE_NONE };
+-class CBase;
+-class CBaseInit;
+-class CScriptModuleBase;
+-}
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> struct less { };
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <>
+-void __fastcall __destroy_aux<CDefPointer<const CCameraModeDef>*>(CDefPointer<const CCameraModeDef>* __first,
+-    CDefPointer<const CCameraModeDef>* __last, const __false_type&);   // 0x0069D2B0
+-
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-// list
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    ~_List_base()
+-    {
+-        clear();
+-        _M_node.deallocate(_M_node._M_data, 1);
+-    }
+-    void clear();
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;
+-};
+-template <> _List_base<pair<C3DVector, CRGBColour>, allocator<pair<C3DVector, CRGBColour> > >::~_List_base();   // 0x0069CDB0
+-template <> void _List_base<CIntelligentPointer<CThing>, allocator<CIntelligentPointer<CThing> > >::clear();       // 0x004B8050
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
+-
+-// map
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-    protected:
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    public:
+-private:
+-    void _M_erase(_Link_type __x);                     // 0x0069D3D0
+-public:
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    ~_Rb_tree() { clear(); }
+-};
+-template <class _Pair> struct _Select1st { };
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+-};
+-
+-// vector
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* iterator;
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-}
+-
+-class CGameCameraManager;
+-
+-class CTools {                                         // retail 0x20 bytes
+-public:
+-    CGameCameraManager* CameraManager;                 // +0x00
+-    std::vector<CIntelligentPointer<const CThing> > ScanThings;   // +0x04
+-    float CameraMeshOffsetDistance;                    // +0x10
+-    float CameraCreatureOffsetDistance;                // +0x14
+-    float CameraLandscapeOffsetDistance;               // +0x18
+-    float CameraThemeOffsetDistance;                   // +0x1c
+-};
+-
+-class CAIGameCameraBase {                              // vtable 0x0125C1F4
+-public:
+-    virtual ~CAIGameCameraBase() { }
+-};
+-
+-class CGameCameraManager : public CAIGameCameraBase {  // vtable 0x0125C754
+-public:
+-    class CQuake {
+-    public:
+-        unsigned char _body[0x1c];
+-    };
+-    unsigned char Camera[0x38];                        // +0x04 CCamera
+-    unsigned char OldCamera[0x38];                     // +0x3c CCamera
+-    CWorld* World;                                     // +0x74
+-    CTools CamTools;                                   // +0x78
+-    CCountedPointer<NCameraModes::CBase> CurrentMode;  // +0x98
+-    CCountedPointer<NCameraModes::CBase> PendingMode;  // +0xa0
+-    bool NewAutoMode;                                  // +0xa8
+-    bool ObservedThingInMelee;
+-    bool ObservedThingInBuilding;
+-    std::list<CIntelligentPointer<CThing> > AvailableCamPoints;   // +0xac
+-    bool SingleCut;                                    // +0xb0
+-    bool ChangeInControlDirection;
+-    long InsideHeroCount;                              // +0xb4
+-    float ControlAngleXY;                              // +0xb8
+-    bool AngleChange;                                  // +0xbc
+-    bool ControlNoControlMovement;
+-    long ControlNoControlMovementStartFrame;           // +0xc0
+-    C2DVector RightStickLookAroundAngles;              // +0xc4
+-    C2DVector RightStickTargetLookAroundAngles;        // +0xcc
+-    CCountedPointer<NCameraModes::CScriptModuleBase> PCurrentScriptModule;   // +0xd4
+-    CCountedPointer<NCameraModes::CScriptModuleBase> PPendingScriptModule;   // +0xdc
+-    long ScriptedCameraRemoveTimer;                    // +0xe4
+-    bool CameraPreload;                                // +0xe8
+-    bool CameraPreloadUseFastMode;
+-    bool ScriptHasPreloadedCamera;
+-    std::vector<CQuake> EarthQuakes;                   // +0xec
+-    float MinWorldHeight;                              // +0xf8
+-    float MaxWorldHeight;                              // +0xfc
+-    CIntelligentPointer<const CThingGameObject> PObservedThing;   // +0x100
+-    std::vector<CDefPointer<const CCameraModeDef> > CameraList;    // +0x108
+-    std::vector<CDefPointer<const CCameraModeDef> >::iterator CameraListIndex;              // +0x114
+-    std::vector<CDefPointer<const CCameraModeDef> >::iterator InitialModeCameraListIndex;   // +0x118
+-    std::vector<CDefPointer<const CCameraModeDef> > SpecialCameraList;                      // +0x11c
+-    std::vector<CDefPointer<const CCameraModeDef> >::iterator SpecialCameraListIndex;       // +0x128
+-    bool UsingCameraManually;                          // +0x12c
+-    bool BlockModeChange;                              // +0x12d
+-    CDefPointer<const CCameraManagerSetDef> PCameraManagerSet;   // +0x130
+-    CDefPointer<const CCameraManagerDef> PDef;         // +0x134
+-    std::map<NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> > RegisteredModes;   // +0x138
+-    bool ScriptedCameraModeFromGame;                   // +0x144
+-    bool ScriptedCameraPreloadFlag;
+-    float CamRSLookAroundDeltaTheta;                   // +0x148
+-    float CamZoomMinHeightFactor;                      // +0x14c
+-    bool AutoFOVZoomInCombat;                          // +0x150
+-    bool CamAutoGoBehind;
+-    bool LimitMinMaxWorldHeight;
+-    long DrawDebugGraphics;                            // +0x154
+-    unsigned long DebugPersistFrame;                   // +0x158
+-    std::list<std::pair<C3DVector, CRGBColour> > DebugPoints;     // +0x15c
+-    virtual ~CGameCameraManager();
+-};
++#include "fable_string.h"
++#include "engine/CGameCameraManager.h"
++#include "engine/NCameraModes_CBase.h"
++#include "engine/NCameraModes_CBaseInit.h"
++#include "engine/NCameraModes_CStringAndCage.h"
++#include "engine/CCameraManagerSetDef.h"
++#include "engine/CThing.h"
++#include "engine/CCameraModeDef.h"
++namespace { extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF; }   // 0x013BA8D8
+ 
+ CGameCameraManager::~CGameCameraManager()
+ {
+     CameraListIndex = 0;
+     InitialModeCameraListIndex = 0;
+     SpecialCameraListIndex = 0;
+-    DEFAULT_CAMERA_MODE_DEF.Clear();
+-}
+\ No newline at end of file
++    DEFAULT_CAMERA_MODE_DEF.Reset(0);
++}
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_scalardeletingdestructor_0069e790.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_scalardeletingdestructor_0069e790.cpp
+index 0e3f8b1..bc40872 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_scalardeletingdestructor_0069e790.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_scalardeletingdestructor_0069e790.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CGameCameraManager { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CGameCameraManager::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CGameCameraManager::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCGameCameraManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E790, 30 bytes; the destructor's slot of the class table 0x0125C754.
++// Callees: ~CGameCameraManager 0x00699BF0, operator delete 0x00BFE9BC.
++// Thin row: the compiler writes it beside the class table; the file of the destructor 0x00699BF0 does.
++#include "../src/compiled/00/69/CGameCameraManager_CGameCameraManager_00699bf0.cpp"
+diff --git a/rebuild/src/compiled/00/6c/CLevelLoader_CLevelLoader_006c26b0.cpp b/rebuild/src/compiled/00/6c/CLevelLoader_CLevelLoader_006c26b0.cpp
+index c4290fd..777a2b6 100644
+--- a/rebuild/src/compiled/00/6c/CLevelLoader_CLevelLoader_006c26b0.cpp
++++ b/rebuild/src/compiled/00/6c/CLevelLoader_CLevelLoader_006c26b0.cpp
+@@ -1,41 +1,21 @@
+ // Leaf: ??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z
+-// CLevelLoader::CLevelLoader(void* a, void* b, void* c) -- the loader base constructed with (0, 0xFA00, 0.1f) (0x00A44740), this class's vtable (0x0125D9B0), the list sentinel at +0x14 allocated (one 0x10-byte node linked to itself, malloc @ 0x00BFEA0E) and the three arguments stored at +0x18 / +0x1c / +0x20
++// CLevelLoader::CLevelLoader(CThingManager&, CWorldMap&, CWorld&) -- the loader base constructed with (0, 0xFA00, 0.1f) (0x00A44740), this class's vtable (0x0125D9B0), the list sentinel at +0x14 allocated (one 0x10-byte node linked to itself, malloc @ 0x00BFEA0E) and the three arguments stored at +0x18 / +0x1c / +0x20
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C26B0, length 78 bytes.
+ // Callees: 0x00A44740 (the base constructor; the chunk label is propagated), malloc @ 0x00BFEA0E. Shape: `this` in esi, the sentinel linked to itself before it is stored, `ret 0Ch`.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-struct CLevelLoaderBase_00a44740 {
+-    virtual void v00();
+-    unsigned char _body[0x10];
+-    CLevelLoaderBase_00a44740(long a, long size, float fraction);   // 0x00A44740
+-};
+-
+-struct CRetailAllocator { CRetailAllocator() { } };
+-
+-struct CRetailList_node0x10 {                      // VC7.1 Dinkumware list: one sentinel-node pointer
+-    struct node { node* next; node* prev; unsigned char value[0x10 - 8]; };
+-    node* head;
+-    CRetailList_node0x10(CRetailAllocator allocator) : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-};
+-
+-class CThingManager;
+-class CWorldMap;
+-class CWorld;
+-class CLevelLoader : public CLevelLoaderBase_00a44740 { public:   // vtable 0x0125D9B0
+-    CRetailList_node0x10 m_pending;                // +0x14
+-    void*                m_18;                     // +0x18
+-    void*                m_1c;                     // +0x1c
+-    void*                m_20;                     // +0x20
+-    CLevelLoader(CThingManager& a, CWorldMap& b, CWorld& c);
+-};
+-
+ // Naming (N3 S1_SIG3): Ego_r + FableWin ??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z: the three references are kept as their addresses.
+-CLevelLoader::CLevelLoader(CThingManager& a, CWorldMap& b, CWorld& c)
+-    : CLevelLoaderBase_00a44740(0, 0xfa00, 0.1f), m_pending(CRetailAllocator()), m_18(&a), m_1c(&b), m_20(&c)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CLEVELLOADER
++#define FABLE_RETAIL_CLEVELLOADER_SUSPENDABLEPROCESS
++#define FABLE_RETAIL_CLEVELLOADER_CTOR
++#include "fable_string.h"
++#include "engine/CLevelLoader.h"
++template <> std::list<CCountedPointer<CLevelLoader::CObject> >::~list();   // 0x006C2D20
++
++CLevelLoader::CLevelLoader(CThingManager& thing_manager, CWorldMap& world_map, CWorld& world)
++    : CSuspendableProcessMicrothread(false, 64000, 0.1f)
++    , ThingManager(&thing_manager)
++    , WorldMap(&world_map)
++    , World(&world)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp b/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp
+index 84dd778..5906cbb 100644
+--- a/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp
++++ b/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp
+@@ -1,21 +1,5 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CLevelLoader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_CLEVELLOADER
+-#include "engine/CLevelLoader.h"
+-#include "stlport/fable_containers.h"
++// Leaf: ??_GCLevelLoader@@UAEPAXI@Z
+ // Binder respell (LF21_LISTDTOR_1): the member destructor call on ObjectList (+0x14, Ego_r.pdb list<CCountedPointer<CLevelLoader::CObject> >) now
+ //   names STLport's ~list (0x006C2D20) through an explicit-specialization declaration (no body emitted here) instead of the made-up
+ //   ?DestructMember_006c2d20@@YIXPAX@Z; leaf bytes unchanged (RELOCATION_MATCH before and after).
+-typedef std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > > CLevelLoaderObjectList;
+-template<> std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::~list();   // 0x006C2D20
+-extern void __fastcall CLevelLoader_Destruct(void* loader);
+-void* __fastcall CLevelLoader_CompositeScalarDeletingDestructor(void* loader, int, unsigned int flags)
+-{
+-    reinterpret_cast<CLevelLoaderObjectList*>(static_cast<unsigned char*>(loader) + 20)->~CLevelLoaderObjectList();
+-    CLevelLoader_Destruct(loader);
+-    if (flags & 1)
+-        operator delete(loader);
+-    return loader;
+-}
++#include "../src/compiled/00/6c/CLevelLoader_CLevelLoader_006c26b0.cpp"
+diff --git a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp b/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
+index bd4d8a3..14e3c05 100644
+--- a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
++++ b/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
+@@ -74,7 +74,7 @@ class CNavigatorAStar { public:
+     static CNavigatorBase* __fastcall Create(CNavigatorManager* manager, CNavigatorExternalInterface* external);   // 0x00A1CBF0
+ };
+ class CNavigatorFlyer { public:
+-    static CNavigatorBase* __fastcall Create(CNavigatorManager* manager, CNavigatorExternalInterface* external);   // 0x00A18F70
++    static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external);   // 0x00A18F70, Ego_r.pdb and FableWin.pdb
+ };
+ class CTCBase {
+ public:
+@@ -109,7 +109,7 @@ void CTCCreatureNavigation::OnCreate()
+         case NAVIGATOR_TYPE_FLYER: {
+             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
+             CNavigatorManager* manager = GetThingManager().NavigatorManager;
+-            PossibleNavigators.push_back(CNavigatorFlyer::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
++            PossibleNavigators.push_back((CNavigatorBase*)CNavigatorFlyer::Create(*manager, CGroundNavigatorExternalInterface(*creature)));
+             break;
+         }
+         }
+diff --git a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+index afec49f..408c424 100644
+--- a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
++++ b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+@@ -16,103 +16,33 @@
+ //   counted pointer is a NAMED local (a temporary would be built straight into the argument slot); its copy constructor
+ //   builds the by-value argument in the argument area (`sub esp,8 ; mov eax,esp`, add-ref) and the
+ //   temporary's destructor releases it after the call (`dec [esi] ; jne ; mov ecx,[esi+8] ; call [esi+4] ; delete`).
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
+-void __cdecl operator delete(void* block);             // 0x00BFE9BC
+-
++#include "fable_compiler.h"
++#include <stdlib.h>
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
++#include "engine/CScriptThing.h"
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_MANAGER_FRIEND
++#include "engine/CGameScriptThing.h"
+ class CWorld;
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad00[0x24];
+-    CWorld*       PWorld;                          // +0x24 scoped_ptr<CWorld>
+-    CWorld* GetWorld() const { return PWorld; }
+-};
+-
+-class CGameScriptThing { public:
+-    unsigned char _body[0x48];
+-    CGameScriptThing(CWorld* world);               // 0x008CFF60
+-};
+-void __fastcall DeleteData(CGameScriptThing* object);   // 0x007044B0: the per-type deleter stored in the block
+-
+-struct SCountBlock {                               // the shared count block of a CCountedPointer
+-    long m_references;                             // +0x00
+-    void (__fastcall* m_pfnDestroy)(CGameScriptThing*);   // +0x04
+-    CGameScriptThing* m_pObject;                   // +0x08
+-    SCountBlock(CGameScriptThing* object) : m_references(1), m_pfnDestroy(DeleteData), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer {                           // CCountedPointer<CGameScriptThing>: {Data, Info}
+-    CGameScriptThing* Data;
+-    SCountBlock*      Info;
+-    CCountedPointer(CGameScriptThing* p) : Data(p)
+-    {
+-        if (p)
+-            Info = new SCountBlock(p);
+-        else
+-            Info = 0;
+-    }
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->m_references;
+-    }
+-    ~CCountedPointer()
+-    {
+-        if (Info) {
+-            if (--Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-    }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-struct CCountedPointerWords {                      // {Data, Info}
+-    void* Data;
+-    void* Info;
+-    CCountedPointerWords() : Data(0), Info(0) { }
+-};
+-#include "engine/fable_slot_types.h"
+-class CScriptThing : public CBaseClass { public:                 // vtable 0x01238C8C, 12 bytes
+-    CCountedPointerWords PImp;                     // +0x04
+-    CScriptThing() : CBaseClass(), PImp() { }
+-    void SetImp(CCountedPointer imp);              // 0x007046D0
+-public:
+-#define FABLE_SLOT_FIRST 1
+-#define FABLE_SLOT_LAST 78
+-#include "engine/CScriptThingSlots.h"
+-};
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#include "engine/CMainGameComponent.h"
+ 
+-struct SScriptThingInfoNode {                      // list<CGameScriptThingManager::CScriptThingInfo> node: 0x18 bytes
+-    SScriptThingInfoNode* m_pNext;
+-    SScriptThingInfoNode* m_pPrev;
+-    unsigned char         m_info[0x10];
+-};
+-struct CScriptThingInfoList {                      // retail: the sentinel pointer only
+-    SScriptThingInfoNode* m_pHead;
+-    CScriptThingInfoList()
+-    {
+-        m_pHead = 0;
+-        SScriptThingInfoNode* node = (SScriptThingInfoNode*)malloc(0x18);
+-        node->m_pNext = node;
+-        node->m_pPrev = node;
+-        m_pHead = node;
+-    }
+-};
++#include "engine/CGameScriptThingManager.h"
+ 
+-class CGameScriptThingManager { public:
+-    CScriptThingInfoList ScriptThings;             // +0x00
+-    CScriptThing         NullThing;                // +0x04
+-    CGameScriptThingManager();
+-};
++inline CScriptThing::CScriptThing() { }                                  // 0x006E7B40 (inline here)
+ 
+ CGameScriptThingManager::CGameScriptThingManager()
+ {
+-    CCountedPointer imp(new CGameScriptThing(CMainGameComponent::Get()->GetWorld()));
+-    NullThing.SetImp(imp);
+-}
+\ No newline at end of file
++    CCountedPointer<CScriptThing> imp(new CGameScriptThing(CMainGameComponent::Get()->GetWorld()));
++    NullThing.SetImplementation(imp);
++}
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
+index d3321ee..05eb2fa 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
+@@ -23,6 +23,7 @@
+ // pointer lives in the dead `events` slot and the 0xa0 key shares its word with the stack event.
+ #include "fable_compiler.h"
+ class CTCBase;
++class CCreatureStatsDef;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+@@ -110,7 +111,7 @@ class CDefClassBase : public CDefPointee { public:
+ class CThingBaseDef : public CDefClassBase { public: };
+ class CCreatureDef : public CDefClassBase { public:
+     unsigned char _pad20[0x40 - 0x20];
+-    long m_value40;                                     // +0x40 the value the kill event reports
++    CCreatureStatsDef* m_value40;                       // +0x40 PStats (Ego_r.pdb), the def the event refers to
+ };
+ class CDefinitionManager { public:
+     friend class CDefClassBase;
+@@ -155,16 +156,8 @@ class CGameDefinitionManager : public CDefinitionManager { public:
+     static CGameDefinitionManager& __fastcall Get();    // 0x0044C6B0
+ };
+ 
+-namespace NHeroStatModifierEvent {
+-class CBase { public:
+-    virtual void v00();
+-};
+-struct CKnockedThingUnconscious : CBase {               // vtable 0x01272334
+-    long m_value;
+-    CKnockedThingUnconscious(long value) : m_value(value) {}
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS
++#include "engine/NHeroStatModifierEvent_CHitThing.h"
+ class CTCHeroStats { public:
+     void InformOfEvent(const NHeroStatModifierEvent::CBase& event);   // 0x0057A56C (Ego_r.pdb, by reference)
+ };
+@@ -182,24 +175,15 @@ class CTCEntityEvents { public:
+     const CThing* GetThing() const { return ParentThing; }
+ };
+ 
+-namespace NEntityEvents {
+-class CEventBase { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void OnAdd(const CTCEntityEvents& events);
+-    long m_frame;                                       // +0x04
+-};
+-class CEventKnockedOut : public CEventBase { public:
+-    CBaseIntelligentPointer m_pKnockedOutBy;            // +0x08
+-    virtual void OnAdd(const CTCEntityEvents& events);
+-};
++#include "engine/NEntityEvents_CEventKnockedOut.h"
+ 
++namespace NEntityEvents {
+ void CEventKnockedOut::OnAdd(const CTCEntityEvents& events)
+ {
+-    if (((CThing*)m_pKnockedOutBy.GetPItem()) == 0)
++    if (((CThing*)KnockedOutBy.GetPItem()) == 0)
+         return;
+     CTCHeroStats* stats;
+-    if (!((CThing*)m_pKnockedOutBy.GetPItem())->GetInterface(&stats, 4))
++    if (!((CThing*)KnockedOutBy.GetPItem())->GetInterface(&stats, 4))
+         return;
+     CDefPointer<const CThingBaseDef> def;
+     CGameDefinitionManager::Get().GetDef(events.GetThing()->GetGlobalDefIndex(), &def);
+@@ -212,7 +196,7 @@ void CEventKnockedOut::OnAdd(const CTCEntityEvents& events)
+         flagged = true;
+     bool ghost = CTCGhostSword::IsThingGhostSword(thing);
+     if (!flagged && !ghost) {
+-        NHeroStatModifierEvent::CKnockedThingUnconscious event(creatureDef->m_value40);
++        NHeroStatModifierEvent::CKnockedThingUnconscious event(*creatureDef->m_value40);
+         stats->InformOfEvent(event);
+     }
+ }
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventDied_OnAdd_008115a0.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventDied_OnAdd_008115a0.cpp
+index ee531c5..d5a93a8 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventDied_OnAdd_008115a0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventDied_OnAdd_008115a0.cpp
+@@ -21,6 +21,7 @@
+ // pointer lives in the dead `events` slot and the 0xa0 key shares its word with the stack event.
+ #include "fable_compiler.h"
+ class CTCBase;
++class CCreatureStatsDef;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+@@ -108,7 +109,7 @@ class CDefClassBase : public CDefPointee { public:
+ class CThingBaseDef : public CDefClassBase { public: };
+ class CCreatureDef : public CDefClassBase { public:
+     unsigned char _pad20[0x40 - 0x20];
+-    long m_value40;                                     // +0x40 the value the kill event reports
++    CCreatureStatsDef* m_value40;                       // +0x40 PStats (Ego_r.pdb), the def the event refers to
+ };
+ class CDefinitionManager { public:
+     friend class CDefClassBase;
+@@ -153,16 +154,8 @@ class CGameDefinitionManager : public CDefinitionManager { public:
+     static CGameDefinitionManager& __fastcall Get();    // 0x0044C6B0
+ };
+ 
+-namespace NHeroStatModifierEvent {
+-class CBase { public:
+-    virtual void v00();
+-};
+-struct CKilledThing : CBase {                           // vtable 0x0127233C
+-    long m_value;
+-    CKilledThing(long value) : m_value(value) {}
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS
++#include "engine/NHeroStatModifierEvent_CHitThing.h"
+ class CTCHeroStats { public:
+     void InformOfEvent(const NHeroStatModifierEvent::CBase& event);   // 0x0057A56C (Ego_r.pdb, by reference)
+ };
+@@ -180,24 +173,16 @@ class CTCEntityEvents { public:
+     const CThing* GetThing() const { return ParentThing; }
+ };
+ 
+-namespace NEntityEvents {
+-class CEventBase { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void OnAdd(const CTCEntityEvents& events);
+-    long m_frame;                                       // +0x04
+-};
+-struct CEventDied : CEventBase {
+-    CBaseIntelligentPointer m_pKiller;                  // +0x08
+-    virtual void OnAdd(const CTCEntityEvents& events);
+-};
++#define FABLE_RETAIL_CEVENTDIED_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventDied.h"
+ 
++namespace NEntityEvents {
+ void CEventDied::OnAdd(const CTCEntityEvents& events)
+ {
+-    if (((CThing*)m_pKiller.GetPItem()) == 0)
++    if (((CThing*)PKilledBy.GetPItem()) == 0)
+         return;
+     CTCHeroStats* stats;
+-    if (!((CThing*)m_pKiller.GetPItem())->GetInterface(&stats, 4))
++    if (!((CThing*)PKilledBy.GetPItem())->GetInterface(&stats, 4))
+         return;
+     CDefPointer<const CThingBaseDef> def;
+     CGameDefinitionManager::Get().GetDef(events.GetThing()->GetGlobalDefIndex(), &def);
+@@ -210,7 +195,7 @@ void CEventDied::OnAdd(const CTCEntityEvents& events)
+         flagged = true;
+     bool ghost = CTCGhostSword::IsThingGhostSword(thing);
+     if (!flagged && !ghost) {
+-        NHeroStatModifierEvent::CKilledThing event(creatureDef->m_value40);
++        NHeroStatModifierEvent::CKilledThing event(*creatureDef->m_value40);
+         stats->InformOfEvent(event);
+     }
+ }
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_CEventShownItem_008116d0.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_CEventShownItem_008116d0.cpp
+index 536fd78..da5654d 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_CEventShownItem_008116d0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_CEventShownItem_008116d0.cpp
+@@ -1,5 +1,5 @@
+ // NEntityEvents::CEventShownItem::~CEventShownItem() -- if the shown item is still alive and has its type-0x1a component, tell that component the showing has ended; then destroy both intelligent pointers
+-// Leaf: ??1CEventShownItem@@QAE@XZ
++// Leaf: ??1CEventShownItem@NEntityEvents@@UAE@XZ
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008116D0, 129 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three times), the component map's LowerBound @ 0x0040F020
+@@ -10,8 +10,8 @@
+ //   (CIntelligentPointer<CThing>, 8 bytes: vptr + item).
+ // Shape: own vtable first; IS_THING_ALIVE (pointer set, dead bit +0x91 clear) then the forceinlined out-parameter
+ //   GetInterface (bit test, key temporary in the `push ecx` frame word, `it == end || 0x1a < it->type` falls back to end, result
+-//   used unchecked); members are destroyed in reverse order and the inlined CEventBase destructor stores its vtable last. A
+-//   non-virtual destructor in the polymorphic class keeps the `??_G` out of the TU.
++//   used unchecked); members are destroyed in reverse order and the inlined CEventBase destructor stores its vtable last.
++//   The destructor is virtual, as both PDBs have it, so the object holds the class table and a copy of the deleting destructor 0x00812130.
+ class CTCBase;
+ 
+ struct CTCShowableItem {                         // the type-0x1a thing component
+@@ -37,26 +37,13 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+     return false;
+ }
+ 
+-namespace NEntityEvents {
+-class CEventBase { public:                              // vtable 0x0124F2C4
+-    virtual void v00();
+-    unsigned long m_index;                       // +0x04
+-    ~CEventBase() {}
+-};
+-}
+-
+-struct CEventShownItem : NEntityEvents::CEventBase {   // vtable 0x012723D8
+-    CIntelligentPointer<CThing> ThingShowingItem;    // +0x08
+-    CIntelligentPointer<CThing> ItemShown;           // +0x10
+-    virtual void v00();
+-    ~CEventShownItem();
+-};
++#include "engine/NEntityEvents_CEventShownItem.h"
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?OnShowEnded@CTCShowableItem@@QAEXXZ)
+ class CTCInventoryItem { public: void ReturnToInventory(); };
+-CEventShownItem::~CEventShownItem()
++NEntityEvents::CEventShownItem::~CEventShownItem()
+ {
+     if (IS_THING_ALIVE(ItemShown)) {
+         CTCShowableItem* item;
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_scalardeletingdestructor_00812130.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_scalardeletingdestructor_00812130.cpp
+index 90010c2..45c3c63 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_scalardeletingdestructor_00812130.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_scalardeletingdestructor_00812130.cpp
+@@ -1,14 +1,6 @@
+-struct CEventShownItem {
+-    void* vftable;
+-};
+-
+-void __fastcall CEventShownItem_dtor(CEventShownItem* event);
+-void operator delete(void*);
+-
+-void* __fastcall CEventShownItem_scalar_deleting_destructor(CEventShownItem* event, int edx_unused, unsigned int flags)
+-{
+-    CEventShownItem_dtor(event);
+-    if (flags & 1)
+-        operator delete(event);
+-    return event;
+-}
+\ No newline at end of file
++// NEntityEvents::CEventShownItem::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012723D8: runs the destructor 0x008116D0 and frees
++// the object when bit 0 of the flags is set.
++// Leaf: ??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00812130, thiscall `ret 4`. Name: Ego_r.pdb and FableWin.pdb.
++// Thin row: the function stands in the unit of the constructor 0x0084AEE0, which writes the class table; no code of its own here.
++#include "../src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp"
+
+diff --git a/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp b/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp
+index d0db225..b4bf8b7 100644
+--- a/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp
++++ b/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp
+@@ -1,22 +1,6 @@
+-// NHeroStatModifierEvent::CBase::~CBase() -- the hero-stat event base's (non-virtual, empty) destructor: re-point the object at the base vtable
++// NHeroStatModifierEvent::CBase::~CBase() -- the empty destructor of the hero-stat event base: stores the class table 0x0127232C.
+ // Leaf: ??1CBase@NHeroStatModifierEvent@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0083AD90, 7 bytes, thiscall: mov dword ptr [ecx],0127232Ch ; ret (no `mov eax,ecx`: a destructor,
+-//   not a constructor).
+-// Identity: the vtable 0x0127232C carries the RTTI .?AVCBase@NHeroStatModifierEvent@@ (complete object locator 0x01346B34, no
+-//   bases) and one slot, _purecall: ModifyHeroStats, pure in the base and overridden by CHitThing 0x00815DF0-family vtables
+-//   0x01272FA0 / CKnockedThingUnconscious 0x01272334 / CKilledThing 0x0127233C (Ego_r.pdb
+-//   ?ModifyHeroStats@C<...>@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z). FableWin.pdb ??1CBase@NHeroStatModifierEvent@@QAE@XZ:
+-//   public and NOT virtual (the vtable has no destructor slot), so the body is the vptr store alone. Ego_r.pdb: CBase is 4 bytes
+-//   (the vptr). Not called or referenced in retail (an unreferenced COMDAT of the TU of CHitThing's constructor 0x0083AE30).
+-class CTCHeroStats;
+-namespace NHeroStatModifierEvent {
+-class CBase {
+-public:
+-    ~CBase();
+-    virtual void ModifyHeroStats(CTCHeroStats& heroStats) const = 0;   // slot 0 (_purecall here)
+-};
+-
+-CBase::~CBase()
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0083AD90, 7 bytes, thiscall. Name: FableWin.pdb (public, not virtual); RTTI .?AVCBase@NHeroStatModifierEvent@@.
++// Thin row: the destructor is written in the class (engine/NHeroStatModifierEvent_CHitThing.h) and stands in the unit of CThingGameObject::OnHit 0x00839940,
++// which expands it at 0x0083A7BB; the class table has one slot, ModifyHeroStats, pure in the base (_purecall). No code of its own here.
++#include "../src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp"
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
+index 0560c60..ba9bd05 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
+@@ -12,29 +12,14 @@
+ //   CIntelligentPointer<CThing> 0x01238C6C (one slot: its deleting destructor).
+ // Shape: the agent951 G038 model (0x0084B080): CEventBase's inline constructor stores WorldFrame = 0 (its vptr store is dead);
+ //   each member's inline (T*) constructor runs the out-of-line base constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the event classes have no engine headers and the intelligent-pointer chain needs its real vtables.
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
++class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#include "engine/NEntityEvents_CEventShownItem.h"
+ namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventShownItem : public CEventBase {   // Ego_r.pdb 24 bytes
+-public:
+-    CEventShownItem(CThing& thingShowingItem, CThing& itemShown);
+-    CIntelligentPointer<CThing> ThingShowingItem;                  // +0x08
+-    CIntelligentPointer<CThing> ItemShown;                  // +0x10
+-};
+-
+ CEventShownItem::CEventShownItem(CThing& thingShowingItem, CThing& itemShown)
+     : ThingShowingItem(&thingShowingItem), ItemShown(&itemShown)
+ {
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+index 3b849d0..691fd9b 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+@@ -1,66 +1,31 @@
+-// NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b) -- the event base (type 0), this class's vtable, the intelligent pointer at +8 set to the target, the counted data copied at +0x10 (reference added), the three words at +0x14 / +0x18 / +0x1c
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B010, length 87 bytes.
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +8; the CIntelligentPointer vtable 0x0123E7D8 stored between
+-// them). Vtable 0x01274240 = NEntityEvents::CEventExpressionPerformedTo (rtti-vtables.tsv). Shape: the base's type word precedes the vtable, the counted copy is
+-// the inline `test ; mov ; je ; inc [eax+4]`, the three trailing words are loaded together; `ret 14h`.
+-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
+-    virtual void v00();
+-    long m_eventType;                              // +0x04
+-    CEventBase_NEntityEvents() : m_eventType(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                                 // +0x04
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);               // slot 0
+-    virtual void Delete();                         // slot 1
+-    unsigned long IVRefCount;                      // +0x04
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-        }
+-    }
+-};
+-
+-namespace NEntityEvents {
+-class CEventExpressionPerformedTo : public CEventBase_NEntityEvents { public:   // vtable 0x01274240
+-    CIntelligentPointer m_target;                  // +0x08
+-    CIVCountedPointer   m_data;                    // +0x10
+-    long                m_expression;              // +0x14
+-    long                m_a;                       // +0x18
+-    long                m_b;                       // +0x1c
+-    virtual void v00();
+-    CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b);
+-};
+-}
+-
+-NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b)
+-    : CEventBase_NEntityEvents()
+-    , m_target(target)
+-    , m_data(data)
+-    , m_expression(expression)
+-    , m_a(a), m_b(b)
++// NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* performed_by, long duration_in_frames, const CDefPointer<const CExpressionDef>& expression_def, long extra_data1, long extra_data2) -- the event starts at world frame 0 and takes the creature, the counted definition and the three numbers
++// Leaf: ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B010, length 87 bytes. Name: Ego_r.pdb and FableWin.pdb.
++// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 and SetPItem 0x00A01B90 (on +8). Class table 0x01274240.
++// Shape: the inline constructor of CEventBase stores WorldFrame = 0 before the class table, the counted copy is `test ; mov ; je ; inc [eax+4]`,
++// the three trailing words are loaded together; `ret 14h`.
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
++#define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
++#include "engine/CBaseObject.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
++namespace {
++// The constructor is an inline member of the class; the compiler writes it, the class table and the functions in it where an object is made.
++void* MakeOne(CThingCreatureBase* performed_by, const CDefPointer<const CExpressionDef>& expression_def)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-}
+\ No newline at end of file
++    return new NEntityEvents::CEventExpressionPerformedTo(performed_by, 0, expression_def, 0, 0);
++}
++}
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_scalardeletingdestructor_0084b670.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_scalardeletingdestructor_0084b670.cpp
+index dd63aa0..f9c2a57 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_scalardeletingdestructor_0084b670.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_scalardeletingdestructor_0084b670.cpp
+@@ -1,14 +1,5 @@
+-struct CEventExpressionPerformedTo {
+-    void* vftable;
+-};
+-
+-void __fastcall CEventExpressionPerformedTo_dtor(CEventExpressionPerformedTo* event);
+-void operator delete(void*);
+-
+-void* __fastcall CEventExpressionPerformedTo_scalar_deleting_destructor(CEventExpressionPerformedTo* event, int edx_unused, unsigned int flags)
+-{
+-    CEventExpressionPerformedTo_dtor(event);
+-    if (flags & 1)
+-        operator delete(event);
+-    return event;
+-}
+\ No newline at end of file
++// NEntityEvents::CEventExpressionPerformedTo::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01274240: runs the destructor 0x0084B690 and frees the object when bit 0 of the flags is set.
++// Leaf: ??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0084B670. Name: Ego_r.pdb and FableWin.pdb.
++// Thin row: the function stands in the unit of the constructor 0x0084B010, which writes the class table; no code of its own here.
++#include "../src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp"
+diff --git a/rebuild/src/compiled/00/84/CEvent0084b690_CEvent0084b690_0084b690.cpp b/rebuild/src/compiled/00/84/CEvent0084b690_CEvent0084b690_0084b690.cpp
+index 42e2981..9cc13a7 100644
+--- a/rebuild/src/compiled/00/84/CEvent0084b690_CEvent0084b690_0084b690.cpp
++++ b/rebuild/src/compiled/00/84/CEvent0084b690_CEvent0084b690_0084b690.cpp
+@@ -1,51 +1,5 @@
+-// CEvent_0084b690::~CEvent_0084b690() -- releases the counted pointee at +0x10, destroys the intelligent pointer at +8, then the inlined NEntityEvents::CEventBase destructor restores its vtable (0x0124F2C4)
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B690, length 43 bytes.
+-// Callees: CIVCountedPointeeBase slot 1 (Delete) at zero count; CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10.
+-// The manifest label (C3DAnimationBlendState::~C3DAnimationBlendState) is a propagated name: the
+-// vtable written at the end is NEntityEvents::CEventBase's (rtti-vtables.tsv), so this is the
+-// destructor of an event class derived from it. The most-derived class stores no vtable of its
+-// own (novtable); its members are destroyed in reverse declaration order -- the CIVCountedPointer
+-// (+0x10, inline release) then the CBaseIntelligentPointer (+8, out of line) -- and finally the
+-// inline empty base destructor writes the base vtable.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1
+-    unsigned long IVRefCount;              // +4
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    ~CIVCountedPointer()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-namespace NEntityEvents {
+-class CEventBase { public:                        // vtable 0x0124F2C4
+-    virtual void v00();
+-    long m_eventType;                      // +4
+-    ~CEventBase() { }
+-};
+-}
+-
+-struct __declspec(novtable) CEvent_0084b690 : NEntityEvents::CEventBase {
+-    CBaseIntelligentPointer m_target;      // +8
+-    CIVCountedPointer m_data;              // +0x10
+-    ~CEvent_0084b690();
+-};
+-
+-CEvent_0084b690::~CEvent_0084b690()
+-{
+-}
+\ No newline at end of file
++// NEntityEvents::CEventExpressionPerformedTo::~CEventExpressionPerformedTo() -- the destructor the compiler makes: releases the definition, destroys the intelligent pointer, then the base class.
++// Leaf: ??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0084B690. Name: FableWin.pdb; the class records of Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Thin row: the function stands in the unit of the constructor 0x0084B010, which writes the class table; no code of its own here.
++#include "../src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp"
+diff --git a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
+index 32669ff..efb310e 100644
+--- a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
+@@ -20,116 +20,26 @@
+ //   the vptr and the base into data members, so a local polymorphic model is used (NOTES.md Header debt).
+ // Shape: `while (!StateGroupList.empty()) { delete StateGroupList.back().second; StateGroupList.pop_back(); }`; the def
+ //   pointer release reads the pointer once (`dec [ecx+4] ; jne`), the counted pointer re-reads Info after each step.
+-void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-
+-#include "engine/CArray.h"
+-
+-template <class K, class V> class CKeyPairCompareGreater { public:
+-};
+-#include "engine/CVectorMap.h"
+-
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-#include "engine/CCountedPointer.h"
+-
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase();
+-    virtual void Delete() const;                            // slot 1 (+0x04)
+-    mutable unsigned long IVRefCount;                       // +0x04
+-};
+-class CResource : public CIVCountedPointeeBase { public:
+-};
+-class CDefPointeeBase : public CResource { public:
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                                // +0x00
+-    void Release()
+-    {
+-        CDefPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    ~CDefPointer() { Release(); }
+-};
+-
+-#include "engine/C3DVector.h"
+-class CThing;
+-class CCreatureActionBase;
+-class CNavigationInput { public:                            // 0x18 bytes
+-    unsigned char _pad_0x00[0x18];
+-};
+-class CBrainOutput { public:                                // 0x48 bytes
+-    unsigned long                       Types;              // +0x00
+-    long                                LookFlags;          // +0x04
+-    CNavigationInput                    NavigationInput;    // +0x08
+-    CCountedPointer<CCreatureActionBase> PAction;           // +0x20
+-    C3DVector                           MoveToPos;          // +0x28
+-    C3DVector                           LookAtPos;          // +0x34
+-    CIntelligentPointer<const CThing>   LookAtThing;        // +0x40
+-};
+-class CBrainUpdateZone { public:
+-    long Distance;                                          // +0x00
+-    long UpdateFrequency;                                   // +0x04
+-    long InterruptionFrequency;                             // +0x08
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass { public:
+-protected:
+-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
+-};
+-class CASuspendableProcess : public CBaseClassNonCopyable { public:
+-    bool  Running;                                          // +0x04
+-    bool  StopRunning;                                      // +0x05
+-    bool  TerminateUsingExceptions;                         // +0x06
+-    float TimeProcessSliceStarted;                          // +0x08
+-    float TimesliceLength;                                  // +0x0c
+-};
+-struct MicroThreadInfo;
+-class CSuspendableProcessMicrothread : public CASuspendableProcess { public:
+-    MicroThreadInfo* PMicrothread;                          // +0x10
+-protected:
+-    virtual ~CSuspendableProcessMicrothread();              // 0x00A44620
+-};
+-
+-class CMainGameComponent;
+-class CThingAICreature;
+-class CThingManager;
+-class CPlayerManager;
+-class CWorld;
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();                           // slot 0 (scalar deleting dtor)
+-};
+-class CBrainDef;
+-
+-class CAIBrain : public CSuspendableProcessMicrothread { public:   // vtable 0x012780C4
+-    CMainGameComponent*                 Component;              // +0x14
+-    CThingAICreature*                   Creature;               // +0x18
+-    CThingManager*                      ThingManager;           // +0x1c
+-    CPlayerManager*                     PlayerManager;          // +0x20
+-    CWorld*                             World;                  // +0x24
+-    CVectorMap<long, CAIStateGroupBase*, CKeyPairCompareGreater<long, CAIStateGroupBase*> > StateGroupList;   // +0x28
+-    CAIStateGroupBase*                  PActiveStateGroup;      // +0x38
+-    CAIStateGroupBase*                  PLastStateGroup;        // +0x3c
+-    CAIStateGroupBase*                  PPendingStateGroup;     // +0x40
+-    CBrainOutput                        Output;                 // +0x44
+-    bool                                OutputValid;            // +0x8c
+-    bool                                UpdatingStateGroup;     // +0x8d
+-    bool                                StateGroupUpdated;      // +0x8e
+-    bool                                InitialisedCreaturePosition;    // +0x8f
+-    CDefPointer<const CBrainDef>        PBrainDef;              // +0x90
+-    std::vector<CBrainUpdateZone>       UpdateZones;            // +0x94
+-    CBrainUpdateZone*                   PCurrentUpdateZone;     // +0xa0
+-    bool                                OnKillCalled;           // +0xa4
+-    void OnKill();                                              // 0x0088B6F0
+-    virtual ~CAIBrain();
+-};
++#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
++#define FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
++#define FABLE_RETAIL_FLIGHT_PASS29
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_CAIBRAIN_CTOR_PASS23
++#define FABLE_RETAIL_CAIBRAIN_LIFETIME
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#include "fable_string.h"
++#include "engine/campfire_types.h"
++#include "engine/CBrainUpdateZone.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroupBase.h"
+ 
+ CAIBrain::~CAIBrain()
+ {
+@@ -139,4 +49,4 @@ CAIBrain::~CAIBrain()
+         delete StateGroupList.back().second;
+         StateGroupList.pop_back();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
+index 048fd75..e82dfca 100644
+--- a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
+@@ -15,107 +15,41 @@
+ //   respelled in place on the row's existing local CAIBrain model (was the pointer form); its only landed caller 0x00833010 moves with it.
+ //   The PDB member Component is a non-const CMainGameComponent* (Ego_r.pdb CAIBrain +0x14), so the const reference is stored through a cast.
+ // Inferred: the `(CMainGameComponent*)&component` store (both PDBs: const CMainGameComponent& parameter, non-const pointer member); same bytes.
+-class CMainGameComponent;
+-class CWorld;
+-class CThingManager;
+-class CPlayerManager;
+-class CThingAICreature;
+-class CAIStateGroupBase;
+-class CBrainUpdateZone;
+-
+-template <class T> struct _STLP_alloc_proxy        // STLport allocator proxy holding end_of_storage
+-{
+-    T* _M_data;
+-    _STLP_alloc_proxy(T* p) : _M_data(p) { }
+-};
+-
+-template <class T> struct _Vector_base
+-{
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    _Vector_base() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-struct CBrainUpdateZoneVector : _Vector_base<CBrainUpdateZone>   // vector<CBrainUpdateZone>
+-{
+-    CBrainUpdateZoneVector& operator=(const CBrainUpdateZoneVector& other);   // 0x00462CB0
+-};
+-
+-class CBrainDef
+-{ public:
+-    virtual void v00();
+-    virtual void Destroy() const;                   // slot 1 (+0x04)
+-    mutable long RefCount;                          // +0x04
+-    unsigned char _pad08[0x54 - 0x08];
+-    CBrainUpdateZoneVector UpdateZones;             // +0x54
+-};
+-
+-template <class T>
+-class CDefPointer
+-{ public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->RefCount; }
+-    ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+-    T* operator->() const { return Object; }
+-};
+-
+-struct CStateGroupMap                               // CVectorMap<long, CAIStateGroupBase*, CKeyPairCompareGreater<..> >
+-{
+-    _Vector_base<CAIStateGroupBase*> Entries;       // +0x00 vector of pairs
+-    unsigned char Compare;                          // +0x0c
+-    bool Sorted;                                    // +0x0d
+-    CStateGroupMap() : Sorted(false) { }
+-};
+-
+-class CBrainOutput                                 // 0x48 bytes
+-{ public:
+-    unsigned char _data[0x48];
+-    CBrainOutput();                                 // 0x00835620
+-};
+-
+-struct CAIBrainBase                                 // the brain's base class (0x14 bytes)
+-{
+-    virtual void v00();
+-    unsigned char _base[0x10];
+-    CAIBrainBase(long a, long b, float c);          // 0x00A44740
+-};
+-
+-class CAIBrain : public CAIBrainBase
+-{ public:
+-    CMainGameComponent* Component;                  // +0x14
+-    CThingAICreature* Creature;                     // +0x18
+-    CThingManager* ThingManager;                    // +0x1c
+-    CPlayerManager* PlayerManager;                  // +0x20
+-    CWorld* World;                                  // +0x24
+-    CStateGroupMap StateGroupList;                  // +0x28
+-    CAIStateGroupBase* PActiveStateGroup;           // +0x38
+-    CAIStateGroupBase* PLastStateGroup;             // +0x3c
+-    CAIStateGroupBase* PPendingStateGroup;          // +0x40
+-    CBrainOutput Output;                            // +0x44
+-    bool OutputValid;                               // +0x8c
+-    bool UpdatingStateGroup;                        // +0x8d
+-    bool StateGroupUpdated;                         // +0x8e
+-    bool InitialisedCreaturePosition;               // +0x8f
+-    CDefPointer<const CBrainDef> PBrainDef;         // +0x90
+-    CBrainUpdateZoneVector UpdateZones;             // +0x94
+-    CBrainUpdateZone* PCurrentUpdateZone;           // +0xa0
+-    bool OnKillCalled;                              // +0xa4
+-
+-    CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thingManager,
+-             CPlayerManager& playerManager, CThingAICreature& creature, CDefPointer<const CBrainDef> def);
+-    virtual void v00();
+-    private: void InitStateGroups(CDefPointer<const CBrainDef> def); public:   // 0x0088BF30
+-};
+-
+-CAIBrain::CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thingManager,
+-                   CPlayerManager& playerManager, CThingAICreature& creature, CDefPointer<const CBrainDef> def)
+-    : CAIBrainBase(0, 32000, 0.1f),
+-      Component((CMainGameComponent*)&component), Creature(&creature), ThingManager(&thingManager), PlayerManager(&playerManager),
+-      World(&world), PBrainDef(def), OnKillCalled(false)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
++#define FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
++#define FABLE_RETAIL_FLIGHT_PASS29
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_CAIBRAIN_CTOR_PASS23
++#define FABLE_RETAIL_CAIBRAIN_LIFETIME
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "fable_string.h"
++#include "engine/campfire_types.h"
++#include "engine/CBrainUpdateZone.h"
++#include "engine/CAIBrain.h"
++template <> std::vector<CBrainUpdateZone>& std::vector<CBrainUpdateZone>::operator=(const std::vector<CBrainUpdateZone>& other);   // 0x00462CB0
++
++CAIBrain::CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thing_manager, CPlayerManager& player_manager,
++                   CThingAICreature& creature, CDefPointer<const CBrainDef> pbrain_def)
++    : CSuspendableProcessMicrothread(false, 32000, 0.1f)
++    , Component((CMainGameComponent*)&component)
++    , Creature(creature)
++    , ThingManager(&thing_manager)
++    , PlayerManager(&player_manager)
++    , World(&world)
++    , PBrainDef(pbrain_def)
++    , OnKillCalled(false)
+ {
+     InitStateGroups(PBrainDef);
+-    UpdateZones = def->UpdateZones;
++    UpdateZones = pbrain_def->UpdateZones;
+     PActiveStateGroup = 0;
+     PLastStateGroup = 0;
+     PPendingStateGroup = 0;
+@@ -123,4 +57,4 @@ CAIBrain::CAIBrain(const CMainGameComponent& component, CWorld& world, CThingMan
+     OutputValid = false;
+     UpdatingStateGroup = false;
+     InitialisedCreaturePosition = true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/88/CAIBrain_scalardeletingdestructor_0088cf00.cpp b/rebuild/src/compiled/00/88/CAIBrain_scalardeletingdestructor_0088cf00.cpp
+index 85f32d3..a073ea8 100644
+--- a/rebuild/src/compiled/00/88/CAIBrain_scalardeletingdestructor_0088cf00.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_scalardeletingdestructor_0088cf00.cpp
+@@ -1,14 +1,6 @@
+-class CAIBrain { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CAIBrain_dtor(CAIBrain* brain);
+-void operator delete(void*);
+-
+-void* __fastcall CAIBrain_scalar_deleting_destructor(CAIBrain* brain, int edx_unused, unsigned int flags)
+-{
+-    CAIBrain_dtor(brain);
+-    if (flags & 1)
+-        operator delete(brain);
+-    return brain;
+-}
+\ No newline at end of file
++// CAIBrain's deleting destructor: slot 0 of the class table 0x012780C4.
++// Leaf: ??_GCAIBrain@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088CF00, length 30 bytes (+ int3 padding).
++// Evidence: Ego_r.pdb 0x008307B0 (??_G), FableWin.pdb 0x02803120 (??_E); it calls ~CAIBrain 0x0088BBE0.
++// Thin row: the function stands in the unit of 0x0088BBE0, which writes the class table; no code of its own here.
++#include "../src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp"
+diff --git a/rebuild/src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp b/rebuild/src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp
+index 1c2405c..83f7579 100644
+--- a/rebuild/src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp
++++ b/rebuild/src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp
+@@ -1,4 +1,4 @@
+-// CGameScriptThing::CGameScriptThing(CWorld*) -- the empty script thing: no thing, default name, zero positions, the owning world
++// CGameScriptThing::CGameScriptThing(CWorld&) -- the empty script thing: no thing, default name, zero positions, the owning world
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CFF60, length 123 bytes (padded to 128).
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10,
+ //          CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (NULL), CCharString::CCharString @ 0x0099E4B0 (x2),
+@@ -7,64 +7,34 @@
+ // Shape: the +4/+8 zero words stored BEFORE the class vtable belong to a `__declspec(novtable)` CScriptThing base whose
+ // member has an inline constructor; the intelligent pointer is built by its (CThing*) constructor with NULL; the name
+ // assignment and the 64-bit UID clear are body statements (after the init list).
+-// Leaf: ??0CGameScriptThing@@QAE@PAVCWorld@@@Z
++// Leaf: ??0CGameScriptThing@@AAE@AAVCWorld@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-class CThing;
+-class CWorld;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-struct CCountedPointerWords {                      // the script thing's counted-pointer pair (+0x04 / +0x08)
+-    void* m_pObject;
+-    void* m_pCount;
+-    CCountedPointerWords() : m_pObject(0), m_pCount(0) {}
+-};
+-struct __declspec(novtable) CScriptThing : CBaseClass { // the script-facing interface: no vtable store of its own
+-    CCountedPointerWords m_ref;                    // +0x04
+-    CScriptThing() {}
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    CIntelligentPointer() {}
+-    CIntelligentPointer(T* item) { SetPItem(item); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                                 // 0x0099E4B0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-namespace { extern CCharString SThingNullName; }         // 0x013BAFCC (the default script-thing name)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#define FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
+ #include "engine/C3DVector.h"
+-class CGameScriptThing : public CScriptThing { public:
+-    CIntelligentPointer<CThing> PThing;            // +0x0c
+-    long             ScriptCounter;                // +0x14
+-    unsigned __int64 ThingUID;                     // +0x18
+-    CCharString      Name;                         // +0x20
+-    CCharString      DataString;                   // +0x24
+-    C3DVector        Pos;                          // +0x28
+-    C3DVector        HomePos;                      // +0x34
+-    float            AngleXY;                      // +0x40
+-    CWorld*          World;                        // +0x44
+-    virtual void v00();                            // own vtable (0x012852CC)
+-    CGameScriptThing(CWorld* world);
+-    CGameScriptThing(CWorld* world, CThing* thing);
+-    void InitFromThing(CThing* thing);             // 0x008CFFE0
+-};
+-
+-CGameScriptThing::CGameScriptThing(CWorld* world)
+-    : PThing(0), ScriptCounter(0), Pos(0.0f, 0.0f, 0.0f), HomePos(0.0f, 0.0f, 0.0f), AngleXY(0.0f), World(world)
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CGameScriptThing.h"
++inline CScriptThing::CScriptThing() { }                  // both constructors of this class expand it
++inline CScriptThing::~CScriptThing() { }                 // and the destructor expands this one
++namespace { extern CCharString SThingNullName; }         // 0x013BAFCC (the default script-thing name)
++CGameScriptThing::CGameScriptThing(CWorld& world)
++    : PThing(0), ScriptCounter(0), Pos(0.0f, 0.0f, 0.0f), HomePos(0.0f, 0.0f, 0.0f), AngleXY(0.0f), World(&world)
+ {
+     Name = SThingNullName;
+     ThingUID = 0;
+-}
+\ No newline at end of file
++}
++
++CGameScriptThing::CGameScriptThing(CWorld& world, const CThing& thing)   // 0x008D0250
++    : ScriptCounter(0), Pos(0.0f, 0.0f, 0.0f), HomePos(0.0f, 0.0f, 0.0f), AngleXY(0.0f), World(&world)
++{
++    InitFromThing(thing);
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d0250.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d0250.cpp
+index 085b646..6b4c6d5 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d0250.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d0250.cpp
+@@ -1,59 +1,11 @@
+ // CGameScriptThing::CGameScriptThing(CWorld&, const CThing&) (private) -- the script thing for an existing thing: base members as the empty constructor, then InitFromThing(thing)
++// Leaf: ??0CGameScriptThing@@AAE@AAVCWorld@@ABVCThing@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D0250, length 107 bytes (padded to 112).
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10,
+ //          CCharString::CCharString @ 0x0099E4B0 (x2), CGameScriptThing::InitFromThing @ 0x008CFFE0.
+ // Vtables: CGameScriptThing 0x012852CC, CIntelligentPointer<CThing> 0x01238C6C.
+ // Shape: as 0x008CFF60 but the intelligent pointer is default-constructed (no SetPItem call) and the body is a
+ // single InitFromThing(thing) (which fills the name and the UID itself).
+-// Leaf: ??0CGameScriptThing@@AAE@AAVCWorld@@ABVCThing@@@Z
+-// Naming (agentNF31, 2026-11-12): respelled from the public (CWorld*, CThing*) stand-in to the private (CWorld&, const CThing&)
+-//   constructor of Ego_r.pdb 0x009072A0 / FableWin.pdb 0x02AFE630 (engine/CGameScriptThing.h declares it private), the symbol
+-//   the landed caller CreateScriptThing 0x00704860 binds; its callee 0x008CFFE0 respelled to the private
+-//   ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z (Ego_r 0x00907010 / FableWin 0x02AFE9F0). The class stays this row's
+-//   pre-existing local model: the shared retail branch's out-of-line CScriptThing() 0x006E7B40 would add a call retail does not
+-//   have (the novtable inline base, as the sibling 0x008CFF60).
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-class CThing;
+-class CWorld;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-struct CCountedPointerWords {                      // the script thing's counted-pointer pair (+0x04 / +0x08)
+-    void* m_pObject;
+-    void* m_pCount;
+-    CCountedPointerWords() : m_pObject(0), m_pCount(0) {}
+-};
+-struct __declspec(novtable) CScriptThing : CBaseClass { // the script-facing interface: no vtable store of its own
+-    CCountedPointerWords m_ref;                    // +0x04
+-    CScriptThing() {}
+-};
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                                 // 0x0099E4B0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-extern CCharString g_CCharString_013bafcc;         // 0x013BAFCC (the default script-thing name)
+-#include "engine/C3DVector.h"
+-class CGameScriptThing : public CScriptThing { public:
+-    CIntelligentPointer<CThing> PThing;            // +0x0c
+-    long             ScriptCounter;                // +0x14
+-    unsigned __int64 ThingUID;                     // +0x18
+-    CCharString      Name;                         // +0x20
+-    CCharString      DataString;                   // +0x24
+-    C3DVector        Pos;                          // +0x28
+-    C3DVector        HomePos;                      // +0x34
+-    float            AngleXY;                      // +0x40
+-    CWorld*          World;                        // +0x44
+-    virtual void v00();                            // own vtable (0x012852CC)
+-private:
+-    CGameScriptThing(CWorld& world);
+-    CGameScriptThing(CWorld& world, const CThing& thing);
+-    void InitFromThing(const CThing& thing);       // 0x008CFFE0
+-};
+-
+-CGameScriptThing::CGameScriptThing(CWorld& world, const CThing& thing)
+-    : ScriptCounter(0), Pos(0.0f, 0.0f, 0.0f), HomePos(0.0f, 0.0f, 0.0f), AngleXY(0.0f), World(&world)
+-{
+-    InitFromThing(thing);
+-}
+\ No newline at end of file
++// Naming: Ego_r.pdb 0x009072A0 / FableWin.pdb 0x02AFE630; the callee 0x008CFFE0 is ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z (Ego_r.pdb 0x00907010 / FableWin.pdb 0x02AFE9F0).
++// Unit (account C, 2026-12-26): the file of the constructor 0x008CFF60 holds both constructors and emits this function (no code of its own here).
++#include "../src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp"
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
+index afa2164..5ad6e77 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
+@@ -1,39 +1,40 @@
+-// Leaf: ?CGameScriptThing_IsOpenDoor@@YI_NPAX@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CGameScriptThing::IsOpenDoor() const -- whether this live thing is a door that stands open and is neither opening nor closing
++// Leaf: ?IsOpenDoor@CGameScriptThing@@UBE_NXZ
++// Class table 0x012852CC, slot 64. Retail: Fable.exe 0x008D0820, thiscall. Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the const lower bound of the
++//   component map 0x004365B0 (component 0x26, CTCDoor).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#define FABLE_RETAIL_CTCDOOR
++#define FABLE_RETAIL_CTCDOOR_ISOPEN
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
+ #include "engine/CIntelligentPointer.h"
+-struct CScriptThingEntity;
+-#include "engine/ETCInterfaceType.h"
+-class CTCBase;
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
+-bool __fastcall CGameScriptThing_IsOpenDoor(void* thisptr)
+-{
+-    char* subobj = (char*)thisptr + 0xc;
+-    char* ent;
+-
+-    if (((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem()))
+-        && !(*(unsigned char*)((char*)((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem())) + 0x91) & 0x1)
+-        && (ent = (char*)((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem())), (*(unsigned char*)(ent + 0x24) & 0x40)))
+-    {
+-        const CThingComponentMap* mapObj = (const CThingComponentMap*)(ent + 0x44);
+-
+-        ETCInterfaceType key = TCI_DOOR;
+-        CThingComponentMap::const_iterator node = mapObj->LowerBound(key);
+-        CThingComponentMap::const_iterator endNode = mapObj->end();
++#include "engine/CThing.h"
++#include "engine/ThingAlive.h"
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptThing.h"
++#include "engine/CTCDoor.h"
+ 
+-        if (node != endNode && node->first <= TCI_DOOR)
+-            ;
+-        else
+-            node = endNode;
+-
+-        char* value = reinterpret_cast<char*>(node->second);
+-
+-        return *(unsigned char*)(value + 0x12) == 0
+-            && *(unsigned char*)(value + 0x13) == 0
+-            && *(unsigned char*)(value + 0x10) != 0;
++bool CGameScriptThing::IsOpenDoor() const
++{
++    if (IS_THING_ALIVE(PThing)) {
++        const CTCDoor* door;
++        if (PThing->PeekTC(&door))
++            return door->IsOpen();
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
+index b781153..43c68d9 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
+@@ -1,178 +1,66 @@
+-// CGameScriptThing::MsgWhoHitMe -- query entity events within current script frame interval
+-// Leaf: ?MsgWhoHitMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-#include "fable_compiler.h"
+-#include "engine/CScriptThing.h"
++// CGameScriptThing::MsgWhoHitMe() const -- the script thing of whoever hit this live thing in the current script frame interval, else the null script thing
++// Leaf: ?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
++// Class table 0x012852CC, slot 26. Retail: Fable.exe 0x008D1890, thiscall, `ret 4` (the hidden CScriptThing result).
++// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the const lower bound of the component map 0x004365B0 (component 0x42, CTCEntityEvents), CTCEntityEvents::GetEvent<const CEventHitBy, CFilter_Bind3<CIsHitEventHasHitByThing, CIsEventCreatedAfter, CIsEventCreatedBeforeOrOn> > 0x008D4ED0, CEventHitBase::GetPHitBy 0x00810FC0,
++//   CThing::GetScriptThing 0x004C7E50, CGameScriptThingManager::GetNullScriptThing 0x00704730. Data: CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass 0x013B89FC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_SCRIPT
++#define FABLE_RETAIL_CQUESTMANAGER_GAMESCRIPTTHINGMANAGER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CSCRIPTBASE_GETPACTIVETHREAD_INLINE
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_SCRIPTFRAMES_INLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_EVENTS
++#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+ #include "fable_string.h"
+-#include "engine/CBaseObject.h"
+-struct ScriptMethods;
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/C3DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/ThingAlive.h"
++#include "engine/CScriptThing.h"
+ #include "engine/CGameScriptThing.h"
+-#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+-#include "engine/CTCEntityEvents.h"
+-#include "engine/CQuestManager.h"
++#include "engine/CGameScriptThingManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+-#define CThing CThingDonorLayout
+-#include "engine/_quarantine/CThing.h"
+-#undef CThing
+-class CTCBase;
+-// The component map is the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > of engine/CVectorMap.h (0x10 bytes, as the
+-//   landed 0x008D16D0), in place of a local std::pair / CVectorMap stand-in that clashed with STLport (kit LF10_GETEVENT_1: the shared
+-//   NEntityEvents_EventFilters.h pulls stlport/fable_containers.h); the call still binds 0x004365B0.
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap;
+-// Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
+-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x3D];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
+-namespace std {template<class T>class allocator;template<class T,class A>class vector;}
+-typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
+-struct CBaseClassNative{CBaseClassNative();virtual ~CBaseClassNative();}; //0099A2D0 ctor,0099A2E0 dtor,VT01231710
+-#include "engine/CCountedPointer.h"                         // CCPPointerInfo (shared model, same three fields) // actual PDB3field layout, no generated header
+-struct CountedScriptImp{CScriptThing* Data;CCPPointerInfo* Info;CountedScriptImp():Data(0),Info(0){}CountedScriptImp(const CountedScriptImp& other):Data(other.Data),Info(other.Info){if(Info)++Info->RefCount;}~CountedScriptImp(){if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);delete Info;}}Data=0;Info=0;}};
+-struct ScriptMethods:CBaseClassNative{
+- CountedScriptImp PImp;
+- ScriptMethods(){}
+- ScriptMethods(const ScriptMethods& other):CBaseClassNative(other),PImp(other.PImp){}
+- virtual ~ScriptMethods(); //004AA840
+- ScriptMethods& operator=(const ScriptMethods&); //008AB980
+- CThingNative* GetThing() const {if(!PImp.Data)return 0;return reinterpret_cast<ScriptMethods*>(PImp.Data)->GetPThing();}
+-virtual const CCharString& GetName() const; //slot1 0x004AA8B0
+-virtual CCharString GetDefName() const; //slot2 0x004AA8D0
+-virtual CCharString GetDataString() const; //slot3 0x004AA900
+-virtual void SetDataString(const CCharString&); //slot4 0x004AA930
+-virtual C3DVector GetFocalPos() const; //slot5 0x004AA940
+-virtual const C3DVector& GetPos() const; //slot6 0x004AA980
+-virtual C3DVector GetHomePos() const; //slot7 0x004AA9A0
+-virtual CCharString GetCurrentMapName() const; //slot8 0x004AA9E0
+-virtual CCharString GetHomeMapName() const; //slot9 0x004AAA10
+-virtual float GetAngleXY() const; //slot10 0x004AAA40
+-virtual CThingNative* GetPThing() const; //slot11 0x004AAA60
+-virtual unsigned __int64 GetPThingUniqueID() const; //slot12 0x004AAA70
+-virtual EAIStateGroupTypeABI GetCurrentStateGroupType() const; //slot13 0x004AAA90
+-virtual EScriptAIPriorityABI GetCurrentScriptPriority() const; //slot14 0x004AAAA0
+-virtual bool IsSneaking() const; //slot15 0x004AAAB0
+-virtual bool IsAwareOfHero() const; //slot16 0x004AAAC0
+-virtual bool MsgIsTriggeredBy(const CCharString&) const; //slot17 0x004AAAD0
+-virtual bool MsgIsKilledBy(const CCharString&) const; //slot18 0x004AAAF0
+-virtual ScriptMethods MsgWhoKilledMe() const; //slot19 0x004ABE60
+-virtual bool MsgIsUsedBy(const CCharString&) const; //slot20 0x004AAB10
+-virtual bool MsgIsHitBy(const CCharString&) const; //slot21 0x004AAB30
+-virtual bool MsgIsHitByWithFlourish(const CCharString&) const; //slot22 0x004AAB50
+-virtual bool MsgIsHitByWithDecapitate(const CCharString&) const; //slot23 0x004AAB70
+-virtual bool MsgIsHitByWithWeapon(const CCharString&,const CCharString&) const; //slot24 0x004AAB90
+-virtual bool MsgIsHitByWithProjectileWeapon(const CCharString&,float&) const; //slot25 0x004AABB0
+-virtual ScriptMethods MsgWhoHitMe() const; //slot26 0x004ABEC0
+-virtual bool MsgIsTalkedToBy(const CCharString&) const; //slot27 0x004AABD0
+-virtual ScriptMethods MsgWhoTalkedToMe() const; //slot28 0x004ABF00
+-virtual bool MsgExpressionPerformedTo(CCharString&) const; //slot29 0x004AABF0
+-virtual ScriptMethods MsgWhoExpressedToMe() const; //slot30 0x004ABF40
+-virtual long MsgHowLongWasExpressionPerformed() const; //slot31 0x004AAC10
+-virtual bool MsgIsKnockedOutBy(const CCharString&) const; //slot32 0x004AAC20
+-virtual ScriptMethods MsgWhoKnockedMeOut() const; //slot33 0x004ABF80
+-virtual bool MsgReceivedMoney(long&) const; //slot34 0x004AAC40
+-virtual bool MsgIsPresentedWithItem(CCharString&) const; //slot35 0x004AAC60
+-virtual bool MsgReceivedInventoryItem() const; //slot36 0x004AAC80
+-virtual bool MsgPerformedSpecialAbility(EHeroAbilityABI) const; //slot37 0x004AACA0
+-virtual bool MsgPerformedAnySpecialAbility() const; //slot38 0x004AACC0
+-virtual bool MsgPerformedAnyAggressiveSpecialAbility() const; //slot39 0x004AACE0
+-virtual bool MsgPerformedAnyNonAggressiveSpecialAbility() const; //slot40 0x004AAD00
+-virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbilityABI,const CCharString&) const; //slot41 0x004AAD20
+-virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString&) const; //slot42 0x004AAD40
+-virtual bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const; //slot43 0x004AAD60
+-virtual bool MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const; //slot44 0x004AAD80
+-virtual bool MsgOpenedChest() const; //slot45 0x004AADA0
+-virtual bool MsgHitEnemyWithMeleeWeapon() const; //slot46 0x004AADC0
+-virtual bool MsgHitFriendWithMeleeWeapon() const; //slot47 0x004AADE0
+-virtual bool MsgHitEnemyWithRangedWeapon() const; //slot48 0x004AAE00
+-virtual bool MsgHitFriendWithRangedWeapon() const; //slot49 0x004AAE20
+-virtual bool MsgHitEnemyWithBareHands() const; //slot50 0x004AAE40
+-virtual bool MsgHitFriendWithBareHands() const; //slot51 0x004AAE60
+-virtual bool MsgAttackedWithMeleeWeaponWithoutHittingAnything() const; //slot52 0x004AAE80
+-virtual bool MsgAttackedWithBareHandsWithoutHittingAnything() const; //slot53 0x004AAEA0
+-virtual bool MsgTalkedToAnyone() const; //slot54 0x004AAEC0
+-virtual bool MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const; //slot55 0x004AAEE0
+-virtual bool MsgPerformedFlourish() const; //slot56 0x004AAF00
+-virtual bool MsgPerformedSuccessfulFlourish() const; //slot57 0x004AAF20
+-virtual bool MsgOnMoralityChanged(long&) const; //slot58 0x004AAF40
+-virtual bool MsgOnCutSceneAnimEvent(CCharString&) const; //slot59 0x004AAF60
+-virtual bool MsgIsKicked() const; //slot60 0x004AAF80
+-virtual bool IsUnconscious() const; //slot61 0x004AAFA0
+-virtual bool IsUsable() const; //slot62 0x004AAFC0
+-virtual bool IsBeingCarriedBy(const CCharString&) const; //slot63 0x004AAFE0
+-virtual bool IsOpenDoor() const; //slot64 0x004AB000
+-virtual bool IsSummonedCreature() const; //slot65 0x004AB020
+-virtual void SetAsUsable(bool); //slot66 0x004AB040
+-virtual void SetFriendsWithEverythingFlag(bool); //slot67 0x004AB060
+-virtual bool GetActivationTriggerStatus() const; //slot68 0x004AB080
+-virtual void SetActivationTriggerStatus(bool); //slot69 0x004AB0A0
+-virtual void SetToKillOnLevelUnload(bool); //slot70 0x004AB0C0
+-virtual void UpdateThingAttachment(); //slot71 0x004AB0E0
+-virtual void IncrementScriptCounter(); //slot72 0x004AB0F0
+-virtual void DecrementScriptCounter(); //slot73 0x004AB100
+-virtual long GetScriptCounter(); //slot74 0x004AB110
+-virtual bool IsAlive() const; //slot75 0x004AB130
+-virtual bool IsDead() const; //slot76 0x004AA890
+-virtual bool IsNull() const; //slot77 0x004AB150
+-virtual bool IsEqualTo(const ScriptMethods&) const; //slot78 0x004AA8A0
+-};
+-FABLE_STATIC_ASSERT(sizeof(ScriptMethods)==sizeof(CScriptThing));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)==offsetof(CScriptThing,PImp_Data));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)+offsetof(CountedScriptImp,Info)==offsetof(CScriptThing,PImp_Info));
+-
+-
+-
+-struct IntelligentInfo{CThingNative* Object;long References;};
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct PointerView:CBaseIntelligentPointer{CThingNative* Get()const{return reinterpret_cast<CThingNative*>(GetPItem());}};
+-// Retail CQuestManager+88 PQuestCurrentlyRunning and CScriptBase+2c PActiveThread differ from donor STL container sizes.
+-typedef CSpawnedFuncBase SpawnedFunc;
+-struct ScriptBaseNative{unsigned char Containers[0x2c];SpawnedFunc* PActiveThread;};
+-struct ActiveQuest{unsigned char State[8];ScriptBaseNative* Script;};
+-struct GameScriptThingManager{ScriptMethods GetNullScriptThing();}; //00704730, non-POD hidden result returned in caller slot
+-struct QuestManagerNative{void* State;GameScriptThingManager* ScriptThings;unsigned char OtherState[0x80];ActiveQuest* PQuestCurrentlyRunning;};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+-FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
+-FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
+-// Event kind2 CEventTalkedTo; originator intelligent pointer+8.
+-// Result CScriptThing is non-POD, size12, hidden caller destination passed to both callees; no explicit out-pointer prototype.
+-// Real event virtual order: destructor, GetType, OnAdd, GetLifeTime, IsReadyToDie.
+-// Native base0124F2C4 slots2=57A4FC(ret4),3=810E60,4=57A4FF(true).
+-namespace NEntityEvents {enum EEventType { HitThing=29,MoralityChanged=35,CutSceneAnimEvent=36 };}
+-struct EventBase { EventBase(); /* PDB01D93440 */ virtual ~EventBase(); virtual NEntityEvents::EEventType GetType()const=0; virtual void OnAdd(const CTCEntityEvents&); virtual long GetLifeTime()const; virtual bool IsReadyToDie()const; long WorldFrame; };
+-class CHitParameters;
+-// Naming (NF481 gen): 0x00810FC0 ?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ (was ?GetPHitBy@HitEventBase@@QBEPAUCThingNative@@XZ, MEMBER)
+-class CScriptThing;  // NF481: forward declaration
+-class CThing;  // NF481: forward declaration
+-namespace NEntityEvents { class CEventHitBase { public: CThing * GetPHitBy(void) const; }; }  // NF481: PDB declaration (bodiless, r3)
+-struct HitEventBase:EventBase {HitEventBase(const CHitParameters&);virtual ~HitEventBase();virtual long GetLifeTime()const;virtual bool IsFlourish()const;CHitParameters* HitParams;void*HitParamsInfo;CThingNative* GetPHitBy()const;float GetBuildupTime()const;}; // PDB008078C0 ctor,00807010 virtual IsFlourish; native00810F30 GetBuildupTime
+-struct HitByEvent:HitEventBase {HitByEvent(const CHitParameters&);virtual ~HitByEvent();virtual NEntityEvents::EEventType GetType()const;}; // PDB00815E20 genuine const-reference ctor
+-
+-// Caller retype (kit LF10_GETEVENT_1): the event query calls the PDB member template CTCEntityEvents::GetEvent<const CEventHitBy,
+-//   CFilter_Bind3<CIsHitEventHasHitByThing, CIsEventCreatedAfter, CIsEventCreatedBeforeOrOn> > (0x008D4ED0; Ego_r.pdb 0x0090BBE0 /
+-//   FableWin.pdb 0x02B08010) through the header's GETEVENT_DECL opt-in, with the PDB filter classes (NEntityEvents) and the shared
+-//   engine/CFilter_Bind3.h / NEntityEvents_EventFilters.h (its FRAME_FILTERS opt-in), in place of the made-up EntityEventsMethods::GetEvent and its local Bind3 / filter names.
++#include "engine/CScriptBase.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/NEntityEvents_CEventHitBy.h"
+ #include "engine/CFilter_Bind3.h"
+-#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+ #include "engine/NEntityEvents_EventFilters.h"
+-typedef CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn> CHasHitByInFramesFilter;
+-struct CGameScriptThingMethods:CGameScriptThing{ScriptMethods MsgWhoHitMe()const;};
+-ScriptMethods CGameScriptThingMethods::MsgWhoHitMe()const {
+- const PointerView* p=reinterpret_cast<const PointerView*>(PThing);
+- if(p->Get()&&!(p->Get()->LifeFlags&1)) {
+- long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- CThingNative* thing=p->Get();
+- if(thing->UsingComponents[2]&4) {
+- const CTCEntityEvents* events;
+- {ETCInterfaceType key = (ETCInterfaceType)(66);const ComponentMap* map=&thing->Components;const ComponentMap::value_type*it=map->LowerBound(key);const ComponentMap::value_type*end=map->end();events=static_cast<const CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
+- const NEntityEvents::CEventHitBy* event;
+- if(events->GetEvent(&event,CHasHitByInFramesFilter(NEntityEvents::CIsHitEventHasHitByThing(),NEntityEvents::CIsEventCreatedAfter(last),NEntityEvents::CIsEventCreatedBeforeOrOn(current))))return reinterpret_cast<CThingNative *>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(event)->GetPHitBy())->GetScriptThing();
+ 
+- }
+- }
+- return reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->ScriptThings->GetNullScriptThing();
+-}
+\ No newline at end of file
++CScriptThing CGameScriptThing::MsgWhoHitMe() const
++{
++    if (IS_THING_ALIVE(PThing)) {
++        CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
++        long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
++        long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
++        const CTCEntityEvents* events;
++        if (PThing->PeekTC(&events)) {
++            const NEntityEvents::CEventHitBy* event;
++            if (events->GetEvent(&event, CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn>(
++                    NEntityEvents::CIsHitEventHasHitByThing(), NEntityEvents::CIsEventCreatedAfter(last_frame), NEntityEvents::CIsEventCreatedBeforeOrOn(current_frame))))
++                return event->GetPHitBy()->GetScriptThing();
++        }
++    }
++    return CQuestManager::Get().GetGameScriptThingManager().GetNullScriptThing();
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoTalkedToMe_008d1b80.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoTalkedToMe_008d1b80.cpp
+index 28003e6..891da01 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoTalkedToMe_008d1b80.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoTalkedToMe_008d1b80.cpp
+@@ -1,168 +1,71 @@
+-// CGameScriptThing::MsgWhoTalkedToMe -- query entity events within current script frame interval
+-// Leaf: MsgWhoTalkedToMe
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-#include "fable_compiler.h"
+-#include "engine/CScriptThing.h"
++// CGameScriptThing::MsgWhoTalkedToMe() const -- the script thing of whoever talked to this live thing in the current script frame interval, else the null script thing
++// Leaf: ?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
++// Class table 0x012852CC, slot 28. Retail: Fable.exe 0x008D1B80, thiscall, `ret 4` (the hidden CScriptThing result).
++// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the const lower bound of the component map 0x004365B0 (component 0x42, CTCEntityEvents), the event's GetType (slot 1),
++//   CThing::GetScriptThing 0x004C7E50, CGameScriptThingManager::GetNullScriptThing 0x00704730. Data: CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass 0x013B89FC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_SCRIPT
++#define FABLE_RETAIL_CQUESTMANAGER_GAMESCRIPTTHINGMANAGER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CSCRIPTBASE_GETPACTIVETHREAD_INLINE
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_SCRIPTFRAMES_INLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_EVENTS
++#define FABLE_RETAIL_CEVENTTALKEDTO_GETTERS
+ #include "fable_string.h"
+-#include "engine/CBaseObject.h"
+-struct ScriptMethods;
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/C3DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/ThingAlive.h"
++#include "engine/CScriptThing.h"
+ #include "engine/CGameScriptThing.h"
+-#include "engine/CTCEntityEvents.h"
+-#include "engine/CQuestManager.h"
++#include "engine/CGameScriptThingManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+-#define CThing CThingDonorLayout
+-#include "engine/_quarantine/CThing.h"
+-#undef CThing
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;const ComponentEntry* LowerBound(const ETCInterfaceType& key) const;};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //004365B0
+-// Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
+-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x41];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
+-namespace std {template<class T>class allocator;template<class T,class A>class vector;}
+-typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
+-struct CBaseClassNative{CBaseClassNative();virtual ~CBaseClassNative();}; //0099A2D0 ctor,0099A2E0 dtor,VT01231710
+-#include "engine/CCountedPointer.h"                         // CCPPointerInfo (shared model, same three fields) // actual PDB3field layout, no generated header
+-struct CountedScriptImp{CScriptThing* Data;CCPPointerInfo* Info;CountedScriptImp():Data(0),Info(0){}CountedScriptImp(const CountedScriptImp& other):Data(other.Data),Info(other.Info){if(Info)++Info->RefCount;}~CountedScriptImp(){if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);delete Info;}}Data=0;Info=0;}};
+-struct ScriptMethods:CBaseClassNative{
+- CountedScriptImp PImp;
+- ScriptMethods(){}
+- ScriptMethods(const ScriptMethods& other):CBaseClassNative(other),PImp(other.PImp){}
+- virtual ~ScriptMethods(); //004AA840
+- ScriptMethods& operator=(const ScriptMethods&); //008AB980
+- CThingNative* GetThing() const {if(!PImp.Data)return 0;return reinterpret_cast<ScriptMethods*>(PImp.Data)->GetPThing();}
+-virtual const CCharString& GetName() const; //slot1 0x004AA8B0
+-virtual CCharString GetDefName() const; //slot2 0x004AA8D0
+-virtual CCharString GetDataString() const; //slot3 0x004AA900
+-virtual void SetDataString(const CCharString&); //slot4 0x004AA930
+-virtual C3DVector GetFocalPos() const; //slot5 0x004AA940
+-virtual const C3DVector& GetPos() const; //slot6 0x004AA980
+-virtual C3DVector GetHomePos() const; //slot7 0x004AA9A0
+-virtual CCharString GetCurrentMapName() const; //slot8 0x004AA9E0
+-virtual CCharString GetHomeMapName() const; //slot9 0x004AAA10
+-virtual float GetAngleXY() const; //slot10 0x004AAA40
+-virtual CThingNative* GetPThing() const; //slot11 0x004AAA60
+-virtual unsigned __int64 GetPThingUniqueID() const; //slot12 0x004AAA70
+-virtual EAIStateGroupTypeABI GetCurrentStateGroupType() const; //slot13 0x004AAA90
+-virtual EScriptAIPriorityABI GetCurrentScriptPriority() const; //slot14 0x004AAAA0
+-virtual bool IsSneaking() const; //slot15 0x004AAAB0
+-virtual bool IsAwareOfHero() const; //slot16 0x004AAAC0
+-virtual bool MsgIsTriggeredBy(const CCharString&) const; //slot17 0x004AAAD0
+-virtual bool MsgIsKilledBy(const CCharString&) const; //slot18 0x004AAAF0
+-virtual ScriptMethods MsgWhoKilledMe() const; //slot19 0x004ABE60
+-virtual bool MsgIsUsedBy(const CCharString&) const; //slot20 0x004AAB10
+-virtual bool MsgIsHitBy(const CCharString&) const; //slot21 0x004AAB30
+-virtual bool MsgIsHitByWithFlourish(const CCharString&) const; //slot22 0x004AAB50
+-virtual bool MsgIsHitByWithDecapitate(const CCharString&) const; //slot23 0x004AAB70
+-virtual bool MsgIsHitByWithWeapon(const CCharString&,const CCharString&) const; //slot24 0x004AAB90
+-virtual bool MsgIsHitByWithProjectileWeapon(const CCharString&,float&) const; //slot25 0x004AABB0
+-virtual ScriptMethods MsgWhoHitMe() const; //slot26 0x004ABEC0
+-virtual bool MsgIsTalkedToBy(const CCharString&) const; //slot27 0x004AABD0
+-virtual ScriptMethods MsgWhoTalkedToMe() const; //slot28 0x004ABF00
+-virtual bool MsgExpressionPerformedTo(CCharString&) const; //slot29 0x004AABF0
+-virtual ScriptMethods MsgWhoExpressedToMe() const; //slot30 0x004ABF40
+-virtual long MsgHowLongWasExpressionPerformed() const; //slot31 0x004AAC10
+-virtual bool MsgIsKnockedOutBy(const CCharString&) const; //slot32 0x004AAC20
+-virtual ScriptMethods MsgWhoKnockedMeOut() const; //slot33 0x004ABF80
+-virtual bool MsgReceivedMoney(long&) const; //slot34 0x004AAC40
+-virtual bool MsgIsPresentedWithItem(CCharString&) const; //slot35 0x004AAC60
+-virtual bool MsgReceivedInventoryItem() const; //slot36 0x004AAC80
+-virtual bool MsgPerformedSpecialAbility(EHeroAbilityABI) const; //slot37 0x004AACA0
+-virtual bool MsgPerformedAnySpecialAbility() const; //slot38 0x004AACC0
+-virtual bool MsgPerformedAnyAggressiveSpecialAbility() const; //slot39 0x004AACE0
+-virtual bool MsgPerformedAnyNonAggressiveSpecialAbility() const; //slot40 0x004AAD00
+-virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbilityABI,const CCharString&) const; //slot41 0x004AAD20
+-virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString&) const; //slot42 0x004AAD40
+-virtual bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const; //slot43 0x004AAD60
+-virtual bool MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const; //slot44 0x004AAD80
+-virtual bool MsgOpenedChest() const; //slot45 0x004AADA0
+-virtual bool MsgHitEnemyWithMeleeWeapon() const; //slot46 0x004AADC0
+-virtual bool MsgHitFriendWithMeleeWeapon() const; //slot47 0x004AADE0
+-virtual bool MsgHitEnemyWithRangedWeapon() const; //slot48 0x004AAE00
+-virtual bool MsgHitFriendWithRangedWeapon() const; //slot49 0x004AAE20
+-virtual bool MsgHitEnemyWithBareHands() const; //slot50 0x004AAE40
+-virtual bool MsgHitFriendWithBareHands() const; //slot51 0x004AAE60
+-virtual bool MsgAttackedWithMeleeWeaponWithoutHittingAnything() const; //slot52 0x004AAE80
+-virtual bool MsgAttackedWithBareHandsWithoutHittingAnything() const; //slot53 0x004AAEA0
+-virtual bool MsgTalkedToAnyone() const; //slot54 0x004AAEC0
+-virtual bool MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const; //slot55 0x004AAEE0
+-virtual bool MsgPerformedFlourish() const; //slot56 0x004AAF00
+-virtual bool MsgPerformedSuccessfulFlourish() const; //slot57 0x004AAF20
+-virtual bool MsgOnMoralityChanged(long&) const; //slot58 0x004AAF40
+-virtual bool MsgOnCutSceneAnimEvent(CCharString&) const; //slot59 0x004AAF60
+-virtual bool MsgIsKicked() const; //slot60 0x004AAF80
+-virtual bool IsUnconscious() const; //slot61 0x004AAFA0
+-virtual bool IsUsable() const; //slot62 0x004AAFC0
+-virtual bool IsBeingCarriedBy(const CCharString&) const; //slot63 0x004AAFE0
+-virtual bool IsOpenDoor() const; //slot64 0x004AB000
+-virtual bool IsSummonedCreature() const; //slot65 0x004AB020
+-virtual void SetAsUsable(bool); //slot66 0x004AB040
+-virtual void SetFriendsWithEverythingFlag(bool); //slot67 0x004AB060
+-virtual bool GetActivationTriggerStatus() const; //slot68 0x004AB080
+-virtual void SetActivationTriggerStatus(bool); //slot69 0x004AB0A0
+-virtual void SetToKillOnLevelUnload(bool); //slot70 0x004AB0C0
+-virtual void UpdateThingAttachment(); //slot71 0x004AB0E0
+-virtual void IncrementScriptCounter(); //slot72 0x004AB0F0
+-virtual void DecrementScriptCounter(); //slot73 0x004AB100
+-virtual long GetScriptCounter(); //slot74 0x004AB110
+-virtual bool IsAlive() const; //slot75 0x004AB130
+-virtual bool IsDead() const; //slot76 0x004AA890
+-virtual bool IsNull() const; //slot77 0x004AB150
+-virtual bool IsEqualTo(const ScriptMethods&) const; //slot78 0x004AA8A0
+-};
+-FABLE_STATIC_ASSERT(sizeof(ScriptMethods)==sizeof(CScriptThing));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)==offsetof(CScriptThing,PImp_Data));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)+offsetof(CountedScriptImp,Info)==offsetof(CScriptThing,PImp_Info));
+-
+-
++#include "engine/CScriptBase.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/NEntityEvents_CEventTalkedTo.h"
++#include "engine/GFDebugPDynamicCast.h"
+ 
+-struct IntelligentInfo{CThingNative* Object;long References;};
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct PointerView:CBaseIntelligentPointer{CThingNative* Get()const{return reinterpret_cast<CThingNative*>(GetPItem());}};
+-// Retail CQuestManager+88 PQuestCurrentlyRunning and CScriptBase+2c PActiveThread differ from donor STL container sizes.
+-typedef CSpawnedFuncBase SpawnedFunc;
+-struct ScriptBaseNative{unsigned char Containers[0x2c];SpawnedFunc* PActiveThread;};
+-struct ActiveQuest{unsigned char State[8];ScriptBaseNative* Script;};
+-struct GameScriptThingManager{ScriptMethods GetNullScriptThing();}; //00704730, non-POD hidden result returned in caller slot
+-struct QuestManagerNative{void* State;GameScriptThingManager* ScriptThings;unsigned char OtherState[0x80];ActiveQuest* PQuestCurrentlyRunning;};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+-FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
+-FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
+-// Event kind2 CEventTalkedTo; originator intelligent pointer+8.
+-// Result CScriptThing is non-POD, size12, hidden caller destination passed to both callees; no explicit out-pointer prototype.
+-// Real event virtual order: destructor, GetType, OnAdd, GetLifeTime, IsReadyToDie.
+-// Native base0124F2C4 slots2=57A4FC(ret4),3=810E60,4=57A4FF(true).
+-namespace NEntityEvents {enum EEventType { HitThing=29,MoralityChanged=35,CutSceneAnimEvent=36 };}
+-struct EventBase { EventBase(); /* PDB01D93440 */ virtual ~EventBase(); virtual NEntityEvents::EEventType GetType()const=0; virtual void OnAdd(const CTCEntityEvents&); virtual long GetLifeTime()const; virtual bool IsReadyToDie()const; long WorldFrame; };
+-struct TalkEvent:EventBase {TalkEvent(CThingNative&); /* PDB00526230 */ PointerView TalkedToBy; };
+-struct EventNode { EventNode* Next;EventNode* Previous;EventBase* Data;void* Info; };
+-struct EventList { EventNode* Head; };
+-struct CGameScriptThingMethods:CGameScriptThing{ScriptMethods MsgWhoTalkedToMe()const;};
+-ScriptMethods CGameScriptThingMethods::MsgWhoTalkedToMe()const {
+- const PointerView* p=reinterpret_cast<const PointerView*>(PThing);
+- if(p->Get()&&!(p->Get()->LifeFlags&1)) {
+- long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- CThingNative* thing=p->Get();
+- if(thing->UsingComponents[2]&4) {
+- CTCEntityEvents* events;
+- {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
+- for(EventNode* n=reinterpret_cast<EventList*>(events->Events)->Head->Next;n!=reinterpret_cast<EventList*>(events->Events)->Head;n=n->Next) {
+- EventBase* e=n->Data;
+- if(e->GetType()==2&&e->WorldFrame>last&&e->WorldFrame<=current) {
+- TalkEvent* event=static_cast<TalkEvent*>(e);if(event->TalkedToBy.Get())return event->TalkedToBy.Get()->GetScriptThing();
+- }
+- }
+- }
+- }
+- return reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->ScriptThings->GetNullScriptThing();
+-}
+\ No newline at end of file
++CScriptThing CGameScriptThing::MsgWhoTalkedToMe() const
++{
++    if (IS_THING_ALIVE(PThing)) {
++        CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
++        long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
++        long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
++        const CTCEntityEvents* events;
++        if (PThing->PeekTC(&events)) {
++            for (std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_iterator it = events->GetEvents().begin();
++                 it != events->GetEvents().end(); ++it) {
++                NEntityEvents::CEventBase* event = (*it).Get();
++                if (event->GetType() == NEntityEvents::CEventTalkedTo::StatGetType()
++                    && event->WorldFrame > last_frame && event->WorldFrame <= current_frame) {
++                    NEntityEvents::CEventTalkedTo* talked_to = GFDebugPDynamicCast(event, (NEntityEvents::CEventTalkedTo*)0);
++                    if (talked_to->GetPTalkedToBy())
++                        return talked_to->GetPTalkedToBy()->GetScriptThing();
++                }
++            }
++        }
++    }
++    return CQuestManager::Get().GetGameScriptThingManager().GetNullScriptThing();
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoExpressedToMe_008d1dd0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoExpressedToMe_008d1dd0.cpp
+index 6b935e0..1ef6b4b 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoExpressedToMe_008d1dd0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoExpressedToMe_008d1dd0.cpp
+@@ -1,169 +1,75 @@
+-// CGameScriptThing::MsgWhoExpressedToMe -- query entity events within current script frame interval
+-// Leaf: MsgWhoExpressedToMe@CGameScriptThingMethods
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-#include "fable_compiler.h"
+-#include "engine/CScriptThing.h"
++// CGameScriptThing::MsgWhoExpressedToMe() const -- the script thing of the creature that performed an expression to this live thing in the current script frame interval, else the null script thing
++// Leaf: ?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
++// Class table 0x012852CC, slot 30. Retail: Fable.exe 0x008D1DD0, thiscall, `ret 4` (the hidden CScriptThing result).
++// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the const lower bound of the component map 0x004365B0 (component 0x42, CTCEntityEvents), the event's GetType (slot 1),
++//   CThing::GetScriptThing 0x004C7E50, CGameScriptThingManager::GetNullScriptThing 0x00704730. Data: CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass 0x013B89FC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_SCRIPT
++#define FABLE_RETAIL_CQUESTMANAGER_GAMESCRIPTTHINGMANAGER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CSCRIPTBASE_GETPACTIVETHREAD_INLINE
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_SCRIPTFRAMES_INLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_EVENTS
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETTERS
+ #include "fable_string.h"
+-#include "engine/CBaseObject.h"
+-struct ScriptMethods;
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/C3DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/ThingAlive.h"
++#include "engine/CScriptThing.h"
+ #include "engine/CGameScriptThing.h"
+-#include "engine/CTCEntityEvents.h"
+-#include "engine/CQuestManager.h"
++#include "engine/CGameScriptThingManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+-#define CThing CThingDonorLayout
+-#include "engine/_quarantine/CThing.h"
+-#undef CThing
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;const ComponentEntry* LowerBound(const ETCInterfaceType& key) const;};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //004365B0
+-// Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
+-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x41];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
+-namespace std {template<class T>class allocator;template<class T,class A>class vector;}
+-typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
+-struct CBaseClassNative{CBaseClassNative();virtual ~CBaseClassNative();}; //0099A2D0 ctor,0099A2E0 dtor,VT01231710
+-#include "engine/CCountedPointer.h"                         // CCPPointerInfo (shared model, same three fields) // actual PDB3field layout, no generated header
+-struct CountedScriptImp{CScriptThing* Data;CCPPointerInfo* Info;CountedScriptImp():Data(0),Info(0){}CountedScriptImp(const CountedScriptImp& other):Data(other.Data),Info(other.Info){if(Info)++Info->RefCount;}~CountedScriptImp(){if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);delete Info;}}Data=0;Info=0;}};
+-struct ScriptMethods:CBaseClassNative{
+- CountedScriptImp PImp;
+- ScriptMethods(){}
+- ScriptMethods(const ScriptMethods& other):CBaseClassNative(other),PImp(other.PImp){}
+- virtual ~ScriptMethods(); //004AA840
+- ScriptMethods& operator=(const ScriptMethods&); //008AB980
+- CThingNative* GetThing() const {if(!PImp.Data)return 0;return reinterpret_cast<ScriptMethods*>(PImp.Data)->GetPThing();}
+-virtual const CCharString& GetName() const; //slot1 0x004AA8B0
+-virtual CCharString GetDefName() const; //slot2 0x004AA8D0
+-virtual CCharString GetDataString() const; //slot3 0x004AA900
+-virtual void SetDataString(const CCharString&); //slot4 0x004AA930
+-virtual C3DVector GetFocalPos() const; //slot5 0x004AA940
+-virtual const C3DVector& GetPos() const; //slot6 0x004AA980
+-virtual C3DVector GetHomePos() const; //slot7 0x004AA9A0
+-virtual CCharString GetCurrentMapName() const; //slot8 0x004AA9E0
+-virtual CCharString GetHomeMapName() const; //slot9 0x004AAA10
+-virtual float GetAngleXY() const; //slot10 0x004AAA40
+-virtual CThingNative* GetPThing() const; //slot11 0x004AAA60
+-virtual unsigned __int64 GetPThingUniqueID() const; //slot12 0x004AAA70
+-virtual EAIStateGroupTypeABI GetCurrentStateGroupType() const; //slot13 0x004AAA90
+-virtual EScriptAIPriorityABI GetCurrentScriptPriority() const; //slot14 0x004AAAA0
+-virtual bool IsSneaking() const; //slot15 0x004AAAB0
+-virtual bool IsAwareOfHero() const; //slot16 0x004AAAC0
+-virtual bool MsgIsTriggeredBy(const CCharString&) const; //slot17 0x004AAAD0
+-virtual bool MsgIsKilledBy(const CCharString&) const; //slot18 0x004AAAF0
+-virtual ScriptMethods MsgWhoKilledMe() const; //slot19 0x004ABE60
+-virtual bool MsgIsUsedBy(const CCharString&) const; //slot20 0x004AAB10
+-virtual bool MsgIsHitBy(const CCharString&) const; //slot21 0x004AAB30
+-virtual bool MsgIsHitByWithFlourish(const CCharString&) const; //slot22 0x004AAB50
+-virtual bool MsgIsHitByWithDecapitate(const CCharString&) const; //slot23 0x004AAB70
+-virtual bool MsgIsHitByWithWeapon(const CCharString&,const CCharString&) const; //slot24 0x004AAB90
+-virtual bool MsgIsHitByWithProjectileWeapon(const CCharString&,float&) const; //slot25 0x004AABB0
+-virtual ScriptMethods MsgWhoHitMe() const; //slot26 0x004ABEC0
+-virtual bool MsgIsTalkedToBy(const CCharString&) const; //slot27 0x004AABD0
+-virtual ScriptMethods MsgWhoTalkedToMe() const; //slot28 0x004ABF00
+-virtual bool MsgExpressionPerformedTo(CCharString&) const; //slot29 0x004AABF0
+-virtual ScriptMethods MsgWhoExpressedToMe() const; //slot30 0x004ABF40
+-virtual long MsgHowLongWasExpressionPerformed() const; //slot31 0x004AAC10
+-virtual bool MsgIsKnockedOutBy(const CCharString&) const; //slot32 0x004AAC20
+-virtual ScriptMethods MsgWhoKnockedMeOut() const; //slot33 0x004ABF80
+-virtual bool MsgReceivedMoney(long&) const; //slot34 0x004AAC40
+-virtual bool MsgIsPresentedWithItem(CCharString&) const; //slot35 0x004AAC60
+-virtual bool MsgReceivedInventoryItem() const; //slot36 0x004AAC80
+-virtual bool MsgPerformedSpecialAbility(EHeroAbilityABI) const; //slot37 0x004AACA0
+-virtual bool MsgPerformedAnySpecialAbility() const; //slot38 0x004AACC0
+-virtual bool MsgPerformedAnyAggressiveSpecialAbility() const; //slot39 0x004AACE0
+-virtual bool MsgPerformedAnyNonAggressiveSpecialAbility() const; //slot40 0x004AAD00
+-virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbilityABI,const CCharString&) const; //slot41 0x004AAD20
+-virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString&) const; //slot42 0x004AAD40
+-virtual bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const; //slot43 0x004AAD60
+-virtual bool MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const; //slot44 0x004AAD80
+-virtual bool MsgOpenedChest() const; //slot45 0x004AADA0
+-virtual bool MsgHitEnemyWithMeleeWeapon() const; //slot46 0x004AADC0
+-virtual bool MsgHitFriendWithMeleeWeapon() const; //slot47 0x004AADE0
+-virtual bool MsgHitEnemyWithRangedWeapon() const; //slot48 0x004AAE00
+-virtual bool MsgHitFriendWithRangedWeapon() const; //slot49 0x004AAE20
+-virtual bool MsgHitEnemyWithBareHands() const; //slot50 0x004AAE40
+-virtual bool MsgHitFriendWithBareHands() const; //slot51 0x004AAE60
+-virtual bool MsgAttackedWithMeleeWeaponWithoutHittingAnything() const; //slot52 0x004AAE80
+-virtual bool MsgAttackedWithBareHandsWithoutHittingAnything() const; //slot53 0x004AAEA0
+-virtual bool MsgTalkedToAnyone() const; //slot54 0x004AAEC0
+-virtual bool MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const; //slot55 0x004AAEE0
+-virtual bool MsgPerformedFlourish() const; //slot56 0x004AAF00
+-virtual bool MsgPerformedSuccessfulFlourish() const; //slot57 0x004AAF20
+-virtual bool MsgOnMoralityChanged(long&) const; //slot58 0x004AAF40
+-virtual bool MsgOnCutSceneAnimEvent(CCharString&) const; //slot59 0x004AAF60
+-virtual bool MsgIsKicked() const; //slot60 0x004AAF80
+-virtual bool IsUnconscious() const; //slot61 0x004AAFA0
+-virtual bool IsUsable() const; //slot62 0x004AAFC0
+-virtual bool IsBeingCarriedBy(const CCharString&) const; //slot63 0x004AAFE0
+-virtual bool IsOpenDoor() const; //slot64 0x004AB000
+-virtual bool IsSummonedCreature() const; //slot65 0x004AB020
+-virtual void SetAsUsable(bool); //slot66 0x004AB040
+-virtual void SetFriendsWithEverythingFlag(bool); //slot67 0x004AB060
+-virtual bool GetActivationTriggerStatus() const; //slot68 0x004AB080
+-virtual void SetActivationTriggerStatus(bool); //slot69 0x004AB0A0
+-virtual void SetToKillOnLevelUnload(bool); //slot70 0x004AB0C0
+-virtual void UpdateThingAttachment(); //slot71 0x004AB0E0
+-virtual void IncrementScriptCounter(); //slot72 0x004AB0F0
+-virtual void DecrementScriptCounter(); //slot73 0x004AB100
+-virtual long GetScriptCounter(); //slot74 0x004AB110
+-virtual bool IsAlive() const; //slot75 0x004AB130
+-virtual bool IsDead() const; //slot76 0x004AA890
+-virtual bool IsNull() const; //slot77 0x004AB150
+-virtual bool IsEqualTo(const ScriptMethods&) const; //slot78 0x004AA8A0
+-};
+-FABLE_STATIC_ASSERT(sizeof(ScriptMethods)==sizeof(CScriptThing));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)==offsetof(CScriptThing,PImp_Data));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)+offsetof(CountedScriptImp,Info)==offsetof(CScriptThing,PImp_Info));
+-
+-
++#include "engine/CScriptBase.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
++#include "engine/GFDebugPDynamicCast.h"
+ 
+-struct IntelligentInfo{CThingNative* Object;long References;};
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct PointerView:CBaseIntelligentPointer{CThingNative* Get()const{return reinterpret_cast<CThingNative*>(GetPItem());}};
+-// Retail CQuestManager+88 PQuestCurrentlyRunning and CScriptBase+2c PActiveThread differ from donor STL container sizes.
+-typedef CSpawnedFuncBase SpawnedFunc;
+-struct ScriptBaseNative{unsigned char Containers[0x2c];SpawnedFunc* PActiveThread;};
+-struct ActiveQuest{unsigned char State[8];ScriptBaseNative* Script;};
+-struct GameScriptThingManager{ScriptMethods GetNullScriptThing();}; //00704730, non-POD hidden result returned in caller slot
+-struct QuestManagerNative{void* State;GameScriptThingManager* ScriptThings;unsigned char OtherState[0x80];ActiveQuest* PQuestCurrentlyRunning;};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+-FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
+-FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
+-// Event kind3; PDB originator PerformedBy intelligent pointer+8.
+-// Result CScriptThing is non-POD, size12, hidden caller destination passed to both callees; no explicit out-pointer prototype.
+-// Real event virtual order: destructor, GetType, OnAdd, GetLifeTime, IsReadyToDie.
+-// Native base0124F2C4 slots2=57A4FC(ret4),3=810E60,4=57A4FF(true).
+-namespace NEntityEvents {enum EEventType { HitThing=29,MoralityChanged=35,CutSceneAnimEvent=36 };}
+-struct EventBase { EventBase(); /* PDB01D93440 */ virtual ~EventBase(); virtual NEntityEvents::EEventType GetType()const=0; virtual void OnAdd(const CTCEntityEvents&); virtual long GetLifeTime()const; virtual bool IsReadyToDie()const; long WorldFrame; };
+-class CThingCreatureBase; class CExpressionDef; template<class T> class CDefPointer;
+-struct ExpressionEvent:EventBase {ExpressionEvent(CThingCreatureBase*,long,const CDefPointer<const CExpressionDef>&,long,long); /* PDB00526270 */ PointerView PerformedBy; };
+-struct EventNode { EventNode* Next;EventNode* Previous;EventBase* Data;void* Info; };
+-struct EventList { EventNode* Head; };
+-struct CGameScriptThingMethods:CGameScriptThing{ScriptMethods MsgWhoExpressedToMe()const;};
+-ScriptMethods CGameScriptThingMethods::MsgWhoExpressedToMe()const {
+- const PointerView* p=reinterpret_cast<const PointerView*>(PThing);
+- if(p->Get()&&!(p->Get()->LifeFlags&1)) {
+- long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- CThingNative* thing=p->Get();
+- if(thing->UsingComponents[2]&4) {
+- CTCEntityEvents* events;
+- {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
+- for(EventNode* n=reinterpret_cast<EventList*>(events->Events)->Head->Next;n!=reinterpret_cast<EventList*>(events->Events)->Head;n=n->Next) {
+- EventBase* e=n->Data;
+- if(e->GetType()==3&&e->WorldFrame>last&&e->WorldFrame<=current) {
+- ExpressionEvent* event=static_cast<ExpressionEvent*>(e);if(event->PerformedBy.Get())return event->PerformedBy.Get()->GetScriptThing();
+- }
+- }
+- }
+- }
+- return reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->ScriptThings->GetNullScriptThing();
+-}
+\ No newline at end of file
++CScriptThing CGameScriptThing::MsgWhoExpressedToMe() const
++{
++    if (IS_THING_ALIVE(PThing)) {
++        CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
++        long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
++        long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
++        const CTCEntityEvents* events;
++        if (PThing->PeekTC(&events)) {
++            for (std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_iterator it = events->GetEvents().begin();
++                 it != events->GetEvents().end(); ++it) {
++                NEntityEvents::CEventBase* event = (*it).Get();
++                if (event->GetType() == NEntityEvents::CEventExpressionPerformedTo::StatGetType()
++                    && event->WorldFrame > last_frame && event->WorldFrame <= current_frame) {
++                    NEntityEvents::CEventExpressionPerformedTo* expression = GFDebugPDynamicCast(event, (NEntityEvents::CEventExpressionPerformedTo*)0);
++                    if (expression->GetPPerformedBy())
++                        return expression->GetPPerformedBy()->GetScriptThing();
++                }
++            }
++        }
++    }
++    return CQuestManager::Get().GetGameScriptThingManager().GetNullScriptThing();
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoKnockedMeOut_008d21b0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoKnockedMeOut_008d21b0.cpp
+index daa38fa..e964048 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoKnockedMeOut_008d21b0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoKnockedMeOut_008d21b0.cpp
+@@ -1,169 +1,71 @@
+-// CGameScriptThing::MsgWhoKnockedMeOut -- query entity events within current script frame interval
+-// Leaf: MsgWhoKnockedMeOut@CGameScriptThingMethods
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-#include "fable_compiler.h"
+-#include "engine/CScriptThing.h"
++// CGameScriptThing::MsgWhoKnockedMeOut() const -- the script thing of whoever knocked this live thing out in the current script frame interval, else the null script thing
++// Leaf: ?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ
++// Class table 0x012852CC, slot 33. Retail: Fable.exe 0x008D21B0, thiscall, `ret 4` (the hidden CScriptThing result).
++// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the const lower bound of the component map 0x004365B0 (component 0x42, CTCEntityEvents), the event's GetType (slot 1),
++//   CThing::GetScriptThing 0x004C7E50, CGameScriptThingManager::GetNullScriptThing 0x00704730. Data: CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass 0x013B89FC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_SCRIPT
++#define FABLE_RETAIL_CQUESTMANAGER_GAMESCRIPTTHINGMANAGER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CSCRIPTBASE_GETPACTIVETHREAD_INLINE
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_SCRIPTFRAMES_INLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_EVENTS
++#define FABLE_RETAIL_CEVENTKNOCKEDOUT_GETTERS
+ #include "fable_string.h"
+-#include "engine/CBaseObject.h"
+-struct ScriptMethods;
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/C3DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/ThingAlive.h"
++#include "engine/CScriptThing.h"
+ #include "engine/CGameScriptThing.h"
+-#include "engine/CTCEntityEvents.h"
+-#include "engine/CQuestManager.h"
++#include "engine/CGameScriptThingManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+-#define CThing CThingDonorLayout
+-#include "engine/_quarantine/CThing.h"
+-#undef CThing
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;const ComponentEntry* LowerBound(const ETCInterfaceType& key) const;};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //004365B0
+-// Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
+-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x41];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
+-namespace std {template<class T>class allocator;template<class T,class A>class vector;}
+-typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
+-struct CBaseClassNative{CBaseClassNative();virtual ~CBaseClassNative();}; //0099A2D0 ctor,0099A2E0 dtor,VT01231710
+-#include "engine/CCountedPointer.h"                         // CCPPointerInfo (shared model, same three fields) // actual PDB3field layout, no generated header
+-struct CountedScriptImp{CScriptThing* Data;CCPPointerInfo* Info;CountedScriptImp():Data(0),Info(0){}CountedScriptImp(const CountedScriptImp& other):Data(other.Data),Info(other.Info){if(Info)++Info->RefCount;}~CountedScriptImp(){if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);delete Info;}}Data=0;Info=0;}};
+-struct ScriptMethods:CBaseClassNative{
+- CountedScriptImp PImp;
+- ScriptMethods(){}
+- ScriptMethods(const ScriptMethods& other):CBaseClassNative(other),PImp(other.PImp){}
+- virtual ~ScriptMethods(); //004AA840
+- ScriptMethods& operator=(const ScriptMethods&); //008AB980
+- CThingNative* GetThing() const {if(!PImp.Data)return 0;return reinterpret_cast<ScriptMethods*>(PImp.Data)->GetPThing();}
+-virtual const CCharString& GetName() const; //slot1 0x004AA8B0
+-virtual CCharString GetDefName() const; //slot2 0x004AA8D0
+-virtual CCharString GetDataString() const; //slot3 0x004AA900
+-virtual void SetDataString(const CCharString&); //slot4 0x004AA930
+-virtual C3DVector GetFocalPos() const; //slot5 0x004AA940
+-virtual const C3DVector& GetPos() const; //slot6 0x004AA980
+-virtual C3DVector GetHomePos() const; //slot7 0x004AA9A0
+-virtual CCharString GetCurrentMapName() const; //slot8 0x004AA9E0
+-virtual CCharString GetHomeMapName() const; //slot9 0x004AAA10
+-virtual float GetAngleXY() const; //slot10 0x004AAA40
+-virtual CThingNative* GetPThing() const; //slot11 0x004AAA60
+-virtual unsigned __int64 GetPThingUniqueID() const; //slot12 0x004AAA70
+-virtual EAIStateGroupTypeABI GetCurrentStateGroupType() const; //slot13 0x004AAA90
+-virtual EScriptAIPriorityABI GetCurrentScriptPriority() const; //slot14 0x004AAAA0
+-virtual bool IsSneaking() const; //slot15 0x004AAAB0
+-virtual bool IsAwareOfHero() const; //slot16 0x004AAAC0
+-virtual bool MsgIsTriggeredBy(const CCharString&) const; //slot17 0x004AAAD0
+-virtual bool MsgIsKilledBy(const CCharString&) const; //slot18 0x004AAAF0
+-virtual ScriptMethods MsgWhoKilledMe() const; //slot19 0x004ABE60
+-virtual bool MsgIsUsedBy(const CCharString&) const; //slot20 0x004AAB10
+-virtual bool MsgIsHitBy(const CCharString&) const; //slot21 0x004AAB30
+-virtual bool MsgIsHitByWithFlourish(const CCharString&) const; //slot22 0x004AAB50
+-virtual bool MsgIsHitByWithDecapitate(const CCharString&) const; //slot23 0x004AAB70
+-virtual bool MsgIsHitByWithWeapon(const CCharString&,const CCharString&) const; //slot24 0x004AAB90
+-virtual bool MsgIsHitByWithProjectileWeapon(const CCharString&,float&) const; //slot25 0x004AABB0
+-virtual ScriptMethods MsgWhoHitMe() const; //slot26 0x004ABEC0
+-virtual bool MsgIsTalkedToBy(const CCharString&) const; //slot27 0x004AABD0
+-virtual ScriptMethods MsgWhoTalkedToMe() const; //slot28 0x004ABF00
+-virtual bool MsgExpressionPerformedTo(CCharString&) const; //slot29 0x004AABF0
+-virtual ScriptMethods MsgWhoExpressedToMe() const; //slot30 0x004ABF40
+-virtual long MsgHowLongWasExpressionPerformed() const; //slot31 0x004AAC10
+-virtual bool MsgIsKnockedOutBy(const CCharString&) const; //slot32 0x004AAC20
+-virtual ScriptMethods MsgWhoKnockedMeOut() const; //slot33 0x004ABF80
+-virtual bool MsgReceivedMoney(long&) const; //slot34 0x004AAC40
+-virtual bool MsgIsPresentedWithItem(CCharString&) const; //slot35 0x004AAC60
+-virtual bool MsgReceivedInventoryItem() const; //slot36 0x004AAC80
+-virtual bool MsgPerformedSpecialAbility(EHeroAbilityABI) const; //slot37 0x004AACA0
+-virtual bool MsgPerformedAnySpecialAbility() const; //slot38 0x004AACC0
+-virtual bool MsgPerformedAnyAggressiveSpecialAbility() const; //slot39 0x004AACE0
+-virtual bool MsgPerformedAnyNonAggressiveSpecialAbility() const; //slot40 0x004AAD00
+-virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbilityABI,const CCharString&) const; //slot41 0x004AAD20
+-virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString&) const; //slot42 0x004AAD40
+-virtual bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const; //slot43 0x004AAD60
+-virtual bool MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const; //slot44 0x004AAD80
+-virtual bool MsgOpenedChest() const; //slot45 0x004AADA0
+-virtual bool MsgHitEnemyWithMeleeWeapon() const; //slot46 0x004AADC0
+-virtual bool MsgHitFriendWithMeleeWeapon() const; //slot47 0x004AADE0
+-virtual bool MsgHitEnemyWithRangedWeapon() const; //slot48 0x004AAE00
+-virtual bool MsgHitFriendWithRangedWeapon() const; //slot49 0x004AAE20
+-virtual bool MsgHitEnemyWithBareHands() const; //slot50 0x004AAE40
+-virtual bool MsgHitFriendWithBareHands() const; //slot51 0x004AAE60
+-virtual bool MsgAttackedWithMeleeWeaponWithoutHittingAnything() const; //slot52 0x004AAE80
+-virtual bool MsgAttackedWithBareHandsWithoutHittingAnything() const; //slot53 0x004AAEA0
+-virtual bool MsgTalkedToAnyone() const; //slot54 0x004AAEC0
+-virtual bool MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const; //slot55 0x004AAEE0
+-virtual bool MsgPerformedFlourish() const; //slot56 0x004AAF00
+-virtual bool MsgPerformedSuccessfulFlourish() const; //slot57 0x004AAF20
+-virtual bool MsgOnMoralityChanged(long&) const; //slot58 0x004AAF40
+-virtual bool MsgOnCutSceneAnimEvent(CCharString&) const; //slot59 0x004AAF60
+-virtual bool MsgIsKicked() const; //slot60 0x004AAF80
+-virtual bool IsUnconscious() const; //slot61 0x004AAFA0
+-virtual bool IsUsable() const; //slot62 0x004AAFC0
+-virtual bool IsBeingCarriedBy(const CCharString&) const; //slot63 0x004AAFE0
+-virtual bool IsOpenDoor() const; //slot64 0x004AB000
+-virtual bool IsSummonedCreature() const; //slot65 0x004AB020
+-virtual void SetAsUsable(bool); //slot66 0x004AB040
+-virtual void SetFriendsWithEverythingFlag(bool); //slot67 0x004AB060
+-virtual bool GetActivationTriggerStatus() const; //slot68 0x004AB080
+-virtual void SetActivationTriggerStatus(bool); //slot69 0x004AB0A0
+-virtual void SetToKillOnLevelUnload(bool); //slot70 0x004AB0C0
+-virtual void UpdateThingAttachment(); //slot71 0x004AB0E0
+-virtual void IncrementScriptCounter(); //slot72 0x004AB0F0
+-virtual void DecrementScriptCounter(); //slot73 0x004AB100
+-virtual long GetScriptCounter(); //slot74 0x004AB110
+-virtual bool IsAlive() const; //slot75 0x004AB130
+-virtual bool IsDead() const; //slot76 0x004AA890
+-virtual bool IsNull() const; //slot77 0x004AB150
+-virtual bool IsEqualTo(const ScriptMethods&) const; //slot78 0x004AA8A0
+-};
+-FABLE_STATIC_ASSERT(sizeof(ScriptMethods)==sizeof(CScriptThing));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)==offsetof(CScriptThing,PImp_Data));
+-FABLE_STATIC_ASSERT(offsetof(ScriptMethods,PImp)+offsetof(CountedScriptImp,Info)==offsetof(CScriptThing,PImp_Info));
+-
+-
++#include "engine/CScriptBase.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/NEntityEvents_CEventKnockedOut.h"
++#include "engine/GFDebugPDynamicCast.h"
+ 
+-struct IntelligentInfo{CThingNative* Object;long References;};
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct PointerView:CBaseIntelligentPointer{CThingNative* Get()const{return reinterpret_cast<CThingNative*>(GetPItem());}};
+-// Retail CQuestManager+88 PQuestCurrentlyRunning and CScriptBase+2c PActiveThread differ from donor STL container sizes.
+-typedef CSpawnedFuncBase SpawnedFunc;
+-struct ScriptBaseNative{unsigned char Containers[0x2c];SpawnedFunc* PActiveThread;};
+-struct ActiveQuest{unsigned char State[8];ScriptBaseNative* Script;};
+-struct GameScriptThingManager{ScriptMethods GetNullScriptThing();}; //00704730, non-POD hidden result returned in caller slot
+-struct QuestManagerNative{void* State;GameScriptThingManager* ScriptThings;unsigned char OtherState[0x80];ActiveQuest* PQuestCurrentlyRunning;};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+-FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
+-FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
+-// Event kind8; PDB originator KnockedOutBy intelligent pointer+8.
+-// Result CScriptThing is non-POD, size12, hidden caller destination passed to both callees; no explicit out-pointer prototype.
+-// Real event virtual order: destructor, GetType, OnAdd, GetLifeTime, IsReadyToDie.
+-// Native base0124F2C4 slots2=57A4FC(ret4),3=810E60,4=57A4FF(true).
+-namespace NEntityEvents {enum EEventType { HitThing=29,MoralityChanged=35,CutSceneAnimEvent=36 };}
+-struct EventBase { EventBase(); /* PDB01D93440 */ virtual ~EventBase(); virtual NEntityEvents::EEventType GetType()const=0; virtual void OnAdd(const CTCEntityEvents&); virtual long GetLifeTime()const; virtual bool IsReadyToDie()const; long WorldFrame; };
+-// No user-declared KnockOut ctor found in native/PDB; compiler-generated default retained, with genuine EventBase and pointer member ctors.
+-struct KnockOutEvent:EventBase { PointerView KnockedOutBy; };
+-struct EventNode { EventNode* Next;EventNode* Previous;EventBase* Data;void* Info; };
+-struct EventList { EventNode* Head; };
+-struct CGameScriptThingMethods:CGameScriptThing{ScriptMethods MsgWhoKnockedMeOut()const;};
+-ScriptMethods CGameScriptThingMethods::MsgWhoKnockedMeOut()const {
+- const PointerView* p=reinterpret_cast<const PointerView*>(PThing);
+- if(p->Get()&&!(p->Get()->LifeFlags&1)) {
+- long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- CThingNative* thing=p->Get();
+- if(thing->UsingComponents[2]&4) {
+- CTCEntityEvents* events;
+- {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
+- for(EventNode* n=reinterpret_cast<EventList*>(events->Events)->Head->Next;n!=reinterpret_cast<EventList*>(events->Events)->Head;n=n->Next) {
+- EventBase* e=n->Data;
+- if(e->GetType()==8&&e->WorldFrame>last&&e->WorldFrame<=current) {
+- KnockOutEvent* event=static_cast<KnockOutEvent*>(e);if(event->KnockedOutBy.Get())return event->KnockedOutBy.Get()->GetScriptThing();
+- }
+- }
+- }
+- }
+- return reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->ScriptThings->GetNullScriptThing();
+-}
+\ No newline at end of file
++CScriptThing CGameScriptThing::MsgWhoKnockedMeOut() const
++{
++    if (IS_THING_ALIVE(PThing)) {
++        CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
++        long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
++        long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
++        const CTCEntityEvents* events;
++        if (PThing->PeekTC(&events)) {
++            for (std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_iterator it = events->GetEvents().begin();
++                 it != events->GetEvents().end(); ++it) {
++                NEntityEvents::CEventBase* event = (*it).Get();
++                if (event->GetType() == NEntityEvents::CEventKnockedOut::StatGetType()
++                    && event->WorldFrame > last_frame && event->WorldFrame <= current_frame) {
++                    NEntityEvents::CEventKnockedOut* knocked_out = GFDebugPDynamicCast(event, (NEntityEvents::CEventKnockedOut*)0);
++                    if (knocked_out->GetPKnockedOutBy())
++                        return knocked_out->GetPKnockedOutBy()->GetScriptThing();
++                }
++            }
++        }
++    }
++    return CQuestManager::Get().GetGameScriptThingManager().GetNullScriptThing();
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
+index 8b10a0d..3706fcd 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
+@@ -1,4 +1,31 @@
+-int __fastcall CGameScriptThing_GetScriptCounter(const unsigned char* thing)
++// CGameScriptThing::GetScriptCounter() -- the script counter
++// Leaf: ?GetScriptCounter@CGameScriptThing@@UAEJXZ
++// Class table 0x012852CC, slot 74. Retail: Fable.exe 0x008D4690, thiscall: ScriptCounter +0x14.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/ThingAlive.h"
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptThing.h"
++
++long CGameScriptThing::GetScriptCounter()
+ {
+-    return *reinterpret_cast<const int*>(thing + 20);
+-}
+\ No newline at end of file
++    return ScriptCounter;
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_scalardeletingdestructor_008d4720.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_scalardeletingdestructor_008d4720.cpp
+index 3f967c0..3ef230e 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_scalardeletingdestructor_008d4720.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_scalardeletingdestructor_008d4720.cpp
+@@ -4,9 +4,5 @@
+ // Identity: retail RTTI places 0x008D4720 in slot 0 of CGameScriptThing's vftable 0x012852CC (rebuild/manifest/rtti-vtables-full.tsv,
+ //   .?AVCGameScriptThing@@); the body is scalar, so the kind is ??_G (GOTCHAS NF424); the destructor it calls is 0x008D4740
+ //   ??1CGameScriptThing@@UAE@XZ (Ego_r.pdb 0x0090B420 / FableWin.pdb 0x02AFE830).
+-// Option S thin row (owner ruling 2026-11-24; EXTRA_RULES 2026-12-15, K02): the landed unit 0x008D4740 defines CGameScriptThing's private
+-//   ctor to emit the vftable, and with it this destructor as a pick-any COMDAT whose bytes and relocations equal retail's here; it is
+-//   included below with no code of its own, and compiled with that unit's catalog flags (none).
+-// PLAN5 agent A (2026-12-17, E1): was ?CGameScriptThing_scalar_deleting_destructor@@YIPAXPAVCGameScriptThing@@HI@Z, a stand-in fastcall
+-//   model calling the stand-in ?CGameScriptThing_dtor@@YIXPAVCGameScriptThing@@@Z at 0x008D4740; the row-local model is gone with it.
+-#include "../src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp"
++// Unit (account C, 2026-12-26): the file of the constructor 0x008CFF60 holds both constructors and emits this function (no code of its own here).
++#include "../src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp"
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp
+index 4b650d0..8ba4428 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp
+@@ -1,42 +1,12 @@
+ // CGameScriptThing::~CGameScriptThing() -- implicit script-thing handle destructor: destroy DataString, Name and PThing, store the CScriptThing vtable (inline ~CScriptThing: release PImp), then ~CBaseClass
+ // Leaf: ??1CGameScriptThing@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D4740, int3 padding before and after, thiscall, tail `jmp ~CBaseClass` 0x0099A2E0.
+ // Identity (proven, two sources): (1) its sole caller is the scalar deleting destructor 0x008D4720, slot 0 of vtable 0x012852CC
+ //   (RTTI .?AVCGameScriptThing@@ : CScriptThing : CBaseClass), and it stores the CScriptThing vtable 0x01238C8C before the tail;
+ //   (2) Ego_r.pdb 0x0090B420 / FableWin.pdb 0x02AFE830 ??1CGameScriptThing@@UAE@XZ. No 0x012852CC store: compiler-generated.
+ // Callees: ??1CCharString@@QAE@XZ 0x0099EAE0 (DataString +0x24, Name +0x20), ??1CBaseIntelligentPointer@@UAE@XZ 0x00A01C10 (PThing
+ //   +0x0C), operator delete 0x00BFE9BC (PImp), ??1CBaseClass@@UAE@XZ 0x0099A2E0 (tail).
+-// Shape: members in reverse order (Pos / HomePos / AngleXY / World trivial), then CScriptThing's empty inline dtor (engine/
+-//   CScriptThing.h contract) and its by-value CCountedPointer PImp (engine/CCountedPointer.h: DeleteFunc, operator delete 0x00BFE9BC). The private PDB ctor CGameScriptThing(CWorld&) is defined (not graded) to emit the vtable, ??_G
+-//   (RELOCATION_MATCH vs 0x008D4720) and this ??1.
+-// Layout: engine/CGameScriptThing.h FABLE_RETAIL_CGAMESCRIPTTHING (chunk 715 overlay: Ego_r.pdb members, sizeof 0x48; the default
+-//   branch flattens CScriptThing and the intelligent pointer). CCharString / C3DVector / CIntelligentPointer are local (the overlay's
+-//   includer contract).
+-#include "engine/CCountedPointer.h"
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-inline CScriptThing::~CScriptThing() { }
+-
+-class CCharStringData;
+-class CCharString { public:
+-    CCharString();                                          // 0x0099E4B0
+-    ~CCharString();                                         // 0x0099EAE0
+-    CCharStringData* PStringData;
+-};
+-#include "engine/C3DVector.h"
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-
+-#define FABLE_RETAIL_CGAMESCRIPTTHING
+-#include "engine/CGameScriptThing.h"
+-
+-CGameScriptThing::CGameScriptThing(CWorld& world)
+-    : World(&world)
+-{
+-}
+\ No newline at end of file
++// Shape: members in reverse order (Pos / HomePos / AngleXY / World trivial), then CScriptThing's empty inline destructor and its
++//   by-value CCountedPointer PImp (engine/CCountedPointer.h: DeleteFunc, operator delete 0x00BFE9BC).
++// Unit (account C, 2026-12-26): the file of the constructor 0x008CFF60 holds both constructors and emits this function (no code of its own here).
++#include "../src/compiled/00/8c/CGameScriptThing_CGameScriptThing_008cff60.cpp"
+diff --git a/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp b/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp
+index 5833d85..975f463 100644
+--- a/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp
++++ b/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKnockedThingUnconscious_ModifyHeroStats_008f5bf0.cpp
+@@ -1,30 +1,20 @@
+-// CKnockedThingUnconscious::ModifyHeroStats(CTCHeroStats* stats) -- set the hero's morality (0x0057C2E6) to its current value (+0x28) plus the def's change (+4 -> +0x28), then add the def's renown (+0x38, 0x0057D8BE)
++// NHeroStatModifierEvent::CKnockedThingUnconscious::ModifyHeroStats(CTCHeroStats& hero_stats) const -- add the def's morality for a kill to the hero's morality, then add the def's renown
++// Leaf: ?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F5BF0, length 48 bytes.
+-// Callees: CTCHeroStats::SetMorality @ 0x0057C2E6, CTCHeroStats::AddRenown @ 0x0057D8BE. Two byte-identical bodies (0x008F5BF0 / 0x008F5C20) of two killed-thing classes; named by address. Shape: the def's change loaded before the argument, `add ecx,edx`, `ret 4`.
+-// Layout (supersedes any local-model note above): engine/CTCHeroStats.h now has the retail STLport 4.6 offsets, so the data
+-//   members come from the shared header; the class below keeps only the declarations this body needs.
+-#define CTCHeroStats CTCHeroStatsDonor
++// Identity: slot 0 of the class table 0x01272334 (RTTI .?AVCKnockedThingUnconscious@NHeroStatModifierEvent@@); the name stands in Ego_r.pdb and FableWin.pdb.
++//   0x008F5BF0 and 0x008F5C20 have the same bytes and are the functions of two classes.
++// Callees: CTCHeroStats::SetMorality(long) 0x0057C2E6, CTCHeroStats::AddRenown(long) 0x0057D8BE.
++// Layout: CCreatureStatsDef MoralityForKill +0x28 and RenownWorth +0x38, CTCHeroStats Morality +0x28 (shared headers).
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_MORALITY
++#define FABLE_RETAIL_CTCHEROSTATS_ADDRENOWN
++#define FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS
+ #include "engine/CTCHeroStats.h"
+-#undef CTCHeroStats
+-class CTCHeroStats : public CTCHeroStatsDonor {
+- public:
+-    void SetMorality(long morality);               // 0x0057C2E6
+-    void AddRenown(long renown);                   // 0x0057D8BE
+-};
+-struct SKilledThingDef_008f5bf0 {
+-    unsigned char _pad[0x28];
+-    long          MoralityChange;                  // +0x28
+-    unsigned char _pad2c[0xc];
+-    long          RenownChange;                    // +0x38
+-};
+-struct CKnockedThingUnconscious {
+-    unsigned char           _pad[4];
+-    SKilledThingDef_008f5bf0*  m_pDef;                // +0x04
+-    void ModifyHeroStats(CTCHeroStats* stats);
+-};
++#include "engine/CCreatureStatsDef.h"
++#include "engine/NHeroStatModifierEvent_CHitThing.h"
+ 
+-void CKnockedThingUnconscious::ModifyHeroStats(CTCHeroStats* stats)
++void NHeroStatModifierEvent::CKnockedThingUnconscious::ModifyHeroStats(CTCHeroStats& hero_stats) const
+ {
+-    stats->SetMorality(stats->Morality + m_pDef->MoralityChange);
+-    stats->AddRenown(m_pDef->RenownChange);
+-}
+\ No newline at end of file
++    hero_stats.SetMorality(StatsDefOfUnconsciousThing.MoralityForKill + hero_stats.Morality);
++    hero_stats.AddRenown(StatsDefOfUnconsciousThing.RenownWorth);
++}
+diff --git a/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKilledThing_ModifyHeroStats_008f5c20.cpp b/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKilledThing_ModifyHeroStats_008f5c20.cpp
+index 6415dd8..9e050a6 100644
+--- a/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKilledThing_ModifyHeroStats_008f5c20.cpp
++++ b/rebuild/src/compiled/00/8f/NHeroStatModifierEventCKilledThing_ModifyHeroStats_008f5c20.cpp
+@@ -1,30 +1,20 @@
+-// NHeroStatModifierEvent::CKilledThing::ModifyHeroStats(CTCHeroStats* stats) -- set the hero's morality (0x0057C2E6) to its current value (+0x28) plus the def's change (+4 -> +0x28), then add the def's renown (+0x38, 0x0057D8BE)
++// NHeroStatModifierEvent::CKilledThing::ModifyHeroStats(CTCHeroStats& hero_stats) const -- add the def's morality for a kill to the hero's morality, then add the def's renown
++// Leaf: ?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F5C20, length 48 bytes.
+-// Callees: CTCHeroStats::SetMorality @ 0x0057C2E6, CTCHeroStats::AddRenown @ 0x0057D8BE. Two byte-identical bodies (0x008F5BF0 / 0x008F5C20) of two killed-thing classes; named by address. Shape: the def's change loaded before the argument, `add ecx,edx`, `ret 4`.
+-// Layout (supersedes any local-model note above): engine/CTCHeroStats.h now has the retail STLport 4.6 offsets, so the data
+-//   members come from the shared header; the class below keeps only the declarations this body needs.
+-#define CTCHeroStats CTCHeroStatsDonor
++// Identity: slot 0 of the class table 0x0127233C (RTTI .?AVCKilledThing@NHeroStatModifierEvent@@); the name stands in Ego_r.pdb and FableWin.pdb.
++//   0x008F5BF0 and 0x008F5C20 have the same bytes and are the functions of two classes.
++// Callees: CTCHeroStats::SetMorality(long) 0x0057C2E6, CTCHeroStats::AddRenown(long) 0x0057D8BE.
++// Layout: CCreatureStatsDef MoralityForKill +0x28 and RenownWorth +0x38, CTCHeroStats Morality +0x28 (shared headers).
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_MORALITY
++#define FABLE_RETAIL_CTCHEROSTATS_ADDRENOWN
++#define FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS
+ #include "engine/CTCHeroStats.h"
+-#undef CTCHeroStats
+-class CTCHeroStats : public CTCHeroStatsDonor {
+- public:
+-    void SetMorality(long morality);               // 0x0057C2E6
+-    void AddRenown(long renown);                   // 0x0057D8BE
+-};
+-struct SKilledThingDef_008f5c20 {
+-    unsigned char _pad[0x28];
+-    long          MoralityChange;                  // +0x28
+-    unsigned char _pad2c[0xc];
+-    long          RenownChange;                    // +0x38
+-};
+-struct CKilledThing_008f5c20 {
+-    unsigned char           _pad[4];
+-    SKilledThingDef_008f5c20*  m_pDef;                // +0x04
+-    void ModifyHeroStats(CTCHeroStats* stats);
+-};
++#include "engine/CCreatureStatsDef.h"
++#include "engine/NHeroStatModifierEvent_CHitThing.h"
+ 
+-void CKilledThing_008f5c20::ModifyHeroStats(CTCHeroStats* stats)
++void NHeroStatModifierEvent::CKilledThing::ModifyHeroStats(CTCHeroStats& hero_stats) const
+ {
+-    stats->SetMorality(stats->Morality + m_pDef->MoralityChange);
+-    stats->AddRenown(m_pDef->RenownChange);
+-}
+\ No newline at end of file
++    hero_stats.SetMorality(StatsDefOfKilledThing.MoralityForKill + hero_stats.Morality);
++    hero_stats.AddRenown(StatsDefOfKilledThing.RenownWorth);
++}
+diff --git a/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp b/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp
+index 010b02a..7d42463 100644
+--- a/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp
++++ b/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp
+@@ -1,5 +1,6 @@
+ // Leaf: ?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+ #define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
+ #define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
+ #define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
+ #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+diff --git a/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp b/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp
+index 6abf42b..9eeaa1d 100644
+--- a/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp
++++ b/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp
+@@ -1,5 +1,5 @@
+ // CSystemManager::~CSystemManager() -- destroy the system manager's members (strings and the counted manager pointers) and chain to CInitBaseClass
+-// Leaf: ??1CSystemManager
++// Leaf: ??1CSystemManager@@UAE@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+ // Retail 0x009A5800, 416 bytes (tail `jmp` to the base destructor). Callees: ~CCharString @ 0x0099EAE0,
+ // ~CWideString @ 0x0099B510, operator delete @ 0x00BFE9BC, CInitBaseClass::~CInitBaseClass @ 0x0099A410;
+@@ -11,47 +11,17 @@
+ // there than the PDB (named PExtraManager here). Vtable 0x0129AFFC.
+ // Shape: the compiler-generated member destruction in reverse order; the counted pointer's inline destructor
+ // re-reads the block after the decrement (count touched through the block pointer) and clears both words.
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CCharString { public:
+-    void* PStringData;
+-    ~CCharString();                                 // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    ~CWideString();                                 // 0x0099B510
+-};
+-
+-class CInitBaseClass { public:
+-    bool m_initialised;                             // +0x04
+-    virtual ~CInitBaseClass();                      // 0x0099A410
+-};
+-
+-class CDebugManager; class CInputManager; class CDisplayManager; class CGraphicBankManager;
+-class CMeshBankManager; class CFontManager; struct CExtraManager; class CProfileManager;
+-
+-class CSystemManager : public CInitBaseClass { public:
+-    unsigned char _pad08[0x50 - 0x08];
+-    CCountedPointer<CDebugManager>       LibDebugManager;      // +0x50
+-    CCountedPointer<CInputManager>       PInputManager;        // +0x58
+-    CCountedPointer<CDisplayManager>     PDisplayManager;      // +0x60
+-    CDebugManager*                       DebugManager;         // +0x68
+-    CCountedPointer<CGraphicBankManager> PGraphicBankManager;  // +0x6c
+-    CCountedPointer<CMeshBankManager>    PMeshBankManager;     // +0x74
+-    CCountedPointer<CFontManager>        PFontManager;         // +0x7c
+-    CCountedPointer<CExtraManager>       PExtraManager;        // +0x84 (retail only)
+-    unsigned char _pad8c[0xa0 - 0x8c];
+-    CWideString                          WinAppName;           // +0xa0
+-    unsigned char _pada4[0xf8 - 0xa4];
+-    CCountedPointer<CProfileManager>     ProfileManager;       // +0xf8
+-    unsigned char _pad100[0x164 - 0x100];
+-    CWideString                          TempPath;             // +0x164
+-    CCharString                          ApplicationName;      // +0x168
+-    unsigned char _pad16c[0x180 - 0x16c];
+-    virtual ~CSystemManager();
+-};
++#define FABLE_RETAIL_CSYSTEMMANAGER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CSYSTEMMANAGER_LIFETIME_PASS23
++#define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER
++#define FABLE_RETAIL_MOVIE_PARSE_PASS29
++#define FABLE_RETAIL_CSYSTEMMANAGER_APPLICATIONNAME
++#include "fable_string.h"
++#include "engine/CSystemManager.h"
+ 
+ CSystemManager::~CSystemManager()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp b/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp
+index aabb400..be26ee8 100644
+--- a/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp
++++ b/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp
+@@ -1,4 +1,5 @@
+ // CSystemManager::CSystemManager() -- CInitBaseClass base, own vtable, then the member constructors: seven empty counted pointers, the two wide strings, the profile-manager counted pointer and the application-name string
++// Leaf: ??0CSystemManager@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009A7440, length 118 bytes.
+ // Callees: CInitBaseClass::CInitBaseClass @ 0x0099A310, CWideString::CWideString() @ 0x0099AED0 (twice; catalog label says
+@@ -7,66 +8,17 @@
+ // members are out-of-line ctors in declaration order; nothing else is initialised.
+ // Model: PDB CSystemManager (0x178) with the retail layout: one extra counted pointer at +0x84 (retail is 8 bytes larger from
+ // there on: WinAppName +0xA0, ProfileManager +0xF8, TempPath +0x164, ApplicationName +0x168).
+-// Leaf: ??0CSystemManager@@QAE@XZ
+-class CInitBaseClass { public:
+-    CInitBaseClass();                           // 0x0099A310
+-    virtual ~CInitBaseClass();
+-    unsigned char _pad04[4];
+-};
+-class CWideString { public:
+-    void* PString;
+-    CWideString();                              // 0x0099AED0
+-};
+-class CCharString { public:
+-    void* PString;
+-    CCharString();                              // 0x0099E4B0
+-};
+-#include "engine/CCountedPointer.h"
+-class CDebugManager; class CInputManager; class CDisplayManager; class CGraphicBankManager;
+-class CMeshBankManager; class CFontManager; class CProfileManager; struct CRetailManager;
+-struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+-struct RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+-
+-class CSystemManager : public CInitBaseClass { public:        // vtable 0x0129AFFC
+-    bool WindowsQuit;                           // +0x08
+-    bool ApplicationActive;                     // +0x09
+-    bool ApplicationHasInputFocus;              // +0x0a

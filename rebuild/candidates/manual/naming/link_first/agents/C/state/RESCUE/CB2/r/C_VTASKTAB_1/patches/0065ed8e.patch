@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
+index 43b107e..38ffc2c 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?CVillageTaskTorch_IsAnyCreatureAssignedToTask@@YI_NPAVCVillageTaskTorch@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#include "engine/CVillageTaskTorch.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskTorch::IsAnyCreatureAssignedToTask() const -- a creature is assigned to the task
++// Leaf: ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065ED8E, 15 bytes, slot 9 of the class table 0x0125A8AC.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; neg eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-bool __fastcall CVillageTaskTorch_IsAnyCreatureAssignedToTask(CVillageTaskTorch* task){ return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task)+0x10))->GetPItem())) != 0; }
+-// Stand-in (owner rule 2026-11-05): CVillageTaskTorch_IsAnyCreatureAssignedToTask for CVillageTaskTorch::IsAnyCreatureAssignedToTask; RTTI vtable slot ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ + PDB name set (egor/fablewin).
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#include "engine/CVillageTaskTorch.h"
++
++bool CVillageTaskTorch::IsAnyCreatureAssignedToTask() const
++{
++    return CreatureAssignedToTask.GetPItem() != 0;
++}

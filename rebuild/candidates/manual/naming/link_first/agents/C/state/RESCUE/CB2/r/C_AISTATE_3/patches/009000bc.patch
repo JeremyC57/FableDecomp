@@ -1,12 +1,11 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc.cpp
-index b024492..cec3f7c 100644
+index b024492..97c89ac 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc.cpp
-@@ -1,20 +1,7 @@
+@@ -1,20 +1,6 @@
  // CAIStateGroup_WanderAroundShops::CAIStateGroup_WanderAroundShops() -- construct the state group and its two tracked things.
 -// Flags: /Os
  // Leaf: ??0CAIStateGroup_WanderAroundShops@@QAE@XZ
-+// Flags: /Os
  // Identity: proven; own RTTI 0128BE4C and exact PDB default ctor; original CAIStateGroup_WorkBase<CAIStateGroupBase> chain; tracked members Shop/PrettyThing at20/28 and own template vtables.
 -// Layout: generated state-group headers flatten CBaseClass polymorphism and tracked members, so local original inheritance and typed members retain real virtual construction. Base20 unchanged; Jack base76 after vector contraction, unaccessed base tail modeled as an external-constructor prefix. Stage1 primitives intentionally uninitialized. No CThing/creature object fields or sizes used.
 -// NF469 (r467a, ruling r469a): retail's ~CAIStateGroupBase is the implicit one, kept once at 0x008FD288 (Ego_r / FableWin flag it

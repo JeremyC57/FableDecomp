@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp b/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp
+index b9f24d6..4ed524d 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskHorn::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskHorn::~CVillageTaskHorn (0x0065EE0C), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskHorn::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskHorn@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EDF0, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskHorn_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskHorn@@UAE@XZ 0x0065EE0C, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskHorn@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskHorn {
+-public:
+-    CVillageTaskHorn() { }
+-    virtual ~CVillageTaskHorn();                                  // 0x0065EE0C
+-};
+-
+-CVillageTaskHorn* Create_CVillageTaskHorn()
+-{
+-    return new CVillageTaskHorn;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EDF0, slot 0 of the class table 0x0125A8D8.
++// Thin row: the file of CTCVillage::UpdateHornTasks 0x0065BE6C, which creates the tasks, writes the class table and with it this function.
++#include "../src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp"

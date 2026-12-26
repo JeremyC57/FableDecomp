@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp
+index 288fd03..99be2a2 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp
+@@ -1,24 +1,14 @@
+-// CVillageTaskTorch::IsTaskAvailable()
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EDAC, oracle length 14 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem ; neg eax ; sbb eax,eax ; inc eax ; ret
+-// engine/CVillageTaskTorch.h (PDB): +0x10 CIntelligentPointer<CThing const> CreatureAssignedToTask.
+-// The task is available while no creature is assigned (the intelligent pointer resolves to null).
+-// The int-width `neg ; sbb ; inc` is the plain `return p == 0;` form (bool via a full register).
+-#include "engine/CVillageTaskTorch.h"
+-
+-class CBaseObject;
++// CVillageTaskTorch::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EDAC, 14 bytes, slot 4 of the class table 0x0125A8AC.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CVillageTaskTorch_Methods : CVillageTaskTorch {
+-    bool IsTaskAvailable();
+-};
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#include "engine/CVillageTaskTorch.h"
+ 
+-bool CVillageTaskTorch_Methods::IsTaskAvailable()
++bool CVillageTaskTorch::IsTaskAvailable() const
+ {
+-    return reinterpret_cast<CBaseIntelligentPointer*>(&this->CreatureAssignedToTask[0])->GetPItem() == 0;
+-}
+\ No newline at end of file
++    return CreatureAssignedToTask.GetPItem() == 0;
++}

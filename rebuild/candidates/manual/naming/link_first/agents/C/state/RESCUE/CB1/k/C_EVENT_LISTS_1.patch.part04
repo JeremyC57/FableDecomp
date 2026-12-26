@@ -1,0 +1,2344 @@
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++static int Check()
++{
++    typedef PKCTRUnkeyedList<CSoundAtmos> TBase; static CSoundAtmosList& list = *new CSoundAtmosList(0);
++    static unsigned long raw[2] = { 5, 5 }; const void* low = &raw[0]; const void* high = &raw[1];
++    if (list.TBase::IsLess(low, high) != 1 || list.TBase::IsLess(high, low) != 0 || list.TBase::IsLess(low, low) != 0) return 1;
++    if (list.TBase::IsLess(reinterpret_cast<void*>(1), reinterpret_cast<void*>(0x80000000UL)) != 1) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c15730 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c15730\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0_test.cpp b/rebuild/tests/00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0_test.cpp
+index 1f2df98ff6..b52a4ac722 100644
+--- a/rebuild/tests/00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0_test.cpp
++++ b/rebuild/tests/00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0_test.cpp
+@@ -1,12 +1,70 @@
++// Behaviour test for 0x00C157F0: asking an unkeyed list for a key gives 0 after the message with file and line 44 and one debugger break; the message goes to the hook when there is one. It runs the row's own code.
+ #include <cstdio>
+-static int g_n = 0, g_b = 0, g_r = 0; static char g_buf[4];
+-struct D { char* p; D(char* b) : p(b) {} D& __fastcall operator<<(const char*) { ++g_n; return *this; } D& __fastcall operator<<(long) { ++g_n; return *this; } ~D() { ++g_r; } };
+-struct B { B() { ++g_b; } }; static char* g_p = g_buf; static void __fastcall Rep(const char*) { g_r += 10; } static void (__fastcall* g_f)(const char*) = Rep;
+-static long __stdcall H(void*, void*) { { D s(g_p); s << "a" << "b" << 7 << "c"; if (g_f) g_f(s.p); } B(); return 0; }
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++static char g_text[512]; static char g_nil[1]; char* _afxPchNil = g_nil; static int g_nBreaks = 0, g_nDead = 0, g_nHook = 0; static char* g_hook = 0;
++CString& __fastcall CString::operator<<(const char* text) { std::strcat(g_text, text); return *this; }
++CString& __fastcall CString::operator<<(long value) { char number[16]; std::sprintf(number, "%ld", value); std::strcat(g_text, number); return *this; }
++CString::~CString() { ++g_nDead; if (g_nBreaks) g_nBreaks += 100; }      // the text is gone before the debugger stops
++CDebugBreak::CDebugBreak() { ++g_nBreaks; }
++static void __fastcall Hook(const char* text) { ++g_nHook; g_hook = const_cast<char*>(text); if (g_nDead) g_nHook += 100; }
++PFNASSERTHOOK g_pfnAssertHook = 0;
++static int Check()
++{
++    typedef PKCTRUnkeyedList<CSoundAtmos> TBase; static CSoundAtmosList& list = *new CSoundAtmosList(0);
++    if (list.TBase::IsKeyLess(&list, &list) != 0 || g_nBreaks != 1 || g_nDead != 1 || g_nHook != 0) return 1;
++    if (std::strcmp(g_text, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCTRList.h(44) : Error: Cannot resolve access to a key object in a list!\n")) return 2;
++    g_text[0] = 0; g_nBreaks = 0; g_nDead = 0; g_pfnAssertHook = Hook;
++    if (list.TBase::IsKeyLess(0, 0) != 0 || g_nBreaks != 1 || g_nDead != 1 || g_nHook != 1 || g_hook != g_nil) return 3;
++    return 0;
++}
+ int main()
+ {
+-    if (H(0, 0) != 0 || g_n != 4 || g_b != 1 || g_r != 11) { std::printf("00c157f0_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c157f0 FAIL step %d\n", step); return 1; }
+     std::printf("00c157f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/global_NScriptCreatePredicateChain00c15740_00c15740_test.cpp b/rebuild/tests/00/c1/global_NScriptCreatePredicateChain00c15740_00c15740_test.cpp
+index eaa46d33dd..10dcce1470 100644
+--- a/rebuild/tests/00/c1/global_NScriptCreatePredicateChain00c15740_00c15740_test.cpp
++++ b/rebuild/tests/00/c1/global_NScriptCreatePredicateChain00c15740_00c15740_test.cpp
+@@ -1,12 +1,70 @@
++// Behaviour test for 0x00C15740: asking an unkeyed list for a key gives 0 after the message with file and line 39 and one debugger break; the message goes to the hook when there is one. It runs the row's own code.
+ #include <cstdio>
+-static int g_n = 0, g_b = 0, g_r = 0; static char g_buf[4];
+-struct D { char* p; D(char* b) : p(b) {} D& __fastcall operator<<(const char*) { ++g_n; return *this; } D& __fastcall operator<<(long) { ++g_n; return *this; } ~D() { ++g_r; } };
+-struct B { B() { ++g_b; } }; static char* g_p = g_buf; static void __fastcall Rep(const char*) { g_r += 10; } static void (__fastcall* g_f)(const char*) = Rep;
+-static long __stdcall H(void*, void*) { { D s(g_p); s << "a" << "b" << 7 << "c"; if (g_f) g_f(s.p); } B(); return 0; }
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/global_NScriptCreatePredicateChain00c15740_00c15740.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++static char g_text[512]; static char g_nil[1]; char* _afxPchNil = g_nil; static int g_nBreaks = 0, g_nDead = 0, g_nHook = 0; static char* g_hook = 0;
++CString& __fastcall CString::operator<<(const char* text) { std::strcat(g_text, text); return *this; }
++CString& __fastcall CString::operator<<(long value) { char number[16]; std::sprintf(number, "%ld", value); std::strcat(g_text, number); return *this; }
++CString::~CString() { ++g_nDead; if (g_nBreaks) g_nBreaks += 100; }      // the text is gone before the debugger stops
++CDebugBreak::CDebugBreak() { ++g_nBreaks; }
++static void __fastcall Hook(const char* text) { ++g_nHook; g_hook = const_cast<char*>(text); if (g_nDead) g_nHook += 100; }
++PFNASSERTHOOK g_pfnAssertHook = 0;
++static int Check()
++{
++    typedef PKCTRUnkeyedList<CSoundAtmos> TBase; static CSoundAtmosList& list = *new CSoundAtmosList(0);
++    if (list.TBase::IsKeyEqual(&list, &list) != 0 || g_nBreaks != 1 || g_nDead != 1 || g_nHook != 0) return 1;
++    if (std::strcmp(g_text, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCTRList.h(39) : Error: Cannot resolve access to a key object in a list!\n")) return 2;
++    g_text[0] = 0; g_nBreaks = 0; g_nDead = 0; g_pfnAssertHook = Hook;
++    if (list.TBase::IsKeyEqual(0, 0) != 0 || g_nBreaks != 1 || g_nDead != 1 || g_nHook != 1 || g_hook != g_nil) return 3;
++    return 0;
++}
+ int main()
+ {
+-    if (H(0, 0) != 0 || g_n != 4 || g_b != 1 || g_r != 11) { std::printf("00c15740_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c15740 FAIL step %d\n", step); return 1; }
+     std::printf("00c15740_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_Call00c153a0_00c153a0_test.cpp b/rebuild/tests/00/c1/unattributed_Call00c153a0_00c153a0_test.cpp
+index 94ef9d0344..f7a4c9c0d3 100644
+--- a/rebuild/tests/00/c1/unattributed_Call00c153a0_00c153a0_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_Call00c153a0_00c153a0_test.cpp
+@@ -1,10 +1,44 @@
++// Behaviour test for 0x00C153A0: PKCTRList<CSoundAtmosChannel>: ForEach sends an adapter through the container, and the caller's visitor gets the item itself. It runs the row's own code.
+ #include <cstdio>
+-static void* g_v = 0; struct P { virtual void v00() {} void* v; P(void* x) : v(x) {} ~P() {} };
+-struct T { virtual void v00() {} virtual void R(P* p) { g_v = p->v; } }; struct X { unsigned char pad[4]; T* t; void Call(void* v) { P p(v); t->R(&p); } };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/unattributed_Call00c153a0_00c153a0.cpp"
++static int g_nVisits = 0; static void* g_seen = 0; static void* g_freed = 0; static int g_nFreed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++class CSoundAtmosChannel { public: long w[3]; };
++template <class T> void PKCTRItemAdapter<T>::Visit(void* item) { m_value->Visit(*static_cast<T**>(item)); }
++typedef PKCTRItemAdapter<CSoundAtmosChannel> TAdapter;
++struct SVisitor : public PKCTRItemVisitor<CSoundAtmosChannel> { virtual void Visit(CSoundAtmosChannel* item) { ++g_nVisits; g_seen = item; } };
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct SBoxOne : public PKCContainer_00c17b70 { void* entry; int calls; SBoxOne() : entry(0), calls(0) { }  virtual void ForEach(void* v) { ++calls; static_cast<CVtable_012b1c90*>(v)->Visit(&entry); } };
++typedef PKCTRList<CSoundAtmosChannel> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CSoundAtmosChannel item; static SBoxOne box; box.entry = &item; static SList front(&box); TList* list = &front; static SVisitor visitor;
++    list->TList::ForEach(static_cast<PKCTRItemVisitor<CSoundAtmosChannel>*>(&visitor));
++    if (box.calls != 1 || g_nVisits != 1 || g_seen != &item || g_nFreed) return 1;
++    return 0;
++}
+ int main()
+ {
+-    int q; T t; X x; x.t = &t; x.Call(&q); if (g_v != &q) { std::printf("00c153a0_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c153a0 FAIL step %d\n", step); return 1; }
+     std::printf("00c153a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_Call00c15450_00c15450_test.cpp b/rebuild/tests/00/c1/unattributed_Call00c15450_00c15450_test.cpp
+index 0243326f9e..ba9b123ae4 100644
+--- a/rebuild/tests/00/c1/unattributed_Call00c15450_00c15450_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_Call00c15450_00c15450_test.cpp
+@@ -1,10 +1,44 @@
++// Behaviour test for 0x00C15450: PKCTRList<CSoundAtmos>: ForEach sends an adapter through the container, and the caller's visitor gets the item itself. It runs the row's own code.
+ #include <cstdio>
+-static void* g_v = 0; struct P { virtual void v00() {} void* v; P(void* x) : v(x) {} ~P() {} };
+-struct T { virtual void v00() {} virtual void R(P* p) { g_v = p->v; } }; struct X { unsigned char pad[4]; T* t; void Call(void* v) { P p(v); t->R(&p); } };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/unattributed_Call00c15450_00c15450.cpp"
++static int g_nVisits = 0; static void* g_seen = 0; static void* g_freed = 0; static int g_nFreed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++class CSoundAtmos { public: long w[3]; };
++template <class T> void PKCTRItemAdapter<T>::Visit(void* item) { m_value->Visit(*static_cast<T**>(item)); }
++typedef PKCTRItemAdapter<CSoundAtmos> TAdapter;
++struct SVisitor : public PKCTRItemVisitor<CSoundAtmos> { virtual void Visit(CSoundAtmos* item) { ++g_nVisits; g_seen = item; } };
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct SBoxOne : public PKCContainer_00c17b70 { void* entry; int calls; SBoxOne() : entry(0), calls(0) { }  virtual void ForEach(void* v) { ++calls; static_cast<CVtable_012b1c90*>(v)->Visit(&entry); } };
++typedef PKCTRList<CSoundAtmos> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CSoundAtmos item; static SBoxOne box; box.entry = &item; static SList front(&box); TList* list = &front; static SVisitor visitor;
++    list->TList::ForEach(static_cast<PKCTRItemVisitor<CSoundAtmos>*>(&visitor));
++    if (box.calls != 1 || g_nVisits != 1 || g_seen != &item || g_nFreed) return 1;
++    return 0;
++}
+ int main()
+ {
+-    int q; T t; X x; x.t = &t; x.Call(&q); if (g_v != &q) { std::printf("00c15450_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c15450 FAIL step %d\n", step); return 1; }
+     std::printf("00c15450_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540_test.cpp b/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540_test.cpp
+index b0ca09182d..5c61b79bde 100644
+--- a/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540_test.cpp
+@@ -1,12 +1,94 @@
++// Behaviour test for 0x00C15540: TransferAllFrom reserves room for both counts, moves every channel over in order and leaves the source empty. It runs the row's own code.
+ #include <cstdio>
+-static int g_r = 0, g_a = 0, g_n = 2; struct It;
+-struct Src { virtual void a() {} virtual long GetCount() { return 3; } virtual It* First() { return g_n-- > 0 ? (It*)1 : 0; } virtual void Remove(It*) { ++g_r; } };
+-struct Tgt { virtual long GetCount() { return 4; } virtual void Reserve(long n) { if (n == 7) g_a += 100; } };
+-struct X { virtual void Add(It*) { ++g_a; } Tgt* t; void T(Src* s) { t->Reserve(s->GetCount() + t->GetCount()); for (It* i = s->First(); i; i = s->First()) { s->Remove(i); Add(i); } } };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CSoundAtmos* atmos = new CSoundAtmos(system); CSoundAtmosChannel* one = new CSoundAtmosChannel(atmos, 0, 1.0f); CSoundAtmosChannel* two = new CSoundAtmosChannel(atmos, 0, 1.0f); CSoundAtmosChannel* three = new CSoundAtmosChannel(atmos, 0, 1.0f); 
++    typedef PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank> TBase; CSoundAtmosBankChannelList* to = new CSoundAtmosBankChannelList(0); CSoundAtmosBankChannelList* from = new CSoundAtmosBankChannelList(0); to->Add(one); from->Add(two); from->Add(three); g_nRoom = -1;
++    to->TBase::TransferAllFrom(from); if (g_nRoom != 3 || from->GetCount() != 0 || to->GetCount() != 3 || to->GetItemByIndex(0) != one || to->GetItemByIndex(1) != two || to->GetItemByIndex(2) != three) return 1;
++    return 0;
++}
+ int main()
+ {
+-    Src s; Tgt t; X x; x.t = &t; x.T(&s); if (g_r != 2 || g_a != 102) { std::printf("00c15540_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c15540 FAIL step %d\n", step); return 1; }
+     std::printf("00c15540_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0_test.cpp b/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0_test.cpp
+index 870ee4f74e..ae0701e7bc 100644
+--- a/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0_test.cpp
+@@ -1,12 +1,61 @@
++// Behaviour test for 0x00C156A0: TransferAllFrom reserves room for both counts, moves every item over in order and leaves the source empty. It runs the row's own code.
+ #include <cstdio>
+-static int g_r = 0, g_a = 0, g_n = 2; struct It;
+-struct Src { virtual void a() {} virtual long GetCount() { return 3; } virtual It* First() { return g_n-- > 0 ? (It*)1 : 0; } virtual void Remove(It*) { ++g_r; } };
+-struct Tgt { virtual long GetCount() { return 4; } virtual void Reserve(long n) { if (n == 7) g_a += 100; } };
+-struct X { virtual void Add(It*) { ++g_a; } Tgt* t; void T(Src* s) { t->Reserve(s->GetCount() + t->GetCount()); for (It* i = s->First(); i; i = s->First()) { s->Remove(i); Add(i); } } };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++static int Check()
++{
++    typedef PKCTRUnkeyedList<CSoundAtmos> TBase; static long items[3]; CSoundAtmosList* to = new CSoundAtmosList(0); CSoundAtmosList* from = new CSoundAtmosList(0); CSoundAtmos* one = reinterpret_cast<CSoundAtmos*>(&items[0]); CSoundAtmos* two = reinterpret_cast<CSoundAtmos*>(&items[1]); CSoundAtmos* three = reinterpret_cast<CSoundAtmos*>(&items[2]);
++    to->Add(one); from->Add(two); from->Add(three); g_nRoom = -1;
++    to->TBase::TransferAllFrom(from); if (g_nRoom != 3 || from->GetCount() != 0 || to->GetCount() != 3 || to->GetItemByIndex(0) != one || to->GetItemByIndex(1) != two || to->GetItemByIndex(2) != three) return 1;
++    return 0;
++}
+ int main()
+ {
+-    Src s; Tgt t; X x; x.t = &t; x.T(&s); if (g_r != 2 || g_a != 102) { std::printf("00c156a0_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c156a0 FAIL step %d\n", step); return 1; }
+     std::printf("00c156a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c2c700_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c2c700_test.cpp
+index 3f7706076c..c45a62ad69 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c2c700_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c2c700_test.cpp
+@@ -1,2 +1,94 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c2c700\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C2C700: the destructor leaves another class table behind and touches nothing else. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CBase_CBase_00c2c700.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++struct SFull : public LHA::CAtmos { virtual void DeleteMe() { }  virtual LHA::CChannel* NewChannel(LHA::CBank&, unsigned int, float) { return 0; }  virtual int Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }  virtual unsigned int GetChannelCount() { return 0; }  virtual LHA::CChannel* GetChannel(unsigned int) { return 0; }  virtual LHA::CMixerConfiguration* GetMixerConfiguration() { return 0; }  virtual int AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; } };
++static int Check()
++{
++    static unsigned long raw[5]; for (int i = 0; i < 5; ++i) raw[i] = 0x1111UL * i; SFull* object = new (raw) SFull; unsigned long own = raw[0], one = raw[1], two = raw[2]; g_log[0] = 0; g_nFreed = 0; 
++    object->LHA::CAtmos::~CAtmos(); if (raw[0] == own || raw[0] == 0 || raw[1] != one || raw[2] != two || raw[3] != 0x3333UL || raw[4] != 0x4444UL || g_nFreed) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c2c700 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c2c700\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c2cd90_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c2cd90_test.cpp
+index 0a52b4bce7..1e9e74a64c 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c2cd90_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c2cd90_test.cpp
+@@ -1,2 +1,94 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c2cd90\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C2CD90: the destructor leaves another class table behind and touches nothing else. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CBase_CBase_00c2cd90.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++struct SFull : public PKCTRUnkeyedList<CSoundAtmosChannel> { SFull() : PKCTRUnkeyedList<CSoundAtmosChannel>(0) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static unsigned long raw[5]; for (int i = 0; i < 5; ++i) raw[i] = 0x1111UL * i; SFull* object = new (raw) SFull; unsigned long own = raw[0], one = raw[1], two = raw[2]; g_log[0] = 0; g_nFreed = 0; 
++    object->PKCTRUnkeyedList<CSoundAtmosChannel>::~PKCTRUnkeyedList(); if (raw[0] == own || raw[0] == 0 || raw[1] != one || raw[2] != two || raw[3] != 0x3333UL || raw[4] != 0x4444UL || g_nFreed) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c2cd90 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c2cd90\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cbd0_test.cpp b/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cbd0_test.cpp
+index e52fb8315a..7c946e06dd 100644
+--- a/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cbd0_test.cpp
++++ b/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cbd0_test.cpp
+@@ -1,204 +1,126 @@
+-// 00c2cbd0 test (B12B run 16, adapted from Codex pass 23 012139db_test.cpp): constructor behaviour and generated unwind.
+-#define FABLE_RETAIL_PASS23_HOST_TEST_ABI
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <string.h>
+-#include <stddef.h>
+-#if !defined(_MSC_VER) || defined(_CPPUNWIND)
+-#define TEST_UNWIND
+-#endif
+-inline void* operator new(size_t,void* p) throw(){return p;}
+-inline void operator delete(void*,void*) throw(){}
+-// 00c2cbd0 CEventScript::CEventScript (the row's source, verbatim body)
+-// Leaf: ??0CEventScript@@QAE@PAUCScriptOwner@@@Z
+-// Flags: /EHsc
+-// Descriptive libpk identities; the catalog's quest-script label is propagated.
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_OWNER_MEMBER
+-#include "libpk/CEventScript.h"
+-CEventScript::CEventScript(CScriptOwner* owner)
+-    : m_pOwner(owner)
++// Behaviour test for 0x00C2CBD0: a new atmosphere knows its system, has a list without channels and mixer settings, and is in the system's list; the steps, their order and the system read last; with exceptions also the unwinding. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++// The constructor's three steps: 1 the tree of the channel list, 2 the mixer settings, 3 the system's list. A step can give the atmosphere another system, and in a build with exceptions it can throw.
++static CSoundAtmos* g_active = 0; static PKCDeferredBank* g_newSystem[3]; static int g_throwAt = 0; static char g_steps[8];
++static void Step(int number)
+ {
+-    m_pOwner->m_registry.Add(this);
+-}
+-
+-
+-static CScriptOwner* owners;
+-static CEventScript* active;
+-static int redirect_tree,redirect_flags,throw_stage,stage,trace[12],used;
+-static int root_dt,tree_dt,base_dt,removes,adds;
+-static void* script_live_vptr;
+-static void* flags_live_vptr;
+-static void* container_live_vptr;
+-static void* script_dead_vptr;
+-static void* flags_dead_vptr;
+-static void* container_dead_vptr;
+-static void check(bool ok){if(!ok){fputs("constructor fixture check failed\n",stderr);exit(1);}}
+-static void* vptr(const void* p){void* q;memcpy(&q,p,sizeof(q));return q;}
+-static void record(int n){check(used<12);trace[used++]=n;}
+-static void may_throw(int n){
+-#ifdef TEST_UNWIND
+- if(throw_stage==n)throw n;
+-#else
+- check(throw_stage==0);
++    if (!g_active) return;
++    std::strcat(g_steps, number == 1 ? "1" : number == 2 ? "2" : "3"); if (number < 3 && g_newSystem[number]) g_active->m_pSystem = g_newSystem[number];
++#ifdef _CPPUNWIND
++    if (g_throwAt == number) throw number;
+ #endif
+ }
+-CScriptRegistry::CScriptRegistry():PKCTRList<CEventScript>(0){}
+-static void registry_add(void* registry,void* item){
+- check(stage==2&&item==active);
+- CScriptOwner* expected=&owners[redirect_flags?2:(redirect_tree?1:0)];
+- check(registry==&expected->m_registry&&active->m_pOwner==expected);
+- check(active->m_flags.m_maskB==0&&active->m_flags.m_valueB==0);
+- check(active->m_flags.m_maskA==0&&active->m_flags.m_valueA==0);
+- check(active->m_events.m_tree.Count==0);
+- check(active->m_events.m_tree.Root==&active->m_events.m_tree.Sentinel);
+- check(vptr(active)==script_live_vptr&&vptr(&active->m_flags)==flags_live_vptr);
+- record(3);++adds;stage=3;may_throw(3);
+-}
+-static void registry_remove(void* registry,void* item){
+- check(registry==&active->m_pOwner->m_registry&&item==active);
+- record(4);++removes;
+-}
+-template<class T> void PKCTRList<T>::Add(T* p){registry_add(this,p);}
+-template<class T> void PKCTRList<T>::Remove(T* p){registry_remove(this,p);}
+-template<class T> void PKCTRList<T>::MorphToArray(){check(false);}
+-template<class T> void PKCTRList<T>::MorphToTree(){check(false);}
+-template<class T> T* PKCTRList<T>::Find(const T*){check(false);return 0;}
+-template<class T> void PKCTRList<T>::ForEach(void*){check(false);}
+-template<class T> T* PKCTRList<T>::GetFirst(){check(false);return 0;}
+-template<class T> T* PKCTRList<T>::GetLast(){check(false);return 0;}
+-template<class T> T* PKCTRList<T>::GetItemByIndex(long){check(false);return 0;}
+-template<class T> void PKCTRList<T>::Reserve(long){check(false);}
+-template<class T> long PKCTRList<T>::GetCount(){check(false);return 0;}
+-#define COMPARATORS(K) \
+- int K::IsEqual(const void*,const void*)const{check(false);return 0;} \
+- int K::IsLess(const void*,const void*)const{check(false);return 0;} \
+- int K::IsKeyEqual(const void*,const void*)const{check(false);return 0;} \
+- int K::IsKeyLess(const void*,const void*)const{check(false);return 0;}
+-COMPARATORS(CScriptRegistry)
+-COMPARATORS(CEventContainer)
+-void CEventContainer::TransferAllFrom(PKCTRList<CEvent>*){check(false);}
+-#define CONTAINER_METHODS(K) \
+- int K::IsArray(){check(false);return 0;} \
+- int K::IsTree(){check(false);return 0;} \
+- void K::MorphToArray(void*){check(false);} \
+- void K::MorphToTree(void*){check(false);} \
+- void K::Reserve(long){check(false);} \
+- void K::Add(void*,void*){check(false);} \
+- void K::Remove(void*,void*){check(false);} \
+- void* K::Find(void*,const void*){check(false);return 0;} \
+- void* K::FindByKey(void*,const void*){check(false);return 0;} \
+- void* K::GetItemByIndex(long){check(false);return 0;} \
+- long K::GetCount(){check(false);return 0;} \
+- void* K::GetFirst(){check(false);return 0;} \
+- void* K::GetLast(){check(false);return 0;} \
+- void K::ForEach(void*){check(false);}
+-CONTAINER_METHODS(PKCContainer_00c17b70)
+-CONTAINER_METHODS(PKCTRRedblackTree)
+-PKCContainer_00c17b70::~PKCContainer_00c17b70(){
+- check(this==&active->m_events.m_tree);record(6);++base_dt;
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; Step(1); }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
+ }
+-PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* shared)
+- :PAllocator(shared),POwnedAllocator(0),Root(&Sentinel),Count(0)
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); Step(3); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; Step(2); }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+ {
+- check(shared==0&&stage==0&&this==&active->m_events.m_tree);
+- check(active->m_pOwner==&owners[0]);
+- Sentinel.Left=Sentinel.Right=&Sentinel;Sentinel.Parent=0;
+- Sentinel.Colour=0;Sentinel.Key=0;
+- script_live_vptr=vptr(active);container_live_vptr=vptr(&active->m_events);
+- if(redirect_tree)active->m_pOwner=&owners[1];
+- record(1);stage=1;may_throw(1);
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
+ }
+-PKCTRRedblackTree::~PKCTRRedblackTree(){
+- check(this==&active->m_events.m_tree&&stage>=1);
+- check(Sentinel.Left==&Sentinel&&Sentinel.Right==&Sentinel&&Root==&Sentinel);
+- record(5);++tree_dt;
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
+ }
+-CFlagOverride::CFlagOverride():m_maskB(0),m_valueB(0),m_maskA(0),m_valueA(0){
+- check(this==&active->m_flags&&stage==1);
+- check(active->m_events.m_tree.Count==0&&tree_dt==0&&base_dt==0);
+- flags_live_vptr=vptr(this);
+- if(redirect_flags)active->m_pOwner=&owners[2];
+- record(2);stage=2;may_throw(2);
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); g_allocator = system; g_log[0] = 0; g_nFreed = 0; int trees = g_nTrees; CSoundAtmos* atmos = new CSoundAtmos(system);
++    if (atmos->m_pSystem != system || !Said("flags ") || g_nTrees != trees + 1 || g_allocator != 0 || atmos->m_channels.GetCount() != 0 || atmos->m_mixer.m_gainMask != 0x5a5a) return 1;
++    if (system->m_atmospheres.GetCount() != 1 || system->m_atmospheres.GetFirst() != atmos || system->m_channels.GetCount() != 0) return 2;
++    CSoundAtmos* second = new CSoundAtmos(system); if (system->m_atmospheres.GetCount() != 2 || system->m_atmospheres.GetItemByIndex(1) != second) return 3;
++    for (int which = 0; which < 4; ++which)      // the constructor reads its system anew for the last step, and writes nothing outside the object
++    {
++        static double room[(sizeof(CSoundAtmos) + 47) / 8]; unsigned char* raw = reinterpret_cast<unsigned char*>(room); std::memset(raw, 0x31 + 17 * which, sizeof(room));
++        PKCDeferredBank* systems[3] = { NewSystem(), NewSystem(), NewSystem() }; g_newSystem[1] = which & 1 ? systems[1] : 0; g_newSystem[2] = which & 2 ? systems[2] : 0; int last = which & 2 ? 2 : which & 1;
++        g_active = reinterpret_cast<CSoundAtmos*>(raw + 16); g_steps[0] = 0; ::new (raw + 16) CSoundAtmos(systems[0]);
++        if (std::strcmp(g_steps, "123") || g_active->m_pSystem != systems[last]) return 4;
++        for (int i = 0; i < 3; ++i) if (systems[i]->m_atmospheres.GetCount() != (i == last) || (i == last && systems[i]->m_atmospheres.GetFirst() != g_active)) return 5;
++        for (int j = 0; j < 16; ++j) if (raw[j] != 0x31 + 17 * which || raw[16 + sizeof(CSoundAtmos) + j] != 0x31 + 17 * which) return 6;
++        g_active = 0;
++    }
++    g_newSystem[1] = g_newSystem[2] = 0;
++#ifdef _CPPUNWIND
++    for (g_throwAt = 1; g_throwAt < 4; ++g_throwAt)      // a step that throws: what is built already goes, the atmosphere itself is not destroyed
++    {
++        static double room[sizeof(CSoundAtmos) / 8 + 1]; PKCDeferredBank* own = NewSystem(); int caught = 0; trees = g_nTrees; g_log[0] = 0; g_steps[0] = 0; g_active = reinterpret_cast<CSoundAtmos*>(room);
++        try { ::new (room) CSoundAtmos(own); } catch (int number) { caught = number; }
++        if (caught != g_throwAt || std::strcmp(g_steps, g_throwAt == 1 ? "1" : g_throwAt == 2 ? "12" : "123") || std::strstr(g_log, "~atmos")) return 7;
++        if (g_nTrees != trees + (g_throwAt == 1)) return 8;      // a tree whose own constructor throws has no destructor run
++        g_active = 0;
++    }
++#endif
++    return 0;
+ }
+-void CFlagOverride::LoadPrimaryFlags(void*,bool){check(false);}
+-void CFlagOverride::LoadSecondaryFlags(void*,bool){check(false);}
+-void CEventScript::Register(){check(false);}
+-CEvent* CEventScript::CreateEvent(CEventTarget*,void*,void*){check(false);return 0;}
+-void* CEventScript::CreateInstance(void*,void*,const CEventPosition*,void*,void*){check(false);return 0;}
+-long CEventScript::GetEventCount(){check(false);return 0;}
+-CEvent* CEventScript::GetEventByIndex(long){check(false);return 0;}
+-CFlagOverrideBase* CEventScript::GetFlagOverride(){return &m_flags;}
+-CEvent* CEventScript::CreateEventFromParameters(void*,void*,void*,void*,void*,void*){check(false);return 0;}
+-CEventScript::~CEventScript(){++root_dt;m_pOwner->m_registry.Remove(this);}
+-static void verify_trace(int throwing){
+- int want[6],n=0;
+- want[n++]=1;
+- if(throwing!=1)want[n++]=2;
+- if(throwing!=1&&throwing!=2)want[n++]=3;
+- if(!throwing)want[n++]=4;
+- if(throwing!=1)want[n++]=5;
+- want[n++]=6;
+- check(used==n);for(int j=0;j<n;++j)check(trace[j]==want[j]);
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c2cbd0 FAIL step %d\n", step); return 1; }
++    std::printf("00c2cbd0_TEST PASS\n");
++    return 0;
+ }
+-int main(){
+- int cases=0;CScriptOwner local_owners[3];owners=local_owners;
+- for(int fill=0;fill!=8;++fill)
+- for(redirect_tree=0;redirect_tree!=2;++redirect_tree)
+- for(redirect_flags=0;redirect_flags!=2;++redirect_flags){
+-#ifdef TEST_UNWIND
+-  const int stages=4;
+-#else
+-  const int stages=1;
+-#endif
+-  for(throw_stage=0;throw_stage!=stages;++throw_stage){
+-   union Storage{void* align;unsigned char bytes[sizeof(CEventScript)+32];} storage;
+-   const unsigned char value=(unsigned char)(0x31+fill*17);
+-   memset(storage.bytes,value,sizeof(storage.bytes));
+-   for(int k=0;k!=3;++k)memset(owners[k].UnrecoveredPrefix,value,16);
+-   active=reinterpret_cast<CEventScript*>(storage.bytes+16);
+-   stage=used=root_dt=tree_dt=base_dt=removes=adds=0;
+-   bool caught=false;
+-#ifdef TEST_UNWIND
+-   try{new(active)CEventScript(&owners[0]);}
+-   catch(int n){caught=(n==throw_stage);}
+-#else
+-   new(active)CEventScript(&owners[0]);
+-#endif
+-   if(throw_stage){
+-    check(caught&&root_dt==0&&removes==0);
+-    check(adds==(throw_stage==3?1:0));
+-   }else{
+-    check(!caught&&adds==1&&used==3&&tree_dt==0&&base_dt==0);
+-    check(active->m_pOwner==&owners[redirect_flags?2:(redirect_tree?1:0)]);
+-    check(active->GetFlagOverride()==&active->m_flags);
+-    active->~CEventScript();check(root_dt==1&&removes==1);
+-   }
+-   check(tree_dt==(throw_stage==1?0:1)&&base_dt==1);
+-   verify_trace(throw_stage);
+-   // Object lifetime has ended: inspect only unsigned-char storage, never call it.
+-   void* dead_script=vptr(storage.bytes+16);
+-   void* dead_container=vptr(storage.bytes+16+offsetof(CEventScript,m_events));
+-   check(dead_script!=script_live_vptr&&dead_container!=container_live_vptr);
+-   if(!cases){script_dead_vptr=dead_script;container_dead_vptr=dead_container;}
+-   check(script_dead_vptr==dead_script&&container_dead_vptr==dead_container);
+-   if(throw_stage!=1){
+-    void* dead_flags=vptr(storage.bytes+16+offsetof(CEventScript,m_flags));
+-    check(dead_flags!=flags_live_vptr);
+-    if(!flags_dead_vptr)flags_dead_vptr=dead_flags;
+-    check(dead_flags==flags_dead_vptr);
+-   }
+-   for(int b=0;b!=16;++b){
+-    check(storage.bytes[b]==value&&storage.bytes[sizeof(CEventScript)+16+b]==value);
+-    for(int k=0;k!=3;++k)check(owners[k].UnrecoveredPrefix[b]==value);
+-   }
+-   ++cases;
+-  }
+- }
+-#ifdef TEST_UNWIND
+- check(cases==128);
+-#else
+- check(cases==32);
+-#endif
+- puts("00c2cbd0_TEST PASS");return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cc60_test.cpp b/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cc60_test.cpp
+index d18fe56b5e..6b62f5056e 100644
+--- a/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cc60_test.cpp
++++ b/rebuild/tests/00/c2/CEventScript_CEventScript_00c2cc60_test.cpp
+@@ -1,13 +1,94 @@
++// Behaviour test for 0x00C2CC60: the destructor deletes every channel that is left, takes the atmosphere out of the system's list and destroys its own list. It runs the row's own code.
+ #include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ #include <new>
+-static int g_node = 0, g_h = 0, g_n = 2; struct CEventScript; struct Ev {}; static Ev g_ev; struct Rg { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual void v6() {} virtual void v7() {} virtual void Remove(CEventScript* s) { removed = s; } CEventScript* removed; Rg() : removed(0) {} }; struct Ow { unsigned char p[0x10]; Rg r; };
+-struct Sr { virtual void v0() {} Ow* o; ~Sr() {} }; struct Nd { unsigned char b[0x28]; ~Nd() { ++g_node; } }; struct Cr { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual void v6() {} virtual void v7() {} virtual void v8() {} virtual void v9() {} virtual void v10() {} virtual Ev* Next() { return g_n-- > 0 ? &g_ev : 0; } Nd* pn; ~Cr() {} }; struct Ct : Cr { Nd n; ~Ct() {} }; struct Li { virtual void v0() {} unsigned char b[0xc]; ~Li() {} };
+-struct CEventScript : Sr { Ct ev; Li li; void H(Ev* e) { ++g_h; } ~CEventScript() { Ev* e = ev.Next(); while (e) { H(e); e = ev.Next(); } o->r.Remove(this); } };
+-static bool Check() { Ow o; CEventScript* x = new CEventScript; x->o = &o; delete x; return g_h == 2 && g_node == 1 && o.r.removed == x; }
+-
++#include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cc60.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CSoundAtmos* atmos = new CSoundAtmos(system); CSoundAtmosChannel* one = new CSoundAtmosChannel(atmos, 0, 1.0f); CSoundAtmosChannel* two = new CSoundAtmosChannel(atmos, 0, 1.0f); CSoundAtmosChannel* three = new CSoundAtmosChannel(atmos, 0, 1.0f); atmos->m_channels.Add(one); atmos->m_channels.Add(two); atmos->m_channels.Add(three); system->m_atmospheres.Add(atmos); g_log[0] = 0; g_nFreed = 0; int trees = g_nTrees; PKCTRRedblackTree* tree = &atmos->m_channels.m_tree;
++    atmos->CSoundAtmos::~CSoundAtmos(); if (!Said("DeleteChannel DeleteChannel DeleteChannel ") || g_a[1] != three || g_a[0] != atmos) return 1;
++    if (system->m_atmospheres.GetCount() != 0 || g_nTrees != trees - 1 || g_treeDead != tree || g_nFreed) return 2;
++    return 0;
++}
+ int main()
+ {
+-    if (!Check()) { std::printf("00c2cc60_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c2cc60 FAIL step %d\n", step); return 1; }
+     std::printf("00c2cc60_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CFlagOverride_CFlagOverride_00c2c6b0_test.cpp b/rebuild/tests/00/c2/CFlagOverride_CFlagOverride_00c2c6b0_test.cpp
+index e0070ba0b3..5d5ef96759 100644
+--- a/rebuild/tests/00/c2/CFlagOverride_CFlagOverride_00c2c6b0_test.cpp
++++ b/rebuild/tests/00/c2/CFlagOverride_CFlagOverride_00c2c6b0_test.cpp
+@@ -1,20 +1,93 @@
++// Behaviour test for 0x00C2C6B0: the constructor clears the four words at +4 to +0xa and nothing behind them. It runs the row's own code.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <new>
+-class CFlagOverrideBase { public: virtual long Kind() { return 1; } CFlagOverrideBase() { } };
+-class CFlagOverride : public CFlagOverrideBase {
+-public:
+-    CFlagOverride() : m_maskB(0), m_valueB(0), m_maskA(0), m_valueA(0) { }
+-    virtual long Kind() { return 2; }
+-    unsigned short m_maskB, m_valueB, m_maskA, m_valueA;
+-};
++#include "../src/compiled/00/c2/CFlagOverride_CFlagOverride_00c2c6b0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    static unsigned long raw[4]; raw[0] = 0; raw[1] = raw[2] = raw[3] = 0xffffffffUL; new (raw) CFlagOverride;
++    if (raw[0] == 0 || raw[1] != 0 || raw[2] != 0 || raw[3] != 0xffffffffUL) return 1;
++    return 0;
++}
+ int main()
+ {
+-    char buf[sizeof(CFlagOverride)]; std::memset(buf, 0xAB, sizeof(buf));
+-    CFlagOverride* o = new (buf) CFlagOverride;
+-    bool ok = sizeof(CFlagOverride) == 12 && o->Kind() == 2 && o->m_maskB == 0 && o->m_valueB == 0 && o->m_maskA == 0 && o->m_valueA == 0
+-        && (char*)&o->m_maskA - (char*)o == 8;
+-    if (!ok) { std::printf("00c2c6b0_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c2c6b0 FAIL step %d\n", step); return 1; }
+     std::printf("00c2c6b0_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0_test.cpp
+index c9edb42589..18634aa72e 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0_test.cpp
+@@ -1,55 +1,94 @@
++// Behaviour test for 0x00C2C6E0: through its slot the destructor runs, and the object is freed only when it is deleted. It runs the row's own code.
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c147d0(CLandscapeBackgroundPatch* self)
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
+ }
+-
+-void operator delete(void* p)
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+ {
+-    g_freed = 1;
+-    (void)p;
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
+ }
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
+ {
+-    CLandscapeBackgroundPatch_dtor_00c147d0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    static unsigned long raw[4]; for (int i = 1; i < 4; ++i) raw[i] = 0x1111UL * i; LHA::CMixerConfiguration* object = new (raw) CFlagOverride; unsigned long own = raw[0]; g_log[0] = 0; g_nFreed = 0; 
++    object->~CMixerConfiguration(); if (!Said("") || g_nFreed) return 1;
++    object = new (raw) CFlagOverride; g_log[0] = 0; g_nFreed = 0; delete object; if (!Said("") || g_nFreed != 1 || g_freed != raw || own == 0) return 2;
++    return 0;
+ }
+-
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    int step = Check();
++    if (step) { std::printf("00c2c6e0 FAIL step %d\n", step); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c2c6e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0_test.cpp
+index 9c4af953ff..6cd4fd6cbb 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0_test.cpp
+@@ -1,55 +1,95 @@
++// Behaviour test for 0x00C2CFC0: through slot 4 the destructor runs, and the object is freed only when it is deleted. It runs the row's own code.
+ #include <cstdio>
+-
+-class T { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static T* g_last_dtor = 0;
+-
+-void __fastcall Dtor_00c2cd90(T* self)
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
+ }
+-
+-void operator delete(void* p)
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+ {
+-    g_freed = 1;
+-    (void)p;
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
+ }
+-
+-void* __fastcall ScalarDeletingDestructor_00c2cfc0(T* self, int edx_unused, unsigned int flags)
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
+ {
+-    Dtor_00c2cd90(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++struct __declspec(novtable) SBare : public PKCTRUnkeyedList<CSoundAtmosChannel> { SBare() : PKCTRUnkeyedList<CSoundAtmosChannel>(0) { } };      // keeps the table its base stored
++static int Check()
++{
++    static unsigned long raw[4]; CTypedListBase* list = new (raw) SBare; unsigned long own = raw[0]; raw[2] = 0x2222UL; g_nFreed = 0;
++    list->~CTypedListBase(); if (raw[0] == own || raw[2] != 0x2222UL || g_nFreed) return 1;
++    list = new (raw) SBare; g_nFreed = 0; delete list; if (g_nFreed != 1 || g_freed != raw) return 2;
++    return 0;
+ }
+-
+ int main()
+ {
+-    T a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = ScalarDeletingDestructor_00c2cfc0(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    T b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = ScalarDeletingDestructor_00c2cfc0(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    int step = Check();
++    if (step) { std::printf("00c2cfc0 FAIL step %d\n", step); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c2cfc0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080_test.cpp
+index 69538325b1..1d8aba1965 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080_test.cpp
+@@ -1,55 +1,94 @@
++// Behaviour test for 0x00C2D080: through slot 4 the list is destroyed, and it is freed only when it is deleted. It runs the row's own code.
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2d030(CLandscapeBackgroundPatch* self)
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
+ }
+-
+-void operator delete(void* p)
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+ {
+-    g_freed = 1;
+-    (void)p;
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
+ }
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2d030(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    static unsigned long raw[12]; CTypedListBase* list = new (raw) CSoundAtmosChannelList(0); g_nFreed = 0;
++    list->~CTypedListBase(); if (g_nTrees != 0 || g_treeDead != &raw[2] || g_nFreed) return 1;
++    list = new (raw) CSoundAtmosChannelList(0); g_nFreed = 0; delete list; if (g_nTrees != 0 || g_nFreed != 1 || g_freed != raw) return 2;
++    return 0;
+ }
+-
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    int step = Check();
++    if (step) { std::printf("00c2d080 FAIL step %d\n", step); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c2d080_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0_test.cpp
+index 0c50fd43b5..b3f5d41bce 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0_test.cpp
+@@ -1,55 +1,94 @@
++// Behaviour test for 0x00C2D0A0: through slot 7 the destructor runs, and the object is freed only when it is deleted. It runs the row's own code.
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2cc60(CLandscapeBackgroundPatch* self)
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
+ }
+-
+-void operator delete(void* p)
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+ {
+-    g_freed = 1;
+-    (void)p;
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
+ }
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2cc60(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); static unsigned long raw[0x44 / 4]; LHA::CAtmos* object = new (raw) CSoundAtmos(system); g_log[0] = 0; g_nFreed = 0; 
++    object->~CAtmos(); if (!Said("~atmos ") || g_nFreed) return 1;
++    object = new (raw) CSoundAtmos(system); g_log[0] = 0; g_nFreed = 0; delete object; if (!Said("~atmos ") || g_nFreed != 1 || g_freed != raw) return 2;
++    return 0;
+ }
+-
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    int step = Check();
++    if (step) { std::printf("00c2d0a0 FAIL step %d\n", step); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c2d0a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710_test.cpp b/rebuild/tests/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710_test.cpp
+index a00719975b..dc68c355fc 100644
+--- a/rebuild/tests/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710_test.cpp
++++ b/rebuild/tests/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710_test.cpp
+@@ -1,9 +1,95 @@
++// Behaviour test for 0x00C2C710: through its slot the destructor runs, and the object is freed only when it is deleted. It runs the row's own code.
+ #include <cstdio>
+-struct X { virtual ~X() { } };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++struct __declspec(novtable) SBare : public LHA::CAtmos { virtual void DeleteMe() { }  virtual LHA::CChannel* NewChannel(LHA::CBank&, unsigned int, float) { return 0; }  virtual int Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }  virtual unsigned int GetChannelCount() { return 0; }  virtual LHA::CChannel* GetChannel(unsigned int) { return 0; }  virtual LHA::CMixerConfiguration* GetMixerConfiguration() { return 0; }  virtual int AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; } };      // keeps the table its base stored
++static int Check()
++{
++    static unsigned long raw[4]; for (int i = 1; i < 4; ++i) raw[i] = 0x1111UL * i; LHA::CAtmos* object = new (raw) SBare; unsigned long own = raw[0]; g_log[0] = 0; g_nFreed = 0; 
++    object->~CAtmos(); if (!Said("") || g_nFreed) return 1;
++    object = new (raw) SBare; g_log[0] = 0; g_nFreed = 0; delete object; if (!Said("") || g_nFreed != 1 || g_freed != raw || own == 0) return 2;
++    return 0;
++}
+ int main()
+ {
+-    X* x = new X; delete x;
+-
++    int step = Check();
++    if (step) { std::printf("00c2c710 FAIL step %d\n", step); return 1; }
+     std::printf("00c2c710_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0_test.cpp b/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0_test.cpp
+index 4eae1e2369..4a095830bf 100644
+--- a/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0_test.cpp
++++ b/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0_test.cpp
+@@ -1,10 +1,94 @@
++// Behaviour test for 0x00C2CFE0: the base gets the container at +8, which is built with the allocator. It runs the row's own code.
+ #include <cstdio>
+-struct M { void* d; M(void* a) : d(a) {} ~M() {} };
+-struct B { virtual void v00() {} M* p; B(M* x) : p(x) {} ~B() {} }; struct X : B { M v; virtual void v00() {} X(void* a) : B(&v), v(a) {} };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    static unsigned long raw[13]; raw[12] = 0x7777UL; CSoundAtmosChannelList* list = new (raw) CSoundAtmosChannelList(reinterpret_cast<PKCTRAllocator*>(0x1234));
++    if (raw[1] != reinterpret_cast<unsigned long>(&raw[2]) || &list->m_tree != reinterpret_cast<PKCTRRedblackTree*>(&raw[2]) || g_allocator != reinterpret_cast<void*>(0x1234) || g_nTrees != 1 || raw[12] != 0x7777UL || raw[0] == 0) return 1;
++    return 0;
++}
+ int main()
+ {
+-    int q; X x(&q); if (x.p != &x.v || x.v.d != &q) { std::printf("00c2cfe0_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c2cfe0 FAIL step %d\n", step); return 1; }
+     std::printf("00c2cfe0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030_test.cpp b/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030_test.cpp
+index 28178bc336..435c815621 100644
+--- a/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030_test.cpp
++++ b/rebuild/tests/00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030_test.cpp
+@@ -1,10 +1,93 @@
++// Behaviour test for 0x00C2D030: the destructor destroys the tree at +8 and frees nothing. It runs the row's own code.
+ #include <cstdio>
+-static int g_d = 0; struct M { void* p; ~M() { ++g_d; } }; struct Base { virtual void v00() {} ~Base() {} };
+-struct D : Base { unsigned char pad[4]; M m; virtual void v00() {} ~D() {} };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    static unsigned long raw[12]; CSoundAtmosChannelList* list = new (raw) CSoundAtmosChannelList(0); unsigned long own = raw[0]; g_nFreed = 0;
++    list->CSoundAtmosChannelList::~CSoundAtmosChannelList(); if (g_nTrees != 0 || g_treeDead != &raw[2] || raw[0] == own || g_nFreed) return 1;
++    return 0;
++}
+ int main()
+ {
+-    { D d; } if (g_d != 1) { std::printf("00c2d030_TEST FAIL\n"); return 1; }
+-
++    int step = Check();
++    if (step) { std::printf("00c2d030 FAIL step %d\n", step); return 1; }
+     std::printf("00c2d030_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/gapscan_sub00c2c730_00c2c730_test.cpp b/rebuild/tests/00/c2/gapscan_sub00c2c730_00c2c730_test.cpp
+index 306dd2f077..1f24f2761c 100644
+--- a/rebuild/tests/00/c2/gapscan_sub00c2c730_00c2c730_test.cpp
++++ b/rebuild/tests/00/c2/gapscan_sub00c2c730_00c2c730_test.cpp
+@@ -1,2 +1,92 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c2c730\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C2C730: the mixer settings are the member at +0x38. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/gapscan_sub00c2c730_00c2c730.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    CSoundAtmos* atmos = static_cast<CSoundAtmos*>(std::malloc(sizeof(CSoundAtmos))); if (reinterpret_cast<char*>(atmos->CSoundAtmos::GetMixerConfiguration()) != reinterpret_cast<char*>(atmos) + 0x38) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c2c730 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c2c730\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c2/gapscan_sub00c2ce30_00c2ce30_test.cpp b/rebuild/tests/00/c2/gapscan_sub00c2ce30_00c2ce30_test.cpp
+index d9f34c4fbf..d819a861a4 100644
+--- a/rebuild/tests/00/c2/gapscan_sub00c2ce30_00c2ce30_test.cpp
++++ b/rebuild/tests/00/c2/gapscan_sub00c2ce30_00c2ce30_test.cpp
+@@ -1,2 +1,61 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c2ce30\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C2CE30: two entries are equal only when they are one object. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/gapscan_sub00c2ce30_00c2ce30.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++static int Check()
++{
++    typedef PKCTRUnkeyedList<CSoundAtmosChannel> TBase; static CSoundAtmosChannelList& list = *new CSoundAtmosChannelList(0);
++    static unsigned long raw[2] = { 5, 5 }; const void* low = &raw[0]; const void* high = &raw[1];
++    if (list.TBase::IsEqual(low, low) != 1 || list.TBase::IsEqual(low, high) != 0 || list.TBase::IsEqual(high, low) != 0) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c2ce30 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c2ce30\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c2/gapscan_sub00c2ce50_00c2ce50_test.cpp b/rebuild/tests/00/c2/gapscan_sub00c2ce50_00c2ce50_test.cpp
+index 03ee38a826..4fd11e2232 100644
+--- a/rebuild/tests/00/c2/gapscan_sub00c2ce50_00c2ce50_test.cpp
++++ b/rebuild/tests/00/c2/gapscan_sub00c2ce50_00c2ce50_test.cpp
+@@ -1,2 +1,62 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c2ce50\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C2CE50: the order is that of the addresses, as unsigned numbers. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c2/gapscan_sub00c2ce50_00c2ce50.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }

@@ -17,6 +17,10 @@ for k in [a for a in A if a!='write']:
             q=os.path.join(d,f); os.makedirs(os.path.dirname(q)); open(q,'w',encoding='latin-1',newline='').write(b)
             if i: subprocess.run(['git','apply','-'],cwd=d,input=P[i[0]].encode('latin-1'),check=True)
             s=open(q,encoding='latin-1',newline='').read()
+        h=[r,m[1],ren[m[1]],'-']
+        if h[:3] not in [q[:3] for q in H]:
+            print(k,r,'HAND line missing'+(', added' if wr else ''))
+            if wr: open(L+'/k/%s/HAND.tsv'%k,'a').write('\t'.join(h)+'\n')
         if '// Leaf: '+m[1] not in s: print(k,r,'new already'); continue
         s=s.replace('// Leaf: '+m[1],'// Leaf: '+ren[m[1]],1); x='diff --git a/%s b/%s\n'%(f,f)+''.join(difflib.unified_diff(b.splitlines(1),s.splitlines(1),'a/'+f,'b/'+f))
         print(k,r,m[1],'->',ren[m[1]]); n+=1

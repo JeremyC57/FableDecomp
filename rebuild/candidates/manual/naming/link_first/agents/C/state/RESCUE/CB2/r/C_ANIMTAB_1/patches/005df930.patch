@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
-index 952d504..ef484eb 100644
+index 952d504..b9ac31a 100644
 --- a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
 +++ b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
-@@ -6,33 +6,16 @@
+@@ -6,33 +6,17 @@
  // derived vtable store because it belongs to the root base CIVCountedPointeeBase, whose own vtable
  // store is dead and dropped; the intermediate CAnimComponentBase adds only virtuals.
  // Member from engine/CAnimComponentStrikeResponseAnim.h (PDB name); CCharString::CCharString() @ 0x0099E4B0.
@@ -36,6 +36,7 @@ index 952d504..ef484eb 100644
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_BODY
 +#include "fable_string.h"
 +#include "engine/CDefString.h"
 +#include "engine/CAnimComponentStrikeResponseAnim.h"

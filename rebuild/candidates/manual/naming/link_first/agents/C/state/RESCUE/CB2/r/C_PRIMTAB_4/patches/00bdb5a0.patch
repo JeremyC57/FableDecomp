@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp
+index 93e91c3..a03a15d 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEngineVSConstantLayoutLights { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineVSConstantLayoutLights::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineVSConstantLayoutLights::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A7D24: run the destructor, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB5A0.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BDB400, included below with no code of its own (Option S).
++#include "../src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp"

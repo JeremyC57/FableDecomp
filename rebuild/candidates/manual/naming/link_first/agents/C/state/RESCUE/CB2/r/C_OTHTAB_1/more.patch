@@ -68,7 +68,7 @@ index c311070..6bbf292 100644
      void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00B94D30
 diff --git a/b/rebuild/include/engine/CEngineSceneEnumerator.h b/rebuild/include/engine/CEngineSceneEnumerator.h
 new file mode 100644
-index 0000000..d0bf3ea
+index 0000000..1cbcf80
 --- /dev/null
 +++ b/rebuild/include/engine/CEngineSceneEnumerator.h
 @@ -0,0 +1,17 @@
@@ -81,8 +81,8 @@ index 0000000..d0bf3ea
 +#include "engine/CBaseClassNonCopyable.h"
 +class CEngineSceneEnumerator : public CBaseClassNonCopyable {
 +public:
-+#ifdef FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_DECL   // row 0x00B31D80 alone: the constructor is compiler-made in the PDBs
-+    CEngineSceneEnumerator();
++#ifdef FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_BODY
++    CEngineSceneEnumerator() { }                                                                                             // 0x00B31D80 (compiler-made in the PDBs; written out because the class has no Alloc factory)
 +#endif
 +    virtual void ProcessPrimitive(CEngineInternalPrimitiveBase&) = 0;                                                        // slot 1 (new)
 +    // the destructor is implicit (compiler-made in the PDBs)
@@ -130,24 +130,6 @@ index 194ea46..6adae77 100644
 +FABLE_STATIC_ASSERT_AT(20, offsetof(CEngineSceneEnumeratorResetVisibilityRatio, OcclusionLayer) == 0x4);
  
  #endif // FABLE_ENGINE_CENGINESCENEENUMERATORRESETVISIBILITYRATIO_H
-diff --git a/rebuild/include/engine/CFailedAllocationHandler.h b/rebuild/include/engine/CFailedAllocationHandler.h
-index 3fe127d..b5587fe 100644
---- a/rebuild/include/engine/CFailedAllocationHandler.h
-+++ b/rebuild/include/engine/CFailedAllocationHandler.h
-@@ -4,8 +4,12 @@
- // Ego_r TPI0xb5fe; retail vtable0129b874.
- class CFailedAllocationHandler {
- public:
-+#ifdef FABLE_RETAIL_CFAILEDALLOCATIONHANDLER_DTOR_INLINE
-+    virtual ~CFailedAllocationHandler() { }                  // Opt-in (row 0x00BD9ED0): retail expands it, here and in 0x009D5140
-+#else
-     virtual ~CFailedAllocationHandler();
-+#endif
-     virtual bool HandleFailedAllocation(unsigned long)=0;
- };
--FABLE_STATIC_ASSERT(sizeof(CFailedAllocationHandler)==4);
-+FABLE_STATIC_ASSERT_AT(10, sizeof(CFailedAllocationHandler)==4);
- #endif
 diff --git a/rebuild/include/engine/CGameScriptThing.h b/rebuild/include/engine/CGameScriptThing.h
 index 9a8ef90..ac70cc8 100644
 --- a/rebuild/include/engine/CGameScriptThing.h
@@ -199,6 +181,30 @@ index 0000000..edb4a47
 +};
 +FABLE_STATIC_ASSERT_AT(29, sizeof(CGameScriptThingManager) == 0x10);
 +#endif // FABLE_ENGINE_CGAMESCRIPTTHINGMANAGER_H
+diff --git a/b/rebuild/include/engine/CInputManagerDX.h b/rebuild/include/engine/CInputManagerDX.h
+new file mode 100644
+index 0000000..33b2815
+--- /dev/null
++++ b/rebuild/include/engine/CInputManagerDX.h
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_CINPUTMANAGERDX_H
++#define FABLE_ENGINE_CINPUTMANAGERDX_H
++// CInputManagerDX : CInputManager, 0x84 bytes, class table 0x0129D620. Ego_r.pdb and FableWin.pdb: constructor and destructor written and public, one member of
++// its own, DInput (protected), at +0x90 in Ego_r.pdb and at +0x80 in Fable.exe (0x00AB6513 reads it there; CInputManager is 0x80 bytes in Fable.exe).
++#include "rebuild_abi.h"
++#include "engine/CInputManager.h"
++struct IDirectInput8W;
++class CInputManagerInit;
++class CInputManagerDX : public CInputManager {
++public:
++    CInputManagerDX(const CInputManagerInit& init, bool exclusive);      // 0x00A60050
++    virtual ~CInputManagerDX();                                          // slot 0  0x00A601E0
++    IDirectInput8W* GetDInput() { return DInput; }                       // ?GetDInput@CInputManagerDX@@QAEPAUIDirectInput8W@@XZ (FableWin.pdb)
++protected:
++    IDirectInput8W* DInput;                                              // +0x80
++};
++FABLE_STATIC_ASSERT(sizeof(CInputManagerDX) == 0x84);
++#endif // FABLE_ENGINE_CINPUTMANAGERDX_H
 diff --git a/rebuild/include/engine/CJoystick.h b/rebuild/include/engine/CJoystick.h
 index 73610dc..22c4df0 100644
 --- a/rebuild/include/engine/CJoystick.h
@@ -783,6 +789,33 @@ index 0000000..7891b37
 +    virtual long __stdcall CreateDevice(const _GUID& guid, IDirectInputDevice8W** device, void* outer) = 0;   // slot 3 (+0x0c)
 +};
 +#endif
+diff --git a/b/rebuild/include/engine/MicroThread_MicroThreadInfo.h b/rebuild/include/engine/MicroThread_MicroThreadInfo.h
+new file mode 100644
+index 0000000..151d62b
+--- /dev/null
++++ b/rebuild/include/engine/MicroThread_MicroThreadInfo.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_ENGINE_MICROTHREAD_MICROTHREADINFO_H
++#define FABLE_ENGINE_MICROTHREAD_MICROTHREADINFO_H
++// MicroThread::MicroThreadInfo, 8 bytes, class table 0x0129B928 of three slots. Ego_r.pdb and FableWin.pdb: the default constructor is written and public, the destructor
++// written, virtual and protected, Dead private at +0x04. DeleteMicroThread (0x009D8640) deletes an object of it, so it is a friend here; a PDB does not record friends.
++#include "rebuild_abi.h"
++#include "fable_compiler.h"
++namespace MicroThread {
++class MicroThreadInfo {
++public:
++    MicroThreadInfo();
++    virtual void MarkAsDead();                                           // slot 0  0x009D8630
++    virtual unsigned int MicroThreadStackSize() const = 0;               // slot 1
++protected:
++    virtual ~MicroThreadInfo();                                          // slot 2  0x009D85F0
++private:
++    friend void FABLE_FASTCALL DeleteMicroThread(MicroThreadInfo* thread);
++    bool Dead;                                                           // +0x04
++};
++}
++FABLE_STATIC_ASSERT(sizeof(MicroThread::MicroThreadInfo) == 0x8);
++#endif // FABLE_ENGINE_MICROTHREAD_MICROTHREADINFO_H
 diff --git a/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h b/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h
 index 6793244..8eefa71 100644
 --- a/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h
@@ -885,23 +918,19 @@ index b771a67..c379ecb 100644
      CIntelligentPointer<CThing> TalkedToBy;                     // +0x08
  };
 diff --git a/rebuild/include/engine/NHeroStatModifierEvent_CHitThing.h b/rebuild/include/engine/NHeroStatModifierEvent_CHitThing.h
-index 254158f..7fb33a5 100644
+index 254158f..8870ca8 100644
 --- a/rebuild/include/engine/NHeroStatModifierEvent_CHitThing.h
 +++ b/rebuild/include/engine/NHeroStatModifierEvent_CHitThing.h
-@@ -4,7 +4,11 @@
+@@ -4,7 +4,7 @@
  #include "engine/EHeroExperienceStatCategory.h"
  class CTCHeroStats;class CCreatureStatsDef;
  namespace NHeroStatModifierEvent {
 -class CBase {public:CBase();~CBase(){}virtual void ModifyHeroStats(CTCHeroStats&)const=0;};
-+class CBase {public:
-+#ifndef FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS   // both PDBs mark CBase's default constructor compiler-generated: undeclared under the switch
-+CBase();
-+#endif
-+~CBase(){}virtual void ModifyHeroStats(CTCHeroStats&)const=0;};
++class CBase {public:~CBase(){}virtual void ModifyHeroStats(CTCHeroStats&)const=0;};
  class CHitThing:public CBase {public:
   CHitThing(const CCreatureStatsDef&);
   virtual void ModifyHeroStats(CTCHeroStats&)const;
-@@ -17,6 +21,29 @@ private:
+@@ -17,6 +17,29 @@ private:
  };
  }
  // Layout: native event ctor/store offsets +4/+8/+c/+10/+14; original PDB ref member belongs to CHitThing, not its base.

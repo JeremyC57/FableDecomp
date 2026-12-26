@@ -687,3 +687,7 @@ owner	old	new	target
 01211164	??1CDefBase_00c0edf0@@QAE@XZ	??1CBank@LHA@@UAE@XZ	-
 01211164	??1CBuffer_00c0edf0@@QAE@XZ	??1?$CPtrArray@PAUCSample@@@@QAE@XZ	-
 012125d0	??1CUIComponentBase_00c1e110@@QAE@XZ	??1CSample@@UAE@XZ	00c1eb10
+01211de8	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
+01211df3	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
+01211dfe	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
+01211e82	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-

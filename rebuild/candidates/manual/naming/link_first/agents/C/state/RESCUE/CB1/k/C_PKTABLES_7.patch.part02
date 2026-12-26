@@ -1,0 +1,1857 @@
++// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a6f0@T@@QAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6F0.
++#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
++#include "libpk/PKCOneShotQueue.h"
++template int PKCOneShotQueue<CInstanceStopMessage>::Count();
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3d990_00c3d990.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3d990_00c3d990.cpp
+index 34c21c3960..1a086be3c3 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3d990_00c3d990.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3d990_00c3d990.cpp
+@@ -1,9 +1,12 @@
+-// Leaf: ?ReturnTrue_00c3d990@T@@QAE_NXZ
+-// Name: ReturnTrue_00c3d990 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnTrue) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool ReturnTrue_00c3d990(); };
+-bool T::ReturnTrue_00c3d990() { return true; }
+\ No newline at end of file
++// CCoda3DSource::Is3D() const -- true: a 3D source
++// Leaf: ?Is3D@CCoda3DSource@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3D990.
++// Identity: slot 1 of the CCoda3DSource class table 0x012B5AB0. The name is the GameCODA SDK 2.10's (CODAApi.lib, ?Is3D@CCoda3DSource@@UBE_NXZ).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?ReturnTrue_00c3d990@T@@QAE_NXZ.
++#define FABLE_RETAIL_CCODACONTEXT_PROCESS
++#include "engine/CCoda3DSource.h"
++
++bool CCoda3DSource::Is3D() const
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39290_00c39290.cpp b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39290_00c39290.cpp
+index ab7696e883..29301d7559 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39290_00c39290.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39290_00c39290.cpp
+@@ -1,30 +1,10 @@
+-// CScriptEntry_00c39290::CScriptEntry_00c39290(void*, void*) -- EH-framed: base @ 0x00C1C810, first argument at +0x18, member at +0x1c constructed from (0, second argument)
+-// Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CBase_00c1c810@@QAE@XZ)
+-// Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
++// CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue*, long) -- the queue, its lock and a semaphore that starts at 0.
++// Leaf: ??0CInstanceFinalMailbox@@QAE@PAUCMessageQueue@@J@Z
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CInstanceFinalMailbox@@QAE@PAUCMessageQueue@@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C39290, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; mov ecx,[esp+1Ch] ; mov eax,[esp+18h] ; push ecx ; push 0 ; lea ecx,[esi+0x1c] ; mov dword ptr [esp+18h],0 ; mov [esi+0x18],eax ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+-// Built with C++ exceptions enabled (/EHsc). The out-of-line base constructor @ 0x00C1C810 runs
+-// first (its destructor gives EH state 0), the first argument is stored at +0x18 and the
+-// member at +0x1c is constructed out of line @ 0x00C29FC0 from (0, second argument). No
+-// vtables are stored. Manifest labels here are propagated; classes are placeholders. One of 10 bodies.
+-#include "libpk/PKCProtectionInstance.h"
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct CScriptEntry_00c39290 : PKCCriticalSection {
+-    void* m_pFirst;                        // +0x18
+-    PKCSemaphore m_member;              // +0x1c
+-    CScriptEntry_00c39290(void* first, void* second);
+-};
+-
+-CScriptEntry_00c39290::CScriptEntry_00c39290(void* first, void* second)
+-    : PKCCriticalSection()
+-    , m_pFirst(first)
+-    , m_member(0, (long)second)
++#define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
++#include "libpk/CInstanceMailboxes.h"
++CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue* queue, long maximum)
++    : m_pQueue(queue), m_semaphore(0, maximum)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39450_00c39450.cpp b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39450_00c39450.cpp
+index 77c56fe991..eee1fc40db 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39450_00c39450.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39450_00c39450.cpp
+@@ -1,30 +1,10 @@
+-// CScriptEntry_00c39450::CScriptEntry_00c39450(void*, void*) -- EH-framed: base @ 0x00C1C810, first argument at +0x18, member at +0x1c constructed from (0, second argument)
+-// Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CBase_00c1c810@@QAE@XZ)
+-// Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
++// CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue*, long) -- the queue, its lock and a semaphore that starts at 0.
++// Leaf: ??0CInstanceFormatMailbox@@QAE@PAUCMessageQueue@@J@Z
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CInstanceFormatMailbox@@QAE@PAUCMessageQueue@@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C39450, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; mov ecx,[esp+1Ch] ; mov eax,[esp+18h] ; push ecx ; push 0 ; lea ecx,[esi+0x1c] ; mov dword ptr [esp+18h],0 ; mov [esi+0x18],eax ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+-// Built with C++ exceptions enabled (/EHsc). The out-of-line base constructor @ 0x00C1C810 runs
+-// first (its destructor gives EH state 0), the first argument is stored at +0x18 and the
+-// member at +0x1c is constructed out of line @ 0x00C29FC0 from (0, second argument). No
+-// vtables are stored. Manifest labels here are propagated; classes are placeholders. One of 10 bodies.
+-#include "libpk/PKCProtectionInstance.h"
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct CScriptEntry_00c39450 : PKCCriticalSection {
+-    void* m_pFirst;                        // +0x18
+-    PKCSemaphore m_member;              // +0x1c
+-    CScriptEntry_00c39450(void* first, void* second);
+-};
+-
+-CScriptEntry_00c39450::CScriptEntry_00c39450(void* first, void* second)
+-    : PKCCriticalSection()
+-    , m_pFirst(first)
+-    , m_member(0, (long)second)
++#define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
++#include "libpk/CInstanceMailboxes.h"
++CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue* queue, long maximum)
++    : m_pQueue(queue), m_semaphore(0, maximum)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39610_00c39610.cpp b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39610_00c39610.cpp
+index 7395b78257..2c72aa88ca 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39610_00c39610.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39610_00c39610.cpp
+@@ -1,30 +1,10 @@
+-// CScriptEntry_00c39610::CScriptEntry_00c39610(void*, void*) -- EH-framed: base @ 0x00C1C810, first argument at +0x18, member at +0x1c constructed from (0, second argument)
+-// Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CBase_00c1c810@@QAE@XZ)
+-// Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
++// CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue*, long) -- the queue, its lock and a semaphore that starts at 0.
++// Leaf: ??0CInstanceFrameMailbox@@QAE@PAUCMessageQueue@@J@Z
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CInstanceFrameMailbox@@QAE@PAUCMessageQueue@@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C39610, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; mov ecx,[esp+1Ch] ; mov eax,[esp+18h] ; push ecx ; push 0 ; lea ecx,[esi+0x1c] ; mov dword ptr [esp+18h],0 ; mov [esi+0x18],eax ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+-// Built with C++ exceptions enabled (/EHsc). The out-of-line base constructor @ 0x00C1C810 runs
+-// first (its destructor gives EH state 0), the first argument is stored at +0x18 and the
+-// member at +0x1c is constructed out of line @ 0x00C29FC0 from (0, second argument). No
+-// vtables are stored. Manifest labels here are propagated; classes are placeholders. One of 10 bodies.
+-#include "libpk/PKCProtectionInstance.h"
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct CScriptEntry_00c39610 : PKCCriticalSection {
+-    void* m_pFirst;                        // +0x18
+-    PKCSemaphore m_member;              // +0x1c
+-    CScriptEntry_00c39610(void* first, void* second);
+-};
+-
+-CScriptEntry_00c39610::CScriptEntry_00c39610(void* first, void* second)
+-    : PKCCriticalSection()
+-    , m_pFirst(first)
+-    , m_member(0, (long)second)
++#define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
++#include "libpk/CInstanceMailboxes.h"
++CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue* queue, long maximum)
++    : m_pQueue(queue), m_semaphore(0, maximum)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c397d0_00c397d0.cpp b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c397d0_00c397d0.cpp
+index b179370803..4eb96945a5 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c397d0_00c397d0.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c397d0_00c397d0.cpp
+@@ -1,30 +1,10 @@
+-// CScriptEntry_00c397d0::CScriptEntry_00c397d0(void*, void*) -- EH-framed: base @ 0x00C1C810, first argument at +0x18, member at +0x1c constructed from (0, second argument)
+-// Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CBase_00c1c810@@QAE@XZ)
+-// Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
++// CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue*, long) -- the queue, its lock and a semaphore that starts at 0.
++// Leaf: ??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C397D0, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; mov ecx,[esp+1Ch] ; mov eax,[esp+18h] ; push ecx ; push 0 ; lea ecx,[esi+0x1c] ; mov dword ptr [esp+18h],0 ; mov [esi+0x18],eax ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+-// Built with C++ exceptions enabled (/EHsc). The out-of-line base constructor @ 0x00C1C810 runs
+-// first (its destructor gives EH state 0), the first argument is stored at +0x18 and the
+-// member at +0x1c is constructed out of line @ 0x00C29FC0 from (0, second argument). No
+-// vtables are stored. Manifest labels here are propagated; classes are placeholders. One of 10 bodies.
+-#include "libpk/PKCProtectionInstance.h"
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct CScriptEntry_00c397d0 : PKCCriticalSection {
+-    void* m_pFirst;                        // +0x18
+-    PKCSemaphore m_member;              // +0x1c
+-    CScriptEntry_00c397d0(void* first, void* second);
+-};
+-
+-CScriptEntry_00c397d0::CScriptEntry_00c397d0(void* first, void* second)
+-    : PKCCriticalSection()
+-    , m_pFirst(first)
+-    , m_member(0, (long)second)
++#define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
++#include "libpk/CInstanceMailboxes.h"
++CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum)
++    : m_pQueue(queue), m_semaphore(0, maximum)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39990_00c39990.cpp b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39990_00c39990.cpp
+index 56e8849add..ba92d44e4b 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39990_00c39990.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CScriptEntry00c39990_00c39990.cpp
+@@ -1,30 +1,10 @@
+-// CScriptEntry_00c39990::CScriptEntry_00c39990(void*, void*) -- EH-framed: base @ 0x00C1C810, first argument at +0x18, member at +0x1c constructed from (0, second argument)
+-// Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CBase_00c1c810@@QAE@XZ)
+-// Naming (naming wave 21, DECISIONS_W20_RESOLVED): the member built out of line @ 0x00C29FC0 is the landed PKCSemaphore (PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount), file .\PKCSemaphore.cpp; dtor 0x00C29FB0); the stand-in spelling is gone.
++// CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue*, long) -- the queue, its lock and a semaphore that starts at 0.
++// Leaf: ??0CInstanceStopMailbox@@QAE@PAUCMessageQueue@@J@Z
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CInstanceStopMailbox@@QAE@PAUCMessageQueue@@J@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C39990, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; mov ecx,[esp+1Ch] ; mov eax,[esp+18h] ; push ecx ; push 0 ; lea ecx,[esi+0x1c] ; mov dword ptr [esp+18h],0 ; mov [esi+0x18],eax ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+-// Built with C++ exceptions enabled (/EHsc). The out-of-line base constructor @ 0x00C1C810 runs
+-// first (its destructor gives EH state 0), the first argument is stored at +0x18 and the
+-// member at +0x1c is constructed out of line @ 0x00C29FC0 from (0, second argument). No
+-// vtables are stored. Manifest labels here are propagated; classes are placeholders. One of 10 bodies.
+-#include "libpk/PKCProtectionInstance.h"
+-
+-#include "libpk/PKCSemaphore.h"
+-
+-struct CScriptEntry_00c39990 : PKCCriticalSection {
+-    void* m_pFirst;                        // +0x18
+-    PKCSemaphore m_member;              // +0x1c
+-    CScriptEntry_00c39990(void* first, void* second);
+-};
+-
+-CScriptEntry_00c39990::CScriptEntry_00c39990(void* first, void* second)
+-    : PKCCriticalSection()
+-    , m_pFirst(first)
+-    , m_member(0, (long)second)
++#define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
++#include "libpk/CInstanceMailboxes.h"
++CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue* queue, long maximum)
++    : m_pQueue(queue), m_semaphore(0, maximum)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CLibpkObject1D8_GetEffectiveGain_00c412d0.cpp b/rebuild/src/compiled/00/c4/CLibpkObject1D8_GetEffectiveGain_00c412d0.cpp
+index fdf6524069..356ae05814 100644
+--- a/rebuild/src/compiled/00/c4/CLibpkObject1D8_GetEffectiveGain_00c412d0.cpp
++++ b/rebuild/src/compiled/00/c4/CLibpkObject1D8_GetEffectiveGain_00c412d0.cpp
+@@ -1,39 +1,23 @@
+-// CLibpkObject1D8::GetEffectiveGain() -- slot 5 of the 3D audio object: the product of the two gain factors (+0x134, +0x130) and the object's amplitude (+0x18), times MillibelsToAmplitude(+0x13c) when that attenuation is set
+-// Leaf: ?GetEffectiveGain@CLibpkObject1D8@@UAEMXZ
++// CCoda3DSource::GetEffectiveGain() const -- the gain of the parameter block times the distance and cone gains, and the direct level when one is set
++// Leaf: ?GetEffectiveGain@CCoda3DSource@@UBEMXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C412D0, 49 bytes, thiscall, plain `ret`, float in st0.
+-// Identity: slot 5 of the 3D audio-object vtable 0x012B5AB0, overriding the pure slot 5 of CAudioObject 0x012B5A88; the
+-//   amplitude at +0x18 is the one CAudioObject::SetMillibels 0x00C42FB0 caches. The converter 0x00C40EE0 is the landed
+-//   MillibelsToAmplitude_00c40ee0. Descriptive (libpk, no PDB/RTTI): the factors' roles are not proven.
++// Name: descriptive, the same as CCoda2DSource::GetEffectiveGain 0x00C445B0: slot 5 of the CCoda3DSource class table 0x012B5AB0, which
++//   engine/CCodaSource.h declares as `virtual float GetEffectiveGain() const`. The members are those of engine/CCodaSource.h and engine/CCoda3DSource.h
++//   (+0x18 fGain, +0x130 fDistanceGain, +0x134 fConeGain, +0x13C iDirect).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetEffectiveGain@CLibpkObject1D8@@UAEMXZ.
+ // Shape: the product is spilled to the `push ecx` slot; the attenuated arm multiplies the call result by it
+ //   (`fmul [esp+4]`), the other reloads it.
+-float __cdecl MillibelsToAmplitude_00c40ee0(long millibels);   // 0x00C40EE0
+-
+-class CAudioObject {                            // vtable 0x012B5A88
+-public:
+-    virtual ~CAudioObject();
+-    virtual bool Is3D();
+-    virtual bool IsOpen();
+-    virtual long Open();
+-    virtual void Close();
+-    virtual float GetEffectiveGain() = 0;       // slot 5
+-    unsigned char m_pad04[0x18 - 4];
+-    float         m_amplitude;                  // +0x18
+-};
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN
++#include "engine/CCoda3DSource.h"
+ 
+-class CLibpkObject1D8 : public CAudioObject {   // vtable 0x012B5AB0
+-public:
+-    virtual float GetEffectiveGain();
+-    unsigned char m_pad1c[0x130 - 0x1c];
+-    float         m_gain130;                    // +0x130
+-    float         m_gain134;                    // +0x134
+-    unsigned char m_pad138[4];
+-    long          m_attenuation;                // +0x13c (millibels, 0 = none)
+-};
++float __cdecl MillibelsToAmplitude_00c40ee0(long millibels);   // 0x00C40EE0
+ 
+-float CLibpkObject1D8::GetEffectiveGain()
++float CCoda3DSource::GetEffectiveGain() const
+ {
+-    float gain = m_gain134 * m_gain130 * m_amplitude;
+-    if (m_attenuation)
+-        return MillibelsToAmplitude_00c40ee0(m_attenuation) * gain;
++    float gain = m_3D.fConeGain * m_3D.fDistanceGain * m_Params.fGain;
++    if (m_3D.iDirect)
++        return MillibelsToAmplitude_00c40ee0(m_3D.iDirect) * gain;
+     return gain;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/unattributed_CAInputProcess00c48290_00c48290.cpp b/rebuild/src/compiled/00/c4/unattributed_CAInputProcess00c48290_00c48290.cpp
+index 32e8aed4f2..a7f40da6bd 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_CAInputProcess00c48290_00c48290.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_CAInputProcess00c48290_00c48290.cpp
+@@ -1,8 +1,10 @@
+-// CAInputProcess_00c48290::~CAInputProcess_00c48290() -- EH-framed destructor: the owned object at +0x38 deleted (out-of-line destructor @ 0x00C354A0, operator delete) and nulled, then the out-of-line base destructor (@ 0x00C48220)
++// CASyncDecoder::~CASyncDecoder() -- EH-framed destructor: the owned object at +0x38 deleted (out-of-line destructor @ 0x00C354A0, operator delete) and nulled, then the out-of-line base destructor (@ 0x00C48220)
++// Leaf: ??1CASyncDecoder@@QAE@XZ
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??1CAInputProcess_00c48290@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C48290, oracle length 100 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; push edi ; mov [esp+8],esi ; mov edi,[esi+38h] ; test edi,edi ; mov dword ptr [esp+14h],0 ; je skip ; mov ecx,edi ; call ~CObject ; push edi ; call operator delete ; add esp,4 ; skip: mov ecx,esi ; mov dword ptr [esi+38h],0 ; mov dword ptr [esp+14h],-1 ; call ~CBase ; mov ecx,[esp+0Ch] ; pop edi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // No vtable store, so the class is `novtable` (or the base is not polymorphic). EH state 0 covers
+-// the body. The manifest label is propagated; the class is named by address.
++// the body. The manifest label is propagated; the class takes the name of its landed constructor 0x00C48640.
+ struct CInputObject_00c48290 {
+     ~CInputObject_00c48290();              // 0x00C354A0
+ };
+@@ -12,13 +14,13 @@ struct CInputBase_00c48290 {
+     ~CInputBase_00c48290();                // 0x00C48220
+ };
+ 
+-struct CAInputProcess_00c48290 : CInputBase_00c48290 {
++struct CASyncDecoder : CInputBase_00c48290 {
+     CInputObject_00c48290* m_pObject;      // +0x38
+-    ~CAInputProcess_00c48290();
++    ~CASyncDecoder();
+ };
+ 
+-CAInputProcess_00c48290::~CAInputProcess_00c48290()
++CASyncDecoder::~CASyncDecoder()
+ {
+     delete m_pObject;
+     m_pObject = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
+index 03a487215f..8e3e14d313 100644
+--- a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
++++ b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
+@@ -1,15 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c73f80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012BF014 (slot 0); the table's landed class name CVtable_012bf014 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c73ea0(); void* ScalarDeletingDestructor_00c73f80(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c73f80(unsigned flags) {
+-    this->Dtor_00c73ea0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CTestToneAudioStream's deleting destructor
++// Leaf: ??_GCTestToneAudioStream@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73F80, 30 bytes.
++// Identity: slot 0 of the class table 0x012BF014. It calls the destructor 0x00C73EA0.
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C73EF0 emits this function.
++#include "../src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp
+index 4878ec70fb..d5594e8ab7 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp
+@@ -1,19 +1,18 @@
+-// CVtable_012bf014::CVtable_012bf014(long) -- own vtable (0x012BF014, a no-RTTI module), a zeroed long at +8, 44100 at +0xc and the float 0.0626894 at +4; the argument is unused (ret 4)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73EF0, length 32 bytes. No callees.
+-// The manifest label (C3DGroup2::C3DGroup2) is propagated; the vtable has no complete-object
+-// locator so the class is named by its vtable address. 0xAC44 = 44100 (a sample rate) and
+-// 0x3D80634A is the float constant stored as an immediate; retail writes +8, +0xc and then +4.
+-struct CVtable_012bf014 {
+-    virtual void v00();
+-    float m_scale;                         // +4 = 0.062689379f (0x3D80634A)
+-    long m_position;                       // +8 = 0
+-    long m_sampleRate;                     // +0xc = 44100
+-    CVtable_012bf014(long unused);
+-};
++// CTestToneAudioStream::CTestToneAudioStream(float frequency) -- phase 0, 44100 frames a second and the phase step of 440 Hz; the argument is not used (ret 4)
++// Leaf: ??0CTestToneAudioStream@@QAE@M@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73EF0, 32 bytes. No callees.
++// Identity: stores the class table 0x012BF014 (six slots). 0x00C73AF0 (CreateDecoderStream) and 0x00C62920 call it and pass a float.
++// Layout: 0x3D80634A at +0x04 is 0.062689379f = 2*pi*440/44100; 0xAC44 at +0x0C is 44100. Fable.exe writes +8, +0xC and then +4.
++// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CVtable_012bf014@@QAE@J@Z.
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
++#include "libpk/IAudioStream.h"
+ 
+-CVtable_012bf014::CVtable_012bf014(long unused)
++CTestToneAudioStream::CTestToneAudioStream(float frequency)
+ {
+-    m_position = 0;
++    m_phase = 0.0f;
+     m_sampleRate = 44100;
+-    m_scale = 0.062689379f;
+-}
+\ No newline at end of file
++    m_step = 0.062689379f;
++}
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf014_GetLength_00c73eb0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf014_GetLength_00c73eb0.cpp
+index f3c8619913..5c36e63bc7 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf014_GetLength_00c73eb0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf014_GetLength_00c73eb0.cpp
+@@ -1,40 +1,15 @@
+-// CVtable_012bf014::GetLength() -- the test-tone stream's length in frames: one hour at its sample rate (rate * 3600)
+-// Leaf: ?GetLength@CVtable_012bf014@@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73EB0, 10 bytes, thiscall, plain ret. No callees.
+-// Identity: slot 1 of vtable 0x012BF014 (xref 0x012BF018), the table the landed CVtable_012bf014 constructor 0x00C73EF0
+-//   stores; its six slots line up with the IAudioStream interface the landed COggVorbisStream (0x00C88780) implements
+-//   (deleting dtor, GetLength, Seek, Read, GetRate 0x00C73ED0 = +0xc, GetState 0x00C73EE0 = 2). libpk has no PDB/RTTI:
+-//   the class keeps the landed vtable name, the method name is the interface slot's (descriptive).
+-// Layout: step +4 (0.0626894 = 2*pi*440/44100), phase +8, sample rate +0xc (44100).
+-struct SAudioBuffer {                                   // the interleaved 16-bit block a stream's Read fills
+-    short*        m_data;                               // +0x00
+-    unsigned long m_channels;                           // +0x04
+-};
++// CTestToneAudioStream::GetLength() -- the test tone's length in frames: one hour at its sample rate (rate * 3600)
++// Leaf: ?GetLength@CTestToneAudioStream@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73EB0, 10 bytes, thiscall.
++// Identity: slot 1 of the class table 0x012BF014, which the constructor 0x00C73EF0 stores; the slots are those of the interface IAudioStream (table 0x012BEFFC).
++// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetLength@CVtable_012bf014@@UAEJXZ.
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
++#include "libpk/IAudioStream.h"
+ 
+-class IAudioStream {                                    // vtable 0x012BEFFC (landed COggVorbisStream model)
+-public:
+-    virtual ~IAudioStream() {}
+-    virtual long GetLength() = 0;                                      // slot 1
+-    virtual long Seek(unsigned long position, bool exact) = 0;         // slot 2
+-    virtual long Read(SAudioBuffer* buffer, unsigned long frames) = 0; // slot 3
+-    virtual long GetRate() = 0;                                        // slot 4
+-    virtual long GetState() = 0;                                       // slot 5
+-};
+-
+-class CVtable_012bf014 : public IAudioStream {          // vtable 0x012BF014: libpk's 440 Hz test-tone stream
+-public:
+-    CVtable_012bf014(long unused);                      // 0x00C73EF0
+-    virtual long GetLength();                           // 0x00C73EB0
+-    virtual long Seek(unsigned long position, bool exact);   // 0x00C73EC0
+-    virtual long Read(SAudioBuffer* buffer, unsigned long frames);   // 0x00C73F10
+-    virtual long GetRate();                             // 0x00C73ED0
+-    virtual long GetState();                            // 0x00C73EE0
+-    float m_step;                                       // +0x04 phase step per frame (2*pi*440/44100)
+-    float m_phase;                                      // +0x08
+-    long  m_sampleRate;                                 // +0x0c 44100
+-};
+-
+-long CVtable_012bf014::GetLength()
++long CTestToneAudioStream::GetLength()
+ {
+     return m_sampleRate * 3600;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf014_Read_00c73f10.cpp b/rebuild/src/compiled/00/c7/CVtable012bf014_Read_00c73f10.cpp
+index d3d5bce101..2d1e861f25 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf014_Read_00c73f10.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf014_Read_00c73f10.cpp
+@@ -1,43 +1,20 @@
+-// CVtable_012bf014::Read(SAudioBuffer* buffer, unsigned long frames) -- synthesise `frames` frames of the 440 Hz test tone: one 16-bit sample sin(phase) * 32767 written to every channel of the frame, the phase advanced by the step per frame; returns the frame count
+-// Leaf: ?Read@CVtable_012bf014@@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73F10, 107 bytes, thiscall, ret 8. Callee: __ftol2 0x00BFEA70; the
+-//   float 32767.0f from the pool 0x0129C820; fsin is the /Oi intrinsic of sin.
+-// Identity: slot 3 of vtable 0x012BF014 (xref 0x012BF020); the interface slot is COggVorbisStream::Read 0x00C886B0,
+-//   which reads the same block descriptor (data +0, channels +4; bytes = channels * frames * 2). Descriptive names
+-//   (libpk: no PDB/RTTI).
+-// Shape: VC7.1 turns the unsigned frame loop into a down-counter in the dead buffer argument slot (`jbe` entry test); the channel loop re-reads
+-//   the channel count after every 16-bit store.
++// CTestToneAudioStream::Read(SAudioBuffer* buffer, unsigned long frames) -- writes `frames` frames of the 440 Hz test tone: one 16-bit sample sin(phase) * 32767 for every channel of the frame, then the phase goes on by one step
++// Leaf: ?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73F10, 107 bytes, thiscall.
++// Identity: slot 3 of the class table 0x012BF014, which the constructor 0x00C73EF0 stores; the slots are those of the interface IAudioStream (table 0x012BEFFC).
++// Callee: __ftol2 0x00BFEA70; the float 32767.0f comes from the pool at 0x0129C820; fsin is the /Oi intrinsic of sin.
++// Shape: VC7.1 turns the unsigned frame loop into a down-counter in the dead buffer argument slot (`jbe` entry test); the channel loop reads
++//   the channel count again after every 16-bit store.
++// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?Read@CVtable_012bf014@@UAEJPAUSAudioBuffer@@K@Z.
+ #include <math.h>
+ #pragma intrinsic(sin)
+-struct SAudioBuffer {                                   // the interleaved 16-bit block a stream's Read fills
+-    short*        m_data;                               // +0x00
+-    unsigned long m_channels;                           // +0x04
+-};
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
++#include "libpk/IAudioStream.h"
+ 
+-class IAudioStream {                                    // vtable 0x012BEFFC (landed COggVorbisStream model)
+-public:
+-    virtual ~IAudioStream() {}
+-    virtual long GetLength() = 0;                                      // slot 1
+-    virtual long Seek(unsigned long position, bool exact) = 0;         // slot 2
+-    virtual long Read(SAudioBuffer* buffer, unsigned long frames) = 0; // slot 3
+-    virtual long GetRate() = 0;                                        // slot 4
+-    virtual long GetState() = 0;                                       // slot 5
+-};
+-
+-class CVtable_012bf014 : public IAudioStream {          // vtable 0x012BF014: libpk's 440 Hz test-tone stream
+-public:
+-    CVtable_012bf014(long unused);                      // 0x00C73EF0
+-    virtual long GetLength();                           // 0x00C73EB0
+-    virtual long Seek(unsigned long position, bool exact);   // 0x00C73EC0
+-    virtual long Read(SAudioBuffer* buffer, unsigned long frames);   // 0x00C73F10
+-    virtual long GetRate();                             // 0x00C73ED0
+-    virtual long GetState();                            // 0x00C73EE0
+-    float m_step;                                       // +0x04 phase step per frame (2*pi*440/44100)
+-    float m_phase;                                      // +0x08
+-    long  m_sampleRate;                                 // +0x0c 44100
+-};
+-
+-long CVtable_012bf014::Read(SAudioBuffer* buffer, unsigned long frames)
++long CTestToneAudioStream::Read(SAudioBuffer* buffer, unsigned long frames)
+ {
+     short* out = buffer->m_data;
+     for (unsigned long i = 0; i < frames; ++i) {
+@@ -47,4 +24,4 @@ long CVtable_012bf014::Read(SAudioBuffer* buffer, unsigned long frames)
+         m_phase += m_step;
+     }
+     return frames;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf014_Seek_00c73ec0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf014_Seek_00c73ec0.cpp
+index 32d47042de..e7888aa024 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf014_Seek_00c73ec0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf014_Seek_00c73ec0.cpp
+@@ -1,37 +1,15 @@
+-// CVtable_012bf014::Seek(unsigned long position, bool exact) -- the test tone is endless and stateless in position: any seek succeeds and returns the requested position
+-// Leaf: ?Seek@CVtable_012bf014@@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73EC0, 7 bytes, thiscall, ret 8. No callees.
+-// Identity: slot 2 of vtable 0x012BF014 (xref 0x012BF01C); the interface slot is COggVorbisStream::Seek 0x00C88640
+-//   (position, exact flag; returns the new position or -1). Descriptive names (libpk: no PDB/RTTI).
+-struct SAudioBuffer {                                   // the interleaved 16-bit block a stream's Read fills
+-    short*        m_data;                               // +0x00
+-    unsigned long m_channels;                           // +0x04
+-};
++// CTestToneAudioStream::Seek(unsigned long position, bool exact) -- the test tone is the same everywhere: any seek succeeds and returns the position asked for
++// Leaf: ?Seek@CTestToneAudioStream@@UAEJK_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73EC0, 7 bytes, thiscall.
++// Identity: slot 2 of the class table 0x012BF014, which the constructor 0x00C73EF0 stores; the slots are those of the interface IAudioStream (table 0x012BEFFC).
++// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?Seek@CVtable_012bf014@@UAEJK_N@Z.
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
++#include "libpk/IAudioStream.h"
+ 
+-class IAudioStream {                                    // vtable 0x012BEFFC (landed COggVorbisStream model)
+-public:
+-    virtual ~IAudioStream() {}
+-    virtual long GetLength() = 0;                                      // slot 1
+-    virtual long Seek(unsigned long position, bool exact) = 0;         // slot 2
+-    virtual long Read(SAudioBuffer* buffer, unsigned long frames) = 0; // slot 3
+-    virtual long GetRate() = 0;                                        // slot 4
+-    virtual long GetState() = 0;                                       // slot 5
+-};
+-
+-class CVtable_012bf014 : public IAudioStream {          // vtable 0x012BF014: libpk's 440 Hz test-tone stream
+-public:
+-    CVtable_012bf014(long unused);                      // 0x00C73EF0
+-    virtual long GetLength();                           // 0x00C73EB0
+-    virtual long Seek(unsigned long position, bool exact);   // 0x00C73EC0
+-    virtual long Read(SAudioBuffer* buffer, unsigned long frames);   // 0x00C73F10
+-    virtual long GetRate();                             // 0x00C73ED0
+-    virtual long GetState();                            // 0x00C73EE0
+-    float m_step;                                       // +0x04 phase step per frame (2*pi*440/44100)
+-    float m_phase;                                      // +0x08
+-    long  m_sampleRate;                                 // +0x0c 44100
+-};
+-
+-long CVtable_012bf014::Seek(unsigned long position, bool exact)
++long CTestToneAudioStream::Seek(unsigned long position, bool exact)
+ {
+     return position;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/gapscan_sub00c73ed0_00c73ed0.cpp b/rebuild/src/compiled/00/c7/gapscan_sub00c73ed0_00c73ed0.cpp
+index 10350c2093..ea790e011f 100644
+--- a/rebuild/src/compiled/00/c7/gapscan_sub00c73ed0_00c73ed0.cpp
++++ b/rebuild/src/compiled/00/c7/gapscan_sub00c73ed0_00c73ed0.cpp
+@@ -1,16 +1,15 @@
+-// Leaf: ?GetIntMember_00c73ed0@T@@QAEHXZ
+-// Name: GetIntMember_00c73ed0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0xc. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0xc];
+-    int field;
+-    int GetIntMember_00c73ed0();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c73ed0() { return this->field; }
+\ No newline at end of file
++// CTestToneAudioStream::GetRate() -- the sample rate
++// Leaf: ?GetRate@CTestToneAudioStream@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73ED0, 4 bytes, thiscall.
++// Identity: slot 4 of the class table 0x012BF014, which the constructor 0x00C73EF0 stores; the slots are those of the interface IAudioStream (table 0x012BEFFC).
++// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c73ed0@T@@QAEHXZ.
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
++#include "libpk/IAudioStream.h"
++
++long CTestToneAudioStream::GetRate()
++{
++    return m_sampleRate;
++}
+diff --git a/rebuild/src/compiled/00/c7/gapscan_sub00c73ee0_00c73ee0.cpp b/rebuild/src/compiled/00/c7/gapscan_sub00c73ee0_00c73ee0.cpp
+index 1f5f56abde..015303db03 100644
+--- a/rebuild/src/compiled/00/c7/gapscan_sub00c73ee0_00c73ee0.cpp
++++ b/rebuild/src/compiled/00/c7/gapscan_sub00c73ee0_00c73ee0.cpp
+@@ -1,9 +1,15 @@
+-// Leaf: ?GetIntMember_00c73ee0@T@@QAEHXZ
+-// Name: GetIntMember_00c73ee0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x2. __fastcall this=ecx.
+-struct T { int GetIntMember_00c73ee0(); };
+-int T::GetIntMember_00c73ee0() { return 0x2; }
+\ No newline at end of file
++// CTestToneAudioStream::GetState() -- always 2
++// Leaf: ?GetState@CTestToneAudioStream@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73EE0, 6 bytes, thiscall.
++// Identity: slot 5 of the class table 0x012BF014, which the constructor 0x00C73EF0 stores; the slots are those of the interface IAudioStream (table 0x012BEFFC).
++// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
++// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c73ee0@T@@QAEHXZ.
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
++#include "libpk/IAudioStream.h"
++
++long CTestToneAudioStream::GetState()
++{
++    return 2;
++}
+diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
+index 52d13a503e..62610c1497 100644
+--- a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
++++ b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
+@@ -92,15 +92,15 @@ struct Writer : LHA::CBinaryDataWriter {
+ static Writer output;
+ static unsigned short fileName[3];
+ static bool result;
+-inline CVtable_012b1b40::CVtable_012b1b40(void* p) : Writer(static_cast<LHA::CBinaryDataWriter*>(p))
++inline PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(void* p) : m_pWriter(static_cast<LHA::CBinaryDataWriter*>(p))
+ {
+     if (current) { assert(entered && p==&output); ++made; }
+ }
+-inline void CVtable_012b1b40::Invoke() { abort(); }
++inline bool PKCBinaryDataWriterStream::Write(void*,unsigned int) { abort(); return false; }
+ inline bool FABLE_FASTCALL Process_00c172f0(CProcessor_00c09110* loader, void* name, void* capacity, CRequest_00c09110* request)
+ {
+     assert(entered && loader==current->Loader && name==fileName && (unsigned)capacity==current->Capacity);
+-    assert(static_cast<CVtable_012b1b40*>(request)->Writer==&output && made==1);
++    assert(static_cast<PKCBinaryDataWriterStream*>(request)->m_pWriter==&output && made==1);
+     ++made;
+     return result;
+ }
+@@ -109,7 +109,7 @@ int main()
+ {
+     { PKCProtectionInstance guard(&g_lock_0143bb14); }
+     require(&Process_00c172f0);
+-    CVtable_012b1b40 request(&output);
++    PKCBinaryDataWriterStream request(&output);
+     for (unsigned i=0;i<4096;++i) {
+         CSoundSystem owner(0,0);
+         current=&owner;
+diff --git a/rebuild/tests/00/c1/CActiveFile_OnReadFinished_00c167c0_test.cpp b/rebuild/tests/00/c1/CActiveFile_OnReadFinished_00c167c0_test.cpp
+index 41a5dff086..457c47bfb0 100644
+--- a/rebuild/tests/00/c1/CActiveFile_OnReadFinished_00c167c0_test.cpp
++++ b/rebuild/tests/00/c1/CActiveFile_OnReadFinished_00c167c0_test.cpp
+@@ -1,25 +1,23 @@
+ #include <cstdio>
+ #include <new>
++#define FABLE_RETAIL_PKCWIDESTRING_LIFETIME
++#include "libpk/PKCWideString.h"
+ 
+-struct CActiveFile {
+-    void* m_buffer;
+-};
+-
+-void __fastcall ReleaseAndFreeBuffer_00c167c0(CActiveFile* self);
+-
++// The destructor of the wide string frees the text that it owns and clears the pointer; without a text it does nothing.
+ int main()
+ {
+-    CActiveFile a;
+-    a.m_buffer = operator new(64);
+-    ReleaseAndFreeBuffer_00c167c0(&a);
+-    if (a.m_buffer != 0) { printf("FAIL nonnull\n"); return 1; }
++    void* mem[2];
++    mem[0] = operator new(64);
++    mem[1] = (void*)32;
++    ((PKCWideString*)mem)->~PKCWideString();
++    if (mem[0] != 0) { printf("FAIL nonnull\n"); return 1; }
+ 
+     // null case: must be a no-op, no crash
+-    CActiveFile b;
+-    b.m_buffer = 0;
+-    ReleaseAndFreeBuffer_00c167c0(&b);
+-    if (b.m_buffer != 0) { printf("FAIL nullcase\n"); return 1; }
++    mem[0] = 0;
++    mem[1] = (void*)7;
++    ((PKCWideString*)mem)->~PKCWideString();
++    if (mem[0] != 0 || mem[1] != (void*)7) { printf("FAIL nullcase\n"); return 1; }
+ 
+     printf("ONREADFINISHED_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0_test.cpp b/rebuild/tests/00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0_test.cpp
+index 75db26414e..3bde0d88b9 100644
+--- a/rebuild/tests/00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0_test.cpp
++++ b/rebuild/tests/00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0_test.cpp
+@@ -1,51 +1,27 @@
+-// Independent behaviour test for the _Cons_val +4 forwarder.
+-#include <cstdio>
+-
+-struct Pair;
+-
+-struct AllocSub {
+-    void Cons_val_worker(Pair* a, Pair* b);
+-};
+-struct AllocOuter {
+-    int      lead;
+-    AllocSub sub;
+-    void _Cons_val_fwd(Pair* a, Pair* b);
+-};
+-
+-// Capture what the worker received, to prove the +4 adjust + arg pass-through.
+-static void* g_self;
+-static Pair* g_a;
+-static Pair* g_b;
+-
+-void AllocSub::Cons_val_worker(Pair* a, Pair* b)
++// Behaviour test for 0x00C162A0, SThemeRequest::~SThemeRequest(): it destroys the file name at +0x04, once, and touches nothing else of the request.
++#include <stdio.h>
++#include <string.h>
++#include "../src/compiled/00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0.cpp"
++
++static void* g_destroyed;
++static int g_count;
++template <class T> PKCAutoDeleteArray<T>::~PKCAutoDeleteArray() { }      // the base part of the file name: nothing to free here
++PKCWideString::~PKCWideString()
+ {
+-    g_self = this;
+-    g_a = a;
+-    g_b = b;
+-}
+-
+-// Provide the forwarder body here (matches the source under test).
+-void AllocOuter::_Cons_val_fwd(Pair* a, Pair* b)
+-{
+-    this->sub.Cons_val_worker(a, b);
++    g_destroyed = this;
++    ++g_count;
+ }
+ 
+ int main()
+ {
+-    AllocOuter o;
+-    o.lead = 0x11223344;
+-    Pair* pa = (Pair*)0x1000;
+-    Pair* pb = (Pair*)0x2000;
+-
+-    o._Cons_val_fwd(pa, pb);
+-
+-    void* expect_self = (void*)((char*)&o + 4);
+-    bool ok = (g_self == expect_self) && (g_a == pa) && (g_b == pb);
+-
+-    if (ok) {
+-        printf("CONS_VAL_FWD_OK\n");
+-        return 0;
+-    }
+-    printf("CONS_VAL_FWD_FAIL self=%p exp=%p\n", g_self, expect_self);
+-    return 1;
+-}
+\ No newline at end of file
++    long storage[sizeof(SThemeRequest) / sizeof(long) + 1];
++    long before[sizeof(SThemeRequest) / sizeof(long) + 1];
++    unsigned int i;
++    for (i = 0; i < sizeof(storage) / sizeof(storage[0]); ++i)
++        storage[i] = 0x11223344 + i;
++    memcpy(before, storage, sizeof(storage));
++    EmitRequestDestructor((SThemeRequest*)storage);
++    bool ok = g_count == 1 && g_destroyed == (char*)storage + 4 && memcmp(before, storage, sizeof(storage)) == 0;
++    printf(ok ? "CONS_VAL_FWD_OK\n" : "CONS_VAL_FWD_FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0_test.cpp b/rebuild/tests/00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0_test.cpp
+index 0043a700fd..8122f04d82 100644
+--- a/rebuild/tests/00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0_test.cpp
++++ b/rebuild/tests/00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0_test.cpp
+@@ -1,7 +1,7 @@
+ #include <cstdio>
+ #include <cstring>
+ #include <new>
+-// Behaviour model of SPKVoiceSettings::SPKVoiceSettings() @ 0x00C2D1A0 (libpk, descriptive name): id 0, the reference
++// Behaviour model of SThemeRequest::SThemeRequest() @ 0x00C2D1A0 (libpk, descriptive name): id 0, the reference
+ // constructed by SPKReference() (stand-in), enabled 1, priority 0, delay 0, gain 1.0f.
+ static int gRefCtorCalls = 0;
+ struct SPKReference {
+@@ -9,23 +9,23 @@ struct SPKReference {
+     void* m_pOwner;
+     SPKReference() : m_pObject(0), m_pOwner(0) { ++gRefCtorCalls; }   // stand-in for 0x00C167B0
+ };
+-struct SPKVoiceSettings {
++struct SThemeRequest {
+     unsigned int m_id;
+     SPKReference m_reference;
+     int          m_enabled;
+     int          m_priority;
+     int          m_delay;
+     float        m_gain;
+-    SPKVoiceSettings();
++    SThemeRequest();
+ };
+-SPKVoiceSettings::SPKVoiceSettings() : m_id(0), m_enabled(1), m_priority(0), m_delay(0), m_gain(1.0f)
++SThemeRequest::SThemeRequest() : m_id(0), m_enabled(1), m_priority(0), m_delay(0), m_gain(1.0f)
+ {
+ }
+ int main()
+ {
+-    union { double align; unsigned char bytes[sizeof(SPKVoiceSettings)]; } buf;
++    union { double align; unsigned char bytes[sizeof(SThemeRequest)]; } buf;
+     std::memset(buf.bytes, 0x5A, sizeof(buf.bytes));
+-    SPKVoiceSettings* v = new (buf.bytes) SPKVoiceSettings;
++    SThemeRequest* v = new (buf.bytes) SThemeRequest;
+     float d = v->m_gain - 1.0f;
+     bool ok = v->m_id == 0 && v->m_enabled == 1 && v->m_priority == 0 && v->m_delay == 0 && d < 1e-6f && d > -1e-6f &&
+               gRefCtorCalls == 1 && v->m_reference.m_pObject == 0;
+diff --git a/rebuild/tests/00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130_test.cpp b/rebuild/tests/00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130_test.cpp
+index d95c87f44b..b06b31d02b 100644
+--- a/rebuild/tests/00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130_test.cpp
++++ b/rebuild/tests/00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for the CActivationReceptor_00c38b20 constructor (0x00C39130): construction order of the five
++// Behaviour test for the CInstance constructor (0x00C39130): construction order of the five
+ // head+entry parts (each entry built from its own part and 1), the state word, registry and interpolated float, and
+ // the tail words, through a copy of the model with logging constructors.
+ #include <cstdio>
+diff --git a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a700_test.cpp b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a700_test.cpp
+index 2291b1f239..5a16096ea4 100644
+--- a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a700_test.cpp
++++ b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a700_test.cpp
+@@ -2,59 +2,48 @@
+ #include <cstdio>
+ #include <cstddef>
+ #include <new>
+-struct CBase_00c1c810 {
+-    void* m_data;
+-    CBase_00c1c810();                                    // 0x00C1C810
+-    ~CBase_00c1c810();                                   // 0x00C1C820
+-};
+-struct CScriptEntry_00c39290 : CBase_00c1c810 { unsigned char _pad[0x14]; void* m_pFirst; void* m_member; CScriptEntry_00c39290(void* first, void* second); };   // 0x00C39290
+-
+-class CUnprovenBase_00c39d30 {                           // 12 bytes, vtable 0x012B5484
+-public:
+-    CUnprovenBase_00c39d30();                            // 0x00C39D30
+-    virtual void v00();
+-    void* Field04;
+-    void* Field08;
+-};
+-
+-struct CInstanceFinalChannel {   // 0x2C
+-    CUnprovenBase_00c39d30 m_head;                       // +0x00
+-    CScriptEntry_00c39290 m_entry;                       // +0x0C
+-    CInstanceFinalChannel();
+-    ~CInstanceFinalChannel();                           // 0x00C39BA0
+-};
++#include "libpk/CInstance.h"
+ 
+ static int g_order = 0, g_queue = 0, g_entry = 0, g_fails = 0;
+ static void* g_queueThis = 0;
+ static void* g_entryThis = 0;
+-CBase_00c1c810::CBase_00c1c810() { m_data = 0; }
+-CBase_00c1c810::~CBase_00c1c810() { }
+-CUnprovenBase_00c39d30::CUnprovenBase_00c39d30() { g_queue = ++g_order; g_queueThis = this; }
+-void CUnprovenBase_00c39d30::v00() { }
+-CScriptEntry_00c39290::CScriptEntry_00c39290(void* first, void* second)
++static CMessageQueue* g_queueArgument = 0;
++static long g_maximum = 0;
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCSemaphore::PKCSemaphore(long, long) { }
++PKCSemaphore::~PKCSemaphore() { }
++template <class T> T PKCOneShotQueue<T>::Take() { return Value; }
++template <class T> void PKCOneShotQueue<T>::Put(const T&) { }
++template <class T> int PKCOneShotQueue<T>::HasValue() { return 0; }
++template <class T> int PKCOneShotQueue<T>::Count() { return 0; }
++template <> PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue() { g_queue = ++g_order; g_queueThis = this; }
++CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1)
+ {
+     g_entry = ++g_order;
+     g_entryThis = this;
+-    m_pFirst = first;
+-    m_member = second;
++    g_queueArgument = queue;
++    g_maximum = maximum;
+ }
+ 
+ // The row's object is the whole unit of 0x00C39130: its other callees only have to link; none of them runs in this test.
+ CInstanceFinalChannel::~CInstanceFinalChannel() { }
+-struct CSlotTable_00c39f10 { CSlotTable_00c39f10(); }; CSlotTable_00c39f10::CSlotTable_00c39f10() { }
+-struct CScriptEntry_00c39450 { CScriptEntry_00c39450(void*, void*); }; CScriptEntry_00c39450::CScriptEntry_00c39450(void*, void*) { }
+-struct CInstanceFormatChannel { ~CInstanceFormatChannel(); }; CInstanceFormatChannel::~CInstanceFormatChannel() { }
+-struct CSlotTable_00c3a110 { CSlotTable_00c3a110(); }; CSlotTable_00c3a110::CSlotTable_00c3a110() { }
+-struct CScriptEntry_00c39610 { CScriptEntry_00c39610(void*, void*); }; CScriptEntry_00c39610::CScriptEntry_00c39610(void*, void*) { }
+-struct CInstanceFrameChannel { ~CInstanceFrameChannel(); }; CInstanceFrameChannel::~CInstanceFrameChannel() { }
+-struct CSlotTable_00c3a310 { CSlotTable_00c3a310(); }; CSlotTable_00c3a310::CSlotTable_00c3a310() { }
+-struct CScriptEntry_00c397d0 { CScriptEntry_00c397d0(void*, void*); }; CScriptEntry_00c397d0::CScriptEntry_00c397d0(void*, void*) { }
+-struct CInstanceStartChannel { ~CInstanceStartChannel(); }; CInstanceStartChannel::~CInstanceStartChannel() { }
+-struct CUnprovenBase_00c3a520 { CUnprovenBase_00c3a520(); }; CUnprovenBase_00c3a520::CUnprovenBase_00c3a520() { }
+-struct CScriptEntry_00c39990 { CScriptEntry_00c39990(void*, void*); }; CScriptEntry_00c39990::CScriptEntry_00c39990(void*, void*) { }
+-struct CInstanceStopChannel { ~CInstanceStopChannel(); }; CInstanceStopChannel::~CInstanceStopChannel() { }
+-struct CASyncDecoder { CASyncDecoder(); ~CASyncDecoder(); }; CASyncDecoder::CASyncDecoder() { } CASyncDecoder::~CASyncDecoder() { }
+-struct CInterpolatedFloat { CInterpolatedFloat(float, float); }; CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++template <> PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue() { }
++CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFormatChannel::~CInstanceFormatChannel() { }
++template <> PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue() { }
++CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFrameChannel::~CInstanceFrameChannel() { }
++template <> PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue() { }
++CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStartChannel::~CInstanceStartChannel() { }
++template <> PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue() { }
++CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStopChannel::~CInstanceStopChannel() { }
++CASyncDecoder::CASyncDecoder() { }
++CASyncDecoder::~CASyncDecoder() { }
++CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++CInterpolatedFloat::~CInterpolatedFloat() { }
+ 
+ int main()
+ {
+@@ -62,7 +51,7 @@ int main()
+     CInstanceFinalChannel* channel = new (storage) CInstanceFinalChannel;
+     if ((void*)channel != (void*)storage || g_queue != 1 || g_entry != 2) ++g_fails;
+     if (g_queueThis != (void*)&channel->m_head || g_entryThis != (void*)&channel->m_entry) ++g_fails;
+-    if (channel->m_entry.m_pFirst != (void*)channel || channel->m_entry.m_member != (void*)1) ++g_fails;
++    if ((void*)g_queueArgument != (void*)channel || g_maximum != 1) ++g_fails;
+     std::printf(g_fails ? "00c3a700_TEST FAIL\n" : "00c3a700_TEST PASS\n");
+     return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a720_test.cpp b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a720_test.cpp
+index 77fd580f53..0418660f5a 100644
+--- a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a720_test.cpp
++++ b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a720_test.cpp
+@@ -2,58 +2,48 @@
+ #include <cstdio>
+ #include <cstddef>
+ #include <new>
+-struct CBase_00c1c810 {
+-    void* m_data;
+-    CBase_00c1c810();                                    // 0x00C1C810
+-    ~CBase_00c1c810();                                   // 0x00C1C820
+-};
+-struct CScriptEntry_00c39450 : CBase_00c1c810 { unsigned char _pad[0x14]; void* m_pFirst; void* m_member; CScriptEntry_00c39450(void* first, void* second); };   // 0x00C39450
+-
+-struct CSlotTable_00c39f10 {                             // 0x14 bytes, vtable 0x012B5494
+-    virtual void v00();
+-    unsigned long m_slots[3];
+-    unsigned long m_count;
+-    CSlotTable_00c39f10();                               // 0x00C39F10
+-};
+-
+-struct CInstanceFormatChannel {          // 0x34
+-    CSlotTable_00c39f10 m_head;                       // +0x00
+-    CScriptEntry_00c39450 m_entry;                       // +0x14
+-    CInstanceFormatChannel();
+-    ~CInstanceFormatChannel();                                 // 0x00C39BF0
+-};
++#include "libpk/CInstance.h"
+ 
+ static int g_order = 0, g_queue = 0, g_entry = 0, g_fails = 0;
+ static void* g_queueThis = 0;
+ static void* g_entryThis = 0;
+-CBase_00c1c810::CBase_00c1c810() { m_data = 0; }
+-CBase_00c1c810::~CBase_00c1c810() { }
+-CSlotTable_00c39f10::CSlotTable_00c39f10() { g_queue = ++g_order; g_queueThis = this; }
+-void CSlotTable_00c39f10::v00() { }
+-CScriptEntry_00c39450::CScriptEntry_00c39450(void* first, void* second)
++static CMessageQueue* g_queueArgument = 0;
++static long g_maximum = 0;
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCSemaphore::PKCSemaphore(long, long) { }
++PKCSemaphore::~PKCSemaphore() { }
++template <class T> T PKCOneShotQueue<T>::Take() { return Value; }
++template <class T> void PKCOneShotQueue<T>::Put(const T&) { }
++template <class T> int PKCOneShotQueue<T>::HasValue() { return 0; }
++template <class T> int PKCOneShotQueue<T>::Count() { return 0; }
++template <> PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue() { g_queue = ++g_order; g_queueThis = this; }
++CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1)
+ {
+     g_entry = ++g_order;
+     g_entryThis = this;
+-    m_pFirst = first;
+-    m_member = second;
++    g_queueArgument = queue;
++    g_maximum = maximum;
+ }
+ 
+ // The row's object is the whole unit of 0x00C39130: its other callees only have to link; none of them runs in this test.
+ CInstanceFormatChannel::~CInstanceFormatChannel() { }
+-struct CUnprovenBase_00c39d30 { CUnprovenBase_00c39d30(); }; CUnprovenBase_00c39d30::CUnprovenBase_00c39d30() { }
+-struct CScriptEntry_00c39290 { CScriptEntry_00c39290(void*, void*); }; CScriptEntry_00c39290::CScriptEntry_00c39290(void*, void*) { }
+-struct CInstanceFinalChannel { ~CInstanceFinalChannel(); }; CInstanceFinalChannel::~CInstanceFinalChannel() { }
+-struct CSlotTable_00c3a110 { CSlotTable_00c3a110(); }; CSlotTable_00c3a110::CSlotTable_00c3a110() { }
+-struct CScriptEntry_00c39610 { CScriptEntry_00c39610(void*, void*); }; CScriptEntry_00c39610::CScriptEntry_00c39610(void*, void*) { }
+-struct CInstanceFrameChannel { ~CInstanceFrameChannel(); }; CInstanceFrameChannel::~CInstanceFrameChannel() { }
+-struct CSlotTable_00c3a310 { CSlotTable_00c3a310(); }; CSlotTable_00c3a310::CSlotTable_00c3a310() { }
+-struct CScriptEntry_00c397d0 { CScriptEntry_00c397d0(void*, void*); }; CScriptEntry_00c397d0::CScriptEntry_00c397d0(void*, void*) { }
+-struct CInstanceStartChannel { ~CInstanceStartChannel(); }; CInstanceStartChannel::~CInstanceStartChannel() { }
+-struct CUnprovenBase_00c3a520 { CUnprovenBase_00c3a520(); }; CUnprovenBase_00c3a520::CUnprovenBase_00c3a520() { }
+-struct CScriptEntry_00c39990 { CScriptEntry_00c39990(void*, void*); }; CScriptEntry_00c39990::CScriptEntry_00c39990(void*, void*) { }
+-struct CInstanceStopChannel { ~CInstanceStopChannel(); }; CInstanceStopChannel::~CInstanceStopChannel() { }
+-struct CASyncDecoder { CASyncDecoder(); ~CASyncDecoder(); }; CASyncDecoder::CASyncDecoder() { } CASyncDecoder::~CASyncDecoder() { }
+-struct CInterpolatedFloat { CInterpolatedFloat(float, float); }; CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++template <> PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue() { }
++CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFinalChannel::~CInstanceFinalChannel() { }
++template <> PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue() { }
++CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFrameChannel::~CInstanceFrameChannel() { }
++template <> PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue() { }
++CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStartChannel::~CInstanceStartChannel() { }
++template <> PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue() { }
++CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStopChannel::~CInstanceStopChannel() { }
++CASyncDecoder::CASyncDecoder() { }
++CASyncDecoder::~CASyncDecoder() { }
++CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++CInterpolatedFloat::~CInterpolatedFloat() { }
+ 
+ int main()
+ {
+@@ -61,7 +51,7 @@ int main()
+     CInstanceFormatChannel* channel = new (storage) CInstanceFormatChannel;
+     if ((void*)channel != (void*)storage || g_queue != 1 || g_entry != 2) ++g_fails;
+     if (g_queueThis != (void*)&channel->m_head || g_entryThis != (void*)&channel->m_entry) ++g_fails;
+-    if (channel->m_entry.m_pFirst != (void*)channel || channel->m_entry.m_member != (void*)1) ++g_fails;
++    if ((void*)g_queueArgument != (void*)channel || g_maximum != 1) ++g_fails;
+     std::printf(g_fails ? "00c3a720_TEST FAIL\n" : "00c3a720_TEST PASS\n");
+     return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a740_test.cpp b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a740_test.cpp
+index 58230aada0..78e4118a28 100644
+--- a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a740_test.cpp
++++ b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a740_test.cpp
+@@ -2,58 +2,48 @@
+ #include <cstdio>
+ #include <cstddef>
+ #include <new>
+-struct CBase_00c1c810 {
+-    void* m_data;
+-    CBase_00c1c810();                                    // 0x00C1C810
+-    ~CBase_00c1c810();                                   // 0x00C1C820
+-};
+-struct CScriptEntry_00c39610 : CBase_00c1c810 { unsigned char _pad[0x14]; void* m_pFirst; void* m_member; CScriptEntry_00c39610(void* first, void* second); };   // 0x00C39610
+-
+-struct CSlotTable_00c3a110 {                             // 0x14 bytes
+-    virtual void v00();
+-    unsigned long m_slots[3];
+-    unsigned long m_count;
+-    CSlotTable_00c3a110();                               // 0x00C3A110
+-};
+-
+-struct CInstanceFrameChannel {          // 0x34
+-    CSlotTable_00c3a110 m_head;                       // +0x00
+-    CScriptEntry_00c39610 m_entry;                       // +0x14
+-    CInstanceFrameChannel();
+-    ~CInstanceFrameChannel();                                 // 0x00C39C40
+-};
++#include "libpk/CInstance.h"
+ 
+ static int g_order = 0, g_queue = 0, g_entry = 0, g_fails = 0;
+ static void* g_queueThis = 0;
+ static void* g_entryThis = 0;
+-CBase_00c1c810::CBase_00c1c810() { m_data = 0; }
+-CBase_00c1c810::~CBase_00c1c810() { }
+-CSlotTable_00c3a110::CSlotTable_00c3a110() { g_queue = ++g_order; g_queueThis = this; }
+-void CSlotTable_00c3a110::v00() { }
+-CScriptEntry_00c39610::CScriptEntry_00c39610(void* first, void* second)
++static CMessageQueue* g_queueArgument = 0;
++static long g_maximum = 0;
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCSemaphore::PKCSemaphore(long, long) { }
++PKCSemaphore::~PKCSemaphore() { }
++template <class T> T PKCOneShotQueue<T>::Take() { return Value; }
++template <class T> void PKCOneShotQueue<T>::Put(const T&) { }
++template <class T> int PKCOneShotQueue<T>::HasValue() { return 0; }
++template <class T> int PKCOneShotQueue<T>::Count() { return 0; }
++template <> PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue() { g_queue = ++g_order; g_queueThis = this; }
++CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1)
+ {
+     g_entry = ++g_order;
+     g_entryThis = this;
+-    m_pFirst = first;
+-    m_member = second;
++    g_queueArgument = queue;
++    g_maximum = maximum;
+ }
+ 
+ // The row's object is the whole unit of 0x00C39130: its other callees only have to link; none of them runs in this test.
+ CInstanceFrameChannel::~CInstanceFrameChannel() { }
+-struct CUnprovenBase_00c39d30 { CUnprovenBase_00c39d30(); }; CUnprovenBase_00c39d30::CUnprovenBase_00c39d30() { }
+-struct CScriptEntry_00c39290 { CScriptEntry_00c39290(void*, void*); }; CScriptEntry_00c39290::CScriptEntry_00c39290(void*, void*) { }
+-struct CInstanceFinalChannel { ~CInstanceFinalChannel(); }; CInstanceFinalChannel::~CInstanceFinalChannel() { }
+-struct CSlotTable_00c39f10 { CSlotTable_00c39f10(); }; CSlotTable_00c39f10::CSlotTable_00c39f10() { }
+-struct CScriptEntry_00c39450 { CScriptEntry_00c39450(void*, void*); }; CScriptEntry_00c39450::CScriptEntry_00c39450(void*, void*) { }
+-struct CInstanceFormatChannel { ~CInstanceFormatChannel(); }; CInstanceFormatChannel::~CInstanceFormatChannel() { }
+-struct CSlotTable_00c3a310 { CSlotTable_00c3a310(); }; CSlotTable_00c3a310::CSlotTable_00c3a310() { }
+-struct CScriptEntry_00c397d0 { CScriptEntry_00c397d0(void*, void*); }; CScriptEntry_00c397d0::CScriptEntry_00c397d0(void*, void*) { }
+-struct CInstanceStartChannel { ~CInstanceStartChannel(); }; CInstanceStartChannel::~CInstanceStartChannel() { }
+-struct CUnprovenBase_00c3a520 { CUnprovenBase_00c3a520(); }; CUnprovenBase_00c3a520::CUnprovenBase_00c3a520() { }
+-struct CScriptEntry_00c39990 { CScriptEntry_00c39990(void*, void*); }; CScriptEntry_00c39990::CScriptEntry_00c39990(void*, void*) { }
+-struct CInstanceStopChannel { ~CInstanceStopChannel(); }; CInstanceStopChannel::~CInstanceStopChannel() { }
+-struct CASyncDecoder { CASyncDecoder(); ~CASyncDecoder(); }; CASyncDecoder::CASyncDecoder() { } CASyncDecoder::~CASyncDecoder() { }
+-struct CInterpolatedFloat { CInterpolatedFloat(float, float); }; CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++template <> PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue() { }
++CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFinalChannel::~CInstanceFinalChannel() { }
++template <> PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue() { }
++CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFormatChannel::~CInstanceFormatChannel() { }
++template <> PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue() { }
++CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStartChannel::~CInstanceStartChannel() { }
++template <> PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue() { }
++CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStopChannel::~CInstanceStopChannel() { }
++CASyncDecoder::CASyncDecoder() { }
++CASyncDecoder::~CASyncDecoder() { }
++CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++CInterpolatedFloat::~CInterpolatedFloat() { }
+ 
+ int main()
+ {
+@@ -61,7 +51,7 @@ int main()
+     CInstanceFrameChannel* channel = new (storage) CInstanceFrameChannel;
+     if ((void*)channel != (void*)storage || g_queue != 1 || g_entry != 2) ++g_fails;
+     if (g_queueThis != (void*)&channel->m_head || g_entryThis != (void*)&channel->m_entry) ++g_fails;
+-    if (channel->m_entry.m_pFirst != (void*)channel || channel->m_entry.m_member != (void*)1) ++g_fails;
++    if ((void*)g_queueArgument != (void*)channel || g_maximum != 1) ++g_fails;
+     std::printf(g_fails ? "00c3a740_TEST FAIL\n" : "00c3a740_TEST PASS\n");
+     return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a760_test.cpp b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a760_test.cpp
+index 2dbc5ebde2..807d2fb1c4 100644
+--- a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a760_test.cpp
++++ b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a760_test.cpp
+@@ -2,58 +2,48 @@
+ #include <cstdio>
+ #include <cstddef>
+ #include <new>
+-struct CBase_00c1c810 {
+-    void* m_data;
+-    CBase_00c1c810();                                    // 0x00C1C810
+-    ~CBase_00c1c810();                                   // 0x00C1C820
+-};
+-struct CScriptEntry_00c397d0 : CBase_00c1c810 { unsigned char _pad[0x14]; void* m_pFirst; void* m_member; CScriptEntry_00c397d0(void* first, void* second); };   // 0x00C397D0
+-
+-struct CSlotTable_00c3a310 {                             // 0x18 bytes
+-    virtual void v00();
+-    unsigned long m_slots[4];
+-    unsigned long m_count;
+-    CSlotTable_00c3a310();                               // 0x00C3A310
+-};
+-
+-struct CInstanceStartChannel {          // 0x38
+-    CSlotTable_00c3a310 m_head;                       // +0x00
+-    CScriptEntry_00c397d0 m_entry;                       // +0x18
+-    CInstanceStartChannel();
+-    ~CInstanceStartChannel();                                 // 0x00C39C90
+-};
++#include "libpk/CInstance.h"
+ 
+ static int g_order = 0, g_queue = 0, g_entry = 0, g_fails = 0;
+ static void* g_queueThis = 0;
+ static void* g_entryThis = 0;
+-CBase_00c1c810::CBase_00c1c810() { m_data = 0; }
+-CBase_00c1c810::~CBase_00c1c810() { }
+-CSlotTable_00c3a310::CSlotTable_00c3a310() { g_queue = ++g_order; g_queueThis = this; }
+-void CSlotTable_00c3a310::v00() { }
+-CScriptEntry_00c397d0::CScriptEntry_00c397d0(void* first, void* second)
++static CMessageQueue* g_queueArgument = 0;
++static long g_maximum = 0;
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCSemaphore::PKCSemaphore(long, long) { }
++PKCSemaphore::~PKCSemaphore() { }
++template <class T> T PKCOneShotQueue<T>::Take() { return Value; }
++template <class T> void PKCOneShotQueue<T>::Put(const T&) { }
++template <class T> int PKCOneShotQueue<T>::HasValue() { return 0; }
++template <class T> int PKCOneShotQueue<T>::Count() { return 0; }
++template <> PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue() { g_queue = ++g_order; g_queueThis = this; }
++CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1)
+ {
+     g_entry = ++g_order;
+     g_entryThis = this;
+-    m_pFirst = first;
+-    m_member = second;
++    g_queueArgument = queue;
++    g_maximum = maximum;
+ }
+ 
+ // The row's object is the whole unit of 0x00C39130: its other callees only have to link; none of them runs in this test.
+ CInstanceStartChannel::~CInstanceStartChannel() { }
+-struct CUnprovenBase_00c39d30 { CUnprovenBase_00c39d30(); }; CUnprovenBase_00c39d30::CUnprovenBase_00c39d30() { }
+-struct CScriptEntry_00c39290 { CScriptEntry_00c39290(void*, void*); }; CScriptEntry_00c39290::CScriptEntry_00c39290(void*, void*) { }
+-struct CInstanceFinalChannel { ~CInstanceFinalChannel(); }; CInstanceFinalChannel::~CInstanceFinalChannel() { }
+-struct CSlotTable_00c39f10 { CSlotTable_00c39f10(); }; CSlotTable_00c39f10::CSlotTable_00c39f10() { }
+-struct CScriptEntry_00c39450 { CScriptEntry_00c39450(void*, void*); }; CScriptEntry_00c39450::CScriptEntry_00c39450(void*, void*) { }
+-struct CInstanceFormatChannel { ~CInstanceFormatChannel(); }; CInstanceFormatChannel::~CInstanceFormatChannel() { }
+-struct CSlotTable_00c3a110 { CSlotTable_00c3a110(); }; CSlotTable_00c3a110::CSlotTable_00c3a110() { }
+-struct CScriptEntry_00c39610 { CScriptEntry_00c39610(void*, void*); }; CScriptEntry_00c39610::CScriptEntry_00c39610(void*, void*) { }
+-struct CInstanceFrameChannel { ~CInstanceFrameChannel(); }; CInstanceFrameChannel::~CInstanceFrameChannel() { }
+-struct CUnprovenBase_00c3a520 { CUnprovenBase_00c3a520(); }; CUnprovenBase_00c3a520::CUnprovenBase_00c3a520() { }
+-struct CScriptEntry_00c39990 { CScriptEntry_00c39990(void*, void*); }; CScriptEntry_00c39990::CScriptEntry_00c39990(void*, void*) { }
+-struct CInstanceStopChannel { ~CInstanceStopChannel(); }; CInstanceStopChannel::~CInstanceStopChannel() { }
+-struct CASyncDecoder { CASyncDecoder(); ~CASyncDecoder(); }; CASyncDecoder::CASyncDecoder() { } CASyncDecoder::~CASyncDecoder() { }
+-struct CInterpolatedFloat { CInterpolatedFloat(float, float); }; CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++template <> PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue() { }
++CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFinalChannel::~CInstanceFinalChannel() { }
++template <> PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue() { }
++CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFormatChannel::~CInstanceFormatChannel() { }
++template <> PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue() { }
++CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFrameChannel::~CInstanceFrameChannel() { }
++template <> PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue() { }
++CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStopChannel::~CInstanceStopChannel() { }
++CASyncDecoder::CASyncDecoder() { }
++CASyncDecoder::~CASyncDecoder() { }
++CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++CInterpolatedFloat::~CInterpolatedFloat() { }
+ 
+ int main()
+ {
+@@ -61,7 +51,7 @@ int main()
+     CInstanceStartChannel* channel = new (storage) CInstanceStartChannel;
+     if ((void*)channel != (void*)storage || g_queue != 1 || g_entry != 2) ++g_fails;
+     if (g_queueThis != (void*)&channel->m_head || g_entryThis != (void*)&channel->m_entry) ++g_fails;
+-    if (channel->m_entry.m_pFirst != (void*)channel || channel->m_entry.m_member != (void*)1) ++g_fails;
++    if ((void*)g_queueArgument != (void*)channel || g_maximum != 1) ++g_fails;
+     std::printf(g_fails ? "00c3a760_TEST FAIL\n" : "00c3a760_TEST PASS\n");
+     return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a780_test.cpp b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a780_test.cpp
+index 820ab7ec0b..19be98dec4 100644
+--- a/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a780_test.cpp
++++ b/rebuild/tests/00/c3/CThingNoiseDef_Transfer_00c3a780_test.cpp
+@@ -2,59 +2,48 @@
+ #include <cstdio>
+ #include <cstddef>
+ #include <new>
+-struct CBase_00c1c810 {
+-    void* m_data;
+-    CBase_00c1c810();                                    // 0x00C1C810
+-    ~CBase_00c1c810();                                   // 0x00C1C820
+-};
+-struct CScriptEntry_00c39990 : CBase_00c1c810 { unsigned char _pad[0x14]; void* m_pFirst; void* m_member; CScriptEntry_00c39990(void* first, void* second); };   // 0x00C39990
+-
+-class CUnprovenBase_00c3a520 {                           // 12 bytes, vtable 0x012B54C4
+-public:
+-    CUnprovenBase_00c3a520();                            // 0x00C3A520
+-    virtual void v00();
+-    void* Field04;
+-    void* Field08;
+-};
+-
+-struct CInstanceStopChannel {       // 0x2C
+-    CUnprovenBase_00c3a520 m_head;                       // +0x00
+-    CScriptEntry_00c39990 m_entry;                       // +0x0C
+-    CInstanceStopChannel();
+-    ~CInstanceStopChannel();                                 // 0x00C39CE0
+-};
++#include "libpk/CInstance.h"
+ 
+ static int g_order = 0, g_queue = 0, g_entry = 0, g_fails = 0;
+ static void* g_queueThis = 0;
+ static void* g_entryThis = 0;
+-CBase_00c1c810::CBase_00c1c810() { m_data = 0; }
+-CBase_00c1c810::~CBase_00c1c810() { }
+-CUnprovenBase_00c3a520::CUnprovenBase_00c3a520() { g_queue = ++g_order; g_queueThis = this; }
+-void CUnprovenBase_00c3a520::v00() { }
+-CScriptEntry_00c39990::CScriptEntry_00c39990(void* first, void* second)
++static CMessageQueue* g_queueArgument = 0;
++static long g_maximum = 0;
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCSemaphore::PKCSemaphore(long, long) { }
++PKCSemaphore::~PKCSemaphore() { }
++template <class T> T PKCOneShotQueue<T>::Take() { return Value; }
++template <class T> void PKCOneShotQueue<T>::Put(const T&) { }
++template <class T> int PKCOneShotQueue<T>::HasValue() { return 0; }
++template <class T> int PKCOneShotQueue<T>::Count() { return 0; }
++template <> PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue() { g_queue = ++g_order; g_queueThis = this; }
++CInstanceStopMailbox::CInstanceStopMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1)
+ {
+     g_entry = ++g_order;
+     g_entryThis = this;
+-    m_pFirst = first;
+-    m_member = second;
++    g_queueArgument = queue;
++    g_maximum = maximum;
+ }
+ 
+ // The row's object is the whole unit of 0x00C39130: its other callees only have to link; none of them runs in this test.
+ CInstanceStopChannel::~CInstanceStopChannel() { }
+-struct CUnprovenBase_00c39d30 { CUnprovenBase_00c39d30(); }; CUnprovenBase_00c39d30::CUnprovenBase_00c39d30() { }
+-struct CScriptEntry_00c39290 { CScriptEntry_00c39290(void*, void*); }; CScriptEntry_00c39290::CScriptEntry_00c39290(void*, void*) { }
+-struct CInstanceFinalChannel { ~CInstanceFinalChannel(); }; CInstanceFinalChannel::~CInstanceFinalChannel() { }
+-struct CSlotTable_00c39f10 { CSlotTable_00c39f10(); }; CSlotTable_00c39f10::CSlotTable_00c39f10() { }
+-struct CScriptEntry_00c39450 { CScriptEntry_00c39450(void*, void*); }; CScriptEntry_00c39450::CScriptEntry_00c39450(void*, void*) { }
+-struct CInstanceFormatChannel { ~CInstanceFormatChannel(); }; CInstanceFormatChannel::~CInstanceFormatChannel() { }
+-struct CSlotTable_00c3a110 { CSlotTable_00c3a110(); }; CSlotTable_00c3a110::CSlotTable_00c3a110() { }
+-struct CScriptEntry_00c39610 { CScriptEntry_00c39610(void*, void*); }; CScriptEntry_00c39610::CScriptEntry_00c39610(void*, void*) { }
+-struct CInstanceFrameChannel { ~CInstanceFrameChannel(); }; CInstanceFrameChannel::~CInstanceFrameChannel() { }
+-struct CSlotTable_00c3a310 { CSlotTable_00c3a310(); }; CSlotTable_00c3a310::CSlotTable_00c3a310() { }
+-struct CScriptEntry_00c397d0 { CScriptEntry_00c397d0(void*, void*); }; CScriptEntry_00c397d0::CScriptEntry_00c397d0(void*, void*) { }
+-struct CInstanceStartChannel { ~CInstanceStartChannel(); }; CInstanceStartChannel::~CInstanceStartChannel() { }
+-struct CASyncDecoder { CASyncDecoder(); ~CASyncDecoder(); }; CASyncDecoder::CASyncDecoder() { } CASyncDecoder::~CASyncDecoder() { }
+-struct CInterpolatedFloat { CInterpolatedFloat(float, float); }; CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++template <> PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue() { }
++CInstanceFinalMailbox::CInstanceFinalMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFinalChannel::~CInstanceFinalChannel() { }
++template <> PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue() { }
++CInstanceFormatMailbox::CInstanceFormatMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFormatChannel::~CInstanceFormatChannel() { }
++template <> PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue() { }
++CInstanceFrameMailbox::CInstanceFrameMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceFrameChannel::~CInstanceFrameChannel() { }
++template <> PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue() { }
++CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum) : m_semaphore(0, 1) { }
++CInstanceStartChannel::~CInstanceStartChannel() { }
++CASyncDecoder::CASyncDecoder() { }
++CASyncDecoder::~CASyncDecoder() { }
++CInterpolatedFloat::CInterpolatedFloat(float, float) { }
++CInterpolatedFloat::~CInterpolatedFloat() { }
+ 
+ int main()
+ {
+@@ -62,7 +51,7 @@ int main()
+     CInstanceStopChannel* channel = new (storage) CInstanceStopChannel;
+     if ((void*)channel != (void*)storage || g_queue != 1 || g_entry != 2) ++g_fails;
+     if (g_queueThis != (void*)&channel->m_head || g_entryThis != (void*)&channel->m_entry) ++g_fails;
+-    if (channel->m_entry.m_pFirst != (void*)channel || channel->m_entry.m_member != (void*)1) ++g_fails;
++    if ((void*)g_queueArgument != (void*)channel || g_maximum != 1) ++g_fails;
+     std::printf(g_fails ? "00c3a780_TEST FAIL\n" : "00c3a780_TEST PASS\n");
+     return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210b1c_01210b1c.cpp b/rebuild/src/compiled/01/21/global_Unwind01210b1c_01210b1c.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210b1c_01210b1c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210b1c_01210b1c.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210B1C of _unattributed::unattributed_Process00c09110_00c09110 (parent @ 0x00C09110): VC7.1 emits the
++// EH unwind funclet @ 0x01210B1C of CSoundSystem::ExtractMetaData (parent @ 0x00C09110): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210b24_01210b24.cpp b/rebuild/src/compiled/01/21/global_Unwind01210b24_01210b24.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210b24_01210b24.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210b24_01210b24.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210B24 of _unattributed::unattributed_Process00c09110_00c09110 (parent @ 0x00C09110): VC7.1 emits the
++// EH unwind funclet @ 0x01210B24 of CSoundSystem::ExtractMetaData (parent @ 0x00C09110): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210df0_01210df0.cpp b/rebuild/src/compiled/01/21/global_Unwind01210df0_01210df0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210df0_01210df0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210df0_01210df0.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01210DF0 of CAudioParamBlock::~CAudioParamBlock (parent @ 0x00C0A9A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 24 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the 16 names of the gain faders at +0x364 (0x00C0BA40, through the array iterator 0x00BFEED8).
+ // Parent evidence: retail FuncInfo 0x01369A6C lists 0x01210DF0 in its unwind map; its __ehhandler thunk
+ // 0x01210E08 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C0A9A0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210DF0, oracle length 24 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e12_01210e12.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e12_01210e12.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e12_01210e12.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e12_01210e12.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E12 of _unattributed::unattributed_SetName00c0aa40_00c0aa40 (parent @ 0x00C0AA40): VC7.1 emits the
++// EH unwind funclet @ 0x01210E12 of CAudioParamBlock::SetGainSendFaderName (parent @ 0x00C0AA40): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e1a_01210e1a.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e1a_01210e1a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e1a_01210e1a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e1a_01210e1a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E1A of _unattributed::unattributed_SetName00c0aa40_00c0aa40 (parent @ 0x00C0AA40): VC7.1 emits the
++// EH unwind funclet @ 0x01210E1A of CAudioParamBlock::SetGainSendFaderName (parent @ 0x00C0AA40): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e2c_01210e2c.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e2c_01210e2c.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e2c_01210e2c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e2c_01210e2c.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E2C of _unattributed::unattributed_GetElement00c0aad0_00c0aad0 (parent @ 0x00C0AAD0): VC7.1 emits the
++// EH unwind funclet @ 0x01210E2C of CAudioParamBlock::GetPitchSendFader (parent @ 0x00C0AAD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e3e_01210e3e.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e3e_01210e3e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e3e_01210e3e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e3e_01210e3e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E3E of _unattributed::unattributed_SetElement00c0ab60_00c0ab60 (parent @ 0x00C0AB60): VC7.1 emits the
++// EH unwind funclet @ 0x01210E3E of CAudioParamBlock::SetPitchSendFader (parent @ 0x00C0AB60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e50_01210e50.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e50_01210e50.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e50_01210e50.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e50_01210e50.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E50 of _unattributed::unattributed_SetName00c0ac30_00c0ac30 (parent @ 0x00C0AC30): VC7.1 emits the
++// EH unwind funclet @ 0x01210E50 of CAudioParamBlock::SetPitchSendFaderName (parent @ 0x00C0AC30): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e58_01210e58.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e58_01210e58.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e58_01210e58.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e58_01210e58.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E58 of _unattributed::unattributed_SetName00c0ac30_00c0ac30 (parent @ 0x00C0AC30): VC7.1 emits the
++// EH unwind funclet @ 0x01210E58 of CAudioParamBlock::SetPitchSendFaderName (parent @ 0x00C0AC30): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210e95_01210e95.cpp b/rebuild/src/compiled/01/21/global_Unwind01210e95_01210e95.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210e95_01210e95.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210e95_01210e95.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210E95 of CAudioParamBlock::GetGainTarget (parent @ 0x00C0AF90, slot 1 of the table 0x012B1E84): VC7.1
++// EH unwind funclet @ 0x01210E95 of CAudioParamBlock::GetGainSendFader (parent @ 0x00C0AF90, slot 1 of the table 0x012B1E84): VC7.1
+ // emits the unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block (`lea ecx,[ebp-14h] ; jmp ~PKCProtectionInstance`) and is produced by the parent's translation unit, included below
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210ea7_01210ea7.cpp b/rebuild/src/compiled/01/21/global_Unwind01210ea7_01210ea7.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210ea7_01210ea7.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210ea7_01210ea7.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210EA7 of CAudioParamBlock::GetGainValue (parent @ 0x00C0B060, slot 2 of the table 0x012B1E84): VC7.1 emits
++// EH unwind funclet @ 0x01210EA7 of CAudioParamBlock::GetInstantaneousGainSendFader (parent @ 0x00C0B060, slot 2 of the table 0x012B1E84): VC7.1 emits
+ // the unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210eb9_01210eb9.cpp b/rebuild/src/compiled/01/21/global_Unwind01210eb9_01210eb9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210eb9_01210eb9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210eb9_01210eb9.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210EB9 of CAbilitySoundComponent::CAbilitySoundComponent_CAbilitySoundComponent00c0b200ctor_00c0b200 (parent @ 0x00C0B200): VC7.1 emits the
++// EH unwind funclet @ 0x01210EB9 of CAudioParamBlock::CAudioParamBlock (parent @ 0x00C0B200): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 24 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210ed1_01210ed1.cpp b/rebuild/src/compiled/01/21/global_Unwind01210ed1_01210ed1.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210ed1_01210ed1.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210ed1_01210ed1.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210ED1 of CAbilitySoundComponent::CAbilitySoundComponent_CAbilitySoundComponent00c0b200ctor_00c0b200 (parent @ 0x00C0B200): VC7.1 emits the
++// EH unwind funclet @ 0x01210ED1 of CAudioParamBlock::CAudioParamBlock (parent @ 0x00C0B200): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 24 bytes at +0x18 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210ee9_01210ee9.cpp b/rebuild/src/compiled/01/21/global_Unwind01210ee9_01210ee9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210ee9_01210ee9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210ee9_01210ee9.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210EE9 of CAbilitySoundComponent::CAbilitySoundComponent_CAbilitySoundComponent00c0b200ctor_00c0b200 (parent @ 0x00C0B200): VC7.1 emits the
++// EH unwind funclet @ 0x01210EE9 of CAudioParamBlock::CAudioParamBlock (parent @ 0x00C0B200): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x30 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210ef1_01210ef1.cpp b/rebuild/src/compiled/01/21/global_Unwind01210ef1_01210ef1.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210ef1_01210ef1.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210ef1_01210ef1.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210EF1 of CAbilitySoundComponent::CAbilitySoundComponent_CAbilitySoundComponent00c0b200ctor_00c0b200 (parent @ 0x00C0B200): VC7.1 emits the
++// EH unwind funclet @ 0x01210EF1 of CAudioParamBlock::CAudioParamBlock (parent @ 0x00C0B200): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x38 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210f03_01210f03.cpp b/rebuild/src/compiled/01/21/global_Unwind01210f03_01210f03.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210f03_01210f03.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210f03_01210f03.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01210F03 of _unattributed::unattributed_SetSlot00c0b380_00c0b380 (parent @ 0x00C0B380): VC7.1 emits the
++// EH unwind funclet @ 0x01210F03 of CAudioParamBlock::SetGainSendFader (parent @ 0x00C0B380): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211bf4_01211bf4.cpp b/rebuild/src/compiled/01/21/global_Unwind01211bf4_01211bf4.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211bf4_01211bf4.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211bf4_01211bf4.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211BF4 of _unattributed::unattributed_Update00c15b90_00c15b90 (parent @ 0x00C15B90): VC7.1 emits the
++// EH unwind funclet @ 0x01211BF4 of CSoundPlayer::UpdateGain (parent @ 0x00C15B90): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c06_01211c06.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c06_01211c06.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211c06_01211c06.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211c06_01211c06.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211C06 of _unattributed::unattributed_Update00c15c00_00c15c00 (parent @ 0x00C15C00): VC7.1 emits the
++// EH unwind funclet @ 0x01211C06 of CSoundPlayer::UpdatePitch (parent @ 0x00C15C00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c2a_01211c2a.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c2a_01211c2a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211c2a_01211c2a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211c2a_01211c2a.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01211C2A of CSoundPlayer::Stop (parent @ 0x00C15CD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local PKCProtectionInstance (0x00C0FFE0).
+ // Parent evidence: retail FuncInfo 0x0136AF34 lists 0x01211C2A in its unwind map; its __ehhandler thunk
+ // 0x01211C32 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C15CD0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211C2A, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c4e_01211c4e.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c4e_01211c4e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211c4e_01211c4e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211c4e_01211c4e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211C4E of _unattributed::unattributed_SetRotationAngle00c15e30_00c15e30 (parent @ 0x00C15E30): VC7.1 emits the
++// EH unwind funclet @ 0x01211C4E of CSoundPlayer::SetGlobalGain (parent @ 0x00C15E30): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c72_01211c72.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c72_01211c72.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211c72_01211c72.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211c72_01211c72.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211C72 of C3DMeshObject::C3DMeshObject_C3DMeshObject00c16050ctor_00c16050 (parent @ 0x00C16050): VC7.1 emits the
++// EH unwind funclet @ 0x01211C72 of CSoundPlayer::CSoundPlayer (parent @ 0x00C16050): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c7a_01211c7a.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c7a_01211c7a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211c7a_01211c7a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211c7a_01211c7a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211C7A of C3DMeshObject::C3DMeshObject_C3DMeshObject00c16050ctor_00c16050 (parent @ 0x00C16050): VC7.1 emits the
++// EH unwind funclet @ 0x01211C7A of CSoundPlayer::CSoundPlayer (parent @ 0x00C16050): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c8f_01211c8f.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c8f_01211c8f.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211c8f_01211c8f.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211c8f_01211c8f.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211C8F of _unattributed::unattributed_CAInputProcess00c16130_00c16130 (parent @ 0x00C16130): VC7.1 emits the
++// EH unwind funclet @ 0x01211C8F of CSoundPlayer::~CSoundPlayer (parent @ 0x00C16130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ca1_01211ca1.cpp b/rebuild/src/compiled/01/21/global_Unwind01211ca1_01211ca1.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211ca1_01211ca1.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211ca1_01211ca1.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211CA1 of _unattributed::unattributed_MeshLoadVolumeData00c161a0_00c161a0 (parent @ 0x00C161A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211CA1 of CSoundPlayer::Play (parent @ 0x00C161A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ca9_01211ca9.cpp b/rebuild/src/compiled/01/21/global_Unwind01211ca9_01211ca9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211ca9_01211ca9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211ca9_01211ca9.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211CA9 of _unattributed::unattributed_MeshLoadVolumeData00c161a0_00c161a0 (parent @ 0x00C161A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211CA9 of CSoundPlayer::Play (parent @ 0x00C161A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213ac0_01213ac0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213ac0_01213ac0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213ac0_01213ac0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213ac0_01213ac0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213AC0 of _unattributed::unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0 (parent @ 0x00C2D2F0): VC7.1 emits the
++// EH unwind funclet @ 0x01213AC0 of CInstanceManager::CInstanceManager (parent @ 0x00C2D2F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 25 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213ad9_01213ad9.cpp b/rebuild/src/compiled/01/21/global_Unwind01213ad9_01213ad9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213ad9_01213ad9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213ad9_01213ad9.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213AD9 of _unattributed::unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0 (parent @ 0x00C2D2F0): VC7.1 emits the
++// EH unwind funclet @ 0x01213AD9 of CInstanceManager::CInstanceManager (parent @ 0x00C2D2F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x19 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213af1_01213af1.cpp b/rebuild/src/compiled/01/21/global_Unwind01213af1_01213af1.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213af1_01213af1.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213af1_01213af1.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213AF1 of _unattributed::unattributed_CArtResourceSet00c2d3b0_00c2d3b0 (parent @ 0x00C2D3B0): VC7.1 emits the
++// EH unwind funclet @ 0x01213AF1 of CInstanceManager::~CInstanceManager (parent @ 0x00C2D3B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 25 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213b0a_01213b0a.cpp b/rebuild/src/compiled/01/21/global_Unwind01213b0a_01213b0a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213b0a_01213b0a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213b0a_01213b0a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213B0A of _unattributed::~CArtResourceSet_00c2d3b0 (parent @ 0x00C2D3B0): VC7.1 emits the
++// EH unwind funclet @ 0x01213B0A of CInstanceManager::~CInstanceManager (parent @ 0x00C2D3B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x19 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214850_01214850.cpp b/rebuild/src/compiled/01/21/global_Unwind01214850_01214850.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214850_01214850.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214850_01214850.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214850 of _unattributed::unattributed_CScriptEntry00c39290_00c39290 (parent @ 0x00C39290): VC7.1 emits the
++// EH unwind funclet @ 0x01214850 of CInstanceFinalMailbox::CInstanceFinalMailbox (parent @ 0x00C39290): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012148b0_012148b0.cpp b/rebuild/src/compiled/01/21/global_Unwind012148b0_012148b0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012148b0_012148b0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012148b0_012148b0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012148B0 of _unattributed::unattributed_CScriptEntry00c39450_00c39450 (parent @ 0x00C39450): VC7.1 emits the
++// EH unwind funclet @ 0x012148B0 of CInstanceFormatMailbox::CInstanceFormatMailbox (parent @ 0x00C39450): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214910_01214910.cpp b/rebuild/src/compiled/01/21/global_Unwind01214910_01214910.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214910_01214910.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214910_01214910.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214910 of _unattributed::unattributed_CScriptEntry00c39610_00c39610 (parent @ 0x00C39610): VC7.1 emits the
++// EH unwind funclet @ 0x01214910 of CInstanceFrameMailbox::CInstanceFrameMailbox (parent @ 0x00C39610): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214970_01214970.cpp b/rebuild/src/compiled/01/21/global_Unwind01214970_01214970.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214970_01214970.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214970_01214970.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214970 of _unattributed::unattributed_CScriptEntry00c397d0_00c397d0 (parent @ 0x00C397D0): VC7.1 emits the
++// EH unwind funclet @ 0x01214970 of CInstanceStartMailbox::CInstanceStartMailbox (parent @ 0x00C397D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012149d0_012149d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012149d0_012149d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012149d0_012149d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012149d0_012149d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012149D0 of _unattributed::unattributed_CScriptEntry00c39990_00c39990 (parent @ 0x00C39990): VC7.1 emits the
++// EH unwind funclet @ 0x012149D0 of CInstanceStopMailbox::CInstanceStopMailbox (parent @ 0x00C39990): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a4a_01214a4a.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a4a_01214a4a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a4a_01214a4a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a4a_01214a4a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A4A of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A4A of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a52_01214a52.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a52_01214a52.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a52_01214a52.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a52_01214a52.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A52 of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A52 of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a5d_01214a5d.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a5d_01214a5d.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a5d_01214a5d.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a5d_01214a5d.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A5D of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A5D of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a68_01214a68.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a68_01214a68.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a68_01214a68.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a68_01214a68.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A68 of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A68 of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a76_01214a76.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a76_01214a76.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a76_01214a76.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a76_01214a76.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A76 of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A76 of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x2c of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a84_01214a84.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a84_01214a84.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a84_01214a84.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a84_01214a84.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A84 of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A84 of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x3a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214a92_01214a92.cpp b/rebuild/src/compiled/01/21/global_Unwind01214a92_01214a92.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214a92_01214a92.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214a92_01214a92.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214A92 of CActivationReceptor::CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20 (parent @ 0x00C38B20): VC7.1 emits the
++// EH unwind funclet @ 0x01214A92 of CInstance::~CInstance (parent @ 0x00C38B20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x48 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214acf_01214acf.cpp b/rebuild/src/compiled/01/21/global_Unwind01214acf_01214acf.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214acf_01214acf.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214acf_01214acf.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214ACF of CActivationReceptor_00c38b20::CActivationReceptor_00c38b20 (parent @ 0x00C39130): VC7.1 emits the
++// EH unwind funclet @ 0x01214ACF of CInstance::CInstance (parent @ 0x00C39130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214ad7_01214ad7.cpp b/rebuild/src/compiled/01/21/global_Unwind01214ad7_01214ad7.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214ad7_01214ad7.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214ad7_01214ad7.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214AD7 of CActivationReceptor_00c38b20::CActivationReceptor_00c38b20 (parent @ 0x00C39130): VC7.1 emits the
++// EH unwind funclet @ 0x01214AD7 of CInstance::CInstance (parent @ 0x00C39130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214ae2_01214ae2.cpp b/rebuild/src/compiled/01/21/global_Unwind01214ae2_01214ae2.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214ae2_01214ae2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214ae2_01214ae2.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214AE2 of CActivationReceptor_00c38b20::CActivationReceptor_00c38b20 (parent @ 0x00C39130): VC7.1 emits the
++// EH unwind funclet @ 0x01214AE2 of CInstance::CInstance (parent @ 0x00C39130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214aed_01214aed.cpp b/rebuild/src/compiled/01/21/global_Unwind01214aed_01214aed.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214aed_01214aed.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214aed_01214aed.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214AED of CActivationReceptor_00c38b20::CActivationReceptor_00c38b20 (parent @ 0x00C39130): VC7.1 emits the
++// EH unwind funclet @ 0x01214AED of CInstance::CInstance (parent @ 0x00C39130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214afb_01214afb.cpp b/rebuild/src/compiled/01/21/global_Unwind01214afb_01214afb.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214afb_01214afb.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214afb_01214afb.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214AFB of CActivationReceptor_00c38b20::CActivationReceptor_00c38b20 (parent @ 0x00C39130): VC7.1 emits the
++// EH unwind funclet @ 0x01214AFB of CInstance::CInstance (parent @ 0x00C39130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x2c of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214b09_01214b09.cpp b/rebuild/src/compiled/01/21/global_Unwind01214b09_01214b09.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214b09_01214b09.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214b09_01214b09.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214B09 of CActivationReceptor_00c38b20::CActivationReceptor_00c38b20 (parent @ 0x00C39130): VC7.1 emits the
++// EH unwind funclet @ 0x01214B09 of CInstance::CInstance (parent @ 0x00C39130): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x3a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214c90_01214c90.cpp b/rebuild/src/compiled/01/21/global_Unwind01214c90_01214c90.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214c90_01214c90.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214c90_01214c90.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214C90 of PKCOneShotQueue<CUnprovenItem_012b54b4>::Pop (parent @ 0x00C3A330): VC7.1 emits the
++// EH unwind funclet @ 0x01214C90 of PKCOneShotQueue<SInstanceStartMessage>::Take (parent @ 0x00C3A330): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214cb0_01214cb0.cpp b/rebuild/src/compiled/01/21/global_Unwind01214cb0_01214cb0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214cb0_01214cb0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214cb0_01214cb0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214CB0 of PKCOneShotQueue<CUnprovenItem_012b54b4>::Push (parent @ 0x00C3A420): VC7.1 emits the
++// EH unwind funclet @ 0x01214CB0 of PKCOneShotQueue<SInstanceStartMessage>::Put (parent @ 0x00C3A420): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp b/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
+@@ -1,5 +1,5 @@
+ // CCodaContext::Create3DSource(unsigned int) -- compiler-generated cleanup and frame handler.
+-// Retail: 0x01215000, 21 bytes; associated EH section for parent 0x00C3DB80.
++// Retail: 0x01215000, 21 bytes; associated EH section for parent 0x00C3DB80. It frees the memory of the CCoda3DSource (operator delete 0x00BFE9BC).
+ // Leaf: .text$x
+ // Flags: /EHsc
+ // Extent: unwind01215000..0121500B; handler0121500B..01215015.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp b/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215960 of _unattributed::unattributed_CAInputProcess00c48290_00c48290 (parent @ 0x00C48290): VC7.1 emits the
++// EH unwind funclet @ 0x01215960 of CASyncDecoder::~CASyncDecoder (parent @ 0x00C48290): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

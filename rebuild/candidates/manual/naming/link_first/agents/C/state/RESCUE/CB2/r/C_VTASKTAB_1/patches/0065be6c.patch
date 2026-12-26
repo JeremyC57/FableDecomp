@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp b/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp
+index 725ffb0..e3ca40c 100644
+--- a/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp
++++ b/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp
+@@ -26,9 +26,14 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCVILLAGE
+ #define FABLE_RETAIL_CVILLAGETASKHORN
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_STLP_FIND_IF_INPUT
+ #include "engine/CThing.h"
++#pragma optimize("s", on)   // the constructor 0x0065EDBA and the destructor functions of the task are size code
++#include "engine/CVillageTaskHorn.h"
++#pragma optimize("", on)
+ #include "engine/CVillageDef.h"
+ #include "engine/CTCVillage.h"
+ #include "engine/CGameTimeManager.h"
+@@ -56,3 +61,4 @@ void CTCVillage::UpdateHornTasks()
+   HornTasksAdded=false;
+  }
+ }
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code with no frame (0x0048A4F0)

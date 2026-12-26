@@ -24,6 +24,8 @@ def sentence(HN):
     s='All new names are in the PDBs' if not no else '%d of the new names are in the PDBs'%(len(HN)-len(no))
     if one: s+=', these in one of the three only: '+'; '.join('%s in %s'%(j(r),n) for n,r in sorted(one.items()))
     s+='.'
+    nb=[q[0] for q in bad]; no=[x for x in no if x not in nb]
+    if nb: s+=' Not in this spelling in a PDB: %s; the reason is given below.'%j(nb)
     if no: s+=' The PDBs have no line for the deleting destructors %s: there the class is the one of the RTTI that the table in Fable.exe names, and `??_G...@@UAEPAXI@Z` is what the compiler writes for it.'%j(no)
     return s
 def slot0(K):

@@ -1,0 +1,6 @@
+005299a0	?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	??_GCThingBuilding@@UAEPAXI@Z	005299a0
+00529ab0	?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	??_GCThingHolySite@@UAEPAXI@Z	00529ab0
+00529c20	?ModifyHealth@CThingMarker@@QAEXHH@Z	?ModifyHealth@CThingMarker@@UAEXM_N@Z	00529c20
+00529c30	?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	??_GCThingMarker@@UAEPAXI@Z	00529c30
+00529ca0	?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z	??_GCThingPhysicalSwitch@@UAEPAXI@Z	00529ca0
+0082d1d0	?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z	?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z	0082d1d0

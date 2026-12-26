@@ -31,3 +31,7 @@ if _al:
     ITEMS.append('**Section alignment.** %d rows had 16-byte alignment and have 1 now, because the files are size-mode code like the functions around them in Fable.exe. %s'%(len(_al),'None of the addresses is a multiple of 16.' if not _z else 'Multiples of 16 among them: %s.'%', '.join(_z)))
 TESTS='No test changes. Every row\'s test was run with the new text and passes.'
 COMMENTS='Notes on the local model of a row went together with the model.'
+
+ITEMS=ITEMS+['**0x00920960 is a thin row of 0x00920DC0.** Both functions of `CAIStateGroup_CreatureIdleUnderground` stand in ai_state_group_creature_idle_underground.obj in the PDBs. The new file of 0x00920DC0 writes 0x00920960 `OnReplace` byte for byte (48 bytes), so a second source of the same function would give two strong definitions. It stays strong; its selection does not change.']
+
+ITEMS=ITEMS+['**engine/CThingCreatureBase.h is changed by two kits.** C_AISTATE_6 and C_ACTION_12 both add a switch to it, off by default. Whichever lands second is built on the text of the first.']

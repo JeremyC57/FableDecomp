@@ -250,3 +250,4 @@ owner	old	new	target
 00c19d20	__ehhandler$?Query@CClothingSuitPartMap_00c19d20@@QAEJPAX@Z	__ehhandler$?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z	-
 00c26cd0	__ehhandler$?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z	__ehhandler$?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z	-
 00c27130	__ehhandler$?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z	__ehhandler$?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z	-
+0121154e	?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z	?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z	-

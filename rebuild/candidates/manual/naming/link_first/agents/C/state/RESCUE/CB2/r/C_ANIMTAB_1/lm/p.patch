@@ -851,13 +851,15 @@ index f496d51..3883e37 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp
-index fddfcd2..6a098c8 100644
+index fddfcd2..4544988 100644
 --- a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp
 +++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp
-@@ -10,26 +10,16 @@
+@@ -8,28 +8,7 @@
+ // Callees: none.
+ // Shape: the inlined root constructor's IVRefCount = 1 store precedes the vtable store; the bases' own vtable stores are
  // dead and dropped (as the landed sibling CAnimComponentStrikeResponseAnim() 0x005DF900).
- // Layout: Ego_r.pdb CIVCountedPointeeBase {vptr, IVRefCount +4}, CAnimComponentBase adds nothing, then ComboStage +8,
- // ComboID +0xC (16 bytes). No engine header for these classes (local model).
+-// Layout: Ego_r.pdb CIVCountedPointeeBase {vptr, IVRefCount +4}, CAnimComponentBase adds nothing, then ComboStage +8,
+-// ComboID +0xC (16 bytes). No engine header for these classes (local model).
 -class CIVCountedPointeeBase {
 -public:
 -    unsigned long IVRefCount;                               // +0x04
@@ -877,26 +879,20 @@ index fddfcd2..6a098c8 100644
 -    CAnimComponentCombatComboChain();
 -    virtual ~CAnimComponentCombatComboChain();
 -};
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_ANIMCOMPONENT
-+#define FABLE_RETAIL_CANIMCOMPONENTCOMBATCOMBOCHAIN_CTOR_DECL
-+#include "fable_string.h"
-+#include "engine/CDefString.h"
-+#include "engine/CAnimComponentCombatComboChain.h"
- 
- CAnimComponentCombatComboChain::CAnimComponentCombatComboChain()
- {
+-
+-CAnimComponentCombatComboChain::CAnimComponentCombatComboChain()
+-{
 -}
 \ No newline at end of file
-+}
++// The body stands in the class (engine/CAnimComponentCombatComboChain.h). FableWin.pdb has the function behind its first user
++//   CAnimationEntry::StatRegisterClass, between the functions made on demand; in Fable.exe it stands among them too, before GetType 0x005DF6C0 and Alloc 0x005DF6D0.
++// Thin row: the file of Alloc 0x005DF6D0 makes the function.
++#include "../src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp"
 diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp
-index dc78197..527a4c2 100644
+index dc78197..fb1f4a5 100644
 --- a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp
 +++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp
-@@ -1,28 +1,16 @@
+@@ -1,28 +1,17 @@
 -// Alloc_CAnimComponentCombatComboChain() -- new CAnimComponentCombatComboChain with the constructor inlined: member +0x4 = 1, vtable
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DF6D0, oracle length 31 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -918,11 +914,12 @@ index dc78197..527a4c2 100644
 +// Leaf: ?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x005DF6D0, 31 bytes, thiscall (this unused); slot 4 of the class table 0x012556E8.
 +// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
-+// Callee: operator new @ 0x00BFEA1A (16 bytes); the constructor is the compiler's, expanded in place.
++// Callee: operator new @ 0x00BFEA1A (16 bytes); the constructor 0x005DF6B0, a body in the class, is expanded in place.
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_CANIMCOMPONENTCOMBATCOMBOCHAIN_CTOR_BODY
 +#include "fable_string.h"
 +#include "engine/CAnimComponentCombatComboChain.h"
  
@@ -1176,10 +1173,10 @@ index b91bf3a..da2e90f 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_CAnimComponentStrikeResponseAnim_005df900.cpp b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_CAnimComponentStrikeResponseAnim_005df900.cpp
-index d2d33fe..1d96912 100644
+index d2d33fe..5e99ea8 100644
 --- a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_CAnimComponentStrikeResponseAnim_005df900.cpp
 +++ b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_CAnimComponentStrikeResponseAnim_005df900.cpp
-@@ -4,22 +4,16 @@
+@@ -4,22 +4,8 @@
  // Layout from engine/CAnimComponentStrikeResponseAnim.h (0xc bytes): vptr, +4 unnamed, +8
  // ResponseAnimName. The +4 store of 1 precedes the vtable store, so it belongs to an inlined
  // base constructor (a counted root whose own vtable store is dead and dropped).
@@ -1198,26 +1195,21 @@ index d2d33fe..1d96912 100644
 -    CCharString ResponseAnimName;          // +8
 -    CAnimComponentStrikeResponseAnim();
 -};
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_ANIMCOMPONENT
-+#define FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_DECL
-+#include "fable_string.h"
-+#include "engine/CDefString.h"
-+#include "engine/CAnimComponentStrikeResponseAnim.h"
- 
- CAnimComponentStrikeResponseAnim::CAnimComponentStrikeResponseAnim()
- {
+-
+-CAnimComponentStrikeResponseAnim::CAnimComponentStrikeResponseAnim()
+-{
 -}
 \ No newline at end of file
-+}
++// The body stands in the class (engine/CAnimComponentStrikeResponseAnim.h). FableWin.pdb has the function behind its first user
++//   CAnimationEntry::StatRegisterClass, between the functions made on demand; in Fable.exe it stands among them too, before GetType 0x005DF920
++//   and Alloc 0x005DF930.
++// Thin row: the file of Alloc 0x005DF930 makes the function.
++#include "../src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp"
 diff --git a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
-index 952d504..ef484eb 100644
+index 952d504..b9ac31a 100644
 --- a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
 +++ b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
-@@ -6,33 +6,16 @@
+@@ -6,33 +6,17 @@
  // derived vtable store because it belongs to the root base CIVCountedPointeeBase, whose own vtable
  // store is dead and dropped; the intermediate CAnimComponentBase adds only virtuals.
  // Member from engine/CAnimComponentStrikeResponseAnim.h (PDB name); CCharString::CCharString() @ 0x0099E4B0.
@@ -1251,6 +1243,7 @@ index 952d504..ef484eb 100644
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_BODY
 +#include "fable_string.h"
 +#include "engine/CDefString.h"
 +#include "engine/CAnimComponentStrikeResponseAnim.h"

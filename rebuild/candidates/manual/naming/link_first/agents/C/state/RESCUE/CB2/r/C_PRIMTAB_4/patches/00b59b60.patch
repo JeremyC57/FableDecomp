@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
+index f1c5410..2a5226a 100644
+--- a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
+@@ -7,40 +7,10 @@
+ // the landed ModifyFadeDistanceForVideoOptions 0x00B597E0); only the first array (+0x0c) is initialised between base and +0x24.
+ // Shape: the argument member is the only initialiser (stored right after the array zeros); the constants are body assignments
+ // (VC groups the two `true` bytes through cl), the table an element loop that VC unrolls into eight zero then eight 1.0f stores.
+-// Leaf: ??0CEngineLocalDetailGenerator
+-struct CEngineBaseGenerator {                       // 0xc bytes, ctor 0x00B59710 (vtable 0x012A2544)
+-    virtual void v00();
+-    long m_04;
+-    bool m_08;
+-    bool m_09;
+-    CEngineBaseGenerator();                         // 0x00B59710
+-};
+-
+-struct CRuntimeFadeDistanceModiferTableEntry {
+-    float DistanceClampMin;
+-    float DistanceFactor;
+-};
+-
+-template <class T> struct CRetailArray {            // 12-byte retail array {first, last, end}
+-    T* m_first; T* m_last; T* m_end;
+-    CRetailArray() : m_first(0), m_last(0), m_end(0) {}
+-};
+-class CLocalDetailObjectCollectionType;
+-
+-class CEngineLocalDetailGenerator : public CEngineBaseGenerator { public:   // vtable 0x012A2588
+-    CRetailArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;   // +0x0c
+-    unsigned char _pad18[0xc];                       // +0x18 (retail layout differs from the PDB here)
+-    bool          ZSpriteGenerationEnabled;          // +0x24
+-    long          StippleAlphaMeshBias;              // +0x28
+-    long          RepeatedMeshBatchSize;             // +0x2c
+-    float         LocalDetailMaxUpdateTime;          // +0x30
+-    bool          LocalDetailEnabled;                // +0x34
+-    bool          DynamicUpdateEnabled;              // +0x35
+-    long          MinimumFileBlockSize;              // +0x38
+-    CRuntimeFadeDistanceModiferTableEntry RuntimeFadeDistanceModiferTable[8];   // +0x3c
+-    virtual void v00();
+-    CEngineLocalDetailGenerator(bool dynamicUpdate);
+-};
++// Leaf: ??0CEngineLocalDetailGenerator@@QAE@_N@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
++#include "engine/CEngineLocalDetailGenerator.h"
+ 
+ CEngineLocalDetailGenerator::CEngineLocalDetailGenerator(bool dynamicUpdate)
+     : DynamicUpdateEnabled(dynamicUpdate)

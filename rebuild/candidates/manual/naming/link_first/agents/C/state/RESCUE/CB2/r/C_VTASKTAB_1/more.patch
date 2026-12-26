@@ -1,0 +1,82 @@
+diff --git a/rebuild/include/engine/CVillageTaskHorn.h b/rebuild/include/engine/CVillageTaskHorn.h
+index 292167f..91912f5 100644
+--- a/rebuild/include/engine/CVillageTaskHorn.h
++++ b/rebuild/include/engine/CVillageTaskHorn.h
+@@ -47,7 +47,9 @@ public:
+ #else
+     CThing * GetHorn() const;
+ #endif
++#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
+     virtual ~CVillageTaskHorn();
++#endif
+     CVillageTaskHorn & operator=(const CVillageTaskHorn &);
+ };
+ FABLE_STATIC_ASSERT_AT(44, sizeof(CVillageTaskHorn)==0x18);
+diff --git a/rebuild/include/engine/CVillageTaskPatrol.h b/rebuild/include/engine/CVillageTaskPatrol.h
+index 030d9d8..56873d3 100644
+--- a/rebuild/include/engine/CVillageTaskPatrol.h
++++ b/rebuild/include/engine/CVillageTaskPatrol.h
+@@ -56,7 +56,9 @@ public:
+ #else
+     void SetTaskAsLocked();
+ #endif
++#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
+     virtual ~CVillageTaskPatrol();
++#endif
+     CVillageTaskPatrol & operator=(const CVillageTaskPatrol &);
+ };
+ FABLE_STATIC_ASSERT_AT(47, sizeof(CVillageTaskPatrol)==0x1c);
+diff --git a/rebuild/include/engine/CVillageTaskPickCrops.h b/rebuild/include/engine/CVillageTaskPickCrops.h
+index 4fd9ccd..f7742e8 100644
+--- a/rebuild/include/engine/CVillageTaskPickCrops.h
++++ b/rebuild/include/engine/CVillageTaskPickCrops.h
+@@ -45,7 +45,9 @@ public:
+ #else
+     CThingObject * GetCrop();
+ #endif
++#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
+     virtual ~CVillageTaskPickCrops();
++#endif
+     CVillageTaskPickCrops & operator=(const CVillageTaskPickCrops &);
+ };
+ FABLE_STATIC_ASSERT_AT(38, sizeof(CVillageTaskPickCrops)==0x18);
+diff --git a/rebuild/include/engine/CVillageTaskSecuritySweep.h b/rebuild/include/engine/CVillageTaskSecuritySweep.h
+index 5e547b8..31bd6d8 100644
+--- a/rebuild/include/engine/CVillageTaskSecuritySweep.h
++++ b/rebuild/include/engine/CVillageTaskSecuritySweep.h
+@@ -55,7 +55,9 @@ public:
+     void SetInvalid();
+     bool IsCreatureMoreAppropriateForTask(const CThing &) const;
+     bool IsBetterThan(const CVillageTaskSecuritySweep *,const CThing &) const;
++#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
+     virtual ~CVillageTaskSecuritySweep();
++#endif
+     CVillageTaskSecuritySweep & operator=(const CVillageTaskSecuritySweep &);
+ };
+ FABLE_STATIC_ASSERT_AT(44, sizeof(CVillageTaskSecuritySweep)==0x34);
+diff --git a/rebuild/include/engine/CVillageTaskTorch.h b/rebuild/include/engine/CVillageTaskTorch.h
+index b1db630..9daa667 100644
+--- a/rebuild/include/engine/CVillageTaskTorch.h
++++ b/rebuild/include/engine/CVillageTaskTorch.h
+@@ -18,7 +18,9 @@ class CVillageTaskTorch : public CVillageTaskBase {
+ public:
+     CVillageTaskTorch(CThing&);
+     CVillageTaskTorch(const CVillageTaskTorch&);
++#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
+     virtual ~CVillageTaskTorch();
++#endif
+     virtual void AssignCreatureToTask(const CThing&);
+ #ifdef FABLE_RETAIL_CVILLAGETASKTORCH_ASSIGNMENT_PASS33
+     // Inferred: FableWin marks the const virtual member inline. The same
+@@ -30,7 +32,11 @@ public:
+ #else
+     virtual bool IsCreatureAssignedToTask(const CThing&) const;
+ #endif
++#ifdef FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY   // slot 9 of 0x0125A8AC; virtual in the PDBs
++    virtual bool IsAnyCreatureAssignedToTask() const;
++#else
+     bool IsAnyCreatureAssignedToTask() const;
++#endif
+     virtual EVillageTaskType GetTaskType() const;
+     virtual bool IsValid() const;
+     virtual bool IsTaskAvailable() const;

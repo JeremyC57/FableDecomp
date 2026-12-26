@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp
+index a396c79..6bdef7c 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp
+@@ -8,35 +8,28 @@
+ //   CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<const CThing> vtable 0x01237F1C, inline).
+ // Shape (family M181, representative 0x0065ED08): base, vptr, then the members in declaration order. Size TU (`push [esp+0Ch]`).
+ #pragma optimize("s", on)
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                            // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item);                         // out of line
+-    virtual ~CIntelligentPointer();
+-};
+-class CThing;
+-class CThingObject;
+-class CVillageTask : public CBaseObject {
+-public:
+-    virtual ~CVillageTask();
+-};
+-class CVillageTaskPickCrops : public CVillageTask {
+-public:
+-    CVillageTaskPickCrops(CThingObject& thing);
+-    virtual ~CVillageTaskPickCrops();
+-    CIntelligentPointer<CThingObject> Crop;                     // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGOBJECT
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CThingObject.h"
++#include "engine/CVillageTaskPickCrops.h"
++
+ CVillageTaskPickCrops::CVillageTaskPickCrops(CThingObject& thing)
+     : Crop(&thing)
+ {
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)

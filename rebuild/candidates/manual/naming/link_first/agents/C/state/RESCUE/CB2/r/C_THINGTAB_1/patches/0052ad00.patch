@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp b/rebuild/src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp
+index 8b6d828..2180567 100644
+--- a/rebuild/src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp
++++ b/rebuild/src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp
+@@ -9,36 +9,39 @@
+ // Vtables: CThingGameObject 0x01244F7C, CIntelligentPointer<CThing> 0x01238C6C, CThingMarker 0x01245524 (bound).
+ // Shape: `new (false) CThingMarker` with the FableWin.pdb inline ??0CThingMarker@@QAE@XZ (CThingGameObject(StatGetType())), the same
+ //   opt-in set as the landed CThingMarker::Create 0x0083D460 (FABLE_RETAIL_CTHINGMARKER_CONSTRUCT, FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR)
+-//   plus FABLE_RETAIL_CTHINGMARKER for the Alloc declaration. No header change. The earlier hold ("needs the full CThing virtual
+-//   model") is answered by those landed opt-ins: no virtual-ness change is needed.
++//   plus FABLE_RETAIL_CTHINGMARKER for the Alloc declaration. The overrides of engine/CThingMarker.h
++//   (FABLE_RETAIL_CTHINGMARKER_OVERRIDES) give the class table its 71 slots.
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CTHING_STATEACCESS
+-#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS_CTOR
+ #define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+ #define FABLE_RETAIL_CTHING_OPERATORNEW
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
+ #define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
++#define FABLE_RETAIL_CTHINGMARKER
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
+-#define FABLE_RETAIL_CTHINGMARKER_CREATE
+ #define FABLE_RETAIL_CTHINGMARKER_CONSTRUCT
+-#define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_CTOR_BODY
+-#define FABLE_RETAIL_CRIGHTHANDEDSET
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
+-#define FABLE_RETAIL_CTHINGMARKER
++#define FABLE_RETAIL_CTHINGMARKER_VSLOTS
++#define FABLE_RETAIL_CTHINGMARKER_WORLDUPDATE
++#define FABLE_RETAIL_CTHINGMARKER_DRAWISDRAWABLE
++#define FABLE_RETAIL_CTHINGMARKER_OVERRIDES
+ #include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CThing.h"
+-#include "engine/CThingPhysical.h"
+-#include "engine/CThingGameObject.h"
+ #include "engine/CThingMarker.h"
+-#include "rebuild_abi.h"
+ 
+-CClass* FABLE_FASTCALL CThingMarker::Alloc()
++CClass* __fastcall CThingMarker::Alloc()
+ {
+     return new (false) CThingMarker;
+-}
+\ No newline at end of file
++}

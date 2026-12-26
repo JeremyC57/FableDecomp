@@ -140,7 +140,7 @@ Renamed functions of the kit:
 
 New: libpk/CGridCursorVisitors.h. The base of its visitors, libpk/CResourceWorldVisitor.h, came with C_PKTABLES_1.
 
-Changed, by switches that are off by default: libpk/CItem.h gets FABLE_RETAIL_CITEM_ITEM_CTORS (the nine constructors declared). libpk/CGridCursor.h gets FABLE_RETAIL_CGRIDCURSOR_VISITORS. libpk/CEmitterVisitors.h gets FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL and libpk/CAmbientEmitterVisitors.h gets FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL (the destructor declared, for the one file that defines it). engine/CAmbientCube.h gets FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES, libpk/CResourceLists.h FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN and libpk/CAmbientEvent.h FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS (one function declared each, two in the last).
+Changed, by switches that are off by default: libpk/CItem.h gets FABLE_RETAIL_CITEM_ITEM_CTORS (the nine constructors declared). libpk/CGridCursor.h gets FABLE_RETAIL_CGRIDCURSOR_VISITORS. libpk/CEmitterVisitors.h gets FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL and libpk/CAmbientEmitterVisitors.h gets FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL (the destructor declared, for the one file that defines it). engine/CAmbientCube.h gets FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES, libpk/CResourceLists.h FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN and libpk/CAmbientEvent.h FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS (`ResetDistances` in the first, `SetOrigin` and `ApplyFalloff` in the second, two functions in the last). 0x00C36CA0 uses the second in place of a class of its own.
 
 The kit uses headers of C_PKTABLES_1, C_PKLISTS_1, C_PKLISTS_2 and C_PKTABLES_3, which land before it.
 
@@ -179,6 +179,8 @@ The own function of each of these rows is byte-equal to Fable.exe with the flags
 ## Callers
 
 OPEN_CALLERS.tsv names two landed callers outside the kit that bind another name for functions of this kit. All of these names stood there at HEAD, and no home had them. `CFactory::Create` 0x00C1EFC0 calls the twelve item constructors by names of its own (`CFactoryProduct_10101` and others); it needs the classes of libpk/CItem.h and is a row for a names kit. 0x00C14DD0 calls `CInstanceRegistry::Update` 0x00C2BCA0 through a local class; it is a row for a names kit as well.
+
+**Rows taken from an editor list.** 0x00C457E0 stood on the list of account A's editor lane ED1 and was taken from there for this kit.
 
 ## Thin rows
 

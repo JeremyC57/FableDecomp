@@ -301,15 +301,19 @@ Changed: libpk/CSoundAtmos.h without a switch. It is included by the rows of thi
 
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2 and C_PKTABLES_3, which land before it.
 
+Headers that another kit of account C changes too, with the order: libpk/CSoundSystemOwner.h (after C_PKTABLES_7; before C_ATMOS_1, C_BANK_CLASS_1), libpk/CSoundAtmos.h (before C_BANK_CLASS_1).
+
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-15 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C147B0, 0x00C15100, 0x00C15110, 0x00C15170, 0x00C15440, 0x00C15660, 0x00C158A0, 0x00C158E0, 0x00C159F0, 0x00C2C6B0, 0x00C2C6E0, 0x00C2C710, 0x00C2CD40, 0x00C2CD50, 0x00C2CFC0.
+15 rows get new flags in the catalog (CATALOG_EDITS.tsv):
+
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C147B0, 0x00C15100, 0x00C15110, 0x00C15170, 0x00C15440, 0x00C15660, 0x00C158A0, 0x00C158E0, 0x00C159F0, 0x00C2C6B0, 0x00C2C6E0, 0x00C2C710, 0x00C2CD40, 0x00C2CD50, 0x00C2CFC0
 
 Fifteen rows get the flags /O2 /Oy /W3 /EHsc of the file they include (CATALOG_EDITS.tsv; A's yes of 2026-12-26, 01:32 and 01:58 UTC). None has a frame of its own; the ties are read in Fable.exe: 0x00C15100, 0x00C15170, 0x00C15440 and 0x00C2CD40 are called from unwind code; 0x00C15110, 0x00C158E0, 0x00C158A0 and 0x00C2CD50 call these four; 0x00C15660 and 0x00C159F0 call 0x00C154F0 and 0x00C15950, which have a frame; 0x00C2CFC0 calls 0x00C2CD90, which has the flag at HEAD. 0x00C2C6B0 is called by 0x00C14E40, 0x00C2CBD0 and 0x00C38570, all with a frame; 0x00C2C6E0 calls 0x00C147D0, which has the flag at HEAD. 0x00C147B0 and 0x00C2C710 are thin rows of files with the flag: their own bytes are the same with and without it, so they prove nothing by themselves; the tables of their classes, 0x012B2828 and 0x012B463C, are stored in functions of the same file group.
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 

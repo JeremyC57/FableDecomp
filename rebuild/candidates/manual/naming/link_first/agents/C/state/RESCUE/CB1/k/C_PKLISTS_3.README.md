@@ -118,13 +118,17 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: libpk/CAmbientEventItem.h, libpk/CAmbientEventList.h, libpk/CRegionNodeList.h and libpk/CRegionMap.h. Changed, each by an opt-in that is off by default: libpk/CAmbientEvent.h (FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME), CAmbientTrigger.h (FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME), SRegionLookupKey.h (FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR), CGridCursorOwners.h (FABLE_RETAIL_CREGIONMAP_NODES), CGridCursor.h (the declaration of `CountCells`) and CDriverGroup.h (FABLE_RETAIL_CDRIVERGROUP_COUNTS). 0x00C47340 and 0x00C473F0 use the switch FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME of libpk/CAmbientSource.h, which C_PKTABLES_3 brought in.
+New: libpk/CAmbientEventItem.h, libpk/CAmbientEventList.h, libpk/CRegionNodeList.h and libpk/CRegionMap.h. Changed, each by an opt-in that is off by default: libpk/CAmbientEvent.h (FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME), CAmbientTrigger.h (FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME), SRegionLookupKey.h (FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR), CGridCursorOwners.h (FABLE_RETAIL_CREGIONMAP_NODES), CGridCursor.h (the declaration of `CountCells`) CDriverGroup.h (FABLE_RETAIL_CDRIVERGROUP_COUNTS) and CRegionVisitors.h (FABLE_RETAIL_C2DVECTORI_TOFLOAT: the declaration of `ToC2DVectorF` 0x00C620B0 in its `C2DVectorI`, which 0x00C466F0 uses in place of a class of its own). 0x00C47340 and 0x00C473F0 use the switch FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME of libpk/CAmbientSource.h, which C_PKTABLES_3 brought in.
+
+Headers that another kit of account C changes too, with the order: libpk/CAmbientEvent.h (after C_PKTABLES_5), libpk/CGridCursor.h (after C_PKTABLES_5), libpk/CDriverGroup.h (before C_BANK_CLASS_1).
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-9 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C45210, 0x00C45400, 0x00C457A0, 0x00C46AE0, 0x00C46CC0, 0x00C46D80, 0x00C47820, 0x00C47AB0, 0x00C47E50.
+9 rows get new flags in the catalog (CATALOG_EDITS.tsv):
+
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C45210, 0x00C45400, 0x00C457A0, 0x00C46AE0, 0x00C46CC0, 0x00C46D80, 0x00C47820, 0x00C47AB0, 0x00C47E50
 
 All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
@@ -132,11 +136,13 @@ All of them are thin rows of a file that has the flag at HEAD, and they get the 
 - 0x00C457A0, 0x00C46D80 and 0x00C47E50 stand in slot 4 of the table that the file stores.
 - 0x00C45400, 0x00C46CC0 and 0x00C47AB0 are deleting destructors of the base templates. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the three by itself, and each is equal to Fable.exe.
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
 OPEN_CALLERS.tsv names four landed callers outside the kit. All bind a name that no home had at HEAD. 0x00C37990 and 0x00C37DA0 are rows of C_PKTABLES_3, which landed before the functions they call got their names: `CAmbientSource`'s constructor 0x00C47340 and `CSoundEmitter::DestroyEntry` 0x00C37B90. 0x00C37E80 is an unreferenced deleting destructor of `CAmbientSource` on the stand-in class `T`. 0x00C621B0 (`CAmbientChannel::Update`) calls `ReleaseHandle` 0x00C62180 through a local class. All four are rows for a names kit.
+
+**Rows taken from an editor list.** 13 rows stood on the list of account A's editor lane ED1 and were taken from there for this kit, since they write or hold these class tables: 0x00C45210 0x00C457A0 0x00C465F0 0x00C466F0 0x00C469C0 0x00C46AC0 0x00C46AE0 0x00C46D80 0x00C471C0 0x00C474B0 0x00C47820 0x00C47E50 0x00C62500.
 
 ## Thin rows
 

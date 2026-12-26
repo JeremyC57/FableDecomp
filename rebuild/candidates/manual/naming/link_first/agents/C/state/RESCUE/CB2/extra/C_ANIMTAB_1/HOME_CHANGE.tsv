@@ -1,2 +1,4 @@
 address	from	to	rule
 008ac3c0	NODUPLICATES	ANY	class body in the shared header: expanded in another source file at 0x0090F897 (CAIStateGroup_MinionListenToStory::SitDown); game_script_interface_actions.obj in both PDBs, the own functions of the class in tc_creature_mode_manager.obj (home_change.py MAY list, f3e76145b5)
+005df6b0	NODUPLICATES	ANY	class body in the shared header: in FableWin.pdb among the functions emitted on demand behind their first user, not with the written-out ones of the class; expanded in 0x005DDD30 and 0x005DF6D0 (home_change.py MAY list, b6c68e3634)
+005df900	NODUPLICATES	ANY	class body in the shared header: in FableWin.pdb among the functions emitted on demand behind their first user, not with the written-out ones of the class; expanded in StatRegisterClass (0x005DE998) and in 0x005DF930 (home_change.py MAY list, 670db5e425)
