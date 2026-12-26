@@ -4,10 +4,16 @@
 // landed constructor and CRegionMap::ForEach 0x00C465B0 name them.
 //   vtable 0x012B7D50  CRegionVisitor   slot 0 _purecall, slot 1 0x00C46520
 //   vtable 0x012B7D58  CRegionCopier    slot 0 0x00C46360, slot 1 0x00C46500
+#ifdef FABLE_RETAIL_C2DVECTORI_TOFLOAT
+struct C2DVectorF;
+#endif
 struct C2DVectorI {
     long X;                                 // +0x00
     long Y;                                 // +0x04
     C2DVectorI() : X(0), Y(0) { }
+#ifdef FABLE_RETAIL_C2DVECTORI_TOFLOAT   // opt-in (kit C_PKLISTS_3)
+    C2DVectorF ToC2DVectorF();                                         // 0x00C620B0
+#endif
 };
 struct SRegionEntry {
     long       m_visited;                   // +0x00

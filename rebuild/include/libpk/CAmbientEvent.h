@@ -18,6 +18,10 @@ public:
 #ifdef FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS   // opt-in (kit C_PKTABLES_5)
     void RemoveAll();                                 // 00C61C50
 #endif
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
+    CPKArray(unsigned long capacity);                 // 00C61B90
+    ~CPKArray();                                      // 00C61BD0
+#endif
 };
 
 #include "libpk/CFloatPair.h"
@@ -94,10 +98,18 @@ struct CAmbientBankLayer {
     PKCFlagPatch Patch;
     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);
 };
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
+struct CDriverGroup;
+#endif
 struct CAmbientDef {
     unsigned char Unrecovered00[4];
     CAmbientBankLayer* Parent;
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
+    CDriverGroup* Drivers;                            // +08 its second list holds what InitializeThingFilters 0x00C44C50 turns into events
+    unsigned char Unrecovered0c[0x34];
+#else
     unsigned char Unrecovered08[0x38];
+#endif
     PKCFlagPatch Patch;
     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);
 };
@@ -129,14 +141,34 @@ struct CAmbientVolumeList : PKCTRList<CUnprovenListItem_012b4190> {
     virtual int IsKeyLess(const void*, const void*) const;
 };
 #endif
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME   // opt-in (kit C_PKLISTS_3, rows 0x00C44EB0 and 0x00C44F80): constructor, destructor and the members with their classes
+#include "libpk/CAmbientEventList.h"
+#include "libpk/CAmbientSoundList.h"
+#include "libpk/PKCFrallocStatic.h"
+struct CResourceWorld;                         // the object that CAmbientZone names too (open naming work)
+#endif
 class CAmbientEmitter {
 public:
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
+    CAmbientEmitter(CResourceWorld* world, void* definition);   // 00C44EB0
+    ~CAmbientEmitter();                               // 00C44F80
+    void InitializeThingFilters();                    // 00C44C50
+    void AcquireSounds();                             // 00C44CE0
+    void ReleaseSounds();                             // 00C44B80
+    void ClearEvents();                               // 00C44D30
+    CResourceWorld* World;                            // +00
+#else
     CAmbientZone* Zone;
+#endif
     CAmbientDef* Definition;
 #ifdef FABLE_RETAIL_CAMBIENTEMITTER_LIST_KEY
     CAmbientDef* const& GetDefinition() const { return Definition; }   // opt-in: the key of CAllocationRegistry (libpk/CAmbientEmitterList.h)
 #endif
-#ifdef FABLE_RETAIL_AMBIENT_VOLUME_PASS33
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
+    PKCFrallocStatic<PKCTRRedblackNode> Nodes;        // +08 the tree nodes of Events
+    CAmbientEventList Events;                         // +20
+    CAmbientSoundList Sounds;                         // +50
+#elif defined(FABLE_RETAIL_AMBIENT_VOLUME_PASS33)
     unsigned char Unrecovered08[0x50-8];
     CAmbientVolumeList Channels;
     unsigned char Unrecovered58[0x80-0x58];
@@ -165,32 +197,7 @@ public:
     void ClearCells();                                // 00C44B40
 #endif
 };
-class CPKVoiceHandle {
-public:
-#ifdef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
-    void* SoundDefinition;
-    unsigned long DueTime;
-    bool Random;
-    long Handle;
-    void UpdateScaledParameter(CAmbientEmitter*);
-#endif
-    CGridListenerLink* GetContext(CAmbientEmitter* emitter);
-    CSoundEventManager* GetEventManager(CAmbientEmitter* emitter);
-};
-class CAmbientEvent : public CPKVoiceHandle {
-public:
-#ifndef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
-    void* SoundDefinition;
-    unsigned long DueTime;
-    bool Random;
-    long Handle;
-#endif
-    CAmbientEvent(void* definition, bool random);
-    void Trigger(CAmbientEmitter* emitter);
-#ifdef FABLE_RETAIL_AMBIENT_EVENT_RESCHEDULE
-    void Reschedule(CAmbientEmitter* emitter);       // 00C61CA0
-#endif
-};
+#include "libpk/CAmbientEventItem.h"           // CPKVoiceHandle, CAmbientEvent
 FABLE_STATIC_ASSERT_AT(88,offsetof(CAmbientZone,DistanceRange)==0x44);
 FABLE_STATIC_ASSERT_AT(89,offsetof(CAmbientZone,Cube)==0x4c);
 FABLE_STATIC_ASSERT_AT(90,offsetof(CAmbientZone,GainScale)==0x160);

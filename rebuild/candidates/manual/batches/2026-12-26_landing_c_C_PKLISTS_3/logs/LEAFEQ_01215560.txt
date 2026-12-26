@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L416 in HEAD, $L812 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z -> ?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z
+LEAFEQ_EH map line used: __ehhandler$?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z -> __ehhandler$?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 186 bytes, 2 tied and 0 named sections, 57 bytes, 12 relocations, 2 map lines used)

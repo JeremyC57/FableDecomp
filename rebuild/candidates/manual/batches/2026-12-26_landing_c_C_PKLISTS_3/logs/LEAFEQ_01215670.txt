@@ -1,0 +1,15 @@
+LEAFEQ_SITE 01215670 section 1 +0x17: ??1CRoot_00c47340@@QAE@XZ -> ??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ, retail 0x00c478d0; elsewhere ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L474 in HEAD, $L4354 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CNode_00c47340@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z -> ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+LEAFEQ_EH map line used: ??1CContainerA_00c47340@@QAE@XZ -> ??1CAmbientTriggerList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c47340@@QAE@XZ -> ??1CAmbientChannelList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c47340@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c47340@@6B@ -> ??_7CAmbientTriggerList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c47340@@6B@ -> ??_7CAmbientChannelList@@6B@
+LEAFEQ_EH map line used: ?CreateSolidToThingFilters@CPredicateOwner_00c47340@@QAEXXZ -> ?CreateChannels@CAmbientSource@@QAEXXZ
+LEAFEQ_EH map line used: ?OpenInputStreams@CPredicateOwner_00c47340@@QAEXXZ -> ?CreateTriggers@CAmbientSource@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z -> __ehhandler$??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 10 in HEAD, 26 in new
+LEAFEQ PASS (--eh: leaf 166 bytes, 2 tied and 0 named sections, 108 bytes, 21 relocations, 10 map lines used)

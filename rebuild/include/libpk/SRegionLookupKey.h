@@ -7,6 +7,9 @@
 struct SRegionLookupKey {
     C2DVector Position;                         // +0x00
     float     Length;                           // +0x08
+#ifdef FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR   // opt-in (kit C_PKLISTS_3, row 0x00C465F0): the key of a position; the copy out of line is 0x00C46550
+    SRegionLookupKey(const C2DVector& position) : Position(position), Length(position.GetLength()) { }
+#endif
 };
 bool __fastcall operator==(const C2DVector& a, const C2DVector& b);                  // 0x00C46DC0
 bool __fastcall operator==(const SRegionLookupKey& a, const SRegionLookupKey& b);    // 0x00C466B0
@@ -18,6 +21,9 @@ struct SRegionNode {
     const SRegionLookupKey& GetKey() const { return m_key; }
     long m_visited;                             // +0x00
     SRegionLookupKey m_key;                     // +0x04
+#ifdef FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR
+    SRegionNode(const C2DVector& position) : m_visited(0), m_key(position) { }
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(SRegionNode) == 0x10);
+FABLE_STATIC_ASSERT_AT(22, sizeof(SRegionNode) == 0x10);
 #endif

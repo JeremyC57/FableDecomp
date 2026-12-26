@@ -1,0 +1,659 @@
+[step 0] 15:06:17 +1s
+[step 0b] 15:06:31 +15s
+[step 0e] 15:06:38 +22s
+header snapshot: 86 staged sources / tests (0 new); HDR_AS_HEAD 12 rows
+[step 1] 15:06:39 +23s
+include_gate: 86 changed path(s), 44 includer line(s) (0 not carried, 0 flags_differ); 44 src/compiled include(s) checked in 181 file(s)
+placeholder_gate: 97 staged files, 0 new placeholder identifiers
+[step 1e] 15:06:44 +28s
+header policy: 86 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 15:06:44 +28s
+catalog edits 59
+oracle edits 50
+rows: 0; owners: 85
+[step 2] 15:06:45 +29s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 50 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 15:06:50 +34s
+strict headers: 85 rows, 12 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 85 owners, 0 the regrade refuses
+[step 3] 15:06:52 +36s
+table lines 128 to apply; 0 adds already in the table
+{'delete': 66, 'rewitness': 1, 'add': 61} misses 0
+multi-target before 23 after 23 new []
+self_symbols lines added 17 replaced (in-place rows) 56
+descriptive lines added/replaced 51 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 764, now 765; widened or new 0
+respelt selves 71; descriptive lines left on an old spelling 0
+names with several addresses: 23 (HEAD 23)
+[step 3d] 15:06:52 +36s
+orphan check: 82 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13773 live self addresses added)
+orphan check: 82 symbols lose their last address
+orphan check: 2273 landed candidate objects
+orphan check: preprocessor cache 2547 hits, 533 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2211 hits (807 of them thin rows read from their unit), 62 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CAliveHelper_00c36cf0@@QAE@PAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CArray_00c44eb0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CNode_00c44eb0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CNode_00c47340@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPart20_00c44eb0@@QAE@PAUCPart8_00c44eb0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPart8_00c44eb0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRegionList@@QAE@PAVCNodeAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b7ca0@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b7df8@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b7f88@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAliveHelper_00c36cf0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHandleOwner_00c62180@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHandleOwner_00c62500@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLast_00c44f80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPredicateOwner_00c473f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVarState_00c37050@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b7ca0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b7df8@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b7f88@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCTRRedblackTree@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerA_00c44f80@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerA_00c47340@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerA_00c473f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerB_00c44f80@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerB_00c47340@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainerB_00c473f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CContainer_00c44eb0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CNodeAllocator@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPKList@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CRoot_00c44f80@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CRoot_00c473f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7ca0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7df8@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7f88@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AddGridCorners@CGridCornerAccumulator@@QAEXPBUCGridCoordinate@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c46a50@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c456b0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c469c0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c46d30@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c47d60@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c62340@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Check@CAliveHelper_00c36cf0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CheckThingAlive@CScriptContext_00c36cf0@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CPredicateOwner_00c473f0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSolidToThingFilters@CPredicateOwner_00c47340@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Drain@CPredicateOwner_00c473f0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c45210@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c46ae0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c47820@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c62140@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c46a10@T@@QAE_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c46c20@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get1C@COwnerPart_00c44eb0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHandleTable_00c62150@@YGPAUCHandleTable_00c62180@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternVector@CGridCornerAccumulator@@QAEXPBUCGridVector@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CAmbientEventList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CAmbientTriggerList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Lookup@CResourceTable_00c44eb0@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c469f0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c46a00@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OpenInputStreams@CPredicateOwner_00c47340@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyEqual_00c453c0@@YG_NPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyEqual_00c47a70@@YG_NPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyLess_00c453e0@@YGHPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PKCTRList_IsKeyLess_00c47a90@@YGHPAUA@@PAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseHandle@CHandleOwner_00c62180@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c46cc0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c474d0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c47ab0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ToVector@CGridCoordinate@@QBE?AUCGridVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c46bb0@CItemCollectionOwner_00c46bb0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 15:07:10 +54s
+# residual binders: 0
+[step 4] 15:07:36 +80s
+regrade 92 / 92 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 15:08:04 +108s
+CALLTARGETS C_PKLISTS_3: 160 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 30 funclet rows left out
+[step 4d] 15:08:04 +108s
+ROWDATA C_PKLISTS_3: 85 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 15:08:05 +109s
+header includers to check 355 via 22 headers
+header equivalence: 355 includers, 12 differ (kit rows only: yes)
+[step 4w] 15:08:09 +113s
+datum witnesses: none
+[step 4p] 15:08:09 +113s
+einit proc anchors: none; einit thunks: none
+[step 5] 15:08:09 +113s
+00c1e750 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c2bad0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c36cf0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c37b90 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c44eb0 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 10)
+00c44f80 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+00c45210 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c452f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c45360 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c45380 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c453a0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c453c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c453e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c45400 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c45660 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c456b0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c457a0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c465f0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00c466f0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c467d0 no-home debt copy changed: ??0CCellVisitor@@QAE@XZ
+00c467d0 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 4)
+00c46860 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 5)
+00c469c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c469f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46a00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46a10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46a50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46ac0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46ae0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c46bb0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46c20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c46cc0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c46ce0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c46d30 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+00c46d80 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 6)
+00c47170 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c471c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47340 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 9)
+00c473f0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 7)
+00c474b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c474d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47820 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c479a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47a10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47a30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47a50 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47a70 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47a90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47ab0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c47d10 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+00c47d60 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+00c47e50 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00c62140 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c62180 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c62340 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c62500 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01214510 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01215369 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 10)
+01215374 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 10)
+0121537f no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 10)
+01215387 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 10)
+01215392 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 10)
+012153aa no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+012153b5 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+012153c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+012153cb no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+012153d9 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+012153e1 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 9)
+01215460 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+01215480 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+01215560 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+01215575 no-home debt copy changed: ??0CCellVisitor@@QAE@XZ
+01215575 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 4)
+0121558a no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 5)
+01215595 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 5)
+012155d0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+012155f0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 7)
+01215670 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 9)
+01215678 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 9)
+01215683 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 9)
+0121568b no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 9)
+012156a0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 7)
+012156ab no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 7)
+012156b6 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 7)
+012156be no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 7)
+01215750 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+01215770 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 7)
+pk_all EQ 579 NOADDR 591 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 217 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 217 lines in 24 (copies of one unit grouped)
+[step 6] 15:09:10 +174s
+  NEW_OK ??_7?$PKCTRList@UCSoundResource@@@@6B@ 012b4190
+  NEW_OK ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ 012b7c58
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c44eb0
+  GONE_OK ??_7CRoot_00c44eb0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c44eb0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 00c44eb0 tables compared: HEAD 0 of 2, now 7 of 7; cured or new 5, gone 2, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 6 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c45210
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 00c45210 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 1, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 00c45400 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7ca0@@6B@ -> ??_7CAmbientEventList@@6B@ 012b7ca0 in 00c45660
+  GONE_OK ??_7CVtable_012b7ca0_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c45660 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 00c45660 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c456b0
+  GONE_OK ??_7CVtable_012b7ca0@@6B@ -> ??_7CAmbientEventList@@6B@ 012b7ca0 in 00c456b0
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 00c456b0 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 00c457a0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  CURED ??_7CRegionCollector@@6B@ 012b7d64
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  NEW_OK ??_7PKCTRAllocator@@6B@ 012b2f60
+  GONE_OK ??_7CCellVisitor@@6B@ -> ??_7CRegionCollector@@6B@ 012b7d64 in 00c467d0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  GONE_OK ??_7CNodeAllocator@@6B@ -> ??_7PKCTRAllocator@@6B@ 012b2f60 in 00c467d0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c467d0 tables compared: HEAD 1 of 3, now 6 of 6; cured or new 4, gone 2, stopping 2
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c46ac0 tables compared: HEAD 0 of 0, now 2 of 2; cured or new 1, gone 0, stopping 1
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 6 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c46ae0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c46ae0 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 1, stopping 2
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c46cc0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7df8@@6B@ -> ??_7CRegionNodeList@@6B@ 012b7df8 in 00c46ce0
+  GONE_OK ??_7CVtable_012b7df8_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c46ce0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c46ce0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c46d30
+  GONE_OK ??_7CVtable_012b7df8@@6B@ -> ??_7CRegionNodeList@@6B@ 012b7df8 in 00c46d30
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c46d30 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 00c46d80 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2
+  NEW_OK ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ 012b7ea8
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ 012b7f40
+  NEW_OK ??_7CAmbientChannelList@@6B@ 012b7fd0
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c47340@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47340
+  GONE_OK ??_7CContainerB_00c47340@@6B@ -> ??_7CAmbientChannelList@@6B@ 012b7fd0 in 00c47340
+  GONE_OK ??_7CRoot_00c47340@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47340 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 00c47340 tables compared: HEAD 0 of 3, now 7 of 7; cured or new 6, gone 3, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 6 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47820
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 00c47820 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 3, gone 1, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 00c47ab0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7f88@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47d10
+  GONE_OK ??_7CVtable_012b7f88_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47d10 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 00c47d10 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47d60
+  GONE_OK ??_7CVtable_012b7f88@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47d60
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 00c47d60 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 00c47e50 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1
+  NEW_OK ??_7?$PKCTRList@UCSoundResource@@@@6B@ 012b4190
+  NEW_OK ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ 012b7c58
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c44eb0
+  GONE_OK ??_7CRoot_00c44eb0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c44eb0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 01215369 tables compared: HEAD 0 of 2, now 7 of 7; cured or new 5, gone 2, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCSoundResource@@@@6B@ 012b4190
+  NEW_OK ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ 012b7c58
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c44eb0
+  GONE_OK ??_7CRoot_00c44eb0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c44eb0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 01215374 tables compared: HEAD 0 of 2, now 7 of 7; cured or new 5, gone 2, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCSoundResource@@@@6B@ 012b4190
+  NEW_OK ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ 012b7c58
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c44eb0
+  GONE_OK ??_7CRoot_00c44eb0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c44eb0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 0121537f tables compared: HEAD 0 of 2, now 7 of 7; cured or new 5, gone 2, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCSoundResource@@@@6B@ 012b4190
+  NEW_OK ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ 012b7c58
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c44eb0
+  GONE_OK ??_7CRoot_00c44eb0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c44eb0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 01215387 tables compared: HEAD 0 of 2, now 7 of 7; cured or new 5, gone 2, stopping 2
+  NEW_OK ??_7?$PKCTRList@UCSoundResource@@@@6B@ 012b4190
+  NEW_OK ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ 012b7c58
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c44eb0
+  GONE_OK ??_7CRoot_00c44eb0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c44eb0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 01215392 tables compared: HEAD 0 of 2, now 7 of 7; cured or new 5, gone 2, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7ca0@@6B@ -> ??_7CAmbientEventList@@6B@ 012b7ca0 in 00c45660
+  GONE_OK ??_7CVtable_012b7ca0_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c45660 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 01215460 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c456b0
+  GONE_OK ??_7CVtable_012b7ca0@@6B@ -> ??_7CAmbientEventList@@6B@ 012b7ca0 in 00c456b0
+  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
+VTBETTER 01215480 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  CURED ??_7CRegionCollector@@6B@ 012b7d64
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  NEW_OK ??_7PKCTRAllocator@@6B@ 012b2f60
+  GONE_OK ??_7CCellVisitor@@6B@ -> ??_7CRegionCollector@@6B@ 012b7d64 in 00c467d0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  GONE_OK ??_7CNodeAllocator@@6B@ -> ??_7PKCTRAllocator@@6B@ 012b2f60 in 00c467d0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 01215575 tables compared: HEAD 1 of 3, now 6 of 6; cured or new 4, gone 2, stopping 2
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7df8@@6B@ -> ??_7CRegionNodeList@@6B@ 012b7df8 in 00c46ce0
+  GONE_OK ??_7CVtable_012b7df8_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c46ce0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 012155d0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7CRegionNodeList@@6B@ 012b7df8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c46d30
+  GONE_OK ??_7CVtable_012b7df8@@6B@ -> ??_7CRegionNodeList@@6B@ 012b7df8 in 00c46d30
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@: ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7db0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7db0 from the landed bindings; stored by the instruction at 00c46b99 | BAD the add
+  STOP NEW_WRONG ??_7?$PKCTRList@USRegionNode@@@@6B@: ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7d68: HEAD binds this name to 012b7df8; HEAD's names of this address: none | BOUND 012b7d68 from the landed bindings; stored by the instruction at 00c469d6 | BAD the address 012b7d68 is no landed class tabl
+VTBETTER 012155f0 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2
+  NEW_OK ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ 012b7ea8
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ 012b7f40
+  NEW_OK ??_7CAmbientChannelList@@6B@ 012b7fd0
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c47340@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47340
+  GONE_OK ??_7CContainerB_00c47340@@6B@ -> ??_7CAmbientChannelList@@6B@ 012b7fd0 in 00c47340
+  GONE_OK ??_7CRoot_00c47340@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47340 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 01215670 tables compared: HEAD 0 of 3, now 7 of 7; cured or new 6, gone 3, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ 012b7ea8
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ 012b7f40
+  NEW_OK ??_7CAmbientChannelList@@6B@ 012b7fd0
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c47340@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47340
+  GONE_OK ??_7CContainerB_00c47340@@6B@ -> ??_7CAmbientChannelList@@6B@ 012b7fd0 in 00c47340
+  GONE_OK ??_7CRoot_00c47340@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47340 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 01215678 tables compared: HEAD 0 of 3, now 7 of 7; cured or new 6, gone 3, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ 012b7ea8
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ 012b7f40
+  NEW_OK ??_7CAmbientChannelList@@6B@ 012b7fd0
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c47340@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47340
+  GONE_OK ??_7CContainerB_00c47340@@6B@ -> ??_7CAmbientChannelList@@6B@ 012b7fd0 in 00c47340
+  GONE_OK ??_7CRoot_00c47340@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47340 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 01215683 tables compared: HEAD 0 of 3, now 7 of 7; cured or new 6, gone 3, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ 012b7ea8
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ 012b7f40
+  NEW_OK ??_7CAmbientChannelList@@6B@ 012b7fd0
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c47340@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47340
+  GONE_OK ??_7CContainerB_00c47340@@6B@ -> ??_7CAmbientChannelList@@6B@ 012b7fd0 in 00c47340
+  GONE_OK ??_7CRoot_00c47340@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47340 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 0121568b tables compared: HEAD 0 of 3, now 7 of 7; cured or new 6, gone 3, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7f88@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47d10
+  GONE_OK ??_7CVtable_012b7f88_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47d10 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 01215750 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1
+  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
+  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47d60
+  GONE_OK ??_7CVtable_012b7f88@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47d60
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
+VTBETTER 01215770 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1
+vtgate2: 51 objects with a vftable, 16 OK, 35 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 15:11:24 +308s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 53 new selves (orphan cache census)
+strong-definition pre-check: 85 row objects, 289 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 71 new selves (0 homes define no copy, 0 anonymous-namespace), 5813 candidate objects read (35 landed compiled, 0 not compilable), 172 define the self: 172 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 15:11:43 +327s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 15:11:43 +327s
+rename equality 00c1e750: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c452f0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c45360: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c45380: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c469f0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c46a00: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c46a10: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c46a50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c46bb0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c46c20: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c479a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c47a10: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c47a30: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c62140: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c62180: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 00c62340: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c62500: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+[step 7d] 15:11:45 +329s
+SELECTION_CHANGE 00c45210 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c452f0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
+SELECTION_CHANGE 00c45360 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAVCAmbientEvent@@ABK@Z
+SELECTION_CHANGE 00c45380 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c453a0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c453c0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c453e0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c45400 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c45660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c456b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientEventList@@UAE@XZ
+SELECTION_CHANGE 00c457a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientEventList@@UAEPAXI@Z
+SELECTION_CHANGE 00c469c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@USRegionNode@@@@UAE@XZ
+SELECTION_CHANGE 00c469f0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@USRegionNode@@@@UAEXXZ
+SELECTION_CHANGE 00c46a00 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@USRegionNode@@@@UAEXXZ
+SELECTION_CHANGE 00c46a10 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z
+SELECTION_CHANGE 00c46a50 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z
+SELECTION_CHANGE 00c46ac0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c46ae0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c46bb0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEXPAV?$PKCTRList@USRegionNode@@@@@Z
+SELECTION_CHANGE 00c46c20 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAUSRegionNode@@ABUSRegionLookupKey@@@Z
+SELECTION_CHANGE 00c46cc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c46ce0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c46d30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CRegionNodeList@@UAE@XZ
+SELECTION_CHANGE 00c46d80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCRegionNodeList@@UAEPAXI@Z
+SELECTION_CHANGE 00c474b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientTrigger@@QAEPAXI@Z
+SELECTION_CHANGE 00c474d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientChannel@@QAEPAXI@Z
+SELECTION_CHANGE 00c47820 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c479a0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z
+SELECTION_CHANGE 00c47a10 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAVCAmbientTrigger@@ABK@Z
+SELECTION_CHANGE 00c47a30 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47a50 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47a70 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47a90 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47ab0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c47d10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c47d60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientTriggerList@@UAE@XZ
+SELECTION_CHANGE 00c47e50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientTriggerList@@UAEPAXI@Z
+SELECTION_CHANGE 01215460 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01215480 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientEventList@@UAE@XZ
+SELECTION_CHANGE 012155d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012155f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CRegionNodeList@@UAE@XZ
+SELECTION_CHANGE 01215750 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01215770 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientTriggerList@@UAE@XZ
+SELECTION_CHANGE summary: 85 rows measured, 42 unchanged, 43 changed, 0 not measured
+HOME_CHANGE 00c45660 NODUPLICATES -> ANY, as measured (inline constructor of CAmbientEventList; stands in Fable.exe directly before the inline destructor and behind the template members of the same object (MAY list, A 2026-12-25))
+HOME_CHANGE 00c456b0 NODUPLICATES -> ANY, as measured (inline destructor of CAmbientEventList; Fable.exe has it expanded in 0x00C44F80 (MAY list, A 2026-12-25))
+HOME_CHANGE 00c46ce0 NODUPLICATES -> ANY, as measured (inline constructor of CRegionNodeList; stands in Fable.exe directly before the inline destructor and behind the template members of the same object (MAY list, A 2026-12-25))
+HOME_CHANGE 00c46d30 NODUPLICATES -> ANY, as measured (inline destructor of CRegionNodeList; Fable.exe has it expanded in 0x00C46860 (MAY list, A 2026-12-25))
+HOME_CHANGE 00c47d10 NODUPLICATES -> ANY, as measured (inline constructor of CAmbientTriggerList; Fable.exe has it expanded in 0x00C47340 (MAY list, A 2026-12-25))
+HOME_CHANGE 00c47d60 NODUPLICATES -> ANY, as measured (inline destructor of CAmbientTriggerList; Fable.exe has it expanded in 0x00C473F0 (MAY list, A 2026-12-25))
+leaf equality 00c2bad0: LEAFEQ PASS (27 bytes, 1 relocations, map 2 lines)
+leaf equality 00c36cf0: LEAFEQ PASS (99 bytes, 7 relocations, map 6 lines)
+leaf equality 00c37b90: LEAFEQ PASS (49 bytes, 2 relocations, map 2 lines)
+leaf equality 00c44eb0: LEAFEQ PASS (195 bytes, 13 relocations, map 18 lines)
+leaf equality 00c44f80: LEAFEQ PASS (168 bytes, 14 relocations, map 15 lines)
+leaf equality 00c45210: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c453a0: LEAFEQ PASS (29 bytes, 0 relocations, map 1 lines)
+leaf equality 00c453c0: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c453e0: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c45400: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c45660: LEAFEQ PASS (79 bytes, 6 relocations, map 6 lines)
+leaf equality 00c456b0: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c457a0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c465f0: LEAFEQ PASS (186 bytes, 7 relocations, map 3 lines)
+leaf equality 00c466f0: LEAFEQ PASS (218 bytes, 9 relocations, map 3 lines)
+leaf equality 00c467d0: LEAFEQ PASS (136 bytes, 8 relocations, map 5 lines)
+leaf equality 00c46860: LEAFEQ PASS (120 bytes, 8 relocations, map 10 lines)
+leaf equality 00c469c0: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c46ac0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c46ae0: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c46cc0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c46ce0: LEAFEQ PASS (79 bytes, 6 relocations, map 6 lines)
+leaf equality 00c46d30: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c46d80: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c47170: LEAFEQ PASS (75 bytes, 3 relocations, map 3 lines)
+leaf equality 00c471c0: LEAFEQ PASS (75 bytes, 3 relocations, map 3 lines)
+leaf equality 00c47340: LEAFEQ PASS (166 bytes, 10 relocations, map 15 lines)
+leaf equality 00c473f0: LEAFEQ PASS (147 bytes, 12 relocations, map 15 lines)
+leaf equality 00c474b0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c474d0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c47820: LEAFEQ PASS (7 bytes, 1 relocations, map 2 lines)
+leaf equality 00c47a50: LEAFEQ PASS (29 bytes, 0 relocations, map 1 lines)
+leaf equality 00c47a70: LEAFEQ PASS (21 bytes, 0 relocations, map 1 lines)
+leaf equality 00c47a90: LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines)
+leaf equality 00c47ab0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c47d10: LEAFEQ PASS (79 bytes, 6 relocations, map 6 lines)
+leaf equality 00c47d60: LEAFEQ PASS (73 bytes, 7 relocations, map 6 lines)
+leaf equality 00c47e50: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 01214510: LEAFEQ PASS (--eh: leaf 99 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 01215369: LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 133 bytes, 26 relocations, 14 map lines used)
+leaf equality 01215374: LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 133 bytes, 26 relocations, 14 map lines used)
+leaf equality 0121537f: LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 133 bytes, 26 relocations, 14 map lines used)
+leaf equality 01215387: LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 133 bytes, 26 relocations, 14 map lines used)
+leaf equality 01215392: LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 133 bytes, 26 relocations, 14 map lines used)
+leaf equality 012153aa: LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)
+leaf equality 012153b5: LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)
+leaf equality 012153c0: LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)
+leaf equality 012153cb: LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)
+leaf equality 012153d9: LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)
+leaf equality 012153e1: LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)
+leaf equality 01215460: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)
+leaf equality 01215480: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 01215560: LEAFEQ PASS (--eh: leaf 186 bytes, 2 tied and 0 named sections, 57 bytes, 12 relocations, 2 map lines used)
+leaf equality 01215575: LEAFEQ PASS (--eh: leaf 136 bytes, 2 tied and 0 named sections, 57 bytes, 13 relocations, 5 map lines used)
+leaf equality 0121558a: LEAFEQ PASS (--eh: leaf 120 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 7 map lines used)
+leaf equality 01215595: LEAFEQ PASS (--eh: leaf 120 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 7 map lines used)
+leaf equality 012155d0: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)
+leaf equality 012155f0: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+leaf equality 01215670: LEAFEQ PASS (--eh: leaf 166 bytes, 2 tied and 0 named sections, 108 bytes, 21 relocations, 10 map lines used)
+leaf equality 01215678: LEAFEQ PASS (--eh: leaf 166 bytes, 2 tied and 0 named sections, 108 bytes, 21 relocations, 10 map lines used)
+leaf equality 01215683: LEAFEQ PASS (--eh: leaf 166 bytes, 2 tied and 0 named sections, 108 bytes, 21 relocations, 10 map lines used)
+leaf equality 0121568b: LEAFEQ PASS (--eh: leaf 166 bytes, 2 tied and 0 named sections, 108 bytes, 21 relocations, 10 map lines used)
+leaf equality 012156a0: LEAFEQ PASS (--eh: leaf 147 bytes, 2 tied and 0 named sections, 108 bytes, 23 relocations, 10 map lines used)
+leaf equality 012156ab: LEAFEQ PASS (--eh: leaf 147 bytes, 2 tied and 0 named sections, 108 bytes, 23 relocations, 10 map lines used)
+leaf equality 012156b6: LEAFEQ PASS (--eh: leaf 147 bytes, 2 tied and 0 named sections, 108 bytes, 23 relocations, 10 map lines used)
+leaf equality 012156be: LEAFEQ PASS (--eh: leaf 147 bytes, 2 tied and 0 named sections, 108 bytes, 23 relocations, 10 map lines used)
+leaf equality 01215750: LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)
+leaf equality 01215770: LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)
+LEAFEQ_SITE.tsv: 14 of 14 lines used
+[step 7b] 15:12:10 +354s
+owner link: 85 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=38; LNK2005 symbols or definers gained 0
+[step 8] 15:12:11 +355s
+moves 87 expected 87
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 15:12:23 +367s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 15:12:23 +367s
+[step end] 15:12:23 +367s
+steps (s): 0=14 0b=7 0e=1 1=5 1e=0 1b=1 2=5 2b=2 3=0 3d=18 3b=26 4=28 4c=0 4d=1 4b=4 4w=0 4p=0 5=61 6=134 6b=19 7=0 7c=2 7d=25 7b=1 8=12 9=0 10=0 total=367
+KIT_C_PKLISTS_3_GATES_PASS

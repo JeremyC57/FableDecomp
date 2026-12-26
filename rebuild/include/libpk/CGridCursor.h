@@ -78,6 +78,9 @@ struct CGridCursor {
     float GetMaxRadius();
     void UpdateRadius();
     void Restart();
+#if defined(FABLE_RETAIL_CREGIONMAP_NODES) || defined(FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME)   // opt-in (kit C_PKLISTS_3)
+    long CountCells(float radius);         // 00C36CF0: the cells that a sound of this range needs
+#endif
     void Begin(CVector3* origin);
     void End();
     void UpdateCell(long rebuild);

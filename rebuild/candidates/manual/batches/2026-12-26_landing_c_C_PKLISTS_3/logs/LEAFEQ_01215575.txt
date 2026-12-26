@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L398 in HEAD, $L899 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CRegionList@@QAE@PAVCNodeAllocator@@@Z -> ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CRegionMap@@QAE@MM@Z -> ??0CRegionMap@@QAE@MM@Z
+LEAFEQ_EH map line used: ??1CRegionList@@QAE@XZ -> ??1CRegionNodeList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CNodeAllocator@@6B@ -> ??_7PKCTRAllocator@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CRegionMap@@QAE@MM@Z -> __ehhandler$??0CRegionMap@@QAE@MM@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 18 in new
+LEAFEQ PASS (--eh: leaf 136 bytes, 2 tied and 0 named sections, 57 bytes, 13 relocations, 5 map lines used)

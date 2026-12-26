@@ -1,0 +1,21 @@
+# leaf ??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDueTime@CAmbientEvent@@QBEABKXZ
+EQ	EQ	00c450f0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@VCAmbientEvent@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c45210	a,b,c	pickany	7	7	y	y	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@VCAmbientEvent@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c451f0	b,c	pickany	30	30	n	n	??_G?$PKCTRList@VCAmbientEvent@@@@UAEPAXI@Z
+EQ	EQ	00c456b0	a2,b,c	pickany	73	73	n	n	??1CAmbientEventList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L696
+EQ	EQ	01215488	a2	static	10	-	n	n	__ehhandler$??1CAmbientEventList@@UAE@XZ
+EQ	EQ	00c457a0	b,c	pickany	30	30	n	n	??_GCAmbientEventList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c45660	b,c	pickany	79	79	n	n	??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L742
+EQ	EQ	01215468	a2	static	10	-	n	n	__ehhandler$??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCAmbientEventList@?A0x68938a84@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L769
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L795
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCAmbientEventList@?A0x68938a84@@YAXXZ

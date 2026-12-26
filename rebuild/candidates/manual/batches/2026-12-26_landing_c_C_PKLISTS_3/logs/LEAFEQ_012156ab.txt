@@ -1,0 +1,15 @@
+LEAFEQ_SITE 012156ab section 1 +0x22: ??1CRoot_00c473f0@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ, retail 0x00c47820; elsewhere ??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L591 in HEAD, $L4248 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??1CContainerA_00c473f0@@QAE@XZ -> ??1CAmbientTriggerList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c473f0@@QAE@XZ -> ??1CAmbientChannelList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CPredicateOwner_00c473f0@@QAE@XZ -> ??1CAmbientSource@@QAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c473f0@@QAE@XZ -> ??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c473f0@@6B@ -> ??_7CAmbientTriggerList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c473f0@@6B@ -> ??_7CAmbientChannelList@@6B@
+LEAFEQ_EH map line used: ??_7CRoot_00c473f0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ?Cleanup@CPredicateOwner_00c473f0@@QAEXXZ -> ?ClearChannels@CAmbientSource@@QAEXXZ
+LEAFEQ_EH map line used: ?Drain@CPredicateOwner_00c473f0@@QAEXXZ -> ?ClearTriggers@CAmbientSource@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??1CPredicateOwner_00c473f0@@QAE@XZ -> __ehhandler$??1CAmbientSource@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 12 in new
+LEAFEQ PASS (--eh: leaf 147 bytes, 2 tied and 0 named sections, 108 bytes, 23 relocations, 10 map lines used)

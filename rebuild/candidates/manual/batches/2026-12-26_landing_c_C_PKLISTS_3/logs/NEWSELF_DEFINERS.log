@@ -1,0 +1,57 @@
+orphan check: 53 symbols to census (--symbols)
+orphan check: 2356 landed candidate objects
+orphan check: preprocessor cache 3162 hits, 20 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2351 hits (826 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRegionMap@@QAE@MM@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@USRegionNode@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientEventList@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientSource@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientTrigger@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientTriggerList@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRegionMap@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CRegionNodeList@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientChannel@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientEventList@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientTrigger@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientTriggerList@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCRegionNodeList@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearChannels@CAmbientSource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearTriggers@CAmbientSource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CountCells@CGridCursor@@QAEJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyEntry@CSoundEmitter@@QAEXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindByKey@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAUSRegionNode@@ABUSRegionLookupKey@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAVCAmbientEvent@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAVCAmbientTrigger@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetOtherDriverCount@CDriverGroup@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@USRegionNode@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@USRegionNode@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseHandle@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveHandle@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferAllFrom@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEXPAV?$PKCTRList@USRegionNode@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z: 0 landed objects define or reference it, 0 not cleared

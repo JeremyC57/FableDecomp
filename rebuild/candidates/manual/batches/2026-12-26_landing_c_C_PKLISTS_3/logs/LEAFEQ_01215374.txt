@@ -1,0 +1,17 @@
+LEAFEQ_EH funclet: label $L476 in HEAD, $L4337 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z -> ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
+LEAFEQ_EH map line used: ??0CArray_00c44eb0@@QAE@J@Z -> ??0CPKArray@@QAE@K@Z
+LEAFEQ_EH map line used: ??0CNode_00c44eb0@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CPart20_00c44eb0@@QAE@PAUCPart8_00c44eb0@@@Z -> ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CPart8_00c44eb0@@QAE@J@Z -> ??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z
+LEAFEQ_EH map line used: ??1CArray_00c44eb0@@QAE@XZ -> ??1CPKArray@@QAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c44eb0@@QAE@XZ -> ??1CAmbientSoundList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CPart20_00c44eb0@@QAE@XZ -> ??1CAmbientEventList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CPart8_00c44eb0@@QAE@XZ -> ??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c44eb0@@QAE@XZ -> ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainer_00c44eb0@@6B@ -> ??_7CAmbientSoundList@@6B@
+LEAFEQ_EH map line used: ?Get1C@COwnerPart_00c44eb0@@QAEJXZ -> ?GetOtherDriverCount@CDriverGroup@@QBEKXZ
+LEAFEQ_EH map line used: ?Lookup@CResourceTable_00c44eb0@@QAEJJ@Z -> ?CountCells@CGridCursor@@QAEJM@Z
+LEAFEQ_EH map line used: __ehhandler$??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z -> __ehhandler$??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 26 in new
+LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 133 bytes, 26 relocations, 14 map lines used)

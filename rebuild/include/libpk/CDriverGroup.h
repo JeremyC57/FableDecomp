@@ -22,6 +22,9 @@ struct CDriverGroup {
     void AddDriver(CDriver* driver);
     void RemoveDriver(CDriver* driver);
     void RemoveAllDrivers();
+#ifdef FABLE_RETAIL_CDRIVERGROUP_COUNTS
+    unsigned long GetOtherDriverCount() const;         // 0x00C1E750, the size of the second list
+#endif
 #ifdef FABLE_RETAIL_BANK_LISTS
     const unsigned long& GetNumber() const { return m_number; }        // the key of CDriverGroupList (libpk/CStreamSoundBank.h)
 #endif

@@ -1,0 +1,4 @@
+# leaf ?ClearChannels@SContext_00c62500@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCHandleOwner_00c62180@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetFirst@?$PKCTRList@UCHandleOwner_00c62180@@@@QAEPAUCHandleOwner_00c62180@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?RemoveItem@?$PKCTRList@UCHandleOwner_00c62180@@@@QAEXPAUCHandleOwner_00c62180@@@Z

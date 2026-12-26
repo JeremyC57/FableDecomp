@@ -1,0 +1,21 @@
+# leaf ??1CRegionNodeList@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetKey@SRegionNode@@QBEABUSRegionLookupKey@@XZ
+EQ	EQ	00c469c0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@USRegionNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c46ae0	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@USRegionNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c46ac0	b,c	pickany	30	30	n	n	??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L710
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CRegionNodeList@@UAE@XZ
+EQ	EQ	00c46d80	b,c	pickany	30	30	n	y	??_GCRegionNodeList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c46cc0	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z
+EQ	EQ	00c46ce0	b,c	pickany	79	79	n	n	??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L756
+EQ	EQ	012155d8	a2	static	10	-	n	n	__ehhandler$??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCRegionNodeList@?A0xedf94b6a@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L783
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L809
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCRegionNodeList@?A0xedf94b6a@@YAXXZ
