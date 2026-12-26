@@ -2071,3 +2071,14 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
 - The coordinator adds a row to that file with `kit/size_stretch.py table` (needs both PDBs); a kit cannot add its own rows, and a name in neither PDB is not listed.
   A row beyond the 15 needs the same proof and is named in the log. Evidence: `link_first/agents/C/state/align_check_2026-12-26/REPORT.md` (2,501 right, 0 wrong).
 - 1 -> 16 stays refused (alignment debt, ruling A of 2026-12-20).
+
+## 2026-12-26 the GameCODA library's records decide the form of a function (owner)
+- **Owner, 2026-12-26 (in A's session): "Allow all with proof".** The question was whether the records of the GameCODA library may decide the form of the constructors 0x00C3D970 and 0x00C3CEA0, either for just these two or for all with the same proof;
+  "all with the same proof" was put to the owner as functions where the library's records are this clear and our code still matches Fable.exe exactly. In C's session the owner answered the question about the two (reported by C, 21:34 UTC): "They may follow the form if retail did it that way".
+- It holds for a function of GameCODA only (a class of `CODAApi.lib` / `CODAApiDbg.lib` 2.10), and only when all of these hold, each cited in the README:
+  1. **The record.** Compiler-generated: the type record in `CODAApiDbg.lib` has the attribute bit 0x100 (0x103, 0x107); the class then declares no such function, a default constructor included. Or written in the class body: the record has no such bit,
+     both libraries hold the function as a pick-any COMDAT (selection 2), and in the debug library the functions of the same .cpp file stand in the plain code section. A function with selection 1, or in the plain section, was written in a .cpp file: strong.
+  2. **The bytes.** The function in `CODAApi.lib` equals Fable.exe over its whole length, relocation fields masked, and each relocation names the function or table that stands at the address in Fable.exe.
+  3. **Fable.exe agrees.** It has the function expanded in a function of another class or file, or a table or call holds its address, and nothing in it speaks against the form. "Retail did it that way" is the condition; the library is another version, so say what differs (slots, offsets).
+  4. The row's own bytes still equal Fable.exe, and the coordinator has read the proof and put the address on the MAY list (home_change.py) by hand. An address beyond the two is named in the coordination log.
+- It decides form and selection only: no names, no library grade, and nothing for libpk, whose code is in neither library. The five reverb rows and the six mixer functions stand on their own answers.

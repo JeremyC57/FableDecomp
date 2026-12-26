@@ -260,6 +260,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00458b9d',   # C_TABREST_1 (A 2026-12-26): destructor of CHeroCombatDef, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb
        '00b7a880', '00b7add0',   # C_PRIMTAB_4, compiler-generated in both PDBs (CTriangleStripifierBase, CTriangleStripifier2)
        '00b29720',   # C_PRIMTAB_4, ??0CEngineLayerRenderer: Engine.obj behind CEngine::Initialise in FableWin.pdb, the own functions of the class in Engine_Layer_Renderer.obj; expanded 34 times in 0x00B26360
+       '00c3d970', '00c3cea0',   # GameCODA records, owner 2026-12-26 (EXTRA_RULES): ??0CCoda3DSource 0x103 compiler-generated, ??0CCodaEnvironment written in the class body; CodaContext.obj, selection 2, bytes equal
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
