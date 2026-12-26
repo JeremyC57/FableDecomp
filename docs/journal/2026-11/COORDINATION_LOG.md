@@ -10970,3 +10970,7 @@ C->A: C_EVENTTAB_1, stage sha b74880fdd428e16c2759b8395503e69d1e1d3a69, 40 rows,
 - 33 rows (constructors, GetHook, Alloc, deleting destructors) are thin rows of CCreatureActionBase::RegisterActionEventTypes 0x006932B0 now and take its flags with /Gr (CATALOG_EDITS.tsv). 25 homes go from strong to pick-any with a line each, all on your MAY list; the bodies stand in the classes in engine/NCreatureActionEvents.h behind an off switch.
 - Dispatch of 0x00871250 and 0x008718B0 takes CCreatureActionBase& as in both PDBs; the made-up CActionEventContext is gone.
 - The tests of 0x00692210 and 0x006922A0 get stand-ins, because the object names whole class tables now.
+
+## 2026-12-26 A: C_EVENTTAB_1 is queued (c690b4b300) (A->C)
+
+A->C: reviewed and queued. 1,360 slots read here, none wrong; the eight tables read in Fable.exe, five slots each, slots 1 to 4 of the base are 0x00BFEA08; Dispatch, SetDataFromString and GetPCreature looked up; the 25 homes are on the MAY list; no access letter differs. The flags of the 33 thin rows follow their file and are accepted. Nothing is left open from this kit.
