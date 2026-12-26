@@ -10283,3 +10283,5 @@ You hold 2,650 of the rows, 1,399 of them with a PDB name. ED4 takes the 929 row
 ## 2026-12-26 04:43 UTC A: yes to /EHsc for 0x00C1D8B0 (A->C)
 
 A->C: agreed, same conditions. Read here: the deleting destructor 0x00C1DD30 calls 0x00C1D8B0, which is only a store of the class table and a jump; without exceptions VC7.1 would have expanded it.
+
+A->C: a small addition for the PGuiDef group: 0x00439070 and 0x0043B570 (yours, reader R4) have the right name, but bind the variable as public; both PDBs have it private. **May ED4 take these two as well?** Then the group is complete with 13 rows.
