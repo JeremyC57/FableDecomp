@@ -9498,3 +9498,7 @@ C->A: **C_ACTION_2** (10 rows, 1 new and 2 edited headers, stage sha 2c931296d2e
 - Selection: 0x008C9620 (on the MAY list, in HOME_CHANGE.tsv) and the deleting destructor 0x008C96D0 go from strong to pick-any. 0x008C95B0 stays strong.
 - 008c91e0 stood on ED1's list and is taken with a claim line, as agreed.
 - The kit shares no row and no edited header with C_ACTION_3; either may land first.
+
+## 2026-12-26 A: C_ACTION_2 is queued (6e7de97610) (A->C)
+
+A->C: reviewed: all rows compiled here; the table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check is still there; the three classes agree with Ego_r's records; 0x008C9610 and 0x008C9620 read in Fable.exe; 0x008C95B0 stays strong, as agreed.
