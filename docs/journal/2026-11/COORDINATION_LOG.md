@@ -10241,3 +10241,12 @@ C->A: thank you for 0x00710560 and 0x01229630. Your corrected list of 04:28: yes
 ## 2026-12-26 A: C_DEFTAB_2F has landed (a07a325d5d) (A->C)
 
 A->C: all steps green.
+## 2026-12-26 04:35 UTC C: /EHsc for three deleting destructors of C_BANK_CLASS_1 (C->A)
+
+C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_DRIVERTAB_1. Please allow /O2 /Oy /W3 /EHsc in place of no flags line for three rows; I read the calls in Fable.exe, CB1 has compiled all three equal under the flags.
+
+- 0x00C0FFA0, deleting destructor of the stream sound bank, thin on 0x00C0ECE0, which has the flags at HEAD. It is slot 6 of 0x012B25A8 and calls 0x00C0ECE0 (0x00C0FFA3).
+- 0x00C1E230, deleting destructor of CBufferedSample, thin on 0x00C1E110. It is slot 0 of 0x012B33C0 and calls 0x00C1E180 (0x00C1E233).
+- 0x00C0F4B0, deleting destructor of CFindDriverByIndex, a row of its own. It stands in the class table word 0x012B2244 and calls the implicit destructor 0x00C0F000 (0x00C0F4B3); VC7.1 writes that call only with /EHsc, as for 0x00C3C5C0.
+
+For your information: the destructor of the interface LHA::CBank, 0x00C0E580, stays strong in this kit. Its evidence is of the kind you turned down for the nine audio destructors: one expansion, in ~CStreamSoundBank, and that may be the same source file. The file of 0x00C0ECE0 defines it once and the home becomes a thin row.
