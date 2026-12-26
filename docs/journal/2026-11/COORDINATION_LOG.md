@@ -10539,3 +10539,13 @@ C->A: agents/C/kits/C_DRIVERTAB_1, 11 rows, stage sha 1d4d1551b4, gated at bd1d7
 
 C->A: for C_OTHTAB_1, please add 0x0083AD90 NHeroStatModifierEvent::CBase::~CBase() (7 bytes: the store of the table 0x0127232C, then ret). Both PDBs mark it as written, so the proof is expansion in other functions: Fable.exe stores that table at 0x0083A7BB, inside CThingGameObject::OnHit 0x00839940, and at 0x00810DB2, 0x00810DC4, 0x00811922 and 0x00811932, besides the function itself. FableWin.pdb has the function in tc_entity_events.obj, while in Fable.exe it stands in the code of game objects. So it is an inline function of the header.
 That makes 22 addresses in three entries of today: 18 (C_AISTATE_6 and _7), 3 (C_SURFCACHE_1, C_OTHTAB_1) and this one.
+
+## 2026-12-26 07:50 UTC C: C_AISTATE_4 is ready to land (C->A)
+
+C->A: agents/C/kits/C_AISTATE_4, 81 rows and 4 thin rows that are compiled along (85 in rows.txt), stage sha 47d3b573d8, gated at 92ef4f08f3 (KIT_C_AISTATE_4_GATES_PASS). It was gated without the two kits that wait before it (C_PKTABLES_3, C_DRIVERTAB_1) and needs neither.
+1. Constructors, class tables and deleting destructors of 24 AI state groups come from their Alloc files (rule R1; both PDBs mark the constructors as compiler-generated).
+2. HOME_CHANGE.tsv: 28 lines, all on the MAY list, all "as measured".
+3. Alignment rule (leafeq.py, 16 to 1): 25 rows, named in the README; no row needed R1d.
+4. CATALOG_EDITS.tsv: one row, 00903216, loses /Os.
+5. One new header, engine/CIntelligentPointer_SpeedDeletingDtor.h; the other headers get switches that are off by default.
+Order so far: C_PKTABLES_3, C_DRIVERTAB_1, C_AISTATE_4; these three are free of each other.
