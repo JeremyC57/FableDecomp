@@ -1,0 +1,33 @@
+orphan check: 29 symbols to census (--symbols)
+orphan check: 320 landed candidate objects
+orphan check: preprocessor cache 359 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 320 hits (39 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingSphere@CPhysicalPrimitiveSphere@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetClosestPointToPos2D@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsPosInside@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsPosInside@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CPhysicalPrimitiveMesh@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CPhysicalPrimitiveSphere@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CPhysicalPrimitiveMesh@NHitLocations@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CPhysicalPrimitiveSphere@NHitLocations@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

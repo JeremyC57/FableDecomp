@@ -1,0 +1,9 @@
+# leaf ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	007e3820	a,b,c	pickany	209	209	y	y	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z
+EQ	EQ	0040f7e0	a,b,c	pickany	135	135	y	y	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00404710	nohome	pickany	5	-	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

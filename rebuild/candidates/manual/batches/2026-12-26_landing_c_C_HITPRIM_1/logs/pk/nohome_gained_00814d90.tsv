@@ -1,0 +1,5 @@
+??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ
+?GetSphereRadius@CPhysicalPrimitiveSphere@NHitLocations@@QBEMABVCThing@@@Z
+?GetTypeFlags@CThing@@QBEKXZ

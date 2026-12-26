@@ -1,0 +1,6 @@
+# leaf ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?GetPhysicsRadius@CThing@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CCylinder@@QAE@MABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?GetRadius@CPhysicalPrimitiveCylinder@@QBEMPAVCThing@@@Z

@@ -1,0 +1,10 @@
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ
+?GetTypeFlags@CThing@@QBEKXZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ

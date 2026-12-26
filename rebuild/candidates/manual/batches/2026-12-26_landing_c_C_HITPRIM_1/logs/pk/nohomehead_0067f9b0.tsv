@@ -1,0 +1,11 @@
+??$_Construct@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V1@@std@@YAXPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@ABV1@@Z
+??0?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAE@PAVCPhysicalPrimitiveBase@NHitLocations@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ
+??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ
+??0CPhysicalPrimitiveMesh@NHitLocations@@QAE@XZ
+??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAE@XZ
+?push_back@?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@Z

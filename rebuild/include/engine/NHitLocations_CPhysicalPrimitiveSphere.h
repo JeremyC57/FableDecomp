@@ -8,6 +8,11 @@
 #include "engine/CThingCreatureBase.h"
 #include "stlport/fable_containers.h"
 class CThing; class CPersistContext; class CMemoryDataInputStream; class CDataOutputStream;
+#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE   // the base class and the enum from their own headers
+#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
+#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
+namespace NHitLocations {
+#else
 namespace NHitLocations {
 enum EPhysicalPrimitiveType { PHYSICAL_PRIMITIVE_TYPE_NULL=0,PHYSICAL_PRIMITIVE_TYPE_SPHERE=1,PHYSICAL_PRIMITIVE_TYPE_CYLINDER=2,PHYSICAL_PRIMITIVE_TYPE_MESH=3 };
 class CPhysicalPrimitiveBase {
@@ -25,9 +30,12 @@ public:
  virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const=0;
  virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const=0;
 };
+#endif
 class CPhysicalPrimitiveSphere:public CPhysicalPrimitiveBase {
 public:
+#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE   // both PDBs mark the destructor as made by the compiler
  virtual ~CPhysicalPrimitiveSphere();
+#endif
  virtual CPhysicalPrimitiveBase* Alloc() const;
  virtual CCharString GetToken() const;
  virtual EPhysicalPrimitiveType GetType() const;

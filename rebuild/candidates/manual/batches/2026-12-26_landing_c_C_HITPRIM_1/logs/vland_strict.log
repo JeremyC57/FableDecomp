@@ -1,0 +1,43 @@
+addr       parity           behav  name
+0067f5b0   WARN STANDIN_LEAF ?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ (catalog CPhysicalPrimitiveMesh::GetTypeAsString; names another function)
+0067f5b0   RELOCATION_MATCH PASS   GetTypeAsString
+0067f740   WARN STANDIN_LEAF ?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ (catalog CPhysicalPrimitiveCylinder::GetTypeAsString; names another function)
+0067f740   RELOCATION_MATCH PASS   GetTypeAsString
+0067f790   RELOCATION_MATCH PASS   Alloc
+00814b90   MATCH            PASS   TransferBinaryIn
+00814bc0   MATCH            PASS   GetClosestPointToPos2D
+008158d0   RELOCATION_MATCH PASS   GetCylinderBaseAndTop
+
+WINS: 6
+  0067f5b0 RELOCATION_MATCH CPhysicalPrimitiveMesh::?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ
+  0067f740 RELOCATION_MATCH CPhysicalPrimitiveCylinder::?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ
+  0067f790 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveMesh::?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ
+  00814b90 MATCH NHitLocations::CPhysicalPrimitiveMesh::?TransferBinaryIn@CPhysicalPrimitiveMesh@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z
+  00814bc0 MATCH NHitLocations::CPhysicalPrimitiveMesh::?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z
+  008158d0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+addr       parity           behav  name
+0067f5d0   MATCH            PASS   GetType
+0067f760   MATCH            PASS   GetType
+0067f7b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00814ba0   MATCH            PASS   TransferBinaryOut
+00815770   MATCH            PASS   GetFirstIntersectionWithTriangle
+
+WINS: 5
+  0067f5d0 MATCH NHitLocations::CPhysicalPrimitiveMesh::?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
+  0067f760 MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
+  0067f7b0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveMesh::??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z
+  00814ba0 MATCH NHitLocations::CPhysicalPrimitiveMesh::?TransferBinaryOut@CPhysicalPrimitiveMesh@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
+  00815770 MATCH NHitLocations::CPhysicalPrimitiveMesh::?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z
+addr       parity           behav  name
+0067f710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067f770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00814b80   MATCH            PASS   Init
+00814bb0   MATCH            PASS   IsPosInside
+00816410   RELOCATION_MATCH PASS   GetClosestPointToPos2D
+
+WINS: 5
+  0067f710 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z
+  0067f770 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z
+  00814b80 MATCH NHitLocations::CPhysicalPrimitiveMesh::?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+  00814bb0 MATCH NHitLocations::CPhysicalPrimitiveMesh::?IsPosInside@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
+  00816410 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetClosestPointToPos2D@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z

@@ -1,0 +1,5 @@
+# leaf ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?GetPhysicsRadius@CThing@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?GetRadius@CPhysicalPrimitiveSphere@@QBEMPAVCThing@@@Z

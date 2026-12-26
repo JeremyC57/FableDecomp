@@ -1,0 +1,5 @@
+0067fdb0.obj ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@ retail 0125b97c slots 12 OK notes 0
+  0 OK 0067f570 ??_ECPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+0067fdb0.obj ??_7CPhysicalPrimitiveSphere@NHitLocations@@6B@ retail 0125b9fc slots 12 OK notes 0
+  0 OK 0067f710 ??_ECPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

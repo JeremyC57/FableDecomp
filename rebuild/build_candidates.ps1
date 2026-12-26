@@ -321778,6 +321778,7 @@ $catalog = @(
         Module = 'NHitLocations::CPhysicalPrimitiveCylinder'
         Source = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0.cpp'
         TestSource = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008158d0_TEST PASS'
     }
     [pscustomobject]@{

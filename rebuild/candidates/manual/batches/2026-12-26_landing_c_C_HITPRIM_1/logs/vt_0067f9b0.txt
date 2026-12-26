@@ -1,0 +1,9 @@
+0067f9b0.obj ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@ retail 0125b97c slots 12 OK notes 0
+  0 OK 0067f570 ??_ECPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+0067f9b0.obj ??_7CPhysicalPrimitiveCylinder@NHitLocations@@6B@ retail 0125ba4c slots 12 OK notes 0
+  0 OK 0067f770 ??_ECPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+0067f9b0.obj ??_7CPhysicalPrimitiveMesh@NHitLocations@@6B@ retail 0125b9b0 slots 12 OK notes 0
+  0 OK 0067f7b0 ??_ECPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+0067f9b0.obj ??_7CPhysicalPrimitiveSphere@NHitLocations@@6B@ retail 0125b9fc slots 12 OK notes 0
+  0 OK 0067f710 ??_ECPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

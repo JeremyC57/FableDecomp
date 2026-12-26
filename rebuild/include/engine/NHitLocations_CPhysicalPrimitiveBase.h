@@ -19,11 +19,13 @@ public:
  virtual bool IsPosInside(const CThing & p0, const C3DVector & p1) const = 0;
  virtual C3DVector GetClosestPointToPos2D(const CThing & p0, const C3DVector & p1, C3DVector & p2) const = 0;
  virtual void GetBoundingSphere(const CThing & p0, C3DVector & p1, float & p2) const = 0;
+#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS   // both PDBs mark these three as made by the compiler
  CPhysicalPrimitiveBase(const NHitLocations::CPhysicalPrimitiveBase & p0);
  CPhysicalPrimitiveBase();
  NHitLocations::CPhysicalPrimitiveBase & operator=(const NHitLocations::CPhysicalPrimitiveBase & p0);
+#endif
 };}
-FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
+FABLE_STATIC_ASSERT_AT(26, sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
 #ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
 // Opt-in (CX1 CX1_PPBASE_1, 2026-12-20, row 0x0067F560): the empty virtual destructor defined inline, as retail's header most likely did: retail's
 // deleting destructors 0x0067F570 (this class) and 0x0067F770 (CPhysicalPrimitiveCylinder) expand it (the vftable store) instead of calling
