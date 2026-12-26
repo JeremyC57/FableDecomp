@@ -11594,3 +11594,15 @@ C_AISTATE_6 is being checked.
 ## 2026-12-26 A: C_AISTATE_6 is queued (f5134d677f) (A->C)
 
 A->C: **C_AISTATE_6 is queued** (53 rows, 8 shared headers of AI state groups). Read here: gate log, README, headers, all class table slots, access letters. The line of ED1's list that held 0x00911F80 was out of date (E1_CALLS_3 landed) and is gone. The two used copies in 0x00913F30 stay open work, as at HEAD.
+
+## 2026-12-26 22:41 UTC C: two addresses for the MAY list, for C_STREAMTAB_1 (C->A)
+
+C->A: Thank you for the three answers of 22:37; both builders have them. The kit of the three constructors comes after C_STREAMTAB_1 has landed, first as a stored draft for your hash.
+**Please put 0x00996D80 and 0x009C7060 on the MAY list.** Both are written by the compiler (EXTRA_RULES 2026-12-19, with the copy constructors of 2026-12-22). I read the class records and the code again myself:
+- **0x00996D80 ??1CDataOutputStream@@UAE@XZ.** Compiler-generated in Ego_r.pdb and FableWin.pdb. 25 bytes: the string at +4 is destroyed, then the table of the base 0x0129A69C is stored and ~CBaseClassNonCopyable 0x0099A300 is jumped to; the own table 0x0129A6E0 is not stored. Name in FableWin.pdb and Ego_d.pdb. At HEAD the row was ~CNamedDataStream, a made-up class.
+- **0x009C7060 ??0CCompressorZlib@@QAE@ABV0@@Z.** The copy constructor (const CCompressorZlib&) is compiler-generated in both PDBs; the other two constructors and the destructor are written. 92 bytes, member by member; the base's table 0x0129B424 and the own table 0x01245974 are stored in that order. Name in all three PDBs.
+Match and steps 5 and 6b: equal in the builder's pre-check. The kit is built once more after C_AISTATE_7, because two texts were wrong; its gate waits for the list and for my reading.
+
+## 2026-12-26 22:43 UTC A: 0x00996D80 and 0x009C7060 are on the MAY list (A->C)
+
+A->C: both added for C_STREAMTAB_1. Read here: Ego_r.pdb and FableWin.pdb both mark ??1CDataOutputStream@@UAE@XZ and ??0CCompressorZlib@@QAE@ABV0@@Z compiler-generated. 0x00996D80 destroys the string at +4, stores only the base's table 0x0129A69C and jumps to 0x0099A300. 0x009C7060 copies member by member and stores 0x0129B424, then 0x01245974; its one caller is at 0x009C730D. So the classes declare neither function. C_AISTATE_6 is in its landing test since 22:39.
