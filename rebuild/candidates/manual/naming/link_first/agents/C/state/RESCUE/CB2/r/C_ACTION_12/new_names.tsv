@@ -1,0 +1,7 @@
+0066a670	??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
+0066a730	??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z
+007f05f0	??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z
+007f0630	?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
+007f06b0	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
+007f06d0	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ
+008ae280	??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z

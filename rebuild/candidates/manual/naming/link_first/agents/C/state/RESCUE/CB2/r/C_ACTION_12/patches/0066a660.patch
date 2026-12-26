@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp
+index c4f15a3..8589b00 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp
+@@ -1,14 +1,5 @@
++// CCombatAction_GenericResponseToExplosion::IsOverrideableByActionOfSamePriority() const -- true
+ // Leaf: ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+-#define FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CCombatAction_GenericResponseToExplosion.h"
+-bool CCombatAction_GenericResponseToExplosion::IsOverrideableByActionOfSamePriority() const
+-{
+-    return true;
+-}
+-// Flatten route (flatten_pilot v4, NF324): CCombatAction_GenericResponseToExplosion_IsOverrideableByActionOfSamePriority -> CCombatAction_GenericResponseToExplosion::IsOverrideableByActionOfSamePriority, the RTTI-placed PDB member; class model: engine/CCombatAction_GenericResponseToExplosion.h opt-in FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION, FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS (preamble of CThingCreatureBase_ReactToGenericStrike_00667450.cpp).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A660, class table 0x0125AEDC, slot 24.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"

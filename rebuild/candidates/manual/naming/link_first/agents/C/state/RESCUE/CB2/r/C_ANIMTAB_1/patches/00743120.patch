@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_00743120.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_00743120.cpp
+index d25a838..54b250a 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_00743120.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_00743120.cpp
+@@ -97,22 +97,12 @@ template <class T> class CDefPointer { public:
+     ~CDefPointer() { Release(); }
+ };
+ 
+-class CCharString { public:
+-    void* PStringData;                                      // +0x00
+-    ~CCharString();                                         // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ class CAnimationEntry;
+-class CAnimFilterBase { public:                             // vtable 0x0122FFCC
+-    virtual ~CAnimFilterBase() { }
+-    virtual bool operator()(const CAnimationEntry& entry) const = 0;
+-    virtual CAnimFilterBase* Clone() const = 0;
+-};
+-class CAnimFilterOfGroup : public CAnimFilterBase { public:   // 0xC bytes
+-    CCharString     Group;                                  // +0x04
+-    unsigned long   GroupCRC;                               // +0x08
+-    virtual bool operator()(const CAnimationEntry& entry) const;
+-    virtual CAnimFilterBase* Clone() const;
+-};
+ 
+ class CTCCreatureModeManager { public:
+     class CModeBase { public:                               // 0x1C bytes

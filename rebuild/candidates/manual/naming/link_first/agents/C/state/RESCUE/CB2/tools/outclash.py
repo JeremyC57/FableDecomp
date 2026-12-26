@@ -8,6 +8,15 @@ E=dict(os.environ,FABLE_ROOT=G,W=G,ORPHAN_JOBS='2',PYTHONDONTWRITEBYTECODE='1')
 ren=dict(l.rstrip('\n').split('=',1) for l in open(R+'/ren.txt') if '=' in l); rows=open(R+'/all.txt').read().split()
 base=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout[:10]; C=f'{L}/sdcache/{K}_{base}'; os.makedirs(C,exist_ok=True); od=R+'/oc'; os.makedirs(od,exist_ok=True)
 NA=lambda s: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s)
+# 2026-12-26: gate step 6b also reads a row without a line in self_symbols.tsv as a new self, whatever its name (009c2fd0, 009e2890, 00bfbc50 of C_SHADERTAB_1): name from the trial's EQUAL line
+HS={l.split('\t')[0] for l in open('rebuild/oracles/self_symbols.tsv')}; EQN={}
+for f in ('tall','try.out'):
+    if os.path.exists(R+'/'+f):
+        for l in open(R+'/'+f,errors='replace'):
+            m=re.match(r'([0-9a-f]{8}) EQUAL (\S+)$',l.rstrip())
+            if m: EQN.setdefault(m[1],m[2])
+nov=[a for a in rows if a not in ren and a not in HS]; ren.update({a:EQN[a] for a in nov if a in EQN})
+if [a for a in nov if a not in EQN]: print('NOTE no name for',*[a for a in nov if a not in EQN])
 open(od+'/sym.txt','w').write(''.join(s+'\n' for s in sorted(set(ren.values()))))
 r=subprocess.run([sys.executable,KD+'/orphan_check.py','--symbols',od+'/sym.txt',R,od,'-','-']+sorted(rows),capture_output=True,text=True,env=E); open(od+'/log.txt','w').write(r.stdout+r.stderr)
 if r.returncode: print('census failed',od+'/log.txt'); sys.exit(1)

@@ -1,0 +1,2 @@
+address	from	to	rule
+00c09ad0	NODUPLICATES	ANY	inline destructor of PKCBinaryDataWriterStream; it stands behind the members of the class template PKCAutoDelete (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, and Fable.exe has it expanded in 0x00C09110 at 0x00C09173 (MAY list, A 2026-12-25)

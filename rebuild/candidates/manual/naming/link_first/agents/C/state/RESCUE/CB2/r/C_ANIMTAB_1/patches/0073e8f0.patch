@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp b/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
+index 7812aab..3851e2f 100644
+--- a/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
+@@ -10,41 +10,14 @@
+ // this body tests the data block TWICE: the CRC call takes `GetLength()` and `GetPString()` as two
+ // separate inline accessors, evaluated right to left (length into ecx first, then the data pointer),
+ // each with its own `p ? ... : ...` guard.
+-class CCharStringData { public:
+-    const char*   m_pData;                                      // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                                     // +4  (StringLength)
+-};
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                                              // 0x0099E4B0
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }   // null case written first: the load is the taken branch
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }   // "" = the shared empty literal 0x0129AAF4
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC-32 kernel
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();                                         // vtable 0x01267568
+-    CCharString   Group;                                        // +4
+-    unsigned long GroupCRC;                                     // +8
+-    CAnimFilterOfGroup(const CCharString& name);
+-};
+-
+-inline CAnimFilterOfGroup::CAnimFilterOfGroup(const CCharString& name)
+-    : Group()
+-{
+-    Group = name;
+-    GroupCRC = CCRC::Calc(0, name.GetPString(), name.GetLength());
+-}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+ namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+ #pragma inline_depth(0)
+-void* ReferenceConstructor(class CCharString const & a0) { return new CAnimFilterOfGroup(a0); }
++void* ReferenceConstructor(const CCharString& group) { return new CAnimFilterOfGroup(group); }   // Fidelity: scaffolding, not retail; a call of the constructor, so that the compiler writes it out of line
+ #pragma inline_depth()
+ }

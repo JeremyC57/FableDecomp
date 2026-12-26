@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp
+index 5aa12eb..eed6de0 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp
+@@ -1,4 +1,5 @@
+-bool __fastcall CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage()
+-{
+-    return true;
+-}
+\ No newline at end of file
++// CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::IsPreventingQuickAccessItemUsage() const -- true
++// Leaf: ?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F0630, class table 0x01271A64, slot 39 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"

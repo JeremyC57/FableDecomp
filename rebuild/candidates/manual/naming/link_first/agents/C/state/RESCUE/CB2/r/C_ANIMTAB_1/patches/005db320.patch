@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatRecoil_Clone_005db320.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatRecoil_Clone_005db320.cpp
+index 0f82ab3..900912b 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentCombatRecoil_Clone_005db320.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatRecoil_Clone_005db320.cpp
+@@ -1,10 +1,17 @@
+-// Leaf: ?CAnimComponentCombatRecoil_Clone@@YIPAVCAnimComponentCombatRecoil@@PAV1@@Z
+-#include "engine/CAnimComponentCombatRecoil.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentCombatRecoil* (__fastcall* CloneRecoilFn)(CAnimComponentCombatRecoil*);
+-CAnimComponentCombatRecoil* __fastcall CAnimComponentCombatRecoil_Clone(CAnimComponentCombatRecoil* component)
++// CAnimComponentCombatRecoil::Clone() const -- a fresh component from the virtual Alloc, then RecoilAnimIndex copied
++// Leaf: ?Clone@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB320, thiscall; slot 5 of the class table 0x01255710.
++// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
++// Callee: Alloc, slot 4, through the class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentCombatRecoil.h"
++
++CAnimComponentBase* CAnimComponentCombatRecoil::Clone() const
+ {
+-    CloneRecoilFn* vtable = (CloneRecoilFn*)component->__vftable;
+-    CAnimComponentCombatRecoil* copy = vtable[0x10 / 4](component);
+-    copy->RecoilAnimIndex = component->RecoilAnimIndex;
+-    return copy;
++    CAnimComponentCombatRecoil* component = (CAnimComponentCombatRecoil*)Alloc();
++    component->RecoilAnimIndex = RecoilAnimIndex;
++    return component;
+ }

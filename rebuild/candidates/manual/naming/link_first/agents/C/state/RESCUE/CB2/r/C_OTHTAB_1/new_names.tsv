@@ -96,3 +96,5 @@
 008d1dd0	?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
 008d21b0	?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ
 008d4690	?GetScriptCounter@CGameScriptThing@@UAEJXZ
+008f5bf0	?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+008f5c20	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z

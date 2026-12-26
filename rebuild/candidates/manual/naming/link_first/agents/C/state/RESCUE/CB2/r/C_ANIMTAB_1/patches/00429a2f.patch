@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/42/CAnimFilterNoGroup_Clone_00429a2f.cpp b/rebuild/src/compiled/00/42/CAnimFilterNoGroup_Clone_00429a2f.cpp
+index 68c8927..3e5ef0e 100644
+--- a/rebuild/src/compiled/00/42/CAnimFilterNoGroup_Clone_00429a2f.cpp
++++ b/rebuild/src/compiled/00/42/CAnimFilterNoGroup_Clone_00429a2f.cpp
+@@ -4,17 +4,10 @@
+ // its vptr (4 bytes), so the inline constructor only stores the vtable. operator new is 0x00BFEA1A.
+ // Shape: size TU (`pop ecx` after the cdecl operator new instead of `add esp,4`).
+ #pragma optimize("s", on)
+-class CAnimFilterBase {
+-public:
+-    virtual ~CAnimFilterBase();                          // slot 0
+-    virtual CAnimFilterBase* Clone() const = 0;          // slot 1
+-};
+-class CAnimFilterNoGroup : public CAnimFilterBase {
+-public:
+-    virtual CAnimFilterBase* Clone() const;
+-};
++#define FABLE_RETAIL_CANIMFILTER
++#include "engine/CAnimFilterNoGroup.h"
+ 
+ CAnimFilterBase* CAnimFilterNoGroup::Clone() const
+ {
+     return new CAnimFilterNoGroup;
+-}
+\ No newline at end of file
++}

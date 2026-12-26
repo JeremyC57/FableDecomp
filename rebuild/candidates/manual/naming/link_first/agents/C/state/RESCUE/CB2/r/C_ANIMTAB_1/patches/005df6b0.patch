@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp
+index fddfcd2..6a098c8 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_CAnimComponentCombatComboChain_005df6b0.cpp
+@@ -10,26 +10,16 @@
+ // dead and dropped (as the landed sibling CAnimComponentStrikeResponseAnim() 0x005DF900).
+ // Layout: Ego_r.pdb CIVCountedPointeeBase {vptr, IVRefCount +4}, CAnimComponentBase adds nothing, then ComboStage +8,
+ // ComboID +0xC (16 bytes). No engine header for these classes (local model).
+-class CIVCountedPointeeBase {
+-public:
+-    unsigned long IVRefCount;                               // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    virtual ~CIVCountedPointeeBase() { }
+-};
+-
+-class CAnimComponentBase : public CIVCountedPointeeBase {
+-public:
+-    virtual ~CAnimComponentBase() { }
+-};
+-
+-class CAnimComponentCombatComboChain : public CAnimComponentBase {   // vtable 0x012556E8
+-public:
+-    long ComboStage;                                        // +0x08
+-    long ComboID;                                           // +0x0C
+-    CAnimComponentCombatComboChain();
+-    virtual ~CAnimComponentCombatComboChain();
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_CANIMCOMPONENTCOMBATCOMBOCHAIN_CTOR_DECL
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "engine/CAnimComponentCombatComboChain.h"
+ 
+ CAnimComponentCombatComboChain::CAnimComponentCombatComboChain()
+ {
+-}
+\ No newline at end of file
++}

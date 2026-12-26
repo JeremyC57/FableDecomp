@@ -1,4 +1,4 @@
-// _global::GFSerialiseVectorBinaryOut<CUIRegionInfo>(CDataOutputStream& stream, vector<CTCInventoryMap::CUIRegionInfo>& value) -- write the element count, then every region-info record through its persist traits
+// GFSerialiseVectorBinaryOut<CUIRegionInfo>(CDataOutputStream& stream, vector<CTCInventoryMap::CUIRegionInfo>& value) -- write the element count, then every region-info record through its persist traits
 // Leaf: ??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00614700, 78 bytes (+2 int3), `ret` (__fastcall: the stream in ecx, the
 //   vector in edx). Caller: the CPersistContext transfer 0x006197D0 (CTCInventoryMap::UIRegionsInfo), whose binary-in

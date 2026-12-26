@@ -20,7 +20,7 @@ WHAT={'FABLE_RETAIL_CTCNYMPH_FLOATAROUND':'public members of `CTCNymph` that 0x0
 'FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_GETCREATUREMODEMANAGER':'the protected accessor `GetCreatureModeManager`, expanded in 0x0096F020 and 0x0096F030',
 'FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES':'`GetSchoolTimes`, `IsTimeToGoToSchool` and `IsTeacherTeaching`'}
 if _K.endswith('6'):
-    ITEMS+=['**Two functions of `CAIStateGroup_CreatureSeekEnemyUnderground`.** 0x00920990 and 0x00920DC0 use the shared header of this class. Its base there is `CAIStateGroupBase`; the RTTI of the table 0x0128C90C and both PDBs give `CAIStateGroup_CreatureIdleUnderground`. A switch gives the right base; C_AISTATE_4 edits the same header.',
+    ITEMS+=['**Two functions of `CAIStateGroup_CreatureSeekEnemyUnderground`.** 0x00920990 and 0x00920DC0 use the shared header of this class. Its base there is `CAIStateGroupBase`; the RTTI of the table 0x0128C90C and both PDBs give `CAIStateGroup_CreatureIdleUnderground`. A switch gives the right base.',
     ]
 else:
     ITEMS+=['**Two functions of `MinionBehaviourSad`.** 0x00902849 is `?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ` in both PDBs; the home had a free function name. 0x0096F180 `FoundDeadSpouse` calls the search 0x0096F260 with its body in view, as in the header of retail: VC7.1 then knows that the call keeps no pointer to the local variable and reads it after the constructor of the pointer object, as Fable.exe does.',

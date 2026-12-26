@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
-index afec49f..0a467ef 100644
+index afec49f..408c424 100644
 --- a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
 +++ b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
 @@ -16,103 +16,33 @@
@@ -21,6 +21,7 @@ index afec49f..0a467ef 100644
 +#include "engine/CIntelligentPointer.h"
 +#define FABLE_RETAIL_NSCRIPT
 +#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
 +#include "engine/CScriptThing.h"
 +#define FABLE_RETAIL_CGAMESCRIPTTHING
 +#define FABLE_RETAIL_CGAMESCRIPTTHING_MANAGER_FRIEND
@@ -120,7 +121,6 @@ index afec49f..0a467ef 100644
 -    CGameScriptThingManager();
 -};
 +inline CScriptThing::CScriptThing() { }                                  // 0x006E7B40 (inline here)
-+inline CScriptThing::~CScriptThing() { }
  
  CGameScriptThingManager::CGameScriptThingManager()
  {

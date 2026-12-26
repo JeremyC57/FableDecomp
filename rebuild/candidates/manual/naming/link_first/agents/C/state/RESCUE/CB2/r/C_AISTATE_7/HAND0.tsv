@@ -14,3 +14,4 @@
 00916910		?Update@CAIStateGroup_StayNearSchool@@UAEXXZ	00916910
 0095e870	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@QAEJXZ	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	0095e870
 0096f240		?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ	0096f240
+008fda2e	?CAIStateGroup_WorkBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z	008fda2e

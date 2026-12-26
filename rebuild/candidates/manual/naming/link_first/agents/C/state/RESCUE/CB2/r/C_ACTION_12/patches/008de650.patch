@@ -1,0 +1,83 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp
+index 99234ff..2ace193 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?Recover@CModeStunned@NCreatureMode@@EAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008DE650, 70 bytes (+10 int3 padding).
+ // Name: FableWin.pdb ?Recover@CModeStunned@NCreatureMode@@EAEXXZ; slot 15 of the vtable 0x01267C74 (rtti-vtables.tsv;
+-// slots 13/14 are the landed GetOutOfActionRecoveryFrames/GetOutOfActionTimeSeconds).
++// slots 13/14 are the landed GetParticleEffectIndex/GetModeDurationSeconds).
+ // Callees: CThingCreatureBase::IsAbleToRecoverFromStunned() const @ 0x00664C60,
+ // CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase*, bool) @ 0x00867AF0 (then the derived
+ // CCombatAction_RecoverFromStunned vtable 0x0127851C, rtti-vtables.tsv, from its inline constructor),
+@@ -11,35 +11,30 @@
+ // plus the CanBeHit/Flip bytes), as the landed CModeCreatureIsProjectile::Recover 0x008E08C0.
+ // Shape: the creature is read once into esi (a named local); the action is an unnamed temporary passed by
+ // reference, destroyed by the implicit derived destructor (= the out-of-line base destructor). Plain `ret`.
+-class CThingCreatureBase;
+-
+-class CCreatureActionBase { public:
+-    virtual void v00();
+-};
+-
+-class CCombatActionBase : public CCreatureActionBase { public:   // retail sizeof 0x114
+-    unsigned char _body[0x110];
+-    virtual ~CCombatActionBase();                  // 0x0062E900
+-};
+-
+-class CThingCreatureBase { public:
+-    bool IsAbleToRecoverFromStunned() const;                    // 0x00664C60
+-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:
+-    bool CanBeHit;                         // +0x114
+-    bool Flip;                             // +0x115
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip);   // 0x00867AF0 (Ego_r + FableWin AAV)
+-};
+-
+-class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:   // vtable 0x0127851C
+-    virtual void v00();
+-    CCombatAction_RecoverFromStunned(CThingCreatureBase* owner)
+-        : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(*owner, false)
+-    {
+-    }
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ISABLETORECOVERFROMSTUNNED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_RecoverFromStunned.h"
+ 
+ namespace NCreatureMode {
+ 
+@@ -58,7 +53,7 @@ void CModeStunned::Recover()
+ {
+     CThingCreatureBase* creature = m_pThing;
+     if (creature->IsAbleToRecoverFromStunned())
+-        creature->SetCurrentAction(CCombatAction_RecoverFromStunned(creature));
++        creature->SetCurrentAction(CCombatAction_RecoverFromStunned(*creature, false));
+ }
+ 
+ } // namespace NCreatureMode
+\ No newline at end of file

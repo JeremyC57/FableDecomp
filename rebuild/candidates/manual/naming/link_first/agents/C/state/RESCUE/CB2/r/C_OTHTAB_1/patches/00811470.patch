@@ -1,8 +1,44 @@
 diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
-index d3321ee..a1cb28f 100644
+index d3321ee..05eb2fa 100644
 --- a/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
 +++ b/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
-@@ -182,24 +182,15 @@ class CTCEntityEvents { public:
+@@ -23,6 +23,7 @@
+ // pointer lives in the dead `events` slot and the 0xa0 key shares its word with the stack event.
+ #include "fable_compiler.h"
+ class CTCBase;
++class CCreatureStatsDef;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+@@ -110,7 +111,7 @@ class CDefClassBase : public CDefPointee { public:
+ class CThingBaseDef : public CDefClassBase { public: };
+ class CCreatureDef : public CDefClassBase { public:
+     unsigned char _pad20[0x40 - 0x20];
+-    long m_value40;                                     // +0x40 the value the kill event reports
++    CCreatureStatsDef* m_value40;                       // +0x40 PStats (Ego_r.pdb), the def the event refers to
+ };
+ class CDefinitionManager { public:
+     friend class CDefClassBase;
+@@ -155,16 +156,8 @@ class CGameDefinitionManager : public CDefinitionManager { public:
+     static CGameDefinitionManager& __fastcall Get();    // 0x0044C6B0
+ };
+ 
+-namespace NHeroStatModifierEvent {
+-class CBase { public:
+-    virtual void v00();
+-};
+-struct CKnockedThingUnconscious : CBase {               // vtable 0x01272334
+-    long m_value;
+-    CKnockedThingUnconscious(long value) : m_value(value) {}
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS
++#include "engine/NHeroStatModifierEvent_CHitThing.h"
+ class CTCHeroStats { public:
+     void InformOfEvent(const NHeroStatModifierEvent::CBase& event);   // 0x0057A56C (Ego_r.pdb, by reference)
+ };
+@@ -182,24 +175,15 @@ class CTCEntityEvents { public:
      const CThing* GetThing() const { return ParentThing; }
  };
  
@@ -31,3 +67,12 @@ index d3321ee..a1cb28f 100644
          return;
      CDefPointer<const CThingBaseDef> def;
      CGameDefinitionManager::Get().GetDef(events.GetThing()->GetGlobalDefIndex(), &def);
+@@ -212,7 +196,7 @@ void CEventKnockedOut::OnAdd(const CTCEntityEvents& events)
+         flagged = true;
+     bool ghost = CTCGhostSword::IsThingGhostSword(thing);
+     if (!flagged && !ghost) {
+-        NHeroStatModifierEvent::CKnockedThingUnconscious event(creatureDef->m_value40);
++        NHeroStatModifierEvent::CKnockedThingUnconscious event(*creatureDef->m_value40);
+         stats->InformOfEvent(event);
+     }
+ }

@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp b/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
+index dd9e342..691df65 100644
+--- a/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
++++ b/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
+@@ -1,4 +1,3 @@
+-#pragma optimize("s",on)
+ // Leaf: ??_GCAnimFilterBase@@UAEPAXI@Z
+ // CAnimFilterBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0041CCE4, oracle length 29 bytes.
+@@ -11,17 +10,10 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 15
+ // byte-identical copies exist; this file is the copy at this address.
+-class CAnimFilterBase { public:
+-    virtual ~CAnimFilterBase() { }
+-};
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "engine/CAnimFilterBase.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
+-{
+-    return new CAnimFilterBase;
++class __declspec(novtable) CFilterScaffold : public CAnimFilterBase { public: CFilterScaffold(); };
++CFilterScaffold::CFilterScaffold() { }   // Fidelity: scaffolding, not retail; the base is abstract: a constructor of a derived class makes the compiler write the base's table and deleting destructor
+ }
+-}
+\ No newline at end of file

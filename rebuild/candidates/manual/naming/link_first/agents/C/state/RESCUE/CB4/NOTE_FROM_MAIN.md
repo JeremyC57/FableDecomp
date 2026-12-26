@@ -28,3 +28,4 @@ main, 23:58 UTC 25 Dec: CB2 takes over your table kits (C_SIG_4, C_PRIMTAB_2/3/4
 main, 00:04 UTC: correction: CB1 has the C_DEFTAB kits and C_CPERSIST_1; CB2 has the rest of the list above.
 main, 2026-12-26 00:33 UTC: C_ALLOC_2 must be cut again: A's editor ED4 may change 0046c294 004e9caa 004e9cba 004eb02f.
 engine/CEngineInternalPrimitiveBase.h changes with E4_CALLS_2 (A's gate, 26 Dec): take the head's text before in/O_PT3 is used (C_OTHTAB_3).
+O_ANIMCOMP drafts (12 rows) and the drafts of table 0x012944D4 (4 rows) are used by CB2's C_ANIMTAB_1; do not build them again
