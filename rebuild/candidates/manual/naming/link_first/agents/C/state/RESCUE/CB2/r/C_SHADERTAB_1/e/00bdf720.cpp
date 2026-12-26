@@ -19,7 +19,7 @@ namespace {
 class __declspec(novtable) CAnyResource : public CMovableResource {
     virtual void RelocateData(long, void*, void*, long) { }
 };
-void* MakeOne()
+void* MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
 {
     return new CAnyResource;
 }

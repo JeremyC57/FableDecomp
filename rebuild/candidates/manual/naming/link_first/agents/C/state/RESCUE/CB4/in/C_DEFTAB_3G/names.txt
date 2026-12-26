@@ -10,6 +10,7 @@
 004563fe=??_GCAppearanceModifierDef@@UAEPAXI@Z
 0045645d=??1CSoundMap@@QAE@XZ
 0045647d=??0CEntitySoundDef@@QAE@XZ
+00457f73=??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
 00459321=??_GCThingBuildingDef@@UAEPAXI@Z
 0045ce06=??_GCEntitySoundDef@@UAEPAXI@Z
 0045ce22=??1CEntitySoundDef@@UAE@XZ

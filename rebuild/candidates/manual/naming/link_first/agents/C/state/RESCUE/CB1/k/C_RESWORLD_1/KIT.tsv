@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c2ae70	C_RESWORLD_1	self	self	hand_port	?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z	00c2ae70	
+00c2b0d0	C_RESWORLD_1	self	self	hand_port	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	00c2b0d0	
+00c2b120	C_RESWORLD_1	self	self	hand_port	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ	00c2b120	
+00c2b130	C_RESWORLD_1	self	self	hand_port	?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z	00c2b130	
+00c2b150	C_RESWORLD_1	self	self	hand_port	??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z	00c2b150	
+00c2b120	C_RESWORLD_1	binder	binder	hand_port	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ	00c2b150	
+012b4258	C_RESWORLD_1	binder	binder	hand_port	??_7?$PKCTRItemAdapter@UCResourceWorld@@@@6B@	00c2b0d0	

@@ -1,0 +1,11 @@
+caller	home	name_bound_now	new_name_of_home	later_kit
+00c14dd0	00c14d80	?Step@CActionSummonerLightning_00c14dd0@@QAEXXZ	?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ	C_ATMOS_1
+01211a12	00c15170	??1CDiceRuleHolderBase@@UAE@XZ	??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ	C_ATMOS_1
+01211ab1	00c15170	??1CDiceRuleHolderBase@@UAE@XZ	??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ	C_ATMOS_1
+012119ff	00c15440	??1CDiceRuleHolderBase@@UAE@XZ	??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ	C_ATMOS_1
+01211ab9	00c15440	??1CDiceRuleHolderBase@@UAE@XZ	??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ	C_ATMOS_1
+01211a1a	00c154f0	??1CDiceRuleHolderB@@UAE@XZ	??1CSoundAtmosBankChannelList@@UAE@XZ	C_ATMOS_1
+01211a7f	00c154f0	??1CDiceRuleHolderB@@UAE@XZ	??1CSoundAtmosBankChannelList@@UAE@XZ	C_ATMOS_1
+01211a07	00c15950	??1CDiceRuleHolderA@@UAE@XZ	??1CSoundAtmosList@@UAE@XZ	C_ATMOS_1
+01211a74	00c15950	??1CDiceRuleHolderA@@UAE@XZ	??1CSoundAtmosList@@UAE@XZ	C_ATMOS_1
+00c14c40	00c2cbd0	??0CCombatActionBase@N_00c2cbd0@@QAE@ABU01@@Z	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z	C_ATMOS_1

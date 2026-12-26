@@ -23,5 +23,5 @@
 #include "engine/CEngineVertexBufferPool.h"
 
 namespace {
-void* MakeOne() { return new CEngineDynamic3DResource<CVertexBufferWin32,3>; }   // scaffolding, not retail: makes the unit write the constructor
+void* MakeOne() { return new CEngineDynamic3DResource<CVertexBufferWin32,3>; }   // Fidelity: scaffolding, not retail; makes the unit write the constructor
 }

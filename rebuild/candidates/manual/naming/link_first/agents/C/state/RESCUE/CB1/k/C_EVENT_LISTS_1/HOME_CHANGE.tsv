@@ -3,3 +3,8 @@ address	from	to	rule
 00c15900	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundAtmos.h; Fable.exe has it inline in 0x00C14E40
 00c15950	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundAtmos.h; Fable.exe has it inline in 0x00C14F90
 00c159a0	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundAtmos.h; Fable.exe has it inline in 0x00C14E40
+00c2cfe0	NODUPLICATES	ANY	A's MAY list (851f6d273a): inline function of libpk/CSoundAtmos.h; Fable.exe has it inline in 0x00C2CBD0
+00c15740	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list)
+00c157f0	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list)
+00c2ce60	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list)
+00c2cf10	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list)

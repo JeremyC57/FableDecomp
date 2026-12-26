@@ -1,7 +1,7 @@
 // CJoystickDX::CJoystickDX(CInputManagerDX& inputManager, bool exclusiveMode) -- DirectInput joystick constructor: the CJoystick base, zeroed axes, the default axis ranges (0x5556..0xaaaa), no device yet, the owning DX input manager, then SetExclusiveMode
 // Leaf: ??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB7850, length 114 bytes.
-// Callees: CJoystick::CJoystick(CInputManager*, bool) @ 0x009E43B0, CJoystickDX::SetExclusiveMode(bool) @ 0x00AB6DE0 (a virtual
+// Callees: CJoystick::CJoystick(CInputManager&, bool) @ 0x009E43B0, CJoystickDX::SetExclusiveMode(bool) @ 0x00AB6DE0 (a virtual
 // called from the constructor, so bound statically).
 // Model: the PDB member order of CJoystickDX (XAxis, YAxis, XAxis2, YAxis2, XAxisMin, XAxisMax, YAxisMin, YAxisMax, DJoystick,
 // Acquired, InputManagerDX) at retail offsets: the retail CJoystick base is 0xd18 bytes (its STLport list is 4 bytes), so

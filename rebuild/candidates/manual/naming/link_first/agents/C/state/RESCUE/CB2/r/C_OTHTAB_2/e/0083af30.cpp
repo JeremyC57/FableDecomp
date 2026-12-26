@@ -4,7 +4,7 @@
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CEventHitBase::CEventHitBase ; mov dword ptr [esi],offset CEventHitBy::`vftable' ; mov eax,esi ; pop esi ; ret 4
+// Retail bytes:  mov eax,[esp+4] ; push esi ; push eax ; mov esi,ecx ; call CEventHitBase::CEventHitBase ; mov dword ptr [esi],offset CEventHitBy::`vftable' ; mov eax,esi ; pop esi ; ret 4
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x00811760; the compiler then stores this class's vtable (0x01272FA8, named
 // through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.

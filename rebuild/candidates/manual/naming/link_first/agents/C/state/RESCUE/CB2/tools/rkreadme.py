@@ -78,6 +78,12 @@ new=[l for l in u if (l[0],l[1]) not in h]
 if new: print('NEW USED COPY',new)
 if u: w('- Used copies that differ from their home, the same as at HEAD (open work):'); [w(f"  - {ax(l[0])}: `{l[-1][:150]}` (home {ax(l[1])}, {l[2]} bytes)") for l in u]
 else: w('- No used copy in the kit\'s objects differs from its home.')
+_nu=collections.OrderedDict()   # unused copies that differ, as at HEAD (copychk.sh, cc/new.out)
+if os.path.exists(R+'cc/new.out'):
+    for l in open(R+'cc/new.out',errors='replace').read().split('\n'):
+        q=l.split('\t')
+        if len(q)>=6 and q[4].strip()=='unused' and 'DIFF' in q[5]: _nu.setdefault((q[1],q[-1]),[]).append(q[0])
+if _nu: w('- Unused copies that differ from their home, the same as at HEAD: nothing in the object refers to them (open work):'); [w(f"  - `{k[1][:150]}` (home {ax(k[0])}) in {', '.join(ax(a) for a in v)}") for k,v in _nu.items()]
 if hand['evidence'].strip(): w(hand['evidence'].strip())
 out=collections.defaultdict(set); hm=[]
 for l in open(R+'rk2.txt'):

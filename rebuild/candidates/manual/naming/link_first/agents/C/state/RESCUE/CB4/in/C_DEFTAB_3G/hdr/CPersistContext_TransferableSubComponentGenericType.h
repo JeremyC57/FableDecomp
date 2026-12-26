@@ -5,7 +5,11 @@
 // Fable.exe; the names are those of the overrides in Ego_r.pdb and FableWin.pdb (SetDefaulValsApplied without the t: the PDB spelling).
 #include "rebuild_abi.h"
 class CPersistContext;
+#ifdef _MSC_VER                                               // Fable.exe has no class table of the interface: the derived class stores its own
+class __declspec(novtable) CPersistContext_TransferableSubComponentGenericType {
+#else
 class CPersistContext_TransferableSubComponentGenericType {
+#endif
 public:
     virtual void Transfer(CPersistContext&) = 0;
     virtual bool AreDefaultValsApplied() = 0;

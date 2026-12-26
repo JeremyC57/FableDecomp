@@ -17,13 +17,7 @@
 // Layout (Ego_r.pdb less the Dinkumware container growth; engine/CNavigatorBase.h / CNavigatorManager.h agree): CNavigatorBase
 //   PInterface +0x14, OnRoute +0x18, Interrupted +0x19, NavigationManager +0x1C, SteeringAgent +0x20; CNavigatorAStar States
 //   +0x24 .. CullBack +0x94 (members after CullBack are not touched).
-// Header debt: engine/CNavigatorBase.h, CClass.h, CNavBlockedQuadTreeNode.h, CANavQuadTreeNode.h and CNavigatorManager.h are
-//   flattened (vptr words, opaque containers), so the chain is modelled locally with the PDB names; CBaseObject and
-//   CBaseClassNonCopyable come from the retail headers. STLport 4.6 text (stl/_tree.h, _list.h/_list.c, _vector.h) in
-//   namespace std, reduced to the members this destructor instantiates.
-// ---- vector (stl/_vector.h)
-// ---- list (stl/_list.h, stl/_list.c)
-// ---- tree (stl/_tree.h)
+// Classes: engine/CNavigatorAStar.h, with the containers of the shared STLport headers.
 #define FABLE_RETAIL_VT_CNAVIGATORASTAR
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_C3DVECTOR

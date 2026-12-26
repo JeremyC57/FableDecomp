@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp b/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp
-index 48858ed..d45bb8e 100644
+index 48858ed..5d3899f 100644
 --- a/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp
 +++ b/rebuild/src/compiled/00/4c/C3DAnimationInterpolator_C3DAnimationInterpolator_004c2e20.cpp
-@@ -1,28 +1,26 @@
+@@ -1,28 +1,25 @@
  // C3DAnimationInterpolator::C3DAnimationInterpolator() -- CBaseClass base (@ 0x0099A2D0), own vtable (0x01239840), then the two C3DAnimationBlendState members (+4, +0xc) each built inline: CBaseClass, blend-state vtable (0x01239838), null data pointer
 +// Leaf: ??0C3DAnimationInterpolator@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2E20, length 66 bytes.
@@ -42,9 +42,8 @@ index 48858ed..d45bb8e 100644
 -};
 -
 -C3DAnimationInterpolator::C3DAnimationInterpolator()
-+// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
 +namespace {
-+void* MakeOne()
++void* MakeOne()   // Fidelity: scaffolding, not retail; the use that makes the compiler write the constructor out of line
  {
 -}
 \ No newline at end of file

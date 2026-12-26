@@ -18,7 +18,7 @@ namespace {
 class __declspec(novtable) CAnyShader : public CShaderBase {
     virtual unsigned long CountReferences() { return 0; }
 };
-void* MakeOne()
+void* MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
 {
     return new CAnyShader;
 }

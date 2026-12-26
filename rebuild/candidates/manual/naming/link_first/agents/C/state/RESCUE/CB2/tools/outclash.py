@@ -19,8 +19,12 @@ ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); ent={}
 for b in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}",ps,re.S):
     kv=dict(re.findall(r"(\w+) = '([^']*)'",b))
     if 'Address' in kv: ent[kv['Address'].lower()]=kv
+KR=set(open(R+'/in.txt').read().split()) if os.path.exists(R+'/in.txt') else set()
 def comp(x):
     o=f'{C}/{x}.obj'; kv=ent.get(x)
+    if kv and x not in KR:   # 2026-12-26: a landed thin row on a source of the kit (respell_batch --model builds it again): its object is the new one of the parent
+        m=re.search(r'(?m)^#include "[./]*src/compiled/\S*_([0-9a-f]{8})\.cpp"',open('rebuild/src/compiled/'+kv['Source'],errors='replace').read())
+        if m and m[1] in KR and os.path.exists(f'{R}/cmp/{m[1]}.new.obj'): print(f'THROUGH {x} -> {m[1]}'); return f'{R}/cmp/{m[1]}.new.obj'
     if kv and not os.path.exists(o):
         fl=[f for f in kv.get('CompilerFlags','').split() if f not in ('/O2','/Oy','/W3')]
         subprocess.run(['nice','-n','10','python3','-I',LTr+'/c32x/fx/cc.py','rebuild/src/compiled/'+kv['Source'],o]+fl,capture_output=True,env=E)

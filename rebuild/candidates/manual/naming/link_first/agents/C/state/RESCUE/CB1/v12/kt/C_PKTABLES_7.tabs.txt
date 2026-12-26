@@ -122,6 +122,14 @@ GATE2 BAD
 GATE2 OK
 ## 00c0b380 obj
 GATE2 OK
+## 00c11180 obj_old
+GATE2 OK
+## 00c11180 obj
+GATE2 OK
+## 00c111c0 obj_old
+GATE2 OK
+## 00c111c0 obj
+GATE2 OK
 ## 00c15a70 obj_old
 GATE2 OK
 ## 00c15a70 obj

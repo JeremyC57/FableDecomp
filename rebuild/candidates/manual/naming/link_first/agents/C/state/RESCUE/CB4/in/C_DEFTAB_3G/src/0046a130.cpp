@@ -36,6 +36,13 @@ void KillSubDef(CSubDefClassBase* p) { p->CSubDefClassBase::~CSubDefClassBase();
 void KillOne(CAppearanceDef* p) { p->~CAppearanceDef(); }
 }
 
-CAppearanceDef::CAppearanceDef()
+inline CAppearanceDef::CAppearanceDef()
 {
+}
+
+namespace {   // Fidelity: scaffolding, not retail
+// Inline-budget: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAppearanceDef(); }
+#pragma inline_depth()
 }

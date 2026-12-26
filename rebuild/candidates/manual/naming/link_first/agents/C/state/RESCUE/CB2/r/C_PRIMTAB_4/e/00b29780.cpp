@@ -10,6 +10,8 @@
 // Layout: CEngineLayerRenderer (Ego_r.pdb, no STL member before) Layer +0x04, Flags +0x08, SceneFilterFlags +0x0C, Components (CArray<CEngineComponent*>) +0x10.
 #include "engine/CEngineLayerRenderer.h"
 
+#pragma auto_inline(off)   // the deleting destructor 0x00B29760 calls this function (0x00B29763), it is not expanded there
 CEngineLayerRenderer::~CEngineLayerRenderer()
 {
 }
+#pragma auto_inline(on)

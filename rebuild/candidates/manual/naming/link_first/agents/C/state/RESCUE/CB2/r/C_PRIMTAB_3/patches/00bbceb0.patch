@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CreateInternalPrimitive_00bbceb0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CreateInternalPrimitive_00bbceb0.cpp
-index 37c6f73..90ee4d3 100644
+index 37c6f73..1fdd42b 100644
 --- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CreateInternalPrimitive_00bbceb0.cpp
 +++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CreateInternalPrimitive_00bbceb0.cpp
+@@ -1,4 +1,4 @@
+-// CEnginePrimitiveManagerParticleGroup::CreateInternalPrimitive(long) -- allocate and construct a particle-group primitive (0xac bytes: base type 0x18, flags 0x80000, two empty lists, an empty id array, a zeroed bounding sphere); null when the allocation fails
++// CEnginePrimitiveManagerParticleGroup::CreateInternalPrimitive(EEnginePrimitiveType) -- allocate and construct a particle-group primitive (0xac bytes: base type 0x18, flags 0x80000, two empty lists, an empty id array, a zeroed bounding sphere); null when the allocation fails
+ // Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+ // NF563 (2026-12-01, NF554-1 slot-named row, slot 1 of vftable 0x012A5BB8, RTTI .?AVCEnginePrimitiveManagerParticleGroup@@): the manager onto
+ //   engine/CEnginePrimitiveManagerParticleGroup.h (FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR declares the virtual, slot 1) in the
 @@ -6,8 +6,7 @@
  //   ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check
  //   (NF542-2): Ego_r's twin 0x00A72BC0 (`ret 4` twice, as retail) calls operator new, then ??0CEngineInternalPrimitiveBase@@QAE@JK@Z, then the two

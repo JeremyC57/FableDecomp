@@ -46,6 +46,7 @@
 #define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
 #define FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA
 #define FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_ACCESS
+#define FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_CTOR_BODY
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
@@ -55,13 +56,13 @@
 #include "engine/CPhysicsMeshInfo.h"
 #include "engine/CBankFileDataTypeCount.h"
 
-CPhysicsMeshInfo::CMeshData::CMeshData(const CPhysicsMeshInfo* owner)   // 0x00A2AA80
-{
-    Owner = const_cast<CPhysicsMeshInfo*>(owner);
-}
+// The constructor 0x00A2AA80 is an inline member of the class; it is written out of line here.
+#pragma inline_depth(0)
+void* ReferenceMeshDataConstructor(const CPhysicsMeshInfo* owner) { return new CPhysicsMeshInfo::CMeshData(owner); }   // Fidelity: scaffolding, not retail; a use of the constructor
+#pragma inline_depth()
 
 // Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit ??1.
-void DestroyOne(CPhysicsMeshInfo::CMeshData* data)
+void DestroyOne(CPhysicsMeshInfo::CMeshData* data)   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 {
     data->CPhysicsMeshInfo::CMeshData::~CMeshData();
 }

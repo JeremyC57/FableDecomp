@@ -1,15 +1,16 @@
 diff --git a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
-index 603c365..8ad8d07 100644
+index 603c365..9372def 100644
 --- a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
 +++ b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
-@@ -16,21 +16,11 @@
+@@ -16,25 +16,14 @@
  #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
  #define FABLE_RETAIL_CIVCOUNTEDPOINTER
  #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL
 -#include "engine/CEngineInternalPrimitiveSprite.h"
 +#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_TYPE_CTOR
  
- // Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has no shared header yet. The overrides are those of the
+-// Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has no shared header yet. The overrides are those of the
++// Class (account C, 2026-12-26): the new shared header below. The overrides are those of the
  // retail vftable; the members are the Ego_r.pdb type record (0x9C bytes).
 -class CEngineInternalPrimitiveFlareSprite : public CEngineInternalPrimitiveSprite {
 -public:
@@ -25,4 +26,9 @@ index 603c365..8ad8d07 100644
 +#include "engine/CEngineInternalPrimitiveFlareSprite.h"
  
  namespace {
- // Fidelity: scaffolding, not retail.
+-// Fidelity: scaffolding, not retail.
+-void* MakeOne(const CEngineInternalPrimitiveFlareSprite& other)
++void* MakeOne(const CEngineInternalPrimitiveFlareSprite& other)   // Fidelity: scaffolding, not retail; its use of the class makes the compiler write the class table and this function
+ {
+     return new CEngineInternalPrimitiveFlareSprite(other);
+ }

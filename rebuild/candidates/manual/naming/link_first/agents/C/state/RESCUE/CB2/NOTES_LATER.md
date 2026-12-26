@@ -18,3 +18,8 @@ table 0x0128FFD4: done in C_IPTR_1 (rows 0091eb60 0095e260 00979d80; 25.12.). 00
 2026-12-25 A (review of C_ACTION_9): Ego_r has the last member of CCreatureAction_AlertAllNearbyToThing as a reference (const CThing& Thing); the header has a pointer. Same bytes; cure with the next kit that touches it (constructor 0x00842370 initialises it with &thing).
 - 0x008C94D0, 0x008C95B0 (C_ACTION_2): Callees line gives old parameter types of CCombatActionBase's constructor; 0x008C98E0: 'member types not recoverable' though the header has them. Main: not for a new sha; cure with the next kit that touches them.
 - 2026-12-26 00:41 C_R4NAMES_08 (name kit, after the tables): 0x004E088A stands also in CB1's C_DEFTAB_3G, which lands first; cut the row again then.
+PRIMHOMES_1: also cure callers 00b31fe0 (Run_00b991d0) 00bfaba0 00bfacc0 on engine/CEnginePrimitiveRenderer.h (promised in OPEN_CALLERS of C_PRIMTAB_3); function without a row holds 0x00B46A1E (behind 00b46890)
+PRIMHOMES_1: also cure callers 00b31fe0 (Run_00b991d0) 00bfaba0 00bfacc0 on engine/CEnginePrimitiveRenderer.h (promised in OPEN_CALLERS of C_PRIMTAB_3); a function without a row holds 0x00B46A1E (behind 00b46890)
+PRIMHOMES_1: 00b991d0 00b31fe0 left it (now rows of C_PRIMTAB_3); 00bf9cc0 (calls 00b31fe0) to be cured there
+008df3a0: comment says ScorpionTailPlunge has no shared header (it has since C_ACTION_10), local class
+C_PRIMHOMES_1: main claimed 00bd8a10 00bd8d00 (00bd9200 is C's already): home 0x00BD8A10 and its callers (00bd8a10 row, 00bd8d00, 00bd9200) get ONE name there; put them in the draft (main 02:17)

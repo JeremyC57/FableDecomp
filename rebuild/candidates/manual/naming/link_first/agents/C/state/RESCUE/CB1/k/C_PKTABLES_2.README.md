@@ -1,6 +1,6 @@
 # C_PKTABLES_2: the lists, the event pool and the memory stream of the audio library write whole class tables
 
-Account C link-first kit, 239 rows. 97 are edited. 114 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 239 rows. 97 are edited. 114 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 28 of the rows (0x00C20720 0x00C20750 0x00C207A0 0x00C207C0 0x00C207F0 0x00C20810 0x00C20BE0 0x00C20CB0 0x00C20DF0 0x00C20EE0 0x00C20EF0 0x00C20F20 0x00C20F40 0x00C20F60 0x00C20FD0 0x00C20FE0 0x00C20FF0 0x00C21000 0x00C21010 0x00C212F0 0x00C21310 0x00C21330 0x00C21360 0x00C216D0 0x00C21700 0x00C21750 0x00C21A20 0x00C21A50) are not edited: they include a file that is.
 
 ## Why
 
@@ -115,7 +115,7 @@ That they are inline functions, and not functions of one source file, shows in t
 
 The new objects also write the tables of the base templates, 18 in all, which no landed row binds: 13 of the keyed, multi-keyed and unkeyed lists and five of `PKCTRList<T>`. Each stands in Fable.exe and was found by a landed or new function in it: the 13 by the deleting destructor in slot 4, the five by `PKCTRList<T>::MorphToArray` in slot 5. TABLE_CHANGES.tsv binds them. VT_ACCEPT.tsv has a record for each row whose object writes one: no landed row binds the address, the library has no type descriptor, every slot was read.
 
-In the five `PKCTRList<T>` tables slot 4 holds the right function, landed under a stand-in name. **Slot 4 of these tables gets its name in C_LISTDEL_1**, the kit after C_PKTABLES_3, and until then the five do not count as finished. All other slots agree.
+In the five `PKCTRList<T>` tables slot 4 holds the right function, landed under a stand-in name. **Slot 4 of these tables gets its name in C_LISTDEL_1**, the kit after C_PKTABLES_3, and until then the five do not count as finished. All other slots agree. Account A agreed to the bindings with these records, one line per table (log, 2026-12-26 00:05 UTC).
 
 | Table | Class | Slot 4 |
 |---|---|---|
@@ -128,6 +128,8 @@ In the five `PKCTRList<T>` tables slot 4 holds the right function, landed under 
 ## Tests that change
 
 30 tests get one line, `#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG`: 0x00C213C0, 0x00C21620 and the 28 thin rows of the file of 0x00C213C0 (0x00C20720 0x00C20750 0x00C207A0 0x00C207C0 0x00C207F0 0x00C20810 0x00C20BE0 0x00C20CB0 0x00C20DF0 0x00C20EE0 0x00C20EF0 0x00C20F20 0x00C20F40 0x00C20F60 0x00C20FD0 0x00C20FE0 0x00C20FF0 0x00C21000 0x00C21010 0x00C212F0 0x00C21310 0x00C21330 0x00C21360 0x00C216D0 0x00C21700 0x00C21750 0x00C21A20 0x00C21A50). The tests define functions that the row calls. `CSoundEvent` is a struct in the kit, so the names of these functions change, and without the line the tests do not link. They check what they checked before.
+
+Two more tests change. That of 0x00C22840 is a host model and gets the same tag, `struct CSoundEvent`, in its own text. That of 0x00C426C0 was a model of `CCompressorZlib`; it includes the row's file now and checks the same on `StreamReader`: buffer, size, position 0 and the answer true.
 
 ## Names
 
@@ -354,22 +356,23 @@ LEAFEQ_SITE.tsv has 481 lines for 63 unwind rows of 3 functions. At HEAD each of
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** 214 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), except the name in slot 4 of the five `PKCTRList<T>` tables (128 VT_ACCEPT.tsv records, see above), and slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home. The objects that write the five tables of `PKCTRList<T>` also hold a copy of the deleting destructor in slot 4 (`CPooledResource`, `CSoundControl`, `CSoundEvent`, `CCodaPlayback`, `CStreamBuffer`; 30 bytes each, as in Fable.exe). Its home has that name only after C_LISTDEL_1, see above.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 70 homes, 0x00C227D0, 0x00C227E0, 0x00C227F0, 0x00C22EB0, 0x00C22EC0, 0x00C22ED0, 0x00C22EE0, 0x00C22EF0, 0x00C23120, 0x00C23280, 0x00C234D0, 0x00C234F0, 0x00C23510, 0x00C24310, 0x00C243C0, 0x00C24470, 0x00C24520, 0x00C24680, 0x00C247E0, 0x00C249E0, 0x00C24BE0, 0x00C24C00, 0x00C24C20, 0x00C24C40, 0x00C24DA0, 0x00C24F00, 0x00C25050, 0x00C25090, 0x00C250D0, 0x00C25110, 0x00C25150, 0x00C25190, 0x00C251D0, 0x00C25210, 0x00C25230, 0x00C25280, 0x00C252D0, 0x00C25320, 0x00C25370, 0x00C253C0, 0x00C25410, 0x00C25460, 0x00C254B0, 0x00C25500, 0x00C25550, 0x00C255A0, 0x00C255F0, 0x00C25640, 0x00C25660, 0x00C25680, 0x00C2FBC0, 0x00C2FE10, 0x00C30140, 0x00C30290, 0x00C30300, 0x00C30350, 0x00C303C0, 0x00C303E0, 0x00C30450, 0x00C304A0, 0x00C305E0, 0x00C30640, 0x00C306D0, 0x00C30730, 0x00C32040, 0x00C3B370, 0x00C3B560, 0x00C3B580, 0x00C3B5D0, 0x00C3B620, go from strong to pick-any. 27 of them are deleting destructors (0x00C234D0 0x00C234F0 0x00C23510 0x00C24BE0 0x00C24C00 0x00C24C20 0x00C24C40 0x00C24DA0 0x00C24F00 0x00C25050 0x00C25090 0x00C250D0 0x00C25110 0x00C25150 0x00C25190 0x00C251D0 0x00C25210 0x00C25640 0x00C25660 0x00C25680 0x00C30140 0x00C30290 0x00C303C0 0x00C303E0 0x00C32040 0x00C3B560 0x00C3B620), which VC7.1 always makes pick-any. 13 are members of class templates (0x00C227D0 0x00C227E0 0x00C227F0 0x00C22EB0 0x00C22EC0 0x00C22ED0 0x00C22EE0 0x00C24310 0x00C243C0 0x00C24470 0x00C2FBC0 0x00C2FE10 0x00C3B370): the language rule makes them pick-any. 30 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x00C22EF0 0x00C23120 0x00C23280 0x00C24520 0x00C24680 0x00C247E0 0x00C249E0 0x00C25230 0x00C25280 0x00C252D0 0x00C25320 0x00C25370 0x00C253C0 0x00C25410 0x00C25460 0x00C254B0 0x00C25500 0x00C25550 0x00C255A0 0x00C255F0 0x00C30300 0x00C30350 0x00C30450 0x00C304A0 0x00C305E0 0x00C30640 0x00C306D0 0x00C30730 0x00C3B580 0x00C3B5D0). The 34 unwind rows of such a home change with it: 0x01212E40 0x01212E60 0x01212E80 0x01212FF0 0x01213010 0x01213030 0x01213070 0x012130B0 0x012130D0 0x012130F0 0x01213110 0x01213130 0x01213150 0x01213170 0x01213190 0x012131B0 0x012131D0 0x012131F0 0x01213210 0x01213230 0x01213DF0 0x01213E10 0x01213E50 0x01213E70 0x01213ED0 0x01213ED8 0x01213EF0 0x01213EF8 0x01213F10 0x01213F18 0x01213F30 0x01213F38 0x01214DC0 0x01214DE0. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Copies that become strong.** The file of 0x00C31F60 defines `~IDataStream` (home 0x00C31E80), which is strong at HEAD and stays strong. No own function of the kit goes from pick-any to strong. Four other objects hold the function too, pick-any at HEAD and strong now: 0x00C31F60 is the file itself; 0x00C31F00 and 0x01214190, 0x012141A2 are thin or unwind rows that include it, as 0x00C31E80 does. The linker takes the one file; step 7b shows no double definition.
+- **Tests.** All 239 rows have their test and pass it with the text of the kit (kit_tests.log). The tests of 0x00C213C0, 0x00C21620 and of the 28 thin rows of 0x00C213C0 link the object of the row's file; those of 0x00C21F30, 0x00C22820 and 0x00C426C0 include the row's file. The other 206 are host models, as at HEAD: they check the behaviour on a class of their own and do not link the row.
+- **Rows that include the headers or a changed source (--headers).** No landed header changes; the one header of the kit, libpk/IDataStream.h, is new. The 28 landed rows that include the file of 0x00C213C0 are in the kit.
+- **Local models.** local_models.py: 210 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 152 addresses that got a name: 93 end as agree_descriptive, 39 end as agree_std, 19 end as agree_unverified, 1 end as split_unknown.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): no difference.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 239 rows proved.
 
 **Open work.** The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD. The destructor of `CBankProcessor` (0x00C2E140) and its unwind code destroy the driver index with 0x00C3AC40, which they now call by its proper name `CDriverIndexMap::~CDriverIndexMap`; the landed row 0x00C3AC40 still has a made-up name and gets this one in C_PKTABLES_3, the next kit.
 

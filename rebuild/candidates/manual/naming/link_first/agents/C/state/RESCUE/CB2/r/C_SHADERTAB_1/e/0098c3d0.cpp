@@ -16,5 +16,5 @@
 #include "engine/CPixelShader.h"
 
 namespace {
-void DestroyOne(CPixelShader* shader) { shader->CPixelShader::~CPixelShader(); }   // scaffolding, not retail: the expanded destructor names the class table, so this unit writes it and ??_G
+void DestroyOne(CPixelShader* shader) { shader->CPixelShader::~CPixelShader(); }   // Fidelity: scaffolding, not retail; the expanded destructor names the class table, so this unit writes it and ??_G
 }

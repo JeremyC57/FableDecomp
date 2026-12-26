@@ -5,8 +5,7 @@
 // const value&) @ 0x00486189. Vtable 0x0129B424 = CACompressor (RTTI); Ego_r.pdb ??0CACompressor@@QAE@J@Z.
 // Identity: the manifest label CPreallocTexturePool::CPreallocTexturePool is propagated.
 // Layout (Ego_r.pdb): Workspace +4, WorkspaceSize +8, CompressionOn +0xc (not touched), OwnWorkspace +0x10.
-// The engine header CACompressor.h flattens the vptr into a plain member and the vector into opaque PDB bytes,
-// so the constructor (base call, vtable, member constructor) is modelled locally on the same offsets.
+// The class is the one of engine/CACompressor.h.
 // Shape: the vector's inline constructor zeroes its three words through edi; the `0` fill value is a byte
 // temporary in the `push ecx` frame slot (`mov [esp+0Fh],al`); Workspace = the vector's first pointer and
 // WorkspaceSize stored after the resize.
@@ -16,8 +15,8 @@
 #include "engine/CACompressor.h"
 
 namespace {
-// Scaffolding, not retail: with one expanded use VC7.1 expands the destructor in the deleting destructor 0x009C6F40 of the class table too, as Fable.exe has it.
-void KillOne(CACompressor* compressor) { compressor->CACompressor::~CACompressor(); }
+// With one expanded use VC7.1 expands the destructor in the deleting destructor 0x009C6F40 of the class table too, as Fable.exe has it.
+void KillOne(CACompressor* compressor) { compressor->CACompressor::~CACompressor(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 }
 
 CACompressor::CACompressor(long workspace_size)

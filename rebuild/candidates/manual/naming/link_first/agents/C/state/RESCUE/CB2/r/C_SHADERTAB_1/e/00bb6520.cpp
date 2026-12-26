@@ -13,6 +13,7 @@
 //   the landed byte-exact 0x00BB63A0 (inline CVertexBufferWin32 default constructor, CurrentVB = 0).
 void __cdecl operator delete(void* p);                       // 0x00BFE9BC
 
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL
 #define FABLE_RETAIL_CENGINEPARTICLESIMULATIONRENDERDATA_IMPLICIT_DTOR

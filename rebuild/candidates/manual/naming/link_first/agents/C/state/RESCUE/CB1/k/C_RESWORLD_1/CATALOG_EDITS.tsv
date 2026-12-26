@@ -1,0 +1,6 @@
+address	field	old	new
+00c2ae70	Module	CTCCreatureNavigation	PKCTRList<CResourceWorld>
+00c2b0d0	Module	_unattributed	PKCTRList<CResourceWorld>
+00c2b120	Module	_global	PKCTRItemAdapter<CResourceWorld>
+00c2b130	Module	_gapscan	PKCTRItemAdapter<CResourceWorld>
+00c2b150	Module	CVtable_012b4210	PKCTRItemAdapter<CResourceWorld>

@@ -9,4 +9,4 @@
 00bdaec0	??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z
 00bdfd60	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z
 00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z
-00b6c120	?_M_insert_overflow@?$vector@VCVertexShader@@
+00b6d6a0	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z

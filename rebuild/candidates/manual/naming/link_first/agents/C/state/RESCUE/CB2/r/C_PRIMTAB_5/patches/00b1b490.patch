@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp
+index b143c7d..0102635 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp
+@@ -1,14 +1,5 @@
+-struct CPSCSpline {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCSpline_dtor(CPSCSpline* spline);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCSpline_scalar_deleting_destructor(CPSCSpline* spline, int edx_unused, unsigned int flags)
+-{
+-    CPSCSpline_dtor(spline);
+-    if (flags & 1)
+-        operator delete(spline);
+-    return spline;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCSpline::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0934: run the implicit destructor, which is a call of ~CPSCSplineBase 0x00B0A060, then free the object when flag bit 0 is set
++// Leaf: ??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1B490, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B1B350, included below with no code of its own (Option S).
++#include "../src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp"

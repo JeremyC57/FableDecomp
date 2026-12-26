@@ -20,7 +20,7 @@
 #include "engine/C3DAnimationBlendState.h"
 
 // Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit destructor.
-void DestroyOne(C3DAnimationBlendState::CSharedData* data)
+void DestroyOne(C3DAnimationBlendState::CSharedData* data)   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 {
     data->C3DAnimationBlendState::CSharedData::~CSharedData();
 }

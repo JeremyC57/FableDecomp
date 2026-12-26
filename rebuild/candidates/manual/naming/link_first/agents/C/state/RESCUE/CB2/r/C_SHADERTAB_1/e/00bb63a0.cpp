@@ -11,8 +11,10 @@
 // the base body they are scheduled before the vtable store, as in the standalone ctor @ 0x00A8E160). `this` is spilled to the frame (all registers
 // busy) and CurrentVB is cleared last from the zero register. The element models are the landed ones (CBase,
 // CVertexBufferBase, CVertexCompressionParams); the generated CVertexBufferWin32.h is an opaque 0x30-byte flattening.
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL
+#define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_CTOR_INLINE
 #define FABLE_RETAIL_CENGINEPARTICLESIMULATIONRENDERDATA_IMPLICIT_DTOR
 #include "engine/CEngineParticleSimulationRenderData.h"
 

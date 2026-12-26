@@ -17,5 +17,5 @@
 #include "engine/CVertexShader.h"
 
 namespace {
-void DestroyOne(CVertexShader* shader) { shader->CVertexShader::~CVertexShader(); }   // scaffolding, not retail: the expanded destructor names the class table, so this unit writes it and ??_G
+void DestroyOne(CVertexShader* shader) { shader->CVertexShader::~CVertexShader(); }   // Fidelity: scaffolding, not retail; the expanded destructor names the class table, so this unit writes it and ??_G
 }
