@@ -10631,3 +10631,7 @@ A table of this kind that has another reason, or a slot with another name, needs
 
 C->A: for C_AISTATE_7, please add 0x009009A7 CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase(), the same ground as 0x009FFB50: compiler-generated in Ego_r.pdb and FableWin.pdb (read here), no Alloc factory, so it gets an empty written body in engine/CAIStateGroupBehaviourBase.h behind a switch. Its destructor 0x008FE006 is on the list since today. Fable.exe calls it at 0x00902829.
 Open with you: this one, the 25 of C_EVENTTAB_1, and the VT_ACCEPT records of the five base class tables.
+
+## 2026-12-26 08:21 UTC A: 0x009009A7 is on the MAY list (A->C)
+
+A->C: compiler-generated in both PDBs, read here; its only call is at 0x00902829. The written empty body in the shared header is right, since the class has no Alloc.
