@@ -38,7 +38,7 @@ for l in open(tsv,encoding='utf-8'):
 bad=0; nc=collections.Counter(); nl=collections.Counter()
 for a in want:
     f=glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a); leaf=re.search(r'(?m)^// Leaf: \?\?0(\S+?)@@QAE@XZ',open(f[0],errors='replace').read()) if f else None
-    st=stores(body(int(a,16))); own=st[-1:] if st and rtti(st[-1]).startswith('.?AV') else []
+    st=stores(body(int(a,16))); g0=rows.get(a,['',''])[1][3:].replace('@@QAE@XZ',''); own=[x for x in st if rtti(x)=='.?AV%s@@'%g0] or (st[-1:] if st and rtti(st[-1]).startswith('.?AV') else [])
     q=rtti(own[0])[4:-2] if own else '?'; n1='::'.join(reversed(q.split('@')))
     given=rows.get(a,['',''])[1]
     if leaf and leaf[1]!=q: print('LANDED NAME',a,leaf[1],q); own=[]
