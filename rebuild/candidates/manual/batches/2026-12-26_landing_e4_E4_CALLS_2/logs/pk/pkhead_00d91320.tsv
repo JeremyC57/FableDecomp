@@ -1,0 +1,5 @@
+# leaf ?Main@CCheckTheSilverKeyChest@CQ_HobbeCaveScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??8CBasicStringChar@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?IsAlive@CScriptThing@@QBE_NXZ

@@ -15403,7 +15403,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229270'
-        Module = '_global'
+        Module = 'CTCBase'
         Source = '01/22/global_GlobalMethodTailThunk01229270_01229270.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk01229270_01229270_test.cpp'
         PassPattern = 'AUTO_TINY_01229270_TEST PASS'
@@ -16523,7 +16523,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122a4d0'
-        Module = '_global'
+        Module = 'CThreadedFile'
         Source = '01/22/global_GlobalMethodTailThunk0122a4d0_0122a4d0.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk0122a4d0_0122a4d0_test.cpp'
         PassPattern = 'AUTO_TINY_0122a4d0_TEST PASS'
@@ -16586,7 +16586,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122a6a0'
-        Module = '_global'
+        Module = 'NBankFileManager'
         Source = '01/22/global_GlobalMethodTailThunk0122a6a0_0122a6a0.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk0122a6a0_0122a6a0_test.cpp'
         PassPattern = 'AUTO_TINY_0122a6a0_TEST PASS'
@@ -145465,7 +145465,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01223d20'
-        Module = '_static_init'
+        Module = 'CThreadedFile'
         Source = '01/22/staticinit_gCThreadedFileManager013bc870_01223d20.cpp'
         TestSource = '01/22/staticinit_gCThreadedFileManager013bc870_01223d20_test.cpp'
         PassPattern = '01223d20_TEST PASS'
@@ -185583,7 +185583,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b31d10'
-        Module = '_unattributed'
+        Module = 'CEngineInternalPrimitiveBase'
         Source = '00/b3/unattributed_StoreToGlobal0143b8e0_00b31d10.cpp'
         TestSource = '00/b3/unattributed_StoreToGlobal0143b8e0_00b31d10_test.cpp'
         PassPattern = '00b31d10_TEST PASS'
@@ -207939,21 +207939,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae85b0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_GetEmitterTemplateHandleFromName_00ae85b0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_GetEmitterTemplateHandleFromName_00ae85b0_test.cpp'
         PassPattern = '00ae85b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ae8980'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_OpenBank_00ae8980.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_OpenBank_00ae8980_test.cpp'
         PassPattern = '00ae8980_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ae8bf0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_CParticleEmitterDatabase_00ae8bf0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_CParticleEmitterDatabase_00ae8bf0_test.cpp'
         PassPattern = '00ae8bf0_TEST PASS'
@@ -229629,14 +229629,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae85f0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_CreateSymbolMap_00ae85f0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_CreateSymbolMap_00ae85f0_test.cpp'
         PassPattern = '00ae85f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ae89e0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0_test.cpp'
         PassPattern = '00ae89e0_TEST PASS'
@@ -254119,7 +254119,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae8810'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_GenerateHeaderFile_00ae8810.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_GenerateHeaderFile_00ae8810_test.cpp'
         PassPattern = '00ae8810_TEST PASS'

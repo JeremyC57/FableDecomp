@@ -7,7 +7,7 @@
 // Callees: CParticleEmitterDatabase::Get() @ 0x00AEAAE0 (static `__fastcall`, the manifest's GFGetPreMainMemoryUsed is a
 //   byte twin), CParticleEmitterDatabase::GetEmitterTemplateHandleFromName(const CCharString&) @ 0x00AE85B0,
 //   CTCDParticleEmitter::Create(long, const C3DVector&, bool) @ 0x006E0880.
-// Globals: g_bCompileFrontendDefinitions @ 0x013B8648 (bool, as named by the landed boot code).
+// Globals: GOnlyBuildStaticMaps @ 0x013B8648 (bool).
 // Shape: the name is pushed before the database getter (arguments first, then the object expression); the typed
 //   overload is called (not tail-jumped) and its result returned; one shared `xor eax,eax` exit.
 #include "engine/C3DVector.h"
@@ -22,7 +22,7 @@ public:
 CParticleEmitterDatabase& __fastcall GetParticleEmitterDatabase();          // 0x00AEAAE0
 }
 
-extern bool g_bCompileFrontendDefinitions;                  // 0x013B8648
+extern bool GOnlyBuildStaticMaps;                  // 0x013B8648
 
 class CTCDParticleEmitter {
 public:
@@ -32,7 +32,7 @@ public:
 
 CThing* __fastcall CTCDParticleEmitter::Create(const CCharString& emitterName, const C3DVector& position, bool forceParticleToLoad)
 {
-    if (!g_bCompileFrontendDefinitions) {
+    if (!GOnlyBuildStaticMaps) {
         long particleTypeID = NParticleEngine::GetParticleEmitterDatabase().GetEmitterTemplateHandleFromName(emitterName);
         if (particleTypeID > 0)
             return Create(particleTypeID, position, forceParticleToLoad);

@@ -1,0 +1,1 @@
+0122a5e0.obj : error LNK2005: "public: static class CCharString CCharString::NullString" (?NullString@CCharString@@2V1@A) already defined in 01223ec0.obj

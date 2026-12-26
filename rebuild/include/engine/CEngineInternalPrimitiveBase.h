@@ -102,7 +102,14 @@ public:
 #ifdef FABLE_RETAIL_DEBUG_BONE_PASS29
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+    // Opt-in (kit E4_CALLS_2): private, as in ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A.
+private:
+#endif
  static CEngineInterpolationInfo CurrentInterpolationInfo;                    // 0x0143B8E0
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+public:
+#endif
 #ifdef FABLE_RETAIL_DEBUG_BONE_PASS29
 public:
 #endif
@@ -229,7 +236,13 @@ public:
     // Nested opt-in (chunk 899, row 0x01224900): the static data member Ego_r.pdb / FableWin.pdb name through
     // `dynamic initializer for 'CEngineInternalPrimitiveBase::CurrentInterpolationInfo'' (the 112-byte CEngineInterpolationInfo
     // @ 0x0143B8E0 that CEnginePrimitiveRenderer::FrameStart 0x00B32660 refreshes each frame). Access is not recorded (public).
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+private:                                                        // kit E4_CALLS_2: private, as in ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+#endif
     static CEngineInterpolationInfo CurrentInterpolationInfo;   // 0x0143B8E0
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+public:
+#endif
 #endif
     unsigned long                  EnginePrimitiveFlags;           // +0x0c
     float                          AlphaMipBias;                   // +0x10
@@ -292,7 +305,12 @@ public:
 #endif
 #ifdef FABLE_RETAIL_RENDERER_FRAME_INTERPOLATION_PASS32
     // FableWin 02DA8B40 and Ego_d Engine_Primitive_Renderer.obj. Retail 00B31D10.
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCURRENTINTERPOLATEINFO_INLINE
+    // Opt-in (kit E4_CALLS_2, rows 0x00B31D10 0x00B32660): the body in the class. FableWin.pdb has it in Engine_Primitive_Renderer.obj, not in the class's own object.
+    static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info) { CurrentInterpolationInfo = info; }
+#else
     static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info);
+#endif
 private:
     static CEngineInterpolationInfo CurrentInterpolationInfo;
 public:

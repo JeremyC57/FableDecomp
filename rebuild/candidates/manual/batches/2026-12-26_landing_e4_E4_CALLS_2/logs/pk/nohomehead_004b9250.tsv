@@ -1,0 +1,12 @@
+??$_Destroy@VCQuestCard@CQuestManager@@@std@@YAXPAVCQuestCard@CQuestManager@@@Z
+??0?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??8CCharString@@QBE_NABV0@@Z
+??D?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@std@@QBEAAVCQuestCard@CQuestManager@@XZ
+??E?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@std@@QAEAAU01@XZ
+??RCIsQuestCardWithDefName@@QBE_NABVCQuestCard@CQuestManager@@@Z
+??_GCQuestCard@CQuestManager@@QAEPAXI@Z
+?_M_deallocate@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCQuestCard@CQuestManager@@@2@@Z
+?begin@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@2@XZ
+?end@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@2@XZ
+?erase@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCQuestCard@CQuestManager@@U?$_Nonconst_traits@VCQuestCard@CQuestManager@@@std@@@2@U32@@Z

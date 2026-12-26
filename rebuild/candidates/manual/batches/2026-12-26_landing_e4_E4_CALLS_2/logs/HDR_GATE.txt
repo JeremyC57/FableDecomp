@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/4a/CWorld_LoadGameState_004a3200.cpp: 1 declarations added to the local model of CAFile, which has a shared header
+NOTE	rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_FollowThing_00904030.cpp: 1 declarations added to the local model of CTCScriptedControl, which has a shared header
+NOTE	rebuild/tests/00/9b/CDisplayManager_SetRenderTarget_009bf160_test.cpp: gains SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+NOTE	rebuild/tests/00/9b/CDisplayManager_SetRenderTargetAsBackScreen_009bf220_test.cpp: gains SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)

@@ -1,0 +1,6 @@
+??0CEngineComponentParams@@QAE@XZ
+?CreateCaptureBlock@CRenderStateManager@@QAEXXZ
+?begin@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ
+?begin@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@QAEPAPAVCEngineLayerRenderer@@XZ
+?end@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ
+?end@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@QAEPAPAVCEngineLayerRenderer@@XZ

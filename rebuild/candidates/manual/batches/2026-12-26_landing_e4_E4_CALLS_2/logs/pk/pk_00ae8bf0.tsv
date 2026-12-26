@@ -1,0 +1,4 @@
+# leaf ??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEmitterVectorMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCParticleDataBank@NParticleEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleDataBank@NParticleEngine@@@@QAE@XZ

@@ -2294,7 +2294,7 @@ va	section	kind	evidence
 0x0129BA20	.rdata	vftable	RTTI .?AVCVertexBufferWin32@@
 0x0129BA38	.rdata	vftable	RTTI .?AVCFontManager@@
 0x0129BA3C	.rdata	bound	?DELTA_NOTIONAL_ZERO@@3MB (witness 0040ed10)
-0x0129BA40	.rdata	bound	?g_texFormatTable@@3PAIA (witness 009be8f0)
+0x0129BA40	.rdata	bound	?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A (witness 009c02d0)
 0x0129BA48	.rdata	bound	?g_bitDepthTable@@3PAHA (witness 009be530)
 0x0129C0E0	.rdata	vftable	RTTI .?AVCMaintainedEvent@@
 0x0129C0EC	.rdata	vftable	RTTI .?AVCJoystick@@
@@ -5809,7 +5809,7 @@ va	section	kind	evidence
 0x013CB4F4	.data	bound	?LatestBlockIndex@CVsyncCallbackTimer@@0JC (witness 009f7050)
 0x013CB4F8	.data	bound	?g_ProfileManager@@3PAVCProfileManager@@A (witness 009f9160)
 0x013CB4FC	.data	bound	?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A (witness 0122aa00)
-0x013CB508	.data	bound	?g_pRenderStateManager@@3PAVCRenderStateManager@@A (witness 00f38930)
+0x013CB508	.data	bound	?g_pRenderStateManager@@3PAVCRenderStateManager@@A (witness 00b25c00)
 0x013CB530	.data	bound	?GFastArcCosTable@@3PAMA (witness 00a4d770)
 0x013CC540	.data	bound	?g_ASinTable@@3PAMA (witness 00a0db60)
 0x013CD550	.data	bound	?GFastCosTable@@3PAMA (witness 00afcc30)
@@ -5983,7 +5983,6 @@ va	section	kind	evidence
 0x0143B8D0	.data	bound	_WATER_MESH_VERT_SPAN_SINE (witness 012248e0)
 0x0143B8D4	.data	bound	_WATER_MESH_VERT_SPAN_COSINE (witness 012248f0)
 0x0143B8D8	.data	bound	?CurrentRenderFrame@CEngineInternalPrimitiveBase@@0GA (witness 00b92950)
-0x0143B8E0	.data	bound	?g_block_0143b8e0@@3USBlock112@@A (witness 00b31d10)
 0x0143B934	.data	bound	?g_interpolationTimes@@3PAUSInterpolationTime@@A (witness 00bcebe0)
 0x0143B950	.data	bound	?g_randomSeed_0143b950@@3UCRandomSeed@@A (witness 00b935c0)
 0x0143B954	.data	bound	?aa@@3HA (witness 00b99300)

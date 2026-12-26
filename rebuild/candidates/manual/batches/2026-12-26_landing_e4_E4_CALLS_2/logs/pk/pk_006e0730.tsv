@@ -1,0 +1,3 @@
+# leaf ?OnSerialise@CTCDParticleEmitter@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	32	-	n	n	?EmptyCCharString@@YA?AVCCharString@@XZ
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ

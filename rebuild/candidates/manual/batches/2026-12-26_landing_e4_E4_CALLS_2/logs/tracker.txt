@@ -1,0 +1,29 @@
+moves 26 expected 26
+
+MOVE	00687180	split_fixable	->	agree_pdb	1	??1?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@XZ
+MOVE	007137d0	split_fixable	->	agree_pdb	1	?AddAction@CTCScriptedControl@@QAEXPAVCActionBase@1@@Z
+MOVE	007ffdb0	split_fixable	->	agree_pdb	1	?RemoveAsUser@CTCGatherPointBase@@QAEXABVCThing@@@Z
+MOVE	00999a30	split_fixable	->	agree_pdb	1	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z
+MOVE	009be8f0	split_fixable	->	agree_pdb	1	?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z
+MOVE	009be980	split_unknown	->	agree_unverified	1	?InitVirtualPixels@CDisplayManager@@QAEXXZ
+MOVE	009bf160	split_fixable	->	agree_pdb	1	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z
+MOVE	009bf220	split_fixable	->	agree_pdb	1	?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ
+MOVE	009d4e90	split_fixable	->	agree_pdb	1	??1CDefStringTable@@QAE@XZ
+MOVE	00ae85b0	split_fixable	->	agree_pdb	1	?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@NParticleEngine@@QBEJABVCCharString@@@Z
+MOVE	00ae85f0	agree_unverified	->	agree_pdb	1	?CreateSymbolMap@CParticleEmitterDatabase@NParticleEngine@@IAEXXZ
+MOVE	00ae8810	agree_unverified	->	agree_pdb	1	?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+MOVE	00ae8980	split_fixable	->	agree_pdb	1	?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z
+MOVE	00ae89e0	split_fixable	->	agree_pdb	1	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+MOVE	00ae8bf0	split_fixable	->	agree_pdb	1	??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ
+MOVE	00b31d10	standin	->	agree_pdb	1	?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z
+MOVE	01229270	split_unknown	->	standin	1	_$E2
+MOVE	0122a4d0	split_unknown	->	standin	1	_$E2
+MOVE	0122a6a0	split_unknown	->	standin	1	_$E2
+MOVE	0122a780	split_unknown	->	standin	1	_$E2
+MOVE	0122ae00	split_unknown	->	standin	1	_$E2
+MOVE	0122ae10	split_unknown	->	standin	1	_$E2
+MOVE	0122ae20	split_unknown	->	standin	1	_$E2
+MOVE	013b8a80	split_fixable	->	agree_pdb	1	
+MOVE	013ba89c	split_unknown	->	agree_unverified	1	
+MOVE	013ca79c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

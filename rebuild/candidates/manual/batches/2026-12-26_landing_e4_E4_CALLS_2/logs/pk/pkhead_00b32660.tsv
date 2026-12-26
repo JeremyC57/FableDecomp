@@ -1,0 +1,3 @@
+# leaf ?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IncrementFrameCounter@CEngineInternalPrimitiveBase@@SIXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCount@CManagerArray@@QBEKXZ

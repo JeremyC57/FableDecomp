@@ -23,30 +23,8 @@
 //   destructor; the manager model needs bytes past +0x391 (a struct that ENDS at +0x392 makes VC read the two bools with one
 //   `mov eax,dword ptr` and use al/ah); PostRenderClearRenderStates sits at the end of each case (the default skips it); the map
 //   list reference is taken first (ebp); capture block = the 0x00B68610 inline.
-struct CStateInfo { unsigned char _body[0x14]; };
-struct CStateStackElement { CStateInfo* State; unsigned long Value; };
-class CRenderStateManager { public:
-    void*              __vftable;            // +0x00
-    void*              PD3DDevice;           // +0x04
-    CStateStackElement StateStack[1024];     // +0x08
-    CStateInfo*        StateUpdateList[256]; // +0x2008
-    CStateInfo*        AllStatesList[256];   // +0x2408
-    long               StateStackSize;       // +0x2808
-    long               StateUpdateListSize;  // +0x280c
-    long               AllStatesListSize;    // +0x2810
-    unsigned long      CurrentBookmarkMask;  // +0x2814
-    unsigned char      DeviceState[0x3a24 - 0x2818];   // +0x2818 CDeviceState
-    CStateInfo         BookmarkDummyState;   // +0x3a24
-    void CreateCaptureBlock()
-    {
-        long& size = StateStackSize;
-        StateStack[size].State = &BookmarkDummyState;
-        StateStackSize++;
-        CurrentBookmarkMask <<= 1;
-    }
-    void RestoreCaptureBlock();              // 0x00A05840
-};
-extern CRenderStateManager* g_pRenderStateManager;   // 0x013CB508
+#define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_SCOPED_FORCEINLINE
+#include "engine/CRenderStateCaptureBlock.h"
 
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
@@ -98,12 +76,12 @@ void CEngineLandscapeRenderer::Render(const CEngineComponentRenderParams& params
 {
     CEngineMapList& maps = NEngineInternal::GPEngineWorldMap->VisibleMapList;
     CScopedShadersEnable shaderStates(true, true);
-    g_pRenderStateManager->CreateCaptureBlock();
+    CRenderStateScopedCaptureBlock captureBlock;
     switch (params.RenderLayer) {
     case 0x40:
         RenderSortedPatches();
         if (RenderForegroundEnabled) {
-            g_pRenderStateManager->CreateCaptureBlock();
+            CRenderStateScopedCaptureBlock captureBlock;
             SetupCommonStates();
             SetupForegroundStates();
             long layout = CShaderRenderManager::Get().PeekVertexShaderConstantLayout();
@@ -111,21 +89,18 @@ void CEngineLandscapeRenderer::Render(const CEngineComponentRenderParams& params
             for (_List_iterator it = maps.begin(); it != maps.end(); ++it)
                 (*it)->LandscapeMap->RenderForeground();
             CShaderRenderManager::Get().SetVertexShaderConstantLayout(layout);
-            g_pRenderStateManager->RestoreCaptureBlock();
         }
         PostRenderClearRenderStates();
         break;
     case 4:
         SetupCommonStates();
         if (RenderBackgroundEnabled) {
-            g_pRenderStateManager->CreateCaptureBlock();
+            CRenderStateScopedCaptureBlock captureBlock;
             SetupBackgroundStates();
             for (_List_iterator it = maps.begin(); it != maps.end(); ++it)
                 (*it)->LandscapeMap->RenderBackground();
-            g_pRenderStateManager->RestoreCaptureBlock();
         }
         PostRenderClearRenderStates();
         break;
     }
-    g_pRenderStateManager->RestoreCaptureBlock();
 }

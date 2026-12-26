@@ -1,0 +1,18 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 18366 landed candidate objects
+orphan check: 701 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E2
+orphan check: preprocessor cache 19151 hits, 275 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 18366 hits (1060 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateSymbolMap@CParticleEmitterDatabase@NParticleEngine@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z: 7 landed objects define or reference it, 7 not cleared
+  ?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@NParticleEngine@@QBEJABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ: 8 landed objects define or reference it, 8 not cleared
+  ?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z: 15 landed objects define or reference it, 15 not cleared
+  ?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ: 9 landed objects define or reference it, 9 not cleared
+  _$E2: 720 landed objects define or reference it, 720 not cleared

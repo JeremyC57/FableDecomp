@@ -1,0 +1,10 @@
+SELECTION_CHANGE 00419680 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ
+SELECTION_CHANGE 00b31d10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z
+SELECTION_CHANGE 01229270 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122a4d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122a6a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122a780 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ae00 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ae10 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ae20 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE summary: 57 rows measured, 48 unchanged, 9 changed, 0 not measured
