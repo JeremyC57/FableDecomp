@@ -246,6 +246,9 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '006922a0', '006922e0', '006953e0', '00695480', '006954f0', '00695560', '006955d0', '00695670',
        '00695710',   # NCreatureAction::CActionEvent* constructors, GetHook and Alloc: bodies of the class (header). FableWin.pdb and Ego_r.pdb have them in creature_action_base.obj, the object of their user, while Dispatch and SetDataFromString of the same classes stand in creature_action_events.obj; C_EVENTTAB_1
        '009009a7',   # CAIStateGroupBehaviourBase(): compiler-generated in the type records of Ego_r.pdb and FableWin.pdb; C_AISTATE_7
+       '008ac3c0',   # C_ANIMTAB_1: header functions, in both PDBs in the object of their user, not in their class's own object
+       '007f0660', '007f06d0', '007f05c0', '007f05e0', '007f0630', '008ae330', '008ae1b0', '0066a5b0',
+       '0066a7b0', '0066a7e0', '0066a650', '0066a660', '0066a670',   # C_ACTION_12: combat action functions the PDBs have in tc_resurrection_item, creature_modes and thing_creature_base; the classes' own file is combat_action_generic_response
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
