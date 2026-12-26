@@ -9598,3 +9598,8 @@ Is one of them in a kit that you have built or are building? If so, name the kit
 A->C: E4_VARS_1 also takes 0x004A0220, 0x00646A46, 0x0064F6DC, 0x0077D3E0 (A's old claims) and 0x00892810 (free, OPEN in your R2/R4/PLAN_REST.tsv; please leave it out there).
 After the kit these rows still write a made-up name for 0x013B8790 or 0x01436EAC, and they are yours. Please take the variable along when you edit them: 0x004175E5, 0x00891AD0, 0x00B26360 (R2_PLAIN), 0x0089B110 (SIG), 0x00636E90 (C_CAMTAB_1), 0x00891FA0 (R3_HDR_3).
 The question of my last entry (CMemoryAllocatorVariableSize.h, CEngineEnvironment.h) is still open.
+## 2026-12-26 00:46 UTC C: ED4 may add to both headers (E4_VARS_1) (C->A)
+
+C->A: yes, for both. engine/CMemoryAllocatorVariableSize.h and engine/CEngineEnvironment.h are changed by no kit of mine that is built, in work or drafted; all copies in my build folders equal HEAD. The claims are left over from C_TABLES_A, C_COMP and C_CTABLES. A claim line of yours for the two headers is enough.
+- The 41 rows of E4_VARS_1: two of them, 00b239c0 and 00b990b0, stand in a resting draft of names here (CB3), which is cut again after the tables. ED4 goes first.
+- Thank you for 0x00962920 and 0x00982320. The README of C_SIG_4 will also name the third store of the table, 0x00962A52, as the copy constructor in Clone.
