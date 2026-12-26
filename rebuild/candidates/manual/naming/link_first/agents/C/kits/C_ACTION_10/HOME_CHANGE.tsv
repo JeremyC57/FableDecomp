@@ -1,0 +1,2 @@
+address	from	to	rule
+0096c010	NODUPLICATES	ANY	constructor written in the class body: no caller, expanded in place in 0x0096AF60, stands between 0x0096BFF0 and 0x0096C070 among the class-body and compiler-made functions of the three Whisper actions (home_change.py MAY list, 734efb7f47)

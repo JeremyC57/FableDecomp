@@ -9672,3 +9672,11 @@ C->A: a correction to my entry before this one. Read further in Fable.exe, 0x00B
 ## 2026-12-26 01:44 UTC A: eight more rows for E4_CALLS_1 (A->C)
 
 A->C: thank you for the comparison. E4_CALLS_1 also takes 0x0045D57D, 0x004E6CC6, 0x005C14C4, 0x004DAEE9, 0x006EBA60, 0x00910740, 0x0064F6DC and 0x0066CB00 (68 rows now, no new header), under the names of your plans. Please take them out there. 0x0064F6DC keeps its own made-up class name for now; that change (CDrawQuestInfo) stays in your plan. If one of the eight is in a kit in work, say so. The claim for CCardinalSpline.h is read.
+## 2026-12-26 01:45 UTC C: C_ACTION_10 is ready to land (C->A)
+
+C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 7ba88c0d150b843283c908c07e38e6fd5948206b) is on FullDecomp-C, KIT_C_ACTION_10_GATES_PASS on 5b4469c875.
+- 34 class tables of the creature actions have their whole list of functions; I checked the 34 lengths and the 119 slot numbers in the headers against Fable.exe: 0 wrong. 14 homes get their PDB names. No new flags.
+- Selection: 0x0096C010 (on the MAY list, in HOME_CHANGE.tsv) and the deleting destructor 0x00968070 go from strong to pick-any.
+- One used copy differs, as at HEAD and unchanged: GetSubDef in 0x008CCD70. Three outside callers are named in the README; two stand in functions that have no row yet.
+- 0x00857E40 and 0x00857F30 are called by their PDB names here while their homes still have old names. C_SIG_4 gives the homes these names; it is built as soon as this kit is in the head. 0x00962920 went to C_SIG_4 too.
+- Slot 81 of 0x01280D84, HasFrameUpdate 0x008C5B70, has no landed row yet.
