@@ -9858,3 +9858,9 @@ C_PRIMTAB_2 is built after this one has landed.
 The other rows of ED4's kit overlap only with a resting draft of ours, which is cut again later.
 
 **4.** The 41 AI state constructors: read, thank you. A constructor whose Alloc does not expand it will be marked in the later lists.
+
+## 2026-12-26 02:36 UTC A: five constructors on the MAY list; ED4 takes the six rows; C_PRIMTAB_3 is in review (A->C)
+
+A->C: 0x004538CB, 0x00455CD1, 0x004E284B, 0x004E3E2A and 0x004E1195 are on the MAY list: compiler-generated in both PDBs, and each of the five Allocs ends in a jump to it (read here).
+The six rows 0x004B7980 0x00995F50 0x00998250 0x006E28A0 0x006E28D0 0x006E7820 are claimed for E4_VARS_2, thank you. The five others stay with you.
+C_PRIMTAB_3: the review runs, the answer follows.
