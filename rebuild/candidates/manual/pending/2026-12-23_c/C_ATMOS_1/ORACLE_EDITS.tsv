@@ -1,0 +1,21 @@
+address	field	old	new
+00c088d0	name	_unattributed::ReleaseDevice_00c088d0	CSoundSystem::DeleteAtmosSystem
+00c147f0	name	sub_00c147f0	PKCDeferredBank::GetGeneralMixerConfiguration
+00c14800	name	sub_00c14800	PKCDeferredBank::GetAmbientMixerConfiguration
+00c14810	name	sub_00c14810	PKCDeferredBank::GetSFXMixerConfiguration
+00c148c0	name	_unattributed::Transfer_00c148c0	PKCDeferredBank::SetMapHandleGain
+00c14ad0	name	CEntryOwner_00c14ad0::ReleaseTarget	PKCDeferredBank::DeleteBankChannels
+00c14b50	name	PKCDeferredBank::SetOptionCC	PKCDeferredBank::MuteMaps
+00c14bc0	name	PKCDeferredBank::SetOptionCD	PKCDeferredBank::FreezeMaps
+00c14c30	name	sub_00c14c30	PKCDeferredBank::DeleteMe
+00c14c40	name	CCombatActionBase::Clone	PKCDeferredBank::NewAtmos
+00c15a10	name	CVtable_012b29f8::`scalar deleting destructor'	PKCDeferredBank::`scalar_deleting_destructor'
+00c2aa70	name	_global::ScalarDeletingDtor_00c2aa70	CResourceWorld::`scalar_deleting_destructor'
+00c2aa90	name	_global::ScalarDeletingDtor_00c2aa90	CGridCursor::`scalar_deleting_destructor'
+00c2bea0	name	_global::ScalarDeletingDtor_00c2bea0	CSoundEmitter::`scalar_deleting_destructor'
+00c38400	name	sub_00c38400	CSoundAtmosChannel::GetMixerConfiguration
+00c38410	name	_unattributed::Register_00c38410	CSoundAtmosChannel::DeleteMe
+00c38470	name	_unattributed::~CConstraintRepeat_00c38470	CSoundAtmosChannel::~CSoundAtmosChannel
+00c38570	name	CConstraintRepeat_00c38470::CConstraintRepeat_00c38470	CSoundAtmosChannel::CSoundAtmosChannel
+00c38600	name	CGuiControlTree::SelectNextEntryByName	CSoundAtmosChannel::SetGain
+00c38680	name	CVtable_012b53b0::`scalar deleting destructor'	CSoundAtmosChannel::`scalar_deleting_destructor'
