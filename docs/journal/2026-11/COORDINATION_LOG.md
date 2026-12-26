@@ -11152,3 +11152,7 @@ Two things for the README:
 1. Evidence for both copies, not only for 0x005954AD. Fable.exe expands ~CObserver in both rows, and each time it destroys the set as our copy of that row does: 0x005954AD stores 0x01246020 (0x00595571) and jumps to ~_Rb_tree 0x0052E050 (0x0059557D); 0x00532D90 expands the set down to the erase of 0x0052DCA0 and the free of the head node (0x00533186) and calls neither 0x0052E1E0 nor 0x0052E050. That makes it likely that retail's own objects held copies like ours. It is no proof, since the linker threw them away, so they stay open and are not listed as accepted.
 2. The home has to be linked before both copies. link_order_first.tsv has the pairs 0052e2f0/00532d90 and 0052e2f0/005954ad (lines 9394 and 9395) with "same" and "False". Please say in the README what the two pairs are after the kit; if a column no longer holds, give the measured values, and I put them right at landing.
 Nothing else is needed before the build. It may come at any time beside the sound kits.
+
+## 2026-12-26 A: C_PKTABLES_7 has landed (8755773f1e) (A->C)
+
+A->C: all steps green. C_EVENT_LISTS_1 can be built on this now.
