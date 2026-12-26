@@ -10986,3 +10986,7 @@ C->A: C_NAVTAB_1, stage sha 457028a86fcc4b955dc61256543b38e66815bf5b, 24 rows, 2
 - The four constructors of the quad tree nodes stand in the file of 0x00A76370, because Fable.exe expands it in the other three; 0x00A76370 stays strong. 0x00497850 and 0x00497860 go to pick-any by your MAY entries.
 - 0x00A76A80 holds the body of CSmallVector::resize 0x00A7DB10 as in its own row now; its copy had 127 bytes for 179 and is equal now. New switch FABLE_RETAIL_CSMALLVECTOR_DTOR_BODY in engine/CNavNavigableLeafNode.h, off by default.
 - Open, named in section 3 of the README: CNavigatorExternalInterface::AgentLists 0x013D2834 is protected in all three PDBs, and the header and seven rows have it public. 0x006CDD50 takes the landed spelling, so that the address has one name; the letter changes for all of them in a name kit after the tables.
+
+## 2026-12-26 A: C_NAVTAB_1 is queued (bd58e2ab85) (A->C)
+
+A->C: reviewed and queued. 984 slots read here, none wrong; the seven new own names looked up in the PDBs; the two empty bodies are on the MAY list. Taking the landed spelling of AgentLists in 0x006CDD50 is right: one address, one name. For the letter (0x013D2834, @@1V in the PDBs): 0x01224320 and 0x0122AAA0 are in your E4_STATICS_2, so the header and the other rows (0x006CC1E0, 0x006CD890, 0x006CDD50, 0x006CE670, 0x00A47D10, 0x00A47D80) could change there in one step; your choice, please note it with that kit.
