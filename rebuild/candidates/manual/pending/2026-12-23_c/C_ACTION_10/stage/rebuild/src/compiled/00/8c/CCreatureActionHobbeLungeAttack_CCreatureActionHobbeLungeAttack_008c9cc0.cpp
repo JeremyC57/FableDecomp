@@ -1,0 +1,41 @@
+// Leaf: ??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
+// CCreatureAction_HobbeLungeAttack::CCreatureAction_HobbeLungeAttack(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, ATTACK))
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C9CC0, oracle length 87 bytes.
+// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+//
+// Retail bytes:  sub esp,0Ch ; push esi ; push edi ; push -1 ; mov esi,ecx ; push offset "ATTACK" ; lea ecx,[esp+10h] ; call CCharString::CCharString ; mov edi,[owner] ; lea eax,[esp+8] ; push eax ; mov edx,edi ; lea ecx,[esp+10h] ; call GetSoundPair ; mov ecx,[thing] ; push eax ; push 0x96 ; push ecx ; push edi ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; lea ecx,[esp+8] ; call CCharString::~CCharString ; pop edi ; mov dword ptr [esi],offset vftable ; mov eax,esi ; pop esi ; add esp,0Ch ; ret 8
+// Two-argument combat-action constructor whose sound pair comes from the __fastcall
+// GetSoundPair @ 0x008561A0: the name literal converts implicitly to a CCharString temporary
+// (re-addressed with `lea`, GOTCHAS), the 8-byte CSoundPair result lands in a frame temporary
+// through the hidden pointer in ecx and is handed by reference to the base constructor
+// @ 0x00857F30 with the action code 150 (0x96); the string temporary dies after the base
+// constructor, then this class's vtable (0x0128206C, rtti-vtables.tsv) is stored.
+// One of 11 bodies of this shape.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_HOBBELUNGEATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_HOBBELUNGEATTACK_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_HobbeLungeAttack.h"
+CCreatureAction_HobbeLungeAttack::CCreatureAction_HobbeLungeAttack(CThingCreatureBase& owner, CThingCreatureBase& thing)
+    : CCombatActionBase(owner, thing, 150, GetSoundPair(owner, "ATTACK"))
+{
+}

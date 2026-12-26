@@ -1,0 +1,15 @@
+old_symbol	target
+??0CCreatureAction_BlockBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z	00855af0
+??0CCreatureAction_HobbeLungeAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c9cc0
+??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@@Z	008ccbd0
+??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008ccc10
+??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008cccd0
+??0CCreatureAction_ScorpionTailWithdraw@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e45b0
+??0CCreatureAction_ScorpionSummon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e46d0
+??0CCreatureAction_SnapDragonOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e49c0
+??0CCreatureAction_TrollGetProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	009082d0
+?CCreatureAction_PutDownJug_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownJug@@HI@Z	00968070
+??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0096c010
+??0CCreatureAction_JackShotFloat@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	00976f30
+??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0097c760
+??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0097c830

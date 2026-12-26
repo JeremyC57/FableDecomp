@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	??0CBase_00857e40@@QAE@J@Z	00857e40	008bfa40	respell_batch C_ACTION_10: every binder of this spelling is respelt (008bfa40,008bfb00,008c9d20,008ccc50,008cccb0,008ccd10)
+delete	??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@@Z	008ccbd0	008ccd70	respell_batch C_ACTION_10: every binder of this spelling is respelt (008ccbd0,008ccd70)
+delete	??0CCreatureAction_BalverineLungeAttack@N_008ccc10@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008ccc10	008ccd70	respell_batch C_ACTION_10: every binder of this spelling is respelt (008ccd70)
+delete	??0CCreatureAction_ScorpionTailWithdraw@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e45b0	008df510	respell_batch C_ACTION_10: every binder of this spelling is respelt (008df510,008e45b0)
+delete	??0CCreatureAction_SnapDragonOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008e49c0	008e06e0	respell_batch C_ACTION_10: every binder of this spelling is respelt (008e06e0,008e49c0)
+delete	??0CCreatureAction_WhisperLand@@QAE@PAVCThingCreatureBase@@@Z	008ccbd0	0096af60	respell_batch C_ACTION_10: every binder of this spelling is respelt (0096af60)
+delete	??_7CCreatureAction_StandUp@@6B@	01276c2c	0093afc0	respell_batch C_ACTION_10: every binder of this spelling is respelt (0093afc0)
+delete	??_7CIntelligentPointerObject@@6B@	0125a858	00967a20	respell_batch C_ACTION_10: every binder of this spelling is respelt (00967a20)
+add	??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z	008c9cc0	008c9cc0	respell_batch C_ACTION_10: the PDB spelling, bound by 008c9cc0
+add	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z	008ccbd0	008ccbd0	respell_batch C_ACTION_10: the PDB spelling, bound by 008ccbd0
+add	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008ccc10	008ccc10	respell_batch C_ACTION_10: the PDB spelling, bound by 008ccc10
+add	??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@AAVCThingCreatureBase@@0@Z	008cccd0	008cccd0	respell_batch C_ACTION_10: the PDB spelling, bound by 008cccd0
+add	??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@@Z	008ce6f0	008ce6f0	respell_batch C_ACTION_10: the PDB spelling, bound by 008ce6f0
+add	??0CCreatureAction_ScorpionTailWithdraw@@QAE@AAVCThingCreatureBase@@0@Z	008e45b0	008df510	respell_batch C_ACTION_10: the PDB spelling, bound by 008df510
+add	?FrameUpdate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008e06e0	008e06e0	respell_batch C_ACTION_10: the PDB spelling, bound by 008e06e0
+add	??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008e49c0	008e06e0	respell_batch C_ACTION_10: the PDB spelling, bound by 008e06e0
+add	??_GCCreatureAction_PutDownJug@@UAEPAXI@Z	00968070	00968070	respell_batch C_ACTION_10: the PDB spelling, bound by 00968070
+add	??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0096c010	0096c010	respell_batch C_ACTION_10: the PDB spelling, bound by 0096c010
