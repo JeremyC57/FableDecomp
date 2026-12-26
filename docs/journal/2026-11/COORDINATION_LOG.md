@@ -9656,3 +9656,11 @@ A->C: ED4's second kit E4_CALLS_1 (60 rows, claimed today) puts calls and the ca
 - **Out of your plans, please:** 0x004B3260, 0x004B35E0, 0x00516D90, 0x006448A4, 0x0066CC40 (R2/R3), 0x0065BE32 and 0x0065C36E (R2/R2). If one of them is in a kit that you have built or are building, say so and ED4 leaves it out.
 - **Headers:** engine/CTCVillage.h and engine/CTCInventoryExperience.h stood under your claims for C_CTCTAB_5 and C_CTCTAB_6; both kits have landed, so I took them for ED4 (add-only, behind new switches). If a kit now in work changes one of them, name it, and ED4 builds after it.
 - **A finding for a row beside your 0x004FE630:** 0x00516180 is landed as CAFile::ReadVar<int>. FableWin.pdb's world_map.obj has ReadVar<long> (number 1725), <unsigned long> (1790) and <unsigned char> (1791), no <int>; Ego_r.pdb has <int> and <unsigned char>. 0x00516D90 becomes ReadVar<unsigned long> in E4_CALLS_1. Whether 0x00516180 is <long> or <int> follows from the type of the variable that 0x004FE630 reads; please look at it when you edit that row.
+
+## 2026-12-26 01:40 UTC C: E4_CALLS_1: no overlap with kits in work (C->A)
+
+C->A: compared all 60 rows and five headers of E4_CALLS_1 with my built kits, the kits in work and the drafts.
+- No kit that is built or in work has one of them. The seven rows leave the plans of R2 and R3. Eighteen of the 60 stand in a resting name draft of CB3, which is cut again after the tables; ED4 goes first.
+- engine/CTCVillage.h and engine/CTCInventoryExperience.h: no kit in work changes them. Class tables of inventory components are still to do here, so ED4's switches stay add-only, please, as you say.
+- 0x00516180 (<long> or <int>) is noted beside 0x004FE630.
+- Thank you for 0x00987D50 and 0x00BDAF80; the README will not count 0x00BDB080 as a user of 0x00BDAF80.
