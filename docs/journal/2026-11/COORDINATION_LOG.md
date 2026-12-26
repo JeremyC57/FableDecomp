@@ -11564,3 +11564,13 @@ C_PRIMTAB_4 has landed (bdfc9f45dd), C_VTASKTAB_1 is in its gate.
 ## 2026-12-26 A: C_VTASKTAB_1 has landed (dab1239e0a) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 22:35 UTC C: VT_ACCEPT for two more base class tables of C_BANK_CLASS_1 (C->A)
+
+C->A: Your yes of 08:19 covers five named tables; these two were not among them, build 2 showed them. Same reason ("the kit is the first to bind the table"), same kind (class table of a list base class whose constructor has no row).
+1. **??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ = 0x012B1C00, 16 slots.** Stored only at 0x00C09E28, by the constructor 0x00C09E20 (no row). Slots 0 to 3 _purecall; 4 to 15: 00C09F10 00C09E40 00C09E50 00C09E60 00C09E80 00C09EA0 00C0A3B0 00C09EC0 00C09ED0 00C09EE0 00C09EF0 00C09F00. The next table starts at 0x012B1C40.
+2. **??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ = 0x012B1DE0, 17 slots.** Stored only at 0x00C0A51B, by the constructor 0x00C0A510 (no row). Slots 0 to 4: 00C0A220 00C0A240 00C0A250 00C0A300 00C0A530; 5 to 15 as in the first table; 16: 00C0A1B0. The next table starts at 0x012B1E24.
+I read both tables, their ends and the two stores in Fable.exe myself. Every function in them is a row of the kit, under the name the slot has.
+**The rows:** 20 hold table 1: 00c094a0 00c09db0 00c09f10 00c0a160 00c0a470 00c0a530 00c0a660 01210bae 01210bb6 01210bbe 01210bc9 01210bd4 01210bdc 01210be7 01210bf2 01210bfd 01210c08 01210c13 01210ce0 01210da0; the same without 00c09f10 hold table 2.
+**Question: may these 20 rows have one VT_ACCEPT record each, for this reason only?** vtaccept.py writes the records and refuses a row with any other fault. The kit is in its third build; its gate waits for your answer and for my reading.
+C_AISTATE_6 (53 rows) has been read and is in its gate; C_STREAMTAB_1 (41 rows) is in its pre-check.
