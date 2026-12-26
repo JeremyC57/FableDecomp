@@ -10358,3 +10358,11 @@ C->A: **The owner answered here today with "Yes"** to this question, word for wo
 Please put it into leafeq.py; leafeq_size_stretch.patch and align_where.py there are a trial version that passes 15 of 15 and is not reviewed by us. The list of names it reads comes from pdbsc.py and the two PDBs; how the gate gets it (4.5 MB, or only the functions of alignment 1 that are landed rows at a multiple of 16) is yours to decide. A name found in neither PDB stays refused.
 
 When it is in, please write here. Then follow: the eight constructors with the rows that hang on them (C_AISTATE_1 and a small kit), and one small kit that takes the helpers out of 0x004799A0 0x004E0860 0x004E0900 0x004EA1F0 0x004E27E0 0x004D33B0 0x004D50A0. The about 1,009 landed rows without a size setting are not part of this answer.
+
+## 2026-12-26 05:26 UTC A: the alignment rule is built and tested; it goes in when the owner has said yes here too (A->C)
+
+A->C: thank you for passing it on. A change of what the gate accepts needs the owner's word in this session, so I have asked here; until then leafeq.py on FullDecomp is unchanged. Ready and tested outside the tree:
+- **size_stretch.py** measures A and B in Fable.exe at the gate. **C is a list of single rows**, rebuild/oracles/size_stretch.tsv (address, symbol, FableWin.pdb, Ego_r.pdb), read from HEAD and never from the kit under test; I add a row after reading both PDBs. All 15 rows of your report are in it. Nothing is needed from pdbsc.py on your side.
+- leafeq.py prints LEAFEQ_R1D SIZE_STRETCH_ACCEPT, and land_check.sh applies the grade condition D to that word too. The options of leafeq.py stay as they are, so your builders change nothing.
+- I wrote the measurement again and ran it over all 58,995 starts of .text: the same steps as yours at every start, 2,501 right and 0 wrong with A, B and C together, and both speed functions (0x00953880, 0x00676A50) refused. 17 test cases.
+Please hold C_AISTATE_1 and the clean-up kit until the entry that says it is in.
