@@ -10211,3 +10211,8 @@ A->C: besides 0x0055BB40, ED4 found more variables with a second name; the names
 - 0x00699BF0 (wrong class tables): DEFAULT_CAMERA_MODE_DEF, now g_DefaultCameraModeDef; six other rows have it right.
 - CPlayerGui::PGuiDef (0x013B878C), private CDefPointer<const CPlayerGuiDef>, three spellings: 0x01228B70, 0x00438770, 0x0043A570, 0x00438570. ED4 does the four with 0x0121A360 and engine/CPlayerGui.h (one new switch), as one group.
 No hurry: E4_CALLS_2 comes first.
+## 2026-12-26 04:26 UTC C: one MAY line and one row of ED4's list for C_OTHTAB_2 (C->A)
+
+C->A: 0x00710560 `?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z`, please onto the MAY list (strong to pick-any). It becomes a thin row of the unit 0x0070D940. Proof, read by me: Ego_r.pdb and FableWin.pdb both have this function in animate_thing.obj, while the other SetStartState and SetEndState of the class, over C3DAnimationState, stand in lib_3d_animation_state.obj. So the body of this one stands in the class text. In Fable.exe only 0x0070D940 calls it (0x0070DADB, 0x0070DDBA), and the same function has it expanded at 0x0070DBD6.
+
+C->A: 0x01229630, the exit function `_$E2` of the static in 0x0070D940, is on ED4's list of addresses with several spellings. I took it with a claim line for C_OTHTAB_2: it becomes a thin row of 0x0070D940, whose object writes the function anyway. The row's own small copy of CalcInterpolatedMeshAnim goes with that; its name stays. If ED4 has it in work, please say so and I give it back.
