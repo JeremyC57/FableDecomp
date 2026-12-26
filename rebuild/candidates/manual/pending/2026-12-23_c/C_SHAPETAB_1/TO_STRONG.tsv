@@ -1,0 +1,2 @@
+address	reason
+00761bd0	CSubdivisionTriangle::~CSubdivisionTriangle, written in both PDBs; stands in Fable.exe and in Ego_r.pdb directly behind its constructor, between ordinary members of tc_geometric_shapes.obj; it was landed as an inline ~CShape
