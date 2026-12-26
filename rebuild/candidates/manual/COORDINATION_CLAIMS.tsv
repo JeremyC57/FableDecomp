@@ -5776,3 +5776,4 @@ date	account	item	kind	status	note
 2026-12-26	C	0090190f,00903265,00903456	naming	claimed	C_AISTATE_4 (builder CB2): three destructors take their PDB names, thin rows of the Alloc files
 2026-12-26	C	004aa360	naming	claimed	C_PERSTAB_1 (builder CB2): home of the reader of double takes its PDB name
 2026-12-26	C	008f55e0,008f5600,008f5610	naming	claimed	C_SIG_4: only compiled with the kit (they include engine/CCreatureAction_DragonFlight.h, line numbers of its size checks move); no text of their own changes
+2026-12-26	A	01224070,01224240,00769270	naming	released	left out of ED4's kits (reasons in WIP/ED4/RESUME.md, section 4)
