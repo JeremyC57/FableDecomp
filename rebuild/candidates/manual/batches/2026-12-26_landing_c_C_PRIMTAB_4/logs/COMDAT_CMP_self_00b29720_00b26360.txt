@@ -1,0 +1,8 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	6b3f5c1bc302a5961195325de4d40bae21eae1b5	6b3f5c1bc302a5961195325de4d40bae21eae1b5	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+1b	type 6	??_7CEngineLayerRenderer@@6B@
+IDENTICAL

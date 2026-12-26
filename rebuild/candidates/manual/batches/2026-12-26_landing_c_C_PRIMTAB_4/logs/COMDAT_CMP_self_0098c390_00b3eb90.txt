@@ -1,0 +1,8 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	a77125fcf6b2b40424b248fe61005a423f0021b7	a77125fcf6b2b40424b248fe61005a423f0021b7	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+12	type 6	??_7CShaderConstantRange@@6B@
+IDENTICAL

@@ -3133,7 +3133,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?Defragment@CHandleBasedMemoryPool@@QAEXXZ	00a02730	00b3b1a0
 ?DeleteData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@SIXPAX@Z	00b3e080	00b3e510
 ?DeleteData@?$CCountedPointer@VCMeshBankStateBlock@@@@SIXPAX@Z	00b3e1a0	00b3e580
-??1CLayoutBase@@QAE@XZ	0098d710	00b3eb90
 ??_7CStaticMapBankFile@@6B@	012a1ee4	00b3ecc0
 ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ	00bddd50	00b3ef40
 ?CloseStaticMap@CEngineMap@@QAEXXZ	00b3ef40	00b40000
@@ -3153,7 +3152,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineWeatherSettings@@6B@	012a2424	00b50be0
 ??_7CEngineComponent@@6B@	012a2544	00b59710
 ??0CLocalDetailMap_00bdefc0@@QAE@PAUSMapEntry@@@Z	00bdefc0	00b59800
-??0CEngineBaseGenerator@@QAE@XZ	00b59710	00b59b60
 ??_7CEngineLocalDetailGenerator@@6B@	012a2588	00b59b60
 ?ApplyGlow@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b60f70	00b619b0
 ?CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b5fab0	00b619b0
@@ -10420,7 +10418,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7CStringAndCageBase@NCameraModes@@6B@	0125c37c	0069de00
 ?DestructMember_00a94c70@@YIXPAX@Z	00a94c70	00ac3960
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009d4e90
-??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080
 ??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsDepartureScript@NScript@@@@6B@	012d16a8	00d61d20
 ?Alloc@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d62360	00d61d20
 ?Alloc@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d62270	00d61d20
@@ -37455,10 +37452,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CCombatSequenceGeneric_dtor@@YIXPAUCCombatSequenceGeneric@@@Z	006f1770	006f1750
 ?CConsole_dtor@@YIXPAVCConsole@@@Z	009ecf30	009f0040
 ?CDeviceIndependent_dtor_00a98470@@YIXPAUCDeviceIndependent@@@Z	00a98470	00a98450
-?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
-?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0
 ?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z	00b36ec0	00b37410
-?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060
 ?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z	006b7380	006b7360
 ?CEventExpressionPerformedTo_dtor@@YIXPAUCEventExpressionPerformedTo@@@Z	0084b690	0084b670
 ?CEventShownItem_dtor@@YIXPAUCEventShownItem@@@Z	008116d0	00812130
@@ -37596,9 +37590,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CDataBank@@QAEXXZ	009c87c0	009cb840
 ?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
-?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ	0098d710	00bdb5a0
-?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
-?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220
 ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0
 ?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790
 ?Dtor@CJoystick@@QAEXXZ	009e4420	009e4980
@@ -48318,3 +48309,19 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z	008ae280	008ae280
 ?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ	008ae330	008ae330
 ?Recover@CModeStunned@NCreatureMode@@EAEXXZ	008de650	008de650
+??0CShaderConstantRange@@QAE@XZ	00987d50	00987d50
+??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z	00b29720	00b29720
+??_GCEngineLayerRenderer@@UAEPAXI@Z	00b29760	00b29760
+??1CEngineLayerRenderer@@UAE@XZ	00b29780	00b29760
+??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ	00b3eb90	00b3eb90
+??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z	00b5bb00	00b5bb00
+??0CTriangleStripifierBase@@QAE@XZ	00b7a880	00b7a880
+??0CTriangleStripifier2@@QAE@XZ	00b7add0	00b7add0
+??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z	00bc67b0	00bc67b0
+??0CShaderConstantRange@@QAE@JK@Z	00bdaf80	00bdaf80
+??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z	00bdb060	00bdb060
+??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z	00bdb220	00bdb220
+??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z	00bdb310	00bdb310
+??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z	00bdb5a0	00bdb5a0
+??_GCTriangleStripifierBase@@UAEPAXI@Z	00b7a8b0	00b7a8b0
+??_GCTriangleStripifier2@@UAEPAXI@Z	00b7ae00	00b7ae00

@@ -1,0 +1,5 @@
+00b7add0.obj ??_7CTriangleStripifier2@@6B@ retail 012a331c slots 2 OK notes 0
+  0 OK 00b7ae00 ??_ECTriangleStripifier2@@UAEPAXI@Z ??_G bytes EQ (30)
+00b7add0.obj ??_7CTriangleStripifierBase@@6B@ retail 012a3310 slots 2 OK notes 0
+  0 OK 00b7a8b0 ??_ECTriangleStripifierBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

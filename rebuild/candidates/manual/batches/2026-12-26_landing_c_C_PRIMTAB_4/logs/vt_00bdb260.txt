@@ -1,0 +1,5 @@
+00bdb260.obj ??_7CEngineVSConstantLayoutLightsBones@@6B@ retail 012a7d04 slots 2 OK notes 0
+  0 OK 00bdb310 ??_ECEngineVSConstantLayoutLightsBones@@UAEPAXI@Z ??_G bytes EQ (30)
+00bdb260.obj ??_7CShaderConstantRange@@6B@ retail 0129a04c slots 1 OK notes 0
+  0 OK 0098c390 ??_ECShaderConstantRange@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

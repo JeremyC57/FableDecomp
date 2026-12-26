@@ -1,0 +1,7 @@
+??1CEngineVSConstantLayoutBasic@@UAE@XZ
+??1CEngineVSConstantLayoutLights@@UAE@XZ
+??1CShaderConstantRange@@UAE@XZ
+??4CBaseClass@@QAEAAV0@ABV0@@Z
+??4CShaderConstantRange@@QAEAAV0@ABV0@@Z
+?SetBoneMatrices@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetUser@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z

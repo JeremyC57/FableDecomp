@@ -1,0 +1,16 @@
+??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z
+??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+??0CShaderConstantRange@@QAE@JK@Z
+??0CShaderConstantRange@@QAE@XZ
+??0CTriangleStripifier2@@QAE@XZ
+??0CTriangleStripifierBase@@QAE@XZ
+??1CEngineLayerRenderer@@UAE@XZ
+??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ
+??_GCEngineLayerRenderer@@UAEPAXI@Z
+??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z
+??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z
+??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z
+??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z
+??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z
+??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z

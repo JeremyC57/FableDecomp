@@ -1,0 +1,18 @@
+# leaf ??0CEngineLocalDetailGenerator@@QAE@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCLocalDetailObjectCollectionType@@PAV1@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@QAEXPAPAVCLocalDetailObjectCollectionType@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCLocalDetailObjectCollectionType@@@std@@YAXPAPAVCLocalDetailObjectCollectionType@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCLocalDetailObjectCollectionType@@PAV1@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@ABV?$allocator@PAVCLocalDetailObjectCollectionType@@@1@PAPAVCLocalDetailObjectCollectionType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCLocalDetailObjectCollectionType@@PAV1@@std@@YAXPAPAVCLocalDetailObjectCollectionType@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@ABV?$allocator@PAVCLocalDetailObjectCollectionType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCLocalDetailObjectCollectionType@@@std@@YAXPAPAVCLocalDetailObjectCollectionType@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@ABV?$allocator@PAVCLocalDetailObjectCollectionType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCLocalDetailObjectCollectionType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCLocalDetailObjectCollectionType@@@@QAE@XZ
+EQ	EQ	00b5a090	b,c	pickany	30	30	n	y	??_GCEngineLocalDetailGenerator@@UAEPAXI@Z

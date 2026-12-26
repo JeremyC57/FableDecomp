@@ -13,13 +13,24 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CVertexShaderConstantLayout.h"
+#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
+// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
+#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
+#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
+#endif
+#include "engine/CEngineVSConstantLayoutLights.h"
+class CEngineVSConstantLayoutParticles : public CEngineVSConstantLayoutLights {
+#else
 class CEngineVSConstantLayoutParticles : public CVertexShaderConstantLayout {
+#endif
 public:
     CEngineVSConstantLayoutParticles();                                                  // 0x00BDAFF0
+#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: no class table is stored, the deleting destructor calls the base destructor 0x0098D710
     virtual ~CEngineVSConstantLayoutParticles();
+#endif
     virtual CCharString PeekName() const;
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutParticles) == 0x14c);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CEngineVSConstantLayoutParticles) == 0x14c);
 #else // flattened Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"

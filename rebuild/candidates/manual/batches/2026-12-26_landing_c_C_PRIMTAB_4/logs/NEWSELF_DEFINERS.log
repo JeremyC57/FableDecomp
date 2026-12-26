@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 1128 landed candidate objects
+orphan check: preprocessor cache 1242 hits, 21 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1127 hits (135 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CShaderConstantRange@@QAE@JK@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CShaderConstantRange@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CTriangleStripifier2@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CTriangleStripifierBase@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEngineLayerRenderer@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineLayerRenderer@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
