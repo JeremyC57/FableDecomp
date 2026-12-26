@@ -26,6 +26,7 @@
 00459a53=??_GCEngineThemeDef@@UAEPAXI@Z
 004d8072=??_GCChestDef@@UAEPAXI@Z
 004e2869=??_GCFlammableDef@@UAEPAXI@Z
+004e2db2=?Alloc@CTavernGameCardBaseDef@@SIPAVCDefClassBase@@XZ
 004e2dcb=??_GCTavernGameCardBaseDef@@UAEPAXI@Z
 004e382c=??0CMazeBattleDef@@QAE@XZ
 004e38b2=??_GCMazeBattleDef@@UAEPAXI@Z

@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
-index a69e510..3ba62b0 100644
+index a69e510..00a1211 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
-@@ -93,13 +93,13 @@ class CCreatureActionBase { public:
+@@ -93,12 +93,12 @@ class CCreatureActionBase { public:
  };
  class CCombatActionBase : public CCreatureActionBase { public:
      unsigned char _combat[0x6c];
@@ -12,9 +12,17 @@ index a69e510..3ba62b0 100644
  };
  class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:   // vtable 0x012960C4
      virtual void v00();
-     CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* target)
--        : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
-+        : CCombatActionBase(*owner, *target, 0x96, CSoundPair()) { }
+-    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* target)
++    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase& owner, CThing& target)
+         : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
  };
  class CCreatureAction_RiseUp : public CCombatActionBase { public:
-     long m_riseState;
+@@ -163,7 +163,7 @@ void CAIStateGroup_IceTrollIcicleAttack::Update()
+             long remaining = 2;
+             do {
+                 CThingCreatureBase* creature = GetCreature();
+-                CCreatureAction_IceTrollIcicleAttack action(creature, ((CThing*)PTarget.GetPItem()));
++                CCreatureAction_IceTrollIcicleAttack action(*creature, *((CThing*)PTarget.GetPItem()));
+                 if (GetCreature()->IsFreeToPerformAction(action)) {
+                     CBrainOutput output;
+                     SetPerformAction(output, &action);

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverWander_scalardeletingdestructor_00900c19.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverWander_scalardeletingdestructor_00900c19.cpp
+index c61cf14..ddd0d8d 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupHoverWander_scalardeletingdestructor_00900c19.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverWander_scalardeletingdestructor_00900c19.cpp
+@@ -1,20 +1,5 @@
+-// Leaf: ?CAIStateGroup_HoverWander_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverWander@@HI@Z
+-#pragma optimize("s", on)
+-class CAIStateGroup_EnemyCreatureBase {
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();   // 0x008FD769
+-};
+-struct CAIStateGroup_HoverWander
+-{
+-    void* vftable;
+-};
+-extern void* const g_CAIStateGroup_HoverWander_vftable;
+-void operator delete(void*);
+-void* __fastcall CAIStateGroup_HoverWander_scalar_deleting_destructor(CAIStateGroup_HoverWander* stateGroup, int, unsigned int flags)
+-{
+-    stateGroup->vftable = (void*)&g_CAIStateGroup_HoverWander_vftable;
+-    ((CAIStateGroup_EnemyCreatureBase*)(stateGroup))->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_HoverWander::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_HoverWander@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900C19, 34 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C5D4 (RTTI .?AVCAIStateGroup_HoverWander@@). Name: Ego_d.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_HoverWander::Alloc 0x0090295A, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupHoverWander_Alloc_0090295a.cpp"

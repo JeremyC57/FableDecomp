@@ -9,3 +9,4 @@ caller	home	name_bound_now	new_name_of_home	later_kit
 01211a07	00c15950	??1CDiceRuleHolderA@@UAE@XZ	??1CSoundAtmosList@@UAE@XZ	C_ATMOS_1
 01211a74	00c15950	??1CDiceRuleHolderA@@UAE@XZ	??1CSoundAtmosList@@UAE@XZ	C_ATMOS_1
 00c14c40	00c2cbd0	??0CCombatActionBase@N_00c2cbd0@@QAE@ABU01@@Z	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z	C_ATMOS_1
+00c2c7e0	00c38570	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z	C_ATMOS_1

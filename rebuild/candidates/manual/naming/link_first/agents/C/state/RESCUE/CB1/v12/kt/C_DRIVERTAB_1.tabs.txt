@@ -1,0 +1,44 @@
+## 00c1e280 obj_old
+GATE2 OK
+## 00c1e280 obj
+GATE2 OK
+## 00c1e300 obj_old
+GATE2 OK
+## 00c1e300 obj
+GATE2 OK
+## 00c1e4d0 obj_old
+GATE2 OK
+## 00c1e4d0 obj
+GATE2 OK
+## 00c1e500 obj_old
+GATE2 OK
+## 00c1e500 obj
+GATE2 OK
+## 00c1e570 obj_old
+GATE2 OK
+## 00c1e570 obj
+GATE2 OK
+## 00c26090 obj_old
+GATE2 OK
+## 00c26090 obj
+GATE2 OK
+## 00c2d920 obj_old
+GATE2 OK
+## 00c2d920 obj
+GATE2 OK
+## 00c31230 obj_old
+GATE2 OK
+## 00c31230 obj
+GATE2 OK
+## 01212600 obj_old
+GATE2 OK
+## 01212600 obj
+GATE2 OK
+## 01212612 obj_old
+GATE2 OK
+## 01212612 obj
+GATE2 OK
+## 01212624 obj_old
+GATE2 OK
+## 01212624 obj
+GATE2 OK

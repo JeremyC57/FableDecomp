@@ -1,0 +1,108 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_EnemyCreatureBase.h b/rebuild/include/engine/CAIStateGroup_EnemyCreatureBase.h
+index 32c3fa3..d55c6e9 100644
+--- a/rebuild/include/engine/CAIStateGroup_EnemyCreatureBase.h
++++ b/rebuild/include/engine/CAIStateGroup_EnemyCreatureBase.h
+@@ -13,6 +13,12 @@
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CIntelligentPointer.h"
+ class CAIStateGroup_EnemyCreatureBase:public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_CTOR_INLINE
++public:
++    // Opt-in (account C, 2026-12-26; row 0x008FF720), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
++    CAIStateGroup_EnemyCreatureBase() { }
++protected:
++#endif
+ protected:CIntelligentPointer<CThingCreatureBase> PTargetThing;
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VSLOTS
+     // Vtable slots 14..21 (row 0x00959BF0; CAIStateGroup_HoverWander vtable 0x0128C5D4 slots 14..21 = 0x008FE0EE..0x008FE102).
+diff --git a/rebuild/include/engine/CAIStateGroup_LightHomeCandle.h b/rebuild/include/engine/CAIStateGroup_LightHomeCandle.h
+index 25a548c..dcaee67 100644
+--- a/rebuild/include/engine/CAIStateGroup_LightHomeCandle.h
++++ b/rebuild/include/engine/CAIStateGroup_LightHomeCandle.h
+@@ -56,8 +56,10 @@ public:
+     // constructor 0x00900008 ??0CAIStateGroup_LightHomeCandle@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900008), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_LightHomeCandle();                                      // 0x00900008
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_LightHomeCandle) == 0x1c);
+diff --git a/rebuild/include/engine/CAIStateGroup_MazeBase.h b/rebuild/include/engine/CAIStateGroup_MazeBase.h
+index 253275b..a6ba4ab 100644
+--- a/rebuild/include/engine/CAIStateGroup_MazeBase.h
++++ b/rebuild/include/engine/CAIStateGroup_MazeBase.h
+@@ -19,6 +19,11 @@
+ #endif
+ #pragma pack(push, 1)
+ class CAIStateGroup_MazeBase : public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_CTOR_INLINE
++public:
++    // Opt-in (account C, 2026-12-26; row 0x00900720), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
++    CAIStateGroup_MazeBase() { }
++#endif
+ public:
+     virtual void OnActivate();                                            // slot 2 0x009540F0 ?OnActivate@CAIStateGroup_MazeBase@@UAEXXZ
+     virtual void OnReplace();                                             // slot 10 0x009540C0 ?OnReplace@CAIStateGroup_MazeBase@@UAEXXZ
+diff --git a/rebuild/include/engine/CAIStateGroup_SellToBuyer.h b/rebuild/include/engine/CAIStateGroup_SellToBuyer.h
+index 0196b39..492b46a 100644
+--- a/rebuild/include/engine/CAIStateGroup_SellToBuyer.h
++++ b/rebuild/include/engine/CAIStateGroup_SellToBuyer.h
+@@ -31,7 +31,9 @@ private:
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
+     // R1: compiler-generated in Ego_r + FableWin
++#ifndef FABLE_RETAIL_CAISTATEGROUP_SELLTOBUYER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009002A5), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_SellToBuyer();                                          // 0x009002A5
+ #endif
++#endif
+ };
+ #endif
+diff --git a/rebuild/include/engine/CAIStateGroup_TrollBase.h b/rebuild/include/engine/CAIStateGroup_TrollBase.h
+index 87efa6e..2c499f4 100644
+--- a/rebuild/include/engine/CAIStateGroup_TrollBase.h
++++ b/rebuild/include/engine/CAIStateGroup_TrollBase.h
+@@ -26,6 +26,11 @@
+ #include "engine/C3DVector.h"
+ class CAIBrain; class CThingAICreature; class CThingCreatureBase; class CCharString;
+ class CAIStateGroup_TrollBase : public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TROLLBASE_CTOR_INLINE
++public:
++    // Opt-in (account C, 2026-12-26; row 0x0090035D), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
++    CAIStateGroup_TrollBase() { }
++#endif
+ public:
+     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority,
+                             const CCharString& name);                     // 0x0094D780
+diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+new file mode 100644
+index 0000000..ef88941
+--- /dev/null
++++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+@@ -0,0 +1,24 @@
++// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
++// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
++// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
++// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
++// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
++// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
++#error define FABLE_SPEED_DELETING_DTOR_ITEM first
++#endif
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
++class FABLE_SPEED_DELETING_DTOR_ITEM;
++#endif
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
++FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
++#undef FABLE_SPEED_DELETING_DTOR_ITEM
++#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED

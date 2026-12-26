@@ -1,0 +1,15 @@
+// CAIStateGroup_CarryCrateAndFollow::CAIStateGroup_CarryCrateAndFollow() -- base ctor, own vtable, three CIntelligentPointer<CThing> members
+// Leaf: ??0CAIStateGroup_CarryCrateAndFollow@@QAE@XZ
+// Retail 0x00901658, 0x3F bytes. Manifest label "CAIStateGroup_IceTrollSmash_Constructor" (_global) is wrong: the vtable
+// stored at +0 is 0x0128CCD8, RTTI `.?AVCAIStateGroup_CarryCrateAndFollow@@`.
+// Callees: CAIStateGroupBase::CAIStateGroupBase @ 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10.
+// Member vtable: CIntelligentPointer<CThing> 0x01238C6C for all three members (loaded once into edi).
+// Layout from engine/CAIStateGroup_CarryCrateAndFollow.h: PCrate +0x14, PPreviouslyCarriedItem +0x1c,
+// PThingToFollow +0x24, GotActionPoint +0x2c, ActionPointIndex +0x30, PickUpActionID +0x34 (the scalars are not
+// initialised by the constructor). Local model with the real inheritance; the header flattens the bases.
+// Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
+#pragma optimize("s", on)
+
+// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_CarryCrateAndFollow::Alloc 0x00902BCE writes it, together with
+//   the class table, so this row includes that file and has no code of its own.
+#include "../src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_Alloc_00902bce.cpp"

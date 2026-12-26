@@ -1,2 +1,0 @@
-address	reason
-00bacdd0	an ordinary function of Engine_Primitive_Manager.cpp, not compiler-generated (Ego_r.pdb, FableWin.pdb: attribute 3): Ego_r.pdb has it in Engine_Primitive_Manager.obj directly behind FrameStart, FrameEnd and the constructor, and Fable.exe has the same order (0x00BACD90, 0x00BACDA0, 0x00BACDB0, 0x00BACDD0); Fable.exe calls it out of line at seven places, six of them in landed rows. At HEAD the row was pick-any only because it was a member of a made-up local class

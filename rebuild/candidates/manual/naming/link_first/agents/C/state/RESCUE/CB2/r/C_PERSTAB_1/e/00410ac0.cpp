@@ -21,6 +21,7 @@
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS_CWIDESTRING_BINARYIN
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistContext.h"

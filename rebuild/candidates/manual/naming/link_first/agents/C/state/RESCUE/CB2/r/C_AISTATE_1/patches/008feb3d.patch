@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp
+index e49be38..66444a0 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_MinionWander::CAIStateGroup_MinionWander() -- base CAIStateGroupBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_MinionWander@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FEB3D, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,17 +9,6 @@
+ // constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x0128B0C8
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_MinionWander : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_MinionWander();
+-};
+-
+-CAIStateGroup_MinionWander::CAIStateGroup_MinionWander()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MinionWander::Alloc 0x00901ED3 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupMinionWander_Alloc_00901ed3.cpp"

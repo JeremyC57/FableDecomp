@@ -15,12 +15,13 @@
 #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
 #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
 #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA_ACCESS
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH_POINTER_SIZE_BODY
 #include "fable_compiler.h"
 #include "rebuild_abi.h"
 #include "engine/C3DAnimationBlendState.h"
 
 // Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit destructor.
-void DestroyOne(C3DAnimationBlendState::CSharedData* data)   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
+void* CreateOne()   // Fidelity: scaffolding, not retail; a use of the constructor, so that the compiler writes the class table, the deleting destructor 0x00A3D440 and the destructor
 {
-    data->C3DAnimationBlendState::CSharedData::~CSharedData();
+    return new C3DAnimationBlendState::CSharedData;
 }

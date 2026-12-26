@@ -1,0 +1,3 @@
+exec(open('/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/AIS/rdgen.py').read())
+
+ITEMS+=['''**Tables that leave a row (`VT_GONE.tsv`).** Three deleting destructors and constructors had local models of their base classes and so wrote their tables: 0x0090109E and 0x00901AAD those of `CAIStateGroupBase`, `CBaseClass` and `CBaseIntelligentPointer`, 0x0090107A that of `CAIStateGroup_CreatureIdleUnderground`. The `Alloc` files call the base constructor instead. The tables are written whole by these rows: `CAIStateGroupBase` by 0x008FD255, `CBaseClass` by 0x0099A2E0, `CBaseIntelligentPointer` by 0x00A01C50, `CAIStateGroup_CreatureIdleUnderground` by 0x0090103A.''']

@@ -1,7 +1,0 @@
-symbol	row	use	verdict
-??_GCCompositeSurfaceCache@@UAEPAXI@Z	009ffb80	defines	ORPHAN
-??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2b910	defines	ORPHAN
-??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2d9f0	defines	ORPHAN
-??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z	00b0a060	defines	ORPHAN
-?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b05c60	references	ORPHAN
-?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b0a060	references	ORPHAN

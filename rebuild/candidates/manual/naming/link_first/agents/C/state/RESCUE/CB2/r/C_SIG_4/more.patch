@@ -141,6 +141,45 @@ index ea326de..8bc080e 100644
  #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
      // Opt-in (agent BEH4, 2026-12-06, run ctorref: row 0x008546C0 CCreatureAction_SpiritAttack's by-reference constructor): Ego_r.pdb 0x0051B2E0 +
      // FableWin.pdb 0x01DB5A50 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z (public; retail 0x00693C70, out of line,
+diff --git a/rebuild/include/engine/CCreatureAction_DragonFlight.h b/rebuild/include/engine/CCreatureAction_DragonFlight.h
+index 7662651..b8c0802 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonFlight.h
++++ b/rebuild/include/engine/CCreatureAction_DragonFlight.h
+@@ -33,6 +33,9 @@ public:
+     bool          FaceTarget;                                // +0x114
+     unsigned char _pad_0x115[0x3];                           // +0x115
+     float         TurnRate;                                  // +0x118
++#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONFLIGHT_TARGETCTOR   // opt-in (account C, 2026-12-26; row 0x008F4D00); Ego_r.pdb + FableWin.pdb
++    CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& anim_name);   // 0x008F4D00
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonFlight) == 0x11c);
+diff --git a/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h b/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h
+index 5147ad2..55548ba 100644
+--- a/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h
++++ b/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: the constructor as in FableWin.pdb, with its body in the class; Fable.exe expands it in 0x009621F0.
++    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase& owner, CThing& thing) : CCombatActionBase(owner, thing, 150, CSoundPair()) { }   // 0x00962920
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008C6DB0 ?PerformAction@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00962A30 ?Clone@CCreatureAction_IceTrollIcicleAttack@@UBEPAVCCreatureActionBase@@XZ
+@@ -29,7 +34,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_IceTrollIcicleAttack) == 0x114);
++FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_IceTrollIcicleAttack) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_IceTrollIcicleAttack {
 diff --git a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
 index 39d91bc..20fbde8 100644
 --- a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h

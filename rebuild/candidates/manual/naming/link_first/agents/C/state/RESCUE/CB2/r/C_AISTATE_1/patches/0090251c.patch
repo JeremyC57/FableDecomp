@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_Alloc_0090251c.cpp b/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_Alloc_0090251c.cpp
+index 04881b1..a9de446 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_Alloc_0090251c.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_Alloc_0090251c.cpp
+@@ -9,9 +9,26 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_IMPLICIT_CTOR   // R1
++#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_REAL_PCANDLE
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_LightHomeCandle.h"
++#define FABLE_RETAIL_CAISTATEGROUP_LIGHTWORKCANDLE_VIRTUAL_MODEL
++#include "engine/CAIStateGroup_LightWorkCandle.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_LightHomeCandle::Alloc()
+ {
+     return new CAIStateGroup_LightHomeCandle;
+-}
+\ No newline at end of file
++}
++
++// CAIStateGroup_LightWorkCandle derives from this class and stood in the same source file. With two deleting destructors that use it, the destructor 0x008FDC43
++// stays a function of its own, which the deleting destructor 0x0090002F calls.
++namespace
++{
++void* CreateLightWorkCandle()   // Fidelity: scaffolding, not retail; unused: creates the derived class, so that both deleting destructors are in this object
++{
++    return new CAIStateGroup_LightWorkCandle;
++}
++}

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_scalardeletingdestructor_00900c8f.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_scalardeletingdestructor_00900c8f.cpp
+index 4e0c7d0..d127e42 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_scalardeletingdestructor_00900c8f.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_scalardeletingdestructor_00900c8f.cpp
+@@ -1,20 +1,5 @@
+-// Leaf: ?CAIStateGroup_HoverAttackUnlessTargetIsFleeing_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@HI@Z
+-#pragma optimize("s", on)
+-class CAIStateGroup_EnemyCreatureBase {
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();   // 0x008FD769
+-};
+-struct CAIStateGroup_HoverAttackUnlessTargetIsFleeing
+-{
+-    void* vftable;
+-};
+-extern void* const g_CAIStateGroup_HoverAttackUnlessTargetIsFleeing_vftable;
+-void operator delete(void*);
+-void* __fastcall CAIStateGroup_HoverAttackUnlessTargetIsFleeing_scalar_deleting_destructor(CAIStateGroup_HoverAttackUnlessTargetIsFleeing* stateGroup, int, unsigned int flags)
+-{
+-    stateGroup->vftable = (void*)&g_CAIStateGroup_HoverAttackUnlessTargetIsFleeing_vftable;
+-    ((CAIStateGroup_EnemyCreatureBase*)(stateGroup))->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_HoverAttackUnlessTargetIsFleeing::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900C8F, 34 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C694 (RTTI .?AVCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@). Name: Ego_r.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_HoverAttackUnlessTargetIsFleeing::Alloc 0x009029A2, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_Alloc_009029a2.cpp"

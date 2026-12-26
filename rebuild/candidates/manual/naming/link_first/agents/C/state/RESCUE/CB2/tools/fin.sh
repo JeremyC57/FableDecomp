@@ -14,4 +14,5 @@ python3 $L/tools/slotcnt.py $(find $X/stage -name "*.h" -o -name "*.cpp") $X/REA
 python3 $L/tools/cmtstale.py $(find $X/stage -name "*.h" -o -name "*.cpp" | grep -v /tests/)   # comments the kit makes wrong (main, 2026-12-25 19:4x)
 python3 $L/tools/ptrcmt.py $(find $X/stage/rebuild/src -type f); NEW="$L/r/$K/new_names.tsv" python3 $L/tools/sigcmt.py $S/wt_cb2_g - $(find $X/stage/rebuild/src -type f -name "*_[0-9a-f]*.cpp")   # pointer class beside a table address; parameter lists in title and Callees lines against the PDB names
 python3 $L/tools/retbytes.py $(find $X/stage -name "*.cpp" | grep -v /tests/) | cut -c1-300   # comments against the bytes (main, 2026-12-25 19:4x): BAD must be 0
+python3 $L/tools/slotline.py $K | cut -c1-300   # slot names against the names of the homes (main, 2026-12-26)
 find $X -type f -size +390k | sed 's/^/FIN BIG /'; bash $L/tools/hashes.sh $K | tail -2; echo "FIN DONE $K $(date +%T)"

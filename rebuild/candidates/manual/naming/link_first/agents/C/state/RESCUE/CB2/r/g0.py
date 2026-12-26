@@ -20,8 +20,7 @@ for k in sys.argv[1:]:
         c=R+'e/%s.cpp'%a
         if os.path.exists(c): new|=set(re.findall(r'(?m)^// Leaf: *(\?\S+)',open(c,encoding='latin-1').read()))
     for a in rows:
-        o=R+'e/%s.obj'%a
-        if not os.path.exists(o): o=R+'cc/new/%s.obj'%a
+        o=next((x for x in (R+'cmp/%s.new.obj'%a,R+'cc/new/%s.obj'%a,R+'e/%s.obj'%a) if os.path.exists(x)),'')   # 2026-12-26: the object of rk1.sh first; a trial object of a thin row stands on HEAD's parent
         if not os.path.exists(o): continue
         t=subprocess.run(['llvm-objdump','-t',o],capture_output=True,text=True).stdout
         for m in re.finditer(r'\(sec +([1-9]\d*)\).* (\?\?_G\S+)$',t,re.M):

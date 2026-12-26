@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBeetleToggleHover_CAIStateGroupBeetleToggleHover_008fe3cd.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBeetleToggleHover_CAIStateGroupBeetleToggleHover_008fe3cd.cpp
+index edfc6cb..f526c0a 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBeetleToggleHover_CAIStateGroupBeetleToggleHover_008fe3cd.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBeetleToggleHover_CAIStateGroupBeetleToggleHover_008fe3cd.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_BeetleToggleHover::CAIStateGroup_BeetleToggleHover() -- base CAIStateGroupBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_BeetleToggleHover@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE3CD, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,17 +9,6 @@
+ // constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x0128A6EC
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_BeetleToggleHover : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_BeetleToggleHover();
+-};
+-
+-CAIStateGroup_BeetleToggleHover::CAIStateGroup_BeetleToggleHover()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_BeetleToggleHover::Alloc 0x009011E6 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupBeetleToggleHover_Alloc_009011e6.cpp"

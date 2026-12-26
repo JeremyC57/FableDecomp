@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_CAIStateGroupCreatureFindCover_009031de.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_CAIStateGroupCreatureFindCover_009031de.cpp
+index cb852bc..ebacc8e 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_CAIStateGroupCreatureFindCover_009031de.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_CAIStateGroupCreatureFindCover_009031de.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_CreatureFindCover::CAIStateGroup_CreatureFindCover() -- base CAIStateGroup_CreatureUseCoverBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_CreatureFindCover@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009031DE, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,17 +9,6 @@
+ // constructor @ 0x00902FB9 runs, then the compiler stores this class's vtable (0x0128D64C
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-struct CAIStateGroup_CreatureUseCoverBase {
+-    virtual void v00();
+-    CAIStateGroup_CreatureUseCoverBase();                           // 0x00902FB9
+-};
+-
+-struct CAIStateGroup_CreatureFindCover : CAIStateGroup_CreatureUseCoverBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_CreatureFindCover();
+-};
+-
+-CAIStateGroup_CreatureFindCover::CAIStateGroup_CreatureFindCover()
+-    : CAIStateGroup_CreatureUseCoverBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_CreatureFindCover::Alloc 0x009034B5 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupCreatureFindCover_Alloc_009034b5.cpp"

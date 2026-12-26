@@ -16,14 +16,21 @@
 // TransferableComponent wrapper {vtable, value*}; `ret 0Ch`.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_CPERSISTTRAITS_CDEFINDEX_BINARYIN_SIZE_BODY
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistContext.h"
 #include "engine/CPersistTraits.h"
 #include "engine/CPersistContext_TransferableComponent.h"
 #include "engine/CDefIndex.h"
+#pragma optimize("s", on)
 
 template <class T>
 void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)

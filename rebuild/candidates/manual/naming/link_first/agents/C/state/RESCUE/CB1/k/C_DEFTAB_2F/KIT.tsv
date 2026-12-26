@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004317b0	NAMES	self	self	hand_port	??_GCUIMiscThingsDef@NUISystem@@UAEPAXI@Z	004317b0	
+0045470e	NAMES	self	self	hand_port	??_GCTargetingDef@@UAEPAXI@Z	0045470e	
+0045569c	NAMES	self	self	hand_port	??_GCInventoryCategoryDef@@UAEPAXI@Z	0045569c	
+0045585a	NAMES	self	self	hand_port	??_GCMessageEventDef@@UAEPAXI@Z	0045585a	
+00456eed	NAMES	self	self	hand_port	??_GCCombatDialogueDef@@UAEPAXI@Z	00456eed	
+00457a67	NAMES	self	self	hand_port	??_GCSpecialAbilitiesGhostSwordDef@@UAEPAXI@Z	00457a67	
+00457f57	NAMES	self	self	hand_port	??_GCSpecialAbilitiesDrunkennessDef@@UAEPAXI@Z	00457f57	
+00459407	NAMES	self	self	hand_port	??_GCCreatureAbilityDef@@UAEPAXI@Z	00459407	
+004595e3	NAMES	self	self	hand_port	??_GCPlayerDef@@UAEPAXI@Z	004595e3	
+004596d2	NAMES	self	self	hand_port	??_GCPlayerMovementDef@@UAEPAXI@Z	004596d2	
+00459767	NAMES	self	self	hand_port	??_GCEngineThemeGroupDef@@UAEPAXI@Z	00459767	
+00459a53	NAMES	self	self	hand_port	??_GCEngineThemeDef@@UAEPAXI@Z	00459a53	
+004e2db2	NAMES	self	self	hand_port	?Alloc@CTavernGameCardBaseDef@@SIPAVCDefClassBase@@XZ	004e2db2	
+004e38b2	NAMES	self	self	hand_port	??_GCMazeBattleDef@@UAEPAXI@Z	004e38b2	
+004e39b2	NAMES	self	self	hand_port	??_GCWaspQueenBattleDef@@UAEPAXI@Z	004e39b2	
+004e3aae	NAMES	self	self	hand_port	??_GCJackOfBladesBattleDef@@UAEPAXI@Z	004e3aae	
+004e3b50	NAMES	self	self	hand_port	??_GCScorpionKingBattleDef@@UAEPAXI@Z	004e3b50	
+004e4552	NAMES	self	self	hand_port	??_GCClockDef@@UAEPAXI@Z	004e4552	
+004e5eec	NAMES	self	self	hand_port	??_GCTrapDef@@UAEPAXI@Z	004e5eec	

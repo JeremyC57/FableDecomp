@@ -7,15 +7,16 @@
 // Shape: own vtable store first (scheduled after the member load), the data pointer read ONCE into
 // a local (ecx) for the null test, the `dec [ecx+8] ; jne` and the virtual delete (a `--m_pData->...`
 // form re-reads the member), no clearing store, then the base's inline destructor stores its vtable.
-#define FABLE_RETAIL_CPIXELSHADER_DTOR_DECL
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+#include "fable_compiler.h"
 #include "engine/CPixelShader.h"
 
-CPixelShader::~CPixelShader()
+#pragma inline_depth(0)
+namespace {
+void DestroyOne(CPixelShader* shader)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
 {
-    CPixelShaderData* data = Data;
-    if (data) {
-        if (--data->ReferenceCount == 0)
-            delete data;
-    }
+    shader->CPixelShader::~CPixelShader();
 }
+}
+#pragma inline_depth()

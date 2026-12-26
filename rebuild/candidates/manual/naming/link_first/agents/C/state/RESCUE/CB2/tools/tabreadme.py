@@ -28,7 +28,7 @@ for t,R in T.items():
     ns=sorted({N[r,t][1] for r in R}); nb=sorted({N[r,t][3] for r in R}); ok=all(N[r,t][2]=='OK' for r in R); hs=sorted({H[r,t][1] for r in R if (r,t) in H}); hb=sorted({H[r,t][3] for r in R if (r,t) in H}); ho=all((r,t) in H and H[r,t][2]=='OK' for r in R)
     if ho and ok: same+=1; continue
     if not ok: bad.append((t,N[R[0],t],[r for r in R if N[r,t][2]!='OK']))
-    w=max(ns); n+=ok; nm=N[R[0],t][0][4:-5]; nm=D.get('TABNAME',{}).get(t,nice(nm))
+    w=max(ns); n+=ok; nm=N[R[0],t][0][4:-5]; _q=re.match(r'^(\w+)@@6B(\w+)@@@$',N[R[0],t][0][4:]); nm=D.get('TABNAME',{}).get(t,'%s (for %s)'%_q.groups() if _q else nice(nm))
     out+='| %s | `%s` | %s | %s | %s | %s | %s | %s |\n'%(u(t),nm,D.get('LEN',{}).get(t,w),fm(hs) or '-',fm(hb) or '-',fm(ns),fm(nb),' '.join(map(u,R)) if len(R)<9 else '%d rows'%len(R))
 print('tables cured',n,'right before and after',same,'NOT OK',bad)
 HN=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv') if l.strip()]
@@ -47,7 +47,7 @@ z=lambda t:t.replace('NTAB',str(n)).replace('NROWS',str(len(rows)))
 P=[]
 P.append('**Not a plain rename.** '+z(D['PROBLEM'])+' A call through a missing slot would read the bytes behind the table. The kit has %d rows.'%len(rows))
 P.append('**Class tables, slots before and after.** The length was read in Fable.exe. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe\'s.\n\n'+out+z(D['NOTE_TABLES']))
-P.append('**Renamed homes.** %d homes change their name. %s\n\n%s'%(len(HN),pdbset.sentence(HN),ren))
+if HN: P.append('**Renamed homes.** %d homes change their name. %s\n\n%s'%(len(HN),pdbset.sentence(HN),ren))
 if not os.path.exists(M+'gthin.tsv'):
     with open(M+'gthin.tsv','w') as f:
         for q in HN:

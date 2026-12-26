@@ -1,3 +1,11 @@
+# CB1 STATE, 2026-12-26 03:35 UTC (newest block first)
+- C_PKTABLES_2: GATES_PASS sent (0ecae4c252, sha 319218911c); new vtgate2 same verdicts. Waits for the landing.
+- C_DEFTAB_3G: gate running in wt_cb1 (g3g.sh; logs lanes/CB4/C_DEFTAB_3G.{precheck,land_check}.log, ends ALLDONE).
+- C_DEFTAB_2F: rebuild (self line of 004e2db2 added) in wt_cb4 (queue8.sh, `redo d9b`).
+- C_PKTABLES_3 (187 rows, 46 flags): pretrial running (pm/pretrial_C_PKTABLES_3.out). base.lst = C_PKTABLES_2 until that has landed.
+- C_EVENT_LISTS_1 / C_ATMOS_1: test tables in both READMEs (v12/{ev,am}/tests_table.md by t/testtab.py); tests 95 and 38, 0 not PASS. main reads those first.
+- C_PKTABLES_4: 0x00C094A0 keeps two wrong tables; VT_ACCEPT lines name C_BANK_CLASS_1 (012b1e24) and C_SYSTEM_LIST_1 (012b1c98); main agreed, A asked at hand-over.
+
 # CB1 STATE, 2026-12-26 00:46 UTC (newest block)
 - C_PKTABLES_2: built; vtall.sh (tree wt_cb4_t) runs vtk write + second vthead; then: kit tests again in a tree on the head (28 new tests in the stage), pre-check again, (step6swap.py is retired, step6.sh reads VT_ACCEPT.tsv itself), README (readme_tabs.py + fillauto.py), ready.sh, shaonly.sh, sha + 42 flags to main.
 - C_PKTABLES_3: SECOND build (c995ed6457) running in W since 00:35: 00c37990/00c37b90/01214660 were LEFT (local class CAmbientSource); cured by FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME in libpk/CAmbientSource.h (out of C_PKLISTS_3, both READMEs say so). After CHAIN END: vtall (slot 4 of 012b4190, 012b41d0 -> C_LISTDEL_1).
@@ -574,3 +582,19 @@ after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind ro
 ## Two rules of main, 2026-12-26 02:10 UTC
 1. A log is only ever written by the tool that made it. Never edit a log, a verdict or a stamp by hand or by a script of mine: rerun the step in full, or keep the stopped log and put the partial log beside it, named as partial.
 2. When a check stops, the first question is whether the code is right; a README sentence comes only after that.
+
+## CB1 STATE, 2026-12-26 03:08 UTC
+- C_RESWORLD_1 landed (e6d61fa9f0). C_PKTABLES_2 sha 31921891... accepted, gate in wt_cb1 (gate_C_PKTABLES_2.out). C_DEFTAB_3G sha f4da692e... accepted, gate next (gates_t.sh, wt_cb4_t). Question to main open: DIFFCOPY_OK for ~CAnimationSet (condition b does not hold; copies equal 0x0046A12B).
+- C_DEFTAB_2F: inputs ready (102 rows, T2F merged into C4/in/C_DEFTAB_2F, README items have the R1 table of 69), needs a full `tag` build in wt_cb4 when at most one other build runs.
+- C_CTORBODY_1 (folder v12/cb, 16 rows + 3 unwind): trial and pretrial clean, objects equal; readme_items done; build after C_LISTDEL_1.
+- C_R1CTOR_1 (after the tables): the 14 rows of claims_libpk/C_R1CTOR_1.rows, strong constructors flagged [COMPGEN] in both PDBs, implicit form by R1.
+- New check before each sha: python3 $L/t/slotself1.py KIT OBJDIR [BASEKITS] (CB2's slotself.py on a kit of this lane): OTHER 0 or known slots only.
+- C_PKTABLES_3: slotself finds slot 4 of 012b7c58 = 00c45640 (home cured in C_PKLISTS_3): needs a VT_ACCEPT line, asked.
+
+[main, 26 Dec ~03:50] C_DRIVERTAB_1: 8 rows claimed; build behind C_PKTABLES_3 and C_LISTDEL_1. README: per slot the class-record source line of both PDBs; CDriver name gets a descriptive line. 00c094a0 in C_BANK_CLASS_1: A asked; keep the row easy to take out. C_PKTABLES_2 reviewed by A, queued. C_PKTABLES_3: no file over 400 KB in kit folder.
+
+[main, 26 Dec ~04:05] 3G stored, handed to A. 00c094a0 + sample tables allowed in C_BANK_CLASS_1 (A). C_ATEXIT_2 falls away. Before each build: python3 $L/t/lenall.py KIT (table lengths, A tablen rule).
+
+[main, 26 Dec ~04:12] C_DEFTAB_2F sha 4762a8ecc7 accepted; gate now. README item 5 reworded (16-alignment is no evidence; HEAD 16 kept until the owner answers A; then thin rows of their Alloc). C_R1CTOR_1: add 004d33b0 004d50a0 (after the owner answer) and 004629d2 (implicit form). Tool: S=$S python3 $S/research/stretch.py 0xADDR.. where leafeq stops at 16 to 1: send main such rows, no trick to keep 16 in new kits. 3G queued behind PK2.
+[main ~04:25] C_R1CTOR_1 also takes 004799a0 004e0860 004e0900 004ea1f0 004e27e0 (after the owner answer on 16->1). New kits: NO helper that only keeps 16; stop, send row. Keep kits/C_PKTABLES_2 and C_DEFTAB_3G until landed.
+[main ~04:4x] C_PKTABLES_2 landed a36f9c8873; build C_PKTABLES_3 on that head as soon as load allows; send sha with slotself, lenall, 187 rows, 46 flags. kits/C_PKTABLES_2 may go.

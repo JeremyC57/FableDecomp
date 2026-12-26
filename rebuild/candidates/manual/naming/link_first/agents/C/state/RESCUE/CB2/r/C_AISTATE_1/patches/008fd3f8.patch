@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp
+index 73667bc..4a22230 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp
+@@ -1,5 +1,5 @@
+-// Leaf: ??0CAIStateGroup_BanditGossip@@QAE@XZ
+ // CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip() -- base CAIStateGroupBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_BanditGossip@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FD3F8, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,24 +9,6 @@
+ // constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x01288E94
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_BanditGossip : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_BanditGossip();
+-};
+-
+-inline CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip()
+-    : CAIStateGroupBase()
+-{
+-}
+-
+-namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_BanditGossip(); }
+-#pragma inline_depth()
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_BanditGossip::Alloc 0x008FEE49 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/8f/CAIStateGroupBanditGossip_Alloc_008fee49.cpp"

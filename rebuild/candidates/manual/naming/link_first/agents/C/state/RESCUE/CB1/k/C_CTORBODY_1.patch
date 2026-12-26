@@ -1,0 +1,433 @@
+diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
+index 0e860f3cd4..cba52d4efc 100644
+--- a/rebuild/include/engine/CAFile.h
++++ b/rebuild/include/engine/CAFile.h
+@@ -26,6 +26,9 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
+ class CAFile : public CBaseClassNonCopyable {
+ #endif
+ public:
++#ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
++    CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated
++#endif
+ #ifdef FABLE_RETAIL_CAFILE_ERRORCALLBACK
+     // Retail opt-in (Codex pass17): original static callback chain, donor02dd7c60..a0.
+ #ifdef _MSC_VER
+diff --git a/rebuild/include/engine/CASoundEmitter.h b/rebuild/include/engine/CASoundEmitter.h
+index 388fb4f398..05b560d74b 100644
+--- a/rebuild/include/engine/CASoundEmitter.h
++++ b/rebuild/include/engine/CASoundEmitter.h
+@@ -31,6 +31,9 @@ namespace std { template <class _Tp> class allocator; template <class _Tp, class
+ 
+ class CASoundEmitter : public CBaseClass {
+ public:
++#ifdef FABLE_RETAIL_CASOUNDEMITTER_INLINE_CTOR
++    CASoundEmitter() { }        // 0x00AAB980; opt-in: no PDB of the game has the class; the constructor is written out
++#endif
+ #ifndef FABLE_RETAIL_CASOUNDEMITTER_IMPLICIT_DTOR      // opt-in (rows 0x00AAC4F0, 0x00AAC530, 0x00AAC580): the compiler's own destructor; 0x00AAB9A0 and 0x00AAC4F0 call ~CBaseClass 0x0099A2E0
+     virtual ~CASoundEmitter();                                                        // slot  0 ??_G 0x00AAB9A0
+ #endif
+diff --git a/rebuild/include/engine/CCompositeSurfaceInfo.h b/rebuild/include/engine/CCompositeSurfaceInfo.h
+index 41ccc2df56..915849114c 100644
+--- a/rebuild/include/engine/CCompositeSurfaceInfo.h
++++ b/rebuild/include/engine/CCompositeSurfaceInfo.h
+@@ -16,6 +16,9 @@
+ class CCompositeSurfaceCache;
+ class CCompositeSurfaceInfo:public CBaseClass {
+ public:
++#ifdef FABLE_RETAIL_CCOMPOSITESURFACEINFO_INLINE_CTOR
++ CCompositeSurfaceInfo() { }        // 0x00BED440; opt-in: both PDBs of the game flag it as written, not compiler-generated
++#endif
+ #ifdef FABLE_RETAIL_CCOMPOSITESURFACEINFO_MORPH_PASS26
+  CEngineTextureMorph& GetCurrentMorph()
+  {
+diff --git a/rebuild/include/engine/CSalOpenAL2DVoice.h b/rebuild/include/engine/CSalOpenAL2DVoice.h
+index c6cd3f1474..d5d19005ab 100644
+--- a/rebuild/include/engine/CSalOpenAL2DVoice.h
++++ b/rebuild/include/engine/CSalOpenAL2DVoice.h
+@@ -6,11 +6,14 @@ class CCoda2DSource;
+ // SDK SalOpenALVoice.obj supplies the public method and the original derived type.
+ class CSalOpenAL2DVoice : public CSalOpenALVoice {
+ public:
++#ifdef FABLE_RETAIL_CSALOPENAL2DVOICE_INLINE_CTOR
++    CSalOpenAL2DVoice() { }        // 0x00C56810; opt-in: the GameCODA library flags it as compiler-generated, no PDB of the game has the class; the constructor is written out
++#endif
+     void CalcParams(const CCoda2DSource*, unsigned int);
+ #ifdef FABLE_RETAIL_CSALOPENAL2DVOICE_GETBUFFERID
+ // Opt-in (NFB28 run oal23; add-only, declaration only): SDK 2.10 CODAApi.lib Release SalOpenAL2DVoice.obj
+ // ?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z, the class's only override in ??_7CSalOpenAL2DVoice@@6B@ (retail 0x012B8D48
+-// slot 19 -> 0x00C73340). Needs FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31 (the base declaration). No constructor, no destructor.
++// slot 19 -> 0x00C73340). Needs FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31 (the base declaration). No destructor.
+ protected:
+     virtual int GetBufferID(CSalBuffer&, unsigned int&);
+ #endif
+diff --git a/rebuild/include/engine/CSalOpenAL3DVoice.h b/rebuild/include/engine/CSalOpenAL3DVoice.h
+index 0b8aecddb4..656f88a250 100644
+--- a/rebuild/include/engine/CSalOpenAL3DVoice.h
++++ b/rebuild/include/engine/CSalOpenAL3DVoice.h
+@@ -6,11 +6,14 @@ class CCoda3DSource;
+ // SDK SalOpenALVoice.obj supplies the public method and the original derived type.
+ class CSalOpenAL3DVoice : public CSalOpenALVoice {
+ public:
++#ifdef FABLE_RETAIL_CSALOPENAL3DVOICE_INLINE_CTOR
++    CSalOpenAL3DVoice() { }        // 0x00C564C0; opt-in: the GameCODA library flags it as compiler-generated, no PDB of the game has the class; the constructor is written out
++#endif
+     void CalcParams(const CCoda3DSource*, unsigned int);
+ #ifdef FABLE_RETAIL_CSALOPENAL3DVOICE_IS3D
+ // Opt-in (NFB28 run oal23, row 0x00C564E0; add-only): SDK 2.10 CODAApi.lib Release SalOpenAL.obj ?Is3D@CSalOpenAL3DVoice@@UBE_NXZ
+ // (3 bytes, byte-identical to retail 0x00C564E0), the class's only override in ??_7CSalOpenAL3DVoice@@6B@ (retail 0x012B8CC8 slot 5).
+-// Inline, as the SDK object emits it as a COMDAT beside the vftable. The class declares no constructor and no destructor.
++// Inline, as the SDK object emits it as a COMDAT beside the vftable. The class declares no destructor.
+     virtual bool Is3D() const { return true; }
+ #endif
+ };
+diff --git a/rebuild/include/engine/CSalSwVoice.h b/rebuild/include/engine/CSalSwVoice.h
+index 6275b9e658..967fe10b95 100644
+--- a/rebuild/include/engine/CSalSwVoice.h
++++ b/rebuild/include/engine/CSalSwVoice.h
+@@ -7,7 +7,12 @@
+ // ??1CSalSwVoice 0x00C3F620 is `jmp ??1CSalSwBaseVoice` (0x00C3F490), the implicit member VC7.1 emits where it is needed out of line
+ // (the unwind funclets 0x01215220 / 0x01216160 / 0x012161F0 jump to it), and ~CSalSw3DVoice 0x00C5517F calls ~CSalSwBaseVoice
+ // directly. SDK 2.10 SalPlatform.obj / SalSw3DVoice.obj have no ??1CSalSwVoice call in the derived destructors either.
++#ifdef FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR
++// Opt-in: the GameCODA library flags it as compiler-generated, no PDB of the game has the class; the constructor is written out.
++class CSalSwVoice:public CSalSwBaseVoice {public: CSalSwVoice() { }};        // 0x00C3F600
++#else
+ class CSalSwVoice:public CSalSwBaseVoice {};
++#endif
+ #else
+ class CSalSwVoice:public CSalSwBaseVoice {public: virtual ~CSalSwVoice();};
+ #endif
+diff --git a/rebuild/include/engine/CSalVoice.h b/rebuild/include/engine/CSalVoice.h
+index 9b565eb4f4..fc5f9c41fe 100644
+--- a/rebuild/include/engine/CSalVoice.h
++++ b/rebuild/include/engine/CSalVoice.h
+@@ -5,6 +5,10 @@
+ #include "engine/CodaSourceTypes.h"
+ class CCodaSource;struct _GUID;
+ class CSalVoice:public CCodaObject {
++#ifdef FABLE_RETAIL_CSALVOICE_INLINE_CTOR
++public:
++ CSalVoice() { }        // 0x00C596A0; opt-in: the GameCODA library flags it as compiler-generated, no PDB of the game has the class; the constructor is written out
++#endif
+ #if defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && defined(FABLE_RETAIL_CSALVOICE_PURE_SLOTS)
+  // Retail opt-in (NFB24 probe, NFB25 run salvoice): the retail CSalVoice vftable 0x012B8F78 (stored by ??0CSalVoice 0x00C596A0; 17 slots)
+  // has __purecall 0x00BFEA08 in slots 1-3 and 7-16: every virtual but the destructor (slot 0, 0x00C596C0) and the three bool getters
+diff --git a/rebuild/include/engine/CSoundReceiverLH.h b/rebuild/include/engine/CSoundReceiverLH.h
+index dc419794ea..9de351b91c 100644
+--- a/rebuild/include/engine/CSoundReceiverLH.h
++++ b/rebuild/include/engine/CSoundReceiverLH.h
+@@ -9,6 +9,9 @@
+ class CSoundManagerLH;
+ class CASoundReceiver : public CBaseClass {
+ public:
++#ifdef FABLE_RETAIL_CASOUNDRECEIVER_INLINE_CTOR
++    CASoundReceiver() { }        // 0x00AACF40; opt-in: no PDB of the game has the class; the constructor is written out
++#endif
+     virtual void SetPos(const C3DVector& position) = 0;                                 // slot 1
+     virtual void MovePos(const C3DVector& position) = 0;                                // slot 2
+     virtual void SetOrientation(const C3DVector& forward, const C3DVector& up) = 0;          // slot 3
+diff --git a/rebuild/src/compiled/00/41/CAFile_CAFile_00415c10.cpp b/rebuild/src/compiled/00/41/CAFile_CAFile_00415c10.cpp
+index 73cf19449b..866220ef5c 100644
+--- a/rebuild/src/compiled/00/41/CAFile_CAFile_00415c10.cpp
++++ b/rebuild/src/compiled/00/41/CAFile_CAFile_00415c10.cpp
+@@ -7,6 +7,7 @@
+ // pick-any, as the copy in every other unit.
+ #define FABLE_RETAIL_CDISKFILEWIN32
+ #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
++#define FABLE_RETAIL_CAFILE_INLINE_CTOR
+ #include "engine/CDiskFileWin32.h"
+ 
+ // Fidelity: scaffolding, not retail. Making the derived class has the compiler write the constructor of its base. Never called.
+diff --git a/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp b/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp
+index 4bbc67c838..ae76dc9d54 100644
+--- a/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp
++++ b/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp
+@@ -1,40 +1,17 @@
++// CPlane::CPlane() -- empty: the normal and the distance are left as they are; returns this
+ // Leaf: ??0CPlane@@QAE@XZ
+-// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ?M@C0063ec80@@QAEPAU1@XZ to the FableWin.pdb spelling ??0CPlane@@QAE@XZ that the
+-//   landed caller(s) already bind (wrong binding: they bound a non-row pick-any copy). The row emits the body from the copy owner
+-//   0x0063BBC0's own declarations as the pick-any COMDAT through the address-of helper (rule-3 inline + address-of home); comdat_cmp
+-//   IDENTICAL to 0x0063BBC0's copy, grade MATCH.
+-// Cleanup: carries the copy owner's row-local model of C2DBoxI, CPlane, CWorldMap (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+-#include "fable_compiler.h"
+-extern unsigned long GFastOneOverSqrtTable[128];
+-#include "engine/C3DVector.h"
+-class C2DBoxI
+-{ public:
+-    long TLX;
+-    long TLY;
+-    long BRX;
+-    long BRY;
+-};
+-class CPlane
+-{ public:
+-    C3DVector Normal;
+-    float     Distance;
+-    bool Initialise(const C3DVector& a, const C3DVector& b, const C3DVector& c);                        
+-    bool GetIntersectionWithLine(const C3DVector& point, const C3DVector& direction, C3DVector* out) const;  
+-};
+-class CWorldMap
+-{
+-public:
+-    virtual ~CWorldMap();
+-    void ClipLinePointsToMapBox(const C2DBoxI& box, C3DVector& point, C3DVector& towards) const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0063EC80, 3 bytes. The row landed through a class of its own; it stands on engine/CPlane.h now (kit C_CTORBODY_1).
++// Name: FableWin.pdb. Ego_r.pdb and FableWin.pdb flag the constructor as written, not compiler-generated; its body is the empty one of the header.
++#define FABLE_RETAIL_CPLANE_THREEPOINT_CONSTRUCTOR_PASS22
++#define FABLE_RETAIL_CPLANE_LINE      // the three-point Initialise that the header's other constructor calls
++#include "engine/CPlane.h"
+ 
+-namespace {
+-// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
+-//   in this unit (retail 0x0063EC80 is that out-of-line copy); file-local, never called.
++namespace {   // Fidelity: scaffolding, not retail
++// Inline-budget: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+ #pragma inline_depth(0)
+ CPlane* ConstructOne()
+ {
+     return new CPlane();
+ }
+ #pragma inline_depth()
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
+index 34283e93aa..5b54faf0de 100644
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
+@@ -15,6 +15,7 @@
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+ #define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
+ #define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
++#define FABLE_RETAIL_CASOUNDEMITTER_INLINE_CTOR
+ #include "engine/CSoundManagerLH.h"
+ #include "engine/CSoundEmitterLH.h"
+ 
+diff --git a/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp b/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp
+index 9e824990de..eb7e0d6d37 100644
+--- a/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp
+@@ -10,6 +10,7 @@
+ // object groups the two 1.0f stores together. The 1.0f values travel in an integer register
+ // (0x3F800000 in ecx) as VC7.1 emits float-constant stores; the owner is assigned in the body.
+ // Naming (kit C_SOUNDMGR_1, 2026-12-25): the argument is the sound manager (CSoundManagerLH 0x00A3EF00 passes itself). The self was ??0CSoundReceiverLH@@QAE@PAX@Z.
++#define FABLE_RETAIL_CASOUNDRECEIVER_INLINE_CTOR
+ #include "engine/CSoundReceiverLH.h"
+ 
+ CSoundReceiverLH::CSoundReceiverLH(CSoundManagerLH* manager)
+diff --git a/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp b/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp
+index 28b8b60229..ec5ab4fcdc 100644
+--- a/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp
++++ b/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp
+@@ -47,6 +47,7 @@
+ #define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+ #define FABLE_RETAIL_CVECTORMAP_SWAP
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
++#define FABLE_RETAIL_CCOMPOSITESURFACEINFO_INLINE_CTOR
+ #include "engine/CEngineSurfaceCompositionManager.h"
+ #include "engine/CEngineTextureMorph.h"
+ namespace std { template<> vector<CCompositeBlendDesc>& vector<CCompositeBlendDesc>::operator=(const vector<CCompositeBlendDesc>&); }   // 0x006CADE0
+diff --git a/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f600.cpp b/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f600.cpp
+index de6a92c5be..3d6046a321 100644
+--- a/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f600.cpp
++++ b/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f600.cpp
+@@ -1,4 +1,4 @@
+-// CSalSwVoice::CSalSwVoice() -- the implicit default constructor of CSalSwVoice: the CSalSwBaseVoice constructor (0x00C5B1A0), then the
++// CSalSwVoice::CSalSwVoice() -- the default constructor of CSalSwVoice, empty in the source: the CSalSwBaseVoice constructor (0x00C5B1A0), then the
+ //   class's vftable 0x012B5CD0
+ // Leaf: ??0CSalSwVoice@@QAE@XZ
+ // Flags: /EHsc
+@@ -10,6 +10,6 @@
+ //   18-byte COMDAT of the same 7 instructions (sdkcmp2: 0 structural, 0 layout differences; relocations ??0CSalSwBaseVoice,
+ //   ??_7CSalSwVoice@@6B@). No PDB set names it. Was the propagated stand-in ??0C3DAnimationUtil@@QAE@XZ (T3 nf370, released by
+ //   R-NFB25-4; NFB27 run u2a).
+-// An implicit member has no source of its own: VC7.1 emits it in every translation unit that constructs a class derived from
+-//   CSalSwVoice; this row takes it from the translation unit of ??0CSalSw2DVoice 0x00C3F760, included below.
++// The constructor is written out, empty and inline, behind FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR (kit C_CTORBODY_1; the library's own record flags it as compiler-generated); 
++//   the unit of ??0CSalSw2DVoice 0x00C3F760, included below, constructs a derived class and so emits it.
+ #include "../src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp b/rebuild/src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp
+index 86ddc6e2e5..ee399178d9 100644
+--- a/rebuild/src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp
++++ b/rebuild/src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp
+@@ -1,5 +1,5 @@
+ // CSalSw2DVoice::CSalSw2DVoice() -- constructor of the GameCODA software 2D voice: the CSalSwBaseVoice constructor (0x00C5B1A0, called
+-//   directly: the implicit CSalSwVoice constructor is expanded), the vftable 0x012B5D70, the frame buffer m_FrameBuffer at +0x1F0
++//   directly: the empty CSalSwVoice constructor is expanded), the vftable 0x012B5D70, the frame buffer m_FrameBuffer at +0x1F0
+ //   (??0CSalSwBuffer 0x00C5D0A0)
+ // Leaf: ??0CSalSw2DVoice@@QAE@XZ
+ // Flags: /EHsc
+@@ -13,7 +13,7 @@
+ //   carries ??0CSalSw2DVoice@@QAE@XZ (29 bytes) with the same three relocations in the same order (??0CSalSwBaseVoice,
+ //   ??_7CSalSw2DVoice, ??0CSalSwBuffer) but no C++ EH frame (R-NFB26-1). No PDB set names it. Was the propagated stand-in
+ //   ??0CAIStateGroupBase@@QAE@XZ (T3 nf334, released by R-NFB25-4; NFB27 run u2a).
+-// The translation unit also emits the implicit members of the base CSalSwVoice byte-equal to retail: ??0CSalSwVoice 0x00C3F600 and
++// The translation unit also emits the inline constructor and the implicit destructors of the base CSalSwVoice byte-equal to retail: ??0CSalSwVoice 0x00C3F600 and
+ //   ??_GCSalSwVoice 0x00C3F640 (thin rows of this file).
+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+@@ -36,6 +36,7 @@
+ #define FABLE_RETAIL_CSALSW2D_CREATE
+ #define FABLE_RETAIL_CSALSW2D_INITPARAMS
+ #define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
++#define FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR
+ #include "engine/CSalSw2DVoice.h"
+ 
+ CSalSw2DVoice::CSalSw2DVoice()
+diff --git a/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8cc8_C3DAnimationUtilDerived012b8cc8_00c564c0.cpp b/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8cc8_C3DAnimationUtilDerived012b8cc8_00c564c0.cpp
+index eb0f71bbe2..ad46456fcb 100644
+--- a/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8cc8_C3DAnimationUtilDerived012b8cc8_00c564c0.cpp
++++ b/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8cc8_C3DAnimationUtilDerived012b8cc8_00c564c0.cpp
+@@ -1,4 +1,4 @@
+-// CSalOpenAL3DVoice::CSalOpenAL3DVoice() -- the implicit constructor: ??0CSalOpenALVoice, then this class's vftable
++// CSalOpenAL3DVoice::CSalOpenAL3DVoice() -- the default constructor, empty in the source: ??0CSalOpenALVoice, then this class's vftable
+ // Leaf: ??0CSalOpenAL3DVoice@@QAE@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C564C0, 18 bytes:
+@@ -9,6 +9,6 @@
+ //   ?Create3DVoice@CSalOpenAL 0x00C56860 (slot 5 of the platform vftable 0x012B8C18, the SDK slot). No retail caller (the factory inlines
+ //   it; the out-of-line copy is the COMDAT the compiler keeps, as in the SDK object). No PDB set names it. Was a stand-in class
+ //   named by vftable address (NFB28 run oal23).
+-// A compiler-generated member has no source of its own: it is produced by the translation unit of ?Create3DVoice@CSalOpenAL 0x00C56860
+-//   (which holds the class's only `new`), included below.
++// The constructor is written out, empty and inline, behind FABLE_RETAIL_CSALOPENAL3DVOICE_INLINE_CTOR (kit C_CTORBODY_1; the library's own record flags it as compiler-generated); 
++//   the unit of ?Create3DVoice@CSalOpenAL 0x00C56860, which holds the class's only `new`, is included below and emits it.
+ #include "../src/compiled/00/c5/global_Create00c56860_00c56860.cpp"
+diff --git a/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8d48_C3DAnimationUtilDerived012b8d48_00c56810.cpp b/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8d48_C3DAnimationUtilDerived012b8d48_00c56810.cpp
+index df906a495f..59e7e818b1 100644
+--- a/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8d48_C3DAnimationUtilDerived012b8d48_00c56810.cpp
++++ b/rebuild/src/compiled/00/c5/C3DAnimationUtilDerived012b8d48_C3DAnimationUtilDerived012b8d48_00c56810.cpp
+@@ -1,4 +1,4 @@
+-// CSalOpenAL2DVoice::CSalOpenAL2DVoice() -- the implicit constructor: ??0CSalOpenALVoice, then this class's vftable
++// CSalOpenAL2DVoice::CSalOpenAL2DVoice() -- the default constructor, empty in the source: ??0CSalOpenALVoice, then this class's vftable
+ // Leaf: ??0CSalOpenAL2DVoice@@QAE@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C56810, 18 bytes:
+@@ -9,6 +9,6 @@
+ //   ?Create2DVoice@CSalOpenAL 0x00C56CD0 (slot 4 of the platform vftable 0x012B8C18, the SDK slot). No retail caller (the factory inlines
+ //   it; the out-of-line copy is the COMDAT the compiler keeps, as in the SDK object). No PDB set names it. Was a stand-in class
+ //   named by vftable address (NFB28 run oal23).
+-// A compiler-generated member has no source of its own: it is produced by the translation unit of ?Create2DVoice@CSalOpenAL 0x00C56CD0
+-//   (which holds the class's only `new`), included below.
++// The constructor is written out, empty and inline, behind FABLE_RETAIL_CSALOPENAL2DVOICE_INLINE_CTOR (kit C_CTORBODY_1; the library's own record flags it as compiler-generated); 
++//   the unit of ?Create2DVoice@CSalOpenAL 0x00C56CD0, which holds the class's only `new`, is included below and emits it.
+ #include "../src/compiled/00/c5/global_Create00c56cd0_00c56cd0.cpp"
+diff --git a/rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c596a0.cpp b/rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c596a0.cpp
+index 67be5dfd59..876ce8166b 100644
+--- a/rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c596a0.cpp
++++ b/rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c596a0.cpp
+@@ -1,4 +1,4 @@
+-// CSalVoice::CSalVoice() -- the GameCODA voice interface's implicit constructor: CCodaObject(), then the CSalVoice vftable
++// CSalVoice::CSalVoice() -- the GameCODA voice interface's constructor, empty in the source: CCodaObject(), then the CSalVoice vftable
+ // Leaf: ??0CSalVoice@@QAE@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C596A0, 18 bytes, thiscall, returns `this`. No retail caller: ??0CSalBaseVoice
+@@ -6,7 +6,7 @@
+ // Retail bytes:  push esi ; mov esi,ecx ; call ??0CCodaObject ; mov dword ptr [esi],offset ??_7CSalVoice@@6B@ (0x012B8F78) ; mov eax,esi ; pop esi ; ret
+ // Name: best-evidence, one-source:gamecoda-sdk (F-NFB24-6, R-NFB24-5; run nfb25 salvoice). GameCODA SDK 2.10 CODAApi.lib Release
+ //   SalBaseVoice.obj defines ??0CSalVoice@@QAE@XZ as an 18-byte COMDAT of the same 7 instructions. No PDB set names it.
+-// Form (R-NFB25-3, closes D-NFB25-1): CSalVoice declares no constructor; the out-of-line copy of the implicit one comes from the
+-//   translation unit of ??0CSalBaseVoice 0x00C59BA0 (as in retail and in the SDK object), included below. The opt-in
++// Form: The constructor is written out, empty and inline, behind FABLE_RETAIL_CSALVOICE_INLINE_CTOR (kit C_CTORBODY_1; the library's own record flags it as compiler-generated); 
++//   the out-of-line copy comes from the translation unit of ??0CSalBaseVoice 0x00C59BA0 (as in retail and in the SDK object), included below. The opt-in
+ //   FABLE_RETAIL_CSALVOICE_OUTOFLINE_CTOR this row used before is retired.
+ #include "../src/compiled/00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp"
+diff --git a/rebuild/src/compiled/00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp b/rebuild/src/compiled/00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp
+index 979f037a7b..76c2f2ed8e 100644
+--- a/rebuild/src/compiled/00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp
++++ b/rebuild/src/compiled/00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp
+@@ -11,7 +11,7 @@
+ //   ??_7CSalBaseVoice@@6B@). The vftable it stores, 0x012B5C10, has the landed CSalBaseVoice members in its slots (Create 0x00C596E0,
+ //   PlayBuffer 0x00C59720, Resume, ReleaseEnvelopes, EAXSet / EAXGet, InitPlay, SetPlayBuffer). No PDB set names it. Was the
+ //   descriptive stand-in ??0CCodaVoice@@QAE@XZ (sweep1).
+-// This translation unit also emits the implicit members of the base class CSalVoice, as retail's and the SDK's object do (F-NFB25-1,
++// This translation unit also emits the inline constructor and the implicit destructors of the base class CSalVoice, as retail's and the SDK's object do (F-NFB25-1,
+ //   R-NFB25-3): ??0CSalVoice@@QAE@XZ (retail 0x00C596A0), ??1CSalVoice@@UAE@XZ (0x00C3E4B0), ??_GCSalVoice@@UAEPAXI@Z (0x00C596C0) and
+ //   ??_7CSalVoice@@6B@ (0x012B8F78); rows 0x00C596A0 / 0x00C3E4B0 / 0x00C596C0 are this TU. It also emits the pick-any
+ //   ??_GCSalBaseVoice@@UAEPAXI@Z (retail 0x00C3F470, a row of the destructor TU 0x00C3F3D0) and ??_7CSalBaseVoice@@6B@.
+@@ -27,6 +27,7 @@
+ #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+ #define FABLE_RETAIL_CSALBASEVOICE_CTOR
+ #define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
++#define FABLE_RETAIL_CSALVOICE_INLINE_CTOR
+ #include "engine/CSalBaseVoice.h"
+ 
+ CSalBaseVoice::CSalBaseVoice()
+diff --git a/rebuild/src/compiled/00/c5/global_Create00c56860_00c56860.cpp b/rebuild/src/compiled/00/c5/global_Create00c56860_00c56860.cpp
+index f22c0ee9f0..17812ef256 100644
+--- a/rebuild/src/compiled/00/c5/global_Create00c56860_00c56860.cpp
++++ b/rebuild/src/compiled/00/c5/global_Create00c56860_00c56860.cpp
+@@ -12,8 +12,8 @@
+ //   the retail fork is built with C++ EH). The class it creates is CSalOpenAL3DVoice by a second, independent line: its vftable 0x012B8CC8
+ //   differs from ??_7CSalOpenALVoice@@6B@ (0x012BEE40) only in slot 0 and in the SDK class's one override, Is3D (slot 5 -> 0x00C564E0, byte-identical to the SDK COMDAT).
+ //   No PDB set names it. Was the stand-in ?Create_00c56860@@YAPAUCDerived_00c56860@@XZ (NFB28 run oal23).
+-// The class has no declared constructor or destructor (engine/CSalOpenAL3DVoice.h): this translation unit therefore also emits, as
+-//   COMDATs, the implicit constructor ??0CSalOpenAL3DVoice (0x00C564C0, inlined here and kept out of line as the SDK object keeps it), the
++// The class has an empty inline constructor and no declared destructor (engine/CSalOpenAL3DVoice.h): this translation unit therefore also emits, as
++//   COMDATs, the constructor ??0CSalOpenAL3DVoice (0x00C564C0, inlined here and kept out of line as the SDK object keeps it), the
+ //   scalar deleting destructor ??_GCSalOpenAL3DVoice (0x00C568C0), the implicit destructor ??1CSalOpenAL3DVoice (0x00C568E0; out of line
+ //   because of /EHsc), the inline ?Is3D@CSalOpenAL3DVoice (0x00C564E0) and the unwind funclet 0x01216270. Those rows are thin rows of this file.
+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+@@ -34,6 +34,7 @@
+ #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
+ #define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+ #define FABLE_RETAIL_CSALOPENAL3DVOICE_IS3D
++#define FABLE_RETAIL_CSALOPENAL3DVOICE_INLINE_CTOR
+ #include "engine/CSalOpenAL3DVoice.h"
+ 
+ CSalVoice* CSalOpenAL::Create3DVoice()
+diff --git a/rebuild/src/compiled/00/c5/global_Create00c56cd0_00c56cd0.cpp b/rebuild/src/compiled/00/c5/global_Create00c56cd0_00c56cd0.cpp
+index 4c5bf398bf..c33bd658bf 100644
+--- a/rebuild/src/compiled/00/c5/global_Create00c56cd0_00c56cd0.cpp
++++ b/rebuild/src/compiled/00/c5/global_Create00c56cd0_00c56cd0.cpp
+@@ -12,8 +12,8 @@
+ //   the retail fork is built with C++ EH). The class it creates is CSalOpenAL2DVoice by a second, independent line: its vftable 0x012B8D48
+ //   differs from ??_7CSalOpenALVoice@@6B@ (0x012BEE40) only in slot 0 and in the SDK class's one override, GetBufferID (slot 19 -> 0x00C73340, the SDK ?GetBufferID@CSalOpenAL2DVoice body instruction for instruction).
+ //   No PDB set names it. Was the stand-in ?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ (NFB28 run oal23).
+-// The class has no declared constructor or destructor (engine/CSalOpenAL2DVoice.h): this translation unit therefore also emits, as
+-//   COMDATs, the implicit constructor ??0CSalOpenAL2DVoice (0x00C56810, inlined here and kept out of line as the SDK object keeps it), the
++// The class has an empty inline constructor and no declared destructor (engine/CSalOpenAL2DVoice.h): this translation unit therefore also emits, as
++//   COMDATs, the constructor ??0CSalOpenAL2DVoice (0x00C56810, inlined here and kept out of line as the SDK object keeps it), the
+ //   scalar deleting destructor ??_GCSalOpenAL2DVoice (0x00C56830), the implicit destructor ??1CSalOpenAL2DVoice (0x00C56850; out of line
+ //   because of /EHsc) and the unwind funclet 0x01216290. Those rows are thin rows of this file.
+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+@@ -34,6 +34,7 @@
+ #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
+ #define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+ #define FABLE_RETAIL_CSALOPENAL2DVOICE_GETBUFFERID
++#define FABLE_RETAIL_CSALOPENAL2DVOICE_INLINE_CTOR
+ #include "engine/CSalOpenAL2DVoice.h"
+ 
+ CSalVoice* CSalOpenAL::Create2DVoice()
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp b/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01215220 of CSalSw2DVoice::CSalSw2DVoice (parent @ 0x00C3F760): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CSalSwVoice part of the voice under construction (0x00C3F620).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215220, oracle length 8 bytes.
+ // mov ecx,[ebp-10h] ; jmp ??1CSalSwVoice@@UAE@XZ (0x00C3F620), the base-subobject cleanup (EH state 0).
+ // Parent self (NFB27 run u2a): ??0CSalSw2DVoice@@QAE@XZ (was ??0CAIStateGroupBase@@QAE@XZ).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp b/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216270 of _global::global_Create00c56860_00c56860 (parent @ 0x00C56860): VC7.1 emits the
++// EH unwind funclet @ 0x01216270 of CSalOpenAL::Create3DVoice (parent @ 0x00C56860): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp b/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216290 of _global::global_Create00c56cd0_00c56cd0 (parent @ 0x00C56CD0): VC7.1 emits the
++// EH unwind funclet @ 0x01216290 of CSalOpenAL::Create2DVoice (parent @ 0x00C56CD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

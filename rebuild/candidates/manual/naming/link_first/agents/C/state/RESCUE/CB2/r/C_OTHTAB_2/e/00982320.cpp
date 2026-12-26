@@ -13,6 +13,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // the deleting destructor 0x004D6931 of CIntelligentPointer<CThingAICreature> has the size form
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
@@ -44,4 +45,3 @@ void* ReferenceConstructor(CThingAICreature* other, const CDefPointer<const CVil
 void DestroyOne(NEntityEvents::CEventVillagerInteraction& event) { event.NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 #pragma inline_depth(8)
 }
-#pragma optimize("s", on)   // template members take the setting at the end of the file: the deleting destructor 0x004D6931 of CIntelligentPointer<CThingAICreature> has the size form

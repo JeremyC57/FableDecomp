@@ -9,15 +9,16 @@
 // destructor stores its vtable. The vertex-shader data keeps its count at +0x10 (declaration and
 // two more words before it).
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_DECL
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+#include "fable_compiler.h"
 #include "engine/CVertexShader.h"
 
-CVertexShader::~CVertexShader()
+#pragma inline_depth(0)
+namespace {
+void DestroyOne(CVertexShader* shader)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
 {
-    CVertexShaderData* data = Data;
-    if (data) {
-        if (--data->ReferenceCount == 0)
-            delete data;
-    }
+    shader->CVertexShader::~CVertexShader();
 }
+}
+#pragma inline_depth()

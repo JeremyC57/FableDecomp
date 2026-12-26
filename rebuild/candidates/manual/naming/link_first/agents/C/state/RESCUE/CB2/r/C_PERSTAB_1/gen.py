@@ -6,8 +6,8 @@ NS=['FABLE_RETAIL_NSCRIPT']
 C={
 '004ab710':('double',[], 'B',[]), '004cc3f0':('short',[],'B',[]), '00410be0':('long',[],'B',[]), '004b8d70':('int',[],'B',[]),
 '00580371':('EHeroTrainingStatus',['engine/EHeroTrainingStatus.h'],'B',[]),
-'005cc1e8':('CDefIndex',['engine/CDefIndex.h'],'B',[]),
-'004859ad':('C3DVector',['engine/C3DVector.h'],'B',['FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN']),
+'005cc1e8':('CDefIndex',['engine/CDefIndex.h'],'F0',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM','FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS','FABLE_RETAIL_CPERSISTTRAITS_CDEFINDEX_BINARYIN_SIZE_BODY','FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR']),
+'004859ad':('C3DVector',['engine/C3DVector.h'],'B',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM','FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN']),
 '00800b90':('C2DVector',['engine/C2DVector.h'],'B',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM','FABLE_RETAIL_CDATAINPUTSTREAM_READ2DVECTOR','FABLE_RETAIL_CPERSISTTRAITS_C2DVECTOR_BINARYIN']),
 '006420f0':('CRGBColour',['engine/CRGBColour.h'],'N',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM','FABLE_RETAIL_CRGBCOLOUR_DWORD_COPY']),
 '004109a0':('CCharString',['fable_string.h'],'F',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM','FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYIN']),
@@ -20,7 +20,7 @@ C={
 '00eb65a0':(SC+'ESheriffState',['engine/CV_MurderTwistFinalScript.h'],'F',NS), '00eb6750':(SC+'EAssassinState',['engine/CV_MurderTwistFinalScript.h'],'F',NS),
 '00f2d4d0':('EFeatAttackType',['engine/CFeatDef.h'],'F',['FABLE_RETAIL_CCHARSTRING','FABLE_RETAIL_CDEFSTRINGTABLE','FABLE_RETAIL_DEF_CLASS_BASE']),
 }
-C['00410ac0']=('CWideString',['fable_string.h'],'F',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM'])
+C['00410ac0']=('CWideString',['fable_string.h'],'F',['FABLE_RETAIL_CDATAINPUTSTREAM','FABLE_RETAIL_CMEMORYDATAINPUTSTREAM','FABLE_RETAIL_CPERSISTTRAITS_CWIDESTRING_BINARYIN'])
 BASE=['FABLE_RETAIL_CPERSISTCONTEXT','FABLE_RETAIL_CDATAOUTPUTSTREAM']
 def src(a): return glob.glob(W+'*/*/*_%s.cpp'%a)[0]
 def gen(a):
@@ -44,6 +44,6 @@ def gen(a):
     if T=='CFaction': inc.append('engine/CFaction.h')
     inc+=['engine/CDataOutputStream.h']+(['engine/CRGBColour.h'] if T=='CRGBColour' else [])+(['engine/C2DVector.h'] if T=='C2DVector' else [])+['engine/CPersistContext.h','engine/CPersistTraits.h','engine/CPersistContext_TransferableComponent.h']+hd
     inc=list(dict.fromkeys(inc))
-    out='\n'.join(com)+'\n'+''.join(p+'\n' for p in prag)+''.join('#define %s\n'%x for x in d)+''.join('#include "%s"\n'%x for x in inc)+'\n'+b
+    out='\n'.join(com)+'\n'+(''.join(p+'\n' for p in prag) if a not in('004859ad','005cc1e8') else '')+''.join('#define %s\n'%x for x in d)+''.join('#include "%s"\n'%x for x in inc)+(''.join(p+'\n' for p in prag) if a in('004859ad','005cc1e8') else '')+'\n'+b
     open(R+'e/%s.cpp'%a,'w').write(out)
 for a in (sys.argv[1:] or C): gen(a)

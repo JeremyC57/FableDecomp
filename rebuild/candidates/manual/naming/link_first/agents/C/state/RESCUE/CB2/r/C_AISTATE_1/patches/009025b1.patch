@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSellToBuyer_Alloc_009025b1.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSellToBuyer_Alloc_009025b1.cpp
+index b5737a5..0a89ca5 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSellToBuyer_Alloc_009025b1.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSellToBuyer_Alloc_009025b1.cpp
+@@ -8,6 +8,7 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_SELLTOBUYER_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_SELLTOBUYER_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_SellToBuyer.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_SellToBuyer::Alloc()

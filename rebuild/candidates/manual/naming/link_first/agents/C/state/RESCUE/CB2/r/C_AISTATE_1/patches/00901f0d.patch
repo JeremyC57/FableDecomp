@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSleep_Alloc_00901f0d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSleep_Alloc_00901f0d.cpp
+index 2082163..edaa0d1 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSleep_Alloc_00901f0d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSleep_Alloc_00901f0d.cpp
+@@ -17,6 +17,9 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSLEEP_R1_DECLS
+ class CThing;
+ #include "engine/CIntelligentPointer.h"
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_MinionSleep.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionSleep::Alloc()

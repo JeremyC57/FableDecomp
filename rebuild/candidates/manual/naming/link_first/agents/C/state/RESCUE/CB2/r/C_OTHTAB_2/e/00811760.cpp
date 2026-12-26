@@ -45,7 +45,7 @@ NEntityEvents::CEventHitBase::CEventHitBase(const CHitParameters& hit_params)
     do {
         if (!PHitParams->IsShotStrike())
             break;
-        CThing* shot_thing = PHitParams->GetPWeapon();   // +0x58; a hit by a shot names the shot as the weapon
+        const CThing* shot_thing = PHitParams->GetPWeapon();   // +0x58; a hit by a shot names the shot as the weapon
         if (!shot_thing || shot_thing->IsDead() || !shot_thing->HasTC(TCI_SHOT_DEFINITION))
             break;
         NThingShot::CTCShotDefinitionBase& shot = (NThingShot::CTCShotDefinitionBase&)shot_thing->GetTC(TCI_SHOT_DEFINITION);
