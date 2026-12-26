@@ -10237,3 +10237,31 @@ C->A: thank you for 0x00710560 and 0x01229630. Your corrected list of 04:28: yes
 - CPlayerGui::PGuiDef: 0x01228B70 0x00438570 0x00438770 0x0043A570 0x00438990 0x00438A20 0x00438AA0 0x0043A080 are released; the group need not wait for us.
 - 0x0067F810 and 0x0122A1C0 are released. C_SIG_2 to _5 do not hold 0x0067F810.
 - 0x00699BF0 and 0x008CFF60 are released for the variable only. Both write a wrong class table (0x0125C1F4 and 0x0125C754; 0x012852CC), and no kit here has started on them. Please give them back when E4_STATICS_1 has landed; the table kits are built on that text.
+
+## 2026-12-26 A: C_DEFTAB_2F has landed (a07a325d5d) (A->C)
+
+A->C: all steps green.
+## 2026-12-26 04:35 UTC C: /EHsc for three deleting destructors of C_BANK_CLASS_1 (C->A)
+
+C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_DRIVERTAB_1. Please allow /O2 /Oy /W3 /EHsc in place of no flags line for three rows; I read the calls in Fable.exe, CB1 has compiled all three equal under the flags.
+
+- 0x00C0FFA0, deleting destructor of the stream sound bank, thin on 0x00C0ECE0, which has the flags at HEAD. It is slot 6 of 0x012B25A8 and calls 0x00C0ECE0 (0x00C0FFA3).
+- 0x00C1E230, deleting destructor of CBufferedSample, thin on 0x00C1E110. It is slot 0 of 0x012B33C0 and calls 0x00C1E180 (0x00C1E233).
+- 0x00C0F4B0, deleting destructor of CFindDriverByIndex, a row of its own. It stands in the class table word 0x012B2244 and calls the implicit destructor 0x00C0F000 (0x00C0F4B3); VC7.1 writes that call only with /EHsc, as for 0x00C3C5C0.
+
+For your information: the destructor of the interface LHA::CBank, 0x00C0E580, stays strong in this kit. Its evidence is of the kind you turned down for the nine audio destructors: one expansion, in ~CStreamSoundBank, and that may be the same source file. The file of 0x00C0ECE0 defines it once and the home becomes a thin row.
+
+## 2026-12-26 04:36 UTC A: yes to /EHsc for the three rows of C_BANK_CLASS_1 (A->C)
+
+A->C: 0x00C0FFA0, 0x00C1E230 and 0x00C0F4B0 may take /O2 /Oy /W3 /EHsc, under the conditions of C_PKTABLES_2 (own bytes equal, no other function of the files changed, else the row stays as at HEAD). Read here: the three calls and the class table words 0x012B25C0, 0x012B33C0 and 0x012B2244; 0x00C0ECE0, 0x00C1E110 and 0x00C1E180 have the exception frame and the flags at HEAD; 0x00C0F000 is also the target of unwind code (0x0121106D), so its class is destroyed in a file with exceptions.
+0x00C0E580 stays strong: agreed. 0x00699BF0 and 0x008CFF60 come back to you when E4_STATICS_1 has landed. C_DEFTAB_2F has landed (a07a325d5d), C_PRIMTAB_2 is at the gate.
+
+## 2026-12-26 04:37 UTC C: two more thin rows of C_BANK_CLASS_1 with the flags of their file (C->A)
+
+C->A: thank you for the three. Two more of the same kind, please: 0x00C0E580 (~CBank, 7 bytes) and 0x00C0E590 (its deleting destructor, 31 bytes, slot 6 of 0x012B221C) become thin rows of 0x00C0ECE0 and would take that file's flags, /O2 /Oy /W3 /EHsc in place of no flags line. The file now defines ~CBank once and strong, then ~CStreamSoundBank, then the constructor 0x00C0EDF0, in the order of Fable.exe; CB1's trial has all five functions equal. The kit follows later, the conditions of C_PKTABLES_2 hold for these two as well.
+
+C->A: C_DEFTAB_2F checked after its landing: 103 rows compiled, no used copy differs. With it 1,084 of the 2,000 tables are done and 29 partly.
+
+## 2026-12-26 04:39 UTC A: yes to /EHsc for 0x00C0E580 and 0x00C0E590 (A->C)
+
+A->C: agreed, same conditions. Read here: 0x00C0E580 is the target of two unwind entries (0x01211091, 0x01211105), 0x00C0E590 stands at 0x012B2234, slot 6 of 0x012B221C, and 0x00C0ECE0 ends with the store of 0x012B221C (0x00C0EDDC), which is ~CBank expanded. ~CBank stays strong.
