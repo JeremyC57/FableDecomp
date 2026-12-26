@@ -1,0 +1,66 @@
+012135e2.obj ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ retail 012b4340 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4340: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4340 from the landed bindings; stored by the instruction at 00c2b6a9
+  BAD the address 012b4340 is no landed class table: only the kit binds it
+  4 OK 00c2b810 ??_E?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b4388 starts here, stored by the instruction at 00c2b839
+012135e2.obj ??_7?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@6B@ retail 012b43d0 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b43d0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b43d0 from the landed bindings; stored by the instruction at 00c2b879
+  BAD the address 012b43d0 is no landed class table: only the kit binds it
+  4 OK 00c2b890 ??_E?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b4418 starts here, stored by the instruction at 00c2b8b9
+012135e2.obj ??_7?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b4388 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4388: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4388 from the landed bindings; stored by the instruction at 00c2b839
+  BAD the address 012b4388 is no landed class table: only the kit binds it
+  4 OK 00c2b850 ??_E?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b43d0 starts here, stored by the instruction at 00c2b879
+012135e2.obj ??_7?$PKCTRList@UCGridCursor@@@@6B@ retail 012b4210 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b4210: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4210 from the landed bindings; stored by the instruction at 00c2af26
+  BAD the address 012b4210 is no landed class table: only the kit binds it
+  4 OK 00c2b010 ??_E?$PKCTRList@UCGridCursor@@@@UAEPAXI@Z ??_G by name
+  END next table 012b4250 starts here, stored by the instruction at 00c2b04c
+012135e2.obj ??_7?$PKCTRList@UCResourceWorld@@@@6B@ retail 012b41d0 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b41d0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b41d0 from the landed bindings; stored by the instruction at 00c2ae16
+  BAD the address 012b41d0 is no landed class table: only the kit binds it
+  4 BAD 00c2af00 ??_E?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z
+  END next table 012b4210 starts here, stored by the instruction at 00c2af26
+012135e2.obj ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail 012b4190 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b4190: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4190 from the landed bindings; stored by the instruction at 00c2ad06
+  BAD the address 012b4190 is no landed class table: only the kit binds it
+  4 BAD 00c2adf0 ??_E?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z
+  END next table 012b41d0 starts here, stored by the instruction at 00c2ae16
+012135e2.obj ??_7?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ retail 012b4418 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4418: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4418 from the landed bindings; stored by the instruction at 00c2b8b9
+  BAD the address 012b4418 is no landed class table: only the kit binds it
+  4 OK 00c2b8d0 ??_E?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b4460 starts here, stored by the instruction at 00c2a8fc
+012135e2.obj ??_7CGridCursorList@@6B@ retail 012b4460 slots 18 OK notes 0
+  BINDING_BY_KIT 012b4460: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c2a8c0@@6B@, ??_7CContainerA_00c2a9b0@@6B@, ??_7CVtable_012b4460@@6B@
+  BOUND 012b4460 from the landed bindings; stored by the instruction at 00c2a8fc, 00c2aa42, 00c2b920
+  4 OK 00c2ba80 ??_ECGridCursorList@@UAEPAXI@Z ??_G by name
+  END next table 012b44a8 starts here, stored by the instruction at 00c2be92
+012135e2.obj ??_7CResourceKeyIndex@@6B@ retail 012b42b0 slots 18 OK notes 0
+  BINDING_BY_KIT 012b42b0: HEAD binds no such name; HEAD's names of this address: ??_7CContainerC_00c2a8c0@@6B@, ??_7CContainerC_00c2a9b0@@6B@, ??_7CVtable_012b42b0@@6B@
+  BOUND 012b42b0 from the landed bindings; stored by the instruction at 00c2a940, 00c2aa02, 00c2b39d
+  4 OK 00c2b660 ??_ECResourceKeyIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b42f8 starts here, stored by the instruction at 00c2a961
+012135e2.obj ??_7CResourceOwnerIndex@@6B@ retail 012b42f8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b42f8: HEAD binds no such name; HEAD's names of this address: ??_7CContainerD_00c2a8c0@@6B@, ??_7CContainerD_00c2a9b0@@6B@, ??_7CVtable_012b42f8@@6B@
+  BOUND 012b42f8 from the landed bindings; stored by the instruction at 00c2a961, 00c2a9e2, 00c2b4fd
+  4 OK 00c2b680 ??_ECResourceOwnerIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b4340 starts here, stored by the instruction at 00c2b6a9
+012135e2.obj ??_7CResourceSoundList@@6B@ retail 012b4268 slots 18 OK notes 0
+  BINDING_BY_KIT 012b4268: HEAD binds no such name; HEAD's names of this address: ??_7CContainerB_00c2a8c0@@6B@, ??_7CContainerB_00c2a9b0@@6B@, ??_7CVtable_012b4268@@6B@
+  BOUND 012b4268 from the landed bindings; stored by the instruction at 00c2a922, 00c2aa22, 00c2b23d
+  4 OK 00c2b640 ??_ECResourceSoundList@@UAEPAXI@Z ??_G by name
+  END next table 012b42b0 starts here, stored by the instruction at 00c2a940
+012135e2.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
