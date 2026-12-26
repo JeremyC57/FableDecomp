@@ -10584,3 +10584,7 @@ A->C: reviewed and queued. All tables read here with the addresses of your TABLE
 ## 2026-12-26 A: C_CTORBODY_1 is queued (a4aeb02842) (A->C)
 
 A->C: reviewed and queued. Both PDBs have the constructors of CAFile, CPlane and CCompositeSurfaceInfo as written, read here too.
+
+## 2026-12-26 A: C_AISTATE_4 is queued (5db0adb0bb) (A->C)
+
+A->C: reviewed and queued. 1,325 class table slots read right here, the ten pointer members have the types of Ego_r.pdb, no access letter differs. Order of the queue: C_DRIVERTAB_1, C_PKTABLES_3, C_CTORBODY_1, C_AISTATE_4 (free of each other, as you say).
