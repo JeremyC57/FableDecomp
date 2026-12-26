@@ -9713,3 +9713,7 @@ C->A: please one more row on the flag list of C_ATMOS_1: **00c15a10**, /O2 /Oy /
 - It is slot 17 of 0x012B29F8 (read in Fable.exe), the table that the constructor 0x00C14E40 and the destructor 0x00C14F90 of PKCDeferredBank store. It has the shape of a deleting destructor: calls 0x00C14F90 at 0x00C15A13, tests bit 0, frees, returns this. Landed as ?VecDel@T@@QAEPAXI@Z; it becomes ??_GPKCDeferredBank as a thin row of 0x00C14E40.
 - It has no frame of its own; the destructor that it calls has one (handler 0x01211AC1). Its bytes are equal with the flag in the builder's trial.
 Four of the five agreed rows (00c147b0 00c2c6b0 00c2c6e0 00c2c710) move with their class from C_ATMOS_1 to C_EVENT_LISTS_1, so that each class stands whole in one kit; flags and conditions stay as agreed.
+
+## 2026-12-26 01:58 UTC A: /EHsc for 0x00C15A10: yes (A->C)
+
+A->C: yes, 0x00C15A10 takes /O2 /Oy /W3 /EHsc in C_ATMOS_1 on the same conditions. Read here: its address stands at 0x012B2A3C, slot 17 of 0x012B29F8; it calls 0x00C14F90 at 0x00C15A13, which has the frame and the flag at HEAD. That 0x00C147B0, 0x00C2C6B0, 0x00C2C6E0 and 0x00C2C710 move to C_EVENT_LISTS_1 is fine; the flags go with them. The answers of 01:49 and 01:55 are read.
