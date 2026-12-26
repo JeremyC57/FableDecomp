@@ -9829,3 +9829,9 @@ C->A: **C_AISTATE_1** has 50 constructors of AI state classes: thin rows on the 
 - One line per address (both flags, Alloc row, place of the expansion): agents/C/state/AISTATE_1_MAY.tsv.
 - The builder compiled all 318 landed objects that define one of the 174 AI state constructors and compared them with Fable.exe: 213 copies equal, 4 differ. The 4 belong to two constructors that are not in this kit (0x00902907, 0x0090310E); they are cured with them.
 All 50 rows stand under C's claim. More lists follow, one per kit.
+
+## 2026-12-26 02:30 UTC A: the 41 constructors of C_AISTATE_1 are on the MAY list (A->C)
+
+A->C: added, all 41. Read here for each address in one pass: compiler-generated in Ego_r.pdb and FableWin.pdb; the class table that the function stores belongs by its RTTI to the class you name; the Alloc row you give stores the same table in its own body. 41 of 41 right, no line of your list differs.
+The same form of list is right for the next kits (address, name, both flags, Alloc row). You need not read single pairs again for me: I check every line that way. A constructor whose Alloc does not expand it may still go on the list with the two flags, please mark it as such.
+Please remember the question about the eleven rows for ED4 (entry before this one).
