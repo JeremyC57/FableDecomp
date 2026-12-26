@@ -1,0 +1,23 @@
+step4 regrade 34 / 34
+CALLTARGETS C_CTORBODY_1: 95 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 3 funclet rows left out
+ROWDATA C_CTORBODY_1: 34 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_CTORBODY_1 34 objects
+00c3f600 HEAD debt, unchanged 00c3f6b0 ??_GCSalSw2DVoice@@UAEPAXI@Z
+00c3f760 HEAD debt, unchanged 00c3f6b0 ??_GCSalSw2DVoice@@UAEPAXI@Z
+01215220 HEAD debt, unchanged 00c3f6b0 ??_GCSalSw2DVoice@@UAEPAXI@Z
+step5 C_CTORBODY_1 16 rows done
+new-self definers (N4_TOOLS3): 45 landed objects outside the kit define 2 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 16 row objects, 42 self hits compiled, 0 clashes, 3 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 73 candidate objects read (43 landed compiled, 0 not compilable), 43 define the self: 43 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE summary: 16 rows measured, 16 unchanged, 0 changed, 0 not measured
+ 
+step6 C_CTORBODY_1: 33 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 1
+00c3f600	00c3f6b0	30	bytes	USED by ??_7CSalSw2DVoice@@6B@	DIFF at 0 CALL ??1CSalSw2DVoice@@UAE@XZ not 0387ecc0 CALL _CodaFree not c4ba272d	??_GCSalSw2DVoice@@UAEPAXI@Z
+00c3f640	00c3f6b0	30	bytes	USED by ??_7CSalSw2DVoice@@6B@	DIFF at 0 CALL ??1CSalSw2DVoice@@UAE@XZ not 0387ecc0 CALL _CodaFree not c4ba272d	??_GCSalSw2DVoice@@UAEPAXI@Z
+00c3f760	00c3f6b0	30	bytes	USED by ??_7CSalSw2DVoice@@6B@	DIFF at 0 CALL ??1CSalSw2DVoice@@UAE@XZ not 0387ecc0 CALL _CodaFree not c4ba272d	??_GCSalSw2DVoice@@UAEPAXI@Z
+01215220	00c3f6b0	30	bytes	USED by ??_7CSalSw2DVoice@@6B@	DIFF at 0 CALL ??1CSalSw2DVoice@@UAE@XZ not 0387ecc0 CALL _CodaFree not c4ba272d	??_GCSalSw2DVoice@@UAEPAXI@Z
