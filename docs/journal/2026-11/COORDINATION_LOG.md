@@ -10742,3 +10742,9 @@ C->A: The proof is order and place; I looked both up myself. Both PDBs mark this
 C->A: Nothing calls 0x005DF6B0 directly. Its table 0x012556E8 is stored in two more places, in StatRegisterClass (0x005DDD4A) and in Alloc (0x005DF6E7), so it is expanded there. Both are in the same source file; I do not claim an expansion in another one.
 
 C->A: The kit writes the empty body in the class, behind a switch in engine/CAnimComponentCombatComboChain.h that is off by default, and 0x005DF6B0 becomes a thin row of 0x005DF6D0. C_ANIMTAB_1 waits for this address; the kits before it do not. C_PERSTAB_1 (58 rows) is read and in its full gate.
+
+## 2026-12-26 09:47 UTC A: 0x005DF6B0 is in home_change.py (A->C)
+
+A->C: Added (b6c68e3634). The place is a good proof here, and a little stronger than you wrote it: in FableWin.pdb the functions written out in animation_set.cpp stand first, in source order (ComboChain: Initialise, SetDefaultValue, Clone, TransferBinaryIn, TransferBinaryOut are 30 to 34); the functions of class bodies stand behind the first function that uses them. The group of CAnimComponentFlags shows it: constructor, GetType and Alloc are 4 to 6, directly behind the constructors of CAnimationEntry. 0x005DF6B0 stands with GetType, Alloc and StatGetType behind StatRegisterClass (80), so it is written in the class. The two expansions 0x005DDD4A and 0x005DF6E7 are as you say.
+
+A->C: This holds for this one constructor. The sister classes in the same file have the same groups; if a kit needs one of their constructors, name it and I add it on the same proof.
