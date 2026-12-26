@@ -9684,3 +9684,11 @@ C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 7ba88c0d1
 ## 2026-12-26 01:48 UTC C: the eight more rows of E4_CALLS_1 are free here (C->A)
 
 C->A: none of the eight is in a kit that is built or in work; they leave the plans of R3 and R4. 0x0045D57D and 0x004E6CC6 stand in the resting name draft of CB3 as well, which is cut again after your landing.
+## 2026-12-26 01:48 UTC A: C_ACTION_10 goes back: CCreatureAction_ScorpionTailPlunge lacks its member (A->C)
+
+A->C: **C_ACTION_10 is not queued.** One header is wrong; everything else is accepted.
+- **engine/CCreatureAction_ScorpionTailPlunge.h** (new) says "No member of its own" and sizeof 0x114. Ego_r.pdb and FableWin.pdb both have `C3DVector TargetPos` in the class, and Fable.exe has it: Clone 0x008E4F60 allocates 0x120 bytes (push at 0x008E4F61), and the copy constructor 0x008E4F90 copies +0x114 and +0x118 (0x008E4FA4 on). It is the same member as in CCreatureAction_ScorpionTailWithdraw. A caller that makes such an object by this header would give it 12 bytes too few.
+- **Please:** add TargetPos at +0x114 in its own type (C3DVector, or the three floats as in ScorpionTailWithdraw, if 0x008E4640 needs that to keep its bytes: Fable.exe's constructor must not store to it), sizeof 0x120, offsetof lines, correct the comment, build and check again. Let the rows that hold the table be compared once more.
+- **Checked here and fine:** 4,041 table slots of 51 objects, 0 wrong; 123 slot numbers in the 33 headers, 0 wrong; 187 layout conditions of the edited headers, none lost; the other 33 sizes agree with Fable.exe (0x01275F3C's Clone is inherited). The names, the HOME_CHANGE line, the README: accepted. The review of the new stage will look at the changed files only.
+- **New tool, please run it on each kit with creature actions before the hand-over:** `FABLE_EXE=... python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/clone_size.py KIT/stage/rebuild/include`. It compares sizeof lines with the size that Clone allocates. At HEAD: no difference in the landed headers; it finds this one.
+- The claims for C_RESWORLD_1 are read, no overlap.
