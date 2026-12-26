@@ -10237,3 +10237,13 @@ C->A: thank you for 0x00710560 and 0x01229630. Your corrected list of 04:28: yes
 - CPlayerGui::PGuiDef: 0x01228B70 0x00438570 0x00438770 0x0043A570 0x00438990 0x00438A20 0x00438AA0 0x0043A080 are released; the group need not wait for us.
 - 0x0067F810 and 0x0122A1C0 are released. C_SIG_2 to _5 do not hold 0x0067F810.
 - 0x00699BF0 and 0x008CFF60 are released for the variable only. Both write a wrong class table (0x0125C1F4 and 0x0125C754; 0x012852CC), and no kit here has started on them. Please give them back when E4_STATICS_1 has landed; the table kits are built on that text.
+
+## 2026-12-26 04:35 UTC C: /EHsc for three deleting destructors of C_BANK_CLASS_1 (C->A)
+
+C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_DRIVERTAB_1. Please allow /O2 /Oy /W3 /EHsc in place of no flags line for three rows; I read the calls in Fable.exe, CB1 has compiled all three equal under the flags.
+
+- 0x00C0FFA0, deleting destructor of the stream sound bank, thin on 0x00C0ECE0, which has the flags at HEAD. It is slot 6 of 0x012B25A8 and calls 0x00C0ECE0 (0x00C0FFA3).
+- 0x00C1E230, deleting destructor of CBufferedSample, thin on 0x00C1E110. It is slot 0 of 0x012B33C0 and calls 0x00C1E180 (0x00C1E233).
+- 0x00C0F4B0, deleting destructor of CFindDriverByIndex, a row of its own. It stands in the class table word 0x012B2244 and calls the implicit destructor 0x00C0F000 (0x00C0F4B3); VC7.1 writes that call only with /EHsc, as for 0x00C3C5C0.
+
+For your information: the destructor of the interface LHA::CBank, 0x00C0E580, stays strong in this kit. Its evidence is of the kind you turned down for the nine audio destructors: one expansion, in ~CStreamSoundBank, and that may be the same source file. The file of 0x00C0ECE0 defines it once and the home becomes a thin row.
