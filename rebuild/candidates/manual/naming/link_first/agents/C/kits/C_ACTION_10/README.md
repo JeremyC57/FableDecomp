@@ -155,8 +155,10 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 **New headers** (one class each, used by more than one row):
 
 - engine/CCreatureAction_PutDownJug.h
-- engine/CCreatureAction_ScorpionTailPlunge.h
+- engine/CCreatureAction_ScorpionTailPlunge.h: 0x120 bytes with the member `TargetPos` at +0x114 (both PDBs). Fable.exe: Clone 0x008E4F60 allocates 0x120 bytes, and the copy constructor 0x008E4F90 copies +0x114 to +0x11C. The constructor 0x008E4640 does not set the member.
 - engine/CCreatureAction_WaspQueenDie.h
+
+**Sizes of the creature actions.** clone_size.py compares the `sizeof` lines of the kit's headers with the bytes that the class's own Clone allocates in Fable.exe: 29 compared, 0 different, 1 without a `sizeof` line (engine/CCreatureAction_DragonRoar.h, landed without one; Fable.exe allocates 0x114). The own members of all classes in the kit's headers were compared with the class records of Ego_r.pdb and FableWin.pdb: none is missing.
 
 **Edited headers and new switches** (off by default, no change for a row that does not set them):
 
@@ -242,7 +244,7 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 - Access letters against the PDBs (`access.py`): 596 names, 0 wrong.
 - Pre-check with all steps (1 to 4, 3d, 5, 4c, 4d, 6b, 6, 7b): passed on this build (`logs/precheck.log`, last line).
 - **Selection change (step 7d).** 2 homes, 0x00968070, 0x0096C010, go from strong to pick-any: 1 deleting destructor, 1 with the reason in HOME_CHANGE.tsv (0x0096C010).
-- Full gate, all steps, on this stage: GATES_PASS on 5b4469c875 (`logs/land_check.log`).
+- Full gate, all steps, on this stage: GATES_PASS on 20a275dd12 (`logs/land_check.log`).
 
 ## Landing
 
