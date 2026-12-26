@@ -66,6 +66,4 @@
 0090035d	??0CAIStateGroup_TrollBase@@QAE@XZ
 00900720	??0CAIStateGroup_MazeBase@@QAE@XZ
 00900008	??0CAIStateGroup_LightHomeCandle@@QAE@XZ
-009002a5	??0CAIStateGroup_SellToBuyer@@QAE@XZ
-009025b1	?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ
 0090251c	?Alloc@CAIStateGroup_LightHomeCandle@@SIPAVCAIStateGroupBase@@XZ

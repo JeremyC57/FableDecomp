@@ -1,6 +1,7 @@
 #!/bin/bash
 # comp.sh ADDR...: compile ds/src with kt head as base
 source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; D=$L/v12/ob1; H=$(ls -d $L/v12/kt/head_*); cd $H
+python3 $L/t/inclcheck.py ob1 >&2 || exit 1
 for a in "$@"; do fl=$(python3 - $a <<'P'
 import re,sys
 t=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read().replace('\r',''); i=t.find("Address = '%s'"%sys.argv[1]); b=t[i:t.index('\n    }',i)]; m=re.search(r"CompilerFlags = '([^']*)'",b); print(' '.join(x for x in (m[1] if m else '').split() if x not in('/O2','/Oy','/W3')))

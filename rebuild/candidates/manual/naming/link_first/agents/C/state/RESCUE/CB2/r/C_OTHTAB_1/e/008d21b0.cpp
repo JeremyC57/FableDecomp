@@ -53,8 +53,9 @@ CScriptThing CGameScriptThing::MsgWhoKnockedMeOut() const
         CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
         long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
         long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
-        const CTCEntityEvents* events;
-        if (PThing->PeekTC(&events)) {
+        const CThing* thing = PThing.operator->();
+        if (thing->HasTC(TCI_ENTITY_EVENTS)) {
+            const CTCEntityEvents* events = GFDebugPDynamicCast(&thing->GetTC(TCI_ENTITY_EVENTS), (const CTCEntityEvents*)0);
             for (std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_iterator it = events->GetEvents().begin();
                  it != events->GetEvents().end(); ++it) {
                 NEntityEvents::CEventBase* event = (*it).Get();

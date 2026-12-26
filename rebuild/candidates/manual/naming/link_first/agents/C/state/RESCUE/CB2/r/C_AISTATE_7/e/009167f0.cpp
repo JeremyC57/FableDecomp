@@ -67,9 +67,9 @@ FABLE_FORCEINLINE bool IsNearSchool(const CThing& school, const CThing& kid)   /
 bool CAIStateGroup_StayNearSchool::IsRunnable()
 {
     CThingBuilding* school = GetCreature().GetWorkBuilding();
-    if (school && GetCreature().HasTC(TCI_VILLAGE_MEMBER)) {
-        CTCVillageMember& member = static_cast<CTCVillageMember&>(GetCreature().GetTC(TCI_VILLAGE_MEMBER));
-        if (member.GetPVillage() && IsInSchoolHours()) {
+    const CTCVillageMember* member;
+    if (school && GetCreature().PeekTC(TCI_VILLAGE_MEMBER, &member)) {
+        if (member->GetPVillage() && IsInSchoolHours()) {
             CDefPointer<const CSimBuildingDef> def = school->PeekPSimDefinition();
             if (def.Get()) {
                 if (def->Property & 4) {

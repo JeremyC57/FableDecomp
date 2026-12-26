@@ -8,6 +8,7 @@
 // timeslice (a float) with an integer move.
 // TimeProcessSliceStarted (+0x08) is left uninitialised.
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_IMPLICIT_DTOR
 #include "engine/CASuspendableProcess.h"
 
 CASuspendableProcess::CASuspendableProcess(bool terminate_using_exceptions, long, float timeslice_length)

@@ -16,6 +16,7 @@ if [ "$3" = build ]; then
   bash $L/r/acc.sh $K > $R/access.txt 2>&1; grep -q 'wrong 0$' $R/access.txt || [ -f $R/access.ok ] || { echo "GO STOP access"; tail -5 $R/access.txt | cut -c1-250; exit 1; }   # main, 2026-12-25
   bash $L/r/sd7.sh $K > $R/sd7.out 2>&1; tail -1 $R/sd7.out; grep -q "^SD7 $K clashes 0 1$" $R/sd7.out || { echo "GO STOP sd7: a pick-any copy of a strong home (step 6b)"; grep ^CLASH $R/sd7.out; exit 1; }   # C_IPTR_1, 2026-12-25 20:07
   python3 $T/alignchk.py $K > $R/alignchk.txt 2>&1; grep -v "^NOT READ" $R/alignchk.txt; grep -q "to look at 0$" $R/alignchk.txt || [ -f $R/align.ok ] || { echo "GO STOP alignchk: the alignment of an own function changes without need"; exit 1; }   # C_ACTION_11 0x008CF8F0, 2026-12-25 21:02
+  python3 $T/joins.py $K > $R/joins.txt 2>&1; cut -c1-400 $R/joins.txt; grep -q "joining from outside 0 " $R/joins.txt || { echo "GO STOP joins: rows outside the list that include a changed file of the kit; they need a claim"; exit 1; }   # C_STREAMTAB_1, 2026-12-26
   python3 $T/pairhome.py $K > $R/pairhome.txt 2>&1; tail -1 $R/pairhome.txt; grep -q "right name: 0$" $R/pairhome.txt || { echo "GO STOP pairhome: a call loses the right name of its target"; exit 1; }   # C_IPTR_1, 2026-12-25 19:30
   [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
   ! grep -h REVIEW $R/lmod.txt || [ -f $R/review.ok ] || { echo "GO STOP local models REVIEW: a question to answer before the sha"; exit 1; }   # main, 2026-12-26 08:36

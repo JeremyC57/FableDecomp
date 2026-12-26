@@ -10,6 +10,16 @@ ITEMS=['**Fifteen rows change from local classes to the shared headers (not a pl
 '**0x00830360** writes the table of `CIntelligentPointer<CThingBuilding>` (0x01244344), which has one slot. The local pointer class had two.',
 '**Shared headers.** engine/CThingCreatureBase.h is also changed by C_AISTATE_6 and C_ACTION_12; this kit is built on their texts.']
 OPEN='0x0094D020 `CAIStateGroup_GameMaster::Update` still holds the table 0x01244344 with two slots, as at HEAD. It needs the headers of the AI state groups.'
-WHAT={}
-TESTS='TODO'
+WHAT={'FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERDESTROYEDCOMBATANT':'the declaration of `DeregisterDestroyedCombatant` 0x006ED9E0',
+'FABLE_RETAIL_CTHINGAICREATURE_CONSTRUCT':'the declaration of `ConstructFromParams` 0x00830360',
+'FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES':'the virtual functions of `CThingAICreature` with their slots, the destructor among them',
+'FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS':'the members at +0x160 to +0x1C7 with the types of the PDBs, same offsets and size',
+'FABLE_RETAIL_CTHINGCREATUREBASE_CTOR':'the declaration of the constructor 0x00666090',
+'FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES':'the virtual functions of `CThingCreatureBase` with their slots, the destructor among them',
+'FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS':'the two lists of debug graphics and `BodyReorienter` with the types of the PDBs, same offsets and size',
+'FABLE_RETAIL_CTHINGDEADCREATURE_BODYREORIENTER':'`BodyReorienter` with the type of the PDBs, same offset and size',
+'FABLE_RETAIL_CTHINGDEADCREATURE_CTOR_DECL':'the declaration of the constructor 0x00835C20',
+'FABLE_RETAIL_CTHINGDEADCREATURE_OVERRIDES':'the virtual functions of `CThingDeadCreature` with their slots, the destructor among them',
+'FABLE_RETAIL_CTHINGPLAYERCREATURE_OVERRIDES':'the virtual functions of `CThingPlayerCreature` with their slots, the destructor among them'}
+TESTS='No test changes. The test of every row was run with the new text and passes.'
 COMMENTS='The rows that change have new head comments; notes on the local class copies are gone.'

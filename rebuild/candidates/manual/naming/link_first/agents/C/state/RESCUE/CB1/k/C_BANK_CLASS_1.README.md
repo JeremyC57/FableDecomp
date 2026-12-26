@@ -376,7 +376,7 @@ libpk/CStreamSoundBank.h has the class now (`FABLE_RETAIL_BANK_CLASS`; `FABLE_RE
 
 **The old name in the headers.** libpk/CCustomDriver.h, CDriverGroup.h, CSoundSystemVisitors.h, PKCCustomDrivers.h and CBankProcessor.h still say `CScriptHost`. With FABLE_RETAIL_BANK_CLASS, off by default, the word is a typedef of `CStreamSoundBank` in the first four, and libpk/CBankProcessor.h includes libpk/CStreamSoundBank.h with the same typedef in place of libpk/CScriptHost.h. So the compiled names have one class, and no row outside the kit reads another text. libpk/CScriptHost.h, the sixth header, holds the class with the old name, and libpk/CLoadLog.h names it in a comment. C_BANK_CLASS_2 lands directly after this kit. It writes the one name into the headers, takes the typedef out and removes libpk/CScriptHost.h; it changes no name and no byte. FABLE_RETAIL_BANK_CLASS stays in libpk/CStreamSoundBank.h as an ordinary opt-in for the class. Account A agreed to this (log, 2026-12-26 14:15 and 16:29 UTC).
 
-A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of the old class after the typedef stops VC7.1 with an internal error. I followed the includes of all changed sources and tests with their switches: none that sets it reaches the header. Four that do not set it still do, through libpk/CBankProcessor.h, as at HEAD: 0x00C17260, 0x00C17820 with its test, and 0x00C196A0. No symbol of their objects has the old name.
+A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of the old class after the typedef stops VC7.1 with an internal error. I followed the includes of all changed sources and tests with their switches: none that sets it reaches the header. Three files that do not set it still do, through libpk/CBankProcessor.h, as at HEAD: 0x00C17820 with its test, and 0x00C196A0. No symbol of their objects has the old name.
 
 **No symbol has the old name after the kit.** 1,003 landed rows outside the kit read the word in their source or in a header. All were compiled with their flags, and every symbol of each object was searched. Two referred to it, 0x00C09B10 and 0x00C09B20, through slot 0 of the class table of `CPurgeOwnersVisitor`; both are rows of the kit now. The lines of self_symbols.tsv, reloc_bindings.tsv, descriptive_names.tsv and data_vas.tsv with the old name all belong to rows of the kit, but for one: the descriptive line of 0x00C308A0 names the file libpk/CScriptHost.h, not a symbol, and changes with C_BANK_CLASS_2.
 
@@ -419,7 +419,14 @@ The own function of each of these rows is byte-equal to Fable.exe with the flags
 
 ## Callers
 
-@@OPENC@@
+One landed row outside the kit calls a function of the kit by another name than its new one: 0x00C267E0 (OPEN_CALLERS.tsv). The class in its calls is right already; the types of the arguments and results differ.
+
+| Function | Its name in the calls of 0x00C267E0 | Its name after the kit |
+|---|---|---|
+| 0x00C0E7E0 | `?CreateSample@CStreamSoundBank@@QAEPAVCSoundSample@@PAUSSampleFormat@@JJJ@Z` | `?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z` |
+| 0x00C0E870 | `?CreateDriver@CStreamSoundBank@@QAEPAVCSoundDriver@@PAVCSoundSample@@PBVCSoundPlayParameters@@@Z` | `?CreateDriver@CStreamSoundBank@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z` |
+
+It is so at HEAD too. The row holds no class table of the kit, so it waits for a kit of names after the table kits.
 
 ## Thin rows
 

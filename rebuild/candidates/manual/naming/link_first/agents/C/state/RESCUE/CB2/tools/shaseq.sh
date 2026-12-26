@@ -9,4 +9,6 @@ for t in slotself unwind selchange twoname ucline; do echo "== $t" >> $O; python
 bash $L/tools/xrcopies.sh $K 2>&1 | tail -3 | cut -c1-300 >> $O
 grep -v "^NOREC" $R/post.out | cut -c1-200 >> $O
 grep "^RAW\|^callkit\|^sigchk\|^MISSING\|open marks\|NOT OK" $R/fin.out | cut -c1-230 >> $O
+python3 $L/tools/rowschk.py $K | cut -c1-600 >> $O   # main, 2026-12-26: rows.txt equals the claimed list
+python3 $L/tools/leafkeep.py $K >> $O   # main, 2026-12-26
 echo SHASEQ_DONE >> $O

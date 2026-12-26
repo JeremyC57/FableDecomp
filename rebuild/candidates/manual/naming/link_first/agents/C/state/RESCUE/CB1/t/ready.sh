@@ -8,6 +8,7 @@ c "strongdef exit code" "$(grep -o '^strongdef exit [0-9]*' $L/$N.step56.log)" "
 c "step56 ran 6b, 6, used" "$(grep -c '^strong-definition pre-check\|^new-self check\|^step6 .*exit 0\|^usedcopies exit [01]$' $L/$N.step56.log)" 4
 c "step 6: rows stopped" "$(grep -c '^STOP6' $L/$N.step56.log)" 0
 c "tables without VT_GONE line" "$(python3 $L/t/vtleft.py $K/VT_GONE.tsv $K/rows.txt "$X/own_head/{a}.obj" "$X/lv/{b}/{c}/{a}/{a}.obj" | tee $X/VTLEFT.txt | tail -n1)" "vtleft 0"   # BUILDER_BRIEF_2 point 12
+grep 'agreed:' $X/VTLEFT.txt | sed 's/^/   AGREED CASE: /'
 c "CLASH in STRONGDEF" "$(grep -c '^CLASH' $X/STRONGDEF.txt)" 0
 c "OUTSIDE copies listed" "$(grep -c . $X/OUTSIDE_COPIES.txt)" 0
 c "BAD call targets" "$(sed -n 's/^CALLTARGETS.*references, \([0-9]*\) BAD, \([0-9]*\) BAD VALUE.*names without.*/\1+\2/p' $X/CALLTARGETS.txt)" 0+0

@@ -1,0 +1,2 @@
+00c091a0	only caller is CSoundSystem::Update 0x00C091F0 on its own object; sends the visitor 0x012B1B70, whose slot 0 calls CStreamSoundBank::PurgeUnreferencedOwners, over the banks at +4; libpk, no PDB name set, RTTI or string lists it
+00c308a0	both callers, 0x00C172F0 and 0x00C17640, bind this name with the bank file name; libpk/CLoadLog.h declares it; libpk, no PDB name set, RTTI or string lists it

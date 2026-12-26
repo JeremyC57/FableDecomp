@@ -292,3 +292,40 @@ RESUMED 10:31: job C_R3PLAIN_1, _3, then R4_NAMES_01 03 07 08 02 (BUILDER_BRIEF_
 19:55 24.12: C_CALLERNAMES_5 (82 rows, B's hand-over) GIVEN AWAY to CB4 by main's order; not ours any more.
 - 2026-12-25 19:12 C_SHAPES_1: old kit folder (24 Dec) moved from codex_review/kits to /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/kits_out/C_SHAPES_1 on main's order (C_LISTBASE_1 of CB1 edits 0x00756D00, 0x007560C0, 0x007563E0). To cut again after the table kits: without these three rows and on the landed engine/CTCShapeManager.h.
 2026-12-26 19:50 successor of CB2: handover read, four kits compared with 3d7912e755 (headcmp clean); next shaseq of C_MAPTAB_1 and C_WORLDTAB_1
+19:55 HITPRIM 0067f9b0 cured (3 switches), ANIMTAB 0041e6d3 cured; ANIMTAB waits for main: NOHOME_BOOK line for ~vector<pair<EAnimComponent..>> addr:005e3040; MAPTAB rebuilt (CIDrawMap.h asserts pinned), HITPRIM queued behind; WORLDTAB pre6 on fa74980ed6 runs, then README hand edits (scoped_ptr switch row) + sha
+20:05 WORLDTAB sha 0d7d835d7c sent, waits for yes; MAPTAB build running, HITPRIM queued; ANIMTAB: NOHOME_BOOK written (main agreed), rd.py text + GO next
+19:55 WORLDTAB gate started after main's yes (Leaf lines were in the stage already, sha unchanged)
+19:58 STREAMTAB: claim list + DIFFCOPY question (??_GCMemoryDataInputStream 36 vs 30) sent to main; waits. gen_split.py = tried split
+20:05 WORLDTAB handed to A, folders deleted; MAPTAB rebuilt clean 13 rows PRE6 OK, shaseq runs; STREAMTAB proof in r/C_STREAMTAB_1/control + diffcopy_draft.txt, waits for A
+20:15 STREAMTAB draft complete (in.txt 22, HAND0, rd.py, proof); only build waits for A. MAPTAB sha 69f1fe93c8, shaseq running; HITPRIM building
+20:25 MAPTAB sha 69f1fe93c8 sent, waits for yes; HITPRIM pre6 runs; ANIMTAB queued
+20:32 MAPTAB accepted, gate started
+20:45 queue: ANIMTAB PRIMTAB_4 ACTION_12 VTASKTAB_1 AISTATE_6 AISTATE_7 (drafts fit head, claims ok); AISTATE_1/_2/_5: redo more.patch (SpeedDeletingDtor.h landed)
+20:55 MAPTAB passed, handed over; queue ANIMTAB STREAMTAB PRIMTAB_4 AISTATE_6 AISTATE_7; ACTION_12 and VTASKTAB_1 wait for A (place-alone lines)
+21:10 ACTION_12/VTASKTAB_1 back in queue (A: object-file argument holds); HITPRIM PRE6 OK, shaseq waits for G.lock; ANIMTAB building
+21:20 THINGTAB_2 rd/DESCRIPTIVE done; before its GO: hdr.py, hdr2.py on head after ACTION_12 + AISTATE_6
+21:35 HITPRIM sha 8f5d06b86b sent, waits for yes
+21:40 HITPRIM accepted, gate started
+21:55 HITPRIM handed to A, folders deleted; ANIMTAB pre6 runs
+22:10 ANIMTAB sha 86f25056d2 sent; STREAMTAB: asked claim 00993eb0 (thin row of 009967e0)
+22:35 ANIMTAB accepted, gate runs. 00993eb0 claimed; CTCDExplosion.h ok; ACTION_12 cured (CTCDExplosion switch); VTASKTAB: speed-dtor device in 0065be6c
+23:05 ANIMTAB gate PASSED f4901724dc; STREAMTAB build next
+23:25 VTASKTAB copies cured (needs claim CIsHornTaskWithThisHorn.h); AISTATE_7 009167f0 PeekTC; AISTATE_6 waits size_stretch 008ff7e0 (asked A)
+23:50 ANIMTAB handed over, folders deleted; CIsHornTask header claimed; PRIMTAB_4: 3 ctors clash (00b7a880 00b7add0 00b29720) -> try thin on users, ask A
+00:15 PRIMTAB_4 waits for A (MAY: 00b7a880 00b7add0 00b29720; drafts done); queue STREAMTAB(running) ACTION_12 VTASKTAB_1 AISTATE_7
+00:50 STREAMTAB builds (0052ae40 joins, claim asked); THINGTAB_2 copies cured (NEW 0); OTHTAB_1 has 34 NEWDIFF to cure
+01:05 0052ae40 claimed for C: STREAMTAB has 24 rows; README row table must say it joins only through the text of 0052ada0
+01:35 008ff7e0 line at HEAD (c4a23da597): AISTATE_6 queued before _7. OTHTAB_1 copies being cured (tmp/oth = old texts)
+02:05 STREAMTAB build stopped: open copy in 4 landed thin rows outside + mktab passed no --harmless; fixed (diffcopy.py 34 lines, extra README.md, mktab), requeued first after ACTION_12
+02:40 PRIMTAB_4: A yes to three HOME_CHANGE; texts done, t_all running; queue STREAMTAB PRIMTAB_4 VTASKTAB_1 AISTATE_6 _7
+03:05 OTHTAB_1: copies cured but 0069e790 (2 unused, as at HEAD in parent 00699bf0; try thin on ctor 0069ae80 or own form); ACTION_12 built, pre6 running; realdiff.py/trialall.sh/cchead.py new tools
+03:30 OTHTAB_1 copies clean (NEW 0), needs prekit/ktest rerun before GO; ACTION_12 PRE6 OK, shaseq running; STREAMTAB GO running
+03:55 ANIMTAB_1 landed (head afebedfdb0): headcmp STREAMTAB before its sha. ACTION_12 sha 1312c255a2 sent, waits for yes. PRIMTAB_4 outclash false alarm fixed in outclash.py -> requeue
+04:20 gate C_ACTION_12 (1312c255a2) started on afebedfdb0; STREAMTAB: no gate before A's answer on 19 rows; PRIMTAB_4 may build
+04:50 PRIMTAB_4 25 rows claimed (00b7a8b0/00b7ae00 are thin of thin: look at both objects); STREAMTAB 43 rows, no gate before A; AISTATE_7 needs 009002a5 cured (outside unused copy)
+05:05 STREAMTAB: A yes (34 lines, 43 rows); README: 34 lines = one copy in one source file; read the 19 objects; catalog flags of the 19 vs 00993b50. AISTATE_7: 009002a5 in trial (t_20)
+05:35 ACTION_12 gate PASSED at 8d662aed51, reported
+05:50 009002a5: moved from _1 to _7 (main). _1: draft kept in tmp/ais1_009002a5.cpp; its 009025b1 must then keep the constructor declared (switch ALLOC_DECLS, no IMPLICIT_CTOR) or ask main for the row again after _7 landed. ACTION_12: delete w_/run_ when stored at HEAD with all files
+06:15 009002a5 cure works (28 EQ), in _7 (74 rows, queued); _1 now 80 rows (009025b1 + SellToBuyer.h dropped too); _1's rd.py lines 16-17 still name 009002A5: fix when due
+06:50 PRIMTAB_4 built+clean but comment of 00b29720 said one PDB (it is two) -> rebuild queued; after shaseq run r/C_PRIMTAB_4/final.py
+07:10 STREAMTAB_1 stop = 4 outside calls of the mesh savers (names of homes unchanged): prekit.ok 4 + OPEN line; queue PRIMTAB_4, STREAMTAB_1, AISTATE_6, AISTATE_7; VTASKTAB_1 building

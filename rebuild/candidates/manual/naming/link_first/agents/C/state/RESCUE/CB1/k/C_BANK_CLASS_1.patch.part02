@@ -1,3 +1,51 @@
+-//   (a nested block for the string, the CDebugBreak temporary after it), then `T* p = m_pObject; m_pObject = 0; return p;`.
+-extern char* _afxPchNil;                                   // 0x0139C900
+-typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+-extern PFNASSERTHOOK g_pfnAssertHook;                    // 0x0143BB2C
+-class CString {                                          // libpk's MFC-style string (one word)
+-public:
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                                          // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);    // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);          // 0x00C0DF00
+-    char* m_pchData;
+-};
+-struct CDebugBreak {
+-    CDebugBreak();                                       // 0x00C16750
+-};
+-template <class T> class PKCAutoDelete {
+-public:
+-    T* Release()
+-    {
+-        if (m_pObject == 0) {
+-            {
+-                CString line;
+-                line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42L << ") : " << "Shouls have checked first..." << "\n";
+-                if (g_pfnAssertHook)
+-                    g_pfnAssertHook(line.m_pchData);
+-            }
+-            CDebugBreak();
+-        }
+-        T* object = m_pObject;
+-        m_pObject = 0;
+-        return object;
+-    }
+-    T* m_pObject;                                        // +0x00
+-};
+-class CUnprovenPKObject_00c099f0;
+-template class PKCAutoDelete<CUnprovenPKObject_00c099f0>;
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C099F0, 192 bytes.
++// Identity: the assertion's text names libpk's PKCAutoDelete.h, line 42; the only caller is CSoundSystem::LoadBank 0x00C08D40. Descriptive.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ.
++#define FABLE_RETAIL_BANK_CLASS
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#include "libpk/CStreamSoundBank.h"
++#include "libpk/PKCAutoDelete.h"
++
++template CStreamSoundBank* PKCAutoDelete<CStreamSoundBank>::Release();
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b1c00_GetCount_00c09f00.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b1c00_GetCount_00c09f00.cpp
 index f1f5a042d8..973a0a706c 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b1c00_GetCount_00c09f00.cpp
@@ -648,6 +696,7 @@ index 6861d3e661..57868f9d5e 100644
 +    m_banks.ForEach(&visitor);
  }
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp b/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp
+index bcaaad9e95..89db24346e 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp
 @@ -1,51 +1,30 @@
@@ -725,6 +774,7 @@ diff --git a/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cp
 +    delete bank;
  }
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Process00c09110_00c09110.cpp b/rebuild/src/compiled/00/c0/unattributed_Process00c09110_00c09110.cpp
+index c9beea987e..c3a0c27ebc 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Process00c09110_00c09110.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Process00c09110_00c09110.cpp
 @@ -6,12 +6,12 @@
@@ -2440,7 +2490,7 @@ index 3f4b987b71..ce6e7323c8 100644
  {
      CBankData data;
      ReadBankData(file, &data, 0x2000, log);
-@@ -36,7 +37,7 @@
+@@ -36,7 +37,7 @@ static __declspec(noinline) void __stdcall LoadBank(CLoadLog* log, void* file, C
      }
  }
  // Same-TU caller (0x00C172F0 passes its stack CLoadLog in esi), present so the static gets the private convention. Not graded.
@@ -3052,55 +3102,3 @@ index 22b4da1080..63ac573c24 100644
 -    }
 -    fable_u32 compData = reader.GetPosition();
 -    if (reader.OpenSegment(CString("LHAudioBankLookupTable")) < 0) {
--        log->AddError() << "Could not open the lookup table";
--        return;
--    }
--    fable_i32 highestPriority;
--    if (reader.Read(&highestPriority, 4) < 4) {
--        log->AddError() << "Could not read the highest priority";
--        return;
--    }
--    fable_u32 count;
--    if (reader.Read(&count, 4) < 4) {
--        log->AddError() << "Could not read the number of samples";
--        return;
--    }
--    if (count == 0)
--        return;
--    SLookupEntry* table = new SLookupEntry[count];
--    if (reader.Read(table, count * sizeof(SLookupEntry)) < (int)(count * sizeof(SLookupEntry))) {
--        delete[] table;
--        log->AddError() << "Could not read in the lookup table";
--        return;
--    }
--    for (unsigned long i = 0; i < count; ++i)
--        host->QueueEvent(table[i].Key, table[i].Offset + compData, table[i].Length);
--    host->HighestPriority = highestPriority;
--    host->Deferred = 1;
--    delete[] table;
--}
--
--// Genuine complete file-local helper body recovered from both native203B and
--// historicalhand433/766. Ordinary static visibility is tried before any policy.
--// Native private convention consumesESI; audit must verify actual emitted ABI.
--static long HasBankSegments(CSegmentFile* file)
--{
--    bool missing = file->OpenSegment(CString("LHAudioBankLookupTable")) < 0
--                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
--    return !missing;
--}
--
--void __fastcall WideToMultiByte(const unsigned short*,char*,int);
--void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
--// 0x00C17940: the retail trace string "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKSerialiseLoad.h" (0x012B2D0C) names the header template;
--// the landed self row binds ??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z (IRemoteSource has no shared header).
--struct IRemoteSource;
--template <class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source);   // 0x00C17940 (T = CBankData)
--static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
--{
-- CBankProcessor processor(data,bank,log);
-- processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
-- processor.m_pNumberTriggers=settings->NumberTriggers;
-- processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
-- processor.m_bNamedTriggers=settings->NamedTriggers;
-- processor.m_option76=settings->Option76;

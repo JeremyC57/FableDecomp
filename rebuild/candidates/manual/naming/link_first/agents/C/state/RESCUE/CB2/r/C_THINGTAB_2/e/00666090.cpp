@@ -58,6 +58,9 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
 #include "fable_string.h"
 #include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingCreatureBase   // its deleting destructor 0x004D6915 is size code
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
 #include "engine/CThingCreatureBase.h"
 
 CThingCreatureBase::CThingCreatureBase(unsigned long type)

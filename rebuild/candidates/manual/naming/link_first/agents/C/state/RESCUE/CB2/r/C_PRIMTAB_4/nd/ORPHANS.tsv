@@ -1,5 +1,4 @@
 symbol	row	use	verdict
-??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z	00b26360	defines	ORPHAN
 ??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00b33ae0	references	ORPHAN
 ??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00b33b50	references	ORPHAN
 ??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00b38870	references	ORPHAN
@@ -11,3 +10,5 @@ symbol	row	use	verdict
 ??0CEngineVSConstantLayoutRepeatedMesh@@QAE@XZ	00b3cb30	references	ORPHAN
 ??1CEngineScreenEffectColourFilter@@UAE@XZ	00b5a0d0	defines	ORPHAN
 ??1CEngineScreenEffectColourFilter@@UAE@XZ	00b5a1d0	references	ORPHAN
+?BuildConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6edf0	defines	ORPHAN
+?BuildConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b73760	references	ORPHAN

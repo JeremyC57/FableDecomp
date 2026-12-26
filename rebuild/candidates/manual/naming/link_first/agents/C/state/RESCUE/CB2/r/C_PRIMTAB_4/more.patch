@@ -1,27 +1,3 @@
-diff --git a/rebuild/include/engine/CEngineLayerRenderer.h b/rebuild/include/engine/CEngineLayerRenderer.h
-index a82ab8b..abb90d2 100644
---- a/rebuild/include/engine/CEngineLayerRenderer.h
-+++ b/rebuild/include/engine/CEngineLayerRenderer.h
-@@ -18,8 +18,12 @@ class CEngineComponent;
- class CEngineComponentParams;
- class CEngineLayerRenderer : public CBaseClassNonCopyable {
- public:
-+#ifdef FABLE_RETAIL_CENGINELAYERRENDERER_CTOR_DECL   // opt-in: the row 0x00B29720 defines the constructor
-+    CEngineLayerRenderer(EEngineRenderLayer layer, ERenderRenderLayerFlags flags, unsigned long scene_filter_flags);
-+#else
-     CEngineLayerRenderer(EEngineRenderLayer layer, ERenderRenderLayerFlags flags, unsigned long scene_filter_flags)
-         : Layer(layer), Flags(flags), SceneFilterFlags(scene_filter_flags) { }
-+#endif
-     virtual ~CEngineLayerRenderer();                                     // ??1CEngineLayerRenderer@@UAE@XZ
-     virtual void Render(const CEngineComponentParams& params);           // ?Render@CEngineLayerRenderer@@UAEXABVCEngineComponentParams@@@Z
-     void AddComponent(CEngineComponent* component);                      // 0x00B2AC80 ?AddComponent@CEngineLayerRenderer@@QAEXPAVCEngineComponent@@@Z
-@@ -30,5 +34,5 @@ private:
-     unsigned long            SceneFilterFlags;                           // +0x0c
-     CArray<CEngineComponent*> Components;                                // +0x10
- };
--FABLE_STATIC_ASSERT(sizeof(CEngineLayerRenderer) == 0x1c);
-+FABLE_STATIC_ASSERT_AT(33, sizeof(CEngineLayerRenderer) == 0x1c);
- #endif // FABLE_ENGINE_CENGINELAYERRENDERER_H
 diff --git a/rebuild/include/engine/CEngineLocalDetailGenerator.h b/rebuild/include/engine/CEngineLocalDetailGenerator.h
 index e5b5e3f..c01bda1 100644
 --- a/rebuild/include/engine/CEngineLocalDetailGenerator.h
@@ -308,27 +284,6 @@ index 754e53f..73dbc27 100644
 -FABLE_STATIC_ASSERT(sizeof(CShaderConstantRange) == 0xc);
 +FABLE_STATIC_ASSERT_AT(26, sizeof(CShaderConstantRange) == 0xc);
  #endif // FABLE_ENGINE_CSHADERCONSTANTRANGE_H
-diff --git a/rebuild/include/engine/CTriangleStripifier2.h b/rebuild/include/engine/CTriangleStripifier2.h
-index 0aec8ee..26ff343 100644
---- a/rebuild/include/engine/CTriangleStripifier2.h
-+++ b/rebuild/include/engine/CTriangleStripifier2.h
-@@ -13,10 +13,16 @@ class C3DTriangle2;
- #include "engine/CBaseClassNonCopyable.h"
- class CTriangleStripifierBase : public CBaseClassNonCopyable {
- public:
-+#ifdef FABLE_RETAIL_CTRIANGLESTRIPIFIERBASE_CTOR_DECL
-+ CTriangleStripifierBase();                                               // 0x00B7A880, defined by its row
-+#endif
-  virtual void GenerateTriangleListAndStrip(const CArray<C3DTriangle2>&,CArray<C3DTriangle2>&,CArray<unsigned short>&)=0;
- };
- class CTriangleStripifier2 : public CTriangleStripifierBase {
- public:
-+#ifdef FABLE_RETAIL_CTRIANGLESTRIPIFIER2_CTOR_DECL
-+ CTriangleStripifier2();                                                  // 0x00B7ADD0, defined by its row
-+#endif
-  virtual void GenerateTriangleListAndStrip(const CArray<C3DTriangle2>&,CArray<C3DTriangle2>&,CArray<unsigned short>&);
-  void GenerateTriangleListAndStrip(CArray<unsigned short>&,CArray<unsigned short>&,CArray<unsigned short>&);
-  void ReorderTriangleListInPlace(unsigned short *,long);
 diff --git a/rebuild/include/engine/CVertexShaderConstantLayout.h b/rebuild/include/engine/CVertexShaderConstantLayout.h
 index dc4c824..dcea409 100644
 --- a/rebuild/include/engine/CVertexShaderConstantLayout.h

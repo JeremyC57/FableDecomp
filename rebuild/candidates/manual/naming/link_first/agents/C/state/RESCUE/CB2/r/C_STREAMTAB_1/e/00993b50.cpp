@@ -34,8 +34,13 @@
 //   0x00993B20 out of line from 8 other objects. Likewise ReadString inlines procs 14 / 92 / 93 / 94 only because they live in this TU: retail calls
 //   the memory stream's ctor, dtor and PeekData out of line from other objects (36 dtor callers, 44 PeekData callers).
 //   CDataOutputStream's destructor is implicit (engine/CDataOutputStream.h FABLE_RETAIL_CDATAOUTPUTSTREAM_CTOR): Ego_r has no
-//   ??1CDataOutputStream, and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. The unit also emits its unreferenced
-//   pick-any ??1CDataOutputStream@@UAE@XZ (25 B): retail keeps none (every use is inlined), so it is no row.
+//   ??1CDataOutputStream, and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. Its one out-of-line body, 0x00996D80 (25 B, name in
+//   FableWin.pdb and Ego_d.pdb), is a thin row of this file too.
+//   Further functions of the same source file (kit C_STREAMTAB_1), in proc order: the constructors, destructors and deleting destructors of
+//   CFileDataOutputStream (0x00994400, 0x00994430, 0x00996F30) and CFileDataInputStream (0x00994700, 0x00994780, 0x009971A0),
+//   CMemoryDataInputStream::OpenMemorySource 0x00994570, CMemoryDataOutputStream::GetLength 0x00994B40,
+//   the three constructors of CMemoryDataInputStream (0x00994930, 0x00995F50, 0x00995EE0) and
+//   CCompressedMemoryDataInputStream (0x00996990, 0x00996A40).
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
 #define FABLE_RETAIL_CDATASTREAM_CTOR

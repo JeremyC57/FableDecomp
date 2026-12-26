@@ -1,0 +1,4 @@
+symbol	row	use	verdict
+??0CCompressorZlib@@QAE@ABV0@@Z	009c72b0	references	ORPHAN
+??1CDataOutputStream@@UAE@XZ	009947a0	defines	ORPHAN
+?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ	00a60d40	references	ORPHAN

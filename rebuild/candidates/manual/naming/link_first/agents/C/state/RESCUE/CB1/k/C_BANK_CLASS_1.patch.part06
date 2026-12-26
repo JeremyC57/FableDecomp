@@ -1,493 +1,221 @@
--// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
--// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
-+// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
-+// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
- // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0xb of the parent's 43-byte `$L` block. Proof
- //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
-@@ -1,7 +1,7 @@
- // EH funclet @ 0x01211DFE of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
- // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
--// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
--// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
-+// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
-+// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
- // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x16 of the parent's 43-byte `$L` block. Proof
- //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
-@@ -1,7 +1,7 @@
- // EH unwind funclet @ 0x01211E13 of LoadBank (parent @ 0x00C17260): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CBankData (0x00C2EF30).
- // Parent evidence: retail FuncInfo 0x0136B208 lists 0x01211E13 in its unwind map; its __ehhandler thunk
- // 0x01211E1B (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C17260.
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211E13, oracle length 8 bytes.
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp
+- char name[256];WideToMultiByte(path,name,256);
+- CString filename(name);CString extension=filename.Right(4);
+- if(extension.CompareNoCase(".lug")==0)ProcessBankEntry(settings,file.GetChecked(),log,bank);
+- else if(extension.CompareNoCase(".lut")==0)ReadDeferredBank(log,file.GetChecked(),bank,settings);
+- else if(extension.CompareNoCase(".met")==0)ReadMetadataBank(log,file.GetChecked(),bank,settings);
+- else log->AddError()<<"This bank is not a recognised format (.lug, .lut, .met)";
+-}
+-bool __fastcall OpenBankFile(PKCFileManager* owner,const unsigned short* path,CScriptHost* bank,const SBankRequest* settings)
+-{
+- CLoadLog log;
+- LoadBankByFormat(owner,&log,bank,path,settings);
+- char name[256];WideToMultiByte(path,name,256);
+- log.SetSourceName(name);
+- if(!log.IsOk())return false;
+- return true;
+-}
+-
+-
++#include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
++static void Check(bool ok, int line) { if (!ok) { printf("failed at line %d\n", line); exit(1); } }
++#undef assert
++#define assert(x) Check(!!(x), __LINE__)
+ static bool WActive,WInsideRight,WLogAlive,WFileOpen,WCanOpen,WParseFail,WProcessFail,WMetadataNull,WAllocating;
+ static unsigned WDataAlive,WProcessorAlive,WFileDtors,WConversions,WLoads,WNormal,WThrows;
+ static const unsigned short* WPath;static char WName[256];
+@@ -159,7 +30,7 @@ PFNASSERTHOOK g_pfnAssertHook=0;CDebugBreak::CDebugBreak(){assert(false);}
+ static CString ErrorText;
+ static char ErrorBuffer[256];
+ static unsigned char SourceToken;
+-static CLoadLog* Log;static CScriptHost* Host;
++static CLoadLog* Log;static CStreamSoundBank* Host;static unsigned char HostRaw[sizeof(CStreamSoundBank)];
+ static unsigned Mode,Count,OpenCalls,ReadCalls,Queued,ReaderDtors,LiveTemps;
+ static unsigned FaultAt,FaultCalls,ExpectedFaults,NormalCases,ExceptionCases;
+ static long Version,Priority;
+@@ -186,7 +57,7 @@ void* __cdecl operator new[](size_t n) throw(std::bad_alloc){
+ void __cdecl operator delete[](void* p) throw(){
+  assert(Active&&p==Array&&Array);Record(17);++Deletions;free(p);Array=0;
+ }
+-PKCCriticalSection::PKCCriticalSection(){memset(m_section,0,sizeof(m_section));}
++PKCCriticalSection::PKCCriticalSection(){memset(&m_section,0,sizeof(m_section));}
+ PKCCriticalSection::~PKCCriticalSection(){}
+ void PKCCriticalSection::Enter(){}void PKCCriticalSection::Leave(){}
+ PKCSemaphore::PKCSemaphore(long,long):m_hSemaphore(0){}
+@@ -195,7 +66,7 @@ PKCMailbox::PKCMailbox(void*q,long n):m_pQueue(q),m_semaphore(0,n){}
+ PKCBufferedReader::PKCBufferedReader(void* source,const PKCBufferedReaderParams&p)
+  :m_mailbox(0,(long)(p.ExtraBuffers+p.BaseBuffers)),m_outstanding(0),m_completedReadOffset(0){
+  assert(source==(WActive?(void*)WFileAddress:(void*)&SourceToken)&&p.Granularity==ExpectedChunk&&p.ExtraBuffers==0&&p.BaseBuffers==2);
+- memset(_unknown00,0,sizeof(_unknown00));
++ memset(this,0,0x48);
+ }
+ CBufferedRangeReader::CBufferedRangeReader(void* source,unsigned long chunk)
+  :Reader(source,PKCBufferedReaderParams(chunk,0,2)),RangeStart(0),RangeLength(0),ReadOffset(0){}
+@@ -235,20 +106,13 @@ bool CLoadLog::IsOk()const{if(WActive)Record(97);return Valid;}
+ CString& CLoadLog::AddError(){assert(this==Log);Boundary(18);Valid=false;return ErrorText;}
+ CString& __fastcall CString::operator<<(const char* t){assert(this==&ErrorText);Boundary(19);strcat(ErrorBuffer,t);return *this;}
+ CString& __fastcall CString::operator<<(long n){assert(this==&ErrorText);Boundary(20);char b[32];sprintf(b,"%ld",n);strcat(ErrorBuffer,b);return *this;}
+-CScriptHost::CScriptHost(void* p):Payload(0),Owner(p),Deferred(0),HighestPriority(1){memset(Unrecovered0c,0xa5,sizeof(Unrecovered0c));memset(Unrecovered50,0xa5,sizeof(Unrecovered50));}
+-CScriptHost::~CScriptHost(){}
+-void CScriptHost::QueueEvent(long key,long offset,long length){
+- assert(this==Host&&Queued<Count&&Deferred==55&&HighestPriority==99);
++void CStreamSoundBank::AddDeferredTrigger(unsigned long key,unsigned long offset,unsigned long length){
++ assert(this==Host&&Queued<Count&&m_bDeferred==55&&m_highestPriority==99);
+  Boundary(16);const SLookupEntry& entry=Input[Queued++];
+  assert((fable_u32)key==(fable_u32)entry.Key&&(fable_u32)length==(fable_u32)entry.Length);
+  assert((fable_u32)offset==(fable_u32)((fable_u32)entry.Offset+Composite));
+ }
+-void CScriptHost::Post(){assert(false);}long CScriptHost::GetEventCount(){assert(false);return 0;}
+-void* CScriptHost::GetEventByIndex(unsigned long){assert(false);return 0;}
+-void CScriptHost::ClearEvents(){assert(false);}
+-long CScriptHost::GetQueuedEvent(long,long*,long*){assert(false);return 0;}
+-bool CScriptHost::TryActivate(void*){assert(false);return false;}
+-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
++CLoadLog::CLoadLog():m_messages(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
+ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;}}
+ #define COMPARATORS(K) \
+  int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
+@@ -260,10 +124,11 @@ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;
+  template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
+-COMPARATORS(CLoadLog)
++typedef PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence> CMessageKeyedList;
++KEYED_COMPARATORS(CMessageKeyedList)
+ KEYED_COMPARATORS(CSegmentKeyedList)
+-void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
+-CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
++template<> void CMessageKeyedList::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
++template<> CLoadMessage* CMessageKeyedList::FindByKey(const unsigned long&){assert(false);return 0;}
+ template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
+ template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
+ template<class T> void PKCTRList<T>::Add(T*){assert(false);}
+@@ -313,9 +178,9 @@ static Plan Oracle(){
+  for(unsigned n=0;n<Count;++n)Add(p,16);
+  Add(p,17);Add(p,40);p.Success=true;return p;
+ }
+-static void Reset(){OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->Deferred=55;Host->HighestPriority=99;Log->Valid=true;}
++static void Reset(){OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->m_bDeferred=55;Host->m_highestPriority=99;Log->Valid=true;}
+ static void Run(const Plan& p,unsigned fault){
+- Reset();FaultAt=fault;SBankRequest request={0,0,(unsigned long)ExpectedChunk};bool caught=false;Active=true;
++ Reset();FaultAt=fault;SBankRequest request;assert(!request.CriteriaTriggers&&!request.NumberTriggers&&request.Chunk==0x1000);request.Chunk=(unsigned long)ExpectedChunk;bool caught=false;Active=true;
+ #ifdef TEST_UNWIND
+  try{ReadDeferredBank(Log,&SourceToken,Host,&request);}catch(const std::bad_alloc&){caught=true;}
+ #else
+@@ -327,7 +192,7 @@ static void Run(const Plan& p,unsigned fault){
+   assert(FaultCalls==p.Boundaries&&strcmp(ErrorBuffer,p.Error)==0);
+   assert(Log->IsOk()==(p.Error[0]==0));
+   assert(Queued==(p.Success?Count:0));
+-  assert(Host->Deferred==(p.Success?1:55)&&Host->HighestPriority==(p.Success?Priority:99));
++  assert(Host->m_bDeferred==(p.Success?1:55)&&Host->m_highestPriority==(p.Success?Priority:99));
+   assert(!Array&&Allocations==Deletions);++NormalCases;
+  }else{
+   assert(caught&&FaultCalls==fault);
+@@ -336,12 +201,11 @@ static void Run(const Plan& p,unsigned fault){
+   if(Array){assert(Allocations==1&&Deletions==0);free(Array);Array=0;}
+   ++ExceptionCases;
+  }
+- for(unsigned n=0;n<sizeof(Host->Unrecovered0c);++n)assert(Host->Unrecovered0c[n]==0xa5);
+- for(unsigned n=0;n<sizeof(Host->Unrecovered50);++n)assert(Host->Unrecovered50[n]==0xa5);
++ for(unsigned n=0;n<sizeof(CStreamSoundBank);++n)assert(n/8==0x48/8||HostRaw[n]==0xa5);
+  Active=false;
+ }
+ static int TestDeferredBody(){
+- CLoadLog log;CScriptHost host(0);Log=&log;Host=&host;
++ CLoadLog log;memset(HostRaw,0xa5,sizeof(HostRaw));Log=&log;Host=reinterpret_cast<CStreamSoundBank*>(HostRaw);
+  const long versions[]={-1,3,4,5},priorities[]={-7,11};const unsigned counts[]={0,1,3};
+  const fable_u32 positions[]={0,64,0xfffffff0U};const unsigned long chunks[]={1,2048,8192};
+  for(Mode=0;Mode<9;++Mode)for(unsigned v=0;v<4;++v)for(unsigned c=0;c<3;++c)for(unsigned z=0;z<2;++z)for(unsigned b=0;b<3;++b){
+@@ -377,7 +241,7 @@ int CString::CompareNoCase(const char* text)const{
+  Boundary(!strcmp(text,".lug")?87:!strcmp(text,".lut")?88:89);const unsigned char*a=(const unsigned char*)m_pchData,*b=(const unsigned char*)text;
+  while(*a&&WLower(*a)==WLower(*b)){++a;++b;}return WLower(*a)-WLower(*b);
+ }
+-CString& __fastcall CString::operator<<(const unsigned short* text){assert(this==&ErrorText&&text==WPath);Boundary(99);strcat(ErrorBuffer,WName);return *this;}
++CString& __fastcall CString::operator<<(const void* text){assert(this==&ErrorText&&text==WPath);Boundary(99);strcat(ErrorBuffer,WName);return *this;}
+ void __fastcall WideToMultiByte(const unsigned short* path,char* out,int size){
+  assert(WActive&&path==WPath&&size==256);Boundary(82);++WConversions;unsigned i=0;for(;path[i]&&i<255;++i)out[i]=path[i]<128?(char)path[i]:'?';out[i]=0;assert(!strcmp(out,WName));
+ }
+@@ -398,7 +262,6 @@ class FixtureFileManager:public PKCFileManager {public:
+ PKCAutoFile::PKCAutoFile(CAudioFile* p):m_pFile(p){}
+ PKCAutoFile::~PKCAutoFile(){assert(WActive);Record(194);++WFileDtors;if(m_pFile)m_pFile->Close();}
+ CAudioFile* PKCAutoFile::GetChecked(){assert(WActive&&m_pFile==WFileAddress&&WFileOpen);return m_pFile;}
+-CBankData* CBankDataOwner::GetChecked(){assert(WActive&&Pointer&&WDataAlive);return Pointer;}
+ void* __cdecl operator new(size_t n)throw(std::bad_alloc){void*p=malloc(n);assert(p);if(WActive&&WAllocating){assert(!WHeap&&n==sizeof(CBankData));WHeap=p;}return p;}
+ void __cdecl operator delete(void* p)throw(){if(p&&p==WHeap){Record(195);WHeap=0;}free(p);}
+ CONTAINER(PKCTRMorphable)
+@@ -423,20 +286,20 @@ SIndexNode_00c3abd0* CIndexMap_00c3abd0::FindByKey(const unsigned long&){assert(
+ void* CIndexMap_00c3abd0::Get(unsigned long){assert(false);return 0;}
+ void CSampleIndexMap::TransferAllFrom(PKCTRList<SSampleIndexNode>*){assert(false);}
+ SSampleIndexNode* CSampleIndexMap::FindByKey(const unsigned long&){assert(false);return 0;}
+-CBankProcessor::CBankProcessor(CBankData*data,void*manager,CLoadLog*log):m_pData(data),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_option74(false),m_option75(false),m_option76(false),m_option77(false),m_option78(false),m_bSampleNameTriggers(false),m_bNamedTriggers(false){
++CBankProcessor::CBankProcessor(CBankData*data,CStreamSoundBank*manager,CLoadLog*log):m_pData(data),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_option74(false),m_option75(false),m_option76(false),m_option77(false),m_option78(false),m_bSampleNameTriggers(false),m_bNamedTriggers(false){
+  assert(WActive&&data&&WDataAlive&&manager==Host&&log==Log);Boundary(92);++WProcessorAlive;
+ }
+ CBankProcessor::~CBankProcessor(){assert(WActive&&WProcessorAlive);Record(193);--WProcessorAlive;}
+ void CBankProcessor::Load(){
+  assert(WActive&&WProcessorAlive&&m_pData&&m_pManager==Host&&m_pLog==Log);
+- assert(m_pCriteriaTriggers==WSettings->CriteriaTriggers&&m_pNumberTriggers==WSettings->NumberTriggers);
++ assert((void*)m_pCriteriaTriggers==(void*)WSettings->CriteriaTriggers&&m_pNumberTriggers==WSettings->NumberTriggers);
+  assert(m_bSampleNameTriggers==WSettings->SampleNameTriggers&&m_bNamedTriggers==WSettings->NamedTriggers);
+  assert(m_option74==WSettings->Option74&&m_option75==WSettings->Option75&&m_option76==WSettings->Option76);
+  assert(m_option77==WSettings->EnableBothExtra&&m_option78==WSettings->EnableBothExtra);
+  Boundary(93);++WLoads;if(WProcessFail)Log->Valid=false;
+ }
+ void __fastcall ReadBankData(void*file,CBankData*data,unsigned long chunk,CLoadLog*log){assert(WActive&&file==WFileAddress&&data&&WDataAlive&&chunk==ExpectedChunk&&log==Log);Boundary(91);if(WParseFail)Log->Valid=false;}
+-CBankData* __fastcall ReadMetadataData(void*file){assert(WActive&&file==WFileAddress);Boundary(94);if(WMetadataNull)return 0;WAllocating=true;CBankData*p=new CBankData;WAllocating=false;return p;}
++template<class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source){void* file=source;assert(WActive&&file==WFileAddress);Boundary(94);if(WMetadataNull)return 0;WAllocating=true;CBankData*p=new CBankData;WAllocating=false;return p;}
+ CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
+ COMPARATORS(CNamedIndex)
+ void CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){assert(false);}
+@@ -464,7 +327,7 @@ static WPlan WOracle(unsigned codec){
+ }
+ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned fault){
+  WLogAlive=WFileOpen=WInsideRight=WAllocating=false;WDataAlive=WProcessorAlive=WFileDtors=WConversions=WLoads=WStringCount=0;WHeap=0;
+- OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->Deferred=55;Host->HighestPriority=99;FaultAt=fault;
++ OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->m_bDeferred=55;Host->m_highestPriority=99;FaultAt=fault;
+  bool caught=false,result=false;WActive=Active=true;
+ #ifdef TEST_UNWIND
+  try{result=OpenBankFile(&manager,WPath,Host,WSettings);}catch(const std::bad_alloc&){caught=true;}
+@@ -480,13 +343,13 @@ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned faul
+ }
+ int main(){
+  assert(TestDeferredBody()==0);
+- FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;
++ FixtureFile file;FixtureFileManager manager;WFileAddress=&file;memset(HostRaw,0xa5,sizeof(HostRaw));Host=reinterpret_cast<CStreamSoundBank*>(HostRaw);static unsigned char criteria[0x20],numbers[0x20];
+  const char*names[]={"a.lug","UPPER.LUG","b.lut","UPPER.LUT","c.met","UPPER.MET","x.ogg","","x","wide?.bad"};
+  const unsigned codecs[]={0,0,1,1,2,2,3,3,3,3};const unsigned long chunks[]={1,2048,8192};
+  for(unsigned name=0;name<10;++name)for(unsigned open=0;open<2;++open)for(unsigned mode=0;mode<4;++mode)for(unsigned cfg=0;cfg<3;++cfg)for(unsigned bits=0;bits<64;++bits){
+   strcpy(WName,names[name]);unsigned short path[256];unsigned i=0;for(;WName[i];++i)path[i]=(unsigned char)WName[i];path[i]=0;if(name==9)path[4]=0x1234;WPath=path;
+   WCanOpen=open!=0;WParseFail=mode==1;WProcessFail=mode==2;WMetadataNull=mode==3;ExpectedChunk=chunks[cfg];
+-  SBankRequest settings={bits&1?&criteria:0,bits&2?(void*)&numbers:0,chunks[cfg],(bits&1)!=0,(bits&2)!=0,(bits&4)!=0,(bits&8)!=0,(bits&16)!=0,(bits&32)!=0};WSettings=&settings;
++  SBankRequest settings;settings.CriteriaTriggers=bits&1?reinterpret_cast<CItemDispatcher*>(criteria):0;settings.NumberTriggers=bits&2?reinterpret_cast<CItemDispatcher*>(numbers):0;settings.Chunk=chunks[cfg];settings.SampleNameTriggers=(bits&1)!=0;settings.NamedTriggers=(bits&2)!=0;settings.Option76=(bits&4)!=0;settings.Option74=(bits&8)!=0;settings.Option75=(bits&16)!=0;settings.EnableBothExtra=(bits&32)!=0;WSettings=&settings;
+   Mode=mode==3?2:0;Version=mode==1?-1:4;Count=mode==2?0:2;Priority=-7;Composite=64;
+   for(i=0;i<5;++i){Input[i].Key=(fable_i32)i-2;Input[i].Length=10+(fable_i32)i;Input[i].Offset=(fable_i32)i*16;}
+   WPlan p=WOracle(codecs[name]);unsigned boundaries=WRun(manager,p,0);
+diff --git a/rebuild/tests/00/c1/global_Process00c172f0_00c172f0_test.cpp b/rebuild/tests/00/c1/global_Process00c172f0_00c172f0_test.cpp
+index 101860c553..30444da284 100644
+--- a/rebuild/tests/00/c1/global_Process00c172f0_00c172f0_test.cpp
++++ b/rebuild/tests/00/c1/global_Process00c172f0_00c172f0_test.cpp
 @@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E25 of _global::Process_00c172f0 (parent @ 0x00C172F0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E25 of ExtractBankMetaData (parent @ 0x00C172F0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E30 of _global::Process_00c172f0 (parent @ 0x00C172F0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E30 of ExtractBankMetaData (parent @ 0x00C172F0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
-@@ -1,7 +1,7 @@
- // EH unwind funclet @ 0x01211E45 of ReadMetadataBank (parent @ 0x00C17400): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local owner of the CBankData (0x00C17910).
- // Parent evidence: retail FuncInfo 0x0136B258 lists 0x01211E45 in its unwind map; its __ehhandler thunk
- // 0x01211E4D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C17400.
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211E45, oracle length 8 bytes.
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E57 of _global::LoadBankFile (parent @ 0x00C174A0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E57 of LoadBankByFormat (parent @ 0x00C174A0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E62 of _global::LoadBankFile (parent @ 0x00C174A0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E62 of LoadBankByFormat (parent @ 0x00C174A0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E6D of _global::LoadBankFile (parent @ 0x00C174A0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E6D of LoadBankByFormat (parent @ 0x00C174A0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x16 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp
-@@ -1,7 +1,7 @@
- // EH funclet @ 0x01211E82 of OpenBankFile (parent @ 0x00C17640): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
- // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
--// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
--// Leaf: ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z
-+// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the local CLoadLog (0x00C30940).
-+// Leaf: ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc /GS
- // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 21-byte `$L` block. Proof
- //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211E82, +21) under a relocation mask, the block
-diff --git a/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x012125D0 of _unattributed::unattributed_CUIComponent00c1e110ctor_00c1e110 (parent @ 0x00C1E110): VC7.1 emits the
-+// EH unwind funclet @ 0x012125D0 of CBufferedSample::CBufferedSample (parent @ 0x00C1E110): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp b/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x012125E2 of _unattributed::unattributed_CUIComponent00c1e180_00c1e180 (parent @ 0x00C1E180): VC7.1 emits the
-+// EH unwind funclet @ 0x012125E2 of CBufferedSample::~CBufferedSample (parent @ 0x00C1E180): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp b/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
-@@ -1,10 +1,10 @@
--// EH unwind funclet @ 0x01212640 of CSeaQuadElement::CSeaQuadElement_CSeaQuadElement_00c1e6d0 (parent @ 0x00C1E6D0): VC7.1 emits the
-+// EH unwind funclet @ 0x01212640 of CDriverGroup::CDriverGroup (parent @ 0x00C1E6D0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212640, oracle length 11 bytes.
- // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
- //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
--// Leaf: ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
-+// Leaf: ??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z
- // Flags: /O2 /Oy /W3 /EHsc
- #include "../src/compiled/00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0.cpp"
-\ No newline at end of file
-diff --git a/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
-@@ -1,10 +1,10 @@
--// EH unwind funclet @ 0x0121264B of CSeaQuadElement::CSeaQuadElement_CSeaQuadElement_00c1e6d0 (parent @ 0x00C1E6D0): VC7.1 emits the
-+// EH unwind funclet @ 0x0121264B of CDriverGroup::CDriverGroup (parent @ 0x00C1E6D0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121264B, oracle length 11 bytes.
- // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
- //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
--// Leaf: ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
-+// Leaf: ??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z
- // Flags: /O2 /Oy /W3 /EHsc
- #include "../src/compiled/00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0.cpp"
-\ No newline at end of file
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp b/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01212660 of _unattributed::unattributed_CEngineScreenEffectOutlineGlow00c1e850dtor_00c1e850 (parent @ 0x00C1E850): VC7.1 emits the
-+// EH unwind funclet @ 0x01212660 of CDriverGroup::~CDriverGroup (parent @ 0x00C1E850): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x0121266B of _unattributed::unattributed_CEngineScreenEffectOutlineGlow00c1e850dtor_00c1e850 (parent @ 0x00C1E850): VC7.1 emits the
-+// EH unwind funclet @ 0x0121266B of CDriverGroup::~CDriverGroup (parent @ 0x00C1E850): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
-@@ -1,7 +1,7 @@
- // EH unwind funclet @ 0x01213BF0 of CBankProcessor::CBankProcessor (parent @ 0x00C2E0C0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the driver map at +0x0C (0x00C3AC40).
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213BF0, oracle length 11 bytes.
- // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
- //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp b/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01214030 of _global::HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
-+// EH unwind funclet @ 0x01214030 of HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 25 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp b/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01214049 of _global::HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
-+// EH unwind funclet @ 0x01214049 of HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 25 bytes at +0x19 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp b/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x0121406C of _global::ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
-+// EH unwind funclet @ 0x0121406C of ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp b/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01214077 of _global::ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
-+// EH unwind funclet @ 0x01214077 of ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp b/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp
-@@ -1,7 +1,7 @@
- // EH unwind funclet @ 0x01214170 of PKCAutoFile::GetChecked (parent @ 0x00C31DB0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
- // Parent evidence: retail FuncInfo 0x0136DF10 lists 0x01214170 in its unwind map; its __ehhandler thunk
- // 0x01214178 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C31DB0.
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214170, oracle length 8 bytes.
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp
-@@ -1,7 +1,7 @@
- // EH unwind funclet @ 0x01214E60 of CAudioBankTableReader::Load (parent @ 0x00C3BB50): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
- // Parent evidence: retail FuncInfo 0x0136EFF4 lists 0x01214E60 in its unwind map; its __ehhandler thunk
- // 0x01214E6B (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C3BB50.
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214E60, oracle length 11 bytes.
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp
-@@ -1,7 +1,7 @@
- // EH unwind funclet @ 0x01214E75 of CAudioBankTableReader::LoadCriteria (parent @ 0x00C3BCB0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
- // Parent evidence: retail FuncInfo 0x0136F018 lists 0x01214E75 in its unwind map; its __ehhandler thunk
- // 0x01214E7D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C3BCB0.
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214E75, oracle length 8 bytes.
-diff --git a/rebuild/include/libpk/PKCBinaryDataWriterStream.h b/rebuild/include/libpk/PKCBinaryDataWriterStream.h
---- a/rebuild/include/libpk/PKCBinaryDataWriterStream.h
-+++ b/rebuild/include/libpk/PKCBinaryDataWriterStream.h
-@@ -2,12 +2,12 @@
- #define FABLE_LIBPK_PKCBINARYDATAWRITERSTREAM_H
- // The write stream over the public LHA::CBinaryDataWriter that CSoundSystem::ExtractMetaData 0x00C09110 builds, and its interface. Class tables, two slots
- // each: 0x012B1B40 (0x00C088B0, 0x00C09AE0) and the interface's 0x012B1AA0 (pure, 0x00C09860). Descriptive names: libpk has no PDB and no RTTI. The interface
--// keeps the name under which 0x00C09110, 0x00C172F0 and 0x00C17260 are landed.
--struct CRequest_00c09110 {
-+// is the writer that PKSerialiseCParser keeps (0x00C31990) and ValidateWriter 0x00C31A70 returns.
-+class PKSerialiseCWriter { public:
-     virtual bool Write(void* data, unsigned int size) = 0;   // slot 0
--    virtual ~CRequest_00c09110() {}                          // slot 1
-+    virtual ~PKSerialiseCWriter() {}                          // slot 1
- };
--struct PKCBinaryDataWriterStream : CRequest_00c09110 {
-+struct PKCBinaryDataWriterStream : PKSerialiseCWriter {
-     PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* writer);   // 0x00C08D20
-     virtual bool Write(void* data, unsigned int size);       // slot 0; 0x00C088B0
-     LHA::CBinaryDataWriter* m_pWriter;                       // +0x04
-diff --git a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
---- a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
-+++ b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
-@@ -9,14 +9,15 @@
- static bool observe;
- static unsigned stage;
- static unsigned destroyed;
--inline CLockPair_00c10100::CLockPair_00c10100() {}
--inline CLockPair_00c10100::~CLockPair_00c10100() {}
--inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
-+inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
-+inline CItemDispatcher::~CItemDispatcher() {}
-+inline PKCTRMorphable::PKCTRMorphable(long) {}
-+inline PKCTRMorphable::~PKCTRMorphable() {}
-+inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
- inline CSoundSystem::~CSoundSystem() { ++destroyed; }
- inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
- inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
- inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
--inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
- inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
- inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
- inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
-@@ -45,10 +46,31 @@
- inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
- inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
- inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
--inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
-+template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
-+template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
-+inline int PKCTRMorphable::IsArray() { abort(); return 0; }
-+inline int PKCTRMorphable::IsTree() { abort(); return 0; }
-+inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
-+inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
-+inline void PKCTRMorphable::Reserve(long) { abort(); }
-+inline void PKCTRMorphable::Add(void*,void*) { abort(); }
-+inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
-+inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
-+inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
-+inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
-+inline long PKCTRMorphable::GetCount() { abort(); return 0; }
-+inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
-+inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
-+inline void PKCTRMorphable::ForEach(void*) { abort(); }
- template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
- template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
- template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
-diff --git a/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp b/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp
---- a/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp
-+++ b/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp
-@@ -8,14 +8,15 @@
- static bool observe;
- static unsigned stage;
- static unsigned destroyed;
--inline CLockPair_00c10100::CLockPair_00c10100() {}
--inline CLockPair_00c10100::~CLockPair_00c10100() {}
--inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
-+inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
-+inline CItemDispatcher::~CItemDispatcher() {}
-+inline PKCTRMorphable::PKCTRMorphable(long) {}
-+inline PKCTRMorphable::~PKCTRMorphable() {}
-+inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
- inline CSoundSystem::~CSoundSystem() { ++destroyed; }
- inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
- inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
- inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
--inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
- inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
- inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
- inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
-@@ -44,10 +45,31 @@
- inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
- inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
- inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
--inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
-+template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
-+template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
-+inline int PKCTRMorphable::IsArray() { abort(); return 0; }
-+inline int PKCTRMorphable::IsTree() { abort(); return 0; }
-+inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
-+inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
-+inline void PKCTRMorphable::Reserve(long) { abort(); }
-+inline void PKCTRMorphable::Add(void*,void*) { abort(); }
-+inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
-+inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
-+inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
-+inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
-+inline long PKCTRMorphable::GetCount() { abort(); return 0; }
-+inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
-+inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
-+inline void PKCTRMorphable::ForEach(void*) { abort(); }
- template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
- template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
- template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
-diff --git a/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp b/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp
---- a/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp
-+++ b/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp
-@@ -8,14 +8,15 @@
- static bool observe;
- static unsigned stage;
- static unsigned destroyed;
--inline CLockPair_00c10100::CLockPair_00c10100() {}
--inline CLockPair_00c10100::~CLockPair_00c10100() {}
--inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
-+inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
-+inline CItemDispatcher::~CItemDispatcher() {}
-+inline PKCTRMorphable::PKCTRMorphable(long) {}
-+inline PKCTRMorphable::~PKCTRMorphable() {}
-+inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
- inline CSoundSystem::~CSoundSystem() { ++destroyed; }
- inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
- inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
- inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
--inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
- inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
- inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
- inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
-@@ -44,10 +45,31 @@
- inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
- inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
- inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
--inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
--inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-+template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
-+template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
-+template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
-+inline int PKCTRMorphable::IsArray() { abort(); return 0; }
-+inline int PKCTRMorphable::IsTree() { abort(); return 0; }
-+inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
-+inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
-+inline void PKCTRMorphable::Reserve(long) { abort(); }
-+inline void PKCTRMorphable::Add(void*,void*) { abort(); }
-+inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
-+inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
-+inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
-+inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
-+inline long PKCTRMorphable::GetCount() { abort(); return 0; }
-+inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
-+inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
-+inline void PKCTRMorphable::ForEach(void*) { abort(); }
- template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
- template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
- template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp b/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp
-@@ -1,10 +1,10 @@
--// EH unwind funclet @ 0x01210A12 of CEventQueue_00c08940::Process (parent @ 0x00C08940): VC7.1 emits the
-+// EH unwind funclet @ 0x01210A12 of CSoundSystem::DeleteBank (parent @ 0x00C08940): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210A12, oracle length 8 bytes.
- // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
- //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
--// Leaf: ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z
-+// Leaf: ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z
- // Flags: /O2 /Oy /W3 /EHsc
- #include "../src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp"
-\ No newline at end of file
-diff --git a/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp b/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp
-index b7b4d56cf5..9f561900a2 100644
---- a/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp
-+++ b/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp
-@@ -1,502 +1,12 @@
+-// Behaviour test for 0x00C172F0 Process_00c172f0 (libpk bank-file load): no file -> false; otherwise the bank data is read
++// Behaviour test for 0x00C172F0 ExtractBankMetaData: no file -> false; otherwise the bank data is read
+ // into a stack log (errors clear its status), the wide name is converted for the log, and the log status is returned;
+ // the file wrapper releases the file on every exit.
+ #include <cstdio>
+diff --git a/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp b/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp
+index b7b4d56cf5..ea7205d0ab 100644
+--- a/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp
++++ b/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp
+@@ -1,4 +1,5 @@
 -// Self-contained shared-object bank-loader behavior and unwind test.
--#define FABLE_RETAIL_PASS23_HOST_TEST_ABI
--#ifndef _MSC_VER
--#define __fastcall
--#define __stdcall
--#define __cdecl
--#endif
--#include <assert.h>
--#include <stdio.h>
--#include <stdlib.h>
--#include <string.h>
--#include <new>
--#if !defined(_MSC_VER) || defined(_CPPUNWIND)
--#define TEST_UNWIND
--#endif
++// Behaviour and unwind test for 0x00C16F00: the whole load chain of a sound bank, every file kind, fault and option. It runs the row's own code.
++#define FABLE_RETAIL_CSTRING_APPEND_POINTER
+ #define FABLE_RETAIL_PASS23_HOST_TEST_ABI
+ #ifndef _MSC_VER
+ #define __fastcall
+@@ -13,140 +14,10 @@
+ #if !defined(_MSC_VER) || defined(_CPPUNWIND)
+ #define TEST_UNWIND
+ #endif
 -// 00c16f00 ReadDeferredBank
 -// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
 -// Flags: /EHsc
@@ -507,14 +235,7 @@ index b7b4d56cf5..9f561900a2 100644
 -#endif
 -static long HasBankSegments(CSegmentFile* file);
 -static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CScriptHost* host, const SBankRequest* request)
-+// Unwind test for 0x01211DE8: the unwind code of 0x00C16F00 that destroys the file reader (~CSegmentFile 0x00C2DBE0). The test of 0x00C16F00 runs the row's own code with every kind
-+// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
-+#define main TestOfTheParent
-+#include "../tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp"
-+#undef main
-+
-+int main()
- {
+-{
 -    CSegmentFile reader(file, request->Chunk);
 -    if (reader.ErrorCount) {
 -        log->AddError() << "There were problems decoding the file segment structure";
@@ -565,10 +286,7 @@ index b7b4d56cf5..9f561900a2 100644
 -    host->HighestPriority = highestPriority;
 -    host->Deferred = 1;
 -    delete[] table;
-+    if (TestOfTheParent()) return 1;
-+    puts("01211de8_TEST PASS");
-+    return 0;
- }
+-}
 -
 -// Genuine complete file-local helper body recovered from both native203B and
 -// historicalhand433/766. Ordinary static visibility is tried before any policy.
@@ -585,6 +303,453 @@ index b7b4d56cf5..9f561900a2 100644
 -CBankData* __fastcall ReadMetadataData(void*);
 -static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
 -{
+- CBankProcessor processor(data,bank,log);
+- processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
+- processor.m_pNumberTriggers=settings->NumberTriggers;
+- processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
+- processor.m_bNamedTriggers=settings->NamedTriggers;
+- processor.m_option76=settings->Option76;
+- processor.m_option74=settings->Option74;
+- processor.m_option75=settings->Option75;
+- if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
+- processor.Load();
+-}
+-static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CScriptHost* bank)
+-{
+- CBankData data;
+- ReadBankData(file,&data,settings->Chunk,log);
+- if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
+-}
+-// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
+-CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
+-static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CScriptHost* bank,const SBankRequest* settings)
+-{
+- CBankDataOwner data(ReadMetadataData(file));
+- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
+- RunBankProcessor(bank,data.GetChecked(),log,settings);
+-}
+-static void __stdcall LoadBankByFormat(PKCFileManager* owner,CLoadLog* log,CScriptHost* bank,const unsigned short* path,const SBankRequest* settings)
+-{
+- PKCAutoFile file(owner->Open(path));
+- if(!file.m_pFile){log->AddError()<<"Could not open "<<path;return;}
+- char name[256];WideToMultiByte(path,name,256);
+- CString filename(name);CString extension=filename.Right(4);
+- if(extension.CompareNoCase(".lug")==0)ProcessBankEntry(settings,file.GetChecked(),log,bank);
+- else if(extension.CompareNoCase(".lut")==0)ReadDeferredBank(log,file.GetChecked(),bank,settings);
+- else if(extension.CompareNoCase(".met")==0)ReadMetadataBank(log,file.GetChecked(),bank,settings);
+- else log->AddError()<<"This bank is not a recognised format (.lug, .lut, .met)";
+-}
+-bool __fastcall OpenBankFile(PKCFileManager* owner,const unsigned short* path,CScriptHost* bank,const SBankRequest* settings)
+-{
+- CLoadLog log;
+- LoadBankByFormat(owner,&log,bank,path,settings);
+- char name[256];WideToMultiByte(path,name,256);
+- log.SetSourceName(name);
+- if(!log.IsOk())return false;
+- return true;
+-}
+-
+-
++#include "../src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp"
++static void Check(bool ok, int line) { if (!ok) { printf("failed at line %d\n", line); exit(1); } }
++#undef assert
++#define assert(x) Check(!!(x), __LINE__)
+ static bool WActive,WInsideRight,WLogAlive,WFileOpen,WCanOpen,WParseFail,WProcessFail,WMetadataNull,WAllocating;
+ static unsigned WDataAlive,WProcessorAlive,WFileDtors,WConversions,WLoads,WNormal,WThrows;
+ static const unsigned short* WPath;static char WName[256];
+@@ -159,7 +30,7 @@ PFNASSERTHOOK g_pfnAssertHook=0;CDebugBreak::CDebugBreak(){assert(false);}
+ static CString ErrorText;
+ static char ErrorBuffer[256];
+ static unsigned char SourceToken;
+-static CLoadLog* Log;static CScriptHost* Host;
++static CLoadLog* Log;static CStreamSoundBank* Host;static unsigned char HostRaw[sizeof(CStreamSoundBank)];
+ static unsigned Mode,Count,OpenCalls,ReadCalls,Queued,ReaderDtors,LiveTemps;
+ static unsigned FaultAt,FaultCalls,ExpectedFaults,NormalCases,ExceptionCases;
+ static long Version,Priority;
+@@ -186,7 +57,7 @@ void* __cdecl operator new[](size_t n) throw(std::bad_alloc){
+ void __cdecl operator delete[](void* p) throw(){
+  assert(Active&&p==Array&&Array);Record(17);++Deletions;free(p);Array=0;
+ }
+-PKCCriticalSection::PKCCriticalSection(){memset(m_section,0,sizeof(m_section));}
++PKCCriticalSection::PKCCriticalSection(){memset(&m_section,0,sizeof(m_section));}
+ PKCCriticalSection::~PKCCriticalSection(){}
+ void PKCCriticalSection::Enter(){}void PKCCriticalSection::Leave(){}
+ PKCSemaphore::PKCSemaphore(long,long):m_hSemaphore(0){}
+@@ -195,7 +66,7 @@ PKCMailbox::PKCMailbox(void*q,long n):m_pQueue(q),m_semaphore(0,n){}
+ PKCBufferedReader::PKCBufferedReader(void* source,const PKCBufferedReaderParams&p)
+  :m_mailbox(0,(long)(p.ExtraBuffers+p.BaseBuffers)),m_outstanding(0),m_completedReadOffset(0){
+  assert(source==(WActive?(void*)WFileAddress:(void*)&SourceToken)&&p.Granularity==ExpectedChunk&&p.ExtraBuffers==0&&p.BaseBuffers==2);
+- memset(_unknown00,0,sizeof(_unknown00));
++ memset(this,0,0x48);
+ }
+ CBufferedRangeReader::CBufferedRangeReader(void* source,unsigned long chunk)
+  :Reader(source,PKCBufferedReaderParams(chunk,0,2)),RangeStart(0),RangeLength(0),ReadOffset(0){}
+@@ -235,20 +106,13 @@ bool CLoadLog::IsOk()const{if(WActive)Record(97);return Valid;}
+ CString& CLoadLog::AddError(){assert(this==Log);Boundary(18);Valid=false;return ErrorText;}
+ CString& __fastcall CString::operator<<(const char* t){assert(this==&ErrorText);Boundary(19);strcat(ErrorBuffer,t);return *this;}
+ CString& __fastcall CString::operator<<(long n){assert(this==&ErrorText);Boundary(20);char b[32];sprintf(b,"%ld",n);strcat(ErrorBuffer,b);return *this;}
+-CScriptHost::CScriptHost(void* p):Payload(0),Owner(p),Deferred(0),HighestPriority(1){memset(Unrecovered0c,0xa5,sizeof(Unrecovered0c));memset(Unrecovered50,0xa5,sizeof(Unrecovered50));}
+-CScriptHost::~CScriptHost(){}
+-void CScriptHost::QueueEvent(long key,long offset,long length){
+- assert(this==Host&&Queued<Count&&Deferred==55&&HighestPriority==99);
++void CStreamSoundBank::AddDeferredTrigger(unsigned long key,unsigned long offset,unsigned long length){
++ assert(this==Host&&Queued<Count&&m_bDeferred==55&&m_highestPriority==99);
+  Boundary(16);const SLookupEntry& entry=Input[Queued++];
+  assert((fable_u32)key==(fable_u32)entry.Key&&(fable_u32)length==(fable_u32)entry.Length);
+  assert((fable_u32)offset==(fable_u32)((fable_u32)entry.Offset+Composite));
+ }
+-void CScriptHost::Post(){assert(false);}long CScriptHost::GetEventCount(){assert(false);return 0;}
+-void* CScriptHost::GetEventByIndex(unsigned long){assert(false);return 0;}
+-void CScriptHost::ClearEvents(){assert(false);}
+-long CScriptHost::GetQueuedEvent(long,long*,long*){assert(false);return 0;}
+-bool CScriptHost::TryActivate(void*){assert(false);return false;}
+-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
++CLoadLog::CLoadLog():m_messages(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
+ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;}}
+ #define COMPARATORS(K) \
+  int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
+@@ -260,10 +124,11 @@ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;
+  template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
+-COMPARATORS(CLoadLog)
++typedef PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence> CMessageKeyedList;
++KEYED_COMPARATORS(CMessageKeyedList)
+ KEYED_COMPARATORS(CSegmentKeyedList)
+-void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
+-CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
++template<> void CMessageKeyedList::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
++template<> CLoadMessage* CMessageKeyedList::FindByKey(const unsigned long&){assert(false);return 0;}
+ template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
+ template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
+ template<class T> void PKCTRList<T>::Add(T*){assert(false);}
+@@ -313,9 +178,9 @@ static Plan Oracle(){
+  for(unsigned n=0;n<Count;++n)Add(p,16);
+  Add(p,17);Add(p,40);p.Success=true;return p;
+ }
+-static void Reset(){OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->Deferred=55;Host->HighestPriority=99;Log->Valid=true;}
++static void Reset(){OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->m_bDeferred=55;Host->m_highestPriority=99;Log->Valid=true;}
+ static void Run(const Plan& p,unsigned fault){
+- Reset();FaultAt=fault;SBankRequest request={0,0,(unsigned long)ExpectedChunk};bool caught=false;Active=true;
++ Reset();FaultAt=fault;SBankRequest request;assert(!request.CriteriaTriggers&&!request.NumberTriggers&&request.Chunk==0x1000);request.Chunk=(unsigned long)ExpectedChunk;bool caught=false;Active=true;
+ #ifdef TEST_UNWIND
+  try{ReadDeferredBank(Log,&SourceToken,Host,&request);}catch(const std::bad_alloc&){caught=true;}
+ #else
+@@ -327,7 +192,7 @@ static void Run(const Plan& p,unsigned fault){
+   assert(FaultCalls==p.Boundaries&&strcmp(ErrorBuffer,p.Error)==0);
+   assert(Log->IsOk()==(p.Error[0]==0));
+   assert(Queued==(p.Success?Count:0));
+-  assert(Host->Deferred==(p.Success?1:55)&&Host->HighestPriority==(p.Success?Priority:99));
++  assert(Host->m_bDeferred==(p.Success?1:55)&&Host->m_highestPriority==(p.Success?Priority:99));
+   assert(!Array&&Allocations==Deletions);++NormalCases;
+  }else{
+   assert(caught&&FaultCalls==fault);
+@@ -336,12 +201,11 @@ static void Run(const Plan& p,unsigned fault){
+   if(Array){assert(Allocations==1&&Deletions==0);free(Array);Array=0;}
+   ++ExceptionCases;
+  }
+- for(unsigned n=0;n<sizeof(Host->Unrecovered0c);++n)assert(Host->Unrecovered0c[n]==0xa5);
+- for(unsigned n=0;n<sizeof(Host->Unrecovered50);++n)assert(Host->Unrecovered50[n]==0xa5);
++ for(unsigned n=0;n<sizeof(CStreamSoundBank);++n)assert(n/8==0x48/8||HostRaw[n]==0xa5);
+  Active=false;
+ }
+ static int TestDeferredBody(){
+- CLoadLog log;CScriptHost host(0);Log=&log;Host=&host;
++ CLoadLog log;memset(HostRaw,0xa5,sizeof(HostRaw));Log=&log;Host=reinterpret_cast<CStreamSoundBank*>(HostRaw);
+  const long versions[]={-1,3,4,5},priorities[]={-7,11};const unsigned counts[]={0,1,3};
+  const fable_u32 positions[]={0,64,0xfffffff0U};const unsigned long chunks[]={1,2048,8192};
+  for(Mode=0;Mode<9;++Mode)for(unsigned v=0;v<4;++v)for(unsigned c=0;c<3;++c)for(unsigned z=0;z<2;++z)for(unsigned b=0;b<3;++b){
+@@ -377,7 +241,7 @@ int CString::CompareNoCase(const char* text)const{
+  Boundary(!strcmp(text,".lug")?87:!strcmp(text,".lut")?88:89);const unsigned char*a=(const unsigned char*)m_pchData,*b=(const unsigned char*)text;
+  while(*a&&WLower(*a)==WLower(*b)){++a;++b;}return WLower(*a)-WLower(*b);
+ }
+-CString& __fastcall CString::operator<<(const unsigned short* text){assert(this==&ErrorText&&text==WPath);Boundary(99);strcat(ErrorBuffer,WName);return *this;}
++CString& __fastcall CString::operator<<(const void* text){assert(this==&ErrorText&&text==WPath);Boundary(99);strcat(ErrorBuffer,WName);return *this;}
+ void __fastcall WideToMultiByte(const unsigned short* path,char* out,int size){
+  assert(WActive&&path==WPath&&size==256);Boundary(82);++WConversions;unsigned i=0;for(;path[i]&&i<255;++i)out[i]=path[i]<128?(char)path[i]:'?';out[i]=0;assert(!strcmp(out,WName));
+ }
+@@ -398,7 +262,6 @@ class FixtureFileManager:public PKCFileManager {public:
+ PKCAutoFile::PKCAutoFile(CAudioFile* p):m_pFile(p){}
+ PKCAutoFile::~PKCAutoFile(){assert(WActive);Record(194);++WFileDtors;if(m_pFile)m_pFile->Close();}
+ CAudioFile* PKCAutoFile::GetChecked(){assert(WActive&&m_pFile==WFileAddress&&WFileOpen);return m_pFile;}
+-CBankData* CBankDataOwner::GetChecked(){assert(WActive&&Pointer&&WDataAlive);return Pointer;}
+ void* __cdecl operator new(size_t n)throw(std::bad_alloc){void*p=malloc(n);assert(p);if(WActive&&WAllocating){assert(!WHeap&&n==sizeof(CBankData));WHeap=p;}return p;}
+ void __cdecl operator delete(void* p)throw(){if(p&&p==WHeap){Record(195);WHeap=0;}free(p);}
+ CONTAINER(PKCTRMorphable)
+@@ -423,20 +286,20 @@ SIndexNode_00c3abd0* CIndexMap_00c3abd0::FindByKey(const unsigned long&){assert(
+ void* CIndexMap_00c3abd0::Get(unsigned long){assert(false);return 0;}
+ void CSampleIndexMap::TransferAllFrom(PKCTRList<SSampleIndexNode>*){assert(false);}
+ SSampleIndexNode* CSampleIndexMap::FindByKey(const unsigned long&){assert(false);return 0;}
+-CBankProcessor::CBankProcessor(CBankData*data,void*manager,CLoadLog*log):m_pData(data),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_option74(false),m_option75(false),m_option76(false),m_option77(false),m_option78(false),m_bSampleNameTriggers(false),m_bNamedTriggers(false){
++CBankProcessor::CBankProcessor(CBankData*data,CStreamSoundBank*manager,CLoadLog*log):m_pData(data),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_option74(false),m_option75(false),m_option76(false),m_option77(false),m_option78(false),m_bSampleNameTriggers(false),m_bNamedTriggers(false){
+  assert(WActive&&data&&WDataAlive&&manager==Host&&log==Log);Boundary(92);++WProcessorAlive;
+ }
+ CBankProcessor::~CBankProcessor(){assert(WActive&&WProcessorAlive);Record(193);--WProcessorAlive;}
+ void CBankProcessor::Load(){
+  assert(WActive&&WProcessorAlive&&m_pData&&m_pManager==Host&&m_pLog==Log);
+- assert(m_pCriteriaTriggers==WSettings->CriteriaTriggers&&m_pNumberTriggers==WSettings->NumberTriggers);
++ assert((void*)m_pCriteriaTriggers==(void*)WSettings->CriteriaTriggers&&m_pNumberTriggers==WSettings->NumberTriggers);
+  assert(m_bSampleNameTriggers==WSettings->SampleNameTriggers&&m_bNamedTriggers==WSettings->NamedTriggers);
+  assert(m_option74==WSettings->Option74&&m_option75==WSettings->Option75&&m_option76==WSettings->Option76);
+  assert(m_option77==WSettings->EnableBothExtra&&m_option78==WSettings->EnableBothExtra);
+  Boundary(93);++WLoads;if(WProcessFail)Log->Valid=false;
+ }
+ void __fastcall ReadBankData(void*file,CBankData*data,unsigned long chunk,CLoadLog*log){assert(WActive&&file==WFileAddress&&data&&WDataAlive&&chunk==ExpectedChunk&&log==Log);Boundary(91);if(WParseFail)Log->Valid=false;}
+-CBankData* __fastcall ReadMetadataData(void*file){assert(WActive&&file==WFileAddress);Boundary(94);if(WMetadataNull)return 0;WAllocating=true;CBankData*p=new CBankData;WAllocating=false;return p;}
++template<class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source){void* file=source;assert(WActive&&file==WFileAddress);Boundary(94);if(WMetadataNull)return 0;WAllocating=true;CBankData*p=new CBankData;WAllocating=false;return p;}
+ CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
+ COMPARATORS(CNamedIndex)
+ void CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){assert(false);}
+@@ -464,7 +327,7 @@ static WPlan WOracle(unsigned codec){
+ }
+ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned fault){
+  WLogAlive=WFileOpen=WInsideRight=WAllocating=false;WDataAlive=WProcessorAlive=WFileDtors=WConversions=WLoads=WStringCount=0;WHeap=0;
+- OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->Deferred=55;Host->HighestPriority=99;FaultAt=fault;
++ OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->m_bDeferred=55;Host->m_highestPriority=99;FaultAt=fault;
+  bool caught=false,result=false;WActive=Active=true;
+ #ifdef TEST_UNWIND
+  try{result=OpenBankFile(&manager,WPath,Host,WSettings);}catch(const std::bad_alloc&){caught=true;}
+@@ -480,13 +343,13 @@ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned faul
+ }
+ int main(){
+  assert(TestDeferredBody()==0);
+- FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;
++ FixtureFile file;FixtureFileManager manager;WFileAddress=&file;memset(HostRaw,0xa5,sizeof(HostRaw));Host=reinterpret_cast<CStreamSoundBank*>(HostRaw);static unsigned char criteria[0x20],numbers[0x20];
+  const char*names[]={"a.lug","UPPER.LUG","b.lut","UPPER.LUT","c.met","UPPER.MET","x.ogg","","x","wide?.bad"};
+  const unsigned codecs[]={0,0,1,1,2,2,3,3,3,3};const unsigned long chunks[]={1,2048,8192};
+  for(unsigned name=0;name<10;++name)for(unsigned open=0;open<2;++open)for(unsigned mode=0;mode<4;++mode)for(unsigned cfg=0;cfg<3;++cfg)for(unsigned bits=0;bits<64;++bits){
+   strcpy(WName,names[name]);unsigned short path[256];unsigned i=0;for(;WName[i];++i)path[i]=(unsigned char)WName[i];path[i]=0;if(name==9)path[4]=0x1234;WPath=path;
+   WCanOpen=open!=0;WParseFail=mode==1;WProcessFail=mode==2;WMetadataNull=mode==3;ExpectedChunk=chunks[cfg];
+-  SBankRequest settings={bits&1?&criteria:0,bits&2?(void*)&numbers:0,chunks[cfg],(bits&1)!=0,(bits&2)!=0,(bits&4)!=0,(bits&8)!=0,(bits&16)!=0,(bits&32)!=0};WSettings=&settings;
++  SBankRequest settings;settings.CriteriaTriggers=bits&1?reinterpret_cast<CItemDispatcher*>(criteria):0;settings.NumberTriggers=bits&2?reinterpret_cast<CItemDispatcher*>(numbers):0;settings.Chunk=chunks[cfg];settings.SampleNameTriggers=(bits&1)!=0;settings.NamedTriggers=(bits&2)!=0;settings.Option76=(bits&4)!=0;settings.Option74=(bits&8)!=0;settings.Option75=(bits&16)!=0;settings.EnableBothExtra=(bits&32)!=0;WSettings=&settings;
+   Mode=mode==3?2:0;Version=mode==1?-1:4;Count=mode==2?0:2;Priority=-7;Composite=64;
+   for(i=0;i<5;++i){Input[i].Key=(fable_i32)i-2;Input[i].Length=10+(fable_i32)i;Input[i].Offset=(fable_i32)i*16;}
+   WPlan p=WOracle(codecs[name]);unsigned boundaries=WRun(manager,p,0);
+diff --git a/rebuild/tests/00/c2/CBankProcessor_AddDriver_00c2e2b0_test.cpp b/rebuild/tests/00/c2/CBankProcessor_AddDriver_00c2e2b0_test.cpp
+index c077a32ab3..02a3379233 100644
+--- a/rebuild/tests/00/c2/CBankProcessor_AddDriver_00c2e2b0_test.cpp
++++ b/rebuild/tests/00/c2/CBankProcessor_AddDriver_00c2e2b0_test.cpp
+@@ -1,3 +1,4 @@
++#define FABLE_RETAIL_BANK_CLASS
+ #define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+@@ -145,7 +146,7 @@ inline CString& __fastcall CString::operator<<(const char* text){
+ inline CString& __fastcall CString::operator<<(unsigned long v){
+     check(v==27 && stage==3); stage=4; return *this;
+ }
+-inline CDriver* CScriptHost::CreateDriver(CSample* s,const CSoundPlayParameters& p){
++inline CDriver* CStreamSoundBank::CreateDriver(CSample* s,const CSoundPlayParameters& p){
+     check((void*)this==owner->m_pManager && (void*)s==&sample && &p==current && stage==1);
+     stage=5;return (CDriver*)&driver;
+ }
+@@ -156,11 +157,11 @@ inline void CIndexMap_00c3ab50::Add(CLoadLog* log,void* p,unsigned long id){
+ int main(){
+     retainSetters();
+     require(&CIndexMap_00c3b160::Get); require(&CIndexMap_00c3ab50::Add);
+-    require(&CLoadLog::AddMessage); require(&CScriptHost::CreateDriver);
++    require(&CLoadLog::AddMessage); require(&CStreamSoundBank::CreateDriver);
+     CString& (__fastcall CString::*text)(const char*)=&CString::operator<<;
+     CString& (__fastcall CString::*number)(unsigned long)=&CString::operator<<;
+     require(text); require(number);
+-    Image<CBankProcessor> proc; Image<CLoadLog> log; Image<CScriptHost> host;
++    Image<CBankProcessor> proc; Image<CLoadLog> log; Image<CStreamSoundBank> host;
+     owner=proc.reset(); owner->m_pLog=log.reset(); owner->m_pManager=host.reset();
+     CSoundPlayParameters force;
+     for(unsigned n=0;n<16384;++n){
+diff --git a/rebuild/tests/00/c2/CBankProcessor_CBankProcessor_00c2e0c0_test.cpp b/rebuild/tests/00/c2/CBankProcessor_CBankProcessor_00c2e0c0_test.cpp
+index 0690673f18..783224fa91 100644
+--- a/rebuild/tests/00/c2/CBankProcessor_CBankProcessor_00c2e0c0_test.cpp
++++ b/rebuild/tests/00/c2/CBankProcessor_CBankProcessor_00c2e0c0_test.cpp
+@@ -1,15 +1,15 @@
+ #include <cstdio>
+ static int g_drivers = 0, g_samples = 0;
+-class CBankData; class CScriptHost; class CLoadLog;
++class CBankData; class CStreamSoundBank; class CLoadLog;
+ class CDriverMap { unsigned char _body[0x30]; public: CDriverMap() { ++g_drivers; } ~CDriverMap() { } };
+ class CSampleMap { unsigned char _body[0x30]; public: CSampleMap() { ++g_samples; } ~CSampleMap() { } };
+ class CBankProcessor {
+ public:
+-    CBankData* m_pData; CScriptHost* m_pManager; CLoadLog* m_pLog;
++    CBankData* m_pData; CStreamSoundBank* m_pManager; CLoadLog* m_pLog;
+     CDriverMap m_drivers; CSampleMap m_samples;
+     void* m_pCriteriaTriggers; void* m_pNumberTriggers;
+     bool m_option74, m_option75, m_option76, m_option77, m_option78, m_option79, m_option7a;
+-    CBankProcessor(CBankData* data, CScriptHost* manager, CLoadLog* log)
++    CBankProcessor(CBankData* data, CStreamSoundBank* manager, CLoadLog* log)
+         : m_pData(data), m_pManager(manager), m_pLog(log)
+     {
+         m_pCriteriaTriggers = 0; m_pNumberTriggers = 0;
+@@ -20,7 +20,7 @@ public:
+ int main()
+ {
+     int a, b, c;
+-    CBankProcessor p((CBankData*)&a, (CScriptHost*)&b, (CLoadLog*)&c);
++    CBankProcessor p((CBankData*)&a, (CStreamSoundBank*)&b, (CLoadLog*)&c);
+     bool ok = (void*)p.m_pData == &a && (void*)p.m_pManager == &b && (void*)p.m_pLog == &c && g_drivers == 1 && g_samples == 1
+         && p.m_pCriteriaTriggers == 0 && p.m_pNumberTriggers == 0 && !p.m_option74 && !p.m_option7a
+         && (char*)&p.m_samples - (char*)&p == 0x3c && (char*)&p.m_option7a - (char*)&p == 0x7a;
+diff --git a/rebuild/tests/00/c2/unattributed_CCombatEventSourceCreateParryBlockEvent00c2c7e0_00c2c7e0_test.cpp b/rebuild/tests/00/c2/unattributed_CCombatEventSourceCreateParryBlockEvent00c2c7e0_00c2c7e0_test.cpp
+index 8f96fea619..d219c6e25c 100644
+--- a/rebuild/tests/00/c2/unattributed_CCombatEventSourceCreateParryBlockEvent00c2c7e0_00c2c7e0_test.cpp
++++ b/rebuild/tests/00/c2/unattributed_CCombatEventSourceCreateParryBlockEvent00c2c7e0_00c2c7e0_test.cpp
+@@ -74,7 +74,7 @@ template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedLi
+ template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
+ template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+ {
+-    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(reinterpret_cast<CSoundAtmosChannel*>(this->GetItemByIndex(i))->m_pGroup) == bank) return this->GetItemByIndex(i);
+     return 0;
+ }
+ static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
+@@ -83,7 +83,7 @@ static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere s
+     return system;
+ }
+ static int g_noMemory = 0; void* __cdecl operator new(unsigned int size) { return g_noMemory ? 0 : std::malloc(size); }
+-static CDriverGroup* g_group = 0; CDriverGroup* CScriptHost::FindGroup(unsigned long number) { Log("FindGroup"); g_a[2] = this; g_n[0] = (long)number; return g_group; }
++static CDriverGroup* g_group = 0; CDriverGroup* CStreamSoundBank::FindGroup(unsigned long number) { Log("FindGroup"); g_a[2] = this; g_n[0] = (long)number; return g_group; }
+ void CDispatcherA_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("first"); g_a[3] = this; g_a[4] = channel; }  void CDispatcherB_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("second"); g_a[5] = this; g_a[6] = channel; }
+ static int Check()
+ {
+diff --git a/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp b/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp
+index 6c441a8040..768814e050 100644
+--- a/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp
++++ b/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp
+@@ -1,14 +1,11 @@
++// 0x00C31990: the constructor of the serialise parser for writing clears the reader and keeps the writer. Runs the row's own code.
+ #include <cstdio>
+-// Behaviour model of 0x00C31990: first word cleared, argument kept.
+-struct CValueHolder {
+-    void* m_pFirst; void* m_pValue;
+-    CValueHolder(void* value) : m_pFirst(0), m_pValue(value) {}
+-};
++#include "../src/compiled/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp"
+ int main()
+ {
+-    int v = 3;
+-    CValueHolder h(&v);
+-    if (h.m_pFirst != 0 || h.m_pValue != &v) { std::printf("00c31990_TEST FAIL\n"); return 1; }
++    static int writer;
++    PKSerialiseCParser parser(reinterpret_cast<PKSerialiseCWriter*>(&writer));
++    if (parser.pReader != 0 || parser.pWriter != reinterpret_cast<PKSerialiseCWriter*>(&writer)) { std::printf("00c31990_TEST FAIL\n"); return 1; }
+     std::printf("00c31990_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp b/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp
+index b7b4d56cf5..9f561900a2 100644
+--- a/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01211de8_01211de8_test.cpp
+@@ -1,502 +1,12 @@
+-// Self-contained shared-object bank-loader behavior and unwind test.
+-#define FABLE_RETAIL_PASS23_HOST_TEST_ABI
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __stdcall
+-#define __cdecl
+-#endif
+-#include <assert.h>
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <string.h>
+-#include <new>
+-#if !defined(_MSC_VER) || defined(_CPPUNWIND)
+-#define TEST_UNWIND
+-#endif
+-// 00c16f00 ReadDeferredBank
+-// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+-// Flags: /EHsc
+-#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+-#include "libpk/CBankProcessor.h"
+-#include "libpk/PKCAutoFile.h"
+-// Complete genuine four-logical-argument deferred loader. Under its native
+-// EHsc policy this selected857Bbody is exact; genuine callers below supply
+-// optimizer visibility, with their own code-generation residues unclaimed.
+-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+-#include "libpk/CScriptHost.h"
+-#if defined(_MSC_VER)
+-// RTM selects scalar allocation for POD arrays unless array operators are declared.
+-// Native PE imports prove array new[]/delete[]; GNU uses its standard declarations.
+-void* __cdecl operator new[](size_t size);
+-void __cdecl operator delete[](void* pointer) throw();
+-#endif
+-static long HasBankSegments(CSegmentFile* file);
+-static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CScriptHost* host, const SBankRequest* request)
+-{
+-    CSegmentFile reader(file, request->Chunk);
+-    if (reader.ErrorCount) {
+-        log->AddError() << "There were problems decoding the file segment structure";
+-        return;
+-    }
+-    long version = ReadBankInfoCount(&reader);
+-    if (version < 0) {
+-        log->AddError() << "Could not extract the version number";
+-        return;
+-    }
+-    if (!HasBankSegments(&reader)) {
+-        log->AddError() << "This bank is not a normal LUG!";
+-        return;
+-    }
+-    if (version != 4) {
+-        log->AddError() << "Expecting deferred bank version number " << 4L << "... got " << version;
+-        return;
+-    }
+-    if (reader.OpenSegment(CString("LHAudioBankCompData")) < 0) {
+-        log->AddError() << "Could not open the composite data segment";
+-        return;
+-    }
+-    fable_u32 compData = reader.GetPosition();
+-    if (reader.OpenSegment(CString("LHAudioBankLookupTable")) < 0) {
+-        log->AddError() << "Could not open the lookup table";
+-        return;
+-    }
+-    fable_i32 highestPriority;
+-    if (reader.Read(&highestPriority, 4) < 4) {
+-        log->AddError() << "Could not read the highest priority";
+-        return;
+-    }
+-    fable_u32 count;
+-    if (reader.Read(&count, 4) < 4) {
+-        log->AddError() << "Could not read the number of samples";
+-        return;
+-    }
+-    if (count == 0)
+-        return;
+-    SLookupEntry* table = new SLookupEntry[count];
+-    if (reader.Read(table, count * sizeof(SLookupEntry)) < (int)(count * sizeof(SLookupEntry))) {
+-        delete[] table;
+-        log->AddError() << "Could not read in the lookup table";
+-        return;
+-    }
+-    for (unsigned long i = 0; i < count; ++i)
+-        host->QueueEvent(table[i].Key, table[i].Offset + compData, table[i].Length);
+-    host->HighestPriority = highestPriority;
+-    host->Deferred = 1;
+-    delete[] table;
+-}
+-
+-// Genuine complete file-local helper body recovered from both native203B and
+-// historicalhand433/766. Ordinary static visibility is tried before any policy.
+-// Native private convention consumesESI; audit must verify actual emitted ABI.
+-static long HasBankSegments(CSegmentFile* file)
+-{
+-    bool missing = file->OpenSegment(CString("LHAudioBankLookupTable")) < 0
+-                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
+-    return !missing;
+-}
++// Unwind test for 0x01211DE8: the unwind code of 0x00C16F00 that destroys the file reader (~CSegmentFile 0x00C2DBE0). The test of 0x00C16F00 runs the row's own code with every kind
++// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
++#define main TestOfTheParent
++#include "../tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp"
++#undef main
+ 
+-void __fastcall WideToMultiByte(const unsigned short*,char*,int);
+-void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
+-CBankData* __fastcall ReadMetadataData(void*);
+-static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
++int main()
+ {
 - CBankProcessor processor(data,bank,log);
 - processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
 - processor.m_pNumberTriggers=settings->NumberTriggers;
@@ -962,7 +1127,10 @@ index b7b4d56cf5..9f561900a2 100644
 -  assert(!strcmp(ErrorBuffer,plan.Error)&&WFileDtors==1&&WConversions==(WCanOpen?2U:1U)&&!Array&&Allocations==Deletions);++WNormal;
 - }else{assert(caught&&FaultCalls==fault);if(Array){assert(Allocations==1&&!Deletions);free(Array);Array=0;}++WThrows;}
 - WActive=Active=false;return FaultCalls;
--}
++    if (TestOfTheParent()) return 1;
++    puts("01211de8_TEST PASS");
++    return 0;
+ }
 -int main(){
 - assert(TestDeferredBody()==0);
 - FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;
@@ -1025,14 +1193,7 @@ index 5a82112772..19df6894d5 100644
 -#endif
 -static long HasBankSegments(CSegmentFile* file);
 -static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CScriptHost* host, const SBankRequest* request)
-+// Unwind test for 0x01211DF3: the unwind code of 0x00C16F00 that destroys a temporary string of its error texts (~CString 0x00C0BA40). The test of 0x00C16F00 runs the row's own code with every kind
-+// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
-+#define main TestOfTheParent
-+#include "../tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp"
-+#undef main
-+
-+int main()
- {
+-{
 -    CSegmentFile reader(file, request->Chunk);
 -    if (reader.ErrorCount) {
 -        log->AddError() << "There were problems decoding the file segment structure";
@@ -1083,10 +1244,7 @@ index 5a82112772..19df6894d5 100644
 -    host->HighestPriority = highestPriority;
 -    host->Deferred = 1;
 -    delete[] table;
-+    if (TestOfTheParent()) return 1;
-+    puts("01211df3_TEST PASS");
-+    return 0;
- }
+-}
 -
 -// Genuine complete file-local helper body recovered from both native203B and
 -// historicalhand433/766. Ordinary static visibility is tried before any policy.
@@ -1097,12 +1255,18 @@ index 5a82112772..19df6894d5 100644
 -                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
 -    return !missing;
 -}
--
++// Unwind test for 0x01211DF3: the unwind code of 0x00C16F00 that destroys a temporary string of its error texts (~CString 0x00C0BA40). The test of 0x00C16F00 runs the row's own code with every kind
++// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
++#define main TestOfTheParent
++#include "../tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp"
++#undef main
+ 
 -void __fastcall WideToMultiByte(const unsigned short*,char*,int);
 -void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
 -CBankData* __fastcall ReadMetadataData(void*);
 -static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
--{
++int main()
+ {
 - CBankProcessor processor(data,bank,log);
 - processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
 - processor.m_pNumberTriggers=settings->NumberTriggers;
@@ -1480,7 +1644,10 @@ index 5a82112772..19df6894d5 100644
 -  assert(!strcmp(ErrorBuffer,plan.Error)&&WFileDtors==1&&WConversions==(WCanOpen?2U:1U)&&!Array&&Allocations==Deletions);++WNormal;
 - }else{assert(caught&&FaultCalls==fault);if(Array){assert(Allocations==1&&!Deletions);free(Array);Array=0;}++WThrows;}
 - WActive=Active=false;return FaultCalls;
--}
++    if (TestOfTheParent()) return 1;
++    puts("01211df3_TEST PASS");
++    return 0;
+ }
 -int main(){
 - assert(TestDeferredBody()==0);
 - FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;
@@ -1543,14 +1710,7 @@ index c37d01b25b..67f5011e9e 100644
 -#endif
 -static long HasBankSegments(CSegmentFile* file);
 -static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CScriptHost* host, const SBankRequest* request)
-+// Unwind test for 0x01211DFE: the unwind code of 0x00C16F00 that destroys a temporary string of its error texts (~CString 0x00C0BA40). The test of 0x00C16F00 runs the row's own code with every kind
-+// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
-+#define main TestOfTheParent
-+#include "../tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp"
-+#undef main
-+
-+int main()
- {
+-{
 -    CSegmentFile reader(file, request->Chunk);
 -    if (reader.ErrorCount) {
 -        log->AddError() << "There were problems decoding the file segment structure";
@@ -1601,10 +1761,7 @@ index c37d01b25b..67f5011e9e 100644
 -    host->HighestPriority = highestPriority;
 -    host->Deferred = 1;
 -    delete[] table;
-+    if (TestOfTheParent()) return 1;
-+    puts("01211dfe_TEST PASS");
-+    return 0;
- }
+-}
 -
 -// Genuine complete file-local helper body recovered from both native203B and
 -// historicalhand433/766. Ordinary static visibility is tried before any policy.
@@ -1615,12 +1772,18 @@ index c37d01b25b..67f5011e9e 100644
 -                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
 -    return !missing;
 -}
--
++// Unwind test for 0x01211DFE: the unwind code of 0x00C16F00 that destroys a temporary string of its error texts (~CString 0x00C0BA40). The test of 0x00C16F00 runs the row's own code with every kind
++// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
++#define main TestOfTheParent
++#include "../tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp"
++#undef main
+ 
 -void __fastcall WideToMultiByte(const unsigned short*,char*,int);
 -void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
 -CBankData* __fastcall ReadMetadataData(void*);
 -static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
--{
++int main()
+ {
 - CBankProcessor processor(data,bank,log);
 - processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
 - processor.m_pNumberTriggers=settings->NumberTriggers;
@@ -1998,7 +2161,10 @@ index c37d01b25b..67f5011e9e 100644
 -  assert(!strcmp(ErrorBuffer,plan.Error)&&WFileDtors==1&&WConversions==(WCanOpen?2U:1U)&&!Array&&Allocations==Deletions);++WNormal;
 - }else{assert(caught&&FaultCalls==fault);if(Array){assert(Allocations==1&&!Deletions);free(Array);Array=0;}++WThrows;}
 - WActive=Active=false;return FaultCalls;
--}
++    if (TestOfTheParent()) return 1;
++    puts("01211dfe_TEST PASS");
++    return 0;
+ }
 -int main(){
 - assert(TestDeferredBody()==0);
 - FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;
@@ -2061,14 +2227,7 @@ index 58e63b6a01..50e4563a06 100644
 -#endif
 -static long HasBankSegments(CSegmentFile* file);
 -static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CScriptHost* host, const SBankRequest* request)
-+// Unwind test for 0x01211E82: the unwind code of 0x00C17640 that destroys the log (~CLoadLog 0x00C30940). The test of 0x00C17640 runs the row's own code with every kind
-+// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
-+#define main TestOfTheParent
-+#include "../tests/00/c1/global_OpenBankFile_00c17640_test.cpp"
-+#undef main
-+
-+int main()
- {
+-{
 -    CSegmentFile reader(file, request->Chunk);
 -    if (reader.ErrorCount) {
 -        log->AddError() << "There were problems decoding the file segment structure";
@@ -2119,10 +2278,7 @@ index 58e63b6a01..50e4563a06 100644
 -    host->HighestPriority = highestPriority;
 -    host->Deferred = 1;
 -    delete[] table;
-+    if (TestOfTheParent()) return 1;
-+    puts("01211e82_TEST PASS");
-+    return 0;
- }
+-}
 -
 -// Genuine complete file-local helper body recovered from both native203B and
 -// historicalhand433/766. Ordinary static visibility is tried before any policy.
@@ -2133,12 +2289,18 @@ index 58e63b6a01..50e4563a06 100644
 -                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
 -    return !missing;
 -}
--
++// Unwind test for 0x01211E82: the unwind code of 0x00C17640 that destroys the log (~CLoadLog 0x00C30940). The test of 0x00C17640 runs the row's own code with every kind
++// of file, fault and option; built with /EHsc it throws at each step and checks that every temporary object is destroyed once.
++#define main TestOfTheParent
++#include "../tests/00/c1/global_OpenBankFile_00c17640_test.cpp"
++#undef main
+ 
 -void __fastcall WideToMultiByte(const unsigned short*,char*,int);
 -void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
 -CBankData* __fastcall ReadMetadataData(void*);
 -static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
--{
++int main()
+ {
 - CBankProcessor processor(data,bank,log);
 - processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
 - processor.m_pNumberTriggers=settings->NumberTriggers;
@@ -2516,7 +2678,10 @@ index 58e63b6a01..50e4563a06 100644
 -  assert(!strcmp(ErrorBuffer,plan.Error)&&WFileDtors==1&&WConversions==(WCanOpen?2U:1U)&&!Array&&Allocations==Deletions);++WNormal;
 - }else{assert(caught&&FaultCalls==fault);if(Array){assert(Allocations==1&&!Deletions);free(Array);Array=0;}++WThrows;}
 - WActive=Active=false;return FaultCalls;
--}
++    if (TestOfTheParent()) return 1;
++    puts("01211e82_TEST PASS");
++    return 0;
+ }
 -int main(){
 - assert(TestDeferredBody()==0);
 - FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;

@@ -50,10 +50,14 @@
 #define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
 #define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
 #define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+namespace NCreatureMode { class CModeStrafe; }   // named as a friend under the next switch
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
 #include "fable_string.h"
 #include "engine/C3DVector.h"
 #include "engine/CThingCreatureBase.h"
+#pragma optimize("s", on)   // the constructor of CAnimInit 0x005B33F4 is size code
 #include "engine/CAnimInit.h"
+#pragma optimize("", on)
 #include "engine/CAnimSet.h"
 #include "engine/CAnimateThing.h"
 #include "engine/CAnimateThingUpdate.h"

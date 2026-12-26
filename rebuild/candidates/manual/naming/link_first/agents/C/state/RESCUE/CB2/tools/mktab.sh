@@ -50,7 +50,7 @@ PY
 RB=$LT/naming_batch/respell_batch.py
 nice -n 10 python3 $RB prep $D/$K.tsv $D/$K --cache $CENSUS_CACHE || exit 1
 git apply "${PX[@]}" $6 || exit 1
-nice -n 10 python3 $RB build $D/$K.tsv $D/$K --hand $D/HAND.tsv --kit-id $K --cache $CENSUS_CACHE --headers $([ -f $L/extra/$K/MODEL.tsv ] && echo --model $L/extra/$K/MODEL.tsv) ${7:+--pk-debt $7} || exit 1
+nice -n 10 python3 $RB build $D/$K.tsv $D/$K --hand $D/HAND.tsv --kit-id $K --cache $CENSUS_CACHE --headers $([ -f $L/extra/$K/MODEL.tsv ] && echo --model $L/extra/$K/MODEL.tsv) ${7:+--pk-debt $7} $([ -f $L/extra/$K/DIFFCOPY_REF.tsv ] && echo --harmless $L/extra/$K) || exit 1
 for f in $NEWF; do
   mkdir -p $(dirname $D/$K/stage/$f); git show HEAD:$f > $D/$K/stage/$f
   printf '%s\t%s\t%s\tstage/%s\tadd\t\n' $f $(sha1sum < $D/$K/stage/$f | cut -d' ' -f1) $(wc -l < $D/$K/stage/$f) $f >> $D/$K/FILES.tsv

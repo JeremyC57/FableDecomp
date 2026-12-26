@@ -24,7 +24,7 @@
 #include "engine/CDataOutputStream.h"
 
 // 0x00993EB0, of the same source file: expanded at both calls.
-inline void CDataOutputStream::WriteSLONG(long value)
+void CDataOutputStream::WriteSLONG(long value)
 {
     Write(&value, 4);
 }

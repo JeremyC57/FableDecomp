@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp b/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp
+index 47d4d45..1368cb9 100644
+--- a/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp
++++ b/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp
+@@ -10,48 +10,13 @@
+ // `_Retail` models carry the constructors the flat headers cannot. Both copy constructors are compiler-generated (memberwise): the base's is inlined,
+ // the derived one is spelled out so its `??0` is emitted; the z_stream is a POD struct, which VC7.1
+ // copies as a `rep movsd` block through esi/edi, and the bools are copied byte by byte.
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_CTOR_OUTOFLINE
++#include <new>
+ #include "engine/CCompressorZlib.h"
+-#include "engine/CACompressor.h"
+ 
+-struct z_stream_s {                                             // zlib 1.2.1 stream (56 bytes)
+-    unsigned char* next_in;  unsigned int avail_in;  unsigned long total_in;
+-    unsigned char* next_out; unsigned int avail_out; unsigned long total_out;
+-    char* msg; void* state;
+-    void* (__cdecl* zalloc)(void*, unsigned int, unsigned int);
+-    void  (__cdecl* zfree)(void*, void*);
+-    void* opaque; int data_type; unsigned long adler; unsigned long reserved;
+-};
+-
+-template<class T> struct CRetailVector {                        // retail std::vector: {first, last, end}
+-    T* first; T* last; T* end_of_storage;
+-    CRetailVector(const CRetailVector& other);                  // 0x005290E0
+-};
+-
+-struct CACompressor_Retail {                                    // 0x1c bytes in retail
+-    virtual void v00();                                         // vtable 0x0129B424
+-    void*         Workspace;                                    // +0x04
+-    unsigned long WorkspaceSize;                                // +0x08
+-    bool          CompressionOn;                                // +0x0c
+-    CRetailVector<unsigned char> OwnWorkspace;                  // +0x10
+-};
+-
+-struct CCompressorZlib_Retail : CACompressor_Retail {
+-    z_stream_s Stream;                                          // +0x1c
+-    bool       ZlibInitialised;                                 // +0x54
+-    bool       Compressing;                                     // +0x55
+-    bool       ErrorFlag;                                       // +0x56
+-    virtual void v00();                                         // own vtable 0x01245974
+-    CCompressorZlib_Retail(const CCompressorZlib_Retail& other);
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == 0x58);
+-FABLE_STATIC_ASSERT(sizeof(CCompressorZlib) == sizeof(CCompressorZlib_Retail)); // engine header: retail STLport 4.6 layout
+-
+-CCompressorZlib_Retail::CCompressorZlib_Retail(const CCompressorZlib_Retail& other)
+-    : CACompressor_Retail(other)
+-    , Stream(other.Stream)
+-    , ZlibInitialised(other.ZlibInitialised)
+-    , Compressing(other.Compressing)
+-    , ErrorFlag(other.ErrorFlag)
+-{
+-}
+\ No newline at end of file
++namespace {
++void CopyOne(void* place, const CCompressorZlib& other) { new (place) CCompressorZlib(other); }   // Fidelity: scaffolding, not retail; it makes the compiler write its copy constructor
++}

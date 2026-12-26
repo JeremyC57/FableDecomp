@@ -54,8 +54,9 @@ CScriptThing CGameScriptThing::MsgWhoHitMe() const
         CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
         long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
         long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
-        const CTCEntityEvents* events;
-        if (PThing->PeekTC(&events)) {
+        const CThing* thing = PThing.operator->();
+        if (thing->HasTC(TCI_ENTITY_EVENTS)) {
+            const CTCEntityEvents* events = GFDebugPDynamicCast(&thing->GetTC(TCI_ENTITY_EVENTS), (const CTCEntityEvents*)0);
             const NEntityEvents::CEventHitBy* event;
             if (events->GetEvent(&event, CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn>(
                     NEntityEvents::CIsHitEventHasHitByThing(), NEntityEvents::CIsEventCreatedAfter(last_frame), NEntityEvents::CIsEventCreatedBeforeOrOn(current_frame))))

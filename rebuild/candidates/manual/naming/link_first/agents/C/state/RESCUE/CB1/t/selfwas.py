@@ -20,6 +20,6 @@ for k in sys.argv[1:]:
                 q=q.rstrip('.,;'); n+=1
                 if leaf and q==leaf[0]: same+=1; print(k,a,'SAME AS LEAF',q[:100])
                 elif q not in old.get(a,set())|hand.get(a,set()): wrong+=1; print(k,a,'NOT HEAD\'S SELF',q[:90],'HEAD',list(old.get(a,['-']))[0][:90])
-            for q in re.findall(r'\(kit (C_\w+)',x):
+            for q in re.findall(r'\(kit ((?:C|R[0-9])_\w+)',x):
                 if q!=k: lab+=1; print(k,a,'LABEL',q,x[:110])
     print(k,'self-was lines',n,'same as leaf',same,'not HEAD self',wrong,'other kit label',lab)

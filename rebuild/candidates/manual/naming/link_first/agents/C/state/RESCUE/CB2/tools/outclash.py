@@ -71,6 +71,7 @@ for a,xs in sorted(todo.items()):
     for x in xs:
         o=comp(x)
         if not o: print('NOOBJ',x); continue
+        if os.path.samefile(o,h): print(f'SAMEUNIT {x} is a thin row of {a}, read by no gate step against its own parent (strongdef_check.py, line 14)'); continue   # 2026-12-26, 00bc5e10
         k,used=coff(o); seen+=1
         if n not in k: continue
         if hk=='strong' or k[n]=='strong': bad+=1; print(f'CLASH {a} {hk} v {x} {k[n]} {n[:110]}'); continue

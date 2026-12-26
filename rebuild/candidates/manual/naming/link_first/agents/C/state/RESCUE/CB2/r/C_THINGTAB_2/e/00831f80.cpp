@@ -68,6 +68,9 @@
 #define FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES
 #include "fable_string.h"
 #include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingAICreature   // its deleting destructor 0x004D6931 is size code
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
 #include "engine/CThingAICreature.h"
 
 CThingAICreature::CThingAICreature()

@@ -46,6 +46,11 @@ old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) no
 for l in open(D+'/pick.txt'):
     if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
 if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read() or 'READ ALL' not in t or 'READ ALL' not in open(D+'/head.out').read(): print(K,'READER FAILED')
+rf='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/extra/%s/DIFFCOPY_REF.tsv'%K   # 2026-12-26: copies that A let in as open work (C_STREAMTAB_1); the gate proves each of them again (harmless_copy.py)
+import os
+nm={(q[1],q[2]) for q in (l.rstrip('\n').split('\t') for l in open(rf)) if len(q)>3} if os.path.exists(rf) else set()
+opn=[l for l in new if any(a in l.split('\t')[0]+' '+l.split('\t')[1] and s==l.split('\t')[-1] for a,s in nm)]; new=[l for l in new if l not in opn]
+for l in opn: print('OPEN COPY',l[:260])
 for l in new: print('NEWDIFF',l[:260])
 H='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/HAND0.tsv'%K; import os
 kn={q[2] for q in (l.rstrip('\n').split('\t') for l in open(H)) if len(q)>2 and q[1]!=q[2]} if os.path.exists(H) else set()   # CB1's kitname.sh: a differing copy under a name that the kit gives, at HEAD too

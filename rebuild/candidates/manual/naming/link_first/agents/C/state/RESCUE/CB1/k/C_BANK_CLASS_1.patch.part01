@@ -1,7 +1,8 @@
 diff --git a/rebuild/include/engine/CString.h b/rebuild/include/engine/CString.h
+index 2b8ccd30e0..2fb0d98f48 100644
 --- a/rebuild/include/engine/CString.h
 +++ b/rebuild/include/engine/CString.h
-@@ -26,7 +26,11 @@
+@@ -26,8 +26,12 @@ class CString {
  public:
      char* m_pchData;
  #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
@@ -9,11 +10,13 @@ diff --git a/rebuild/include/engine/CString.h b/rebuild/include/engine/CString.h
 +    CString& __fastcall operator<<(const void* pointer);       // 0x00C0DF20: appends the pointer itself with "%p"
 +#else
      CString& __fastcall operator<<(const unsigned short* text); // Native C0DF20 wide appender.
-+#endif
  #endif
++#endif
  #if defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
      // Actual MFC methods called by native decoder classification C73A00.
+     CString Right(int count) const;
 diff --git a/rebuild/include/engine/PKSerialiseCParser.h b/rebuild/include/engine/PKSerialiseCParser.h
+index f7a7e09b12..5601f5dd7e 100644
 --- a/rebuild/include/engine/PKSerialiseCParser.h
 +++ b/rebuild/include/engine/PKSerialiseCParser.h
 @@ -9,7 +9,13 @@
@@ -31,9 +34,10 @@ diff --git a/rebuild/include/engine/PKSerialiseCParser.h b/rebuild/include/engin
  #ifdef FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
   // Retail opt-in: the transfers that the records of a bank call. Each passes its value and the size in bytes to Transfer. Descriptive names; declarations only.
 diff --git a/rebuild/include/libpk/CAudioFormat.h b/rebuild/include/libpk/CAudioFormat.h
+index ea43a4232b..a700e1d48b 100644
 --- a/rebuild/include/libpk/CAudioFormat.h
 +++ b/rebuild/include/libpk/CAudioFormat.h
-@@ -4,6 +4,17 @@
+@@ -4,6 +4,17 @@ struct CAudioFormat {
      unsigned long m_length, m_loopStart, m_loopEnd;
      unsigned short m_channels, m_codec;
      unsigned long m_sampleRate;
@@ -52,6 +56,7 @@ diff --git a/rebuild/include/libpk/CAudioFormat.h b/rebuild/include/libpk/CAudio
  #ifdef FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
      unsigned long BytesToSamples(unsigned long);
 diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBankProcessor.h
+index e90d8fe685..5a2a35c85d 100644
 --- a/rebuild/include/libpk/CBankProcessor.h
 +++ b/rebuild/include/libpk/CBankProcessor.h
 @@ -1,11 +1,20 @@
@@ -75,7 +80,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
  #include "libpk/PKCTRList.h"
  #include "libpk/PKCTRRedblackTree.h"
  #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-@@ -219,10 +228,14 @@
+@@ -219,10 +228,14 @@ class CSampleIndexMap:public PKCTRList<SSampleIndexNode>{public:
  };
  #endif
  struct CBankProcessor{
@@ -91,7 +96,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
   // Same size and offsets. Declaration only.
   void AddSample(const SSampleHeader* header);                       // 0x00C2E190
   CBankData*m_pData;CScriptHost*m_pManager;CLoadLog*m_pLog;
-@@ -253,7 +266,7 @@
+@@ -253,7 +266,7 @@ struct CBankProcessor{
  #endif
   bool m_bSampleNameTriggers,m_bNamedTriggers;
   void AddSampleNameTriggers();
@@ -182,6 +187,7 @@ index 0da82115cf..0e89b4eee2 100644
  #endif
      CSample* m_pSample;
 diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDriverGroup.h
+index 8a52b31f94..ed08fce14c 100644
 --- a/rebuild/include/libpk/CDriverGroup.h
 +++ b/rebuild/include/libpk/CDriverGroup.h
 @@ -9,7 +9,11 @@
@@ -196,7 +202,7 @@ diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDrive
  struct CDriver;
  struct CBlendEntry;
  struct CDriverGroup {
-@@ -25,7 +29,7 @@
+@@ -25,7 +29,7 @@ struct CDriverGroup {
  #ifdef FABLE_RETAIL_CDRIVERGROUP_COUNTS
      unsigned long GetOtherDriverCount() const;         // 0x00C1E750, the size of the second list
  #endif
@@ -206,9 +212,10 @@ diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDrive
  #endif
  };
 diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
+index 935d314f70..c0bf932b40 100644
 --- a/rebuild/include/libpk/CItem.h
 +++ b/rebuild/include/libpk/CItem.h
-@@ -238,7 +238,14 @@
+@@ -238,7 +238,14 @@ struct CItemDispatcher {                            // 0x20 bytes, no table of i
      ~CItemDispatcher();                             // 0x00C10320: detaches and deletes every item
      void ValidateAllItems();                        // 0x00C102B0
      void RunAllItems();                             // 0x00C10400
@@ -224,9 +231,10 @@ diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
      CItemList m_names;                              // +0x10
  };
 diff --git a/rebuild/include/libpk/CSoundAtmos.h b/rebuild/include/libpk/CSoundAtmos.h
+index dc8ac33dd9..b87318300a 100644
 --- a/rebuild/include/libpk/CSoundAtmos.h
 +++ b/rebuild/include/libpk/CSoundAtmos.h
-@@ -155,7 +155,7 @@
+@@ -155,7 +155,7 @@ public:
  };
  #ifdef FABLE_RETAIL_CSOUNDATMOSCHANNEL_GETBANK                          // for the comparators: the group's class
  #include "libpk/CDriverGroup.h"
@@ -236,6 +244,7 @@ diff --git a/rebuild/include/libpk/CSoundAtmos.h b/rebuild/include/libpk/CSoundA
  FABLE_STATIC_ASSERT_AT(137, sizeof(CFlagOverride) == 12);
  FABLE_STATIC_ASSERT_AT(138, sizeof(CSoundAtmosChannelList) == 0x30);
 diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
+index 2a4d8d098d..d0f83513b6 100644
 --- a/rebuild/include/libpk/CSoundEventManager.h
 +++ b/rebuild/include/libpk/CSoundEventManager.h
 @@ -9,20 +9,17 @@
@@ -262,7 +271,7 @@ diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/
  #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
  #define FABLE_RETAIL_LHA_CENGINE_INTERFACE
  #define FABLE_RETAIL_CFADER_STEPS
-@@ -187,6 +184,9 @@
+@@ -187,6 +184,9 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  #endif
   ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
   void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
@@ -273,6 +282,7 @@ diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/
   C3DVector ListenerPosition;                             // +0x008 (0,0,0)
   C3DVector ListenerFront;                                // +0x014 (0,1,0)
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
+index 0683f06586..908d453ddd 100644
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
 @@ -7,23 +7,22 @@
@@ -309,7 +319,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
  };
  
  namespace LHA { class CMixer; class CEventTriggers; }
-@@ -72,22 +71,14 @@
+@@ -72,22 +71,14 @@ struct CVtable_012b1b40 : CRequest_00c09110 {
  };
  #endif
  
@@ -335,7 +345,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
      int    LimitB;          // +0x0c
      int    LimitA;          // +0x10
      int    AgentCount;      // +0x14
-@@ -109,10 +100,7 @@
+@@ -109,10 +100,7 @@ struct CSBDefaultAgents : CProcessor_00c09110 {
      CSBDefaultAgents(int n);
      unsigned char Data[0x84];
  };
@@ -347,7 +357,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
  
  struct CSoundSystem : LHA::CSystem {
      virtual void Process();
-@@ -133,7 +121,8 @@
+@@ -133,7 +121,8 @@ struct CSoundSystem : LHA::CSystem {
      CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*);
      void FrameUpdate();
      void WaitForSprite();
@@ -357,7 +367,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
      void DeleteAtmosSystem();                                        // 0x00C088D0 (descriptive, libpk has no PDB)
      void Update();
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
-@@ -142,14 +131,14 @@
+@@ -142,14 +131,14 @@ struct CSoundSystem : LHA::CSystem {
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
      void PurgeUnreferencedOwners();                                  // 0x00C091A0 (NE3, 2026-12-22; descriptive, declaration only)
  #endif
@@ -375,7 +385,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
      PKCCustomDrivers* CustomDrivers;
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
      float UpdateRate;                                                // +0x70 updates per second
-@@ -163,6 +152,6 @@
+@@ -163,6 +152,6 @@ struct CSoundSystem : LHA::CSystem {
  };
  FABLE_STATIC_ASSERT_AT(132, sizeof(CSoundSystem)==0x84);
  FABLE_STATIC_ASSERT_AT(133, offsetof(CSoundSystem,CustomDrivers)==0x6c);
@@ -539,6 +549,27 @@ index 08d58b2500..a810c21e4d 100644
  };
 +#endif // FABLE_RETAIL_BANK_CLASS
  #endif
+diff --git a/rebuild/include/libpk/PKCBinaryDataWriterStream.h b/rebuild/include/libpk/PKCBinaryDataWriterStream.h
+index f7e8c3e570..fc410d85cf 100644
+--- a/rebuild/include/libpk/PKCBinaryDataWriterStream.h
++++ b/rebuild/include/libpk/PKCBinaryDataWriterStream.h
+@@ -2,12 +2,12 @@
+ #define FABLE_LIBPK_PKCBINARYDATAWRITERSTREAM_H
+ // The write stream over the public LHA::CBinaryDataWriter that CSoundSystem::ExtractMetaData 0x00C09110 builds, and its interface. Class tables, two slots
+ // each: 0x012B1B40 (0x00C088B0, 0x00C09AE0) and the interface's 0x012B1AA0 (pure, 0x00C09860). Descriptive names: libpk has no PDB and no RTTI. The interface
+-// keeps the name under which 0x00C09110, 0x00C172F0 and 0x00C17260 are landed.
+-struct CRequest_00c09110 {
++// is the writer that PKSerialiseCParser keeps (0x00C31990) and ValidateWriter 0x00C31A70 returns.
++class PKSerialiseCWriter { public:
+     virtual bool Write(void* data, unsigned int size) = 0;   // slot 0
+-    virtual ~CRequest_00c09110() {}                          // slot 1
++    virtual ~PKSerialiseCWriter() {}                          // slot 1
+ };
+-struct PKCBinaryDataWriterStream : CRequest_00c09110 {
++struct PKCBinaryDataWriterStream : PKSerialiseCWriter {
+     PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* writer);   // 0x00C08D20
+     virtual bool Write(void* data, unsigned int size);       // slot 0; 0x00C088B0
+     LHA::CBinaryDataWriter* m_pWriter;                       // +0x04
 diff --git a/rebuild/include/libpk/PKCBufferedReader.h b/rebuild/include/libpk/PKCBufferedReader.h
 index d1dbc68df1..02b047e6ba 100644
 --- a/rebuild/include/libpk/PKCBufferedReader.h
@@ -3072,51 +3103,3 @@ index d29a09c07b..5ff8826c84 100644
 -// Callees: CString::operator<<(const char*) 0x00C0DEC0 / operator<<(long) 0x00C0DF00 (__fastcall), CString::~CString
 -//   0x00C0BA40, CDebugBreak::CDebugBreak 0x00C16750; the assert hook pointer 0x0143BB2C; the nil string 0x0139C900.
 -// Shape (family K058, representative 0x00C099F0): the libpk assert macro as the landed PKCAutoDeleteArray accessor 0x00C2EBC0
--//   (a nested block for the string, the CDebugBreak temporary after it), then `T* p = m_pObject; m_pObject = 0; return p;`.
--extern char* _afxPchNil;                                   // 0x0139C900
--typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
--extern PFNASSERTHOOK g_pfnAssertHook;                    // 0x0143BB2C
--class CString {                                          // libpk's MFC-style string (one word)
--public:
--    CString() : m_pchData(_afxPchNil) { }
--    ~CString();                                          // 0x00C0BA40
--    CString& __fastcall operator<<(const char* text);    // 0x00C0DEC0
--    CString& __fastcall operator<<(long value);          // 0x00C0DF00
--    char* m_pchData;
--};
--struct CDebugBreak {
--    CDebugBreak();                                       // 0x00C16750
--};
--template <class T> class PKCAutoDelete {
--public:
--    T* Release()
--    {
--        if (m_pObject == 0) {
--            {
--                CString line;
--                line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42L << ") : " << "Shouls have checked first..." << "\n";
--                if (g_pfnAssertHook)
--                    g_pfnAssertHook(line.m_pchData);
--            }
--            CDebugBreak();
--        }
--        T* object = m_pObject;
--        m_pObject = 0;
--        return object;
--    }
--    T* m_pObject;                                        // +0x00
--};
--class CUnprovenPKObject_00c099f0;
--template class PKCAutoDelete<CUnprovenPKObject_00c099f0>;
-\ No newline at end of file
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C099F0, 192 bytes.
-+// Identity: the assertion's text names libpk's PKCAutoDelete.h, line 42; the only caller is CSoundSystem::LoadBank 0x00C08D40. Descriptive.
-+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ.
-+#define FABLE_RETAIL_BANK_CLASS
-+#define FABLE_RETAIL_CSTRING_BUILDERS
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#include "libpk/CStreamSoundBank.h"
-+#include "libpk/PKCAutoDelete.h"
-+
-+template CStreamSoundBank* PKCAutoDelete<CStreamSoundBank>::Release();

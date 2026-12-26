@@ -1,0 +1,3 @@
+00c45070	=flags	-	/O2 /Oy /W3 /EHsc
+00c45070	CAmbientVolumeVisitor	~CAmbientVolumeVisitor	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; nothing to release: only the store of the base's class table is left; the compiled name of the row is ??1CAmbientVolumeVisitor@@UAE@XZ
+00c45080	CAmbientVolumeVisitor	`scalar_deleting_destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 1 of table 0x012B7BB4; calls the destructor 0x00C45070, then operator delete when bit 0 of the flags is set; returns this; the compiled name of the row is ??_GCAmbientVolumeVisitor@@UAEPAXI@Z
