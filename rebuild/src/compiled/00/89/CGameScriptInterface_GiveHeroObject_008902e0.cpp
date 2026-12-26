@@ -41,8 +41,8 @@
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 
-class CSuspendableProcessMicrothread;
-extern CSuspendableProcessMicrothread* g_pScriptRunner;
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+#include "engine/CSuspendableProcessMicrothread.h"
 
 void CGameScriptInterface::GiveHeroObject(const CCharString& name, long slot, bool silent) const
 {
@@ -53,7 +53,7 @@ void CGameScriptInterface::GiveHeroObject(const CCharString& name, long slot, bo
     if (!hero || hero->IsDead())
         return;
     hero->CreateAndAddObjectToInventory(index, slot, silent, "");
-    if (!silent && g_pScriptRunner) {
+    if (!silent && CASuspendableProcess::GetPActiveProcess()) {
         const_cast<CGameScriptInterface*>(this)->NewScriptFrame();
         const_cast<CGameScriptInterface*>(this)->NewScriptFrame();
     }

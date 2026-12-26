@@ -5,7 +5,7 @@
 // Identity (two sources): Ego_r.pdb 0x00A67E10 / FableWin.pdb 0x02E76000 ?CalculateVertexNormals@CEngineClothRenderer@@AAEXABVCParticleSimulation@@ABVCParticleProgram@@@Z
 //   (private); Ego_r donor order GetNormalBuffer 0x00A67D30 -> FrameStart -> CalculateVertexNormals = retail 0x00BB1E90 (called first) .. 0x00BB1F50.
 // Callees: CEngineClothRenderer::GetNormalBuffer 0x00BB1E90, NVectorMath::GFClear4DVectors 0x00A5C300 / GFNormalise3DVectors 0x00A5C360;
-//   the SSE flag g_SSEAvailable 0x013D2880.
+//   the SSE flag GEnableSIMD 0x013D2880.
 // Retail-asm: 0x00BB209F `movaps xmm2,[esi+eax]` .. 0x00BB20B7 `shufps xmm0,xmm0,9` .. 0x00BB20C7 `mulps xmm0,xmm1` .. 0x00BB20DC `addps xmm1,xmm0` (block 0x00BB2079..0x00BB20ED, operands re-read from frame words, no aligned frame) -- the SSE triangle-normal block, reached only through the shared helper
 //   engine/CEngineClothRendererSSE.h GF_SSE_ADD_TRIANGLE_NORMAL (evidence: that header). Per-site attempts table (ASM_RULES rule 4,
 //   chunk 3017 NOTES.md + probe/asm/table.md): 31 plain-C++ spellings (x87 under /O2; scalar movss/mulss under /arch:SSE / SSE2) and
@@ -24,6 +24,7 @@
 #include "engine/C4DVector.h"
 #include "engine/CParticleProgram.h"
 #include "engine/CEngineClothRenderer.h"
+#define FABLE_RETAIL_VECTOR_NORMALISE_PASS29          // GEnableSIMD 0x013D2880
 #include "engine/NVectorMath.h"
 #include "engine/CEngineClothRendererSSE.h"
 
@@ -41,7 +42,7 @@ void CEngineClothRenderer::CalculateVertexNormals(const CParticleSimulation& sim
         unsigned long index0 = vertices[triangles[t].GetA()].PositionIndex;
         unsigned long index1 = vertices[triangles[t].GetB()].PositionIndex;
         unsigned long index2 = vertices[triangles[t].GetC()].PositionIndex;
-        if (g_SSEAvailable) {
+        if (GEnableSIMD) {
             GF_SSE_ADD_TRIANGLE_NORMAL(positions, normals, index0, index1, index2);
         } else {
             C3DVector p0 = positions[index0].ToC3DVector();

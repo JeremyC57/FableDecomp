@@ -1,0 +1,5 @@
+# leaf ?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPADXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOHOME_EQ	NOHOME_EQ	00404710	nohome	pickany	5	-	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

@@ -53,6 +53,16 @@ protected:
     virtual bool InitEngine();         // 0x00435190
     static float GamePrimitiveDefaultFadeRangeRatio;                     // 0x013B8774
 #endif
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+    // Opt-in (kit E4_VARS_2, rows 0x00434F60 0x00663C40 0x00665860 0x0070D940): the protected static ?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA
+    // (both PDBs) and FableWin.pdb's public accessor ?GetGamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@SIMXZ, expanded in retail. No layout change.
+#ifndef FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27
+protected:
+    static float GamePrimitiveDefaultFadeRangeRatio;                     // 0x013B8774
+#endif
+public:
+    static float __fastcall GetGamePrimitiveDefaultFadeRangeRatio() { return GamePrimitiveDefaultFadeRangeRatio; }
+#endif
 public:
 #ifdef FABLE_RETAIL_DRAW_LETTERBOX_PASS29
     // FableWin method signatures and the consecutive retail calls in Draw.

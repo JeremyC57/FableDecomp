@@ -1,0 +1,3 @@
+# leaf ?IsActiveThreadTerminating@CGameScriptInterface@@UBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPActiveProcess@CASuspendableProcess@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsSuspendableProcessStopping@CASuspendableProcess@@QBE_NXZ

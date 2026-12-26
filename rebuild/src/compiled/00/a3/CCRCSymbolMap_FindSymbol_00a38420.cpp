@@ -15,12 +15,13 @@ class CCharStringData { public:                                    // CBasicStri
     const char*   PData;                                    // +0x00
     unsigned long StringLength;                             // +0x04
 };
-extern const char g_emptyLiteral_0129aaf4[];                // 0x0129AAF4: ""
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-    const char* GetPString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
+    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
 };
 
 class CCRC {

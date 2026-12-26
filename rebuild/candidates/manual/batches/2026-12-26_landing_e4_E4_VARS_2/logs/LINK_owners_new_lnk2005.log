@@ -1,0 +1,2 @@
+004bd160.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004c0560.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj

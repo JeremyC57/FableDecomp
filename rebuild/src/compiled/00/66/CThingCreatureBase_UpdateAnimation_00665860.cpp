@@ -22,7 +22,7 @@
 //   0x0040F020). The DEFAULT reset builds a named CAnimInit (its constructor expanded: Frame zeroed with integer stores, then Init
 //   0x0070C050 and `init.Speed = 0.0f`); the fly / glide / face sites pass CAnimInit temporaries, whose constructor VC7.1 calls out
 //   of line (0x005B33F4) as retail does.
-// Globals: 0x013B8774 and 0x0129CB44 have no PDB data name (no data-symbol dump); the established descriptive spellings are kept.
+// Globals: CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio 0x013B8774 and NAVIGATOR_TYPE_FLYER 0x0129CB44 (Ego_r.pdb / FableWin.pdb).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -89,8 +89,9 @@
 #include "engine/CTCTalk.h"
 #include "fable_game.h"
 
-extern float g_primitiveDrawDistanceScale;                               // 0x013B8774 (established descriptive spelling)
-extern unsigned long FlyingNavigatorType;                                // 0x0129CB44 (established descriptive spelling)
+#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
+extern const unsigned long NAVIGATOR_TYPE_FLYER;   // 0x0129CB44
 
 void CThingCreatureBase::UpdateAnimation(float time)
 {
@@ -107,7 +108,7 @@ void CThingCreatureBase::UpdateAnimation(float time)
     CAnimateThingUpdate update(multiplier * frame_time, distance);
     IdleCounter = 0;
     modes->GetCurrentMode().GetType();
-    float rate = g_primitiveDrawDistanceScale + 1.0f;
+    float rate = CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f;
     if (rate * 9999980.0f < time) {
         Blinking = false;
         animation.ClearAllAnims();
@@ -134,7 +135,7 @@ void CThingCreatureBase::UpdateAnimation(float time)
         }
         if (update_main_anim) {
             CTCCreatureNavigation* navigation;
-            if (GetTC(TCI_NAVIGATION, &navigation) && navigation->GetNavigatorType() == FlyingNavigatorType
+            if (GetTC(TCI_NAVIGATION, &navigation) && navigation->GetNavigatorType() == NAVIGATOR_TYPE_FLYER
                 && distance > DELTA_NOTIONAL_ZERO) {
                 if (-DELTA_NOTIONAL_ZERO <= MovementVector.Z) {
                     if (animation.GetMainAnimType() != 9) {

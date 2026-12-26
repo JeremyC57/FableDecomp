@@ -43,3 +43,18 @@ edf(p,'''    static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineI
     static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info);
 #endif
 ''')
+p='rebuild/include/engine/CDisplayManager.h'; freshp(p)
+edf(p,'''#ifdef FABLE_RETAIL_CDISPLAYMANAGER_SETVIEWPORT
+''','''#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+ // Opt-in (kit E4_CALLS_2, rows 0x009BF160 0x009BF220): ?InitVirtualPixels@CDisplayManager@@QAEXXZ, landed 0x009BE980. Declaration only.
+ void InitVirtualPixels();                                              // 0x009BE980
+#endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_SETVIEWPORT
+''')
+edf(p,'''#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+''','''#if defined(FABLE_RETAIL_CDISPLAYMANAGER_ISVALIDTEXTUREFORMAT) && !defined(FABLE_RETAIL_SHADOW_BUFFERS_PASS27)
+ // Opt-in (kit E4_CALLS_2, row 0x009BE8F0): ?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z (Ego_r.pdb 0x00B23E70). Declaration only.
+ bool IsValidTextureFormat(const CPixelFormat& format);                 // 0x009BE8F0
+#endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+''')

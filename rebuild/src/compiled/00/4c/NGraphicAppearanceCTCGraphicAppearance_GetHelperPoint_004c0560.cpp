@@ -8,7 +8,7 @@
 //   CTCAnimationComplex::PeekAnimation 0x0070B470; CAnimateThing::AnimsCanBeIgnored 0x0070C100; vector<CMeshInfo>::reserve
 //   0x004C46C0 + CAGraphicAppearanceComponent::GetMeshesUsed (slot 2) via inline GetAllMeshes (body as in landed 0x004BE3E0);
 //   std::sort<CMeshInfo*,CSortPrimaryMeshesFirst/Last> 0x004C5C80 / 0x004C5CE0 (__fastcall); CMeshDataBank::PeekMeshInfo
-//   0x00A24260 on g_pMeshDataBank 0x013B8A04, C3DMeshInfo::IsLoaded 0x00A23E40 / BeginLoading 0x00A256F0 via inline
+//   0x00A24260 on PMeshBank 0x013B8A04, C3DMeshInfo::IsLoaded 0x00A23E40 / BeginLoading 0x00A256F0 via inline
 //   IsResourcesLoadedForMesh (out-of-line copy 0x004BC090); CBaseClass ctor 0x0099A2D0 / dtor 0x0099A2E0 (inline
 //   C3DMeshObject ctor / dtor); GetMeshObject 0x004BC4F0; C3DMeshObject::HasHelperPoint 0x00A36100, GetNoHelperPoints 0x00A36140,
 //   GetHelperPointPositionStatic 0x00A361A0, GetHelperPointPositionAnimated 0x00A36350, ~C3DMeshObject 0x004C3200;
@@ -40,12 +40,12 @@
 #define FABLE_RETAIL_C3DMESHINFO_ISLOADED
 #define FABLE_RETAIL_C3DMESHOBJECT_INLINE
 #include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS      // PMeshBank 0x013B8A04
 #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 #include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
 #include "engine/NGraphicAppearance_CMeshInfo.h"
 #include "engine/CMeshDataBank.h"
 #include "engine/C3DMeshInfo.h"
-extern CMeshDataBank* g_pMeshDataBank;                                   // 0x013B8A04
 namespace NGraphicAppearance {
 inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) const
 {
@@ -55,7 +55,7 @@ inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) c
 }
 inline bool CTCGraphicAppearance::IsResourcesLoadedForMesh(const CMeshInfo& mesh, bool begin_loading) const
 {
-    const C3DMeshInfo* mesh_info = g_pMeshDataBank->PeekMeshInfo(mesh.Index);
+    const C3DMeshInfo* mesh_info = PMeshBank->PeekMeshInfo(mesh.Index);
     bool loaded = mesh_info->IsLoaded();
     if (!loaded && begin_loading)
         mesh_info->BeginLoading((unsigned long)-1, false, false);

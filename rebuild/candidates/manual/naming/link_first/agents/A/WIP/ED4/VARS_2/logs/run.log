@@ -1,0 +1,63 @@
+copied from the shared cache: 0
+base b95769ad09 docs: claims for E4_VARS_2 changed, 0x00995F50 back to C
+prep: 10 kit addresses, 71 owner rows, 72 lines (4 with no wrong spelling at HEAD), 4 left
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED4/VARS_2/edits.patch:274: trailing whitespace.
+class CTCGraphicAppearance { 
+warning: 1 line adds whitespace errors.
+--headers: 160 includers of 3 headers, 8 differ
+00be0bf0 joins the kit: its file includes CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp, which the kit changes
+test note: 008902e0: SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+definer_check: 17 deletes, 2 kept because a landed row outside the kit still defines or references the spelling
+OPTION_S lines: 3 (3 found by the tool)
+build: 72 rows proven, 70 renames, 23 leafeq, 0 self respells, 20 table lines, 2 predicted moves (tracker check: matches (2 moves)), 7 lines left
+-- FINDINGS
+address	source	move	note
+-- builder's EXPECTED_MOVES
+address	from	to
+0139a728	split_fixable	agree_pdb
+013b8774	split_fixable	agree_pdb
+moves 2 to descriptive 0 from findings 0
+-- class tables
+class tables with the kit's name tables: 9 objects, 0 bad
+## strict
+multi-target before 25 after 25 new []
+self lines 0
+strict leaf + headers: 73 / 73 MATCH or RELOCATION_MATCH with PASS
+## pre-check
+moves 2 expected 2
+KIT_E4_VARS_2_PRECHECK_PASS
+## kit tests
+## handover
+objects: 72 of 72
+== new-self scan
+rc 0
+strong-definition pre-check: 72 row objects, 225 self hits compiled, 0 clashes, 20 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+== call targets (gate step 4c)
+CALLTARGETS E4_VARS_2: 1023 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+== slot names
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+== class tables (vtgate2 with the name tables as the kit leaves them)
+class tables with the kit's name tables: 9 objects, 0 bad
+== calls of every new object against self_symbols and the bindings (undefined names no landed row defines and no table binds)
+undefined names not found: 38
+== files
+KIT_E4_VARS_2_PRECHECK_PASS
+KIT_TESTS E4_VARS_2 72 rows, 0 not PASS
+== pk_all (gate step 5)
+pk_all EQ 227 NOADDR 864 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 14; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 29 listed (unbooked, unreached; NOHOME_gained.txt)
+PKGATE E4_VARS_2 PASS
+## ship dry
+== E4_VARS_2 1.1M
+     73 fresh
+     73 replace 
+gates_pass: 
+125:- Queue subject: `land: 69 rows use the original names of ten global variables (E4_VARS_2)`
+--- hdr rebuild/include/engine/CDisplayEngine.h
+--- hdr rebuild/include/fable_threaded_file.h
+ONE_GATE kit: pre-check passed; the full gate runs at landing
+ship rc 0
+## END 03:21
+BUILDDONE

@@ -1,0 +1,4 @@
+# leaf ?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetText@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEIXZ

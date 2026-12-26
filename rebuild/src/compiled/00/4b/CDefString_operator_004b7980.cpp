@@ -1,5 +1,5 @@
 // CDefString::operator==(const CCharString& text) const -- whether the table string is equal to a CCharString (the strcmp intrinsic; a null string compares as "")
-// Leaf: ??8CDefString
+// Leaf: ??8CDefString@@QBE_NABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B7980, length 107 bytes.
 // Callees: CDefStringTable::GetStringAsCharArray(long) @ 0x009D49F0 on the global table @ 0x013CA828.
 // Shape: the landed const char* overload (0x005B3440) with the argument's characters read first through the
@@ -12,10 +12,12 @@ class CCharStringData { public:
     const char*   m_pChars;                         // +0x00
     unsigned long m_length;                         // +0x04
 };
-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* m_pStringData;
-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
+    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
 };
 
 class CDefStringTable { public:

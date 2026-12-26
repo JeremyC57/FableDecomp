@@ -16,7 +16,6 @@
 //   addressed through the constructor's eax, DIFFER 257v255); it is built before ToLower runs and dies after it.
 #include "fable_compiler.h"
 #include <string.h>
-extern char g_emptyString[];                            // 0x0129AAF4
 struct CStringData { char* Text; long Length; };
 class CWideString {
 public:
@@ -24,6 +23,8 @@ public:
     ~CWideString();                                     // 0x0099B510
 };
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CStringData* PStringData;
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
@@ -33,7 +34,7 @@ public:
     const CCharString& operator+=(const char* text);          // 0x0099F100
     CWideString ToWideString() const;                   // 0x0099E480
     long Length() const { return PStringData == 0 ? 0 : PStringData->Length; }
-    const char* c_str() const { return PStringData == 0 ? g_emptyString : PStringData->Text; }
+    const char* c_str() const { return PStringData == 0 ? &NullChar : PStringData->Text; }
     FABLE_FORCEINLINE bool EndsWith(const CCharString& suffix) const
     {
         long offset = Length() - suffix.Length();

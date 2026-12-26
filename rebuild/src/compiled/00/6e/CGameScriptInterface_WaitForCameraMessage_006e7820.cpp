@@ -112,12 +112,11 @@ class CTCCameraPointScriptedSpline { public:
 };
 
 
-// NF52 (round 7): the running script process at 0x013D2838 is the established ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A
-// (descriptive, the spelling of the landed 0x00A44660 InternalSwitchToProcess / 0x00A44880 RunSuspendableProcess that store it) over
+// NF52 (round 7): the running script process at 0x013D2838 is CASuspendableProcess::PActiveProcess (Ego_r.pdb / FableWin.pdb), over
 // engine/CSuspendableProcessMicrothread.h: StopRunning +0x05 (CASuspendableProcess) and the slot-2 virtual SuspendSuspendableProcess
 // (the frame yield). Was the local CScriptRunner stand-in (m_bStopRequested / YieldFrame).
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
 #include "engine/CSuspendableProcessMicrothread.h"
-extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
@@ -138,6 +137,6 @@ void CGameScriptInterface::WaitForCameraMessage(const CCharString& message) cons
                 }
             }
         }
-        g_pScriptRunner->SuspendSuspendableProcess();
-    } while (!g_pScriptRunner->StopRunning);
+        CASuspendableProcess::GetPActiveProcess()->SuspendSuspendableProcess();
+    } while (!CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping());
 }

@@ -1,0 +1,47 @@
+addr       parity           behav  name
+004380a0   RELOCATION_MATCH PASS   GetText
+00665860   RELOCATION_MATCH PASS   UpdateAnimation
+0070e2a0   RELOCATION_MATCH PASS   CalcCachedAnims
+0089b5b0   RELOCATION_MATCH PASS   StartScriptingEntity
+0099f4d0   RELOCATION_MATCH PASS   RemoveWhiteSpaceEnd
+00bb1f50   RELOCATION_MATCH PASS   CalculateVertexNormals
+
+WINS: 6
+  004380a0 RELOCATION_MATCH CScreenMessage::?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ
+  00665860 RELOCATION_MATCH CThingCreatureBase::?UpdateAnimation@CThingCreatureBase@@IAEXM@Z
+  0070e2a0 RELOCATION_MATCH CAnimateThing::?CalcCachedAnims@CAnimateThing@@ABEXXZ
+  0089b5b0 RELOCATION_MATCH CGameScriptInterface::?StartScriptingEntity@CGameScriptInterface@@UAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@W4EScriptAIPriority@@@Z
+  0099f4d0 RELOCATION_MATCH CCharString::?RemoveWhiteSpaceEnd@CCharString@@QAEXXZ
+  00bb1f50 RELOCATION_MATCH CEngineClothRenderer::?CalculateVertexNormals@CEngineClothRenderer@@AAEXABVCParticleSimulation@@ABVCParticleProgram@@@Z
+addr       parity           behav  name
+004be3e0   RELOCATION_MATCH PASS   IsResourcesLoaded
+006e71b0   RELOCATION_MATCH PASS   IsActiveThreadTerminating
+0070fe30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00912700   RELOCATION_MATCH PASS   GetRandomFlightPos
+00a9d480   RELOCATION_MATCH PASS   AlignedPreScale
+00cbf6dc   RELOCATION_MATCH PASS   GiveGameInfo
+
+WINS: 6
+  004be3e0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?IsResourcesLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_N_N@Z
+  006e71b0 RELOCATION_MATCH CGameScriptInterface::?IsActiveThreadTerminating@CGameScriptInterface@@UBE_NXZ
+  0070fe30 RELOCATION_MATCH C3DAnimationStateAlpha::??_GC3DAnimationStateAlpha@@UAEPAXI@Z
+  00912700 RELOCATION_MATCH CAIStateGroup_FlyingThingBase::?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z
+  00a9d480 RELOCATION_MATCH CMatrix4x4::?AlignedPreScale@CMatrix4x4@@QAEXABVC3DVector@@@Z
+  00cbf6dc RELOCATION_MATCH _global::?GiveGameInfo@@YIXABV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+addr       parity           behav  name
+004c0560   RELOCATION_MATCH PASS   GetHelperPoint
+0070d940   RELOCATION_MATCH PASS   CalcInterpolatedMeshAnim
+008902e0   RELOCATION_MATCH PASS   GiveHeroObject
+0099f450   RELOCATION_MATCH PASS   RemoveWhiteSpaceBegin
+00b6dc40   WARN RELOC_NAME: ?StaticMapLoadingPriority@@3JA -> 0139a728 labelled 'g_HighLoadingPriority'
+00b6dc40   RELOCATION_MATCH PASS   ProcessSeaLoading
+00be0bf0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEAAU01@XZ -> 00be0310 labelled 'CRetailTreeIterator::Decrement'
+00be0bf0   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_00be0bf0
+
+WINS: 6
+  004c0560 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z
+  0070d940 RELOCATION_MATCH CAnimateThing::?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z
+  008902e0 RELOCATION_MATCH CGameScriptInterface::?GiveHeroObject@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z
+  0099f450 RELOCATION_MATCH CCharString::?RemoveWhiteSpaceBegin@CCharString@@QAEXXZ
+  00b6dc40 RELOCATION_MATCH CEngineWaterRenderer::?ProcessSeaLoading@CEngineWaterRenderer@@AAE_NXZ
+  00be0bf0 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@@Z

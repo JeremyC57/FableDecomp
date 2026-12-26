@@ -1,3 +1,4 @@
+// Leaf: ?RemoveWhiteSpaceBegin@CCharString@@QAEXXZ
 // CCharString::RemoveWhiteSpaceBegin() -- strip leading spaces, tabs, carriage returns and line feeds: find the first other character and, when it is not the first, replace the string with the substring from there to the end (an all-blank string is left untouched)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099F450, length 117 bytes.
 // Callees: CCharString::GetSubString(unsigned long, unsigned long) const @ 0x0099EC70 (hidden CCharString result in
@@ -20,11 +21,12 @@ class CCharStringData { public:                      // 17 bytes
     long          NoRefs;                     // +0x0d
 };
 #pragma pack(pop)
-extern char g_EmptyCharString[];              // 0x0129AAF4
 
 // NF479 (Codex pass 29 name fixes): the live-string count at 0x013BD800 is the protected static ?NoStrings@CCharString@@1JA (raw Ego_r /
 //   FableWin / Ego_d PDB publics; was the free ?g_CCharStringInstanceCount@@3JA).
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 protected:
     static long NoStrings;                    // 0x013BD800
 public:
@@ -49,7 +51,7 @@ public:
     protected: void UnassignString(); public:                    // 0x0099E9B0
     CCharString GetSubString(unsigned long start, unsigned long count) const;   // 0x0099EC70
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-    const char* GetText() const { return PStringData == 0 ? g_EmptyCharString : PStringData->PData; }
+    const char* GetText() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
     void RemoveWhiteSpaceBegin();
     void RemoveWhiteSpaceEnd();
 };

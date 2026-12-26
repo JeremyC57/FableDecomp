@@ -1,5 +1,5 @@
 // CAnimationSet::FindFirstAnimWithName(const CCharString& name) const -- the first animation-map entry whose key is the name's CRC, or end() when there is none
-// Leaf: ?FindFirstAnimWithName@CAnimationSet@@
+// Leaf: ?FindFirstAnimWithName@CAnimationSet@@QBEPBU?$pair@KVCAnimationEntry@@@std@@ABVCCharString@@@Z
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local same-TU LowerBound body removed (the header defines the same-TU noinline body).
 // Retail: Fable.exe @ 0x005DC020, 80 bytes, __fastcall `ret 4`. Ego_r.pdb
 // `?FindFirstAnimWithName@CAnimationSet@@QBE?AV?$_Vector_const_iterator@...pair@KVCAnimationEntry@@...@std@@ABVCCharString@@@Z`
@@ -19,15 +19,16 @@ public:
     const char*   Data;                                 // +0x00 CBasicString<char>
     unsigned long Length;                               // +0x04
 };
-extern const char g_EmptyCharString[];                  // 0x0129AAF4 ""
 class CCRC {
 public:
     static unsigned long __fastcall Calc(unsigned long crc, const void* data, unsigned long length);   // 0x004014A0
 };
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;                       // +0x00
-    const char* GetAsCharArray() const { return PStringData == 0 ? g_EmptyCharString : PStringData->Data; }
+    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data; }
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->Length; }
     unsigned long GetCRC() const { return CCRC::Calc(0, GetAsCharArray(), GetLength()); }
 };

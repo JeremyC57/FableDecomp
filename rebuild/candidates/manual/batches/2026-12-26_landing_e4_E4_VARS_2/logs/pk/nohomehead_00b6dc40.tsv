@@ -1,0 +1,12 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+?Get@?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+?GetDataSize@CBankFileAsyncEntry@@QBEKXZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetLength@CBankFileAsyncData@@QBEKXZ
+?IsEmpty@CCharString@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXXZ

@@ -1,0 +1,6 @@
+# leaf ?GetCopyFilename@CAFile@@SI?AVCCharString@@ABV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	_powf
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?pow@@YAMMM@Z
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??ACCharString@@QBEDJ@Z

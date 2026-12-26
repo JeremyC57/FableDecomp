@@ -21,12 +21,14 @@ public:unsigned long GetLength()const{return StringLength;}const T*PeekData()con
 };
 class CCharStringData {public:CBasicString<char>Data;protected:long NoRefs;};
 #pragma pack(pop)
-extern const char CUnprovenGlobal_0129aaf4[1];
-class CCharString {protected:CCharStringData*PStringData;public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+protected:CCharStringData*PStringData;public:
     CCharString();CCharString(const char*,long=-1);~CCharString();
     const CCharString&operator=(const CCharString&);
     long GetLength()const{return PStringData==0?0:(long)PStringData->Data.GetLength();}
-    const char*GetAsCharArray()const{return PStringData==0?CUnprovenGlobal_0129aaf4:PStringData->Data.PeekData();}
+    const char*GetAsCharArray()const{return PStringData==0?&NullChar:PStringData->Data.PeekData();}
 };
 class CCRC {public:static unsigned long __fastcall Calc(unsigned long,const void*,unsigned long);};
 class C3DVector;
