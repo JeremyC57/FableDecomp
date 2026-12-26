@@ -1,0 +1,106 @@
+[gate_slot] slot 1 06:12:57 nice -n 10 bash $S/wt_cb1/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_ALIGN_1/land_check.sh $S/lanes/CB1/run_C_ALIGN_1
+[step 0] 06:12:58 +1s
+[step 0b] 06:13:11 +14s
+[step 0e] 06:13:17 +20s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 06:13:17 +20s
+include_gate: 6 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 22 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 06:13:23 +26s
+header policy: 6 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 06:13:24 +27s
+oracle edits 0
+rows: 0; owners: 11
+[step 2] 06:13:24 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 06:13:27 +30s
+strict headers: 11 rows, 0 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 11 owners, 0 the regrade refuses
+[step 3] 06:13:29 +32s
+table lines 2 to apply; 0 adds already in the table
+{'add': 2} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 2 replaced (in-place rows) 5
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 742, now 742; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 06:13:31 +34s
+orphan check: 0 symbols lose their last address
+[step 3b] 06:13:33 +36s
+# residual binders: 0
+[step 4] 06:13:33 +36s
+regrade 11 / 11 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 06:13:48 +51s
+CALLTARGETS C_ALIGN_1: 34 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 06:13:49 +52s
+ROWDATA C_ALIGN_1: 11 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 06:13:49 +52s
+[step 4w] 06:13:49 +52s
+datum witnesses: none
+[step 4p] 06:13:49 +52s
+einit proc anchors: none; einit thunks: none
+[step 5] 06:13:49 +52s
+004799a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d33b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d50a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e0860 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e0900 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004ea1f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00477460 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e27c4 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e27e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e281f no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004eba84 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 80 NOADDR 188 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 0 lines in 0 (copies of one unit grouped)
+[step 6] 06:14:44 +107s
+vtgate2: 11 objects with a vftable, 11 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 06:15:04 +127s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 11 row objects, 64 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 19 candidate objects read (2 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 06:15:34 +157s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 06:15:34 +157s
+[step 7d] 06:15:35 +158s
+SELECTION_CHANGE summary: 11 rows measured, 11 unchanged, 0 changed, 0 not measured
+leaf equality 004799a0: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004799A0 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004793F8 and 10 up to 0x0047A08C before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb 1; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004799a0: LEAFEQ PASS (38 bytes, 2 relocations, map 1 lines)
+leaf equality 004d33b0: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004D33B0 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004D32A3 and 10 up to 0x004D3452 before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb -; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004d33b0: LEAFEQ PASS (18 bytes, 2 relocations, map 1 lines)
+leaf equality 004d50a0: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004D50A0 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004D4FCF and 10 up to 0x004D5142 before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb -; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004d50a0: LEAFEQ PASS (18 bytes, 2 relocations, map 1 lines)
+leaf equality 004e0860: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004E0860 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004E077D and 10 up to 0x004E0984 before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb 1; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004e0860: LEAFEQ PASS (42 bytes, 5 relocations, map 1 lines)
+leaf equality 004e0900: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004E0900 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004E07E3 and 10 up to 0x004E0A1F before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb 1; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004e0900: LEAFEQ PASS (26 bytes, 3 relocations, map 1 lines)
+leaf equality 004ea1f0: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004EA1F0 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004E9CBA and 10 up to 0x004EA40B before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb 1; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004ea1f0: LEAFEQ PASS (26 bytes, 3 relocations, map 1 lines)
+leaf equality 00477460: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004e27c4: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 004e27e0: LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004E27E0 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004E26B6 and 10 up to 0x004E28F1 before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb 1; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d, measured)
+leaf equality 004e27e0: LEAFEQ PASS (41 bytes, 5 relocations, map 1 lines)
+leaf equality 004e281f: LEAFEQ PASS (44 bytes, 4 relocations, map 1 lines)
+leaf equality 004eba84: LEAFEQ PASS (44 bytes, 4 relocations, map 1 lines)
+[step 7b] 06:15:54 +177s
+owner link: 11 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=6; LNK2005 symbols or definers gained 0
+[step 8] 06:15:55 +178s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 06:16:14 +197s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 06:16:15 +198s
+[step end] 06:16:15 +198s
+steps (s): 0=13 0b=6 0e=0 1=6 1e=1 1b=0 2=3 2b=2 3=2 3d=2 3b=0 4=15 4c=1 4d=0 4b=0 4w=0 4p=0 5=55 6=20 6b=30 7=0 7c=1 7d=19 7b=1 8=19 9=1 10=0 total=198
+KIT_C_ALIGN_1_GATES_PASS
