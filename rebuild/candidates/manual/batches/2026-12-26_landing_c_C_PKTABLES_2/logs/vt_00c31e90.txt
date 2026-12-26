@@ -1,0 +1,8 @@
+00c31e90.obj ??_7CMemoryStream@@6B@ retail 012b4e08 slots 2 OK notes 0
+  BOUND 012b4e08 from the landed bindings; stored by the instruction at 00c31f1d, 00c31f86
+  1 OK 00c32040 ??_ECMemoryStream@@UAEPAXI@Z ??_G by name
+00c31e90.obj ??_7IDataStream@@6B@ retail 012b4e00 slots 2 OK notes 0
+  BOUND 012b4e00 from the landed bindings; stored by the instruction at 00c31e72, 00c31e80, 00c31e98
+  1 OK 00c31e90 ??_EIDataStream@@UAEPAXI@Z ??_G by name
+  END next table 012b4e08 starts here, stored by the instruction at 00c31f1d
+GATE2 OK

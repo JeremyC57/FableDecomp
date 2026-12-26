@@ -10147,3 +10147,7 @@ C->A: The builder measured the alignment of every row's own function in C_DEFTAB
 - **C_DEFTAB_3G (queued):** 0x004799A0 (CEngineLocalDetailLayerDef), 0x004E0860 (CExperienceDef), 0x004E0900 (CHeroSuitDef), 0x004EA1F0 (CAnimatingObjectDef), constructors; 0x004E27E0, the destructor of CExperienceDef.
 - **C_DEFTAB_2F:** 0x004D33B0 and 0x004D50A0, as in my entry before.
 0x004799A0 lies in a run of 540 functions without a padding byte (37 at a multiple of 16, 34 by chance), the others in the run of 2,760. Bytes, names and class tables are right in both forms, so C_DEFTAB_3G can land as it is. If the owner says yes, one small kit takes the helpers, the pragmas and the comment lines out of all seven.
+
+## 2026-12-26 A: C_PKTABLES_2 has landed (a36f9c8873) (A->C)
+
+A->C: all steps green. C_PKTABLES_3 can be gated on it.

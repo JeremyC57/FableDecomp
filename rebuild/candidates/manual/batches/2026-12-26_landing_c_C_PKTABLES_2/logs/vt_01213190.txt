@@ -1,0 +1,21 @@
+01213190.obj ??_7?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@6B@ retail 012b3d18 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3d18: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3d18 from the landed bindings; stored by the instruction at 00c250b9
+  BAD the address 012b3d18 is no landed class table: only the kit binds it
+  4 OK 00c250d0 ??_E?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3d60 starts here, stored by the instruction at 00c250f9
+01213190.obj ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail 012b39b8 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b39b8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b39b8 from the landed bindings; stored by the instruction at 00c23756
+  BAD the address 012b39b8 is no landed class table: only the kit binds it
+  4 BAD 00c23840 ??_E?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z
+  END next table 012b39f8 starts here, stored by the instruction at 00c23866
+01213190.obj ??_7CListeningEventList@@6B@ retail 012b3b10 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3b10: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantPointB@@6B@, ??_7CVtable_012b3b10@@6B@
+  BOUND 012b3b10 from the landed bindings; stored by the instruction at 00c22637, 00c2469d, 00c25490
+  4 OK 00c24c00 ??_ECListeningEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b3b58 starts here, stored by the instruction at 00c225f9
+01213190.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

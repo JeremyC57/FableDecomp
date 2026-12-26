@@ -1,0 +1,5 @@
+  NEW_OK ??_7CIdleBufferList@@6B@ 012b3860
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ retail 012b3df0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b3df0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3df0 from the landed bindings; stored by the instruction at 00c25179 | BAD the address 012b3df0 
+  STOP NEW_WRONG ??_7?$PKCTRList@UCStreamBuffer@@@@6B@: ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail 012b3a38 slots 16 BAD notes 0 | BINDING_BY_KIT 012b3a38: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3a38 from the landed bindings; stored by the instruction at 00c23976 | BAD the address 012b3a38 is no landed class table: only
+VTBETTER 00c25190 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2

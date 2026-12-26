@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L377 in HEAD, $L401 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z -> ??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z
+LEAFEQ_EH map line used: __ehhandler$??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z -> __ehhandler$??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 183 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 2 map lines used)

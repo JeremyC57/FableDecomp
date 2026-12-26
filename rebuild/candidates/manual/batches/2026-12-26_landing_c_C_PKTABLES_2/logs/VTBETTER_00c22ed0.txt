@@ -1,0 +1,7 @@
+  NEW_OK ??_7CPlaybackPriorityList@@6B@ 012b3b58
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 14 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c22ed0
+  STOP NEW_WRONG ??_7?$PKCTRList@UCCodaPlayback@@@@6B@: ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail 012b39f8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b39f8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b39f8 from the landed bindings; stored by the instruction at 00c23866 | BAD the address 012b39f8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail 012b3d60 slots 18 BAD notes 0 | BINDING_BY_KIT 012b3d60: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3d60 from the landed bindings; stored by the instruction at 00c250f9 | BAD the address 012
+VTBETTER 00c22ed0 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 1, stopping 2

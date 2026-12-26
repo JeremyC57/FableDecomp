@@ -1,0 +1,155 @@
+moves 152 expected 152
+
+MOVE	00c227d0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ
+MOVE	00c227e0	split_unknown	->	agree_descriptive	1	??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ
+MOVE	00c227f0	split_unknown	->	agree_descriptive	1	??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ
+MOVE	00c22840	agree_unverified	->	agree_descriptive	1	?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+MOVE	00c22eb0	split_unknown	->	agree_descriptive	1	??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+MOVE	00c22ec0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAE@XZ
+MOVE	00c22ed0	split_unknown	->	agree_descriptive	1	??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+MOVE	00c22ee0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+MOVE	00c22ef0	split_unknown	->	agree_descriptive	1	??1CIdleBufferList@@UAE@XZ
+MOVE	00c23120	split_unknown	->	agree_descriptive	1	??1CBusyBufferList@@UAE@XZ
+MOVE	00c23280	split_unknown	->	agree_descriptive	1	??1CLoadingBufferList@@UAE@XZ
+MOVE	00c234d0	standin	->	agree_descriptive	1	??_GCIdleBufferList@@UAEPAXI@Z
+MOVE	00c234f0	standin	->	agree_descriptive	1	??_GCBusyBufferList@@UAEPAXI@Z
+MOVE	00c23510	standin	->	agree_descriptive	1	??_GCLoadingBufferList@@UAEPAXI@Z
+MOVE	00c24310	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ
+MOVE	00c243c0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ
+MOVE	00c24470	split_unknown	->	agree_descriptive	1	??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ
+MOVE	00c24520	split_unknown	->	agree_descriptive	1	??1CEventPriorityList@@UAE@XZ
+MOVE	00c24680	split_unknown	->	agree_descriptive	1	??1CListeningEventList@@UAE@XZ
+MOVE	00c247e0	split_unknown	->	agree_descriptive	1	??1CPlaybackPriorityList@@UAE@XZ
+MOVE	00c249e0	split_unknown	->	agree_descriptive	1	??1CCachedBufferList@@UAE@XZ
+MOVE	00c24be0	standin	->	agree_descriptive	1	??_GCEventPriorityList@@UAEPAXI@Z
+MOVE	00c24c00	standin	->	agree_descriptive	1	??_GCListeningEventList@@UAEPAXI@Z
+MOVE	00c24c20	standin	->	agree_descriptive	1	??_GCPlaybackPriorityList@@UAEPAXI@Z
+MOVE	00c24c40	standin	->	agree_descriptive	1	??_GCCachedBufferList@@UAEPAXI@Z
+MOVE	00c24da0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z
+MOVE	00c24f00	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z
+MOVE	00c25050	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z
+MOVE	00c25090	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c250d0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z
+MOVE	00c25110	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c25150	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+MOVE	00c25190	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c251d0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c25210	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z
+MOVE	00c25230	standin	->	agree_descriptive	1	??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c25280	split_unknown	->	agree_descriptive	1	??1CPooledResourceList@@UAE@XZ
+MOVE	00c252d0	standin	->	agree_descriptive	1	??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c25320	split_unknown	->	agree_descriptive	1	??1CSoundControlList@@UAE@XZ
+MOVE	00c25370	standin	->	agree_descriptive	1	??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c253c0	split_unknown	->	agree_descriptive	1	??1CEventSampleList@@UAE@XZ
+MOVE	00c25410	standin	->	agree_descriptive	1	??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c25460	standin	->	agree_descriptive	1	??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c254b0	standin	->	agree_descriptive	1	??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c25500	standin	->	agree_descriptive	1	??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c25550	standin	->	agree_descriptive	1	??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c255a0	standin	->	agree_descriptive	1	??0CBusyBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c255f0	standin	->	agree_descriptive	1	??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c25640	standin	->	agree_descriptive	1	??_GCPooledResourceList@@UAEPAXI@Z
+MOVE	00c25660	standin	->	agree_descriptive	1	??_GCSoundControlList@@UAEPAXI@Z
+MOVE	00c25680	standin	->	agree_descriptive	1	??_GCEventSampleList@@UAEPAXI@Z
+MOVE	00c2e0c0	split_unknown	->	agree_descriptive	1	??0CBankProcessor@@QAE@PAUCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z
+MOVE	00c2fbc0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+MOVE	00c2fe10	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+MOVE	00c30140	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c30290	standin	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z
+MOVE	00c30300	split_unknown	->	agree_descriptive	1	??1CDriverRecordList@@UAE@XZ
+MOVE	00c30350	split_unknown	->	agree_descriptive	1	??1CEventRecordList@@UAE@XZ
+MOVE	00c303c0	standin	->	agree_descriptive	1	??_GCDriverRecordList@@UAEPAXI@Z
+MOVE	00c303e0	standin	->	agree_descriptive	1	??_GCEventRecordList@@UAEPAXI@Z
+MOVE	00c30450	standin	->	agree_descriptive	1	??0CDriverRecordList@@QAE@J@Z
+MOVE	00c304a0	standin	->	agree_descriptive	1	??0CEventRecordList@@QAE@J@Z
+MOVE	00c305e0	split_unknown	->	agree_descriptive	1	??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+MOVE	00c30640	split_unknown	->	agree_descriptive	1	??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+MOVE	00c306d0	split_unknown	->	agree_descriptive	1	??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+MOVE	00c30730	split_unknown	->	agree_descriptive	1	??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+MOVE	00c31e80	standin	->	agree_descriptive	1	??1IDataStream@@UAE@XZ
+MOVE	00c31e90	standin	->	agree_descriptive	1	??_GIDataStream@@UAEPAXI@Z
+MOVE	00c31eb0	standin	->	agree_descriptive	1	?Read@CMemoryStream@@UAE_NPAXK@Z
+MOVE	00c31f00	split_unknown	->	agree_unverified	1	??1CMemoryStream@@UAE@XZ
+MOVE	00c32040	agree_unverified	->	agree_descriptive	1	??_GCMemoryStream@@UAEPAXI@Z
+MOVE	00c3ac40	standin	->	split_unknown	2	??1CTypedContainer_00c3ac40@@QAE@XZ
+MOVE	00c3b180	split_unknown	->	agree_descriptive	1	??0CSampleIndexMap@@QAE@XZ
+MOVE	00c3b1d0	standin	->	agree_descriptive	1	??1CSampleIndexMap@@QAE@XZ
+MOVE	00c3b370	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+MOVE	00c3b560	standin	->	agree_descriptive	1	??_G?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+MOVE	00c3b580	standin	->	agree_descriptive	1	??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c3b5d0	split_unknown	->	agree_descriptive	1	??1CSampleIndexList@@UAE@XZ
+MOVE	00c3b620	generated_linkonly	->	agree_descriptive	1	??_GCSampleIndexList@@UAEPAXI@Z
+MOVE	00c426c0	split_unknown	->	agree_descriptive	1	?Open@StreamReader@@UAE_NPBXK@Z
+MOVE	01212a70	agree_unverified	->	agree_std	1	?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+MOVE	01212e40	standin	->	agree_std	1	??1CIdleBufferList@@UAE@XZ
+MOVE	01212e60	standin	->	agree_std	1	??1CBusyBufferList@@UAE@XZ
+MOVE	01212e80	standin	->	agree_std	1	??1CLoadingBufferList@@UAE@XZ
+MOVE	01212ff0	standin	->	agree_std	1	??1CEventPriorityList@@UAE@XZ
+MOVE	01213010	standin	->	agree_std	1	??1CListeningEventList@@UAE@XZ
+MOVE	01213030	standin	->	agree_std	1	??1CPlaybackPriorityList@@UAE@XZ
+MOVE	01213070	standin	->	agree_std	1	??1CCachedBufferList@@UAE@XZ
+MOVE	012130b0	standin	->	agree_std	1	??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	012130d0	standin	->	agree_std	1	??1CPooledResourceList@@UAE@XZ
+MOVE	012130f0	standin	->	agree_std	1	??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01213110	standin	->	agree_std	1	??1CSoundControlList@@UAE@XZ
+MOVE	01213130	standin	->	agree_std	1	??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01213150	standin	->	agree_std	1	??1CEventSampleList@@UAE@XZ
+MOVE	01213170	standin	->	agree_std	1	??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01213190	standin	->	agree_std	1	??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	012131b0	standin	->	agree_std	1	??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	012131d0	standin	->	agree_std	1	??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	012131f0	standin	->	agree_std	1	??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01213210	standin	->	agree_std	1	??0CBusyBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01213230	standin	->	agree_std	1	??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01213bf0	agree_unverified	->	agree_std	1	??0CBankProcessor@@QAE@PAUCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z
+MOVE	01213df0	standin	->	agree_std	1	??1CDriverRecordList@@UAE@XZ
+MOVE	01213e10	standin	->	agree_std	1	??1CEventRecordList@@UAE@XZ
+MOVE	01213e50	standin	->	agree_std	1	??0CDriverRecordList@@QAE@J@Z
+MOVE	01213e70	standin	->	agree_std	1	??0CEventRecordList@@QAE@J@Z
+MOVE	01213ed0	standin	->	agree_std	1	??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+MOVE	01213ed8	standin	->	agree_std	1	??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+MOVE	01213ef0	standin	->	agree_std	1	??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+MOVE	01213ef8	standin	->	agree_std	1	??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+MOVE	01213f10	standin	->	agree_std	1	??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+MOVE	01213f18	standin	->	agree_std	1	??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+MOVE	01213f30	standin	->	agree_std	1	??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+MOVE	01213f38	standin	->	agree_std	1	??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+MOVE	01214dc0	standin	->	agree_std	1	??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01214de0	standin	->	agree_std	1	??1CSampleIndexList@@UAE@XZ
+MOVE	01214e00	standin	->	agree_std	1	??0CSampleIndexMap@@QAE@XZ
+MOVE	01214e12	standin	->	agree_std	1	??1CSampleIndexMap@@QAE@XZ
+MOVE	01214e1a	standin	->	agree_std	1	??1CSampleIndexMap@@QAE@XZ
+MOVE	012b3860	split_unknown	->	agree_descriptive	1	
+MOVE	012b38a8	split_unknown	->	agree_descriptive	1	
+MOVE	012b38f0	split_unknown	->	agree_descriptive	1	
+MOVE	012b3938	-	->	agree_unverified	1	
+MOVE	012b3978	-	->	agree_unverified	1	
+MOVE	012b39b8	-	->	agree_unverified	1	
+MOVE	012b39f8	-	->	agree_unverified	1	
+MOVE	012b3a38	-	->	agree_unverified	1	
+MOVE	012b3ac8	split_unknown	->	agree_descriptive	1	
+MOVE	012b3b10	split_unknown	->	agree_descriptive	1	
+MOVE	012b3b58	split_unknown	->	agree_descriptive	1	
+MOVE	012b3ba8	split_unknown	->	agree_descriptive	1	
+MOVE	012b3bf8	-	->	agree_unverified	1	
+MOVE	012b3c40	-	->	agree_unverified	1	
+MOVE	012b3c88	-	->	agree_unverified	1	
+MOVE	012b3cd0	-	->	agree_unverified	1	
+MOVE	012b3d18	-	->	agree_unverified	1	
+MOVE	012b3d60	-	->	agree_unverified	1	
+MOVE	012b3da8	-	->	agree_unverified	1	
+MOVE	012b3df0	-	->	agree_unverified	1	
+MOVE	012b3e38	-	->	agree_unverified	1	
+MOVE	012b3e80	-	->	agree_unverified	1	
+MOVE	012b3ec8	split_unknown	->	agree_descriptive	1	
+MOVE	012b3f10	split_unknown	->	agree_descriptive	1	
+MOVE	012b3f58	split_unknown	->	agree_descriptive	1	
+MOVE	012b4ab8	-	->	agree_unverified	1	
+MOVE	012b4b00	-	->	agree_unverified	1	
+MOVE	012b4b90	split_unknown	->	agree_descriptive	1	
+MOVE	012b4bd8	split_unknown	->	agree_descriptive	1	
+MOVE	012b4e00	split_unknown	->	agree_descriptive	1	
+MOVE	012b4e08	agree_unverified	->	agree_descriptive	1	
+MOVE	012b5608	-	->	agree_unverified	1	
+MOVE	012b5650	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,10 @@
+# leaf ??1CTypedContainer_00c30640@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c30640@@QAE@XZ
+EQ	EQ	00c30300	a	pickany	73	73	y	y	??1CContainer_00c30640@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L541
+EQ	EQ	01213df8	a2	static	10	-	n	y	__ehhandler$??1CContainer_00c30640@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCItem@N_00c3b960@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?Clear@CContainer_00c30640@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L572
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L595
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CTypedContainer_00c30640@@QAE@XZ

@@ -1,0 +1,10 @@
+# leaf ??1CMemoryStream@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c31e80	a,b,c	strong	7	7	y	y	??1IDataStream@@UAE@XZ
+EQ	EQ	00c31e90	b,c	pickany	31	31	n	y	??_GIDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IDataStream@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L385
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CMemoryStream@@UAE@XZ
+EQ	EQ	00c31f60	b,c	strong	183	183	n	n	??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L402
+EQ	EQ	012141aa	a2	static	10	-	n	n	__ehhandler$??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z
+EQ	EQ	00c32040	b,c	pickany	30	30	n	y	??_GCMemoryStream@@UAEPAXI@Z

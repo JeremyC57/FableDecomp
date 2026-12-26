@@ -2,6 +2,8 @@
 // Descriptive libpk names; native slot27 and position-field behavior, no original PDB coverage.
 // Flags: /EHsc
 // Leaf: ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
+// Naming (kit C_PKTABLES_2, 2026-12-25): the event is `struct CSoundEvent` in the callees, as in the landed list functions PKCTRList<CSoundEvent> (was `class`).
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
 #define FABLE_RETAIL_CSOUNDEVENTGROUP

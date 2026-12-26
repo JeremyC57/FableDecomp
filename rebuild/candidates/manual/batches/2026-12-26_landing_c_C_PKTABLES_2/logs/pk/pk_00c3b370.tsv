@@ -1,0 +1,20 @@
+# leaf ??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c3b250	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@USSampleIndexNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c3b260	c	pickany	18	18	n	n	??0?$PKCTRList@USSampleIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c3b350	b,c	pickany	30	30	n	n	??_G?$PKCTRList@USSampleIndexNode@@@@UAEPAXI@Z
+EQ	EQ	00c3b5d0	a2,b,c	pickany	73	73	n	n	??1CSampleIndexList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L816
+EQ	EQ	01214de8	a2	static	10	-	n	n	__ehhandler$??1CSampleIndexList@@UAE@XZ
+EQ	EQ	00c3b620	b,c	pickany	30	30	n	n	??_GCSampleIndexList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c3b560	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c3b580	b,c	pickany	79	79	n	n	??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L862
+EQ	EQ	01214dc8	a2	static	10	-	n	n	__ehhandler$??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCSampleIndexList@?A0xbb3997cd@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L889
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L915
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCSampleIndexList@?A0xbb3997cd@@YAXXZ

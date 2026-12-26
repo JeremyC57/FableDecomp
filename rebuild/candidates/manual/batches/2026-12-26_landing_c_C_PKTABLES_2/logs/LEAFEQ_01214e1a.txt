@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L579 in HEAD, $L846 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1CContainerBase_00c3b1d0@@QAE@XZ -> ??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c3b1d0@@QAE@XZ -> ??1CSampleIndexList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTypedContainer_00c3b1d0@@QAE@XZ -> ??1CSampleIndexMap@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerBase_00c3b1d0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CContainer_00c3b1d0@@6B@ -> ??_7CSampleIndexList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CTypedContainer_00c3b1d0@@QAE@XZ -> __ehhandler$??1CSampleIndexMap@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 7 in new
+LEAFEQ PASS (--eh: leaf 124 bytes, 2 tied and 0 named sections, 70 bytes, 15 relocations, 6 map lines used)

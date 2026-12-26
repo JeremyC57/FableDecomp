@@ -1,0 +1,11 @@
+LEAFEQ_EH HOME_CHANGE 00c30730 NODUPLICATES -> ANY (constructor or destructor of the class template CRecordList of libpk; the six functions of its three item types stand in Fable.exe in the order in which CBankData uses them (MAY list, A 2026-12-25))
+LEAFEQ_EH funclet: label $L572 in HEAD, $L2086 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CContainer_00c30730@@QAE@XZ -> ??1CEventRecordList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c30730@@QAE@XZ -> ??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTypedContainer_00c30730@@QAE@XZ -> ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ -> ??1CEventRecord@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainer_00c30730@@6B@ -> ??_7CEventRecordList@@6B@
+LEAFEQ_EH map line used: ??_7CRoot_00c30730@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CTypedContainer_00c30730@@QAE@XZ -> __ehhandler$??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 8 in new
+LEAFEQ PASS (--eh: leaf 135 bytes, 2 tied and 0 named sections, 70 bytes, 16 relocations, 7 map lines used)
