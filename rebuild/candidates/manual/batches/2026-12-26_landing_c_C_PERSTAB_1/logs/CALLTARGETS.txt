@@ -1,0 +1,15 @@
+stand-in 0047cf3f -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 004b05c0 -> 004b8c00 ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuest | home self ?clear@CRetailList_StringRecord@@QAEXXZ
+stand-in 0078fd60 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 0078fd60 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 0078fd60 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 0078fd60 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 0078fd60 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 007934f0 -> 0078e4a0 ??0PerCreatureInfo@CTCDivineWrath@@QAE@ABU01@@Z | home self ??0SIcicleRecord_0078e4a0@@QAE@ABU0@@Z
+stand-in 00795300 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00795300 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00795300 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 00795300 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00795300 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 00798330 -> 00793a80 ??0PerCreatureInfo@CTCUnholyPower@@QAE@ABU01@@Z | home self ??0SIcicleRecord_00793a80@@QAE@ABU0@@Z
+CALLTARGETS C_PERSTAB_1: 1672 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

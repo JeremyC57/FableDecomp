@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/68/CPersistTraitsCAppearanceModifierGraphicsCEntry_TransferIn_00686240_test.cpp: new local class COpinionTransientOffset (no shared header)
+NOTE	rebuild/tests/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0_test.cpp: gains SHARED_HEADER_AVAILABLE CDefIndex (engine/CDefIndex.h)
+NOTE	rebuild/tests/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0_test.cpp: gains SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+NOTE	rebuild/tests/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0_test.cpp: new local class allocator (no shared header)
+NOTE	rebuild/tests/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0_test.cpp: new local class vector (no shared header)

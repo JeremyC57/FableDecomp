@@ -1,0 +1,11 @@
+# leaf ??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefIndex@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDefIndex@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??BCDefIndex@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableComponentGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@VCDefIndex@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableComponent@VCDefIndex@@@@QAE@AAVCDefIndex@@@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+EQ	EQ	00452335	a,b,c	pickany	99	99	y	y	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z

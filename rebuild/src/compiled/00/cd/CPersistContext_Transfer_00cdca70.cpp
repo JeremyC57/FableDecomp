@@ -11,41 +11,14 @@
 //   The enum is a 4-byte enum written with WriteLong.
 // Naming (NF170, q11755, 2026-11-20): T is the global EGameflowPosition (Ego_r.pdb + FableWin.pdb ??$Transfer@W4EGameflowPosition@@@CPersistContext@@QAEXPBDAAW4EGameflowPosition@@ABW41@@Z; FableWin also its
 //   CPersistTraits / GetDefaultVal instances; the landed caller 0x00CEF8E0 transfers the master data PostSavePosition (EGameflowPosition, engine/CQ_SunnyvaleMasterData.h) and already binds this spelling). Was the descriptive EPostSavePosition.
-class CDataOutputStream { public:
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-class CMemoryDataInputStream;
-#include "engine/CQ_SunnyvaleMasterData.h"                // the global enum EGameflowPosition (Ego_r.pdb; CQ_SunnyvaleMasterData::PostSavePosition +4)
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    CPersistTraits() : DefaultVal() {}
-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00CDCB50 for this T
-};
-
-class CPersistContext_TransferableComponentGenericType { public:
-    virtual void TransferIn();
-};
-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {   // vtable 0x012C2EC4
-    T* Value;
-    CPersistContext_TransferableComponent(T& value) : Value(&value) {}
-    virtual void TransferIn();
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x14];
-    bool                    UseDefaults;          // +0x14
-    unsigned char           _pad15[3];
-    long                    Mode;                 // +0x18
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;           // +0x24
-    CDataOutputStream*      PSaveStream;           // +0x28
-    protected: void CheckCRC(const char* name); public:              // 0x00404500
-    protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
-    protected: void TransferObjectLoadText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BBA40
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);
-};
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableComponent.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
 
 template <class T>
 void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)
@@ -53,21 +26,21 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
     CheckCRC(name);
     CPersistTraits<T> traits;
     switch (Mode) {
-    case 4:
+    case MODE_CLEAR:
         value = defaultValue;
         break;
-    case 3:
+    case MODE_SAVE_BINARY:
         PSaveStream->WriteSLONG(value);
         break;
-    case 2:
-        traits.TransferBinaryIn(PLoadStream, &value);
+    case MODE_LOAD_BINARY:
+        traits.TransferBinaryIn(*PLoadStream, value);
         break;
-    case 1: {
+    case MODE_SAVE_TEXT: {
         CPersistContext_TransferableComponent<T> item(value);
         TransferObjectSaveText(name, item);
         break;
     }
-    case 0: {
+    case MODE_LOAD_TEXT: {
         if (UseDefaults)
             value = defaultValue;
         CPersistContext_TransferableComponent<T> item(value);

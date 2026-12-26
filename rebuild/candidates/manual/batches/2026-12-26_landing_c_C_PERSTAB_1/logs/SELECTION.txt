@@ -1,0 +1,6 @@
+SELECTION_CHANGE 0047cf3f NODUPLICATES -> ANY NOT STATED (template) ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z
+SELECTION_CHANGE 004b85d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z
+SELECTION_CHANGE 0057f95e NODUPLICATES -> ANY NOT STATED (template) ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+SELECTION_CHANGE 0074ddb0 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXJ@Z
+SELECTION_CHANGE 00cdcf60 NODUPLICATES -> ANY NOT STATED (template) ?TransferOut@?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+SELECTION_CHANGE summary: 58 rows measured, 53 unchanged, 5 changed, 0 not measured

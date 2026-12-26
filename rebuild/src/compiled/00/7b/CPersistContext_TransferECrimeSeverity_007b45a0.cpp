@@ -1,4 +1,4 @@
-// Leaf: Transfer
+// Leaf: ??$Transfer@W4ECrimeSeverity@@@CPersistContext@@QAEXPBDAAW4ECrimeSeverity@@ABW41@@Z
 // Grade: RELOCATION_MATCH 208/208 on the corrected span 0x007B45A0+208 (code + embedded jump table; bounds audit) -- catalog row 224 B also held the 3-byte `ret 4` stub at 0x007B4670
 // CPersistContext::Transfer<ECrimeSeverity>(const char* name, ECrimeSeverity& value, const ECrimeSeverity& defaultValue) -- persist one enum member ("LastCrimeSeenSeverity"): CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save as a long, or reset to the default
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B45A0, `ret 0Ch`. Called from Save_TransferCriminalRecord (0x007B3760) with the key "LastCrimeSeenSeverity".
@@ -10,61 +10,36 @@
 //   ends in `default: __assume(0)` and VC7.1 emits the bare `jmp [eax*4+table]`; the case bodies are laid out in source
 //   order and retail has them 4,3,2,1,0. the traits object of the binary-load arm is empty and lives in the dead value-argument slot (`lea ecx,[esp+20h]` once the value is in eax). The 8-byte frame is the {vtable, value*} wrapper of the text arms.
 //   The enum's name is descriptive (from the key); it is a 4-byte enum written with WriteLong.
-class CDataOutputStream { public:
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-class CMemoryDataInputStream;
-enum ECrimeSeverity { ECrimeSeverity_Default };
-
-template <class T> struct CPersistTraits {
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0047926C for this T
-};
-
-class CPersistContext_TransferableComponentGenericType { public:
-    virtual void TransferIn();
-};
-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {   // vtable 0x0126D7EC
-    T* Value;
-    CPersistContext_TransferableComponent(T& value) : Value(&value) {}
-    virtual void TransferIn();
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x14];
-    bool                    UseDefaults;          // +0x14
-    unsigned char           _pad15[3];
-    long                    Mode;                 // +0x18
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;           // +0x24
-    CDataOutputStream*      PSaveStream;           // +0x28
-    protected: void CheckCRC(const char* name); public:              // 0x00404500
-    protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
-    protected: void TransferObjectLoadText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BBA40
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);
-};
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableComponent.h"
+#include "engine/ECrimeSeverity.h"
 
 template <class T>
 void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)
 {
     CheckCRC(name);
     switch (Mode) {
-    case 4:
+    case MODE_CLEAR:
         value = defaultValue;
         break;
-    case 3:
+    case MODE_SAVE_BINARY:
         PSaveStream->WriteSLONG(value);
         break;
-    case 2:
-        CPersistTraits<T>().TransferBinaryIn(*PLoadStream, value);
+    case MODE_LOAD_BINARY: {
+        CPersistTraits<T> traits;
+        traits.TransferBinaryIn(*PLoadStream, value);
         break;
-    case 1: {
+    }
+    case MODE_SAVE_TEXT: {
         CPersistContext_TransferableComponent<T> item(value);
         TransferObjectSaveText(name, item);
         break;
     }
-    case 0: {
+    case MODE_LOAD_TEXT: {
         if (UseDefaults)
             value = defaultValue;
         CPersistContext_TransferableComponent<T> item(value);

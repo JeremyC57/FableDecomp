@@ -1,0 +1,10 @@
+SAME	0x0047CF3F new self (pickany) v 0x004859AD (pickany): ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0047CF3F new self (pickany) v 0x00B0D360 (pickany): ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0047CF3F new self (pickany) v 0x00B1A870 (pickany): ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0047CF3F new self (pickany) v 0x00B22670 (pickany): ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z [comdat_cmp IDENTICAL]
+SAME	0x004B8D70 new self (pickany) v 0x004B05C0 (pickany): ??$Transfer@H@CPersistContext@@QAEXPBDAAHABH@Z [comdat_cmp IDENTICAL]
+SAME	0x004B85D0 selection 1 -> 2 (pickany) v 0x004B05C0 (pickany): ?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z [comdat_cmp IDENTICAL]
+HEAD	006859b0 (pickany) v 0x006815F0 (strong): ??0COpinionTransientOffset@@QAE@XZ
+HEAD	00686200 (pickany) v 0x006815F0 (strong): ??0COpinionTransientOffset@@QAE@XZ
+HEAD	00795300 (pickany) v 0x00794180 (strong): ?StopSound@CTCUnholyPower@@AAEXK@Z
+HEAD	00798330 (pickany) v 0x00794180 (strong): ?StopSound@CTCUnholyPower@@AAEXK@Z

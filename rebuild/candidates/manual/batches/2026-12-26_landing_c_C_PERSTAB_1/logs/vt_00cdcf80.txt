@@ -1,0 +1,5 @@
+00cdcf80.obj ??_7?$CPersistContext_TransferableVector@_N@@6B@ retail 012c2edc slots 4 OK notes 0
+  BOUND 012c2edc from the landed bindings; stored by the instruction at 00cdcfeb, 00cdd00c
+  END next table 012c2eec starts here, stored by the instruction at 00cdd173
+00cdcf80.obj ??_7CPersistContext_TransferableVectorGenericType@@6B@ retail 0122dee8 slots 4 OK notes 0
+GATE2 OK

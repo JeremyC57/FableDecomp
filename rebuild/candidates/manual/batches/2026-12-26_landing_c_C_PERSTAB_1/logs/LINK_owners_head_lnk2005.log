@@ -1,0 +1,2 @@
+007934f0.obj : error LNK2005: "public: virtual void __thiscall CTCDivineWrath::FrameUpdate(void)" (?FrameUpdate@CTCDivineWrath@@UAEXXZ) already defined in 0078fd60.obj
+00798330.obj : error LNK2005: "public: virtual void __thiscall CTCUnholyPower::FrameUpdate(void)" (?FrameUpdate@CTCUnholyPower@@UAEXXZ) already defined in 00795300.obj

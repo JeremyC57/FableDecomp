@@ -1,0 +1,7 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	850be533eb4473b3d746d1a15a95d69e693a8955	850be533eb4473b3d746d1a15a95d69e693a8955	same
+relocs	1	1	same
+  reloc	+10	type 20	?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ
+IDENTICAL

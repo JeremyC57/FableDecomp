@@ -1,0 +1,6 @@
+# leaf ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VC2DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?TransferBinaryIn@?$CPersistTraits@VC2DVector@@@@QAEXPAVCMemoryDataInputStream@@PAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableComponentGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableComponent@VC2DVector@@@@QAE@AAVC2DVector@@@Z

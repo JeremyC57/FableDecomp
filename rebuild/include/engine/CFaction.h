@@ -21,6 +21,11 @@ public:
     CFaction() {}
 #endif
     ~CFaction(); // original006BA6D0; FableWin02444350.
+#ifdef FABLE_RETAIL_CFACTION_ASSIGN_OUTOFLINE
+    // Opt-in (row 0x006BABD0, off by default): the copy assignment is compiler-generated in both PDBs and stands out of line at 0x006BA0D0. Declaration only,
+    // for a caller that calls it (0x006BABFD and 0x006BAC9A).
+    CFaction& operator=(const CFaction& other);                         // 0x006BA0D0
+#endif
     CCharString GetName() const { return Name; }
     void InitialiseFromFaction(const CFaction& faction) {
         Name=faction.Name;

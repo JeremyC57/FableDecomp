@@ -1,0 +1,136 @@
+addr       parity           behav  name
+0040fa20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0040fa20   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0040fa20   RELOCATION_MATCH PASS   TransferOut
+00410be0   RELOCATION_MATCH PASS   Transfer<long>
+004aa360   RELOCATION_MATCH PASS   TransferBinaryIn
+004b8d70   RELOCATION_MATCH PASS   Transfer<int>
+00580371   RELOCATION_MATCH PASS   Transfer
+006859b0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006859b0   RELOCATION_MATCH PASS   TransferOut
+00686200   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00686200   RELOCATION_MATCH PASS   TransferIn
+006bace0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006bace0   RELOCATION_MATCH PASS   TransferIn
+0074de50   WARN RELOC_NAME: ?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ -> 0074d5d0 labelled 'NUISystem::CComponent::SetParentColour'
+0074de50   WARN STANDIN_LEAF ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z (catalog CPersistContext::Transfer<CDefIndex>; names another function)
+0074de50   RELOCATION_MATCH PASS   Transfer<CDefIndex>
+007b45a0   RELOCATION_MATCH PASS   Transfer<ECrimeSeverity>
+00800b90   RELOCATION_MATCH PASS   Transfer<C2DVector>
+00cdcb50   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00cdcb50   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00cdcb50   RELOCATION_MATCH PASS   TransferBinaryIn
+00cdcf80   RELOCATION_MATCH PASS   TransferVector<bool>
+00e75840   RELOCATION_MATCH PASS   Transfer<EStageNumber>
+00e75ad0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00e75ad0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00e75ad0   RELOCATION_MATCH PASS   TransferBinaryIn
+00eb6750   RELOCATION_MATCH PASS   Transfer<EAssassinState>
+00f2d5b0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00f2d5b0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00f2d5b0   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 17
+  0040fa20 RELOCATION_MATCH CPersistTraits<CActionInputControl>::?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z
+  00410be0 RELOCATION_MATCH CPersistContext::??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+  004aa360 RELOCATION_MATCH CPersistTraits<double>::?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z
+  004b8d70 RELOCATION_MATCH CPersistContext::??$Transfer@H@CPersistContext@@QAEXPBDAAHABH@Z
+  00580371 RELOCATION_MATCH CPersistContext::??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z
+  006859b0 RELOCATION_MATCH CPersistContext_TransferableComponent<COpinionTransientOffset>::?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  00686200 RELOCATION_MATCH CPersistContext_TransferableComponent<COpinionTransientOffset>::?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+  006bace0 RELOCATION_MATCH CPersistContext_TransferableComponent<CFaction>::?TransferIn@?$CPersistContext_TransferableComponent@VCFaction@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+  0074de50 RELOCATION_MATCH CPersistContext::??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+  007b45a0 RELOCATION_MATCH CPersistContext::??$Transfer@W4ECrimeSeverity@@@CPersistContext@@QAEXPBDAAW4ECrimeSeverity@@ABW41@@Z
+  00800b90 RELOCATION_MATCH CPersistContext::??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z
+  00cdcb50 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGameflowPosition@@@Z
+  00cdcf80 RELOCATION_MATCH CPersistContext::??$TransferVector@_N@CPersistContext@@QAEXPBDAAV?$vector@_NV?$allocator@_N@std@@@std@@@Z
+  00e75840 RELOCATION_MATCH CPersistContext::??$Transfer@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@ABW4123@@Z
+  00e75ad0 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4PATH_ID@CV_ExposeMayorScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4PATH_ID@CV_ExposeMayorScript@NScript@@@Z
+  00eb6750 RELOCATION_MATCH CPersistContext::??$Transfer@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z
+  00f2d5b0 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EFeatAttackType@@@Z
+addr       parity           behav  name
+004109a0   RELOCATION_MATCH PASS   Transfer<CCharString>
+0047cf3f   RELOCATION_MATCH PASS   TransferBinaryIn
+004ab710   RELOCATION_MATCH PASS   Transfer<double>
+004cc3f0   RELOCATION_MATCH PASS   Transfer<short>
+005cc1e8   RELOCATION_MATCH PASS   Transfer<CDefIndex>
+006859f0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006859f0   RELOCATION_MATCH PASS   TransferOut
+00686240   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00686240   RELOCATION_MATCH PASS   TransferIn
+006bad20   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006bad20   RELOCATION_MATCH PASS   TransferOut
+007ad6d0   RELOCATION_MATCH PASS   Transfer<EScriptingStateGroups>
+00800400   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00800400   RELOCATION_MATCH PASS   TransferIn
+009e7f00   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+009e7f00   RELOCATION_MATCH PASS   TransferOut
+00cdcdd0   RELOCATION_MATCH PASS   Transfer<EPlaceInHeroSouls>
+00e257c0   RELOCATION_MATCH PASS   Transfer<EOrchardFarmTraderEscortPhase>
+00e75920   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00e75920   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00e75920   RELOCATION_MATCH PASS   TransferBinaryIn
+00eb65a0   RELOCATION_MATCH PASS   Transfer<ESheriffState>
+00eb6830   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00eb6830   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00eb6830   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 16
+  004109a0 RELOCATION_MATCH CPersistContext::??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@ABV1@@Z
+  0047cf3f RELOCATION_MATCH CPersistTraits::?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z
+  004ab710 RELOCATION_MATCH CPersistContext::??$Transfer@N@CPersistContext@@QAEXPBDAANABN@Z
+  004cc3f0 RELOCATION_MATCH CPersistContext::??$Transfer@F@CPersistContext@@QAEXPBDAAFABF@Z
+  005cc1e8 RELOCATION_MATCH CPersistContext::??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z
+  006859f0 RELOCATION_MATCH CPersistTraits<COpinionTransientOffset>::?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCOpinionTransientOffset@@@Z
+  00686240 RELOCATION_MATCH CPersistTraits<CAppearanceModifierGraphics::CEntry>::?TransferIn@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCOpinionTransientOffset@@@Z
+  006bad20 RELOCATION_MATCH CPersistContext_TransferableComponent<CFaction>::?TransferOut@?$CPersistContext_TransferableComponent@VCFaction@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  007ad6d0 RELOCATION_MATCH CPersistContext::??$Transfer@W4EScriptingStateGroups@@@CPersistContext@@QAEXPBDAAW4EScriptingStateGroups@@ABW41@@Z
+  00800400 RELOCATION_MATCH CPersistContext_TransferableComponent<C2DVector>::?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+  009e7f00 RELOCATION_MATCH CPersistTraits<C2DVector>::?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC2DVector@@@Z
+  00cdcdd0 RELOCATION_MATCH CPersistContext::??$Transfer@W4EPlaceInHeroSouls@@@CPersistContext@@QAEXPBDAAW4EPlaceInHeroSouls@@ABW41@@Z
+  00e257c0 RELOCATION_MATCH CPersistContext::??$Transfer@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@CPersistContext@@QAEXPBDAAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@ABW4123@@Z
+  00e75920 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@Z
+  00eb65a0 RELOCATION_MATCH CPersistContext::??$Transfer@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z
+  00eb6830 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@@Z
+addr       parity           behav  name
+00410ac0   RELOCATION_MATCH PASS   Transfer<CWideString>
+004859ad   RELOCATION_MATCH PASS   Transfer
+004b8680   RELOCATION_MATCH PASS   TransferOut
+0057f95e   RELOCATION_MATCH PASS   TransferOut
+006420f0   RELOCATION_MATCH PASS   Transfer<CRGBColour>
+00685f80   RELOCATION_MATCH PASS   Transfer<COpinionTransientOffset>
+006babd0   RELOCATION_MATCH PASS   Transfer<CFaction>
+0074ddb0   RELOCATION_MATCH PASS   vfunc_1
+007ad7d0   RELOCATION_MATCH PASS   TransferOut
+00800430   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00800430   RELOCATION_MATCH PASS   TransferOut
+00cdca70   RELOCATION_MATCH PASS   Transfer<EGameflowPosition>
+00cdceb0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00cdceb0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00cdceb0   RELOCATION_MATCH PASS   TransferBinaryIn
+00e258a0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00e258a0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00e258a0   RELOCATION_MATCH PASS   TransferBinaryIn
+00e759f0   RELOCATION_MATCH PASS   Transfer<EPath>
+00eb6680   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00eb6680   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00eb6680   RELOCATION_MATCH PASS   TransferBinaryIn
+00f2d4d0   RELOCATION_MATCH PASS   Transfer<EFeatAttackType>
+
+WINS: 16
+  00410ac0 RELOCATION_MATCH CPersistContext::??$Transfer@VCWideString@@@CPersistContext@@QAEXPBDAAVCWideString@@ABV1@@Z
+  004859ad RELOCATION_MATCH CPersistContext::??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z
+  004b8680 RELOCATION_MATCH CPersistContext_TransferableComponent<ENumAcceptedBoasts>::?TransferOut@?$CPersistContext_TransferableComponent@H@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  0057f95e RELOCATION_MATCH CPersistContext_TransferableComponent<EHeroTrainingStatus>::?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  006420f0 RELOCATION_MATCH CPersistContext::??$Transfer@VCRGBColour@@@CPersistContext@@QAEXPBDAAVCRGBColour@@ABV1@@Z
+  00685f80 RELOCATION_MATCH CPersistContext::??$Transfer@VCOpinionTransientOffset@@@CPersistContext@@QAEXPBDAAVCOpinionTransientOffset@@ABV1@@Z
+  006babd0 RELOCATION_MATCH CPersistContext::??$Transfer@VCFaction@@@CPersistContext@@QAEXPBDAAVCFaction@@ABV1@@Z
+  0074ddb0 RELOCATION_MATCH CPersistContext_TransferableVector<CDefIndex>::?Resize@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXJ@Z
+  007ad7d0 RELOCATION_MATCH CPersistContext_TransferableComponent<EScriptingStateGroups>::?TransferOut@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  00800430 RELOCATION_MATCH CPersistContext_TransferableComponent<C2DVector>::?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  00cdca70 RELOCATION_MATCH CPersistContext::??$Transfer@W4EGameflowPosition@@@CPersistContext@@QAEXPBDAAW4EGameflowPosition@@ABW41@@Z
+  00cdceb0 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPlaceInHeroSouls@@@Z
+  00e258a0 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@Z
+  00e759f0 RELOCATION_MATCH CPersistContext::??$Transfer@W4PATH_ID@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4PATH_ID@CV_ExposeMayorScript@NScript@@ABW4123@@Z
+  00eb6680 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@@Z
+  00f2d4d0 RELOCATION_MATCH CPersistContext::??$Transfer@W4EFeatAttackType@@@CPersistContext@@QAEXPBDAAW4EFeatAttackType@@ABW41@@Z

@@ -1,6 +1,6 @@
 // 006859f0 CPersistTraits<COpinionTransientOffset>::TransferOut
 // Flags: /O2 /Oy /Gr
-// Leaf: TransferOut
+// Leaf: ?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCOpinionTransientOffset@@@Z
 // Layout: retail opinion record24 has int+0,float+4,int+8,int+12,float+16,int+20; punctuation literals at0122e020/24/28.
 class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator+=(const char*);const CCharString& operator+=(const CCharString&);};
 class CPersistContext;
@@ -10,14 +10,19 @@ class CPersistContext;
 #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
 #include "engine/CPersistTraits.h"
 CCharString __fastcall GFFloatToCharString(double n,long precision); // 0x009A08B0: Ego_r.pdb + FableWin.pdb ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z (NF94, q11248)
-class COpinionTransientOffset{ public:int a;float b;int c,d;float e;int f;};
-template<class T>struct CPersistTraits{void TransferOut(CPersistContext*,CCharString&,const T&);};
-template<class T>void CPersistTraits<T>::TransferOut(CPersistContext* context,CCharString& text,const T& value){
- text.operator+=("(");{long number=value.a;CPersistTraitsSLONG::TransferOut(*context, text, number);}
- text.operator+=(",");text.operator+=(GFFloatToCharString(value.b,6));
- text.operator+=(",");{long number=value.c;CPersistTraitsSLONG::TransferOut(*context, text, number);}
- text.operator+=(",");{long number=value.d;CPersistTraitsSLONG::TransferOut(*context, text, number);}
- text.operator+=(",");text.operator+=(GFFloatToCharString(value.e,6));
- text.operator+=(",");{long number=value.f;CPersistTraitsSLONG::TransferOut(*context, text, number);}text.operator+=(")");
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#include "engine/CTCCreatureOpinionOfHero.h"
+
+template<class T>struct CPersistTraits{void TransferOut(CPersistContext&,CCharString&,const T&);};
+template<class T>void CPersistTraits<T>::TransferOut(CPersistContext& context,CCharString& text,const T& value){
+ text.operator+=("(");{long number=value.Opinion;CPersistTraitsSLONG::TransferOut(context, text, number);}
+ text.operator+=(",");text.operator+=(GFFloatToCharString(value.OffsetPerFrameRunIn,6));
+ text.operator+=(",");{long number=value.FramesToRunIn;CPersistTraitsSLONG::TransferOut(context, text, number);}
+ text.operator+=(",");{long number=value.FramesOfCappedPeak;CPersistTraitsSLONG::TransferOut(context, text, number);}
+ text.operator+=(",");text.operator+=(GFFloatToCharString(value.OffsetPerFrameRunOut,6));
+ text.operator+=(",");{long number=value.FramesToRunOut;CPersistTraitsSLONG::TransferOut(context, text, number);}text.operator+=(")");
 }
-template void CPersistTraits<COpinionTransientOffset>::TransferOut(CPersistContext*,CCharString&,const COpinionTransientOffset&);
+template void CPersistTraits<COpinionTransientOffset>::TransferOut(CPersistContext&,CCharString&,const COpinionTransientOffset&);

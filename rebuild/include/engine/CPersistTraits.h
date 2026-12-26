@@ -541,6 +541,19 @@ template<> inline void CPersistTraits<CCharString>::TransferBinaryIn(CMemoryData
 }
 #endif
 #endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_INT_BINARYIN
+// Opt-in (rows 0x004B85D0, 0x004B05C0, off by default): Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z with its
+// body. A caller that sees the body knows that the traits object is not read, and stores nothing into it before the call (retail's Transfer<int> 0x004B8D70).
+#include "engine/CMemoryDataInputStream.h"
+template<> inline void CPersistTraits<int>::TransferBinaryIn(CMemoryDataInputStream& is,int& val) { long tval; is.Read(&tval,sizeof(tval)); val=tval; }
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CWIDESTRING_BINARYIN
+// Opt-in (row 0x00410AC0, off by default): FableWin.pdb / Ego_r.pdb ?TransferBinaryIn@?$CPersistTraits@VCWideString@@@@QAEXAAVCMemoryDataInputStream@@AAVCWideString@@@Z,
+// inline in retail as the CCharString one above: the virtual ReadNullTerminatedWString (slot 7, `call [eax+1Ch]` at 0x00410B2B).
+#include "fable_string.h"
+#include "engine/CMemoryDataInputStream.h"
+template<> inline void CPersistTraits<CWideString>::TransferBinaryIn(CMemoryDataInputStream& is,CWideString& val) { val=is.ReadNullTerminatedWString(); }
+#endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_C2DVECTOR_BINARYIN
 // Retail opt-in (chunk 1018, row 0x00475DFA): FableWin.pdb ?TransferBinaryIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC2DVector@@@Z,
 // inline in retail: GFSerialiseVectorBinaryIn<C2DVector> calls CDataInputStream::Read2DVector 0x00995030 into its frame and copies the two
@@ -635,8 +648,26 @@ public:
     void TransferOut(CPersistContext&,CCharString&,const C3DVector&);
 #endif
     CPersistTraits() : DefaultVal(0.0f,0.0f,0.0f) { }
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN
+    // Opt-in (rows 0x0047CF3F, 0x004859AD, off by default): the reader, body below the class; no layout change.
+    void TransferBinaryIn(CMemoryDataInputStream&,C3DVector&);           // 0x0047CF3F
+#endif
     void TransferIn(CPersistContext&,CStringParser&,C3DVector&);
 };
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN
+// Opt-in (rows 0x0047CF3F, 0x004859AD, off by default): FableWin.pdb ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z,
+// inline, compiled for size. A caller that sees the body knows that the traits object is not read: 0x004859AD passes it without a store of DefaultVal
+// before the call (0x004859EC). Scoped size-mode pragmas; a row that sets its own optimize state must set it after this include.
+#include "engine/CMemoryDataInputStream.h"
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
+inline void CPersistTraits<C3DVector>::TransferBinaryIn(CMemoryDataInputStream& is,C3DVector& value) { value=is.Read3DVector(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_CINTELLIGENTPOINTER_CTHING_BINARY
 // Opt-in (rows 0x006C88D0 / 0x006C5310): both PDBs' ?TransferBinaryIn / ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@. The reader is out of
 // line in retail (declared only); the writer is expanded in 0x006C5310: the unique ID of the thing, 0 for none.

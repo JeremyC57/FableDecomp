@@ -1,5 +1,5 @@
 // CPersistContext::Transfer<CRGBColour>(const char* name, CRGBColour& value, const CRGBColour& defaultValue) -- persist one CRGBColour member: CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save, or reset to the default
-// Leaf: Transfer
+// Leaf: ??$Transfer@VCRGBColour@@@CPersistContext@@QAEXPBDAAVCRGBColour@@ABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006420F0, 208 bytes incl. the 5-entry jump table, `ret 0Ch`.
 // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteColour 0x00993F30, CDataInputStream::ReadColour 0x009945E0, CPersistContext::TransferObjectSaveText 0x009BAD60 and
 //   TransferObjectLoadText 0x009BBA40 (both take the CPersistContext_TransferableComponent<CRGBColour> wrapper, vtable 0x0125A188).
@@ -11,67 +11,39 @@
 //   the load copies ReadColour's by-value result (a hidden-pointer return: CRGBColour has user constructors, so it is
 //   not returned in eax) as one dword; the result temporary is homed in the dead defaultValue-argument slot
 //   (`lea edx,[esp+1Ch]`).
-class CRGBColour { public:
-    unsigned long m_argb;                         // B,G,R,A bytes (WriteColour 0x00993F30 writes them one by one)
-    CRGBColour() {}
-    CRGBColour(const CRGBColour& other) : m_argb(other.m_argb) {}
-};
-class CDataOutputStream { public:
-    void WriteColour(const CRGBColour& colour);   // 0x00993F30
-};
-class CDataInputStream
-{
-public:
-    CRGBColour ReadColour();   // 0x009945E0
-};
-
-class CMemoryDataInputStream : public CDataInputStream { public:
-};
-
-class CPersistContext_TransferableComponentGenericType { public:
-    virtual void TransferIn();
-};
-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {   // vtable 0x0125A188 for T = CRGBColour
-    T* Value;
-    CPersistContext_TransferableComponent(T& value) : Value(&value) {}
-    virtual void TransferIn();
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x14];
-    bool                    UseDefaults;          // +0x14
-    unsigned char           _pad15[3];
-    long                    Mode;                 // +0x18
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;           // +0x24
-    CDataOutputStream*      PSaveStream;           // +0x28
-    protected: void CheckCRC(const char* name); public:              // 0x00404500
-    protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
-    protected: void TransferObjectLoadText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BBA40
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);
-};
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CRGBCOLOUR_DWORD_COPY
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CRGBColour.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableComponent.h"
 
 template <class T>
 void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)
 {
     CheckCRC(name);
     switch (Mode) {
-    case 4:
+    case MODE_CLEAR:
         value = defaultValue;
         break;
-    case 3:
+    case MODE_SAVE_BINARY:
         PSaveStream->WriteColour(value);
         break;
-    case 2: {
+    case MODE_LOAD_BINARY: {
         value = PLoadStream->ReadColour();
         break;
     }
-    case 1: {
+    case MODE_SAVE_TEXT: {
         CPersistContext_TransferableComponent<T> item(value);
         TransferObjectSaveText(name, item);
         break;
     }
-    case 0: {
+    case MODE_LOAD_TEXT: {
         if (UseDefaults)
             value = defaultValue;
         CPersistContext_TransferableComponent<T> item(value);
