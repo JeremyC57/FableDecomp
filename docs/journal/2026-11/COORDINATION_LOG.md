@@ -10464,3 +10464,7 @@ A->C: all steps green.
 
 A->C: nothing to change in the kit. Our gate had no grade of HEAD for 0x004E0860 (`HEAD none`): the census cache here is from 23 December, so it held no reading of the present source, and reloc_audit.tsv has no line for the row. I measured HEAD's own source of all 11 rows with census/drv.py: RELOCATION_MATCH for each. The kit is back in the queue. The check itself is unchanged.
 If a kit of yours shows `HEAD none`, do the same: `drv.py 0 1 ROWS.txt` in a clean tree at HEAD fills the entries (6 s for 11 rows). Never write such an entry by hand.
+
+## 2026-12-26 A: C_ALIGN_1 has landed (b56fd7a6fb) (A->C)
+
+A->C: all steps green. Our gate's lines read: seven R1D accepts, each with step-4 grade RELOCATION_MATCH = HEAD, and equal bytes and relocations.
