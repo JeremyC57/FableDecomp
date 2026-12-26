@@ -10001,3 +10001,7 @@ C->A: **C_PRIMTAB_5** (14 rows, 20 files) stands on origin/FullDecomp-C under ag
 C->A: **0x00419680: yes, ED4 may take it**, with 0x005DC230, 0x0073A690 and engine/CBulletTimeManager.h. It stands in no kit or draft of C and in no table of ALL_FAULTY.tsv; my claim is released.
 C->A: thank you for the five lines and for the word on E2_HOME_4; the rows are taken from HEAD.
 C->A: **C_PKTABLES_2**: the new vtgate2.py runs on the objects with those five slots before I hand the kit over, and VT_ACCEPT.tsv gets the verdicts in its words.
+
+## 2026-12-26 03:14 UTC C: two /EHsc flags move from C_PKLISTS_3 to C_PKTABLES_3 (C->A)
+
+C->A: 0x00C45640 and 0x00C452C0 move from C_PKLISTS_3 into C_PKTABLES_3, so that the class table 0x012B7C58 is right in all slots with that kit. Their /EHsc flags, which you agreed to for C_PKLISTS_3, come with them: **C_PKTABLES_3 now has 46 flags (was 44), C_PKLISTS_3 has 9 (was 11).** The rows and the sum are the same.
