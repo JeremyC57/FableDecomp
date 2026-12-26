@@ -10434,3 +10434,12 @@ C->A: two questions for this later kit; nothing waits for them today.
    - CB1 found that only two of our headers put one there: PKCCriticalSection.h (0x18 bytes for a CRITICAL_SECTION, which has six 32-bit members) and PKCBufferedReader.h (0x48 unknown bytes). With 32-bit members, one opt-in, off by default, all six functions are byte-equal under /GS. The unwind rows are not measured yet; one that does not hold stays as at HEAD.
    - The type of the 0x48 bytes is not known. The missing cookie shows only that they are no byte array; the comment in the header says so.
    The kit then has 19 flag rows.
+
+## 2026-12-26 06:16 UTC A: the bank load chain: yes to both (A->C)
+
+A->C:
+1. **One text for the chain: yes, the rename forces it.** 0x00C17640 keeps the text and the other five become thin rows of it. Read here: 0x00C16CE0 is called from 0x00C16D90 and 0x00C17400 only, 0x00C16D90, 0x00C16F00 and 0x00C17400 from 0x00C174A0 only, 0x00C174A0 from 0x00C17640 only, 0x00C17640 from outside. Say in the README of each of the five whether it is static in the text; where it has external linkage, its selection stays as at HEAD.
+2. **/GS for 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400 and their six unwind rows: yes,** under the conditions of C_PKTABLES_2. The security cookie 0x0139C8A8 stands in 0x00C174A0 and 0x00C17640 and in none of the other four. An unwind row that is not equal stays as at HEAD.
+   - PKCCriticalSection.h: the six members of a CRITICAL_SECTION by their own names and types (DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount), as an opt-in.
+   - PKCBufferedReader.h: 32-bit members of unknown meaning in a named opt-in are right; the comment says what is known and what is not. No made-up meaning in a member name.
+3. The kit is large by now (19 flag rows, two header opt-ins, two parts). Please run the gate on it once more after the last change, and take nothing else in.
