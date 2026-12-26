@@ -1,0 +1,75 @@
+orphan check: 70 symbols leave the tables; 1 of them are still a landed row's live self (Leaf line, naming_status reader; 13829 live self addresses added)
+orphan check: 69 symbols lose their last address
+orphan check: 35948 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: _CUnprovenMixShortBlocks_00C5BE20 _CUnprovenMixShortBlocks_00C5D150 _ForwardTarget_00c3f030
+orphan check: preprocessor cache 38168 hits, 392 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35897 hits (2612 of them thin rows read from their unit), 51 compiled ($S/orphan_cache)
+  ??0CGroupB_00c3ee10@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CLimitedMixBuffer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CLimiter@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CLockedHandler_00c5d750@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMixBuffer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CNavigationLayer@N_00c57780@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b8ed4@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b9174@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CActionParamCountedPointer_00c577b0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CActionParamCountedPointer_00c5eef0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLimiter@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMixBuffer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b8ed4@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionBase_00c5d790@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionParamBase_00c577b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionParamBase_00c5eef0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionParamCountedPointer_00c577b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionParamCountedPointer_00c5eef0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCriticalSectionObject_012b8fc8@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CLimitedMixBuffer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CLimiter@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CLockedHandler_00c5d750@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMixBuffer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b8e20@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b8ed4@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b8f64@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b9174@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMixBuffer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b8f64@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddInt128Block_00c5d4b0@@YGXPBJPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_00c3ee10@@YAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AudioAlloc@@YAPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c3f7f0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CLimiter@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CWaveOutDevice@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSwBufferedDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c59240@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCreatureAction_SummonerFlameSlice@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3f030@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3f680@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c57410@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c577b0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c5eef0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToVirtual_00c5d600@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAE_NHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c5eea0@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialize@CAudioWaveOut@@QAE_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsBelow_00c5d690@CClass_00c5d690@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LockChunk@CVtable_012b8ed4@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CLimiter@@QAEXPAFKPBJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueueChunk@CVtable_012b8ed4@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBuffer@CVtable_012b8ed4@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c57400@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c5d780@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c5eee0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c57d60@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnqueueBuffer@COpenALVoice@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateEnvelope@CLimiter@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WaveOutProc@@YGXPAXIKKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteWaveBuffer@CAudioWaveOut@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_AudioContext@@3UCAudioContext@@A: 0 landed objects define or reference it, 0 not cleared
+  _CUnprovenMixShortBlocks_00C5BE20: 0 landed objects define or reference it, 0 not cleared
+  _CUnprovenMixShortBlocks_00C5D150: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c3f030: 0 landed objects define or reference it, 0 not cleared

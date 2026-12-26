@@ -1,0 +1,5 @@
+# leaf ?QueueChunk@CVtable_012b8ed4@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c57690	b,c	pickany	79	79	n	n	?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+EQ	EQ	00c4d960	b,c	pickany	67	67	n	n	?GetError@CSalOpenAL@@QAEHXZ
+EQ	EQ	00c4d910	b,c	pickany	80	80	n	n	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z
