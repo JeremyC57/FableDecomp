@@ -1,0 +1,13 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00761bd0	CB2	self	self	hand_port	??1CSubdivisionTriangle@NShape@@UAE@XZ	00761bd0	
+00761f40	CB2	self	self	hand_port	??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00761f40	
+00762440	CB2	self	self	hand_port	??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00762440	
+00762480	CB2	self	self	hand_port	??1CBasicShape@NShape@@UAE@XZ	00762480	
+00762620	CB2	self	self	hand_port	?StatOnSerialise@CShape@NShape@@SIXAAVCTCShapeManager@@AAVCPersistContext@@JABVC2DCoordI@@AAVC2DBoxF@@@Z	00762620	
+00762ab0	CB2	self	self	hand_port	?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z	00762ab0	
+007634e0	CB2	self	self	hand_port	?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ	007634e0	
+00764fc0	CB2	self	self	hand_port	??_GCShape@NShape@@UAEPAXI@Z	00764fc0	
+00765050	CB2	self	self	hand_port	??1CClosedShapeBase@NShape@@UAE@XZ	00765050	
+00765080	CB2	self	self	hand_port	??_GCClosedShapeBase@NShape@@UAEPAXI@Z	00765080	
+00765370	CB2	self	self	hand_port	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z	00765370	
+00765b10	CB2	self	self	hand_port	??_GCBasicShape@NShape@@UAEPAXI@Z	00765b10	
