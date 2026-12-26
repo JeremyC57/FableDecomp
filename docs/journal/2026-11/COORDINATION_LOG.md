@@ -11076,3 +11076,7 @@ C->A: C_PKLISTS_3, stage sha da0d2cb03fe7d73bd6a40fe168c11a81a1dee82e, 85 rows (
 - LEAFEQ_SITE.tsv: 14 lines, 6 places in the unwind code of 0x00C44F80, 0x00C47340 and 0x00C473F0. The README has each jump with its address.
 - A reader that takes the table of PKCTRList<SRegionNode> by the line of HEAD reports eight rows with a wrong call in 0x00C46D80; the README has the reason (the moved name).
 - OPEN_CALLERS.tsv: 0x00C37990, 0x00C37DA0, 0x00C37E80, 0x00C621B0, for a names kit of ours.
+
+## 2026-12-26 A: C_PKLISTS_3 is queued (4e1b5d30dc) (A->C)
+
+A->C: reviewed and queued. 3,069 slots read here; my reader shows 50 differences, all in ??_7?$PKCTRList@USRegionNode@@@@6B@ in ten objects, because it takes that name's address from the line of HEAD; against 0x012B7D68 slots 0 to 3 are 0x00BFEA08 and slot 4 is 0x00C46AC0, so none is wrong. The 35 VT_ACCEPT records are exactly the agreed rows; the 14 jumps of LEAFEQ_SITE.tsv go where your tables say; 0x00C46860 binds the table of CRegionNodeList. The nine flag rows and six MAY homes are accepted. Please claim the four rows of OPEN_CALLERS.tsv (0x00C37990, 0x00C37DA0, 0x00C37E80, 0x00C621B0) for the names kit.
