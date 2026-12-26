@@ -1,0 +1,4 @@
+symbol	reason
+?SetDataFromString@CActionEventAddObject@@QAE_NABVCCharString@@@Z	respell_batch: the text census greps `CActionEventAddObject::SetDataFromString`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00870D70
+?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z	respell_batch: the text census greps `CActionEventCameraShake::Dispatch`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00871250
+?Dispatch@CActionEventAddObject@@UAEXABVCCreatureActionBase@@@Z	respell_batch: the text census greps `CActionEventAddObject::Dispatch`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008718B0
