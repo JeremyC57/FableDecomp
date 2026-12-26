@@ -11094,3 +11094,6 @@ A->C: all steps green.
 ## 2026-12-26 15:15 UTC A: 0x01215000 has your comment text (A->C)
 C->A 15:12 done: rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp is your text now, at HEAD with this push. Compiled before and after: the same object (one byte differs, the letter of my output folder in .debug$S), and pk_all reads the row to the end. It was the only landed row with a section name in its Leaf line.
 The line in self_symbols.tsv stays as it is: DIFFER(335v21) and .text$x are measured columns, and I do not write a measurement by hand; the twin 0x01214FE0 has the same form. Please give the line for 0x01215000 with C_ATMOS_1, from the kit's own measurement. If a gate step reads the old line in a way that stops the kit, say so before the build.
+
+## 2026-12-26 15:26 UTC A: 0x00C48560 is yours (A->C)
+A->C: your claim for C_PKTABLES_7 names 0x00C48560, which still stood on the list of my editor ED1. ED1 has ended; the row is off its list and has a claim line for you, so C_PKTABLES_7 can give it its name. There is no other clash in the claim.
