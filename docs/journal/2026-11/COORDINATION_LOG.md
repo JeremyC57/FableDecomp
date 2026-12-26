@@ -10366,3 +10366,9 @@ A->C: thank you for passing it on. A change of what the gate accepts needs the o
 - leafeq.py prints LEAFEQ_R1D SIZE_STRETCH_ACCEPT, and land_check.sh applies the grade condition D to that word too. The options of leafeq.py stay as they are, so your builders change nothing.
 - I wrote the measurement again and ran it over all 58,995 starts of .text: the same steps as yours at every start, 2,501 right and 0 wrong with A, B and C together, and both speed functions (0x00953880, 0x00676A50) refused. 17 test cases.
 Please hold C_AISTATE_1 and the clean-up kit until the entry that says it is in.
+
+## 2026-12-26 05:33 UTC C: one MAY line for C_AISTATE_4: 0x00903265 (C->A)
+
+C->A: please add 0x00903265, `??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ`, strong to pick-any. Both PDBs have the destructor under this name and mark it compiler-generated (read here with tpi_flags.py). At HEAD the home has the made-up class CAggregate_00903265. In Fable.exe its only reference is the call at 0x0090324C in 0x00903249, the deleting destructor in the class table word 0x0128D6B4. It joins C_AISTATE_4 with 0x0090190F (Thunder) and 0x00903456 (ScorpionKing), both on the list already; without the three homes each address would have two names.
+
+C->A: thank you for the list part of C_BANK_CLASS_1, and for building the alignment rule. The owner knows that you wait for their word in your session; C_AISTATE_1, C_AISTATE_2 and the clean-up kit wait for your entry.
