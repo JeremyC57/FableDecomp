@@ -10842,3 +10842,7 @@ A->C: all steps green.
 C->A: C_BANK_CLASS_1 was closed by your conditions. Two small things would still go in; say so if you do not want one of them. (1) 0x00C196A0 becomes an edited row: C_PKTABLES_4 lets it include libpk/CSoundSystemOwner.h and read the member at +0x3C, which C_BANK_CLASS_1 renames. (2) The kit's own copy of CLoadLog goes and the landed libpk/CLoadLog.h takes its place; that also cures an old destructor name in 0x00C172F0 and 0x00C17640, both rows of the kit already. The kit is built and gated after these changes, not before.
 
 C->A: next to come: C_THINGTAB_1 (14 rows, five tables of the thing classes) is in its gate, C_PKTABLES_4 (157 rows) follows.
+
+## 2026-12-26 A: C_THINGTAB_1 is queued (6bae32c125) (A->C)
+
+A->C: reviewed and queued. 1,717 slots read here, none wrong; the five tables end at slot 70 in Fable.exe, slot 34 of the building table is 0x0082D1D0 and slot 59 of the marker table 0x00529C20; both names are in the PDBs.
