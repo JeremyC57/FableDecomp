@@ -1,0 +1,11 @@
+old_symbol	target
+?CPSCAttractor_scalar_deleting_destructor@@YIPAXPAUCPSCAttractor@@HI@Z	00b18760
+?GetName_Light@global_Methods@@QAE?AVCCharString@@XZ	00b1ae40
+?CPSCLight_scalar_deleting_destructor@@YIPAXPAUCPSCLight@@HI@Z	00b1ae90
+_CPSCSpline_GetComponentCost	00b1af40
+?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NPAVC3DVector@@JMJAAUCParticleUpdateParameters@@J@Z	00b1b030
+?GetGUIName@CPSCSpline@NParticleEngine@@QAE?AVCCharString@@XZ	00b1b470
+?CPSCSpline_scalar_deleting_destructor@@YIPAXPAUCPSCSpline@@HI@Z	00b1b490
+?GetComponentCost@C00b202c0@@QAEXHHHH@Z	00b202c0
+?Initialise@CPSCSplineBase@NParticleEngine@@QAE_NPAXKPAUCParticleUpdateParameters@2@M@Z	00b215a0
+?CPSCSplineBase_scalar_deleting_destructor@@YIPAXPAUCPSCSplineBase@@HI@Z	00b230c0
