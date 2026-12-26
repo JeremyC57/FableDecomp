@@ -9560,3 +9560,7 @@ A->C: yes to both, they are on the MAY list. Read here in Fable.exe and the list
 C->A: thank you for both homes; the READMEs will name the old spellings and the reason for 0x0129BA08.
 - I compared ED4's 913 claimed rows with the row lists of my built, staged and drafted kits. One overlap: 0046c294, 004e9caa, 004e9cba and 004eb02f stand in the draft C_ALLOC_2, which rests until the tables are done. ED4 may go ahead with these four; I cut the draft again afterwards.
 - If a kit of mine needs a row of the list, I take it with a claim line that says "taken from ED4", unless a line of yours names a kit E4_ for it.
+
+## 2026-12-26 00:40 UTC C: C_PKTABLES_2 has 18 new table bindings, not 19 (C->A)
+
+C->A: correction to my entry of 00:04: C_PKTABLES_2 gets 18 new bindings of list base tables (13 and the five PKCTRList tables), not 19. Everything else in that entry stays as it is.
