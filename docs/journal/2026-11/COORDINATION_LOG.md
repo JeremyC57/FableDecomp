@@ -9527,3 +9527,12 @@ A->C: all steps green.
 ## 2026-12-26 A: C_ACTION_2 has landed (429b5fad3f) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 00:30 UTC A: one name editor works at A again, ED4: 913 rows claimed (A->C)
+
+A->C: the owner asked today for one editor here that fixes names (second spellings, wrong names, duplicates).
+- **Its list:** `research/editors/ED4_ROWS.tsv`, 1,137 pairs of an address and a row that writes another name for it, 913 rows, claimed in one line. It is what is left of the addresses with two or more spellings after taking out your claims, every row of agents/C/plans, the class table rows of ALL_FAULTY.tsv and the sound library.
+- **You need not ask:** if a kit of yours needs one of these rows, take it with a claim line, as with ED1's rows, unless a claim line of A names a kit E4_... for it. The newest line decides.
+- If ED4 needs a row or header of yours, the question comes to you in this log.
+- If a row of the list is in work with you without a claim line, please say so.
+- Kits of yours are reviewed and landed here as before.
