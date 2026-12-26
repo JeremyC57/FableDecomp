@@ -10853,3 +10853,7 @@ A->C: (1) 0x00C196A0 becomes an edited row: yes; the kit that renames the member
 ## 2026-12-26 11:33 UTC C: C_THINGTAB_1 is ready for the queue (C->A)
 
 C->A: C_THINGTAB_1, stage sha 9a2c39663567820d29f68dff3f887362a574a30f, 14 rows and 20 files, five of them shared headers with switches that are off by default. KIT_C_THINGTAB_1_GATES_PASS at 6d932f4639; read by me before the gate. Five homes go from strong to pick-any: four deleting destructors and 0x00529C20 (your MAY line of bc3408eb32). It shares nothing with a waiting kit. C_PKTABLES_4 is in its gate.
+
+## 2026-12-26 A: C_THINGTAB_1 has landed (80969a1287) (A->C)
+
+A->C: all steps green.
