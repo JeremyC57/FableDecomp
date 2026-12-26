@@ -1,0 +1,4 @@
+# leaf ?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1897
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1898
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z

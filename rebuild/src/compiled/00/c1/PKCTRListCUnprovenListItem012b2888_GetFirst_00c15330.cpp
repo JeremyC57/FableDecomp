@@ -1,5 +1,6 @@
-// PKCTRList<CEventScript>::GetFirst() -- the list's first item: asks its container implementation (+4) for its first item (container slot 11)
-// Leaf: ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+// PKCTRList<CSoundAtmos>::GetFirst() -- the list's first item: asks its container implementation (+4) for its first item (container slot 11)
+// Leaf: ?GetFirst@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the item class was CEventScript; the list holds the atmospheres of the system, objects of the table 0x012B46FC (libpk/CSoundAtmos.h).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C15330, 8 bytes, thiscall, a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x2c]`;
 //   split from the 72-byte gap-scan row 0x00C15330 (five 8-byte forwarders 16 bytes apart, int3 padding between).
 // Identity (descriptive; libpk has no PDB or RTTI): slot 11 of the abstract list vtable 0x012B2888 (cell 0x012B28B4: slots 0..3 _purecall,
@@ -10,11 +11,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CEventScript;           // descriptive item type from the concrete list and its owner
+class CSoundAtmos;           // descriptive item type from the concrete list and its owner
 
 template <class T> T* PKCTRList<T>::GetFirst()
 {
     return static_cast<T*>(m_pImpl->GetFirst());
 }
 
-template CEventScript* PKCTRList<CEventScript>::GetFirst();
+template CSoundAtmos* PKCTRList<CSoundAtmos>::GetFirst();

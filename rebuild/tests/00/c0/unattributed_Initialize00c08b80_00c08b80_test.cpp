@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
 
@@ -86,6 +87,15 @@ inline void CSoundSystem::SetBankParsingBufferSize(unsigned int) { abort(); }
 inline LHA::CDebugSystem* CSoundSystem::GetDebugSystem() { abort(); return 0; }
 inline void CSoundSystem::DeleteMe() { abort(); }
 
+// What the row writes and reads of the atmosphere system: the constructor's parameters and the map system's +0xD0. The row itself uses the class of
+// libpk/CSoundAtmos.h (0xA4 bytes); its lists and 18 virtual functions would need stand-ins here that nothing calls.
+struct PKCDeferredBank {
+    struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
+    PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
+    unsigned char Head[8];
+    MapOwner* Owner;
+    unsigned char State[0x98];
+};
 static PKCDeferredBank::MapOwner mapOwner;
 static LHA::CInitialiseAtmosOptions config;
 inline PKCDeferredBank::PKCDeferredBank(CSoundSystem* p,const LHA::CInitialiseAtmosOptions& options,int n)

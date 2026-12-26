@@ -1,0 +1,15 @@
+# leaf ??1CEventScript@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CScriptRoot@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCScriptRoot@@UAEPAXI@Z
+EQ	EQ	00c2cd90	a	pickany	7	7	y	y	??1CContainerRoot@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CEventContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L685
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CEventContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFlagOverrideBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFlagOverride@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L710
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L711
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L712
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L723
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEventScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCEventScript@@UAEPAXI@Z

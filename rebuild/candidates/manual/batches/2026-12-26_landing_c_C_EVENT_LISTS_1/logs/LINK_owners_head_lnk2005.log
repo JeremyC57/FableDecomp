@@ -1,0 +1,66 @@
+00c15150.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c15100.obj
+00c15170.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c15100.obj
+00c15440.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c15100.obj
+00c159f0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c158e0.obj
+00c2c6e0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c158e0.obj
+00c2c700.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+00c2cbd0.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+00c2cd40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c15100.obj
+00c2cd90.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+00c2d030.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+00c2d080.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+00c2d0a0.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+01210a5a.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::EnableAtmosSystem(class LHA::CInitialiseAtmosOptions const &)" (?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z) already defined in 00c08b80.obj
+01210a62.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::EnableAtmosSystem(class LHA::CInitialiseAtmosOptions const &)" (?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z) already defined in 00c08b80.obj
+012119d3.obj : error LNK2005: "public: void __thiscall CActivator_00c14d80::OnActivate(void)" (?OnActivate@CActivator_00c14d80@@QAEXXZ) already defined in 00c14d80.obj
+01211ad0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CEvent>::ForEach(void *)" (?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z) already defined in 00c153a0.obj
+01211af0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CEventScript>::ForEach(void *)" (?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z) already defined in 00c15450.obj
+01211b10.obj : error LNK2005: "public: __thiscall CVtable_012b28d8::~CVtable_012b28d8(void)" (??1CVtable_012b28d8@@QAE@XZ) already defined in 00c154f0.obj
+01211b30.obj : error LNK2005: "long __stdcall NScript_CreatePredicateChain_00c15740(void *,void *)" (?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z) already defined in 00c15740.obj
+01211b50.obj : error LNK2005: "long __stdcall NScript_BuildFilterPredicate_00c157f0(void *,void *)" (?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z) already defined in 00c157f0.obj
+01211b70.obj : error LNK2005: "public: __thiscall CVtable_012b29b0::CVtable_012b29b0(void *)" (??0CVtable_012b29b0@@QAE@PAX@Z) already defined in 00c15900.obj
+01211b90.obj : error LNK2005: "public: __thiscall CVtable_012b29b0::~CVtable_012b29b0(void)" (??1CVtable_012b29b0@@QAE@XZ) already defined in 00c15950.obj
+01211bb0.obj : error LNK2005: "public: __thiscall CVtable_012b28d8::CVtable_012b28d8(void *)" (??0CVtable_012b28d8@@QAE@PAX@Z) already defined in 00c159a0.obj
+01213320.obj : error LNK2005: "public: virtual void __thiscall CStreamCompletionHandler::Process(struct CStreamBuffer *)" (?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z) already defined in 00c26de0.obj
+01213555.obj : error LNK2005: "public: long __thiscall CTCPropertyContainer_00c2a490::AddProperty(void *,long,long,void *,void *,void *,void *)" (?AddProperty@CTCPropertyContainer_00c2a490@@QAEJPAXJJ0000@Z) already defined in 00c2a490.obj
+01213560.obj : error LNK2005: "public: long __thiscall CTCPropertyContainer_00c2a490::AddProperty(void *,long,long,void *,void *,void *,void *)" (?AddProperty@CTCPropertyContainer_00c2a490@@QAEJPAXJJ0000@Z) already defined in 00c2a490.obj
+012137d0.obj : error LNK2005: "public: void * __thiscall CTCMapwho_00c2bb10::CreateInstance(void *,void *,void *,void *,struct CVector3_00c2bb10 const *,long,long)" (?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z) already defined in 00c2bb10.obj
+012137d8.obj : error LNK2005: "public: void * __thiscall CTCMapwho_00c2bb10::CreateInstance(void *,void *,void *,void *,struct CVector3_00c2bb10 const *,long,long)" (?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z) already defined in 00c2bb10.obj
+01213910.obj : error LNK2005: "public: void __thiscall CTCCameraPointFixedPoint_00c2c590::GetLeafDataFromWindow(void *,bool)" (?GetLeafDataFromWindow@CTCCameraPointFixedPoint_00c2c590@@QAEXPAX_N@Z) already defined in 00c2c590.obj
+01213922.obj : error LNK2005: "public: void __thiscall CTCCameraPointFixedPoint_00c2c600::GetLeafDataFromWindow(void *,bool)" (?GetLeafDataFromWindow@CTCCameraPointFixedPoint_00c2c600@@QAEXPAX_N@Z) already defined in 00c2c600.obj
+01213940.obj : error LNK2005: "public: void __thiscall CParticleProgram_00c2c750::Register(void)" (?Register@CParticleProgram_00c2c750@@QAEXXZ) already defined in 00c2c750.obj
+01213952.obj : error LNK2005: "public: struct CEvent_00c2c7e0 * __thiscall CCombatEventSource_00c2c7e0::CreateParryBlockEvent(struct CTarget_00c2c7e0 *,void *,void *)" (?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z) already defined in 00c2c7e0.obj
+0121395a.obj : error LNK2005: "public: struct CEvent_00c2c7e0 * __thiscall CCombatEventSource_00c2c7e0::CreateParryBlockEvent(struct CTarget_00c2c7e0 *,void *,void *)" (?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z) already defined in 00c2c7e0.obj
+0121396f.obj : error LNK2005: "public: void __thiscall CCombat_00c2c8f0::HandleBlockParryEvent(struct CEvent_00c2c8f0 *)" (?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z) already defined in 00c2c8f0.obj
+01213981.obj : error LNK2005: "public: long __thiscall CHTE_Executioner_00c2c970::Query(void)" (?Query@CHTE_Executioner_00c2c970@@QAEJXZ) already defined in 00c2c970.obj
+01213993.obj : error LNK2005: "public: long __thiscall CHTE_Executioner_00c2c9d0::Query(void *)" (?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z) already defined in 00c2c9d0.obj
+012139a5.obj : error LNK2005: "public: void * __thiscall CCombat_00c2ca40::CreateParryBlockEvent(void *,void *,void *,void *,void *,void *)" (?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z) already defined in 00c2ca40.obj
+012139b7.obj : error LNK2005: "public: void * __thiscall CCombat_00c2cad0::CreateInstance(void *,void *,struct C3DVector_00c2cad0 const *,void *,void *)" (?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z) already defined in 00c2cad0.obj
+012139c9.obj : error LNK2005: "public: void __thiscall CActivator_00c2cb80::OnActivate(void)" (?OnActivate@CActivator_00c2cb80@@QAEXXZ) already defined in 00c2cb80.obj
+012139db.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+012139e3.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+012139eb.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+012139f6.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+01213a0b.obj : error LNK2005: "public: virtual __thiscall CEventScript::~CEventScript(void)" (??1CEventScript@@UAE@XZ) already defined in 00c2cc60.obj
+01213a13.obj : error LNK2005: "public: virtual __thiscall CEventScript::~CEventScript(void)" (??1CEventScript@@UAE@XZ) already defined in 00c2cc60.obj
+01213a1e.obj : error LNK2005: "public: virtual __thiscall CEventScript::~CEventScript(void)" (??1CEventScript@@UAE@XZ) already defined in 00c2cc60.obj
+01213a29.obj : error LNK2005: "public: virtual __thiscall CEventScript::~CEventScript(void)" (??1CEventScript@@UAE@XZ) already defined in 00c2cc60.obj
+01213a40.obj : error LNK2005: "long __stdcall PKCTRList_KeyErrorHandler_00c2ce60(void *,void *)" (?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z) already defined in 00c2ce60.obj
+01213a60.obj : error LNK2005: "long __stdcall PKCTRList_KeyErrorHandler_00c2cf10(void *,void *)" (?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z) already defined in 00c2cf10.obj
+01213a80.obj : error LNK2005: "public: __thiscall CVtable_012b46b8::CVtable_012b46b8(void *)" (??0CVtable_012b46b8@@QAE@PAX@Z) already defined in 00c2cfe0.obj
+01213aa0.obj : error LNK2005: "public: __thiscall CEventScript::CEventScript(struct CScriptOwner *)" (??0CEventScript@@QAE@PAUCScriptOwner@@@Z) already defined in 00c147d0.obj
+01214660.obj : error LNK2005: "public: void __thiscall CSoundEmitter::CreateEntry(void *)" (?CreateEntry@CSoundEmitter@@QAEXPAX@Z) already defined in 00c37990.obj
+01214699.obj : error LNK2005: "public: __thiscall CSoundEmitter::CSoundEmitter(class CInstanceRegistry *,struct CEmitterSource *,long,long,float,struct CSoundPosition const *,bool,bool)" (??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z) already defined in 00c37c90.obj
+012146a4.obj : error LNK2005: "public: __thiscall CSoundEmitter::CSoundEmitter(class CInstanceRegistry *,struct CEmitterSource *,long,long,float,struct CSoundPosition const *,bool,bool)" (??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z) already defined in 00c37c90.obj
+012146ac.obj : error LNK2005: "public: __thiscall CSoundEmitter::CSoundEmitter(class CInstanceRegistry *,struct CEmitterSource *,long,long,float,struct CSoundPosition const *,bool,bool)" (??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z) already defined in 00c37c90.obj
+012146c1.obj : error LNK2005: "public: __thiscall CSoundEmitter::~CSoundEmitter(void)" (??1CSoundEmitter@@QAE@XZ) already defined in 00c37da0.obj
+012146cc.obj : error LNK2005: "public: __thiscall CSoundEmitter::~CSoundEmitter(void)" (??1CSoundEmitter@@QAE@XZ) already defined in 00c37da0.obj
+012146d7.obj : error LNK2005: "public: __thiscall CSoundEmitter::~CSoundEmitter(void)" (??1CSoundEmitter@@QAE@XZ) already defined in 00c37da0.obj
+01215670.obj : error LNK2005: "public: __thiscall CAmbientSource::CAmbientSource(class CSoundEmitter *,void *)" (??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z) already defined in 00c47340.obj
+01215678.obj : error LNK2005: "public: __thiscall CAmbientSource::CAmbientSource(class CSoundEmitter *,void *)" (??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z) already defined in 00c47340.obj
+01215683.obj : error LNK2005: "public: __thiscall CAmbientSource::CAmbientSource(class CSoundEmitter *,void *)" (??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z) already defined in 00c47340.obj
+0121568b.obj : error LNK2005: "public: __thiscall CAmbientSource::CAmbientSource(class CSoundEmitter *,void *)" (??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z) already defined in 00c47340.obj
+012156a0.obj : error LNK2005: "public: __thiscall CAmbientSource::~CAmbientSource(void)" (??1CAmbientSource@@QAE@XZ) already defined in 00c473f0.obj
+012156ab.obj : error LNK2005: "public: __thiscall CAmbientSource::~CAmbientSource(void)" (??1CAmbientSource@@QAE@XZ) already defined in 00c473f0.obj
+012156b6.obj : error LNK2005: "public: __thiscall CAmbientSource::~CAmbientSource(void)" (??1CAmbientSource@@QAE@XZ) already defined in 00c473f0.obj
+012156be.obj : error LNK2005: "public: __thiscall CAmbientSource::~CAmbientSource(void)" (??1CAmbientSource@@QAE@XZ) already defined in 00c473f0.obj

@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L380 in HEAD, $L3913 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??0CProperty_00c2a490@@QAE@PAUCRecord_00c2a490@@PAXJ1111@Z -> ??0CResourceWorld@@QAE@PAUCGridCursor@@PAXKMMJJ@Z
+LEAFEQ_EH map line used: ??0CRecord_00c2a490@@QAE@PAUCTCPropertyContainer_00c2a490@@J@Z -> ??0CGridCursor@@QAE@PAVCResourceRegistry@@M@Z
+LEAFEQ_EH map line used: ?AddProperty@CTCPropertyContainer_00c2a490@@QAEJPAXJJ0000@Z -> ?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+LEAFEQ_EH map line used: __ehhandler$?AddProperty@CTCPropertyContainer_00c2a490@@QAEJPAXJJ0000@Z -> __ehhandler$?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 226 bytes, 2 tied and 0 named sections, 76 bytes, 16 relocations, 4 map lines used)

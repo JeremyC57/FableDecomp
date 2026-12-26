@@ -1,0 +1,9 @@
+# leaf ??1CAtmosUpdateVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAtmosVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAtmosVisitor@@UAE@XZ
+EQ	EQ	00c15130	b,c	pickany	31	31	n	y	??_GCAtmosVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAtmosUpdateVisitor@@QAE@XZ
+EQ	EQ	00c15110	b,c	pickany	30	30	n	n	??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+EQ	EQ	00c14d80	b,c	strong	65	65	n	n	?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1387
+EQ	EQ	012119db	a2	static	10	-	n	n	__ehhandler$?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ

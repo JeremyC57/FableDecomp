@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L5046 in HEAD, $L5211 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z -> ??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+LEAFEQ_EH map line used: __ehhandler$??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z -> __ehhandler$??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+LEAFEQ_EH other functions in the objects, not compared: 17 in HEAD, 17 in new
+LEAFEQ PASS (--eh: leaf 263 bytes, 2 tied and 0 named sections, 92 bytes, 19 relocations, 2 map lines used)

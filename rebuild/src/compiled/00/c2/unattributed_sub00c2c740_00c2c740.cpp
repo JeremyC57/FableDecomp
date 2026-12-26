@@ -1,22 +1,18 @@
-// CClass_00c2c740::sub_00c2c740(CObject_00c38550*) -- calls CObject_00c38550::Method_00c38550 on the argument; this unused
+// CAtmosChannelUpdateVisitor::Visit(void* channel) -- passes the frame on to the channel
+// Leaf: ?Visit@CAtmosChannelUpdateVisitor@@UAEXPAX@Z
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2C740, oracle length 12 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  mov ecx,[esp+4] ; call CObject_00c38550::Method_00c38550 ; ret 4
+// Retail bytes:  mov ecx,[esp+4] ; call CSoundAtmosChannel::Update ; ret 4
 // Virtual forwarder: the one argument becomes `this` of a __fastcall call @ 0x00C38550 with no
 // further arguments; this object is not read. Callee names are kept from the manifest only when the
 // label is unique. One of 11 bodies of this shape.
-struct CObject_00c38550 {
-    void Method_00c38550();                         // 0x00C38550
-};
+#include "libpk/CSoundAtmos.h"
+#include "libpk/CAtmosVisitors.h"
 
-struct CClass_00c2c740 {
-    virtual void v00();
-    virtual void sub_00c2c740(CObject_00c38550* object);
-};
-
-void CClass_00c2c740::sub_00c2c740(CObject_00c38550* object)
+void CAtmosChannelUpdateVisitor::Visit(void* channel)
 {
-    object->Method_00c38550();
+    static_cast<CSoundAtmosChannel*>(channel)->Update();
 }

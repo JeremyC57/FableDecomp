@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CEventIndex@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z
-// Retail 0x00C15540. Slot 16 at 012b28d8 and 012b2968 reserves the combined count and moves each item using list slots 11, 8 and 9. PKCDeferredBank 00c14e40 builds this index at +0x40. The forwarded methods in slots 11 to 15 match the CEvent table 012b2848.
-#include "libpk/PKCTRList.h"
-struct CEvent;
+// PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::TransferAllFrom -- reserves room for both counts, then takes every channel out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15540, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B28D8 (the channels of the atmosphere system, member +0x40 of PKCDeferredBank) and 0x012B2968.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?TransferAllFrom@CEventIndex@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z.
+#include "libpk/CSoundAtmos.h"
 
-class CEventIndex : public PKCTRList<CEvent> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CEvent>* source);
-};
-
-void CEventIndex::TransferAllFrom(PKCTRList<CEvent>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CEvent* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::TransferAllFrom(PKCTRList<CSoundAtmosChannel>* source);

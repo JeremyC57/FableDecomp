@@ -1,0 +1,10 @@
+00c2c6e0.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c2c6e0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BINDING_BY_KIT 012b2828: HEAD binds no such name; HEAD's names of this address: ??_7CConstraintSlot_00c38470@@6B@, ??_7CDiceQuadBase@@6B@, ??_7CFlagOverrideBase@@6B@, ??_7CVtable_012b2828@@6B@
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK

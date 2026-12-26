@@ -1,15 +1,8 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c15110@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c15110 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B283C (slot 1); the table's landed class name CClass_00c14d70 is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c15100(); void* ScalarDeletingDestructor_00c15110(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c15110(unsigned flags) {
-    this->Dtor_00c15100();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CAtmosUpdateVisitor's deleting destructor
+// Leaf: ??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15110, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B283C; calls the destructor 0x00C15100. Class: libpk/CAtmosVisitors.h.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?ScalarDeletingDestructor_00c15110@T@@QAEPAXI@Z.
+// Option S thin row: the unit of 0x00C14D80 emits this function.
+#include "../src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp"

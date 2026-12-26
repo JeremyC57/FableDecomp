@@ -1,0 +1,15 @@
+LEAFEQ_EH funclet: label $L712 in HEAD, $L1335 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??1CContainerRoot@@QAE@XZ -> ??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ
+LEAFEQ_EH map line used: ??1CEventContainer@@QAE@XZ -> ??1CSoundAtmosChannelList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CEventScript@@UAE@XZ -> ??1CSoundAtmos@@UAE@XZ
+LEAFEQ_EH map line used: ??1CFlagOverride@@QAE@XZ -> ??1CFlagOverride@@UAE@XZ
+LEAFEQ_EH map line used: ??1CScriptRoot@@UAE@XZ -> ??1CAtmos@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerRoot@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CEventContainer@@6B@ -> ??_7CSoundAtmosChannelList@@6B@
+LEAFEQ_EH map line used: ??_7CEventScript@@6B@ -> ??_7CSoundAtmos@@6B@
+LEAFEQ_EH map line used: ??_7CFlagOverrideBase@@6B@ -> ??_7CMixerConfiguration@LHA@@6B@
+LEAFEQ_EH map line used: ??_7CScriptRoot@@6B@ -> ??_7CAtmos@LHA@@6B@
+LEAFEQ_EH map line used: ?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z -> ?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+LEAFEQ_EH map line used: __ehhandler$??1CEventScript@@UAE@XZ -> __ehhandler$??1CSoundAtmos@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 8 in HEAD, 13 in new
+LEAFEQ PASS (--eh: leaf 154 bytes, 2 tied and 0 named sections, 108 bytes, 22 relocations, 12 map lines used)

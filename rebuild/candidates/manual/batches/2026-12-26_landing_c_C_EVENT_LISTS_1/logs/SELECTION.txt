@@ -1,0 +1,51 @@
+SELECTION_CHANGE 00c15110 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c15150 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ
+SELECTION_CHANGE 00c15170 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ
+SELECTION_CHANGE 00c151a0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+SELECTION_CHANGE 00c151b0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+SELECTION_CHANGE 00c151c0 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z
+SELECTION_CHANGE 00c15200 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+SELECTION_CHANGE 00c15270 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c15440 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ
+SELECTION_CHANGE 00c154f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundAtmosBankChannelList@@UAE@XZ
+SELECTION_CHANGE 00c15540 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+SELECTION_CHANGE 00c155b0 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAVCSoundAtmosChannel@@ABQAVCBank@LHA@@@Z
+SELECTION_CHANGE 00c155d0 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c155f0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15620 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15640 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundAtmosBankChannelList@@UAEPAXI@Z
+SELECTION_CHANGE 00c156a0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEXPAV?$PKCTRList@VCSoundAtmos@@@@@Z
+SELECTION_CHANGE 00c15710 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15730 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15740 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c157f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c158a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c158e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c15900 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c15950 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundAtmosList@@UAE@XZ
+SELECTION_CHANGE 00c159a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c159f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundAtmosList@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c6e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFlagOverride@@UAEPAXI@Z
+SELECTION_CHANGE 00c2cd50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c2cdc0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+SELECTION_CHANGE 00c2ce30 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ce50 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ce60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2cf10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2cfc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c2cfe0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01211b10 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundAtmosBankChannelList@@UAE@XZ
+SELECTION_CHANGE 01211b30 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01211b50 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01211b70 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01211b90 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundAtmosList@@UAE@XZ
+SELECTION_CHANGE 01211bb0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012139db not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012139e3 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012139eb not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012139f6 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01213a40 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01213a60 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01213a80 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE summary: 155 rows measured, 109 unchanged, 46 changed, 4 not measured

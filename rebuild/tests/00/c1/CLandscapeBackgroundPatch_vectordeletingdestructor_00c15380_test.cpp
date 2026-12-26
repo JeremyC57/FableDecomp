@@ -1,55 +1,43 @@
+// Behaviour test for 0x00C15380: PKCTRList<CSoundAtmos>: through slot 4 the destructor runs, and the object is freed only when it is deleted. It runs the row's own code.
 #include <cstdio>
-
-class CLandscapeBackgroundPatch { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CLandscapeBackgroundPatch* g_last_dtor = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c15160(CLandscapeBackgroundPatch* self)
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include "../src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15380.cpp"
+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
+class CSoundAtmos { public: long w[3]; };
+static int g_nBase = 0; template <class T> PKCTRList<T>::~PKCTRList() { ++g_nBase; }
+template <class T> void PKCTRList<T>::MorphToArray() { }
+template <class T> void PKCTRList<T>::MorphToTree() { }
+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
+static void* g_freed = 0; static int g_nFreed = 0;
+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+typedef PKCTRList<CSoundAtmos> TList;
+struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
+struct __declspec(novtable) SBare : public TList { SBare() : TList(0) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };      // keeps the table its base stored
+static int Check()
 {
-    g_last_dtor = self;
-    self->destroyed = 1;
+    static void* raw[3]; raw[2] = raw; CTypedListBase* list = new (raw) SBare; void* own = raw[0]; list->~CTypedListBase();
+    if (g_nBase != 1 || raw[0] == own || raw[2] != raw || g_nFreed) return 1;
+    static void* other[2]; list = new (other) SBare; delete list;
+    if (g_nBase != 2 || g_nFreed != 1 || g_freed != other) return 2;
+    return 0;
 }
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c15160(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
-
 int main()
 {
-    CLandscapeBackgroundPatch a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CLandscapeBackgroundPatch b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    int step = Check();
+    if (step) { std::printf("00c15380 FAIL step %d\n", step); return 1; }
     std::printf("CLandscapeBackgroundPatch_00c15380_TEST PASS\n");
     return 0;
 }

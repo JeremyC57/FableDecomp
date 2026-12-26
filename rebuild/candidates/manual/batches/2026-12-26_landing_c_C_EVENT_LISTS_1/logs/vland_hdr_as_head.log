@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00c151c0   MATCH            PASS   Find
+00c158e0   WARN STANDIN_LEAF ??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z (catalog PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::`scalar_deleting_destructor'; names another function)
+00c158e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2cc60   RELOCATION_MATCH PASS   ~CSoundAtmos
+01211b30   RELOCATION_MATCH PASS   Unwind@01211b30
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a40   RELOCATION_MATCH PASS   Unwind@01213a40
+
+WINS: 6
+  00c151c0 MATCH PKCTRList<CSoundAtmosChannel>::?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z
+  00c158e0 RELOCATION_MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z
+  00c2cc60 RELOCATION_MATCH CSoundAtmos::??1CSoundAtmos@@UAE@XZ
+  01211b30 RELOCATION_MATCH _global::Unwind@01211b30
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a40 RELOCATION_MATCH _global::Unwind@01213a40
+addr       parity           behav  name
+00c15740   RELOCATION_MATCH PASS   IsKeyEqual
+00c159f0   WARN STANDIN_LEAF ??_GCSoundAtmosList@@UAEPAXI@Z (catalog CSoundAtmosList::`scalar_deleting_destructor'; names another function)
+00c159f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2ce60   RELOCATION_MATCH PASS   IsKeyEqual
+01211b50   RELOCATION_MATCH PASS   Unwind@01211b50
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a60   RELOCATION_MATCH PASS   Unwind@01213a60
+
+WINS: 6
+  00c15740 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmos>::?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+  00c159f0 RELOCATION_MATCH CSoundAtmosList::??_GCSoundAtmosList@@UAEPAXI@Z
+  00c2ce60 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+  01211b50 RELOCATION_MATCH _global::Unwind@01211b50
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a60 RELOCATION_MATCH _global::Unwind@01213a60
+addr       parity           behav  name
+00c157f0   RELOCATION_MATCH PASS   IsKeyLess
+00c2c6e0   WARN STANDIN_LEAF ??_GCFlagOverride@@UAEPAXI@Z (catalog CFlagOverride::`scalar_deleting_destructor'; names another function)
+00c2c6e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2cf10   RELOCATION_MATCH PASS   IsKeyLess
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+
+WINS: 5
+  00c157f0 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmos>::?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+  00c2c6e0 RELOCATION_MATCH CFlagOverride::??_GCFlagOverride@@UAEPAXI@Z
+  00c2cf10 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29

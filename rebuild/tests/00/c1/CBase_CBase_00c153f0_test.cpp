@@ -1,27 +1,26 @@
-// Behaviour test for 0x00C153F0 (PKCTRItemAdapter<CEvent>, the adapter of PKCTRList<CEvent>::ForEach): one destructor run, no free
+// Behaviour test for 0x00C153F0: PKCTRList<CSoundAtmosChannel>: the adapter's destructor leaves the table of its base behind and touches nothing else. It runs the row's own code.
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <new>
-static int g_base = 0, g_freed = 0;
-void operator delete(void* p) { ++g_freed; std::free(p); }
-struct CTestItem { int m_visits; };
-struct CTestVisitor { virtual void Visit(CTestItem* item) { ++item->m_visits; } };
-struct CAdapterBase { virtual void Visit(void*) { } virtual ~CAdapterBase() { ++g_base; } };
-struct CAdapter : public CAdapterBase {
-    CTestVisitor* m_value;
-    CAdapter(CTestVisitor* visitor) : m_value(visitor) { }
-    virtual void Visit(void* item) { m_value->Visit(*static_cast<CTestItem**>(item)); }      // the list passes a reference to its entry
-};
+#include "../src/compiled/00/c1/CBase_CBase_00c153f0.cpp"
+static int g_nVisits = 0; static void* g_seen = 0; static void* g_freed = 0; static int g_nFreed = 0;
+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+class CSoundAtmosChannel { public: long w[3]; };
+template <class T> void PKCTRItemAdapter<T>::Visit(void* item) { m_value->Visit(*static_cast<T**>(item)); }
+typedef PKCTRItemAdapter<CSoundAtmosChannel> TAdapter;
+struct SVisitor : public PKCTRItemVisitor<CSoundAtmosChannel> { virtual void Visit(CSoundAtmosChannel* item) { ++g_nVisits; g_seen = item; } };
+static int Check()
+{
+    static CSoundAtmosChannel items[2]; static CSoundAtmosChannel* entries[2] = { &items[0], &items[1] }; static SVisitor visitor; static void* raw[3]; raw[2] = raw;
+    TAdapter* adapter = new (raw) TAdapter(static_cast<PKCTRItemVisitor<CSoundAtmosChannel>*>(&visitor));
+    void* own = raw[0]; adapter->TAdapter::~TAdapter(); if (raw[0] == own || raw[0] == 0 || raw[1] != &visitor || raw[2] != raw || g_nFreed) return 1;
+    return 0;
+}
 int main()
 {
-    CTestItem items[2] = { { 0 }, { 0 } }; CTestItem* entries[2] = { &items[0], &items[1] }; CTestVisitor visitor;
-    void* block = std::malloc(sizeof(CAdapter)); CAdapter* adapter = new (block) CAdapter(&visitor); CAdapterBase* base = adapter;
-    base->Visit(&entries[1]); base->Visit(&entries[1]); base->Visit(&entries[0]);
-    bool ok = items[0].m_visits == 1 && items[1].m_visits == 2;
-    adapter->~CAdapter();
-    ok = ok && g_base == 1 && g_freed == 0;
-    std::free(block);
-    if (!ok) { std::printf("00c153f0_TEST FAIL\n"); return 1; }
+    int step = Check();
+    if (step) { std::printf("00c153f0 FAIL step %d\n", step); return 1; }
     std::printf("PASS_00c153f0\n");
     return 0;
 }

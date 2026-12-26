@@ -70,7 +70,9 @@ struct CStreamBuffer {
 #endif
 };
 FABLE_STATIC_ASSERT_AT(14, sizeof(CStreamBuffer)==0x2c);
-#ifdef FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#ifdef FABLE_RETAIL_LIBPK_REQUEST_HANDLERS   // opt-in (kit C_EVENT_LISTS_1, row 0x00C26DE0): the handler with its interface, in place of the one below
+#include "libpk/PKCRequestHandlers.h"
+#elif defined(FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33)
 struct CStreamCompletionHandler {
     virtual void Process(CStreamBuffer*);
     CSoundEventManager* Owner;

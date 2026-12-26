@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L414 in HEAD, $L5154 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CEntry_00c2bb10@@QAE@PAUCTCMapwho_00c2bb10@@PAX111PBUCPosition_00c2bb10@@JJ@Z -> ??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+LEAFEQ_EH map line used: ??0CFindKey_00c2bb10@@QAE@PAX0@Z -> ??0CEmitterKey@@QAE@PAUCEmitterSource@@J@Z
+LEAFEQ_EH map line used: ??0CPosition_00c2bb10@@QAE@XZ -> ??0CSoundPosition@@QAE@XZ
+LEAFEQ_EH map line used: ??1CFindKey_00c2bb10@@QAE@XZ -> ??1CEmitterKey@@QAE@XZ
+LEAFEQ_EH map line used: ?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z -> ?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+LEAFEQ_EH map line used: ?Destroy@CTCMapwho_00c2bb10@@QAEXPAUCEntry_00c2bb10@@@Z -> ?DestroyInstance@CInstanceRegistry@@QAEXPAVCSoundEmitter@@@Z
+LEAFEQ_EH map line used: __ehhandler$?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z -> __ehhandler$?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 244 bytes, 2 tied and 0 named sections, 73 bytes, 18 relocations, 7 map lines used)

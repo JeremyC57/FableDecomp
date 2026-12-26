@@ -1,5 +1,6 @@
-// PKCTRList<CEventScript>::GetCount() -- the number of items: asks its container implementation (+4) for its count (container slot 10)
-// Leaf: ?GetCount@?$PKCTRList@VCEventScript@@@@UAEJXZ
+// PKCTRList<CSoundAtmos>::GetCount() -- the number of items: asks its container implementation (+4) for its count (container slot 10)
+// Leaf: ?GetCount@?$PKCTRList@VCSoundAtmos@@@@UAEJXZ
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the item class was CEventScript; the list holds the atmospheres of the system, objects of the table 0x012B46FC (libpk/CSoundAtmos.h).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C15370, 8 bytes, thiscall, a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x28]`;
 //   a new function start exposed by splitting the gap-scan row 0x00C15330.
 // Identity (descriptive; libpk has no PDB or RTTI): slot 15 of the abstract list vtable 0x012B2888 (cell 0x012B28C4: slots 0..3 _purecall,
@@ -10,11 +11,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CEventScript;           // descriptive item type from the concrete list and its owner
+class CSoundAtmos;           // descriptive item type from the concrete list and its owner
 
 template <class T> long PKCTRList<T>::GetCount()
 {
     return m_pImpl->GetCount();
 }
 
-template long PKCTRList<CEventScript>::GetCount();
+template long PKCTRList<CSoundAtmos>::GetCount();

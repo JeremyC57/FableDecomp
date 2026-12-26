@@ -49,6 +49,7 @@ public:
 #endif
 };
 #endif
+#ifndef FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS    // opt-in (kit C_EVENT_LISTS_1): the row takes the class of the atmosphere system from libpk/CSoundAtmos.h
 struct PKCDeferredBank {
     struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
     PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
@@ -56,6 +57,7 @@ struct PKCDeferredBank {
     MapOwner* Owner;
     unsigned char State[0x98];
 };
+#endif
 #ifdef FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM   // opt-in (kit C_PKTABLES_7, row 0x00C09110): the write stream of ExtractMetaData with its class tables 0x012B1B40 and 0x012B1AA0
 #include "libpk/PKCBinaryDataWriterStream.h"
 #else

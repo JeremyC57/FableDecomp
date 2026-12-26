@@ -1,0 +1,4 @@
+# leaf ?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3912
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3913
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z

@@ -1,13 +1,8 @@
-// Leaf: ?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c2cd50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B4664 (slot 1); the table's landed class name CEventScript is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a stand-in.
-struct T { void Dtor_00c2cd40(); void* ScalarDeletingDestructor_00c2cd50(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c2cd50(unsigned flags) {
-    this->Dtor_00c2cd40();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CAtmosChannelUpdateVisitor's deleting destructor
+// Leaf: ??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2CD50, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B4664; calls the destructor 0x00C2CD40. Class: libpk/CAtmosVisitors.h.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z.
+// Option S thin row: the unit of 0x00C2CB80 emits this function.
+#include "../src/compiled/00/c2/unattributed_OnActivate00c2cb80_00c2cb80.cpp"

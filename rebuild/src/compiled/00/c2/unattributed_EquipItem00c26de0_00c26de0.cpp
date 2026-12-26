@@ -3,7 +3,7 @@
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26DE0, oracle length 169 bytes, thiscall `ret 4`, EH-framed.
 // Retail bytes:  ... mov esi,[item] ; movsx eax,byte ptr [esi+16h] ; mov ecx,[edi+4] ; push eax ; push ecx ; mov ecx,esi ; mov dword ptr [esp+24h],0 ; call FinishLoading ; mov ebx,eax ; mov eax,[esi] ; ...
-// Identity: slot 0 of the class table 0x012B402C, which the owner of the stream worker (0x00C26E90) stores; libpk/CStreamBuffer.h declares the class with this slot.
+// Identity: slot 0 of the class table 0x012B402C, which the owner of the stream worker (0x00C26E90) stores; the class comes from libpk/PKCRequestHandlers.h (kit C_EVENT_LISTS_1; libpk/CStreamBuffer.h had one without the interface).
 //   Callees: CStreamBuffer::FinishLoading 0x00C26090, CStreamBuffer::Release 0x00C26390, ~CStreamBuffer 0x00C26400, CSoundEventManager::ResumeWaitingEvents 0x00C11950.
 //   libpk has no PDB or RTTI; the names are descriptive (was the stand-in CItemManager_00c26de0::EquipItem).
 // Shape: the signed byte (+0x16, LoadSuccess) is sign-extended for the long parameter; `result >= 0` is widened to the 16-bit state word of the sample (+0x1C).
@@ -12,6 +12,7 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_LIBPK_REQUEST_HANDLERS
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CCustomDriver.h"
