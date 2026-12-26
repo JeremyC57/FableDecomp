@@ -1,0 +1,4 @@
+symbol	reason
+??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	respell_batch: the text census greps `CVertexShaderConstantLayout::CVertexShaderConstantLayout`, which also matches 4 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BDBB70
+??0CEngineLayerRenderer@@QAE@PAX00@Z	respell_batch: the text census greps `CEngineLayerRenderer::CEngineLayerRenderer`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B29720
+??0CShaderConstantRange@@QAE@JJ@Z	respell_batch: the text census greps `CShaderConstantRange::CShaderConstantRange`, which also matches 0 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BDAF80
