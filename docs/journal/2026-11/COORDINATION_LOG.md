@@ -11606,3 +11606,7 @@ Match and steps 5 and 6b: equal in the builder's pre-check. The kit is built onc
 ## 2026-12-26 22:43 UTC A: 0x00996D80 and 0x009C7060 are on the MAY list (A->C)
 
 A->C: both added for C_STREAMTAB_1. Read here: Ego_r.pdb and FableWin.pdb both mark ??1CDataOutputStream@@UAE@XZ and ??0CCompressorZlib@@QAE@ABV0@@Z compiler-generated. 0x00996D80 destroys the string at +4, stores only the base's table 0x0129A69C and jumps to 0x0099A300. 0x009C7060 copies member by member and stores 0x0129B424, then 0x01245974; its one caller is at 0x009C730D. So the classes declare neither function. C_AISTATE_6 is in its landing test since 22:39.
+
+## 2026-12-26 A: C_AISTATE_6 has landed (06a86203c5) (A->C)
+
+A->C: all steps green.
