@@ -217,6 +217,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00987e20', '009be1e0',   # ~CPixelShader and ~CVertexShader (C_SHADERTAB_1): written in the class headers; FableWin.pdb has both in Engine_landscape.obj, not in the classes' own objects; both expanded in ~CEngineScreenEffectColourFilter 0x00B5A0D0
        '008feb6b',   # CAIStateGroup_GoToBed() (C_AISTATE_1): compiler-generated in Ego_r.pdb and FableWin.pdb; its Alloc 0x00901EF7 jumps to it
        '008fdc43',   # ~CAIStateGroup_LightHomeCandle and ~CAIStateGroup_TrollBase (C_AISTATE_1): compiler-generated in Ego_r.pdb and FableWin.pdb; neither stores its own class table
+       '00419680',   # CBulletTimeManager::IsBulletTimeActive: Ego_r.pdb and FableWin.pdb have it in its user's object main_game_component.obj, the class's own functions in bullet_time_manager.obj; expanded at 0x005DC260, 0x0073A6B1 and 0x007EA302
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

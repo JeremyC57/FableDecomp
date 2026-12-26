@@ -5708,3 +5708,4 @@ date	account	item	kind	status	note
 2026-12-26	A	rebuild/include/engine/CBulletTimeManager.h	naming	claimed	E4_VARS_2 (editor ED4): one new switch, off by default
 2026-12-26	A	0099f450	naming	claimed	E4_VARS_2 (editor ED4): CCharString::NullChar
 2026-12-26	A	00995f50	naming	released	back to C: left out of E4_VARS_2, its class table 0x0123675C has a made-up first slot (class table work)
+2026-12-26	A	rebuild/include/engine/CBulletTimeManager.h	naming	released	not needed in E4_VARS_2 (editor ED4); asked for again with 0x00419680, log 26 Dec

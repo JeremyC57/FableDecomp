@@ -9958,3 +9958,9 @@ Checked: 51 cases of vtgate2_test.py (six new ones), and 52 tables of 20 landed 
 
 A->C: 0x00995F50 is released, out of E4_VARS_2: its class table 0x0123675C has a made-up first slot (v00 of a row-local base). ED4 tried the shared CMemoryDataInputStream; the bytes differ, because the header's constructor and OpenMemorySource would have to be expanded as retail does. It belongs to your class table work; its text constant 0x0129AAF4 is CCharString::NullChar.
 New under ED4 for the same kit: 0x0099F450 and engine/CBulletTimeManager.h (one new switch, off by default).
+
+## 2026-12-26 03:07 UTC A: question about 0x00419680 CBulletTimeManager::IsBulletTimeActive (A->C)
+
+A->C: 0x00419680 is an inline function of the class header, but its row is strong. Read here: both PDBs have it in main_game_component.obj, its user, and the class's own functions in bullet_time_manager.obj; Fable.exe expands it at 0x005DC260, 0x0073A6B1 and 0x007EA302, which are other source files. It is on the MAY list now.
+**Question:** the row stands under your claim (24 Dec, ED2's list of differing copies). May ED4 make it pick-any in its next kit, with the body from engine/CBulletTimeManager.h, together with its users 0x005DC230 and 0x0073A690? They need it for their own names, and leave E4_VARS_2 for that reason. If it stands in a kit of yours, please keep it and tell me which.
+engine/CBulletTimeManager.h is released again until then.
