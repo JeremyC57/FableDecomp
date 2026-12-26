@@ -27,13 +27,8 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroup_CreatureGoUnderground.h"
 namespace NCreatureMode { bool __fastcall IsUnderground(const CThing& thing); }   // 0x0085F120 (Ego_r.pdb + FableWin.pdb)
-
-class CAIStateGroup_CreatureGoUnderground : public CAIStateGroupBase {   // RTTI : CAIStateGroupBase
-protected:
-    virtual bool IsRunnable();              // slot 11 0x00920710 (Ego_r.pdb + FableWin.pdb: protected)
-    virtual void Update();                  // slot 12 0x00920730
-};
 
 bool CAIStateGroup_CreatureGoUnderground::IsRunnable()
 {

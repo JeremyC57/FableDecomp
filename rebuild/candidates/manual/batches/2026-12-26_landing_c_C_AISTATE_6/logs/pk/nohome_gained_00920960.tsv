@@ -1,0 +1,14 @@
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?GetAngleXY@C3DVector@@QBEMXZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?IsDead@CThing@@QBE_NXZ
+?Normalise@C3DVector@@QAEAAV1@XZ
+?atan2@@YAMMM@Z
+_atan2f

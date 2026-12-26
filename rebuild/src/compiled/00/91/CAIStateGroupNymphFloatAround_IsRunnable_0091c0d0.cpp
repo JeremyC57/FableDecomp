@@ -28,11 +28,7 @@
 #include "engine/CThingAICreature.h"
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
-
-class CAIStateGroup_NymphFloatAround : public CAIStateGroupBase {
-public:
-    virtual bool IsRunnable();
-};
+#include "engine/CAIStateGroup_NymphFloatAround.h"
 
 bool CAIStateGroup_NymphFloatAround::IsRunnable()
 {

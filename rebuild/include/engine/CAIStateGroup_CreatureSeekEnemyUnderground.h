@@ -4,7 +4,12 @@
 #include "engine/CIntelligentPointer.h"
 #include "engine/C3DVector.h"
 // Both original PDBs and complete Ego_r layout: base0x14, PEnemy0x14, RisePos0x1c, size0x28.
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_IDLE_BASE   // opt-in (account C, 2026-12-26; row 0x00920990): the base of Fable.exe's RTTI and of both PDBs
+#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+class CAIStateGroup_CreatureSeekEnemyUnderground:public CAIStateGroup_CreatureIdleUnderground {
+#else
 class CAIStateGroup_CreatureSeekEnemyUnderground:public CAIStateGroupBase {
+#endif
 protected:
  virtual void Update();
  bool IsStillRunnable(){if(IsStopping())return false;return true;}

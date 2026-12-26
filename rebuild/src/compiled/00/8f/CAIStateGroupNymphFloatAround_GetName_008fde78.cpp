@@ -6,21 +6,15 @@
 // Identity (namepass 2026-10-26): static init call 0x122086c registers this GetName with Alloc 0x902686 (pushed before it); Alloc 0x902686 -> ctor 0x90059c stores (last) the vtable of CAIStateGroup_NymphFloatAround at this+0; literal "SG_NYMPH_FLOAT_AROUND"; PDB name set ?GetName@CAIStateGroup_NymphFloatAround@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fde78::build).
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
+// Class (account C, 2026-12-26): engine/CAIStateGroup_NymphFloatAround.h; before, a local class of this name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_string.h"
+#include "engine/CAIStateGroup_NymphFloatAround.h"
 
-class CAIStateGroup_NymphFloatAround
+CCharString FABLE_FASTCALL CAIStateGroup_NymphFloatAround::GetName()
 {
-public:
-    static CCharString __fastcall GetName();
-};
-
-CCharString __fastcall CAIStateGroup_NymphFloatAround::GetName()
-{
-    return CCharString("SG_NYMPH_FLOAT_AROUND", -1);   // "SG_NYMPH_FLOAT_AROUND"
+    return CCharString("SG_NYMPH_FLOAT_AROUND", -1);
 }

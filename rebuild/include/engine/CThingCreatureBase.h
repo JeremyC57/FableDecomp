@@ -216,6 +216,11 @@ public:float GetHeightZBelowAt(const C3DVector& pos,bool,bool)const;      // 0x0
 // Declaration only: no layout change.
 public:float GetDazedHealthThreshold()const;                              // 0x00662090
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_PEEKINITIALPOS
+// Opt-in (account C, 2026-12-26, row 0x00911F80 CAIStateGroup_FireflyWander::Update): FableWin.pdb ?PeekInitialPos@CThingCreatureBase@@QBEABVC3DVector@@XZ,
+// expanded in retail (the member at +0xE8). No layout change.
+public:const C3DVector& PeekInitialPos()const{return InitialPos;}
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SETHEALTH
 public:
  void SetHealth(float health){Health=health;}

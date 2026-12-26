@@ -51,11 +51,8 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_RiseUp.h"
+#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
 
-class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {
-public:
-    virtual void OnReplace();
-};
 class CAIStateGroup_CreatureSeekEnemyUnderground : public CAIStateGroup_CreatureIdleUnderground {
 public:
     virtual void OnReplace();

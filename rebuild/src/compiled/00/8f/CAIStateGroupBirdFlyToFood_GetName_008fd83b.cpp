@@ -6,21 +6,15 @@
 // Identity (namepass 2026-10-26): static init call 0x121ff34 registers this GetName with Alloc 0x8ff88e (pushed before it); Alloc 0x8ff88e stores the vtable of CAIStateGroup_BirdFlyToFood into the new object; literal "SG_BIRD_FLY_TO_FOOD"; PDB name set ?GetName@CAIStateGroup_BirdFlyToFood@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fd83b::build).
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
+// Class (account C, 2026-12-26): engine/CAIStateGroup_BirdFlyToFood.h; before, a local class of this name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/CAIStateGroup_BirdFlyToFood.h"
 
-class CAIStateGroup_BirdFlyToFood
+CCharString FABLE_FASTCALL CAIStateGroup_BirdFlyToFood::GetName()
 {
-public:
-    static CCharString __fastcall GetName();
-};
-
-CCharString __fastcall CAIStateGroup_BirdFlyToFood::GetName()
-{
-    return CCharString("SG_BIRD_FLY_TO_FOOD", -1);   // "SG_BIRD_FLY_TO_FOOD"
+    return CCharString("SG_BIRD_FLY_TO_FOOD", -1);
 }
