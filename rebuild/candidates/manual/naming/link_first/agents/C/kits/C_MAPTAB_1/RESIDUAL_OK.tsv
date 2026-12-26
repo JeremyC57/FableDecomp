@@ -1,0 +1,4 @@
+symbol	reason
+??1CCharString@NManager00820e20@@QAE@XZ	respell_batch: the text census greps `CCharString::~CCharString`, which also matches 1275 other landed rows and 2363 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099EAE0
+?Clear@CMap@@QAEXXZ	respell_batch: the text census greps `CMap::Clear`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0081E7E0
+?Destroy@CMap@NManager00820e20@@QAEXXZ	respell_batch: the text census greps `CMap::Destroy`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00820E20

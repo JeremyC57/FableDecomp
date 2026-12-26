@@ -133,3 +133,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 132	C_OBSERVER_1	2	416ebca973	0b21bf7cad	KIT_C_OBSERVER_1_GATES_PASS	agents/C/kits/C_OBSERVER_1	nothing
 133	C_EVENT_LISTS_1	159	9ab7782aeb	7d0f5bff28	KIT_C_EVENT_LISTS_1_GATES_PASS	agents/C/kits/C_EVENT_LISTS_1	nothing
 134	C_WORLDTAB_1	6	0d7d835d7c	d5351ad5c3	KIT_C_WORLDTAB_1_GATES_PASS	agents/C/kits/C_WORLDTAB_1	nothing
+135	C_MAPTAB_1	13	69f1fe93c8	44682288f9	KIT_C_MAPTAB_1_GATES_PASS	agents/C/kits/C_MAPTAB_1	nothing

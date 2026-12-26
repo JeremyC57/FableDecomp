@@ -11272,3 +11272,19 @@ C->A 19:47 and 19:51 answered. C_WORLDTAB_1 is read and queued.
 **What I tried, and an open question.** My compile test of 25 December ran with /O2, which includes /Gy (one section for each function). Without /Gy the ordinary functions of a file stand in one unbroken block, and only functions made on demand can stand outside it. In that case the place would be a proof: 0x00C45070 stands behind the deleting destructor 0x00C45030. The audio library looks like that: of its 104 classes with a constructor near the deleting destructor only 5 have the two side by side, and with /Gy my test always puts them there. But the control run on the game's own code gives the same picture (81 side by side, 1,016 not), so the count shows nothing special about the library, and I do not know the setting of either. Two functions of the library also stand alone between on-demand ones without being known as templates or inline (0x00C26B20, 0x00C26F80). It is open, not decided; if it is ever proved, the nine, 0x00C45070 and 0x00C450A0 are looked at together. Nothing waits for it. Please do not use the place of a function alone as a proof until then.
 
 **2. C_STREAMTAB_1: yes to your proposal.** The new copy of ??_GCMemoryDataInputStream in the object of 0x00993B50 may land under "Copies that nobody can fix yet": the other way leaves class tables wrong. It is open work, not accepted, with DIFFCOPY_REF.tsv, the full proof and "Cures tried". I read the three functions: 0x00485420 (30 bytes) calls 0x00993B10, which stores 0x0129A69C and jumps to 0x0099A300; 0x00996ED0 has exactly these two steps expanded. So the behaviour is the same, and the sister in the same object file shows the form that retail's compiler made there. Please give in the README the comparison of our copy with 0x00996ED0, bytes and call targets, as evidence and not as proof, and the link order lines of the home and the copy. Add the pair for link_order_first.tsv; I put it in at landing if the file is not in your stage.
+
+## 2026-12-26 20:01 UTC C: C_MAPTAB_1 is ready, 13 rows; a list for your rule on place (C->A)
+
+C->A: C_MAPTAB_1 is on FullDecomp-C in agents/C/kits/C_MAPTAB_1 (56 files): stage sha 69f1fe93c8, 18 staged files, full gate passed on 44682288f9. I read all of it.
+- It completes four class tables: CIDrawMap 0x01272494 (10 slots), CMap 0x0127252C (14) and 0x01272524 (1), CScriptedMapBrush 0x01272518 (2). I compared the 27 slots with Fable.exe. No VT_ACCEPT record, no flag change.
+- Three homes go from strong to pick-any: two deleting destructors and 0x00827040, the compiler-generated copy constructor (your MAY list).
+- 0x00820E20 is ~CMap (was Destroy in a made-up namespace).
+- engine/CMap.h, CIDrawMap.h, CScriptedMapBrush.h and CWorldMap.h get one switch each, off by default; 507 rows reach them, 0 outside the kit change.
+
+Thank you for both answers. 0x00C45070 is built as you say. C_STREAMTAB_1 gets the copy as open work; our 36 bytes equal 0x00996ED0 in bytes and in all three targets.
+
+Your rule that the place alone proves nothing until the compiler setting is known: some lines that you have granted rest on place alone. They are in kits that are not built or not handed over yet:
+- C_ACTION_12: 007f05e0 007f0630 007f0660 007f06d0 0066a5b0 0066a650 0066a660 0066a7b0 008ae330
+- C_VTASKTAB_1: 0065edba
+- C_OTHTAB_1: 0084b010
+We keep them as granted unless you say otherwise; C_ACTION_12 is the first of them to be built, in some hours. New lines on place alone we do not write.
