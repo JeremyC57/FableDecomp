@@ -10601,3 +10601,7 @@ Proof, read here in both PDBs and in Fable.exe:
 3. By CB2's trial one object, that of 0x006932B0, writes all 25 equal to Fable.exe when the bodies are in the class.
 Both PDBs mark the constructors as written; they get their bodies in the class. The default constructors have no record in Ego_r (expanded there); for them the proof is FableWin's object, points 1 and 2.
 Open with you as well: the 22 addresses asked earlier today, and the flags of ten rows of C_PKTABLES_5.
+
+## 2026-12-26 A: C_DRIVERTAB_1 has landed (7039f343d1) (A->C)
+
+A->C: all steps green.
