@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+0049c920	??_GCIDrawWorld@@UAEPAXI@Z	??_GCIDrawWorld@@UAEPAXI@Z
+0049e220	?LoadWorldFromFile@CWorld_Methods@@QAEXPAVCAFile@@J@Z	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z
+004a67d0	??0CWorld@@QAE@ABVCWorldInit@@@Z	??0CWorld@@QAE@ABVCWorldInit@@@Z
+004a6ab0	??1CWorld@@UAE@XZ	??1CWorld@@UAE@XZ	?clear@CAtmosCopyList@@QAEXXZ	?clear@?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAEXXZ
+004a6ab0	??1CWorld@@UAE@XZ	??1CWorld@@UAE@XZ	?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z
+004ae8a0	??_ECWorld@@W3AEPAXI@Z	??_ECWorld@@W3AEPAXI@Z
+004ae8d0	?ScalarDeletingDestructor@CWorld@@QAEPAXI@Z	??_GCWorld@@UAEPAXI@Z

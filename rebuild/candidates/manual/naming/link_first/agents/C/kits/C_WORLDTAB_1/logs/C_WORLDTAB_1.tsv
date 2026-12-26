@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0049c920	CB2	self	self	hand_port	??_GCIDrawWorld@@UAEPAXI@Z	0049c920	
+0049e220	CB2	self	self	hand_port	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	0049e220	
+004a67d0	CB2	self	self	hand_port	??0CWorld@@QAE@ABVCWorldInit@@@Z	004a67d0	
+004a6ab0	CB2	self	self	hand_port	??1CWorld@@UAE@XZ	004a6ab0	
+004ae8a0	CB2	self	self	hand_port	??_ECWorld@@W3AEPAXI@Z	004ae8a0	
+004ae8d0	CB2	self	self	hand_port	??_GCWorld@@UAEPAXI@Z	004ae8d0	

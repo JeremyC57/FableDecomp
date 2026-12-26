@@ -1,0 +1,5 @@
+old	new	address	note
+?LoadWorldFromFile@CWorld_Methods@@QAEXPAVCAFile@@J@Z	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	0049e220	the self (respell_batch)
+?clear@CAtmosCopyList@@QAEXXZ	?clear@?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAEXXZ	004a6ab0	the call / reference to 0x004AC270 (respell_batch)
+?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	004a6ab0	the call / reference to 0x004ABD90 (respell_batch)
+?ScalarDeletingDestructor@CWorld@@QAEPAXI@Z	??_GCWorld@@UAEPAXI@Z	004ae8d0	the self (respell_batch)
