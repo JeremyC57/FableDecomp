@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0121ae20	ED4	self	self	hand_port	_$E1	0121ae20	
+0121ae30	ED4	self	self	hand_port	_$E1	0121ae30	
+013b8c14	ED4	binder	binder	hand_port	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	01229030	
+013b8c18	ED4	binder	binder	hand_port	?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	005d9320,005d94b0,005d95c0,005d9630,005d96a0,005d96f0,005d9710,005d9730,005d9790,005d97b0,005d97d0,005d99b0,005d99d0,005d99f0,005d9b30,005d9b50,005d9b70,005d9c60,01229060	

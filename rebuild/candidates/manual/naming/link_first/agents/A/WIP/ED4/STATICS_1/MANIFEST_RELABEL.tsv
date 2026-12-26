@@ -15,8 +15,6 @@ address	module	name	manifest_name_now	manifest_module_now
 0121f1a0	CTCAIScratchpad	`dynamic initializer for 'GossipVillages''	g_tree_013bae50	_static_init
 0121f1e0	CTCAIScratchpad	`dynamic initializer for 'GossipFactions''	g_tree_013bae5c	_static_init
 0121f740	_global	`dynamic initializer for 'SThingNullName''	g_CCharString_013bafcc	_static_init
-01224070	CXMVPlayer	`dynamic initializer for 'PlayerFont''	`dynamic initializer for 'CXMVPlayer::PlayerFont''	_global
-01224240	CMemoryAllocator	`dynamic initializer for 'Deallocator''	g_CStatic_0122a9a0_0122a9a0	_static_init
 01224290	CTexture	`dynamic initializer for 'BlankTexture''	g_CStatic_0122aa00_0122aa00	_static_init
 012244e0	NParticleEngine	`dynamic initializer for 'PEnvironmentInteraction''	g_CStatic_0122ac30_0122ac30	_static_init
 012248d0	CEngineClothSimulationMeshBase	`dynamic initializer for 'StaticParticleSims''	g_CStatic_0122ad80_0122ad80	_static_init

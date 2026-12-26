@@ -1,0 +1,368 @@
+diff --git a/rebuild/include/engine/CTCInventoryItem.h b/rebuild/include/engine/CTCInventoryItem.h
+--- a/rebuild/include/engine/CTCInventoryItem.h
++++ b/rebuild/include/engine/CTCInventoryItem.h
+@@ -135,8 +135,7 @@
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
+     // NF56 opt-in (rows 0x005D96F0 GetUIInventoryCategory / 0x005D99D0 GetInventoryType): the static def cache the static accessors
+     // read. FableWin.pdb ?CacheDef@CTCInventoryItem@@CI_NJ@Z (private static __fastcall, out of line at 0x005D94B0: loads the thing def and
+-    // its CInventoryItemDef for defIndex); the cached CInventoryItemDef pointer at 0x013B8C18 has no PDB data symbol: descriptive name,
+-    // the public spelling the landed rows bind (?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A).
++    // its CInventoryItemDef for defIndex) and ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (private).
+     // Needs engine/CDefPointer.h and engine/CInventoryItemDef.h. Declarations only; no layout change (statics).
+ private:
+ #ifdef FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+@@ -145,11 +144,10 @@
+ #ifndef FABLE_RETAIL_INVENTORY_CONTEXT_CACHE_PASS30
+     static CDefPointer<const CThingBaseDef> MostRecentThingDef;
+ #endif
+-    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;
+ #endif
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;         // 0x013B8C18
+     static bool __fastcall CacheDef(long defIndex);                                 // 0x005D94B0
+ public:
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                    // 0x013B8C18
+ #endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISCONFISCATABLE
+     // NF59 opt-in (2026-11-17, row 0x005D9790): Ego_r.pdb 0x0055A6F0 / FableWin.pdb 0x01E02690 ?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z,
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
+@@ -40,5 +40,5 @@
+ {
+     MostRecentDefIndexCached = 0;
+     MostRecentThingDef.Reset(0);
+-    s_CachedItemDef.Reset(0);
++    MostRecentInventoryItemDef.Reset(0);
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
+@@ -58,7 +58,7 @@
+         if (thingDef->GetSubDef(&itemDef)) {
+             MostRecentDefIndexCached = defIndex;
+             MostRecentThingDef = thingDef;
+-            s_CachedItemDef = itemDef;
++            MostRecentInventoryItemDef = itemDef;
+             return true;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp
+@@ -17,7 +17,7 @@
+ // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013BCA24 is CWideString::NullString (?NullString@CWideString@@2V1@A, public static;
+ //   Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CWideString::NullString'', initializer 0x01223DA0 landed by agentFAM09); was g_emptyWideString.
+ // NF59 (round 7, queue q10532): moved onto engine/CTCInventoryItem.h (KINDS declares this static, the CACHEDEF opt-in the private
+-//   static ?CacheDef@CTCInventoryItem@@CI_NJ@Z and s_CachedItemDef), engine/CDefPointer.h and fable_string.h's CWideString (copy ctor
++//   static ?CacheDef@CTCInventoryItem@@CI_NJ@Z and MostRecentInventoryItemDef), engine/CDefPointer.h and fable_string.h's CWideString (copy ctor
+ //   0x0099B720, NullString 0x013BCA24), engine/CIVCountedPointer.h (the clearing release) and engine/CIVCountedPointeeBase.h; the local CTCInventoryItem / CDefPointer / CWideString / CIVCountedPointer / CIVCountedPointeeBase models bound CacheDef as public (SI).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+@@ -59,9 +59,9 @@
+ CWideString __fastcall CTCInventoryItem::GetDescription(long defIndex)
+ {
+     if (CacheDef(defIndex)) {
+-        if (s_CachedItemDef->ItemDescription > 0) {
++        if (MostRecentInventoryItemDef->ItemDescription > 0) {
+             CDataBank* bank = CMainGameComponent::Get()->TextBank;
+-            const unsigned long& textIndex = s_CachedItemDef->ItemDescription;
++            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDescription;
+             return bank->GetPTextEntry(textIndex, true)->GetText();
+         }
+     }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp
+@@ -77,14 +77,15 @@
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CWideString __fastcall GetDetails(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
++private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+ };
+ CWideString __fastcall CTCInventoryItem::GetDetails(long defIndex)
+ {
+     if (CacheDef(defIndex)) {
+-        if (s_CachedItemDef->ItemDetails > 0) {
++        if (MostRecentInventoryItemDef->ItemDetails > 0) {
+             CDataBank* bank = CMainGameComponent::Get()->TextBank;
+-            const unsigned long& textIndex = s_CachedItemDef->ItemDetails;
++            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDetails;
+             return bank->GetPTextEntry(textIndex, true).Object->GetText();
+         }
+     }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
+@@ -29,11 +29,12 @@
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CEngineGraphic __fastcall GetEngineGraphic(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
++private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+ };
+ CEngineGraphic __fastcall CTCInventoryItem::GetEngineGraphic(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return reinterpret_cast<const CEngineGraphic&>(s_CachedItemDef->Graphic);
++        return reinterpret_cast<const CEngineGraphic&>(MostRecentInventoryItemDef->Graphic);
+     return CEngineGraphic();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
+@@ -23,6 +23,6 @@
+ EUIInventoryCategory __fastcall CTCInventoryItem::GetUIInventoryCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const EUIInventoryCategory*)s_CachedItemDef->UIInventoryCategory;
++        return *(const EUIInventoryCategory*)MostRecentInventoryItemDef->UIInventoryCategory;
+     return UI_INVENTORY_CATEGORY_OTHER;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
+@@ -23,6 +23,6 @@
+ EInventoryActionType __fastcall CTCInventoryItem::GetUseButtonActionType(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const EInventoryActionType*)s_CachedItemDef->UseButtonAction;
++        return *(const EInventoryActionType*)MostRecentInventoryItemDef->UseButtonAction;
+     return (EInventoryActionType)0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp
+@@ -34,13 +34,13 @@
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CRightHandedSet __fastcall GetStartingRightHandedSet(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                          // 0x013B8C18
+ private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+     static CRightHandedSet __fastcall GetRHSetFromOrientation(EInventoryObjectOrientation orientation);   // 0x005D8EF0
+ };
+ CRightHandedSet __fastcall CTCInventoryItem::GetStartingRightHandedSet(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return GetRHSetFromOrientation(reinterpret_cast<const EInventoryObjectOrientation&>(s_CachedItemDef->Orientation));
++        return GetRHSetFromOrientation(reinterpret_cast<const EInventoryObjectOrientation&>(MostRecentInventoryItemDef->Orientation));
+     return DEFAULT_ORIENTATION;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+@@ -23,6 +23,6 @@
+ bool __fastcall CTCInventoryItem::IsConfiscatable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsConfiscatable;
++        return MostRecentInventoryItemDef->IsConfiscatable;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetInventoryCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->InventoryCategory;
++        return MostRecentInventoryItemDef->InventoryCategory;
+     return -1;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
+@@ -23,5 +23,5 @@
+ CDefPointer<const CInventoryItemDef> __fastcall CTCInventoryItem::GetPDef(long defIndex)
+ {
+     CacheDef(defIndex);
+-    return s_CachedItemDef;
++    return MostRecentInventoryItemDef;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetItemToSelectUponRemoval(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->ItemToSelectUponRemoval;
++        return MostRecentInventoryItemDef->ItemToSelectUponRemoval;
+     return 0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp
+@@ -23,6 +23,6 @@
+ ETCInterfaceType __fastcall CTCInventoryItem::GetInventoryType(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const ETCInterfaceType*)s_CachedItemDef->InventoryType;
++        return *(const ETCInterfaceType*)MostRecentInventoryItemDef->InventoryType;
+     return TCI_NULL;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetMaxNumberOfItems(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->MaxNumberItems;
++        return MostRecentInventoryItemDef->MaxNumberItems;
+     return 0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+@@ -25,6 +25,6 @@
+ bool __fastcall CTCInventoryItem::IsSellable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsSellable;
++        return MostRecentInventoryItemDef->IsSellable;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
+@@ -24,6 +24,6 @@
+ bool __fastcall CTCInventoryItem::IsBuyable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsBuyable;
++        return MostRecentInventoryItemDef->IsBuyable;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp
+@@ -24,6 +24,6 @@
+ ETutorialCategory __fastcall CTCInventoryItem::GetTutorialCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const ETutorialCategory*)s_CachedItemDef->TutorialCategory;
++        return *(const ETutorialCategory*)MostRecentInventoryItemDef->TutorialCategory;
+     return (ETutorialCategory)0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp
+@@ -20,11 +20,12 @@
+     static ETCInterfaceType __fastcall GetInventoryType(long defIndex)
+     {
+         if (CacheDef(defIndex))
+-            return reinterpret_cast<const ETCInterfaceType&>(s_CachedItemDef->InventoryType);
++            return reinterpret_cast<const ETCInterfaceType&>(MostRecentInventoryItemDef->InventoryType);
+         return ETCInterfaceType(0);
+     }
+     static bool __fastcall IsClothing(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
++private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+ };
+ bool __fastcall CTCInventoryItem::IsClothing(long defIndex)
+ {
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
+@@ -1,18 +1,6 @@
+-// dynamic initializer for CStatic_01229030 g_CStatic_01229030_01229030 @ 0x01229030 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE20, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229030 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229030
+-// living at 0x01229030: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229030 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229030 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229030();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01229030 g_CStatic_01229030_01229030;
+\ No newline at end of file
++// `dynamic initializer for 'CTCInventoryItem::MostRecentThingDef'' -- the static (0x013B8C14) has nothing to construct at run time; registers its exit destructor with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE20, 12 bytes: `push 0x01229030 ; call _atexit ; pop ecx ; ret`.
++// Name: Ego_r.pdb tc_inventory_item.obj and FableWin.pdb have `dynamic initializer for 'CTCInventoryItem::MostRecentThingDef''; the landed exit destructor 0x01229030 names the same static (kit E4_INVSTAT_1; was g_CStatic_01229030_01229030).
++// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp"
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp
+@@ -1,18 +1,7 @@
+-// dynamic initializer for CStatic_01229060 g_CStatic_01229060_01229060 @ 0x01229060 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE30, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229060 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229060
+-// living at 0x01229060: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229060 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229060 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229060();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01229060 g_CStatic_01229060_01229060;
+\ No newline at end of file
++// `dynamic initializer for 'CTCInventoryItem::MostRecentInventoryItemDef'' -- the static (0x013B8C18) has nothing to construct at run time; registers its exit destructor with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE30, 12 bytes: `push 0x01229060 ; call _atexit ; pop ecx ; ret`.
++// Name: Ego_r.pdb tc_inventory_item.obj and FableWin.pdb have `dynamic initializer for 'CTCInventoryItem::MostRecentInventoryItemDef''; the landed exit destructor 0x01229060 names the same static (kit E4_INVSTAT_1; was g_CStatic_01229060_01229060).
++// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
++// Pick-any: ??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the copy of the included row 0x01229060 (EXTRA_RULES 2026-12-18 pick-any debt)
++#include "../src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp"
+diff --git a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
+--- a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
++++ b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
+@@ -1,4 +1,4 @@
+-// StaticDestruction::Destroy_s_CachedThingDef() -- Release the cached definition at shutdown.
++// StaticDestruction::Destroy_MostRecentThingDef() -- Release the cached definition at shutdown.
+ // Leaf: _$E2
+ // Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c14. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
+ // Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
+@@ -11,5 +11,5 @@
+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+ class CThingBaseDef;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CThingBaseDef> s_CachedThingDef;};
+-CDefPointer<const CThingBaseDef> CTCInventoryItem::s_CachedThingDef;
+\ No newline at end of file
++class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{static CDefPointer<const CThingBaseDef> MostRecentThingDef;};
++CDefPointer<const CThingBaseDef> CTCInventoryItem::MostRecentThingDef;
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp
+--- a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp
++++ b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp
+@@ -1,4 +1,4 @@
+-// StaticDestruction::Destroy_s_CachedItemDef() -- Release the cached definition at shutdown.
++// StaticDestruction::Destroy_MostRecentInventoryItemDef() -- Release the cached definition at shutdown.
+ // Leaf: _$E2
+ // Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c18. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
+ // Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
+@@ -11,5 +11,5 @@
+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+ class CInventoryItemDef;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CInventoryItemDef> s_CachedItemDef;};
+-CDefPointer<const CInventoryItemDef> CTCInventoryItem::s_CachedItemDef;
+\ No newline at end of file
++class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;};
++CDefPointer<const CInventoryItemDef> CTCInventoryItem::MostRecentInventoryItemDef;
+\ No newline at end of file

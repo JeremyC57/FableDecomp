@@ -1,0 +1,5 @@
+address	field	old	new
+0121ae20	Module	_static_init	CTCInventoryItem
+0121ae30	Module	_static_init	CTCInventoryItem
+01229030	Module	StaticDestruction	CTCInventoryItem
+01229060	Module	StaticDestruction	CTCInventoryItem

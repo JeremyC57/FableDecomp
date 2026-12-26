@@ -448,10 +448,18 @@ index 0d4e277800..f643298073 100644
 +    return Name == SThingNullName;
  }
 diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
-index f468841a29..cde7fc200a 100644
+index f468841a29..0e44f6a8b3 100644
 --- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
 +++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
-@@ -11,10 +11,11 @@
+@@ -4,17 +4,18 @@
+ // Callees: CParticleSimulationRenderData virtual slot 1 (+0x04, IsBusy -- cf. the landed CEngineParticleSimulationRenderData::IsBusy 0x00BB6420),
+ // the global vector's _M_insert_overflow(pos, x, __false_type, n, atEnd) @ 0x00B83970 (thiscall on the vector @ 0x014378B8), ParticleSims.clear()
+ // @ 0x00B83D30 (thiscall, out of line). Globals: the vector of CCountedPointer<CParticleSimulation> @ 0x014378B8 (start / finish +4 / end of
+-// storage +8); its name is descriptive.
++// storage +8): CEngineClothSimulationMeshBase::StaticParticleSims (Ego_r.pdb, protected static).
+ // Layout: CEngineClothSimulationMeshBase::ParticleSims (CArray<CCountedPointer<CParticleSimulation>>, a 12-byte STLport vector in retail)
+ // +0x0c; CParticleSimulation::RenderData (CCountedPointer<CParticleSimulationRenderData>) object word at +4.
+ // Shape: an index loop over the re-computed unsigned size (`jbe` / `jb`), the element reached through `*(begin() + i)` (its address kept in
  // esi for the push_back argument); STLport push_back inlined: `finish != end_of_storage` -> placement copy (null-checked `new (finish)`,
  // the counted-pointer copy constructor bumps the count under a null test of the copied block) and `++finish` re-read from the global;
  // else _M_insert_overflow with the empty __false_type tag homed in the frame word's high byte (`lea edx,[esp+17h]`), n = 1, atEnd = true.
@@ -467,7 +475,7 @@ index f468841a29..cde7fc200a 100644
  
  class CParticleSimulationRenderData { public:
      virtual void v00();
-@@ -26,44 +27,12 @@ class CParticleSimulation { public:
+@@ -26,44 +27,17 @@ class CParticleSimulation { public:
      CCountedPointer<CParticleSimulationRenderData> RenderData;   // +0x04
  };
  
@@ -502,7 +510,11 @@ index f468841a29..cde7fc200a 100644
 -    CRetailVector<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0c
 -    void ClearParticleSims();
 -};
--
++// 0x00B83970 is called here and expanded nowhere: a declaration only, so that this file writes no copy of it.
++namespace std {
++template<> void vector<CCountedPointer<CParticleSimulation> >::_M_insert_overflow(iterator, const CCountedPointer<CParticleSimulation>&, const __false_type&, size_type, bool);
++}
+ 
  void CEngineClothSimulationMeshBase::ClearParticleSims()
  {
      for (unsigned long i = 0; i < ParticleSims.size(); ++i) {
@@ -871,10 +883,10 @@ index 66842d079a..96c4daceca 100644
 +// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/global_dynamicatexitdestructorforsNoGroupAnimFilter0138_01229a10.cpp"
 diff --git a/rebuild/src/compiled/01/21/staticinit_glist013b8ad4_0121a6d0.cpp b/rebuild/src/compiled/01/21/staticinit_glist013b8ad4_0121a6d0.cpp
-index d5d83556f4..f477ee58de 100644
+index d5d83556f4..070fbb1cab 100644
 --- a/rebuild/src/compiled/01/21/staticinit_glist013b8ad4_0121a6d0.cpp
 +++ b/rebuild/src/compiled/01/21/staticinit_glist013b8ad4_0121a6d0.cpp
-@@ -1,20 +1,12 @@
+@@ -1,20 +1,10 @@
 -// dynamic initializer for CRetailList_node0xc g_list_013b8ad4 @ 0x013B8AD4 -- allocates and self-links the sentinel node, registers the destructor
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A6D0, oracle length 31 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -892,8 +904,6 @@ index d5d83556f4..f477ee58de 100644
 +// Name: Ego_r.pdb ui_hoverable.obj and FableWin.pdb have `dynamic initializer for 'NUISystem::CHoverable::GAlreadyHovered''; second source: the landed exit destructor 0x01228E50 and the CHoverable member functions use it (kit E4_STATICS_1).
 +// Shape: the shared ~_List_base stays out of line (0x0055C300), so the exit destructor only jumps to it; the constructor is inline.
 +#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
-+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#include "engine/NUISystem_CScrollBar.h"   // class NUISystem::CHoverable stands in engine/NUISystem_CClickable.h
  
@@ -1655,66 +1665,6 @@ index d7b7013de2..a632bd86d3 100644
 +// Name: Ego_r.pdb particle_engine.obj and FableWin.pdb have `dynamic atexit destructor for 'NParticleEngine::PEnvironmentInteraction''; second source: the landed 0x00AEAB20 SetEnvironmentInteraction stores to it (kit E4_STATICS_1).
 +// Shape: the variable is defined in the row of its initializer 0x012244E0; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp"
-diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6c00122a6c0_01224070.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6c00122a6c0_01224070.cpp
-index 9ab5522dc2..8eee716b03 100644
---- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6c00122a6c0_01224070.cpp
-+++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6c00122a6c0_01224070.cpp
-@@ -1,19 +1,6 @@
--// dynamic initializer for CStatic_0122a6c0 g_CStatic_0122a6c0_0122a6c0 @ 0x0122A6C0 -- has nothing to run for the constructor, then registers its destructor with atexit
-+// `dynamic initializer for 'CXMVPlayer::PlayerFont'' -- the static (0x013CA7F0) has nothing to construct at run time; registers its exit destructor with atexit
- // Leaf: _$E1
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224070, oracle length 12 bytes.
--// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
--//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
--//
--// Retail bytes:  push 0x122a6c0 ; call 0x4012bc ; pop ecx ; ret 
--// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122a6c0
--// living at 0x0122A6C0: it has nothing to run for the constructor and registers the
--// destructor thunk @ 0x0122A6C0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
--// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
--// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
--// real identifier is not recoverable. One of 43 bodies of this shape.
--struct CStatic_0122a6c0 {
--    // trivial default constructor: nothing observable runs before the atexit registration
--    ~CStatic_0122a6c0();                // 0x00000000, reached through the atexit thunk
--};
--
--CStatic_0122a6c0 g_CStatic_0122a6c0_0122a6c0;
-\ No newline at end of file
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224070, 12 bytes: `push 0x0122a6c0 ; call _atexit ; pop ecx ; ret`.
-+// Name: Ego_r.pdb lib_xmv_player.obj and FableWin.pdb have `dynamic initializer for 'CXMVPlayer::PlayerFont''; the landed exit destructor 0x0122A6C0 names the same static (kit E4_STATICS_1; was g_CStatic_0122a6c0_0122a6c0).
-+// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
-+#include "../src/compiled/01/22/CXMVPlayer_dynamicatexitdestructorforPlayerFont_0122a6c0.cpp"
-diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122a9a00122a9a0_01224240.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122a9a00122a9a0_01224240.cpp
-index 25738e53bb..a3d7f482c7 100644
---- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122a9a00122a9a0_01224240.cpp
-+++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122a9a00122a9a0_01224240.cpp
-@@ -1,18 +1,6 @@
--// dynamic initializer for CStatic_0122a9a0 g_CStatic_0122a9a0_0122a9a0 @ 0x0122A9A0 -- has nothing to run for the constructor, then registers its destructor with atexit
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224240, oracle length 12 bytes.
--// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
--//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
--//
--// Retail bytes:  push 0x122a9a0 ; call 0x4012bc ; pop ecx ; ret 
--// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122a9a0
--// living at 0x0122A9A0: it has nothing to run for the constructor and registers the
--// destructor thunk @ 0x0122A9A0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
--// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
--// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
--// real identifier is not recoverable. One of 43 bodies of this shape.
--struct CStatic_0122a9a0 {
--    // trivial default constructor: nothing observable runs before the atexit registration
--    ~CStatic_0122a9a0();                // 0x00000000, reached through the atexit thunk
--};
--
--CStatic_0122a9a0 g_CStatic_0122a9a0_0122a9a0;
-\ No newline at end of file
-+// `dynamic initializer for 'CMemoryAllocator::Deallocator'' -- the static has nothing to construct at run time; registers its exit destructor with atexit
-+// Leaf: _$E1
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224240, 12 bytes: `push 0x0122a9a0 ; call _atexit ; pop ecx ; ret`.
-+// Name: Ego_r.pdb lib_memory_allocator.obj and FableWin.pdb have `dynamic initializer for 'CMemoryAllocator::Deallocator''; the landed exit destructor 0x0122A9A0 names the same static (kit E4_STATICS_1; was g_CStatic_0122a9a0_0122a9a0).
-+// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
-+#include "../src/compiled/01/22/CMemoryAllocator_DestroyDeallocator_0122a9a0.cpp"
 diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa000122aa00_01224290.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa000122aa00_01224290.cpp
 index 09805e527e..933bf128be 100644
 --- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa000122aa00_01224290.cpp
@@ -1749,10 +1699,10 @@ index 09805e527e..933bf128be 100644
 \ No newline at end of file
 +CCountedPointer<CTexture> CTexture::BlankTexture;   // 0x013CB4FC
 diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp
-index 9adcad6d79..9cc5820060 100644
+index 9adcad6d79..0eecbded61 100644
 --- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp
 +++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp
-@@ -1,18 +1,9 @@
+@@ -1,18 +1,24 @@
 -// dynamic initializer for CStatic_0122ac30 g_CStatic_0122ac30_0122ac30 @ 0x0122AC30 -- has nothing to run for the constructor, then registers its destructor with atexit
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x012244E0, oracle length 12 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -1778,6 +1728,21 @@ index 9adcad6d79..9cc5820060 100644
 +// Name: Ego_r.pdb particle_engine.obj and FableWin.pdb have `dynamic initializer for 'NParticleEngine::PEnvironmentInteraction''; second source: the landed 0x00AEAB20 SetEnvironmentInteraction stores to it (kit E4_STATICS_1).
 +namespace NParticleEngine { class CAEnvironmentInteraction; }
 +#include "engine/CCountedPointer.h"
++// Scaffolding: retail kept the destructor's out-of-line copy of a size-optimised file (0x004191C1), so the copy that this file writes has that body.
++#pragma optimize("s", on)
++template<> inline CCountedPointer<NParticleEngine::CAEnvironmentInteraction>::~CCountedPointer()
++{
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
++    }
++    Data = 0;
++    Info = 0;
++}
++#pragma optimize("", on)
 +namespace NParticleEngine {
 +CCountedPointer<CAEnvironmentInteraction> PEnvironmentInteraction;   // 0x013D2E2C
 +}

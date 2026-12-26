@@ -8,8 +8,6 @@ A=[('0121a040','012289b0','GForcedStaticMapUpdateList','0x013B8678','command_lin
 ('0121e0b0','01229340','DEFAULT_CAMERA_MODE_DEF','0x013BA8D8','game_camera_manager.obj'),
 ('0121e180','01229400','CTBaseSingleton<CSkeletalMorphResourceManager>::PClass','0x013BAB10','skeletal_morph_resource_manager.obj'),
 ('0121ed80','01229a10','CTCCreatureModeManager::CModeBase::BaseFilter','0x01382438','tc_creature_mode_manager.obj'),
-('01224070','0122a6c0','CXMVPlayer::PlayerFont','0x013CA7F0','lib_xmv_player.obj'),
-('01224240','0122a9a0','CMemoryAllocator::Deallocator','','lib_memory_allocator.obj'),
 ('012248d0','0122ad80','CEngineClothSimulationMeshBase::StaticParticleSims','0x014378B8','Engine_Simulation_Manager.obj')]
 for i,d,n,ad,o in A:
     fresh(i); p=path(i); t,nl=rd(p); q=path(d).split('src/compiled/')[1]; old=t.rstrip().split('\n')[-1].strip().rstrip(';').split()[-1]

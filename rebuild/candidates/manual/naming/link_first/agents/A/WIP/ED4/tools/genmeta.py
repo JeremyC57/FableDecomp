@@ -14,5 +14,5 @@ for a,m,n,e in M:
     if a in F and [n,mm]!=F[a]: R.append('\t'.join((a,mm,n,F[a][0],F[a][1])))
     if a not in F: print('not in the manifest',a)
     if a in C and C[a].get('Module')!=mm: K.append('\t'.join((a,'Module',C[a].get('Module',''),mm)))
-    if a in O and O[a] not in (full,) and re.search(r'g_CStatic|g_list|g_tree|GlobalMethod|^_static_init|_cons_|_Cons_|Unproven|Static_',O[a]): D.append('\t'.join((a,'name',O[a],full)))
+    if a in O and O[a] not in (full,) and re.search(r'g_CStatic|g_list|g_tree|GlobalMethod|^_static_init|_cons_|_Cons_|Unproven|Static_|FreeTree|CRetailTree|RbTree_Clear|StdList_Clear|Cleanup_LText|^std::_Rb_tree::',O[a]): D.append('\t'.join((a,'name',O[a],full)))
 for f,t in (('LABELS',La),('MANIFEST_RELABEL',R),('CATALOG_EDITS',K),('ORACLE_EDITS',D)): open(E+f+'.tsv','w').write('\n'.join(t)+'\n'); print(f,len(t)-1)

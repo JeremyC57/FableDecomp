@@ -24,8 +24,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0121e440	ED4	self	self	hand_port	_$E1	0121e440	
 0121e450	ED4	self	self	hand_port	_$E1	0121e450	
 0121ed80	ED4	self	self	hand_port	_$E1	0121ed80	
-01224070	ED4	self	self	hand_port	_$E1	01224070	
-01224240	ED4	self	self	hand_port	_$E1	01224240	
 01224290	ED4	self	self	hand_port	_$E1	01224290	
 012244e0	ED4	self	self	hand_port	_$E1	012244e0	
 012248d0	ED4	self	self	hand_port	_$E1	012248d0	

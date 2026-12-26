@@ -1,0 +1,3 @@
+symbol	address	reason
+_$E1	0121a360	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01228b70	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it

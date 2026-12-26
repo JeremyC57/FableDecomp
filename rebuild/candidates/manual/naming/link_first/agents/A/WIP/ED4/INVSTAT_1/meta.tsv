@@ -1,0 +1,4 @@
+0121ae20	CTCInventoryItem	`dynamic initializer for 'MostRecentThingDef''	PDB name
+0121ae30	CTCInventoryItem	`dynamic initializer for 'MostRecentInventoryItemDef''	PDB name
+01229030	CTCInventoryItem	`dynamic atexit destructor for 'MostRecentThingDef''	PDB name
+01229060	CTCInventoryItem	`dynamic atexit destructor for 'MostRecentInventoryItemDef''	PDB name
