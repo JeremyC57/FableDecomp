@@ -1,6 +1,0 @@
-address	verdict
-00c0b200	??_7CMixer@LHA@@6B@ 0x012B1E60, 9 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c0b200.txt)
-01210eb9	??_7CMixer@LHA@@6B@ 0x012B1E60, 9 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_01210eb9.txt)
-01210ed1	??_7CMixer@LHA@@6B@ 0x012B1E60, 9 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_01210ed1.txt)
-01210ee9	??_7CMixer@LHA@@6B@ 0x012B1E60, 9 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_01210ee9.txt)
-01210ef1	??_7CMixer@LHA@@6B@ 0x012B1E60, 9 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_01210ef1.txt)

@@ -1,10 +1,10 @@
 # C_BANK_CLASS_1: the sound bank is one class, CStreamSoundBank, and the rows that build it and the sound system write whole class tables
 
-Account C link-first kit, 255 rows. 134 are edited. 82 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. The other 39 are not edited:
+Account C link-first kit, 280 rows. 134 are edited. 82 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. The other 64 are not edited:
 
 - 17 unwind rows include an edited file as well, and none of their words changes: 0x01210A12 0x01210B1C 0x01210B24 0x01210BAE 0x01210BB6 0x01210BBE 0x01210BC9 0x01210BD4 0x01210BDC 0x01210BE7 0x01210BF2 0x01210BFD 0x01210C08 0x01210C13 0x01212100 0x01213952 0x0121395A.
 - 0x00C135E0 is a thin row of 0x00C12140, which is edited.
-- 21 rows read libpk/CSoundSystemOwner.h, whose text changes; their own code is the same. Their list is in "Headers" below and, with 0x00C135E0, in PART_JOINED.tsv.
+- 46 rows read libpk/CSoundSystemOwner.h or libpk/PKCBinaryDataWriterStream.h, whose text changes; their own code is the same. Their list is in "Headers" below and, with 0x00C135E0, in PART_JOINED.tsv.
 
 ## Why
 
@@ -382,7 +382,9 @@ A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of
 
 **No symbol has the old name after the kit.** 1,003 landed rows outside the kit read the word in their source or in a header. All were compiled with their flags, and every symbol of each object was searched. Two referred to it, 0x00C09B10 and 0x00C09B20, through slot 0 of the class table of `CPurgeOwnersVisitor`; both are rows of the kit now. The lines of self_symbols.tsv, reloc_bindings.tsv, descriptive_names.tsv and data_vas.tsv with the old name all belong to rows of the kit, but for one: the descriptive line of 0x00C308A0 names the file libpk/CScriptHost.h, not a symbol, and changes with C_BANK_CLASS_2.
 
-**Changed without a switch:** libpk/CSoundSystemOwner.h. The list of banks is `CSoundSystemList m_banks` (was `CVtable_012b1c98 Tree`), the dispatcher `CItemDispatcher m_items`, and DeleteBank and DeleteAllBanks are declared. 21 rows are in the kit only because the text of this header changes for them; their own code is the same: 0x00C089F0 0x00C08B70 0x00C08C50 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B5A 0x01210B6C 0x01211C18 0x01212460.
+**Changed without a switch:** libpk/CSoundSystemOwner.h. The list of banks is `CSoundSystemList m_banks` (was `CVtable_012b1c98 Tree`), the dispatcher `CItemDispatcher m_items`, and DeleteBank and DeleteAllBanks are declared. 43 rows are in the kit only because the text of this header changes for them; their own code is the same: 0x00C089F0 0x00C08B70 0x00C08C50 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B5A 0x01210B6C 0x01211C18 0x01212460; and, as rows of the kits C_PKTABLES_7, C_EVENT_LISTS_1 and C_ATMOS_1, which land before this one, 0x00C088D0 0x00C08B80 0x00C09AD0 0x00C0AB60 0x00C0AF20 0x00C0B380 0x00C11180 0x00C111C0 0x00C14C30 0x00C15A70 0x00C15C00 0x00C16050 0x00C2CAD0 with the unwind rows 0x01210A00 0x01210A5A 0x01210A62 0x01210E3E 0x01210F03 0x01211C06 0x01211C72 0x01211C7A 0x012139B7.
+
+Three more rows of C_PKTABLES_7 read libpk/PKCBinaryDataWriterStream.h, where the interface of the write stream takes its one name `PKSerialiseCWriter`: 0x00C088B0, 0x00C08D20 and 0x00C09AE0. The objects of 0x00C08D20, 0x00C09AD0 and 0x00C09AE0 hold the class table 0x012B1AA0 of that interface, so the name of the table changes in them; their code does not.
 
 libpk/PKCBinaryDataWriterStream.h names the interface of the writer `PKSerialiseCWriter` (was `CRequest_00c09110`). Only rows of the kit include it.
 
@@ -463,5 +465,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables, 255 rows
-- Body: 255 rows, 134 of them edited. The class with table 0x012B25A8 had ten names in the tree. It is CStreamSoundBank now, and the functions that work with it have one name each. The constructors and destructors of the bank, its samples and the sound system stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive or those of the interfaces LHA::CBank and LHA::CSystem.
+- Queue subject: land: the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables, 280 rows
+- Body: 280 rows, 134 of them edited. The class with table 0x012B25A8 had ten names in the tree. It is CStreamSoundBank now, and the functions that work with it have one name each. The constructors and destructors of the bank, its samples and the sound system stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive or those of the interfaces LHA::CBank and LHA::CSystem.

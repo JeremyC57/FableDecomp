@@ -26,7 +26,7 @@ index b74cbe05c5..dc8ac33dd9 100644
  class CInstanceRegistry;
  
  // Which faders of the mixer take part in the gain and in the pitch: a mask of the faders that are set here and their on / off bits.
-@@ -40,6 +45,8 @@
+@@ -40,6 +45,8 @@ public:
      virtual void SetPitchFaderSend(unsigned int fader, bool on);        // slot 1: 0x00C2C600
  #ifdef FABLE_RETAIL_FLAG_OVERRIDE_DESTRUCTOR_DECLARED
      virtual ~CFlagOverride();                                           // opt-in (row 0x00C38570): its unwind funclet 0x01214787 calls 0x00C147D0; declared only, so that the unit adds no copy
@@ -35,7 +35,7 @@ index b74cbe05c5..dc8ac33dd9 100644
  #endif
      unsigned short m_pitchMask;                                         // +0x04
      unsigned short m_pitchValue;                                        // +0x06
-@@ -47,40 +54,73 @@
+@@ -47,40 +54,73 @@ public:
      unsigned short m_gainValue;                                         // +0x0A
  };
  
@@ -49,18 +49,6 @@ index b74cbe05c5..dc8ac33dd9 100644
 -    virtual int IsKeyEqual(const void* key, const void* item) const;
 -    virtual int IsKeyLess(const void* key, const void* item) const;
 -    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree
--};
--class CSoundAtmosBankChannelList : public PKCTRList<CSoundAtmosChannel> {   // table 0x012B28D8: every channel of the system, keyed by the bank its group belongs to
--public:
--    CSoundAtmosBankChannelList();
--    virtual int IsEqual(const void* a, const void* b) const;
--    virtual int IsLess(const void* a, const void* b) const;
--    virtual int IsKeyEqual(const void* key, const void* item) const;
--    virtual int IsKeyLess(const void* key, const void* item) const;
--    virtual void TransferAllFrom(PKCTRList<CSoundAtmosChannel>* source);                    // slot 16: 0x00C15540
--    virtual CSoundAtmosChannel* FindByKey(LHA::CBank* const& bank);                         // slot 17: 0x00C155B0
--    CSoundAtmosChannel* FindBankChannel(LHA::CBank* bank) { return FindByKey(bank); }       // the bank by value: retail copies it into a new local for every call (0x00C14AD0)
--    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree
 +    CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain);                // 0x00C38570
 +    virtual void DeleteMe();                                            // slot 0: 0x00C38410
 +    virtual void SetGain(float gain, float time);                       // slot 1: 0x00C38600
@@ -73,11 +61,18 @@ index b74cbe05c5..dc8ac33dd9 100644
 +    CRampedParam m_gain;                                                // +0x0C
 +    CFlagOverride m_mixer;                                              // +0x40
  };
- 
--// The atmosphere system (LHA::CAtmosSystem, table 0x012B29F8, constructor 0x00C14E40, 0xA4 bytes), as far as its atmospheres use it.
+-class CSoundAtmosBankChannelList : public PKCTRList<CSoundAtmosChannel> {   // table 0x012B28D8: every channel of the system, keyed by the bank its group belongs to
++
 +// The two lists of the atmosphere system.
 +class CSoundAtmosList : public PKCTRUnkeyedList<CSoundAtmos> {          // table 0x012B29B0; its base has 0x012B2920
-+public:
+ public:
+-    CSoundAtmosBankChannelList();
+-    virtual int IsEqual(const void* a, const void* b) const;
+-    virtual int IsLess(const void* a, const void* b) const;
+-    virtual int IsKeyEqual(const void* key, const void* item) const;
+-    virtual int IsKeyLess(const void* key, const void* item) const;
+-    virtual void TransferAllFrom(PKCTRList<CSoundAtmosChannel>* source);                    // slot 16: 0x00C15540
+-    virtual CSoundAtmosChannel* FindByKey(LHA::CBank* const& bank);                         // slot 17: 0x00C155B0
 +    CSoundAtmosList(PKCTRAllocator* allocator) : PKCTRUnkeyedList<CSoundAtmos>(&m_tree), m_tree(allocator) { }                             // 0x00C15900
 +    virtual ~CSoundAtmosList() { }                                      // 0x00C15950
 +    PKCTRRedblackTree m_tree;                                           // +0x08
@@ -86,10 +81,12 @@ index b74cbe05c5..dc8ac33dd9 100644
 +public:
 +    CSoundAtmosBankChannelList(PKCTRAllocator* allocator) : PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>(&m_tree), m_tree(allocator) { }     // 0x00C159A0
 +    virtual ~CSoundAtmosBankChannelList() { }                           // 0x00C154F0
-+    CSoundAtmosChannel* FindBankChannel(LHA::CBank* bank) { return FindByKey(bank); }       // the bank by value: retail copies it into a new local for every call (0x00C14AD0)
+     CSoundAtmosChannel* FindBankChannel(LHA::CBank* bank) { return FindByKey(bank); }       // the bank by value: retail copies it into a new local for every call (0x00C14AD0)
+-    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree
 +    PKCTRRedblackTree m_tree;                                           // +0x08
-+};
-+
+ };
+ 
+-// The atmosphere system (LHA::CAtmosSystem, table 0x012B29F8, constructor 0x00C14E40, 0xA4 bytes), as far as its atmospheres use it.
 +// Two counters the constructor of the system sets to nothing and to its limit; no landed function reads them.
 +struct CAtmosLimits {
 +    CAtmosLimits(long first, long second);                              // 0x00C2D0C0
@@ -131,7 +128,7 @@ index b74cbe05c5..dc8ac33dd9 100644
      CFlagOverride m_generalMixer;                                       // +0x78 GetGeneralMixerConfiguration 0x00C147F0
      CFlagOverride m_ambientMixer;                                       // +0x84 GetAmbientMixerConfiguration 0x00C14800
      CFlagOverride m_sfxMixer;                                           // +0x90 GetSFXMixerConfiguration 0x00C14810
-@@ -89,15 +129,10 @@
+@@ -89,15 +129,10 @@ public:
  };
  
  // The channels of one atmosphere, in no order but that of their addresses.
@@ -149,7 +146,7 @@ index b74cbe05c5..dc8ac33dd9 100644
      PKCTRRedblackTree m_tree;                                           // +0x08
  };
  
-@@ -112,35 +147,23 @@
+@@ -112,35 +147,23 @@ public:
      virtual LHA::CMixerConfiguration* GetMixerConfiguration();          // slot 5: 0x00C2C730
      virtual int AddToMapSystem(unsigned int id, float a, float b, float c, float d, float e);                                       // slot 6: 0x00C2CA40
      virtual ~CSoundAtmos();                                             // 0x00C2CC60; slot 7: 0x00C2D0A0
@@ -199,9 +196,10 @@ index b74cbe05c5..dc8ac33dd9 100644
 +FABLE_STATIC_ASSERT_AT(145, sizeof(CSoundAtmosChannel) == 0x4c);
  #endif
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
+index 0f2b431770..f46b613617 100644
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -49,6 +49,7 @@
+@@ -49,6 +49,7 @@ public:
  #endif
  };
  #endif
@@ -209,7 +207,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
  struct PKCDeferredBank {
      struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
      PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
-@@ -56,6 +57,7 @@
+@@ -56,6 +57,7 @@ struct PKCDeferredBank {
      MapOwner* Owner;
      unsigned char State[0x98];
  };
@@ -217,6 +215,21 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
  #ifdef FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM   // opt-in (kit C_PKTABLES_7, row 0x00C09110): the write stream of ExtractMetaData with its class tables 0x012B1B40 and 0x012B1AA0
  #include "libpk/PKCBinaryDataWriterStream.h"
  #else
+diff --git a/rebuild/include/libpk/CStreamBuffer.h b/rebuild/include/libpk/CStreamBuffer.h
+index e13d331f0e..9dcd20a231 100644
+--- a/rebuild/include/libpk/CStreamBuffer.h
++++ b/rebuild/include/libpk/CStreamBuffer.h
+@@ -70,7 +70,9 @@ struct CStreamBuffer {
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(14, sizeof(CStreamBuffer)==0x2c);
+-#ifdef FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
++#ifdef FABLE_RETAIL_LIBPK_REQUEST_HANDLERS   // opt-in (kit C_EVENT_LISTS_1, row 0x00C26DE0): the handler with its interface, in place of the one below
++#include "libpk/PKCRequestHandlers.h"
++#elif defined(FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33)
+ struct CStreamCompletionHandler {
+     virtual void Process(CStreamBuffer*);
+     CSoundEventManager* Owner;
 diff --git a/rebuild/include/libpk/LHA_CChannel.h b/rebuild/include/libpk/LHA_CChannel.h
 index 1a72f2f051..f2c39536e6 100644
 --- a/rebuild/include/libpk/LHA_CChannel.h
@@ -271,10 +284,10 @@ index fc1756f7b3..45224013b8 100644
 +        Atmos = new PKCDeferredBank(this, options, LimitA);
  }
 diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c147d0.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c147d0.cpp
-index cc624a2ac1..352ecab473 100644
+index cc624a2ac1..7ff436f698 100644
 --- a/rebuild/src/compiled/00/c1/CBase_CBase_00c147d0.cpp
 +++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c147d0.cpp
-@@ -1,9 +1,8 @@
+@@ -1,9 +1,7 @@
 -// CFlagOverride::~CFlagOverride() -- the implicit virtual destructor: stores the base vtable 0x012B2828
 +// CFlagOverride::~CFlagOverride() -- nothing to release: the store of the table 0x012B2828 of LHA::CMixerConfiguration is all that is left
  // Leaf: ??1CFlagOverride@@UAE@XZ
@@ -286,11 +299,10 @@ index cc624a2ac1..352ecab473 100644
 -//   (the nf251 0x00B2AB10 / 0x00BBBBA0 thin-row pattern).
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C147D0, 7 bytes.
 +// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C2C6E0 and by the unwind funclets of the constructors that build a CFlagOverride.
-+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??1CFlagOverride@@UAE@XZ.
 +// Option S thin row (no home change): the unit of 0x00C2CBD0 emits this function.
  #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c15100.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c15100.cpp
-index 0193c2d991..60d2b08082 100644
+index 0193c2d991..df79bbe88a 100644
 --- a/rebuild/src/compiled/00/c1/CBase_CBase_00c15100.cpp
 +++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c15100.cpp
 @@ -1,9 +1,8 @@
@@ -309,7 +321,7 @@ index 0193c2d991..60d2b08082 100644
 +// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15100, 7 bytes.
 +// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C15110, slot 1 of the table 0x012B283C. Class: libpk/CAtmosVisitors.h.
-+// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??1T@@QAE@XZ.
 +// Option S thin row: the unit of 0x00C14D80 emits this function.
 +#include "../src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c15150.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c15150.cpp
@@ -464,7 +476,7 @@ index dd4a1de87c..614f3bbee1 100644
 +class CSoundAtmos;           // the item type: that of the landed PKCTRList<CSoundAtmos>::ForEach 0x00C15450, which stores the table 0x012B28D0
 +template struct PKCTRItemAdapter<CSoundAtmos>;
 diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15110.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15110.cpp
-index bcb5326327..e3e4a5f66b 100644
+index bcb5326327..8097476fdf 100644
 --- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15110.cpp
 +++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15110.cpp
 @@ -1,15 +1,8 @@
@@ -489,7 +501,7 @@ index bcb5326327..e3e4a5f66b 100644
 +// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15110, 30 bytes.
 +// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B283C; calls the destructor 0x00C15100. Class: libpk/CAtmosVisitors.h.
-+// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ?ScalarDeletingDestructor_00c15110@T@@QAEPAXI@Z.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?ScalarDeletingDestructor_00c15110@T@@QAEPAXI@Z.
 +// Option S thin row: the unit of 0x00C14D80 emits this function.
 +#include "../src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15270.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15270.cpp
@@ -2106,7 +2118,7 @@ index 1bfa96f27c..f2ffe07675 100644
 +
 +template int PKCTRUnkeyedList<CSoundAtmos>::IsKeyEqual(const void* key, const void* item) const;
 diff --git a/rebuild/src/compiled/00/c1/unattributed_Call00c153a0_00c153a0.cpp b/rebuild/src/compiled/00/c1/unattributed_Call00c153a0_00c153a0.cpp
-index b032c2ec53..c6f76c0d44 100644
+index b032c2ec53..84df4e2540 100644
 --- a/rebuild/src/compiled/00/c1/unattributed_Call00c153a0_00c153a0.cpp
 +++ b/rebuild/src/compiled/00/c1/unattributed_Call00c153a0_00c153a0.cpp
 @@ -1,13 +1,14 @@
@@ -2114,7 +2126,8 @@ index b032c2ec53..c6f76c0d44 100644
 +// Leaf: ?ForEach@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAX@Z
 +// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the item class was CEvent; the list holds the channels of an atmosphere or of the system, objects of the table 0x012B53B0 (libpk/CSoundAtmos.h).
  // Flags: /O2 /Oy /W3 /EHsc
- // Retail 0x00C153A0. Slot 10 at 012b2848 and 012b4670 passes stack visitor 012b28c8 to slot 13 of the implementation at +4. CEventScript.h types the +8 event container. 00c2cbd0 builds it, 00c2d030 destroys it and 00c2cd90 is its typed base destructor.
+-// Retail 0x00C153A0. Slot 10 at 012b2848 and 012b4670 passes stack visitor 012b28c8 to slot 13 of the implementation at +4. CEventScript.h types the +8 event container. 00c2cbd0 builds it, 00c2d030 destroys it and 00c2cd90 is its typed base destructor.
++// Retail 0x00C153A0. Slot 10 at 012b2848 and 012b4670 passes stack visitor 012b28c8 to slot 13 of the implementation at +4. libpk/CSoundAtmos.h types the list at +8 of CSoundAtmos. 00c2cbd0 builds it, 00c2d030 destroys it and 00c2cd90 is its typed base destructor.
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
@@ -2153,26 +2166,30 @@ index 247e45cbe6..4a4e82cb13 100644
      m_pImpl->ForEach(&parameter);
  }
 diff --git a/rebuild/src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp b/rebuild/src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp
-index b9cd75c514..294d8491bb 100644
+index b9cd75c514..ea895c963b 100644
 --- a/rebuild/src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp
 +++ b/rebuild/src/compiled/00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp
-@@ -1,4 +1,6 @@
+@@ -1,41 +1,24 @@
 -// CActivator_00c14d80::OnActivate() -- EH-framed: a vtable-only CParam_012b283c temporary handed to virtual slot 10 of the member object at +0x10
 +// PKCDeferredBank::UpdateAtmospheres() -- sends a CAtmosUpdateVisitor over the list m_atmospheres
 +// Leaf: ?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
-+// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ?OnActivate@CActivator_00c14d80@@QAEXXZ.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?OnActivate@CActivator_00c14d80@@QAEXXZ.
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14D80, oracle length 65 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -8,34 +10,15 @@
+ //
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov dword ptr [esp],offset CParam_012b283c::`vftable' ; mov eax,[ecx+0x10] ; add ecx,0x10 ; lea edx,[esp] ; push edx ; mov dword ptr [esp+10h],0 ; call [eax+0x28] ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret
++// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov dword ptr [esp],offset CAtmosUpdateVisitor::`vftable' ; mov eax,[ecx+0x10] ; add ecx,0x10 ; lea edx,[esp] ; push edx ; mov dword ptr [esp+10h],0 ; call [eax+0x28] ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret
+ // Built with C++ exceptions enabled (/EHsc). A 4-byte parameter object holding only its vtable
  // (0x012B283C; inline constructor, empty inline destructor that gives the frame EH state 0) is
  // passed by address to virtual slot 10 of the polymorphic member embedded at +0x10. The
- // manifest label is propagated; class names are placeholders. One of 10 bodies.
+-// manifest label is propagated; class names are placeholders. One of 10 bodies.
 -struct CParam_012b283c {
 -    virtual void v00();
 -    CParam_012b283c() { }
 -    ~CParam_012b283c() { }
 -};
++// manifest label is propagated; the class names are descriptive. One of 10 bodies.
 +#include "libpk/CSoundAtmos.h"
 +#include "libpk/CAtmosVisitors.h"
  
@@ -2333,24 +2350,28 @@ index 4a0fd02653..1ed72c436a 100644
 +
 +template void PKCTRUnkeyedList<CSoundAtmos>::TransferAllFrom(PKCTRList<CSoundAtmos>* source);
 diff --git a/rebuild/src/compiled/00/c1/unattributed_sub00c14d70_00c14d70.cpp b/rebuild/src/compiled/00/c1/unattributed_sub00c14d70_00c14d70.cpp
-index 066b0165bc..aa213881a9 100644
+index 066b0165bc..2cf2afdcef 100644
 --- a/rebuild/src/compiled/00/c1/unattributed_sub00c14d70_00c14d70.cpp
 +++ b/rebuild/src/compiled/00/c1/unattributed_sub00c14d70_00c14d70.cpp
-@@ -1,4 +1,6 @@
+@@ -1,22 +1,17 @@
 -// CClass_00c14d70::sub_00c14d70(CObject_00c2cb80*) -- calls CObject_00c2cb80::Method_00c2cb80 on the argument; this unused
 +// CAtmosUpdateVisitor::Visit(CSoundAtmos* atmos) -- passes the frame on to the atmosphere
 +// Leaf: ?Visit@CAtmosUpdateVisitor@@UAEXPAVCSoundAtmos@@@Z
-+// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ?sub_00c14d70@CClass_00c14d70@@UAEXPAUCObject_00c2cb80@@@Z.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?sub_00c14d70@CClass_00c14d70@@UAEXPAUCObject_00c2cb80@@@Z.
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14D70, oracle length 12 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -7,16 +9,10 @@
- // Virtual forwarder: the one argument becomes `this` of a __fastcall call @ 0x00C2CB80 with no
- // further arguments; this object is not read. Callee names are kept from the manifest only when the
- // label is unique. One of 11 bodies of this shape.
+ //
+-// Retail bytes:  mov ecx,[esp+4] ; call CObject_00c2cb80::Method_00c2cb80 ; ret 4
+-// Virtual forwarder: the one argument becomes `this` of a __fastcall call @ 0x00C2CB80 with no
+-// further arguments; this object is not read. Callee names are kept from the manifest only when the
+-// label is unique. One of 11 bodies of this shape.
 -struct CObject_00c2cb80 {
 -    void Method_00c2cb80();                         // 0x00C2CB80
 -};
++// Retail bytes:  mov ecx,[esp+4] ; call CSoundAtmos::UpdateChannels ; ret 4
++// Virtual forwarder: the one argument becomes `this` of the call @ 0x00C2CB80 with no
++// further arguments; this object is not read. One of 11 bodies of this shape.
 +#include "libpk/CAtmosVisitors.h"
 +#include "libpk/CSoundAtmos.h"
  
@@ -2388,7 +2409,7 @@ index 464fc7a0dc..1ce0757157 100644
 +// Option S thin row (no home change): the unit of 0x00C2CBD0 emits this function.
  #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c2cd40.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c2cd40.cpp
-index 0193c2d991..5b07e22fd1 100644
+index 0193c2d991..a1c6bcf70a 100644
 --- a/rebuild/src/compiled/00/c2/CBase_CBase_00c2cd40.cpp
 +++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c2cd40.cpp
 @@ -1,9 +1,8 @@
@@ -2407,7 +2428,7 @@ index 0193c2d991..5b07e22fd1 100644
 +// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2CD40, 7 bytes.
 +// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C2CD50, slot 1 of the table 0x012B4664. Class: libpk/CAtmosVisitors.h.
-+// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??1T@@QAE@XZ.
 +// Option S thin row: the unit of 0x00C2CB80 emits this function.
 +#include "../src/compiled/00/c2/unattributed_OnActivate00c2cb80_00c2cb80.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c2cd90.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c2cd90.cpp
@@ -2660,7 +2681,7 @@ index 9d6e1dc177..effaf9988e 100644
 +// Option S thin row (no home change): the unit of 0x00C2C6B0 emits this function.
 +#include "../src/compiled/00/c2/CFlagOverride_CFlagOverride_00c2c6b0.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50.cpp
-index 87fde9f723..993424c680 100644
+index 87fde9f723..97d91ef116 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50.cpp
 @@ -1,13 +1,8 @@
@@ -2682,7 +2703,7 @@ index 87fde9f723..993424c680 100644
 +// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2CD50, 30 bytes.
 +// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B4664; calls the destructor 0x00C2CD40. Class: libpk/CAtmosVisitors.h.
-+// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z.
 +// Option S thin row: the unit of 0x00C2CB80 emits this function.
 +#include "../src/compiled/00/c2/unattributed_OnActivate00c2cb80_00c2cb80.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0.cpp
@@ -2725,25 +2746,3 @@ index 6312d67457..099f1f7077 100644
 -// Identity (agentNFB12 2026-12-08, run pkdtor, for acctB_b12b16): slot 4 of vtable 0x012B46B8 (??_7CEventContainer@@6B@); the body calls 0x00C2D030. libpk: no PDB set covers it (checked Ego_r, FableWin,
 -//   Ego_d); the names follow the shared libpk/CEventScript.h classes and the bound vtables. Was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
 -// TU: a pick-any COMDAT of the translation unit of 0x00C2CBD0 CEventScript::CEventScript, included below with no code of its own
--//   (the nf251 0x00B2AB10 / 0x00BBBBA0 thin-row pattern).
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D080, 30 bytes.
-+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B46B8.
-+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??_GCEventContainer@@UAEPAXI@Z.
-+// Option S thin row (no home change): the unit of 0x00C2CBD0 emits this function.
- #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
-diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp
-index 98774d9630..4ae6252e97 100644
---- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp
-+++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp
-@@ -1,9 +1,8 @@
--// CEventScript::`scalar deleting destructor'(unsigned int) -- ~CEventScript 0x00C2CC60, then operator delete when bit 0 is set
--// Leaf: ??_GCEventScript@@UAEPAXI@Z
-+// CSoundAtmos::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C2CC60 and frees the object when bit 0 of the flags is set
-+// Leaf: ??_GCSoundAtmos@@UAEPAXI@Z
- // Flags: /EHsc
--// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D0A0.
--// Identity (agentNFB12 2026-12-08, run pkdtor, for acctB_b12b16): slot 7 of vtable 0x012B46FC (??_7CEventScript@@6B@); the body calls 0x00C2CC60. libpk: no PDB set covers it (checked Ego_r, FableWin,
--//   Ego_d); the names follow the shared libpk/CEventScript.h classes and the bound vtables. Was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
--// TU: a pick-any COMDAT of the translation unit of 0x00C2CBD0 CEventScript::CEventScript, included below with no code of its own
--//   (the nf251 0x00B2AB10 / 0x00BBBBA0 thin-row pattern).
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D0A0, 30 bytes.

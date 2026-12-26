@@ -502,12 +502,20 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ab9_01211ab9.cpp b/reb
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214750_01214750.cpp b/rebuild/src/compiled/01/21/global_Unwind01214750_01214750.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01214750_01214750.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214750_01214750.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x01214750 of _unattributed::unattributed_Register00c38410_00c38410 (parent @ 0x00C38410): VC7.1 emits the
 +// EH unwind funclet @ 0x01214750 of CSoundAtmosChannel::DeleteMe (parent @ 0x00C38410): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214750, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
++// Leaf: ?DeleteMe@CSoundAtmosChannel@@UAEXXZ
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/unattributed_Register00c38410_00c38410.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214762_01214762.cpp b/rebuild/src/compiled/01/21/global_Unwind01214762_01214762.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01214762_01214762.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214762_01214762.cpp
@@ -535,6 +543,15 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind0121477f_0121477f.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+@@ -7,6 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121477F, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-// Leaf: ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
++// Leaf: ??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214787_01214787.cpp b/rebuild/src/compiled/01/21/global_Unwind01214787_01214787.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01214787_01214787.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214787_01214787.cpp
@@ -544,15 +561,32 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214787_01214787.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+@@ -7,6 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214787, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-// Leaf: ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
++// Leaf: ??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind0121479c_0121479c.cpp b/rebuild/src/compiled/01/21/global_Unwind0121479c_0121479c.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind0121479c_0121479c.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind0121479c_0121479c.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x0121479C of CGuiControlTree::CGuiControlTree_SelectNextEntryByName_00c38600 (parent @ 0x00C38600): VC7.1 emits the
 +// EH unwind funclet @ 0x0121479C of CSoundAtmosChannel::SetGain (parent @ 0x00C38600): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121479C, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z
++// Leaf: ?SetGain@CSoundAtmosChannel@@UAEXMM@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp b/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
 index 8a40ae14ff..f895446fe8 100644
 --- a/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp

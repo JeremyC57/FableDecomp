@@ -1,6 +1,6 @@
 # C_PKTABLES_7: the mixer, the sound player and the stream instance of the audio library write whole class tables
 
-Account C link-first kit, 131 rows. 79 are edited. 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 0x00C09860 is not edited: it includes the file of 0x00C09110, which is.
+Account C link-first kit, 134 rows. 80 are edited. 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 0x00C09860 is not edited: it includes the file of 0x00C09110, which is.
 
 ## Why
 
@@ -57,7 +57,7 @@ No landed row outside the kit holds one of these tables with a wrong slot.
 - **The mixer.** The eight functions of 0x012B1E84 that had other names take name, order and prototype from the class record of `LHA::CMixer` in both PDBs; the ninth, `SetPitchSendFader`, was at HEAD a function of a game class.
 - **Two functions of the event manager.** `SetPitchSendFader`, `SetGainSendFader` and `Update` 0x00C0AF20 of the mixer call 0x00C111C0 and 0x00C11180, which only set one bit of the word at +0x7C8 of the event manager; both stood on a class with an address in its name. They are members of `CSoundEventManager` now, `MarkPitchChanged` (bit 0) and `MarkGainChanged` (bit 1). The names are descriptive. What the bits mean is read in Fable.exe: `CSoundEventManager::Update` 0x00C12880 loads the word at 0x00C128D5 and passes it to `CSoundEvent::Update` 0x00C21A50; there 0x00C21A94 tests mask 2 and sends the gain (0x00C34440) to the player, and 0x00C21AAF tests mask 1 and sends the pitch (0x00C34410).
 - **The sound player.** Constructor 0x00C16050, destructor 0x00C16130, `Play` 0x00C161A0 and `Stop` 0x00C15CD0 stand on the class of the new header libpk/CSoundPlayer.h. The names of the slots are those of `LHA::CMusicSystem`. The helpers `GetGain`, `UpdateGain` and `UpdatePitch` had names of game classes at HEAD. The deleting destructor 0x00C162C0 is a thin row of the destructor's file.
-- **The two streams of the player.** The player owns a `CInstanceManager` (the name stands in libpk's trace text), and that holds two `CInstance`. Constructor and destructor of both classes (0x00C2D2F0, 0x00C2D3B0, 0x00C39130, 0x00C38B20) use the new headers libpk/CInstanceManager.h and libpk/CInstance.h.
+- **The two streams of the player.** The player owns a `CInstanceManager` (the name stands in libpk's trace text), and that holds two `CInstance`. Constructor and destructor of both classes (0x00C2D2F0, 0x00C2D3B0, 0x00C39130, 0x00C38B20) use the new headers libpk/CInstanceManager.h and libpk/CInstance.h. The state machine `CInstance::Update` 0x00C38D60 takes the same class in place of a local one. It writes no class table; it is here because it and the destructor both call 0x00C48560, and an address must not get two names.
 - **The five channels of a stream instance.** Each channel is a queue of one message with a mailbox. The constructors of the queues, their four virtual functions and the constructors of the mailboxes and channels stand on two shared templates and classes, so that the five tables have all four slots.
 - **The frame that a stream instance holds** is a `CCodaFrame` of the landed header libpk/CCodaFrameStreamer.h; the destructor of the instance no longer casts itself to a local class.
 - **Two slots of `CCoda3DSource`** (table 0x012B5AB0) get their names, those that the sister class `CCoda2DSource` has: slot 1 `Is3D` 0x00C3D990 and slot 5 `GetEffectiveGain` 0x00C412D0. The row that writes the table, 0x00C3DB80, is not in this kit (see open work).
@@ -67,7 +67,7 @@ No landed row outside the kit holds one of these tables with a wrong slot.
 
 HOME_CHANGE.tsv has a line for each; both stand on the MAY list of home_change.py.
 
-- **0x00C09AD0, `~PKCBinaryDataWriterStream`**, is an inline function of the shared header. It stands behind the members of the class template `PKCAutoDelete` (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, and 0x00C09110 has it expanded at 0x00C09173.
+- **0x00C09AD0, `~PKCBinaryDataWriterStream`**, is compiler-generated: the class declares no destructor, and VC7.1 makes one because the interface has a virtual one (7 bytes; it puts the class table 0x012B1AA0 of the interface back). It stands behind the members of the class template `PKCAutoDelete` (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, and 0x00C09110 has it expanded at 0x00C09173.
 - **0x00C162A0, `~SThemeRequest`**, is compiler-generated: the class has no destructor of its own, and VC7.1 makes one that adjusts to the file name at +0x04 and jumps to its destructor 0x00C167C0 (8 bytes). It is expanded in `CSoundPlayer::Play` 0x00C161A0 at 0x00C1624B and in `~CInstanceManager` 0x00C2D3B0 at 0x00C2D3E7. Only the unwind rows 0x01211CA9, 0x01213AD9 and 0x01213B0A call 0x00C162A0 itself. The two functions stand about 94 KB apart and belong to two classes; that they come from two source files is inferred from this, not proven. At HEAD the row had the made-up name `_Cons_val_fwd@AllocOuter`.
 
 ## Names
@@ -81,7 +81,7 @@ Renamed functions of the kit:
 - 0x00C088B0 `PKCBinaryDataWriterStream::Write` (at HEAD `?Invoke@CVtable_012b1b40@@UAEXXZ`)
 - 0x00C08D20 `PKCBinaryDataWriterStream::PKCBinaryDataWriterStream` (at HEAD `??0CVtable_012b1b40@@QAE@PAX@Z`)
 - 0x00C09AD0 `PKCBinaryDataWriterStream::~PKCBinaryDataWriterStream` (at HEAD `??1T@@QAE@XZ`)
-- 0x00C09AE0 `PKCBinaryDataWriterStream's scalar::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c09ae0@T@@QAEPAXI@Z`)
+- 0x00C09AE0 `PKCBinaryDataWriterStream::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c09ae0@T@@QAEPAXI@Z`)
 - 0x00C0AA10 `CAudioParamBlock::GetGainSendFaderCount` (at HEAD `?GetElementCount@CAudioObject_00c0aa10@@QAEJXZ`)
 - 0x00C0AA40 `CAudioParamBlock::SetGainSendFaderName` (at HEAD `?SetName@CNameTable_00c0aa40@@QAEXKPBD@Z`)
 - 0x00C0AAD0 `CAudioParamBlock::GetPitchSendFader` (at HEAD `?GetElement@CCombatAbilityDef_00c0aad0@@QAEMK@Z`)
@@ -99,9 +99,9 @@ Renamed functions of the kit:
 - 0x00C16050 `CSoundPlayer::CSoundPlayer` (at HEAD `??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z`)
 - 0x00C16130 `CSoundPlayer::~CSoundPlayer` (at HEAD `??1CAInputProcess_00c16130@@QAE@XZ`)
 - 0x00C161A0 `CSoundPlayer::Play` (at HEAD `?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z`)
-- 0x00C16280 `CInstanceManager's scalar::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C16280 `CInstanceManager::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
 - 0x00C162A0 `SThemeRequest::~SThemeRequest` (at HEAD `?_Cons_val_fwd@AllocOuter@@QAEXPAUPair@@0@Z`)
-- 0x00C162C0 `CSoundPlayer's scalar::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z`)
+- 0x00C162C0 `CSoundPlayer::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z`)
 - 0x00C167C0 `PKCWideString::~PKCWideString` (at HEAD `?ReleaseAndFreeBuffer_00c167c0@@YIXPAUCActiveFile@@@Z`)
 - 0x00C2D1A0 `SThemeRequest::SThemeRequest` (at HEAD `??0SPKVoiceSettings@@QAE@XZ`)
 - 0x00C2D1E0 `CInstanceManager::SetScale` (at HEAD `?SetBanksUpdateStatus@CFontBankStateBlock@@QAEXJ@Z`)
@@ -155,6 +155,8 @@ Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABL
 
 No row outside the kit changes through a header. libpk/CSoundSystemOwner.h has at HEAD a stand-in of the write stream, two classes with an address in their name (`CRequest_00c09110`, `CVtable_012b1b40`). They stay there for the rows that do not set FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM; only 0x00C09110 and its test set it, and with it the header includes libpk/PKCBinaryDataWriterStream.h in their place. Taking the old pair out of the header is open work for a clean-up after the tables.
 
+`CSoundPlayer` stands as a whole class in libpk/CSoundPlayer.h. libpk/CSoundSystemOwner.h takes it from there under FABLE_RETAIL_CSOUNDPLAYER_CLASS and keeps its short form for the other rows. The third form, in libpk/CSoundSystem.h, is the caller's side of the class at HEAD, with three of its slots; it does not change. The rows of this kit that include that header set FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33, and with it the header takes libpk/CSoundSystemOwner.h instead.
+
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_SOUNDMGR_1 and C_PKTABLES_4, which have landed.
 
 Headers that another kit of account C changes too, with the order: libpk/PKCAutoDeleteArray.h (after C_BANKREC_1), libpk/CSoundEventManager.h (after C_PKTABLES_4; before C_BANK_CLASS_1), libpk/CSoundSystemOwner.h (before C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1), engine/CString.h (before C_BANK_CLASS_1), libpk/PKCBinaryDataWriterStream.h (before C_BANK_CLASS_1).
@@ -175,7 +177,7 @@ The own function of each of these rows is byte-equal to Fable.exe with the flags
 
 ## Callers
 
-OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit, and the functions that a row of this kit calls by a stand-in name. All of these names stood there at HEAD.
+OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit, and the functions that a row of this kit calls by a stand-in name. These names stood there at HEAD, with one exception: 0x00C38D60 called the count 0x00C39AF0 of the stop mailbox `HasMessage` of a local class and calls it `GetCount` now (see open work).
 
 ## Thin rows
 
@@ -190,32 +192,35 @@ These rows include the file that emits their function, and have no code of their
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** 27 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 21 homes, 0x00C09AD0, 0x00C09AE0, 0x00C16280, 0x00C162A0, 0x00C162C0, 0x00C39D30, 0x00C39EF0, 0x00C39F00, 0x00C39F10, 0x00C3A0F0, 0x00C3A100, 0x00C3A110, 0x00C3A2F0, 0x00C3A300, 0x00C3A310, 0x00C3A500, 0x00C3A510, 0x00C3A520, 0x00C3A6E0, 0x00C3A6F0, 0x00C73F80, go from strong to pick-any. 4 of them are deleting destructors (0x00C09AE0 0x00C16280 0x00C162C0 0x00C73F80), which VC7.1 always makes pick-any. 15 are members of class templates (0x00C39D30 0x00C39EF0 0x00C39F00 0x00C39F10 0x00C3A0F0 0x00C3A100 0x00C3A110 0x00C3A2F0 0x00C3A300 0x00C3A310 0x00C3A500 0x00C3A510 0x00C3A520 0x00C3A6E0 0x00C3A6F0): the language rule makes them pick-any. 2 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x00C09AD0 0x00C162A0). No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 134 rows have a test and pass it with the text of the kit (kit_tests.log). Of the 133 rows with a staged source, the tests of 131 are host models: they check the behaviour of a model and do not link the object of the row. The tests of 0x00C09110 and 0x00C167C0 link it. The bytes of every row are proved by the comparison with Fable.exe, not by its test.
+- **Rows that include the headers or a changed source (--headers).** 2018 landed rows outside the kit include one of the 8 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 133 sources, 1 new model with a line to look at, `CASyncDecoder` in 0x00C48290. It is the class that the row has at HEAD, under its right name; see open work.
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 122 addresses that got a name: 71 end as agree_descriptive, 40 end as agree_std, 10 end as agree_unverified, 1 end as standin.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): 0 names with another signature in the PDBs.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 134 rows proved.
 
-**Open work.** - The interface of the write stream (0x012B1AA0) keeps its name with an address here, `CRequest_00c09110`; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1, together with 0x00C172F0, 0x00C17820 and 0x00C31990.
-- 0x00C3DB80 creates a `CCoda3DSource` and writes the class table 0x012B5AB0 with four slots in place of nine. It is cured in C_ATMOS_1, not here, because of its unwind row 0x01215000. The build compares an unwind row function by function only when the first lines of its text at HEAD call it an EH funclet and name its parent, and 0x01215000 is the one unwind row whose text does not. This kit writes those two lines; the code of the row stays the same.
-- 0x00C48430 and 0x00C48560, two functions of `CASyncDecoder` that the destructor of the instance calls, keep the names they have at HEAD.
+**Open work.**
+
+- The interface of the write stream (0x012B1AA0) keeps its name with an address here, `CRequest_00c09110`; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1, together with 0x00C172F0, 0x00C17820 and 0x00C31990.
+- 0x00C3DB80 creates a `CCoda3DSource` and writes the class table 0x012B5AB0 with four slots in place of nine. It is cured in C_ATMOS_1, not here, together with its unwind row 0x01215000, whose comment had to take the usual form before a kit could grade it. That comment is at HEAD now.
+- 0x00C39AF0, the message count of the stop mailbox, still has the made-up name `CV_StatueMasterScript_00c39af0::Query` at its own row. 0x00C38D60 calls it `CInstanceStopMailbox::GetCount`, like the four sister functions; at HEAD the two names differed too. The home and its unwind row 0x01214A10 take the name in a later names kit.
+- Three functions of `CASyncDecoder` keep at their own rows the names they have at HEAD: `RequestExit` 0x00C48430, `RequestRead` 0x00C483A0 and `RequestClose` 0x00C48560. The rows of this kit that call them use the names given here.
 - 0x00C09830, the deleting destructor of the mixer (nothing in Fable.exe refers to it), still calls 0x00C0A9A0 by a stand-in name, as at HEAD.
-- `CASyncDecoder` has no shared header. 0x00C48290 (its destructor) takes only the name of the class here and keeps a class of its own, as at HEAD; the landed rows 0x00C47F10, 0x00C48640 and 0x00C39130 have one each too. The four rows go together into a later names kit, which gives the class a shared header.
+- `CASyncDecoder` has no header of its own yet. libpk/CInstance.h declares its size, its constructor, its destructor and the three functions that an instance calls, because it is a member of `CInstance`. 0x00C48290 (its destructor) takes only the name of the class here and keeps a class of its own, as at HEAD; the landed rows 0x00C47F10 and 0x00C48640 have one each too. These rows go together into a later names kit, which gives the class a shared header.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 131 rows
-- Body: 131 rows, 79 of them edited. The mixer, the sound player, the stream instance with its five message queues, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 134 rows
+- Body: 134 rows, 80 of them edited. The mixer, the sound player, the stream instance with its five message queues, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

@@ -11,14 +11,13 @@ for k in [a for a in A if a!='write']:
     for r in sorted({l.split()[0] for l in open(L+'/k/%s/model.tsv'%k) if l.startswith('01')}):
         f=FS[r]; b=g('show','origin/FullDecomp-C:'+f); m=re.search(r'(?m)^// Leaf: (\S+)',b)
         if not m or m[1] not in ren: continue
-        if r in SS: print(k,r,'has a self_symbols line'); continue
         i=[j for j,x in enumerate(P) if x.startswith('diff --git a/'+f+' ')]
         with tempfile.TemporaryDirectory() as d:
             q=os.path.join(d,f); os.makedirs(os.path.dirname(q)); open(q,'w',encoding='latin-1',newline='').write(b)
             if i: subprocess.run(['git','apply','-'],cwd=d,input=P[i[0]].encode('latin-1'),check=True)
             s=open(q,encoding='latin-1',newline='').read()
         h=[r,m[1],ren[m[1]],'-']
-        if h[:3] not in [q[:3] for q in H]:
+        if r not in SS and h[:3] not in [q[:3] for q in H]:   # 26 Dec: a row with a self_symbols line gets the new Leaf text too, no HAND line
             print(k,r,'HAND line missing'+(', added' if wr else ''))
             if wr: open(L+'/k/%s/HAND.tsv'%k,'a').write('\t'.join(h)+'\n')
         if '// Leaf: '+m[1] not in s: print(k,r,'new already'); continue

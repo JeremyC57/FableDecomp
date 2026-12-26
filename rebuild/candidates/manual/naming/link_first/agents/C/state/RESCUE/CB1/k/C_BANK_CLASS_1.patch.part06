@@ -1,3 +1,19 @@
++// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+ // Flags: /EHsc
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 43-byte `$L` block. Proof
+ //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp b/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
+@@ -1,7 +1,7 @@
+ // EH funclet @ 0x01211DF3 of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
+-// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
++// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+ // Flags: /EHsc
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0xb of the parent's 43-byte `$L` block. Proof
  //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
@@ -115,21 +131,37 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp b/reb
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp b/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x01212640 of CSeaQuadElement::CSeaQuadElement_CSeaQuadElement_00c1e6d0 (parent @ 0x00C1E6D0): VC7.1 emits the
 +// EH unwind funclet @ 0x01212640 of CDriverGroup::CDriverGroup (parent @ 0x00C1E6D0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212640, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
++// Leaf: ??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x0121264B of CSeaQuadElement::CSeaQuadElement_CSeaQuadElement_00c1e6d0 (parent @ 0x00C1E6D0): VC7.1 emits the
 +// EH unwind funclet @ 0x0121264B of CDriverGroup::CDriverGroup (parent @ 0x00C1E6D0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121264B, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
++// Leaf: ??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp b/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
@@ -429,3 +461,15 @@ diff --git a/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp 
  template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
  template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
  template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp b/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01210a12_01210a12.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210A12, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z
++// Leaf: ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp"
+\ No newline at end of file
