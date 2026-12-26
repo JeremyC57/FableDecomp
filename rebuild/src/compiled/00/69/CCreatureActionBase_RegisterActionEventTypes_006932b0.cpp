@@ -4,6 +4,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #include "engine/CCreatureActionBase.h"
+#define FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
 #include "engine/NCreatureActionEvents.h"
 void __fastcall CCreatureActionBase::RegisterActionEventTypes()
 {

@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	006953c0	agree_unverified	->	agree_pdb	1	??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+MOVE	00695450	agree_unverified	->	agree_pdb	1	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z
+MOVE	006954d0	agree_unverified	->	agree_pdb	1	??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
+MOVE	00695540	agree_unverified	->	agree_pdb	1	??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z
+MOVE	006955b0	agree_unverified	->	agree_pdb	1	??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z
+MOVE	00695640	agree_unverified	->	agree_pdb	1	??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z
+MOVE	006956e0	agree_unverified	->	agree_pdb	1	??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z
+MOVE	00695760	agree_unverified	->	agree_pdb	1	??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z
+MOVE	00870d70	agree_unverified	->	agree_pdb	1	?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z
+MOVE	00871250	agree_unverified	->	agree_pdb	1	?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+MOVE	008718b0	agree_unverified	->	agree_pdb	1	?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

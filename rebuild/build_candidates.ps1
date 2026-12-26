@@ -21750,6 +21750,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_00695640_TEST PASS'
     }
     [pscustomobject]@{
@@ -29350,6 +29351,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_00695450_TEST PASS'
     }
     [pscustomobject]@{
@@ -29357,6 +29359,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_006956e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -44812,6 +44815,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692150_TEST PASS'
     }
     [pscustomobject]@{
@@ -44819,6 +44823,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692190_TEST PASS'
     }
     [pscustomobject]@{
@@ -44826,6 +44831,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_GetHook_006921d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006921d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -44847,6 +44853,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_GetHook_00692250_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692250_TEST PASS'
     }
     [pscustomobject]@{
@@ -44854,6 +44861,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006922a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -45429,6 +45437,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_GetHook_00692210_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692210_TEST PASS'
     }
     [pscustomobject]@{
@@ -79795,6 +79804,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventBase'
         Source = '00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_006953c0'
     }
     [pscustomobject]@{
@@ -79802,6 +79812,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_006954d0'
     }
     [pscustomobject]@{
@@ -79809,6 +79820,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00695540'
     }
     [pscustomobject]@{
@@ -79816,6 +79828,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_006955b0'
     }
     [pscustomobject]@{
@@ -92744,6 +92757,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventRemoveObject'
         Source = '00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760.cpp'
         TestSource = '00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00695760'
     }
     [pscustomobject]@{
@@ -128817,6 +128831,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/69/global_GetNameCARRYTHINGREMOVE_006922e0.cpp'
         TestSource = '00/69/global_GetNameCARRYTHINGREMOVE_006922e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006922e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -190617,6 +190632,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006955f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -200434,6 +200450,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695400_TEST PASS'
     }
     [pscustomobject]@{
@@ -200441,6 +200458,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695690_TEST PASS'
     }
     [pscustomobject]@{
@@ -202378,6 +202396,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692120_TEST PASS'
     }
     [pscustomobject]@{
@@ -202385,6 +202404,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692270_TEST PASS'
     }
     [pscustomobject]@{
@@ -280766,6 +280786,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695480_TEST PASS'
     }
     [pscustomobject]@{
@@ -280773,6 +280794,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_Alloc_006954f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_Alloc_006954f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006954f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -280780,6 +280802,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_Alloc_00695560.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_Alloc_00695560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695560_TEST PASS'
     }
     [pscustomobject]@{
@@ -280787,6 +280810,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventRemoveObject'
         Source = '00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710.cpp'
         TestSource = '00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695710_TEST PASS'
     }
     [pscustomobject]@{
@@ -346208,6 +346232,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventBase'
         Source = '00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006920f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346215,6 +346240,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692170_TEST PASS'
     }
     [pscustomobject]@{
@@ -346222,6 +346248,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006921b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346229,6 +346256,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006921f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346236,6 +346264,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006953e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346243,6 +346272,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006955d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346250,6 +346280,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_Alloc_00695670.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_Alloc_00695670_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695670_TEST PASS'
     }
     [pscustomobject]@{
@@ -376007,6 +376038,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692230_TEST PASS'
     }
     [pscustomobject]@{
@@ -376014,6 +376046,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventRemoveObject'
         Source = '00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006922c0_TEST PASS'
     }
     [pscustomobject]@{

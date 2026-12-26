@@ -1,0 +1,4 @@
+# leaf ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CActionEventBase@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionEventBase@NCreatureAction@@UAE@XZ
+EQ	EQ	00695450	b,c	pickany	48	48	n	y	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z

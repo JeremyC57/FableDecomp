@@ -1,0 +1,4 @@
+# leaf ??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CActionEventBase_00692120@NCreatureAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionEventBase_00692120@NCreatureAction@@UAE@XZ
+NEQ	NEQ	00695450	b,c	pickany	30	48	n	y	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+?CActionEventAddObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	006956e0
+?CActionEventExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00695640
+?CActionEventRemoveObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00695760
+?CActionEventTriggerParticle_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00695450
+?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z	006953c0
+?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z	006954d0
+?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z	006955b0
+?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z	00695540
+?SetDataFromString@CActionEventAddObject@@QAE_NABVCCharString@@@Z	00870d70

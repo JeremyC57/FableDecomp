@@ -1,0 +1,13 @@
+rc=145 LNK2005/LNK1169 lines=12
+00692170.obj : error LNK2005: "protected: __thiscall NCreatureAction::CActionEventBase::CActionEventBase(void)" (??0CActionEventBase@NCreatureAction@@IAE@XZ) already defined in 006920f0.obj
+006921b0.obj : error LNK2005: "protected: __thiscall NCreatureAction::CActionEventBase::CActionEventBase(void)" (??0CActionEventBase@NCreatureAction@@IAE@XZ) already defined in 006920f0.obj
+006921f0.obj : error LNK2005: "protected: __thiscall NCreatureAction::CActionEventBase::CActionEventBase(void)" (??0CActionEventBase@NCreatureAction@@IAE@XZ) already defined in 006920f0.obj
+006932b0.obj : error LNK2005: "protected: __thiscall NCreatureAction::CActionEventBase::CActionEventBase(void)" (??0CActionEventBase@NCreatureAction@@IAE@XZ) already defined in 006920f0.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle(void)" (??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ) already defined in 00692120.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventCameraShake::CActionEventCameraShake(void)" (??0CActionEventCameraShake@NCreatureAction@@QAE@XZ) already defined in 00692170.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventSound::CActionEventSound(void)" (??0CActionEventSound@NCreatureAction@@QAE@XZ) already defined in 006921b0.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventShot::CActionEventShot(void)" (??0CActionEventShot@NCreatureAction@@QAE@XZ) already defined in 006921f0.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventExplosion::CActionEventExplosion(void)" (??0CActionEventExplosion@NCreatureAction@@QAE@XZ) already defined in 00692230.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventAddObject::CActionEventAddObject(void)" (??0CActionEventAddObject@NCreatureAction@@QAE@XZ) already defined in 00692270.obj
+006932b0.obj : error LNK2005: "public: __thiscall NCreatureAction::CActionEventRemoveObject::CActionEventRemoveObject(void)" (??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ) already defined in 006922c0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_EVENTTAB_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

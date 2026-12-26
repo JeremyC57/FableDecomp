@@ -1,14 +1,7 @@
-// NCreatureAction::CActionEventRemoveObject::GetHook() const -- returns the event name "CARRYTHINGREMOVE" as a CCharString
+// NCreatureAction::CActionEventRemoveObject::GetHook() const -- the name by which the animation data calls the event: "CARRYTHINGREMOVE"
 // Leaf: ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006922E0, oracle length 25 bytes.
-// Name: Ego_r.pdb and FableWin.pdb. The class table of CActionEventRemoveObject (0x0125C1A0) holds this function in slot 2, the place of
-//   GetHook in the virtual list of the base class CActionEventBase.
-// Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with length -1 (strlen).
-// Shape: a CCharString returned by value: the literal is constructed in the hidden result slot (first stack argument), whose address is
-//   returned in eax; `this` is unused.
-#include "engine/NCreatureActionEvents.h"
-
-CCharString NCreatureAction::CActionEventRemoveObject::GetHook() const
-{
-    return CCharString("CARRYTHINGREMOVE", -1);
-}
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006922E0, 25 bytes; slot 2 of the class table 0x0125C1A0.
+// Name: FableWin.pdb and Ego_r.pdb, in creature_action_base.obj; Dispatch and SetDataFromString of these classes stand in creature_action_events.obj, so this body is in the header.
+// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
+#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"

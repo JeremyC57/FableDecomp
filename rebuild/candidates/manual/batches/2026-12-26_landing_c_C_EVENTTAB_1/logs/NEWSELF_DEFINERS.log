@@ -1,0 +1,42 @@
+orphan check: 38 symbols to census (--symbols)
+orphan check: 3015 landed candidate objects
+orphan check: preprocessor cache 290 hits, 3120 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3015 hits (395 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventAddObject@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventBase@NCreatureAction@@IAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventCameraShake@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventExplosion@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventShot@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventSound@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventAddObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventAddObject@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterActionEventTypes@CCreatureActionBase@@SIXXZ: 18 landed objects define or reference it, 18 not cleared
+  ?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared

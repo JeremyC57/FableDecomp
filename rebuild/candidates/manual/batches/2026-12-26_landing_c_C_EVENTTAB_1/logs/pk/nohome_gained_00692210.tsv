@@ -1,0 +1,11 @@
+??$?0VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAE@ABU?$pair@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@1@@Z
+??$make_pair@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@YA?AU?$pair@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@0@ABVCCharString@@ABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z
+??0?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAE@PAVCActionEventBase@NCreatureAction@@@Z
+??0?$pair@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAE@ABVCCharString@@ABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAE@XZ
+??1?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAE@XZ
+??1CActionEventBase@NCreatureAction@@UAE@XZ
+??C?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QBEPAVCActionEventBase@NCreatureAction@@XZ
+?insert@?$map@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@2@@Z

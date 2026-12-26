@@ -346,6 +346,11 @@ public:
 private:
     static long StaticCurrentActionID;                                   // 0x013BA8B4
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_GETPCREATURE
+public:
+ // Opt-in (row 0x00871250): Ego_r.pdb and FableWin.pdb ?GetPCreature@CCreatureActionBase@@QAEPBVCThingCreatureBase@@XZ, inline in Fable.exe.
+ const CThingCreatureBase* GetPCreature() { return PCreature.Get(); }
+#endif
 protected:
  CIntelligentPointer<CThingCreatureBase> PCreature;
 #ifdef FABLE_RETAIL_DRAGON_SWOOP_PASS29

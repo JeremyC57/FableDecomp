@@ -1,0 +1,34 @@
+SELECTION_CHANGE 006920f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventBase@NCreatureAction@@IAE@XZ
+SELECTION_CHANGE 00692120 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 00692150 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 00692170 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventCameraShake@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 00692190 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 006921b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventSound@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 006921d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 006921f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventShot@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 00692210 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 00692230 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventExplosion@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 00692250 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 00692270 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventAddObject@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 006922a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventAddObject@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 006922c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ
+SELECTION_CHANGE 006922e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+SELECTION_CHANGE 006953c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 006953e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 00695400 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 00695450 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 00695480 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 006954d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 006954f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 00695540 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 00695560 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 006955b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 006955d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 006955f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 00695640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 00695670 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventAddObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 00695690 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 006956e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE 00695710 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+SELECTION_CHANGE 00695760 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z
+SELECTION_CHANGE summary: 40 rows measured, 7 unchanged, 33 changed, 0 not measured
