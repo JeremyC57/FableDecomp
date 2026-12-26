@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; X=$L/v12/kb2; cd $X/base; cp $X/diff.rows $X/diff_src.rows; python3 $X/diffrows.py > $X/diff_all.rows; wc -l $X/diff_all.rows; echo CNTEND

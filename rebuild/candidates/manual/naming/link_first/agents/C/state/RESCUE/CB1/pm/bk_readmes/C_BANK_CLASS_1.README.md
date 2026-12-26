@@ -1,10 +1,10 @@
 # C_BANK_CLASS_1: the sound bank is one class, CStreamSoundBank, and the rows that build it and the sound system write whole class tables
 
-Account C link-first kit, 280 rows. 134 are edited. 82 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. The other 64 are not edited:
+Account C link-first kit, 281 rows. 134 are edited. 83 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. The other 64 are not edited:
 
-- 17 unwind rows include an edited file as well, and none of their words changes: 0x01210A12 0x01210B1C 0x01210B24 0x01210BAE 0x01210BB6 0x01210BBE 0x01210BC9 0x01210BD4 0x01210BDC 0x01210BE7 0x01210BF2 0x01210BFD 0x01210C08 0x01210C13 0x01212100 0x01213952 0x0121395A.
-- 0x00C135E0 is a thin row of 0x00C12140, which is edited.
-- 46 rows read libpk/CSoundSystemOwner.h or libpk/PKCBinaryDataWriterStream.h, whose text changes; their own code is the same. Their list is in "Headers" below and, with 0x00C135E0, in PART_JOINED.tsv.
+- 16 unwind rows include an edited file as well, and none of their words changes: 0x01210B1C 0x01210B24 0x01210BAE 0x01210BB6 0x01210BBE 0x01210BC9 0x01210BD4 0x01210BDC 0x01210BE7 0x01210BF2 0x01210BFD 0x01210C08 0x01210C13 0x01212100 0x01213952 0x0121395A.
+- 0x00C135E0 is a thin row of 0x00C12140 and 0x00C19680 one of 0x00C196A0. Both parents are edited.
+- 46 rows read libpk/CSoundSystemOwner.h or libpk/PKCBinaryDataWriterStream.h, whose text changes; their own code is the same. Their list is in "Headers" below and, with 0x00C135E0 and 0x00C19680, in PART_JOINED.tsv.
 
 ## Why
 
@@ -20,12 +20,12 @@ Each table was read from Fable.exe, slot by slot; it ends before the first word 
 
 | Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
 |---|---|---|---|---|---|
-| `CSystem@LHA` | 0x012B1A64 | 15 | 1 | 15 | 0x00C09380 |
-| `PKSerialiseCWriter` | 0x012B1AA0 | 2 | not on the list | 2 | 0x00C09110 0x00C09860 |
+| `LHA::CSystem` | 0x012B1A64 | 15 | 1 | 15 | 0x00C09380 |
+| `PKSerialiseCWriter` | 0x012B1AA0 | 2 | not on the list | 2 | 0x00C08D20 0x00C09110 0x00C09860 0x00C09AD0 0x00C09AE0 |
 | `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C09380 0x00C098D0 0x00C09DB0 0x00C0A160 |
 | `CSoundSystemList` | 0x012B1C98 | 17 | 1 | 17 | 0x00C09380 0x00C094A0 0x00C0A160 0x00C0A660 |
-| `??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@` | 0x012B1D44 | 2 | not on the list | 2 | 0x00C0A3B0 |
-| `CBank@LHA` | 0x012B221C | 7 | 1 | 7 | 0x00C0ECE0 |
+| `PKCTRItemAdapter<CStreamSoundBank>` | 0x012B1D44 | 2 | not on the list | 2 | 0x00C0A3B0 |
+| `LHA::CBank` | 0x012B221C | 7 | 1 | 7 | 0x00C0ECE0 |
 | `CDriverVisitor` | 0x012B2238 | 2 | 1 | 2 | 0x00C0F000 0x00C0F010 |
 | `CFindDriverByIndex` | 0x012B2240 | 2 | 1 | 2 | 0x00C0EA70 |
 | `CStreamSoundBank` | 0x012B25A8 | 7 | 1 | 7 | 0x00C0ECE0 0x00C0EDF0 |
@@ -36,23 +36,19 @@ The deleting destructor's slot holds a `??_E` name in our objects and the deleti
 
 Slots:
 
-- `CSystem@LHA` 0x012B1A64: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00BFEA08, 5 0x00BFEA08, 6 0x00BFEA08, 7 0x00BFEA08, 8 0x00BFEA08, 9 0x00BFEA08, 10 0x00BFEA08, 11 0x00BFEA08, 12 0x00BFEA08, 13 0x00BFEA08, 14 0x00C09780
+- `LHA::CSystem` 0x012B1A64: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00BFEA08, 5 0x00BFEA08, 6 0x00BFEA08, 7 0x00BFEA08, 8 0x00BFEA08, 9 0x00BFEA08, 10 0x00BFEA08, 11 0x00BFEA08, 12 0x00BFEA08, 13 0x00BFEA08, 14 0x00C09780
 - `PKSerialiseCWriter` 0x012B1AA0: 0 0x00BFEA08, 1 0x00C09860
 - `CTypedListBase` 0x012B1AB0: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00C09890
 - `CSoundSystemList` 0x012B1C98: 0 0x00C0A220, 1 0x00C0A240, 2 0x00C0A250, 3 0x00C0A300, 4 0x00C0A470, 5 0x00C09E40, 6 0x00C09E50, 7 0x00C09E60, 8 0x00C09E80, 9 0x00C09EA0, 10 0x00C0A3B0, 11 0x00C09EC0, 12 0x00C09ED0, 13 0x00C09EE0, 14 0x00C09EF0, 15 0x00C09F00, 16 0x00C0A1B0
-- `??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@` 0x012B1D44: 0 0x00C0A410, 1 0x00C0A430
-- `CBank@LHA` 0x012B221C: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00BFEA08, 5 0x00BFEA08, 6 0x00C0E590
+- `PKCTRItemAdapter<CStreamSoundBank>` 0x012B1D44: 0 0x00C0A410, 1 0x00C0A430
+- `LHA::CBank` 0x012B221C: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00BFEA08, 5 0x00BFEA08, 6 0x00C0E590
 - `CDriverVisitor` 0x012B2238: 0 0x00BFEA08, 1 0x00C0F010
 - `CFindDriverByIndex` 0x012B2240: 0 0x00C0EFE0, 1 0x00C0F4B0
 - `CStreamSoundBank` 0x012B25A8: 0 0x00C0E970, 1 0x00C0E980, 2 0x00C0EB70, 3 0x00C0EA10, 4 0x00C0E6B0, 5 0x00C0E600, 6 0x00C0FFA0
 - `CStreamedSample` 0x012B32A0: 0 0x00C1DD30, 1 0x00C1D8C0, 2 0x00C1D950, 3 0x00C1D930, 4 0x00C1D940, 5 0x00C1D9A0, 6 0x00C1D9B0
 - `CBufferedSample` 0x012B33C0: 0 0x00C1E230, 1 0x00C1EA50, 2 0x00C1E210, 3 0x00C1E1E0, 4 0x00C1E1F0, 5 0x00C1E200, 6 0x00C1E220
 
-**Rows outside the kit that hold one of these tables and are still wrong:**
-
-- 0x012B1AB0: 0x00C473F0
-
-@@OUTTAB@@
+**Rows outside the kit that hold one of these tables:** none is wrong any more. 0x00C473F0 (0x012B1AB0) was the last one on the list of wrong tables; it was compiled at HEAD and writes all five slots now.
 
 # Part 1: the class of the bank and the names that follow (PART_RENAME.tsv)
 
@@ -209,6 +205,8 @@ They have no code of their own: each includes the source of its parent and compi
 | 0x00C31DB0 | 0x01214170 | (no sentence) | It destroys the local CString (0x00C0BA40). |
 | 0x00C3BB50 | 0x01214E60 | (no sentence) | It destroys the local CString (0x00C0BA40). |
 | 0x00C3BCB0 | 0x01214E75 | (no sentence) | It destroys the local CString (0x00C0BA40). |
+
+The tests of 0x01211DE8, 0x01211DF3, 0x01211DFE (unwind code of 0x00C16F00) and 0x01211E82 (of 0x00C17640) held a copy of the whole load chain on the old class. Each includes the test of its parent now, which runs the row's own code with the same cases. Built with /EHsc that test throws at each step; the lane compiles tests without it. All four passed both ways.
 
 # Part 2: the list of the banks (PART_LIST.tsv)
 
@@ -376,9 +374,9 @@ Renamed functions of the kit:
 
 libpk/CStreamSoundBank.h has the class now (`FABLE_RETAIL_BANK_CLASS`; `FABLE_RETAIL_BANK_LOAD_LOG` gives the load log and the request alone). 
 
-**The old name in the headers.** libpk/CCustomDriver.h, CDriverGroup.h, CSoundSystemVisitors.h, PKCCustomDrivers.h and CBankProcessor.h still say `CScriptHost`. With FABLE_RETAIL_BANK_CLASS, off by default, the word is a typedef of `CStreamSoundBank` in the first four, and libpk/CBankProcessor.h includes libpk/CStreamSoundBank.h with the same typedef in place of libpk/CScriptHost.h. So the compiled names have one class, and no row outside the kit reads another text. libpk/CScriptHost.h, the sixth header, holds the class with the old name, and libpk/CLoadLog.h names it in a comment. C_BANK_CLASS_2 lands directly after this kit. It writes the one name into the headers, takes the typedef and the switch out and removes libpk/CScriptHost.h; it changes no name and no byte. Account A agreed to this (log, 2026-12-26 14:15 UTC).
+**The old name in the headers.** libpk/CCustomDriver.h, CDriverGroup.h, CSoundSystemVisitors.h, PKCCustomDrivers.h and CBankProcessor.h still say `CScriptHost`. With FABLE_RETAIL_BANK_CLASS, off by default, the word is a typedef of `CStreamSoundBank` in the first four, and libpk/CBankProcessor.h includes libpk/CStreamSoundBank.h with the same typedef in place of libpk/CScriptHost.h. So the compiled names have one class, and no row outside the kit reads another text. libpk/CScriptHost.h, the sixth header, holds the class with the old name, and libpk/CLoadLog.h names it in a comment. C_BANK_CLASS_2 lands directly after this kit. It writes the one name into the headers, takes the typedef out and removes libpk/CScriptHost.h; it changes no name and no byte. FABLE_RETAIL_BANK_CLASS stays in libpk/CStreamSoundBank.h as an ordinary opt-in for the class. Account A agreed to this (log, 2026-12-26 14:15 and 16:29 UTC).
 
-A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of the old class after the typedef stops VC7.1 with an internal error. I followed the includes of all changed sources and tests with their switches: none that sets it reaches the header. Four that do not set it still do, through libpk/CBankProcessor.h, as at HEAD: 0x00C17260, 0x00C17820 with its test, and 0x00C196A0. No symbol of their objects has the old name.
+A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of the old class after the typedef stops VC7.1 with an internal error. I followed the includes of all changed sources and tests with their switches: none that sets it reaches the header. Three files that do not set it still do, through libpk/CBankProcessor.h, as at HEAD: 0x00C17820 with its test, and 0x00C196A0. No symbol of their objects has the old name.
 
 **No symbol has the old name after the kit.** 1,003 landed rows outside the kit read the word in their source or in a header. All were compiled with their flags, and every symbol of each object was searched. Two referred to it, 0x00C09B10 and 0x00C09B20, through slot 0 of the class table of `CPurgeOwnersVisitor`; both are rows of the kit now. The lines of self_symbols.tsv, reloc_bindings.tsv, descriptive_names.tsv and data_vas.tsv with the old name all belong to rows of the kit, but for one: the descriptive line of 0x00C308A0 names the file libpk/CScriptHost.h, not a symbol, and changes with C_BANK_CLASS_2.
 
@@ -400,7 +398,7 @@ Headers that another kit of account C changes too, with the order: engine/PKSeri
 
 **0x00C0F010** (the deleting destructor of `CDriverVisitor`) makes the compiler write the table by a helper that calls the destructor. A first form with a derived class of its own would have left the table of that class in the object, which Fable.exe does not have.
 
-**The load log.** libpk/CStreamSoundBank.h takes `CLoadLog` from libpk/CLoadLog.h, the landed header where the list is a member of the log. libpk/CScriptHost.h defines a class of the same name with the list as its base, so no file may include both. No file of the kit includes both (read from the includes of every changed source and test, with their switches), and with the switches left out of account no landed row from 0x00C00000 to 0x00C4FFFF or in the unwind block 0x0121xxxx includes both. 0x00C172F0 and 0x00C17640 call the destructor 0x00C30940 as a virtual one at HEAD; here they call `??1CLoadLog@@QAE@XZ`, the name of its own row.
+**The load log.** libpk/CStreamSoundBank.h takes `CLoadLog` from libpk/CLoadLog.h, the landed header where the list is a member of the log. libpk/CScriptHost.h defines a class of the same name with the list as its base, so no file may include both. No file of the kit includes both (read from the includes of every changed source and test, with their switches), and with the switches left out of account no landed row from 0x00C00000 to 0x00C4FFFF or in the unwind block 0x0121xxxx includes both. At HEAD 0x00C172F0, 0x00C17640 and the caller that stands beside 0x00C17260 in its file name the destructor 0x00C30940 as a virtual one, `??1CLoadLog@@UAE@XZ`. Here all three name `??1CLoadLog@@QAE@XZ`, which is the name of its own row. That is the right one: the constructor 0x00C308F0 and the destructor write one class table, 0x012B4CC0 of the list at +0, and a log with a virtual destructor would have a class table of its own and write it in both.
 
 **0x00C196A0.** This row joins because libpk/CSoundSystemOwner.h names the member at +0x3C `m_items` now, and the row reads it. Its code does not change.
 
@@ -456,7 +454,9 @@ These rows include the file that emits their function, and have no code of their
 
 **LEFT.tsv.** @@LEFTX@@
 
-**Open work.** - C_BANK_CLASS_2 follows directly, with no kit between that uses these headers or the switch. After it the typedef, the switch and libpk/CScriptHost.h are gone and the old name stands nowhere under rebuild/src, include, tests and oracles; it changes no name and no byte.
+**Open work.**
+
+- C_BANK_CLASS_2 follows directly, with no kit between that uses these headers or the switch. After it the typedef, the switch and libpk/CScriptHost.h are gone and the old name stands nowhere under rebuild/src, include, tests and oracles; it changes no name and no byte.
 - 0x00C267E0, a row outside the kit, calls 0x00C0E7E0 and 0x00C0E870 by other names (OPEN_CALLERS.tsv).
 - 0x00C098E0, the constructor of PKCAutoDelete<CStreamSoundBank> (11 bytes), has no row; nothing in Fable.exe refers to it.
 - The file manager at +0x5C of the sound system is still declared as `CProcessor_00c09110*`; it is a PKCFileManager (0x00C08D40 and 0x00C09110 cast it, as 0x00C08D40 did at HEAD). That goes with the kit of the sound system's start-up, together with its two derived classes.
@@ -465,5 +465,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables, 280 rows
-- Body: 280 rows, 134 of them edited. The class with table 0x012B25A8 had ten names in the tree. It is CStreamSoundBank now, and the functions that work with it have one name each. The constructors and destructors of the bank, its samples and the sound system stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive or those of the interfaces LHA::CBank and LHA::CSystem.
+- Queue subject: land: the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables, 281 rows
+- Body: 281 rows, 134 of them edited. The class with table 0x012B25A8 had ten names in the tree. It is CStreamSoundBank now, and the functions that work with it have one name each. The constructors and destructors of the bank, its samples and the sound system stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive or those of the interfaces LHA::CBank and LHA::CSystem.

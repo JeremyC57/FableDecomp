@@ -20,6 +20,7 @@ LO=$L/k/$N/LEFT_OK.txt; [ -f $LO ] || LO=/dev/null     # LEFT_OK.txt: rows whose
 c "LEFT.tsv lines" "$(tail -n+2 $K/LEFT.tsv | grep . | grep -v -F -f <(grep . $LO || echo NONE) | wc -l)" 0
 [ $LO = /dev/null ] || echo "   LEFT lines named in the README: $(tr '\n' ' ' < $LO)"
 c "scratch paths" "$(grep -rl '/tmp/claude' $K | wc -l)" 0
-c "stage against FILES" "$(diff <(cd $K/stage; find . -type f | cut -c3- | sort) <(tail -n+2 $K/FILES.tsv | cut -f1 | sort) | grep -c '^[<>]')" 0
+c "stage against FILES" "$(diff <(cd $K/stage; find . -type f | cut -c3- | sort) <(tail -n+2 $K/FILES.tsv | awk -F'\t' '$5!="delete"' | cut -f1 | sort) | grep -c '^[<>]')" 0
+c "deleted files left over" "$(tail -n+2 $K/FILES.tsv | awk -F'\t' '$5=="delete"{print $1}' | while read f; do [ -e $K/stage/$f ] && echo "$f"; h=$(sed -E 's#.*/##; s#\.#\\.#g' <<< "$f"); grep -rlE "^[ 	]*#[ 	]*include[^\n]*$h" $K/stage; done | wc -l)" 0   # a file that the kit deletes stands in the stage or is still included by a staged file
 echo "HEAD debt lines: $(grep -c 'HEAD debt' $L/$N.step56.log); unused copies that differ: $(awk -F'\t' '$5=="unused" && $6 ~ /DIFF/' $L/$N.usedcopies.log | wc -l); NONAME: $(grep -c NONAME $L/$N.usedcopies.log)"
 [ $bad = 0 ] && { echo "$N READY"; exit 0; } || { echo "$N NOT READY"; exit 1; }

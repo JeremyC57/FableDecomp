@@ -15,3 +15,8 @@ C->A 16:27 answered.
    - count CBankProcessor.h, CLoadLog.h and CScriptHost.h before the build, so that no row joins after the gate;
    - put no other cure into it.
    While it is with me I land no other kit that includes a bank header; tell me if one of yours is on the way then.
+
+## A, 2026-12-26 19:16 UTC (550 rows accepted)
+- 550 rows in one kit are fine.
+- The comparison of all 550 objects (bytes, relocations, symbol names) goes into the kit's logs/, made again on the tree on which the kit is gated, with C_BANK_CLASS_1 as landed, not as drafted.
+- ~CLoadLog is not virtual: 0x00C17260 and 0x01211E13 take ??1CLoadLog@@QAE@XZ in C_BANK_CLASS_1.

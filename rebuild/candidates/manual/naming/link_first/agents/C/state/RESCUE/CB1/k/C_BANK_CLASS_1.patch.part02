@@ -2405,7 +2405,7 @@ index d26acb07e0..2f1282179b 100644
 +// TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
 +#include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp b/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp
-index 3f4b987b71..24aa77535a 100644
+index 3f4b987b71..ce6e7323c8 100644
 --- a/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp
 +++ b/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp
 @@ -1,7 +1,7 @@
@@ -2418,8 +2418,15 @@ index 3f4b987b71..24aa77535a 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C17260, length 138 bytes (+ int3 padding), `ret 8`, EH frame (`push -1 ; push offset ;
  //   mov eax,fs:[0]`, state -1/0 around the 0x30-byte CBankData).
  // Naming (naming wave 24, DECISIONS_W23_RESOLVED item 8): a same-TU static of its only caller 0x00C172F0 (the libpk bank-file load),
-@@ -22,11 +22,11 @@
+@@ -17,16 +17,17 @@
+ //   CLoadLog::AddError 0x00C30840, CString::operator<< 0x00C0DEC0 (__fastcall, the text 0x012B2CD0).
+ // Flags: /EHsc
+ // NF56 (round 7, queue q10481): the string, log and bank data are the shared libpk classes (as the self row 0x00C30F60 and its twin
+-//   0x00C17640 include them): engine/CString.h, libpk/CScriptHost.h CLoadLog (AddError 0x00C30840, IsOk 0x00C307C0), libpk/CBankProcessor.h
++//   0x00C17640 include them): engine/CString.h, libpk/CLoadLog.h (AddError 0x00C30840, IsOk 0x00C307C0), libpk/CBankProcessor.h
+ //   struct CBankData (FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23: ctor 0x00C2EED0 / dtor 0x00C2EF30), so the call binds the self spelling
  //   ?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z. Were local CString / CLoadLog / CBankData (class) stand-ins.
++#define FABLE_RETAIL_BANK_CLASS
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
  #include "libpk/CBankProcessor.h"
 -struct CRequest_00c09110;
@@ -2433,7 +2440,7 @@ index 3f4b987b71..24aa77535a 100644
  {
      CBankData data;
      ReadBankData(file, &data, 0x2000, log);
-@@ -36,7 +36,7 @@ static __declspec(noinline) void __stdcall LoadBank(CLoadLog* log, void* file, C
+@@ -36,7 +37,7 @@
      }
  }
  // Same-TU caller (0x00C172F0 passes its stack CLoadLog in esi), present so the static gets the private convention. Not graded.
@@ -3097,16 +3104,3 @@ index 22b4da1080..63ac573c24 100644
 - processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
 - processor.m_bNamedTriggers=settings->NamedTriggers;
 - processor.m_option76=settings->Option76;
-- processor.m_option74=settings->Option74;
-- processor.m_option75=settings->Option75;
-- if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
-- processor.Load();
--}
--static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CScriptHost* bank)
--{
-- CBankData data;
-- ReadBankData(file,&data,settings->Chunk,log);
-- if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
--}
--// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
--CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}

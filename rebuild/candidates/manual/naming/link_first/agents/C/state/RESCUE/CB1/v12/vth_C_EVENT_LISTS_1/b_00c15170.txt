@@ -1,7 +1,0 @@
-  NEW_OK ??_7CSoundAtmosBankChannelList@@6B@ 012b28d8
-  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
-  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 5 addresses)
-  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c15170
-  STOP NEW_WRONG ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@: ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail 012b2848 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2848: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2848 from the landed bindings; stored by the instruction at 00c15186 | BAD the address 012b2848 is no landed class table:
-  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail 012b2968 slots 18 BAD notes 0 | BINDING_BY_KIT 012b2968: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2968 from the landed bindings; stored by the instruction at 00c158c9 | 
-VTBETTER 00c15170 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 1, stopping 2

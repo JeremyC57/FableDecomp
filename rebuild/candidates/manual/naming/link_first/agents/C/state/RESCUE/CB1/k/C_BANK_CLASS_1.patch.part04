@@ -1,3 +1,6 @@
++        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
+ }
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
 +long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
 +void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
 +template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
@@ -2430,13 +2433,3 @@ index e98920a49c..7acb202f25 100644
 -}
 -inline CSample* CScriptHost::CreateMemorySample(const CAudioFormat& f, void* p, unsigned int riff) {
 -    CHECK(this==expected && lockDepth==1 && stage++==2);
--    CHECK(p==&data && riff==desc->ContainsRiffEncoding);
--    unsigned long first=desc->LoopStart*2*static_cast<unsigned short>(desc->NumChannels);
--    unsigned long last=(desc->LoopStart+desc->LoopLength)*2*static_cast<unsigned short>(desc->NumChannels);
--    bool keep=first<=last && first<desc->ByteSize && last<desc->ByteSize;
--    CHECK(f.m_loopStart==(keep?first:0) && f.m_loopEnd==(keep?last:0));
--    sample.m_pHost=this;
--    return sampleNull ? 0 : &sample;
--}
--inline CSoundPlayParameters::CSoundPlayParameters() {
--    if (lockDepth) { CHECK(stage++==3); packed=this; }

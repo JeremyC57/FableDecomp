@@ -126,3 +126,6 @@ address	head_table	emitter	emitter_table
 01211151	??_7CDefBase_00c0edf0@@6B@	00c0edf0	??_7CBank@LHA@@6B@
 0121115c	??_7CDefBase_00c0edf0@@6B@	00c0edf0	??_7CBank@LHA@@6B@
 01211164	??_7CDefBase_00c0edf0@@6B@	00c0edf0	??_7CBank@LHA@@6B@
+00c09ad0	??_7CRequest_00c09110@@6B@	00c09110	??_7PKSerialiseCWriter@@6B@
+00c08d20	??_7CRequest_00c09110@@6B@	00c08d20	??_7PKSerialiseCWriter@@6B@
+00c09ae0	??_7CRequest_00c09110@@6B@	00c09ae0	??_7PKSerialiseCWriter@@6B@

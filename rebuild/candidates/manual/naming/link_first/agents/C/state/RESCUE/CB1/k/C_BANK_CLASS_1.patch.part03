@@ -1,3 +1,16 @@
+- processor.m_option74=settings->Option74;
+- processor.m_option75=settings->Option75;
+- if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
+- processor.Load();
+-}
+-static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CScriptHost* bank)
+-{
+- CBankData data;
+- ReadBankData(file,&data,settings->Chunk,log);
+- if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
+-}
+-// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
+-CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
 -// PKCAutoDelete.h's checked accessor 0x00C17740 (the landed self row's body, on engine/CString.h): defined in this TU like retail's
 -// object, so VC7.1 sees it does not touch Pointer and keeps the owned pointer in edi across the call (0x00C17400 `mov ecx,edi`).
 -__declspec(noinline) CBankData* CBankDataOwner::GetChecked()
@@ -2503,6 +2516,3 @@ index 799ef6abc6..68e64d6480 100644
 -    event->m_type = type;
 -    m_events.Add(event);
 +    for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i)
-+        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
- }
-+void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }

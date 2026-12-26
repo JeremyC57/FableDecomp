@@ -1,5 +1,411 @@
+diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBankProcessor.h
+--- a/rebuild/include/libpk/CBankProcessor.h
++++ b/rebuild/include/libpk/CBankProcessor.h
+@@ -1,20 +1,11 @@
+ #ifndef FABLE_LIBPK_CBANKPROCESSOR_H
+ #define FABLE_LIBPK_CBANKPROCESSOR_H
+ #if defined(FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
+-#ifdef FABLE_RETAIL_BANK_CLASS
+ #define FABLE_RETAIL_BANK_LOAD_LOG
+-#else
+-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+-#endif
+ #define FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
+ #define FABLE_RETAIL_CSTRING_BANK_TRIGGER_PASS23
+ #define FABLE_RETAIL_CSTRING_MAKEUPPER
+-#ifdef FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+-typedef CStreamSoundBank CScriptHost;
+-#else
+-#include "libpk/CScriptHost.h"
+-#endif
+ #include "libpk/PKCTRList.h"
+ #include "libpk/PKCTRRedblackTree.h"
+ #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+@@ -238,7 +229,7 @@ struct CBankProcessor{
+  // record) and the manager +0x04 typed as the CStreamSoundBank whose CreateSample 0x00C0E700 it calls.
+  // Same size and offsets. Declaration only.
+  void AddSample(const SSampleHeader* header);                       // 0x00C2E190
+- CBankData*m_pData;CScriptHost*m_pManager;CLoadLog*m_pLog;
++ CBankData*m_pData;CStreamSoundBank*m_pManager;CLoadLog*m_pLog;
+ #else
+  CBankData*m_pData;void*m_pManager;CLoadLog*m_pLog;
+ #endif
+diff --git a/rebuild/include/libpk/CCustomDriver.h b/rebuild/include/libpk/CCustomDriver.h
+--- a/rebuild/include/libpk/CCustomDriver.h
++++ b/rebuild/include/libpk/CCustomDriver.h
+@@ -16,11 +16,7 @@
+ #ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+ #include "libpk/CAudioFormat.h"
+ #endif
+-#ifdef FABLE_RETAIL_BANK_CLASS                 // opt-in (kit C_BANK_CLASS_1): the bank by its one name; the old one goes with C_BANK_CLASS_2
+-class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;
+-#else
+-class CScriptHost;
+-#endif
++class CStreamSoundBank;
+ #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
+ struct CStreamBuffer;
+ struct CSoundEventManager;
+@@ -39,7 +35,7 @@ struct CSample {
+     virtual void UnknownSlot1();
+ #endif
+ #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
+-    CSample(CScriptHost*,const CAudioFormat&);
++    CSample(CStreamSoundBank*,const CAudioFormat&);
+     virtual long CopyData(void* buffer)=0;
+ #else
+     virtual long CopyData(void* buffer);
+@@ -63,7 +59,7 @@ struct CSample {
+     long GetStreamBlockPrefix();
+     long GetStreamBlockPadding();
+ #endif
+-    CScriptHost* m_pHost;
++    CStreamSoundBank* m_pHost;
+ #ifdef FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
+     void Release();
+ #ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+@@ -84,7 +80,7 @@ struct CStreamedSample : CSample {
+     virtual long ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*);
+ #endif
+ #ifdef FABLE_RETAIL_SAMPLE_CLASSES
+-    CStreamedSample(CScriptHost* bank, unsigned long position, const CAudioFormat& format);   // 0x00C1D880
++    CStreamedSample(CStreamSoundBank* bank, unsigned long position, const CAudioFormat& format);   // 0x00C1D880
+     virtual ~CStreamedSample();                                 // 0x00C1D8B0, slot 0 0x00C1DD30
+     virtual long CopyData(void* buffer);                        // slot 2: 0x00C1D950
+     virtual long IsStreamed();                                  // slot 3: 0x00C1D930
+@@ -101,7 +97,7 @@ struct CStreamedSample : CSample {
+ #endif
+ #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
+ struct CMemorySample : CSample {
+-    CMemorySample(CScriptHost*,void*,unsigned int,const CAudioFormat&);
++    CMemorySample(CStreamSoundBank*,void*,unsigned int,const CAudioFormat&);
+     virtual ~CMemorySample();
+     virtual long CopyData(void*);
+     virtual long IsStreamed();
+@@ -113,7 +109,7 @@ struct CMemorySample : CSample {
+ #ifdef FABLE_RETAIL_SAMPLE_CLASSES
+ // A sample of the bank that is in memory because an event asked for it (table 0x012B33C0, 0x2C bytes; made by the bank's CreateBufferedSample 0x00C0E7E0).
+ struct CBufferedSample : CSample {
+-    CBufferedSample(CScriptHost* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format);     // 0x00C1E110
++    CBufferedSample(CStreamSoundBank* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format);     // 0x00C1E110
+     virtual ~CBufferedSample();                                 // 0x00C1E180, slot 0 0x00C1E230
+     virtual long CopyData(void* buffer);                        // slot 2: 0x00C1E210
+     virtual long IsStreamed();                                  // slot 3: 0x00C1E1E0
+diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDriverGroup.h
+--- a/rebuild/include/libpk/CDriverGroup.h
++++ b/rebuild/include/libpk/CDriverGroup.h
+@@ -4,24 +4,20 @@
+ // AddDriver, CreateGroup and FindGroup are landed: CBankProcessor::AddDriverToGroup 0x00C2E5A0 ("Could not find driver number ") finds the bank's
+ // group by number or creates it (0x00C0E8E0, 0x20 bytes) and adds the driver.
+ //   constructor 0x00C1E6D0, destructor 0x00C1E850, AddDriver 0x00C1E780, RemoveDriver 0x00C1E7D0, RemoveAllDrivers 0x00C1E800.
+-// The bank (class CScriptHost, constructor 0x00C0EBC0) keeps its groups in the list at +0x74 (class table 0x012B23F0): libpk/CScriptHost.h with FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS.
++// The bank (class CStreamSoundBank, constructor 0x00C0EDF0) keeps its groups in the list at +0x74 (class table 0x012B23F0): libpk/CStreamSoundBank.h with FABLE_RETAIL_BANK_CLASS.
+ // The pointer-array functions the group calls (Grow 0x00C1E640, Remove 0x00C1E900, destructor 0x00C1E600) are landed for the element CBlendEntry*;
+ // every pointer array of this size shares them, so the arrays keep that element type and the drivers are cast.
+ // The includer sets the FABLE_RETAIL_CPTRARRAY_* opt-ins that its row needs.
+ #include "libpk/CPtrArray.h"
+-#ifdef FABLE_RETAIL_BANK_CLASS                 // opt-in (kit C_BANK_CLASS_1): the bank by its one name; the old one goes with C_BANK_CLASS_2
+-class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;
+-#else
+-class CScriptHost;
+-#endif
++class CStreamSoundBank;
+ struct CDriver;
+ struct CBlendEntry;
+ struct CDriverGroup {
+-    CScriptHost*            m_pBank;                // +0x00
++    CStreamSoundBank*       m_pBank;                // +0x00
+     unsigned long           m_number;               // +0x04
+     CPtrArray<CBlendEntry*> m_loopingDrivers;       // +0x08 loop count -1
+     CPtrArray<CBlendEntry*> m_otherDrivers;         // +0x14
+-    CDriverGroup(CScriptHost* bank, unsigned long number);
++    CDriverGroup(CStreamSoundBank* bank, unsigned long number);
+     ~CDriverGroup();
+     void AddDriver(CDriver* driver);
+     void RemoveDriver(CDriver* driver);
+diff --git a/rebuild/include/libpk/CLoadLog.h b/rebuild/include/libpk/CLoadLog.h
+--- a/rebuild/include/libpk/CLoadLog.h
++++ b/rebuild/include/libpk/CLoadLog.h
+@@ -1,7 +1,7 @@
+ #ifndef FABLE_LIBPK_CLOADLOG_H
+ #define FABLE_LIBPK_CLOADLOG_H
+ // The log of a bank's load chain (constructor 0x00C308F0, destructor 0x00C30940). Its list is a member: neither function stores a table of the log.
+-// Descriptive names (libpk has no PDB or RTTI). libpk/CScriptHost.h has the class with the list as its base; a file includes one of the two.
++// Descriptive names (libpk has no PDB or RTTI).
+ #include "libpk/CLoadMessageList.h"
+ class CLoadLog {                                         // 0x34 bytes; its list is a member: neither the constructor nor the destructor stores a table of the log
+ public:
+diff --git a/rebuild/include/libpk/CScriptHost.h b/rebuild/include/libpk/CScriptHost.h
+deleted file mode 100644
+--- a/rebuild/include/libpk/CScriptHost.h
++++ /dev/null
+@@ -1,189 +0,0 @@
+-#ifndef FABLE_LIBPK_CSCRIPTHOST_H
+-#define FABLE_LIBPK_CSCRIPTHOST_H
+-#ifdef FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+-#define FABLE_RETAIL_CSEGMENTFILE_PASS23
+-#include "libpk/CSegmentFile.h"
+-#include "rebuild_abi.h"
+-// Descriptive names: no original libpk PDB/RTTI. Native C16F00 reads
+-// serialized32-bit lookup records, source+8 and bank flags+48/priority+4c.
+-struct CLoadMessage {
+- bool Error;
+- CString Text;
+- unsigned long Sequence;
+-};
+-class CLoadLog:public PKCTRList<CLoadMessage> {
+-public:
+- CLoadLog();
+- virtual ~CLoadLog();
+- virtual int IsEqual(const void*,const void*)const;
+- virtual int IsLess(const void*,const void*)const;
+- virtual int IsKeyEqual(const void*,const void*)const;
+- virtual int IsKeyLess(const void*,const void*)const;
+- virtual void TransferAllFrom(PKCTRList<CLoadMessage>*);
+- virtual CLoadMessage* FindByKey(const unsigned long&);
+- CString& AddError();
+-#ifdef FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
+- CString& AddMessage(); // NativeC307E0 non-error message; same actual record/list family.
+-#endif
+- bool IsOk()const;
+-#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+- void SetSourceName(const char*); // Native direct C308A0 binding.
+-#endif
+- PKCTRRedblackTree Tree;
+- bool Valid;
+-};
+-#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+-class CNamedSet;
+-struct SBankRequest {
+-#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33
+- SBankRequest() : CriteriaTriggers(0), NumberTriggers(0), Chunk(4096) {}
+- CLockPair_00c10100* CriteriaTriggers;
+- CLockPair_00c10100* NumberTriggers;
+- unsigned long Chunk;
+-#else
+- CNamedSet* CriteriaTriggers;void* NumberTriggers;unsigned long Chunk;
+-#endif
+- bool SampleNameTriggers,NamedTriggers,Option76,Option74,Option75,EnableBothExtra;
+-};
+-#else
+-struct SBankRequest { fable_u32 Unknown0,Unknown4,Chunk; };
+-#endif
+-struct SLookupEntry { fable_i32 Key,Length,Offset; };
+-#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+-// NE3 opt-in (kit NE3_SOUND_PARAMS_1): the bank's driver groups, class table 012B23F0 at host +0x74. A view for the calls through its slots: 8 Remove,
+-// 9 Add, 11 GetFirst, 17 FindByKey (takes the address of the group's number, 00C0E950). GEN5's keyed-list kits bring the shared class.
+-struct CDriverGroup;
+-class CDriverGroupList : public PKCTRList<CDriverGroup> {
+-public:
+- CDriverGroupList();
+- virtual ~CDriverGroupList();
+- virtual int IsEqual(const void*,const void*) const;
+- virtual int IsLess(const void*,const void*) const;
+- virtual int IsKeyEqual(const void*,const void*) const;
+- virtual int IsKeyLess(const void*,const void*) const;
+- virtual void TransferAllFrom(PKCTRList<CDriverGroup>*);
+- virtual CDriverGroup* FindByKey(const unsigned long&);
+- unsigned char Unrecovered08[8];
+-};
+-#endif
+-// Existing descriptive CScriptHost spelling is retained consistently. Native
+-// type012b25a8 is an audio host/bank with seven slots; owned component interiors
+-// outside this function's used fields remain opaque. No invented inheritance.
+-#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+-#include "libpk/CCustomDriver.h"
+-// Descriptive: 012B2350 and the typed list at host +0x50.
+-// The key passed to slot 17 is the address of a sample pointer.
+-class CDriverList : public PKCTRList<CDriver> {
+-public:
+- CDriverList();
+- virtual ~CDriverList();
+- virtual int IsEqual(const void*,const void*) const;
+- virtual int IsLess(const void*,const void*) const;
+- virtual int IsKeyEqual(const void*,const void*) const;
+- virtual int IsKeyLess(const void*,const void*) const;
+- virtual void TransferAllFrom(PKCTRList<CDriver>*);
+- virtual CDriver* FindByKey(CSample* const&);
+- unsigned char Unrecovered08[8];
+-};
+-#endif
+-class CScriptHost {
+-public:
+- CScriptHost(void* owner);
+- virtual void Post();
+- virtual long GetEventCount();
+- virtual void* GetEventByIndex(unsigned long);
+- virtual void ClearEvents();
+- virtual long GetQueuedEvent(long,long*,long*);
+- virtual bool TryActivate(void*);
+- virtual ~CScriptHost();
+- void* Payload;
+- void* Owner;
+-#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33
+- CLockPair_00c10100 Locks;
+-#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+- CSample** Samples;
+- unsigned long SampleCapacity,SampleCount;
+- unsigned char Unrecovered38[0x10];
+-#else
+- unsigned char Unrecovered2c[0x1c];
+-#endif
+- unsigned long GetAlignment() const;
+- void Lock();
+- void Unlock();
+-#else
+-#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+- unsigned char Unrecovered0c[0x20];
+-#ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
+- CPtrArray<CSample*> Samples;
+-#else
+- CSample** Samples;
+- unsigned long SampleCapacity,SampleCount;
+-#endif
+- unsigned char Unrecovered38[0x10];
+-#else
+- unsigned char Unrecovered0c[0x3c];
+-#endif
+-#endif
+- long Deferred,HighestPriority;
+-#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+- CDriverList Drivers;
+-#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+- unsigned char Unrecovered60[0x14];
+- CDriverGroupList Groups;                       // +74
+- unsigned char Unrecovered84[0x20];
+-#else
+- unsigned char Unrecovered60[0x44];
+-#endif
+- void DeleteAllScripts();
+- void ClearAll();
+- void PurgeUnreferencedOwners();
+-#else
+-#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+- unsigned char Unrecovered50[0x24];
+- CDriverGroupList Groups;                       // +74
+- unsigned char Unrecovered84[0x20];
+-#else
+- unsigned char Unrecovered50[0x54];
+-#endif
+-#endif
+-#ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+- struct CSample* CreateMemorySample(const struct CAudioFormat&, void*, unsigned int);
+-#ifdef FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
+- // C32X and the 00C0E870 owner both spell the packed parameter record as a struct.
+- struct CDriver* CreateDriver(struct CSample*, const struct CSoundPlayParameters&);
+-#else
+- struct CDriver* CreateDriver(struct CSample*, const class CSoundPlayParameters&);
+-#endif
+- void DeleteDriver(struct CDriver*);
+- void DestroyOwner(struct CSample*);
+-#endif
+-#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+- CDriverGroup* CreateGroup(unsigned long number);   // 00C0E8E0
+- void DeleteGroup(CDriverGroup* group);             // 00C0EB20
+- void DeleteAllGroups();                            // 00C0EB40
+- CDriverGroup* FindGroup(unsigned long number);     // 00C0E950
+-#endif
+- void QueueEvent(long key,long offset,long length);
+-#ifdef FABLE_RETAIL_CSCRIPTHOST_CREATESAMPLE
+- // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the landed self row's spelling
+- // ?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z (0x00C0E700: `new` of a 0x24-byte sample from the format and the data
+- // offset; descriptive, libpk has no PDB). The includer defines CAudioFormat. Declaration only.
+- struct CSample* CreateSample(const struct CAudioFormat* format, unsigned long dataOffset);   // 0x00C0E700
+-#endif
+-};
+-long __fastcall ReadBankInfoCount(CSegmentFile* file);
+-// ECX is not consumed by native C16F00. The conventional source has an
+-// unused first fastcall argument; this does not assert an original source API.
+-#ifndef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+-void __fastcall ReadDeferredBank(void*,void*,CLoadLog*,CScriptHost*,const SBankRequest*);
+-#endif
+-FABLE_STATIC_ASSERT_AT(55, sizeof(CLoadMessage)==12);
+-FABLE_STATIC_ASSERT_AT(56, sizeof(CLoadLog)==52);
+-FABLE_STATIC_ASSERT_AT(57, offsetof(CLoadLog,Valid)==0x30);
+-FABLE_STATIC_ASSERT_AT(58, sizeof(CScriptHost)==0xa4);
+-FABLE_STATIC_ASSERT_AT(59, sizeof(SLookupEntry)==12);
+-FABLE_STATIC_ASSERT_AT(60, offsetof(SBankRequest,Chunk)==8);
+-FABLE_STATIC_ASSERT_AT(61, offsetof(CScriptHost,Deferred)==0x48);
+-FABLE_STATIC_ASSERT_AT(62, offsetof(CScriptHost,HighestPriority)==0x4c);
+-#endif
+-#endif
+diff --git a/rebuild/include/libpk/CSoundSystemVisitors.h b/rebuild/include/libpk/CSoundSystemVisitors.h
+--- a/rebuild/include/libpk/CSoundSystemVisitors.h
++++ b/rebuild/include/libpk/CSoundSystemVisitors.h
+@@ -4,18 +4,14 @@
+ // function that its slot 0 calls; the abstract base keeps the name of its landed deleting destructor.
+ //   vtable 0x012B1AA8  CVtable_012b1aa8       slot 0 _purecall, slot 1 0x00C09B40
+ //   vtable 0x012B1B70  CPurgeOwnersVisitor    slot 0 0x00C088C0, slot 1 0x00C09B20   sent by CSoundSystem::PurgeUnreferencedOwners 0x00C091A0
+-#ifdef FABLE_RETAIL_BANK_CLASS                 // opt-in (kit C_BANK_CLASS_1): the bank by its one name; the old one goes with C_BANK_CLASS_2
+-class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;
+-#else
+-class CScriptHost;
+-#endif
++class CStreamSoundBank;
+ struct CVtable_012b1aa8 {
+-    virtual void Visit(CScriptHost* host) = 0;
++    virtual void Visit(CStreamSoundBank* host) = 0;
+     virtual ~CVtable_012b1aa8() { }
+ };
+ struct CPurgeOwnersVisitor : public CVtable_012b1aa8 {           // 4 bytes, vptr only
+     CPurgeOwnersVisitor() { }
+-    virtual void Visit(CScriptHost* host);
++    virtual void Visit(CStreamSoundBank* host);
+ };
+ #ifdef FABLE_RETAIL_CDRIVERVISITOR_CLASSES
+ // The visitor that a sound bank sends over its drivers (kit C_BANK_CLASS_1, 2026-12-23). DESCRIPTIVE like the others.
+diff --git a/rebuild/include/libpk/CStreamSoundBank.h b/rebuild/include/libpk/CStreamSoundBank.h
+--- a/rebuild/include/libpk/CStreamSoundBank.h
++++ b/rebuild/include/libpk/CStreamSoundBank.h
+@@ -71,8 +71,8 @@ public:
+ #include "libpk/CSegmentFile.h"
+ #include "libpk/CLoadLog.h"
+ #include "rebuild_abi.h"
+-// What the bank's load chain (0x00C17640 and the functions below it) works with: the log (libpk/CLoadLog.h), the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
+-// this header replaces (kit C_BANK_CLASS_1, 2026-12-23). Descriptive names (no PDB or RTTI for libpk).
++// What the bank's load chain (0x00C17640 and the functions below it) works with: the log (libpk/CLoadLog.h), the request and one line of a .lut bank's lookup table.
++// Descriptive names (no PDB or RTTI for libpk).
+ #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+ struct CItemDispatcher;
+ struct SBankRequest {
+@@ -91,8 +91,8 @@ long __fastcall ReadBankInfoCount(CSegmentFile* file);                  // 0x00C
+ #include "libpk/CPtrArray.h"
+ #include "engine/LHA_CBank.h"
+ // The sound bank: LHA::CBank (class records of Ego_r.pdb and FableWin.pdb; its seven slots) on a bank file, table 0x012B25A8, 0xA4 bytes. The class name is the one that the event
+-// manager's functions have for it (CSoundEventManager::PlayEvent 0x00C12E50 receives it as LHA::CBank&); it was CScriptHost, CUnprovenPKObject_00c099f0, CVtable_012b25a8 and
+-// others here. The names of the slots are the interface's, the other member names are descriptive.
++// manager's functions have for it (CSoundEventManager::PlayEvent 0x00C12E50 receives it as LHA::CBank&); the
++// names of the slots are the interface's, the other member names are descriptive.
+ struct CSoundSystem;
+ struct CAudioFormat;
+ class CStreamSoundBank : public LHA::CBank {
+diff --git a/rebuild/include/libpk/PKCCustomDrivers.h b/rebuild/include/libpk/PKCCustomDrivers.h
+--- a/rebuild/include/libpk/PKCCustomDrivers.h
++++ b/rebuild/include/libpk/PKCCustomDrivers.h
+@@ -2,11 +2,7 @@
+ #define FABLE_LIBPK_PKCCUSTOMDRIVERS_H
+ #include "rebuild_abi.h"
+ #include "engine/LHA_CCustomDrivers.h"
+-#ifdef FABLE_RETAIL_BANK_CLASS                 // opt-in (kit C_BANK_CLASS_1): the bank by its one name; the old one goes with C_BANK_CLASS_2
+-class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;
+-#else
+-class CScriptHost;
+-#endif
++class CStreamSoundBank;
+ 
+ // libpk's implementation of the LHA custom-driver interface (vftable 0x012B2AB0: Add16BitDriver 0x00C16310, RemoveDriver 0x00C164B0).
+ // The interface LHA::CCustomDrivers and its two override signatures are PDB-backed (Ego_r @STRUCT CCustomDrivers; FableWin LHA type records).
+@@ -21,7 +17,7 @@ struct PKCCustomDrivers : public LHA::CCustomDrivers {
+     PKCCustomDrivers(void* source);                                                                          // 0x00C165A0
+     ~PKCCustomDrivers();                                                                                     // 0x00C16580
+     void* m_pSource;
+-    CScriptHost* m_pHelper;
++    CStreamSoundBank* m_pHelper;
+ };
+ FABLE_STATIC_ASSERT_AT(22, sizeof(PKCCustomDrivers)==12);
+ #endif
 diff --git a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp b/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
-index 9caf8bd..2573cd2 100644
 --- a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
 +++ b/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
 @@ -5,13 +5,13 @@
@@ -19,8 +425,79 @@ index 9caf8bd..2573cd2 100644
  namespace {   // Fidelity: scaffolding, not retail (`delete` of a CDriver emits its scalar deleting destructor COMDAT; never called)
  void DeleteDriver(CDriver* driver) { delete driver; }
  }
+diff --git a/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp b/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp
+--- a/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp
++++ b/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?RemoveDeferredTriggerTable@CStreamSoundBank@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0EA10, 52 bytes.
+ // Identity: slot 3 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ClearEvents@CScriptHost@@QAEXXZ.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was ClearEvents, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ 
+diff --git a/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp b/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp
+--- a/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp
++++ b/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp
+@@ -3,7 +3,7 @@
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E870, 100 bytes.
+ // Identity: member of the sound bank (table 0x012B25A8); libpk has no PDB or RTTI, the name is descriptive. Called by CBankProcessor::AddDriver 0x00C2E2B0, PKCCustomDrivers::Add16BitDriver 0x00C16310 and CStreamLoadHandler::Process 0x00C267E0.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was CreateDriver, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ 
+diff --git a/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp b/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp
+--- a/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp
++++ b/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp
+@@ -3,7 +3,7 @@
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E700, 107 bytes.
+ // Identity: member of the sound bank (table 0x012B25A8); libpk has no PDB or RTTI, the name is descriptive. Called by CBankProcessor::AddSample 0x00C2E190.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was CreateSample, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ 
+diff --git a/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp b/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp
+--- a/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp
++++ b/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?GetDeferredTriggerParams@CStreamSoundBank@@UAEHIAAI0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E6B0, 47 bytes.
+ // Identity: slot 4 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetQueuedEvent@CScriptHost@@UAEJJPAJ0@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was GetQueuedEvent, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ 
+diff --git a/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp b/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp
+--- a/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp
++++ b/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?DeleteMe@CStreamSoundBank@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E970, 10 bytes.
+ // Identity: slot 0 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Post@CScriptHost@@UAEXXZ.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was Post, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ #include "libpk/CSoundSystemOwner.h"
+diff --git a/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp b/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp
+--- a/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp
++++ b/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?AddDeferredTrigger@CStreamSoundBank@@QAEXKKK@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E9E0, 46 bytes.
+ // Identity: member of the sound bank (table 0x012B25A8); libpk has no PDB or RTTI, the name is descriptive. Called by ReadDeferredBank 0x00C16F00 for each line of a .lut bank; the word is that of the interface's slots 3 and 4.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?QueueEvent@CScriptHost@@QAEXJJJ@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was QueueEvent, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ 
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
-index 40bc86d..4933670 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
 @@ -10,7 +10,7 @@
@@ -33,7 +510,6 @@ index 40bc86d..4933670 100644
  
  template <class T> long PKCTRList<T>::GetCount()
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp
-index 141b6f7..a7d60a4 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp
 @@ -10,7 +10,7 @@
@@ -46,7 +522,6 @@ index 141b6f7..a7d60a4 100644
  
  template <class T> T* PKCTRList<T>::GetFirst()
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp
-index b6fc294..6bcecbb 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp
 @@ -10,7 +10,7 @@
@@ -59,7 +534,6 @@ index b6fc294..6bcecbb 100644
  
  template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp
-index 5f9f5a4..f82eba7 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp
 @@ -10,7 +10,7 @@
@@ -72,7 +546,6 @@ index 5f9f5a4..f82eba7 100644
  
  template <class T> T* PKCTRList<T>::GetLast()
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp
-index 81ce6d3..dc3d60e 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp
 @@ -10,7 +10,7 @@
@@ -85,7 +558,6 @@ index 81ce6d3..dc3d60e 100644
  
  template <class T> void PKCTRList<T>::Reserve(long count)
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp b/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp
-index 6c2cb51..638a27f 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp
 @@ -1,6 +1,6 @@
@@ -97,21 +569,18 @@ index 6c2cb51..638a27f 100644
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp b/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp
-index 20736da..c490fc8 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp
 @@ -1,7 +1,7 @@
  // Leaf: ?ForEach@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAX@Z
--// Naming (kit NE3_BANK_LISTS_1, 2026-12-23): the item class was CQueuedEvent; the record holds key, offset and size, and slot 4 of the bank (LHA::CBank::GetDeferredTriggerParams) looks it up.
-+// Naming (kit C_BANK_LISTS_1, 2026-12-23): the item class was CQueuedEvent; the record holds key, offset and size, and slot 4 of the bank (LHA::CBank::GetDeferredTriggerParams) looks it up.
+ // Naming (kit C_BANK_LISTS_1, 2026-12-23): the item class was CQueuedEvent; the record holds key, offset and size, and slot 4 of the bank (LHA::CBank::GetDeferredTriggerParams) looks it up.
  // Flags: /O2 /Oy /W3 /EHsc
 -// Retail 0x00C0F8E0. Slot 10 at 012b22c8 and 012b23a0 wraps the typed visitor and passes it to implementation slot 13. CScriptHost 00c0edf0 installs this list at +0x60. QueueEvent 00c0e9e0 adds 12-byte CDeferredTrigger records, and its slot 4 00c0e6b0 retrieves one by type.
-+// Retail 0x00C0F8E0. Slot 10 at 012b22c8 and 012b23a0 wraps the typed visitor and passes it to implementation slot 13. CStreamSoundBank 00c0edf0 installs this list at +0x60. AddDeferredTrigger 00c0e9e0 adds 12-byte CDeferredTrigger records, and its slot 4 00c0e6b0 retrieves one by type.
++// Retail 0x00C0F8E0. Slot 10 at 012b22c8 and 012b23a0 wraps the typed visitor and passes it to implementation slot 13. CStreamSoundBank 00c0edf0 installs this list at +0x60. AddDeferredTrigger 00c0e9e0 adds 12-byte CDeferredTrigger records, and its slot 4 00c0e6b0 retrieves one by key.
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp b/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp
-index 76d54bc..5f86cfd 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp
 @@ -1,6 +1,6 @@
@@ -122,8 +591,31 @@ index 76d54bc..5f86cfd 100644
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
+diff --git a/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp b/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp
+--- a/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp
++++ b/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A1B0, 100 bytes.
+ // Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B1C98 (CSoundSystemList) and 0x012B1DE0, the list class below it. Classes: libpk/CSoundSystemOwner.h, libpk/PKCTRKeyedList.h.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-26): the self was ?TransferAllFrom@CSoundSystemList@@UAEXPAV?$PKCTRList@VCScriptHost@@@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-26): the function was TransferAllFrom, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_PKCTRUNKEYEDLIST
+ #include "libpk/PKCTRKeyedList.h"
+ 
+diff --git a/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp b/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp
+--- a/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp
++++ b/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp
+@@ -3,7 +3,7 @@
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E600, 171 bytes.
+ // Identity: slot 5 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?TryActivate@CScriptHost_00c0e600@@QAE_NPAX@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was TryActivate, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_BANK_CLASS
+ #include "libpk/CStreamSoundBank.h"
+ #include "libpk/PKCProtectionInstance.h"
 diff --git a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp
-index 0e79c13..e4058c8 100644
 --- a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp
 +++ b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp
 @@ -6,16 +6,16 @@
@@ -148,7 +640,6 @@ index 0e79c13..e4058c8 100644
  #include "libpk/CStreamBlockReader.h"
  
 diff --git a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp
-index 37390bd..eee1955 100644
 --- a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp
 +++ b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp
 @@ -8,16 +8,16 @@
@@ -173,7 +664,6 @@ index 37390bd..eee1955 100644
  #include "libpk/CStreamBlockReader.h"
  
 diff --git a/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp b/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp
-index 0770426..5808bbb 100644
 --- a/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp
 +++ b/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp
 @@ -17,15 +17,15 @@
@@ -196,7 +686,6 @@ index 0770426..5808bbb 100644
  
  template<class T> void CPtrArray<T>::Remove(T entry)
 diff --git a/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp b/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp
-index 8b499e6..ba338e7 100644
 --- a/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp
 +++ b/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp
 @@ -1,6 +1,6 @@
@@ -230,7 +719,6 @@ index 8b499e6..ba338e7 100644
  bool CSample::IsUnreferenced() const
  {
 diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
-index 6045503..559fe65 100644
 --- a/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
 +++ b/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
 @@ -8,7 +8,7 @@
@@ -238,12 +726,11 @@ index 6045503..559fe65 100644
  //   FableWin 0x70BEC; the receipt is Codex park50 LHA_ABI.tsv, a one-source lead on this lane: descriptive line). CSoundEventManager
  //   is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_settingsLock (wfm4 AUDIO choice, debt).
 -// Source: Codex park50 streamed-event candidate, ported onto the HEAD libpk models (CStreamSoundBank, not CScriptHost) under the
-+// Source: Codex park50 streamed-event candidate, ported onto the HEAD libpk models (CStreamSoundBank, not CStreamSoundBank) under the
++// Source: Codex park50 streamed-event candidate, ported onto the HEAD libpk models (CStreamSoundBank) under the
  //   add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT (P50STREAM).
  #define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
  #define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
 diff --git a/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp b/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp
-index 78585f3..0ca3002 100644
 --- a/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp
 +++ b/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp
 @@ -11,15 +11,15 @@
@@ -266,7 +753,6 @@ index 78585f3..0ca3002 100644
  
  #include <string.h>
 diff --git a/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp b/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp
-index 1fa9dee..56d888b 100644
 --- a/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp
 +++ b/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp
 @@ -19,15 +19,15 @@
@@ -289,7 +775,6 @@ index 1fa9dee..56d888b 100644
  
  #ifdef _MSC_VER
 diff --git a/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp b/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp
-index 85de0d3..021c04c 100644
 --- a/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp
 +++ b/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp
 @@ -13,15 +13,15 @@
@@ -312,7 +797,6 @@ index 85de0d3..021c04c 100644
  
  #include <string.h>
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp
-index 8f39f98..4687cad 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp
 @@ -9,15 +9,15 @@
@@ -335,7 +819,6 @@ index 8f39f98..4687cad 100644
  
  long CSample::GetHeaderSize()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp
-index 36f2cec..4578200 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp
 @@ -9,15 +9,15 @@
@@ -358,7 +841,6 @@ index 36f2cec..4578200 100644
  
  long CMemorySample::IsStreamed()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp
-index 8f00d86..8e39c61 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp
 @@ -10,15 +10,15 @@
@@ -381,7 +863,6 @@ index 8f00d86..8e39c61 100644
  
  long CMemorySample::IsCompressed()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp
-index 237cf47..74758de 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp
 @@ -9,15 +9,15 @@
@@ -404,7 +885,6 @@ index 237cf47..74758de 100644
  
  long CSample::GetStreamPosition()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp
-index 6023b03..ea2cdb2 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp
 @@ -9,15 +9,15 @@
@@ -426,21 +906,41 @@ index 6023b03..ea2cdb2 100644
  FABLE_STATIC_ASSERT(offsetof(CMemorySample,Data)==0x20);
  
  long CSample::ReadIntoBuffer(CSoundEventManager*,CStreamBuffer*)
-diff --git a/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp b/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp
-index 3f4b987..27f2436 100644
---- a/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp
-+++ b/rebuild/src/compiled/00/c1/global_LoadBank_00c17260.cpp
-@@ -17,7 +17,7 @@
- //   CLoadLog::AddError 0x00C30840, CString::operator<< 0x00C0DEC0 (__fastcall, the text 0x012B2CD0).
- // Flags: /EHsc
- // NF56 (round 7, queue q10481): the string, log and bank data are the shared libpk classes (as the self row 0x00C30F60 and its twin
--//   0x00C17640 include them): engine/CString.h, libpk/CScriptHost.h CLoadLog (AddError 0x00C30840, IsOk 0x00C307C0), libpk/CBankProcessor.h
-+//   0x00C17640 include them): engine/CString.h, libpk/CStreamSoundBank.h CLoadLog (AddError 0x00C30840, IsOk 0x00C307C0), libpk/CBankProcessor.h
- //   struct CBankData (FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23: ctor 0x00C2EED0 / dtor 0x00C2EF30), so the call binds the self spelling
- //   ?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z. Were local CString / CLoadLog / CBankData (class) stand-ins.
+diff --git a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp b/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
+--- a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
++++ b/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
+@@ -3,6 +3,6 @@
+ // Flags: /EHsc /GS
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C174A0, 406 bytes.
+ // Identity: file-local function of the bank load chain; libpk has no PDB or RTTI, the name is descriptive. Only caller OpenBankFile 0x00C17640.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was LoadBankFile, and its mangled name held the bank's older descriptive class name.
+ // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
+ #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
+diff --git a/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp b/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp
+--- a/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp
++++ b/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp
+@@ -5,7 +5,7 @@
+ // Identity: libpk has no PDB or RTTI, the name is descriptive. Called by CSoundSystem::LoadBank 0x00C08D40.
+ // Unit: the whole load chain, one source file in Fable.exe too: 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 and this function. The five are file-local, and the compiler
+ //   gives them private conventions that depend on their callers and callees; their rows include this file.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was OpenBankFile, and its mangled name held the bank's older descriptive class name.
+ #define FABLE_RETAIL_CSTRING_APPEND_POINTER
+ #define FABLE_RETAIL_BANK_CLASS
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+diff --git a/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp b/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp
+--- a/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp
++++ b/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp
+@@ -3,6 +3,6 @@
+ // Flags: /EHsc /GS
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C16D90, 122 bytes.
+ // Identity: file-local function of the bank load chain; libpk has no PDB or RTTI, the name is descriptive. Called by LoadBankByFormat 0x00C174A0.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCScriptHost@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was ProcessBankEntry, and its mangled name held the bank's older descriptive class name.
+ // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
+ #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp b/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp
-index 3e56fe8..b52cb78 100644
 --- a/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp
 +++ b/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp
 @@ -15,7 +15,7 @@
@@ -452,8 +952,40 @@ index 3e56fe8..b52cb78 100644
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
  #include "libpk/CBankProcessor.h"
  #include "libpk/CSegmentFile.h"
+diff --git a/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp b/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp
+--- a/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp
++++ b/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp
+@@ -3,6 +3,6 @@
+ // Flags: /EHsc /GS
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C16F00, 857 bytes.
+ // Identity: file-local function of the bank load chain; libpk has no PDB or RTTI, the name is descriptive. Called by LoadBankByFormat 0x00C174A0.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was ReadDeferredBank, and its mangled name held the bank's older descriptive class name.
+ // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
+ #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
+diff --git a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp b/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
+--- a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
++++ b/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
+@@ -3,6 +3,6 @@
+ // Flags: /EHsc /GS
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C17400, 155 bytes.
+ // Identity: file-local function of the bank load chain; libpk has no PDB or RTTI, the name is descriptive. Called by LoadBankByFormat 0x00C174A0.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was ReadMetadataBank, and its mangled name held the bank's older descriptive class name.
+ // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
+ #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
+diff --git a/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp b/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp
+--- a/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp
++++ b/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp
+@@ -3,6 +3,6 @@
+ // Flags: /EHsc /GS
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C16CE0, 166 bytes.
+ // Identity: file-local function of the bank load chain; libpk has no PDB or RTTI, the name is descriptive. Called by ProcessBankEntry 0x00C16D90 and ReadMetadataBank 0x00C17400.
+-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was RunProcessor, and its mangled name held the bank's older descriptive class name.
+ // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
+ #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp
-index cae5272..557e8b3 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp
 @@ -26,7 +26,7 @@
@@ -461,12 +993,11 @@ index cae5272..557e8b3 100644
  // NF65 (round 7): ported onto libpk/CBankProcessor.h (CBankProcessor: m_pLog +0x08, m_drivers +0x0C, m_pCriteriaTriggers +0x6C,
  //   m_bNamedTriggers +0x7A; CNamedSet, CEventTriggerRef, CIndexMap_00c3abd0::Get; overlay opt-in FABLE_RETAIL_CBANKPROCESSOR_ADDEVENTTRIGGER
 -//   declares this member), libpk/CScriptHost.h (CLoadLog::AddMessage) and engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS / the bank-trigger
-+//   declares this member), libpk/CStreamSoundBank.h (CLoadLog::AddMessage) and engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS / the bank-trigger
++//   declares this member), libpk/CLoadLog.h (CLoadLog::AddMessage) and engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS / the bank-trigger
  //   members); the local CString / CLoadLog / CItemDispatcher / CEventTriggerRef / CDriverMap / CBankProcessor models are gone. CEventRecord
  //   and PKCAutoDeleteArray have no shared header (CBankProcessor.h only forward-declares CEventRecord) and stay local. The trigger ctor now
  //   binds ??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z (was ??0CEventTriggerRef@@QAE@PAUCItemDispatcher@@VCString@@_N@Z).
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp
-index 63351e8..0a82b64 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp
 @@ -18,7 +18,7 @@
@@ -474,12 +1005,11 @@ index 63351e8..0a82b64 100644
  //   CIndexMap_00c3abd0::Get, CEventTriggerRef GetDriverCount / InsertDriver; overlay opt-ins FABLE_RETAIL_CBANKPROCESSOR_NUMBERTRIGGERS (the
  //   +0x70 registry typed CItemDispatcher*) and FABLE_RETAIL_CEVENTTRIGGERREF_NUMBERCTOR (the 0x00C1EE60 ctor)), libpk/CItem.h (CItemDispatcher;
 -//   overlay opt-in FABLE_RETAIL_CITEMDISPATCHER_FINDITEM for 0x00C10140), libpk/CScriptHost.h CLoadLog and engine/CString.h; the local
-+//   overlay opt-in FABLE_RETAIL_CITEMDISPATCHER_FINDITEM for 0x00C10140), libpk/CStreamSoundBank.h CLoadLog and engine/CString.h; the local
++//   overlay opt-in FABLE_RETAIL_CITEMDISPATCHER_FINDITEM for 0x00C10140), libpk/CLoadLog.h and engine/CString.h; the local
  //   CString / CLoadLog / SDriverRecord / CRecordList / CBankData / CNumberTriggerRegistry / CEventTriggerRef / CDriverMap / CBankProcessor
  //   models are gone. InsertDriver now binds ?InsertDriver@CEventTriggerRef@@QAEJKPAX@Z (was ...QAEXKPAUCDriver@@@Z).
  #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp
-index 567ea59..75f3c0b 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp
 @@ -16,7 +16,7 @@
@@ -487,36 +1017,41 @@ index 567ea59..75f3c0b 100644
  //   m_drivers CIndexMap_00c3abd0 (Get 0x00C3ABD0), m_pCriteriaTriggers CNamedSet (Find 0x00C101D0), the CBankRecordList<T> slots 13
  //   GetItemByIndex / 15 GetCount / 17 FindByKey, CEventTriggerRef 0x00C1EEE0 / GetDriverCount 0x00C1EE30 / InsertDriver 0x00C1F4E0),
 -//   libpk/CScriptHost.h CLoadLog::AddMessage 0x00C307E0 and engine/CString.h (BANK_TRIGGER / MAKEUPPER members). Was local stand-ins.
-+//   libpk/CStreamSoundBank.h CLoadLog::AddMessage 0x00C307E0 and engine/CString.h (BANK_TRIGGER / MAKEUPPER members). Was local stand-ins.
++//   libpk/CLoadLog.h CLoadLog::AddMessage 0x00C307E0 and engine/CString.h (BANK_TRIGGER / MAKEUPPER members). Was local stand-ins.
  #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
  #include "libpk/CBankProcessor.h"
  
+diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp
+--- a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp
++++ b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp
+@@ -1,6 +1,6 @@
+ // CBankProcessor::CBankProcessor(CBankData* data, CStreamSoundBank* manager, CLoadLog* log) -- EH-framed constructor of the libpk sound-bank processor: the bank data, the bank (CStreamSoundBank, vtable 0x012B25A8) and the load log at +0/+4/+8, the driver map (+0x0c) and the sample map (+0x3c) built out of line, then the two trigger registries (+0x6c/+0x70) and the seven option bytes (+0x74..+0x7a) zeroed
+ // Leaf: ??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z
+-// Naming (kit C_PKTABLES_2, 2026-12-25): the map at +0x0C is CDriverIndexMap (was CDriverMap) and the map at +0x3C is CSampleIndexMap of libpk/CIndexNodeLists.h, as 0x00C3B180 names it (was CSampleMap). The self was ??0CBankProcessor@@QAE@PAVCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z; CBankData is a struct in the shared header and for the caller 0x00C16CE0.
++// Naming (kit C_PKTABLES_2, 2026-12-25): the map at +0x0C is CDriverIndexMap (was CDriverMap) and the map at +0x3C is CSampleIndexMap of libpk/CIndexNodeLists.h, as 0x00C3B180 names it (was CSampleMap). The self had CBankData as a class and the bank's older descriptive class name in it; CBankData is a struct in the shared header and for the caller 0x00C16CE0.
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E0C0, oracle length 120 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov eax,[a] ; mov edx,[c] ; push ebx ; push esi ; mov esi,ecx ; mov ecx,[b] ; mov [esi+4],ecx ; lea ecx,[esi+0Ch] ; mov [esp+8],esi ; mov [esi],eax ; mov [esi+8],edx ; call CDriverMap::CDriverIndexMap ; xor ebx,ebx ; lea ecx,[esi+3Ch] ; mov [esp+14h],ebx ; call CSampleMap::CSampleMap ; mov ecx,[esp+0Ch] ; mov [esi+6Ch],ebx ; mov [esi+70h],ebx ; mov [esi+74h],bl ; ... ; mov [esi+7Ah],bl ; mov eax,esi ; pop esi ; pop ebx ; mov fs:[0],ecx ; add esp,10h ; ret 0Ch
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp
-index 9fb133d..7ef2d71 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp
-@@ -12,8 +12,8 @@
- // Shape: EH state 0 while the driver map is still alive (its unwind funclet calls ~CDriverMap directly, a member
- //   with an out-of-line destructor), state -1 before the last member destructor; the rest of the record is trivially
- //   destructible.
--class CBankData;
+@@ -15,13 +15,13 @@
+ #include "libpk/CIndexNodeLists.h"          // CDriverIndexMap, CSampleIndexMap
+ 
+ struct CBankData;
 -class CScriptHost;
-+struct CBankData;
 +class CStreamSoundBank;
  class CLoadLog;
  
- class CTypedContainer_00c3ac40 {                              // 0x30 bytes: the index map of drivers
-@@ -33,7 +33,7 @@ public:
  class CBankProcessor {
  public:
      CBankData*     m_pData;                     // +0x00
 -    CScriptHost* m_pManager;                  // +0x04
-+    CStreamSoundBank* m_pManager;                  // +0x04
++    CStreamSoundBank* m_pManager;               // +0x04
      CLoadLog*      m_pLog;                      // +0x08
-     CTypedContainer_00c3ac40     m_drivers;                   // +0x0c
-     CTypedContainer_00c3b1d0     m_samples;                   // +0x3c
+     CDriverIndexMap     m_drivers;                   // +0x0c
+     CSampleIndexMap     m_samples;                   // +0x3c
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp
-index 879ff22..5cd73d4 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp
 @@ -14,7 +14,7 @@
@@ -524,54 +1059,59 @@ index 879ff22..5cd73d4 100644
  //   adds `xor al,al` to the shared exit.
  // NF63 (round 7): moved onto libpk/CBankProcessor.h (BANK_LOAD_WRAPPER_PASS23: the header's CBankProcessor / CBankData and
 -// libpk/CScriptHost.h CLoadLog; overlay FABLE_RETAIL_CBANKDATA_PREPARE and _CBANKPROCESSOR_STEPS declare the callees). Binds
-+// libpk/CStreamSoundBank.h CLoadLog; overlay FABLE_RETAIL_CBANKDATA_PREPARE and _CBANKPROCESSOR_STEPS declare the callees). Binds
++// libpk/CLoadLog.h; overlay FABLE_RETAIL_CBANKDATA_PREPARE and _CBANKPROCESSOR_STEPS declare the callees). Binds
  // 0x00C2E610 as ?AddSampleNameTriggers@CBankProcessor@@QAEXXZ (nf44:111; was the local ProcessEventTriggers) and every step on
  // CBankProcessor (was the local CBankProcessor / CBankData / CLoadLog models).
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 diff --git a/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp b/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp
-index 55b6932..c449fb5 100644
 --- a/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp
 +++ b/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp
-@@ -3,13 +3,13 @@
+@@ -3,19 +3,19 @@
  // Flags: /EHsc
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C308A0, 80 bytes, thiscall `ret 4`, EH-framed.
  // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov eax,[esi] ; call [eax+3Ch] ; test eax,eax ; je done ; mov dword ptr [esp+4],offset visitor vtable ; mov edx,[esi] ; lea eax,[esp+4] ; push eax ; mov ecx,esi ; mov dword ptr [esp+14h],0 ; call [edx+28h] ; done: mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
 -// Identity: both callers, 0x00C172F0 and 0x00C17640, bind this name and pass the bank's file name in ANSI; libpk/CScriptHost.h declares it. Descriptive (libpk has no
-+// Identity: both callers, 0x00C172F0 and 0x00C17640, bind this name and pass the bank's file name in ANSI; libpk/CStreamSoundBank.h declares it. Descriptive (libpk has no
++// Identity: both callers, 0x00C172F0 and 0x00C17640, bind this name and pass the bank's file name in ANSI; libpk/CLoadLog.h declares it. Descriptive (libpk has no
  //   PDB or RTTI). Was CGameScriptInterface::EntitySetAsOpinionSource, a propagated label.
- // Shape: virtual slot 15 is GetCount, slot 10 ForEach of the message list that the log derives from; the visitor has an inline constructor (vtable only) and an empty
+-// Shape: virtual slot 15 is GetCount, slot 10 ForEach of the message list that the log derives from; the visitor has an inline constructor (vtable only) and an empty
++// Shape: virtual slot 15 is GetCount, slot 10 ForEach of the message list at +0x00 of the log; the visitor has an inline constructor (vtable only) and an empty
  //   inline destructor, which registers EH state 0 around the virtual call.
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 -#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
 -#include "libpk/CScriptHost.h"
-+#define FABLE_RETAIL_BANK_CLASS
-+#include "libpk/CStreamSoundBank.h"
++#include "libpk/CLoadLog.h"
  #include "libpk/CLoadLogVisitor.h"
  
  void CLoadLog::SetSourceName(const char*)
+ {
+-    if (GetCount()) {
++    PKCTRList<CLoadMessage>* messages = &m_messages;
++    if (messages->GetCount()) {
+         CLoadMessageVisitor visitor;
+-        ForEach(&visitor);
++        messages->ForEach(&visitor);
+     }
+ }
 diff --git a/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp b/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp
-index 088f0ad..398e767 100644
 --- a/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp
 +++ b/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp
-@@ -13,13 +13,13 @@
+@@ -13,13 +13,12 @@
  //   returned stream pointer; `new` + constructor is null-checked and the result (or 0) goes straight to Insert.
  void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
  
 -// NF53: the log is the shared libpk CLoadLog (libpk/CScriptHost.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
-+// NF53: the log is the shared libpk CLoadLog (libpk/CStreamSoundBank.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
++// NF53: the log is the shared libpk CLoadLog (libpk/CLoadLog.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
  //   the new line's CString by reference) and the string the shared engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS appenders);
  //   was the CMessageLog_00c3ab50 / local CString stand-ins.
 -#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-+#define FABLE_RETAIL_BANK_CLASS
  #define FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
  #define FABLE_RETAIL_CSTRING_BUILDERS
 -#include "libpk/CScriptHost.h"
-+#include "libpk/CStreamSoundBank.h"
++#include "libpk/CLoadLog.h"
  
  struct SIndexNode_00c3ab50 {                           // 8 bytes
      void* m_pValue;                                         // +0x00
 diff --git a/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp b/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp
-index d5b9409..c486033 100644
 --- a/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp
 +++ b/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp
 @@ -13,7 +13,7 @@
@@ -579,45 +1119,94 @@ index d5b9409..c486033 100644
  void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
  
 -// NF53: the log is the shared libpk CLoadLog (libpk/CScriptHost.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
-+// NF53: the log is the shared libpk CLoadLog (libpk/CStreamSoundBank.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
++// NF53: the log is the shared libpk CLoadLog (libpk/CLoadLog.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
  //   the new line's CString by reference) and the string the shared engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS appenders);
  //   was the CMessageLog_00c3b0e0 / local CString stand-ins.
  // agentNF57 (q10484): the class is the bank processor's sample map, which libpk/CBankProcessor.h already names CSampleIndexMap
 diff --git a/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp b/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp
-index 31cd2e4..8f8bbe6 100644
 --- a/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp
 +++ b/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp
 @@ -1,6 +1,6 @@
  // Leaf: ?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z
  // Flags: /O2 /Oy /W3 /EHsc
 -// Retail 0x00C30BE0. Slot 10 at 012b4c30 and 012b4cc0 passes stack visitor 012b4c70 to slot 13 of the implementation at +4. 00c308f0 builds the log with validity at +0x30. 00c307e0 inserts the message with string at +4 and serial at +8, and 00c30940 destroys its string. CScriptHost.h types CLoadLog.
-+// Retail 0x00C30BE0. Slot 10 at 012b4c30 and 012b4cc0 passes stack visitor 012b4c70 to slot 13 of the implementation at +4. 00c308f0 builds the log with validity at +0x30. 00c307e0 inserts the message with string at +4 and serial at +8, and 00c30940 destroys its string. CStreamSoundBank.h types CLoadLog.
++// Retail 0x00C30BE0. Slot 10 at 012b4c30 and 012b4cc0 passes stack visitor 012b4c70 to slot 13 of the implementation at +4. 00c308f0 builds the log with validity at +0x30. 00c307e0 inserts the message with string at +4 and serial at +8, and 00c30940 destroys its string. CLoadLog.h types CLoadLog.
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
-diff --git a/rebuild/src/compiled/00/c3/unattributed_LessByKeyThenAddress00c30d50_00c30d50.cpp b/rebuild/src/compiled/00/c3/unattributed_LessByKeyThenAddress00c30d50_00c30d50.cpp
-index e3058e4..9dae820 100644
---- a/rebuild/src/compiled/00/c3/unattributed_LessByKeyThenAddress00c30d50_00c30d50.cpp
-+++ b/rebuild/src/compiled/00/c3/unattributed_LessByKeyThenAddress00c30d50_00c30d50.cpp
-@@ -1,5 +1,5 @@
- // Leaf: ?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z
--// Retail 0x00C30D50. Slot 1 at 012b4c78 and 012b4cc0 compares unsigned keys and breaks ties by address. CScriptHost.h places Sequence at +8 in CLoadMessage. The log constructor 00c308f0 and message insertion 00c307e0 use this list.
-+// Retail 0x00C30D50. Slot 1 at 012b4c78 and 012b4cc0 compares unsigned keys and breaks ties by address. CStreamSoundBank.h places Sequence at +8 in CLoadMessage. The log constructor 00c308f0 and message insertion 00c307e0 use this list.
- struct SKeyed {
-     unsigned char _pad[0x8];
-     unsigned long m_key;                   // +0x8
-diff --git a/rebuild/src/compiled/00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30ca0_00c30ca0.cpp b/rebuild/src/compiled/00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30ca0_00c30ca0.cpp
-index a844719..ba12418 100644
---- a/rebuild/src/compiled/00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30ca0_00c30ca0.cpp
-+++ b/rebuild/src/compiled/00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30ca0_00c30ca0.cpp
-@@ -1,7 +1,7 @@
- // Leaf: ?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
--// Retail 0x00C30CA0. Slot 16 at 012b4c78 and 012b4cc0 reserves the combined count, then drains the source through slots 11 and 8, adding each item through slot 9. CScriptHost.h models this log with validity at +0x30. Constructor 00c308f0 installs the table and 00c307e0 inserts a message with text at +4 and sequence at +8.
+diff --git a/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp b/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp
+--- a/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp
++++ b/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp
+@@ -5,14 +5,13 @@
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #include "libpk/CSoundSystem.h"
+ #ifdef FABLE_TEST_WITH_RELEASE_OWNER
 -#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
 -#include "libpk/CScriptHost.h"
-+// Retail 0x00C30CA0. Slot 16 at 012b4c78 and 012b4cc0 reserves the combined count, then drains the source through slots 11 and 8, adding each item through slot 9. CStreamSoundBank.h models this log with validity at +0x30. Constructor 00c308f0 installs the table and 00c307e0 inserts a message with text at +4 and sequence at +8.
-+#define FABLE_RETAIL_BANK_CLASS
-+#include "libpk/CStreamSoundBank.h"
++#include "engine/LHA_CBank.h"
+ #endif
  
- void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>* source)
+ static PKCCustomDrivers* active;
+ static void* source;
+ static unsigned posts, deletes;
+-static CScriptHost* expectedHost;
++static CStreamSoundBank* expectedHost;
+ void __cdecl operator delete(void* block)
  {
+     if (block && block==active) {
+@@ -22,20 +21,21 @@ void __cdecl operator delete(void* block)
+     free(block);
+ }
+ #ifdef FABLE_TEST_WITH_RELEASE_OWNER
+-CScriptHost::CScriptHost(void* owner) : Owner(owner) {}
+-CScriptHost::~CScriptHost() {}
+-inline void CScriptHost::Post()
+-{
+-    if (this != expectedHost || active->m_pHelper != this || active->m_pSource != source)
+-        abort();
+-    expectedHost = 0;
+-    ++posts;
+-}
+-long CScriptHost::GetEventCount() { abort(); return 0; }
+-void* CScriptHost::GetEventByIndex(unsigned long) { abort(); return 0; }
+-void CScriptHost::ClearEvents() { abort(); }
+-inline long CScriptHost::GetQueuedEvent(long, long*, long*) { abort(); return 0; }
+-bool CScriptHost::TryActivate(void*) { abort(); return false; }
++LHA::CBank::~CBank() {}
++struct CTestBank : public LHA::CBank {   // stands for the bank: the destructor calls slot 0 of what the drivers hold
++    virtual void DeleteMe()
++    {
++        if (this != reinterpret_cast<CTestBank*>(expectedHost) || active->m_pHelper != expectedHost || active->m_pSource != source)
++            abort();
++        expectedHost = 0;
++        ++posts;
++    }
++    virtual unsigned int GetAudioDriverCount() { abort(); return 0; }
++    virtual LHA::CDriver* GetAudioDriver(unsigned int) { abort(); return 0; }
++    virtual void RemoveDeferredTriggerTable() { abort(); }
++    virtual int GetDeferredTriggerParams(unsigned int, unsigned int&, unsigned int&) { abort(); return 0; }
++    virtual bool SetBinaryLocation(const unsigned short*) { abort(); return false; }
++};
+ 
+ #else
+ inline PKCCustomDrivers::~PKCCustomDrivers()
+@@ -62,16 +62,16 @@ int main()
+     require(&PKCCustomDrivers::Add16BitDriver);
+     require(&PKCCustomDrivers::RemoveDriver);
+ #ifdef FABLE_TEST_WITH_RELEASE_OWNER
+-    CScriptHost host(0);
++    CTestBank host;
+ #endif
+     unsigned words[4]={0};
+     for (unsigned i=0; i<4096; ++i) {
+         source=i&2 ? &words[(i>>2)&3] : 0;
+         active=new PKCCustomDrivers(source);
+ #ifdef FABLE_TEST_WITH_RELEASE_OWNER
+-        expectedHost=i&1 ? &host : 0;
++        expectedHost=i&1 ? reinterpret_cast<CStreamSoundBank*>(&host) : 0;
+ #else
+-        expectedHost=i&1 ? reinterpret_cast<CScriptHost*>(words) : 0;
++        expectedHost=i&1 ? reinterpret_cast<CStreamSoundBank*>(words) : 0;
+ #endif
+         active->m_pHelper=expectedHost;
+         unsigned saved=posts;

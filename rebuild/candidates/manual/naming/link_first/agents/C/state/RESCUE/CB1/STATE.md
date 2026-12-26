@@ -686,3 +686,20 @@ small kit later (with C_R1CTOR_1): 00f36c90 = ??1CDynamicObjectHeapBase@@UAE@XZ 
 - 17:58 OBSERVER_1 built, sha 416ebca973d6, ready.sh only stops on OUTSIDE copies 2 (known): sent to main; EV1 vtall running
 - 18:05 OBSERVER_1 accepted by main; gate running (pm/gate_ob1.sh) in wt_cb4_t. EV1 vtall done 31 VT_ACCEPT records, 4 base tables: question to main/A sent
 - 18:10 C_OBSERVER_1 GATES_PASS on 0b21bf7cad; told main. EV1 full3 running, README done
+- 18:2x A granted the 31 VT_ACCEPT for EV1 (4 tables only); OBSERVER_1 queued; four list ctors are claimed for a later missing-rows kit
+- 18:25 EV1 sha 991db53e86c8 sent to main; waits for reading. Next: ATMOS pre-steps; ATMOS now 123 rows (00c19680 00c196a0 01212100 join); pretrial running
+- 18:45 EV1 new sha 9ab7782aeba1 (4 corrections), gate running wt_cb4_t. LATER: comment 'named by address' in 00c2bb10; ATMOS must delete libpk/CEventScript.h + CConstraintRepeat_00c38470.h; BC 00c0e580 note (descpdb.py)
+- BC 00c0e580 note is right (says 'no PDB name set lists the symbol'): false alarm of descpdb.py, script corrected
+- 18:30 ATMOS pretrial clean on 7d0f5bff28 (base EV1), 2 delete lines via after_finish.sh, ready.sh knows delete; waits for EV1 landing. BC pre-steps next
+- 18:35 BC 281 rows (+00c19680 thin); 00c17260 comment + 01210a12 first line cured; pretrial running in W
+- 18:42 EV1 GATES_PASS 9ab7782aeba1 on 7d0f5bff28
+- 19:00 BC pretrial clean: 281 rows, uctrial 0 DIFF, pkgain 0, VT_GONE +3; waits for ATMOS. BC2 draft v12/kb2 (base/new trees, cmp.sh running, 546 rows)
+- 19:15 BC1: tests of 01211de8 df3 dfe e82 run the parents' tests now (PASS both ways)
+- 19:50 BC2 draft: v12/kb2 (hdr.py fix.py mkpatch.py cmp.sh, objnorm.py): 47 edited + 315 joined + 184 unwind = 546 rows; objects equal but 00c17260/01211e13 (??1CLoadLog UAE->QAE). 31 rows unclaimed. DESCRIPTIVE replaces of ~27 notes after BC1. 00c097f0 test rewritten
+- 20:00 EV1 landed 1e17f0d7ca; head a41cdc4d6f; build ATMOS
+- 20:35 BC1: 00c17260 sets BANK_CLASS -> ??1CLoadLog QAE (right: only list table 0x012B4CC0 stored; own row's name); HAND +2, KIT owner; then kb2 has 0 differing symbols. BC2 test 01213c1a on new CLoadLog PASS
+- 20:55 AM built: 122 rows (01215000 not in kit). BC2 list sent (550). waiting allchecks/chain
+- 21:15 BC2: A accepts 550; condition: all 550 objects' comparison again on the gate tree, log in the kit. AM: 01215000 gets a Leaf line (patch part added), REBUILD needed -> 123 rows
+- 21:50 AM rebuilt 123 rows, head 3d7912e755; chain running; then full3, README, final, sha
+- 26 Dec 19:40 UTC (real clock; earlier entries run ahead): successor of CB1 took over. AM chain b3.sh (pid 5214) still running, step56; first pre-check stopped at tracker as usual (01215000 unmeasured->agree_unverified is new, from its Leaf line). README AM: fix 2 stale sentences (line 161).
+- main 19:50: C_R1CTOR_1 and the missing-rows kit WAIT until all tables (CB2's too) are done. After BC1 preparation: draft small table kit 0x00C45070 (table 012b4150) + 0x00F36C90 (01301cd4) + 0x00F36CF0 slot 0 + callers; it goes behind BC2. Then table kits out of CB2's queue, main gives the list. AM README: 01215000 move + cause + measured line stays.

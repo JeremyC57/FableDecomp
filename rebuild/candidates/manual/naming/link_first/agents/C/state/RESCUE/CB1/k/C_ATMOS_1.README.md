@@ -1,15 +1,15 @@
 # C_ATMOS_1: the atmosphere system, its channels and its map registry write whole class tables
 
-Account C link-first kit, 120 rows. 39 are edited. 34 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 47 are not edited and their own code is the same: for 46 (17 of them unwind rows) the text of an included header, libpk/CSoundSystemOwner.h, changes, and the unwind row 0x01215000 includes the file of 0x00C3DB80.
+Account C link-first kit, 123 rows. 39 are edited. 35 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys; 0x01215000 gets the `// Leaf:` line that it lacked. 49 are not edited and their own code is the same: 18 of them are unwind rows, and the text of an included header, libpk/CSoundSystemOwner.h, changes.
 
 ## Why
 
-This kit finishes the atmosphere system of the audio library (libpk), whose lists, atmosphere class and mixer flags C_EVENT_LISTS_1 lands. At HEAD the classes stood in other systems: the camera (`CTCCameraPointFixedPoint`), combat, dice games (`CDiceQuadBase`), particles, and a constraint `CConstraintRepeat_00c38470`. Their class tables had one slot, or no slot of the right name.
+This kit finishes the atmosphere system of the audio library (libpk), whose lists, atmosphere class and mixer flags landed with C_EVENT_LISTS_1. At HEAD the classes stood in other systems: the camera (`CTCCameraPointFixedPoint`), combat, dice games (`CDiceQuadBase`), particles, and a constraint `CConstraintRepeat_00c38470`. Their class tables had one slot, or no slot of the right name.
 
 - **The system** (`PKCDeferredBank`, table 0x012B29F8) implements `LHA::CAtmosSystem` slot for slot, 18 slots. Its constructor 0x00C14E40 and destructor 0x00C14F90 stand on the shared class now.
 - **`CSoundAtmosChannel`** (0x012B53B0) implements `LHA::CChannel` (0x012B53A0): `DeleteMe`, `SetGain`, `GetMixerConfiguration` and the destructor.
 - **The two registries**, `CResourceRegistry` and `CInstanceRegistry`, hold what the atmospheres have put into the maps and what still plays. Their functions here stood on class models of their own.
-- **`CCoda3DSource`** (0x012B5AB0) belongs to the mixer below, not to the atmosphere system. 0x00C3DB80 creates one and wrote its table with four slots in place of nine. The switches it sets now are all in landed headers; C_PKTABLES_7 names the slots and leaves this row to this kit, because its unwind row 0x01215000 needed the comment line that C_PKTABLES_7 gives it.
+- **`CCoda3DSource`** (0x012B5AB0) belongs to the mixer below, not to the atmosphere system. 0x00C3DB80 creates one and wrote its table with four slots in place of nine. The switches it sets now are all in landed headers; C_PKTABLES_7 named the slots and left this row to this kit.
 
 ## The class tables
 
@@ -47,7 +47,7 @@ Slots:
 - `CSoundAtmosChannel` 0x012B53B0: 0 0x00C38410, 1 0x00C38600, 2 0x00C38400, 3 0x00C38680
 - `CCoda3DSource` 0x012B5AB0: 0 0x00C3D910, 1 0x00C3D990, 2 0x00C3CFB0, 3 0x00C41060, 4 0x00C44170, 5 0x00C412D0, 6 0x00C41880, 7 0x00C418A0, 8 0x00C418C0
 
-**Rows outside the kit that hold one of these tables:** none is wrong once C_EVENT_LISTS_1 has landed, which goes before this kit. 0x00C473F0 (0x012B1AB0) writes all five slots at HEAD; 0x00C2C6B0 and 0x00C2CC60 (0x012B2828), 0x00C154F0 and 0x00C159A0 (0x012B28D8) and 0x00C15900 and 0x00C15950 (0x012B29B0) are rows of C_EVENT_LISTS_1.
+**Rows outside the kit that hold one of these tables:** none is wrong. 0x00C473F0 (0x012B1AB0) writes all five slots at HEAD; 0x00C2C6B0 and 0x00C2CC60 (0x012B2828), 0x00C154F0 and 0x00C159A0 (0x012B28D8) and 0x00C15900 and 0x00C15950 (0x012B29B0) were cured by C_EVENT_LISTS_1.
 
 The destructor of the sound system, 0x00C09380, also writes tables of this library with too few slots. It belongs to the group of `CSoundSystem` and `CItemDispatcher` and is cured in C_BANK_CLASS_1.
 
@@ -158,13 +158,15 @@ Renamed functions of the kit:
 
 Changed: libpk/CResourceRegistry.h gets FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY, off by default. libpk/CSoundSystemOwner.h: the member function at 0x00C088D0 is declared as `DeleteAtmosSystem` in place of `ReleaseDevice`; the only landed callers are rows of this kit and 0x00C09380 (OPEN_CALLERS.tsv), which does not include the header.
 
-**46 rows are in the kit only because the text of an included header, libpk/CSoundSystemOwner.h, changes for them; their own code is the same:** 0x00C089F0 0x00C08B70 0x00C08C50 0x00C091A0 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B36 0x01210B5A 0x01210B6C 0x01211C18 0x01212460. Twenty-three more read the same header through rows of C_PKTABLES_7 and C_EVENT_LISTS_1, which land before this kit: 0x00C08B80 0x00C09110 0x00C09860 0x00C09AD0 0x00C0AB60 0x00C0AF20 0x00C0B380 0x00C11180 0x00C111C0 0x00C15A70 0x00C15C00 0x00C16050 0x00C2CAD0 and the unwind rows 0x01210A5A 0x01210A62 0x01210B1C 0x01210B24 0x01210E3E 0x01210F03 0x01211C06 0x01211C72 0x01211C7A 0x012139B7. None of their files changes. The unwind row 0x01215000 is in the kit too, because it includes the file of 0x00C3DB80; its text and its code stay the same.
+**49 rows are in the kit only because the text of an included header, libpk/CSoundSystemOwner.h, changes for them; their own code is the same:** 0x00C089F0 0x00C08B70 0x00C08C50 0x00C091A0 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C19680 0x00C196A0 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B36 0x01210B5A 0x01210B6C 0x01211C18 0x01212100 0x01212460. Twenty-three more read the same header through rows of C_PKTABLES_7 and C_EVENT_LISTS_1, which have both landed: 0x00C08B80 0x00C09110 0x00C09860 0x00C09AD0 0x00C0AB60 0x00C0AF20 0x00C0B380 0x00C11180 0x00C111C0 0x00C15A70 0x00C15C00 0x00C16050 0x00C2CAD0 and the unwind rows 0x01210A5A 0x01210A62 0x01210B1C 0x01210B24 0x01210E3E 0x01210F03 0x01211C06 0x01211C72 0x01211C7A 0x012139B7. None of their files changes.
 
-After this kit two landed headers have no user any more: libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h. They stay where they are; account A decides about them at the landing.
+**0x01215000, the unwind row of 0x00C3DB80.** It is in the kit because it includes the file of 0x00C3DB80, which is edited. Its own change is one comment line: it gets the `// Leaf:` line that it lacked, with the name of its parent. The name tracker can read the row's name from that line now, so its state goes from "unmeasured" to "agree_unverified" (EXPECTED_MOVES.tsv). Its line in self_symbols.tsv says `DIFFER(335v21)` with the section `.text$x`, and it stays so. Measured with this kit's text: the row's own block, 21 bytes in `.text$x`, equals Fable.exe with the relocation fields masked, before and after the kit, and its two calls go to 0x00C33100 (CCodaObjectBase::operator delete) and to the frame handler. The two numbers of the line are something else: the check that wrote it compares the function whose name the row carries, `CCodaContext::Create3DSource` with 335 bytes, with the 21 bytes of the unwind code. The function has 335 bytes here too. 0x01214FE0, the unwind row of Create2DSource, has a line of the same kind.
 
-The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_SOUNDMGR_1, C_PKTABLES_7 and C_EVENT_LISTS_1, which land before it.
+**Two headers end with this kit** (`delete` lines in FILES.tsv): libpk/CConstraintRepeat_00c38470.h, whose only users were 0x00C38400, 0x00C38410, 0x00C38570 and 0x00C38600, all rows of this kit, and libpk/CEventScript.h, which after C_EVENT_LISTS_1 only that header included. A search over rebuild/src, rebuild/tests and rebuild/include, on the tree with this kit in it, finds no other include.
 
-Headers that another kit of account C changes too, with the order: libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1; before C_BANK_CLASS_1), libpk/CResourceRegistry.h (after C_PKTABLES_3).
+The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_SOUNDMGR_1 and C_PKTABLES_7, and of C_EVENT_LISTS_1; all have landed.
+
+Headers that another kit of account C changes too, with the order: libpk/CSoundSystemOwner.h (after C_EVENT_LISTS_1, before C_BANK_CLASS_1).
 
 ## Compiler flags
 
@@ -248,5 +250,5 @@ LEAFEQ_SITE.tsv has 18 lines for 18 unwind rows of 2 functions. At HEAD each of 
 
 ## Landing
 
-- Queue subject: land: the atmosphere system, its channels and its map registry write whole class tables, 120 rows
-- Body: 120 rows, 39 of them edited. The atmosphere system of the audio library implements LHA::CAtmosSystem slot for slot, its channels LHA::CChannel, all on shared classes, so VC7.1 writes every slot of their class tables. The interface names come from both PDBs, the names of the library classes are descriptive. 2 rows get the /EHsc flag of the file they stand in. Lands directly after C_EVENT_LISTS_1.
+- Queue subject: land: the atmosphere system, its channels and its map registry write whole class tables, 123 rows
+- Body: 123 rows, 39 of them edited. The atmosphere system of the audio library implements LHA::CAtmosSystem slot for slot, its channels LHA::CChannel, all on shared classes, so VC7.1 writes every slot of their class tables. The interface names come from both PDBs, the names of the library classes are descriptive. 2 rows get the /EHsc flag of the file they stand in.
