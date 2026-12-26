@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 32511 landed candidate objects
+orphan check: preprocessor cache 34496 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32511 hits (1985 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CBasicShape@NShape@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CClosedShapeBase@NShape@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSubdivisionTriangle@NShape@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBasicShape@NShape@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCClosedShapeBase@NShape@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCShape@NShape@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StatOnSerialise@CShape@NShape@@SIXAAVCTCShapeManager@@AAVCPersistContext@@JABVC2DCoordI@@AAVC2DBoxF@@@Z: 1 landed objects define or reference it, 1 not cleared

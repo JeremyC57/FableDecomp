@@ -1,0 +1,7 @@
+00761bd0.obj ??_7CClosedShapeBase@NShape@@6B@ retail 0126a224 slots 6 OK notes 0
+  0 OK 00765080 ??_ECClosedShapeBase@NShape@@UAEPAXI@Z ??_G bytes EQ (63)
+00761bd0.obj ??_7CShape@NShape@@6B@ retail 0126a208 slots 6 OK notes 0
+  0 OK 00764fc0 ??_ECShape@NShape@@UAEPAXI@Z ??_G bytes EQ (63)
+00761bd0.obj ??_7CSubdivisionTriangle@NShape@@6B@ retail 0126a240 slots 6 OK notes 0
+  0 OK 00765370 ??_ECSubdivisionTriangle@NShape@@UAEPAXI@Z ??_G bytes EQ (63)
+GATE2 OK

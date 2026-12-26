@@ -10068,15 +10068,15 @@ address	symbol	status	leaf_given
 00761200	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z	MATCH	UpdateDisplacePoints
 00761740	?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z	RELOCATION_MATCH	IsPosInShape
 00761b10	?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
-00761bd0	??1CShape@NShape@@QAE@XZ	RELOCATION_MATCH	??1CShape@NShape
+00761bd0	??1CSubdivisionTriangle@NShape@@UAE@XZ	RELOCATION_MATCH	??1CSubdivisionTriangle@NShape@@UAE@XZ
 00761f40	??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	RELOCATION_MATCH	??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
 00762010	?UpdateDeletePoint@CShape@NShape@@QAE_NXZ	RELOCATION_MATCH	UpdateDeletePoint
 00762090	??0CTCShapeManager@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCShapeManager
 00762110	??1CTCShapeManager@@UAE@XZ	RELOCATION_MATCH	??1CTCShapeManager
-00762440	??0CBasicShape@NShape@@QAE@JABU?$CRetailVector@UC3DVector@NShape@@@@@Z	RELOCATION_MATCH	??0CBasicShape@
-00762480	??1CBasicShape@NShape@@QAE@XZ	RELOCATION_MATCH	??1CBasicShape@
+00762440	??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	RELOCATION_MATCH	??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+00762480	??1CBasicShape@NShape@@UAE@XZ	RELOCATION_MATCH	??1CBasicShape@NShape@@UAE@XZ
 00762580	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	RELOCATION_MATCH	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
-00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	RELOCATION_MATCH	InitialiseFrom
+00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z	RELOCATION_MATCH	?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z
 00762d80	?EditUpdateDelete@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	?EditUpdateDelete@CTCShapeManager@@QAEXXZ
 00762e10	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z
 00762f50	?EditUpdateSplit@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	?EditUpdateSplit@CTCShapeManager@@QAEXXZ
@@ -10094,7 +10094,7 @@ address	symbol	status	leaf_given
 00764e50	??_GCBufferOwner_00764e50@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00764e50
 00764e90	?Copy_CElement12_0075b8d0_00764e90@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	Copy_CElement12_0075b8d0_00764e90
 00764f70	??1CShape@NShape@@UAE@XZ	RELOCATION_MATCH	??1CShape@NShape@@UAE@XZ
-00765050	??1CShape@NShape@@QAE@XZ	RELOCATION_MATCH	??1CShape@NShape
+00765050	??1CClosedShapeBase@NShape@@UAE@XZ	RELOCATION_MATCH	??1CClosedShapeBase@NShape@@UAE@XZ
 007650d0	??_GCTrack@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTrack@NShape@@UAEPAXI@Z
 00765620	?GetClassTypeName@CTCShapeManager@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCShapeManager@@UBE?AVCCharString@@XZ
 007656d0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCShape@NShape@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
@@ -10102,7 +10102,7 @@ address	symbol	status	leaf_given
 007658b0	?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z	RELOCATION_MATCH	?insert@?$vector@
 007659f0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@V?$allocator@V?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@V?$allocator@
 00765ad0	?_M_clear@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ
-00765b10	?ScalarDeletingDestructor@CBasicShape@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00765b10	??_GCBasicShape@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBasicShape@NShape@@UAEPAXI@Z
 00765b70	?_M_insert_overflow@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00765cc0	??0CObjectAugmentationSoundSet@@QAE@XZ	RELOCATION_MATCH	??0CObjectAugmentationSoundSet
 00765d20	@FableDestVal_00765d20@4	RELOCATION_MATCH	FableDestVal_00765d20
@@ -35141,3 +35141,7 @@ address	symbol	status	leaf_given
 00bc5420	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
 00bcc5f0	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
 00bcff10	??0CEnginePrimitiveManagerAnimatedMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerAnimatedMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00762620	?StatOnSerialise@CShape@NShape@@SIXAAVCTCShapeManager@@AAVCPersistContext@@JABVC2DCoordI@@AAVC2DBoxF@@@Z	RELOCATION_MATCH	?StatOnSerialise@CShape@NShape@@SIXAAVCTCShapeManager@@AAVCPersistContext@@JABVC2DCoordI@@AAVC2DBoxF@@@Z
+00764fc0	??_GCShape@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShape@NShape@@UAEPAXI@Z
+00765080	??_GCClosedShapeBase@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCClosedShapeBase@NShape@@UAEPAXI@Z
+00765370	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z

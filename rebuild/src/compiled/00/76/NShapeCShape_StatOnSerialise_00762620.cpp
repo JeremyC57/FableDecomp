@@ -61,7 +61,9 @@
 #define FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
 #define FABLE_RETAIL_NSHAPE_CSHAPE_STATONSERIALISE
 #define FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS
-#define FABLE_RETAIL_NSHAPE_CBASICSHAPE_CTOR_BODY
+#define FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTSLIST
+#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
+#define FABLE_RETAIL_CTCSHAPEMANAGER_EDITUPDATE
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "fable_string.h"
@@ -121,6 +123,11 @@ NShape::CTrack::CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& poi
         }
     }
 }
+// 0x00762440
+NShape::CBasicShape::CBasicShape(CTCShapeManager& owner, const std::vector<C3DVector>& pnts)
+    : CClosedShapeBase(owner, pnts)
+{
+}
 void FABLE_FASTCALL NShape::CShape::StatOnSerialise(CTCShapeManager& owner, CPersistContext& context, long shape_number, const C2DCoordI& offset, C2DBoxF& bounds)
 {
     CCharString shape_def = CCharString("Shape[") + GFIntToCharString(shape_number) + CCharString("]");
@@ -156,4 +163,12 @@ void FABLE_FASTCALL NShape::CShape::StatOnSerialise(CTCShapeManager& owner, CPer
         return;
     }
     owner.AddNewShape(pshape);
+}
+// 0x00762AB0
+void CTCShapeManager::InitialiseFrom(CTCShapeManager& other)
+{
+    for (std::vector<CCountedPointer<NShape::CShape> >::iterator it = other.PersistantShapes.begin(); it != other.PersistantShapes.end(); ++it) {
+        std::vector<C3DVector> points = (*it)->GetPointsList();
+        AddNewShape(CCountedPointer<NShape::CShape>(new NShape::CBasicShape(*this, points)));
+    }
 }

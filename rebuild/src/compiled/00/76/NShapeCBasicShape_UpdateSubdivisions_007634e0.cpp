@@ -46,6 +46,14 @@ template<> FABLE_FORCEINLINE C3DVector* __uninitialized_fill_n(C3DVector* first,
 inline NShape::CShape::~CShape()
 {
 }
+// Inline-budget: the deleting destructor 0x00765370 of CSubdivisionTriangle, whose copy stands here too, has its destructor and that of its
+//   base expanded in retail. The compiler leaves a call at the end of this file without the keyword.
+FABLE_FORCEINLINE NShape::CClosedShapeBase::~CClosedShapeBase()
+{
+}
+FABLE_FORCEINLINE NShape::CSubdivisionTriangle::~CSubdivisionTriangle()
+{
+}
 // Fidelity: FableWin and Ego_d agree on the frame slots for it_start, it_anchor and it_begin.
 // FableWin 025D456C and 025D45B3 advance it_start twice. The second returned iterator is it_anchor.
 // FableWin 025D4657 passes it_begin to find_if, then 025D46B1 advances it_begin after the call.

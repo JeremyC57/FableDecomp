@@ -1,0 +1,3 @@
+00765050.obj ??_7CShape@NShape@@6B@ retail 0126a208 slots 6 OK notes 0
+  0 OK 00764fc0 ??_ECShape@NShape@@UAEPAXI@Z ??_G bytes EQ (63)
+GATE2 OK

@@ -68,6 +68,10 @@ public:
  std::vector<C3DVector> GetPoints()const{return Points;}
 #endif
 #endif
+#ifdef FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTSLIST
+ // Opt-in (row 0x00762AB0 CTCShapeManager::InitialiseFrom): ?GetPointsList@CShape@NShape@@ (both PDBs, by value), inline in retail: the caller copies Points itself.
+ std::vector<C3DVector> GetPointsList()const{return Points;}
+#endif
  CTCShapeManager& Owner;
  std::vector<C3DVector> Points;
  std::vector<std::vector<C3DVector>::iterator> SelectedPoints;

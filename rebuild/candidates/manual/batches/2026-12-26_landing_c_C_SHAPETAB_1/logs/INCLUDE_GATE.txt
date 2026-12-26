@@ -1,0 +1,8 @@
+includer	00762440	rebuild/src/compiled/00/76/CBasicShape_CBasicShape_00762440.cpp	../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	carried
+includer	00762ab0	rebuild/src/compiled/00/76/CTCShapeManager_InitialiseFrom_00762ab0.cpp	../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	carried
+includer	00765b10	rebuild/src/compiled/00/76/NShapeCBasicShape_scalardeletingdestructor_00765b10.cpp	../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	carried
+includer	00765080	rebuild/src/compiled/00/76/NShapeCClosedShapeBase_scalardeletingdestructor_00765080.cpp	../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	carried
+includer	00764fc0	rebuild/src/compiled/00/76/NShapeCShape_scalardeletingdestructor_00764fc0.cpp	../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	carried
+includer	00765370	rebuild/src/compiled/00/76/NShapeCSubdivisionTriangle_scalardeletingdestructor_00765370.cpp	../src/compiled/00/76/NShapeCShape_CShape_00761bd0.cpp	rebuild/src/compiled/00/76/NShapeCShape_CShape_00761bd0.cpp	carried
+includer	00761f40	rebuild/src/compiled/00/76/NShapeCTrack_CTrack_00761f40.cpp	../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp	carried
+include_gate: 12 changed path(s), 7 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 25 file(s)

@@ -1,0 +1,1 @@
+00762620.obj : error LNK2005: "public: __thiscall NShape::CTrack::CTrack(class CTCShapeManager &,class std::vector<class C3DVector,class std::allocator<class C3DVector> > const &)" (??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z) already defined in 00761f40.obj

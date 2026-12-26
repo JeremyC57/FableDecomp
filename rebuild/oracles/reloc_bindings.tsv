@@ -1449,7 +1449,6 @@ __CIfmod	00bfeb28	006f99b0
 ?insert@CRetailVector_0075e460@@QAEPAUSLipSyncSample_0075e460@@PAU2@ABU2@@Z	0075fae0	0075e460
 ?InsertGrow@CRetailVector_CKeyCamera@@QAEXPAUCKeyCamera@@ABU2@ABUSScalarTag@@K_N@Z	0075f860	0075faa0
 ??_7CShape@NShape@@6B@	0126a208	00761bd0
-??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z	006f0810	00762440
 ??_7CBasicShape@NShape@@6B@	0126a31c	00762440
 ??0CPointVector@@QAE@ABU0@@Z	006f0810	00762e10
 ?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	00762580	00762e10
@@ -37829,7 +37828,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CAIStateGroup_BuyFromSeller@@QAEXXZ	008fda24	0091a570
 ?Dtor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEXXZ	00927be0	00927da0
 ?Dtor@CBankFileManager@@QAEXXZ	009a7b70	009ac870
-?Dtor@CBasicShape@@QAEXXZ	00762480	00765b10
 ?Dtor@CCombatAbilityBlockDefBase@@QAEXXZ	00453e51	004549ce
 ?Dtor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEXXZ	00453e51	00454a64
 ?Dtor@CCombatAbilityBlockLightWeaponAttackDef@@QAEXXZ	00453e51	00454a32
@@ -48165,3 +48163,11 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z	00b6ccf0	00b6ccf0
 ?resize@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXIABVCTVertexLandscapeBackground@@@Z	00b6cd10	00b6ccf0
 ??_ECShaderBase@@MAEPAXI@Z	00987d10	009d9a30
+??1CSubdivisionTriangle@NShape@@UAE@XZ	00761bd0	00761bd0
+??1CBasicShape@NShape@@UAE@XZ	00762480	00762480
+?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z	00762ab0	00762ab0
+??_GCShape@NShape@@UAEPAXI@Z	00764fc0	00764fc0
+??1CClosedShapeBase@NShape@@UAE@XZ	00765050	00765050
+??_GCClosedShapeBase@NShape@@UAEPAXI@Z	00765080	00765080
+??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z	00765370	00765370
+??_GCBasicShape@NShape@@UAEPAXI@Z	00765b10	00765b10

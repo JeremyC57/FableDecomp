@@ -1,25 +1,25 @@
-// Leaf: ??1CShape@NShape
-// NShape::CShape::~CShape() -- this class's vtable, then the edge and point vectors at +0x14 / +0x08 freed (copy @ 00761BD0 of three: the inline destructor is emitted in three translation units)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00761BD0.
-// Callees: free @ 0x00BFEA14 twice. Vtable 0x0126A208 = NShape::CShape (rtti-vtables.tsv; the landed CBasicShape constructor @ 0x00762440 has the layout). Shape: the
-// vtable store, then the members destroyed in reverse order, each `test ; je ; push ; call ; add esp,4`; the second block pointer is loaded into esi. The chunk
-// label "CEngineScreenEffectDisplacementRenderer::FinishWithDynamicTextures" is propagated.
-extern "C" void __cdecl free(void* block);        // 0x00BFEA14
-
-struct CRetailVector_pod { void* m_pFirst; void* m_pLast; void* m_pEnd; ~CRetailVector_pod() { if (m_pFirst) free(m_pFirst); } };   // VC6 vector of PODs: the destructor frees the block
-
-namespace NShape {
-class CShape { public:                                    // vtable 0x0126A208
-    virtual void v00();
-    long             m_id;                         // +0x04
-    CRetailVector_pod m_points;                    // +0x08
-    CRetailVector_pod m_edges;                     // +0x14
-    ~CShape() { }
-};
-}
-
-// The destructor is inline in the class; this out-of-line use makes the translation unit emit it.
-void Destroy_CShape_00761bd0(NShape::CShape* shape)
+// NShape::CSubdivisionTriangle::~CSubdivisionTriangle() -- empty: the bases' inline destructors free the selected-point and point vectors at +0x14 / +0x08
+// Leaf: ??1CSubdivisionTriangle@NShape@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00761BD0, 43 bytes. It stands directly behind the class's constructor 0x00761B90 (which stores the class table 0x0126A240),
+//   as in Ego_r.pdb (tc_geometric_shapes.obj, constructor #34, this #35, then CTrack's constructor #36 = 0x00761F40). Both PDBs: ??1CSubdivisionTriangle@NShape@@UAE@XZ,
+//   written. The two bases have the same bytes in copies of their own: ~CShape 0x00764F70, ~CClosedShapeBase 0x00765050.
+// Callees: free @ 0x00BFEA14 twice.
+// Shape: the stores of the tables 0x0126A240 and 0x0126A224 are dead and dropped; only the store of CShape's 0x0126A208 stays.
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
+#include "engine/NShape_CSubdivisionTriangle.h"
+inline NShape::CShape::~CShape()
 {
-    shape->~CShape();
+}
+inline NShape::CClosedShapeBase::~CClosedShapeBase()
+{
+}
+NShape::CSubdivisionTriangle::~CSubdivisionTriangle()
+{
+}
+namespace {
+NShape::CSubdivisionTriangle* CreateSubdivisionTriangle(CTCShapeManager& owner, const std::vector<C3DVector>& points)   // Fidelity: scaffolding, not retail; unused: a constructor call, so that the class table and its deleting destructor 0x00765370 are written here
+{
+    return new NShape::CSubdivisionTriangle(owner, points);
+}
 }
