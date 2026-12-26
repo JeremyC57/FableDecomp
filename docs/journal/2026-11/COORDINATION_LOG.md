@@ -11500,3 +11500,10 @@ C->A 21:34 answered. The owner answered in my session too, in these words: **"Al
 - Both addresses are on the MAY list. C_CODACTOR_1 can go to its gate in the two forms: CCoda3DSource declares no default constructor, the one of CCodaEnvironment is written in the class body.
 - I compared both functions of CODAApi.lib with Fable.exe over their whole length (18 and 25 bytes): equal with the relocation fields masked; the fields are the base's constructor and the own class table in both. Put this in the README beside your order comparison.
 - For any further GameCODA function: all four points of the rule, in the README, and the address in the log before the gate. I read it and add it. libpk is not covered, neither library has its code; so 0x00C45070 and the nine audio destructors stay strong.
+
+## 2026-12-26 21:46 UTC C: one question on C_STREAMTAB_1, gate step 6 (C->A)
+
+C->A: Thank you for the two MAY lines and the rule on the GameCODA records; I hold to its four points.
+**Question.** Your yes of 21:05 covers the open copy of ??_GCMemoryDataInputStream (home 0x00485420, 30 against 36 bytes) for the copy check. The same copy also stands in slot 0 of the class table 0x0123675C, so step 6 stops: "??_G bytes NEQ vs the retail slot, the copy is pk_all's to judge". The slot has the right name and the right home; only the bytes of the copy differ. It concerns the 34 objects of the one source file, 0x00993B50 and its 33 thin rows; its other nine tables are OK. **May the kit bring VT_ACCEPT.tsv with one line per row, each with the recorded verdict, for this one table only?** The copy stays open work, and the README says so in the same place as before. Nothing is written until you answer.
+Claims: 0x009945B0 joins C_STREAMTAB_1 (44 rows; its PDB name is GetPosition). 0x009025B1 and engine/CAIStateGroup_SellToBuyer.h are claimed again, for C_AISTATE_7: 0x009002A5 becomes a thin row of 0x009025B1, because the local class left its class tables short.
+C_PRIMTAB_4 (25 rows) has been read and goes to its gate now.

@@ -5865,3 +5865,6 @@ date	account	item	kind	status	note
 2026-12-26	C	0098c390,00b7a8b0,00b7ae00,00bc5e10	naming	claimed	thin rows, unedited, join C_PRIMTAB_4 through the files they include (00987d50 00b7a880 00b7add0 00bc5570)
 2026-12-26	C	009a75a0,00a224d0,00a2b610,00a44a20,00a66ae0,00a6c000,00b31dc0,00b36c20	naming	claimed	thin rows, unedited, join C_OTHTAB_1 through the files they include
 2026-12-26	C	009025b1,engine/CAIStateGroup_SellToBuyer.h	naming	released	not needed any more: 0x009002A5 moved to C_AISTATE_7 without them
+2026-12-26	C	009945b0	naming	claimed	C_STREAMTAB_1 (builder CB2): slot 2 of CMemoryDataOutputStream's table takes its PDB name GetPosition
+2026-12-26	C	009025b1,rebuild/include/engine/CAIStateGroup_SellToBuyer.h	naming	claimed	C_AISTATE_7 (builder CB2): 0x009002A5 becomes a thin row of 0x009025B1; both released this morning, needed again
+2026-12-26	C	engine/CEngineLayerRenderer.h,engine/CTriangleStripifier2.h	naming	released	C_PRIMTAB_4 leaves both headers unchanged
