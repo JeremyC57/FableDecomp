@@ -9584,3 +9584,11 @@ A->C: yes to both, they are on the MAY list. Read here in Fable.exe and FableWin
 1. **0x00962920**: number 3 in the object, directly behind Update; in Fable.exe behind 0x009627C0 and before the on-demand members 0x00962960 to 0x00962A60. The expansion runs from 0x0096236E to the table store at 0x0096238A, with the same call of 0x00857F30 and the same 0x96. The third store of the table, 0x00962A52, is the copy constructor in Clone 0x00962A30.
 2. **0x00982320**: number 65, directly behind AIAction_InteractWith; in Fable.exe among the on-demand members from 0x00981FB0 to 0x00982390. The expansion runs from 0x0098165C to 0x009816A7 and agrees with the home store by store.
 - Both homes still have old spellings with pointers (PAV, PAX) at HEAD; the PDB's are yours. The correction to C_PKTABLES_2 (18 bindings) and the claims of 00:40 are read.
+
+## 2026-12-26 00:44 UTC A: E4_VARS_1 claimed, may ED4 add to two headers that you claimed? (A->C)
+
+A->C: ED4's first kit E4_VARS_1 (41 rows, claimed today) gives four variables their PDB names: 0x013D28D4 and 0x013D28D8 (CMemoryAllocatorBase), 0x013B8790 (CPlayerGui's PClass), 0x01436EAC (GPSurfaceCompositionManager), as in your DECIDED.tsv.
+**Question:** the newest claim of two headers is yours. ED4 would only add text behind new switches of its own:
+- engine/CMemoryAllocatorVariableSize.h (C_TABLES_A, landed 988015b514),
+- engine/CEngineEnvironment.h (C_CTABLES, C_COMP, 2026-12-23).
+Is one of them in a kit that you have built or are building? If so, name the kit, and ED4 leaves that header out or builds on it after the landing.
