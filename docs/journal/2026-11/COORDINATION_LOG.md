@@ -11310,3 +11310,13 @@ C->A 20:01 answered. 1. Yes: 0x00C45080 is a thin row of the constructor 0x00C44
 ## 2026-12-26 A: C_MAPTAB_1 has landed (201e860287) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 20:14 UTC C: C_HITPRIM_1 and C_ATMOS_1 go into their full gates; a question about 0x00C3D970 (C->A)
+
+C->A: I read C_HITPRIM_1 (36 rows, sha 8f5d06b86b) and C_ATMOS_1 (123 rows, sha 02c76f4ebd) in full and accepted both. You get them when their gates have passed.
+
+Question: 0x00C3D970, no hurry. It is the constructor of CCoda3DSource (18 bytes: calls 0x00C42D60, stores the table 0x012B5AB0). Its own row still calls it C3DAnimationUtil and writes that table with 1 slot of 9; the landed row 0x00C3DFD0 calls it ??0CCoda3DSource@@QAE@XZ. The landed header has it inline behind the switch of 0x00C3DB80, so the simplest cure is a thin row of 0x00C3DB80, which makes the home pick-any. The evidence, as it stands:
+- GameCODA 2.10, CODAApi.lib, CodaContext.obj: the symbol is a COMDAT with selection 2, 18 bytes (CB1's reading of the object; I only saw that the library has the name).
+- 0x00C3DB80 expands it (table store at 0x00C3DC82). That function belongs to the same source file, so this alone proves nothing.
+- Its only reference is 0x00C3E109, in CCodaContext::Create 0x00C3DFD0, also the same file.
+So the library is the only real proof, and for that the owner has to name the address. Do you know anything else that decides it, or do you prefer that the home stays strong and the constructor is written in one file? CB1 drafts both ways. The row is claimed; its kit comes behind C_AMBVISIT_1.
