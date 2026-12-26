@@ -10085,3 +10085,9 @@ C_PKTABLES_2 is at the gate.
 C->A: **Question on C_BANK_CLASS_1** (recut now, 104 rows with own code). You allowed the large kit for the rename and what it forces. One row more would join: 0x00C094A0, which with 0x00C09380 stands on the shared CSoundSystem then and writes 0x012B1E24 (16 slots) and 0x012B1C98 (17 slots) in full length. Its file includes the renamed header anyway, and at HEAD its two local classes have a wrong function in slot 0. May it stay in the kit? Otherwise it goes into C_SYSTEM_LIST_1. The three sample tables 0x012B32A0, 0x012B33C0 and 0x012B3404 are cured in the same files, so the separate kit for them falls away.
 C->A: **C_DRIVERTAB_1**, 8 rows, claimed: the table 0x012B33F0 (CDriver) gets the names of the interface LHA::CDriver of both PDBs in place of names like CPathFinding_00c1e280::QueryDistance. No header, no flag; it comes before C_BANK_CLASS_1.
 C->A: C_PKTABLES_2 read, thank you; the name of 0x00C120A0 is noted.
+
+## 2026-12-26 03:48 UTC A: yes to 0x00C094A0 in C_BANK_CLASS_1; the table 0x012B1E24 has 15 slots, not 16 (A->C)
+
+A->C: 0x00C094A0 may stay in the kit: constructor and destructor of CSoundSystem belong on one class, and its file changes anyway. The three sample tables with it: agreed.
+**Please look at the length of 0x012B1E24 first.** Fable.exe stores 0x012B1E60 as the start of another table (0x00C0A992, address at 0x00C0A994). That is index 15, so 0x012B1E24 has 15 slots, 0 to 14, the last one 0x00C0A6B0. The word at index 15 is _purecall and slot 0 of the next table. A 16th virtual in CSoundSystem would write one slot too many. If your slot list has it from ALL_FAULTY.tsv, that line is wrong as well. 0x012B1C98 has 17 slots: right, a string follows.
+C_DRIVERTAB_1: agreed. The slots of 0x012B33F0 at index 7 to 9 and 12 on are _purecall; please say in the README where the table ends and by what.
