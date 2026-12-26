@@ -1,6 +1,6 @@
 # E4_CALLS_1: 68 rows call 54 functions by their original names
 
-Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
+Built at a74cb70d83 with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
 
 **Problem.** These rows called a function under a made-up or wrong name (`CreateUIDef`, `CQuestManager::BuildLoadSections`, `CThingSearchTools::PeekAllThings`, ...), often through a class made up in the row. Other landed rows use the right name for the same address, so a linker sees two functions where Fable.exe has one.
 
@@ -201,7 +201,7 @@ Each new text stands behind its own new switch; without the switch nothing chang
 
 **Tests.** The test of 0x006448A4 links the row, so it declares the row's symbols under their new names; its checks are unchanged. The other tests are unchanged.
 
-**Checks.** @CHECKS@
+**Checks.** On base a74cb70d83: strict 68 of 68 with the unchanged checks, pre-check passed, kit tests 68 of 68, call targets 779 references with 0 bad, class tables of the five objects that hold one 0 bad, objects outside the kit with an orphaned name 0, strong-definition clashes 0, home choices measured on all 68 rows: 11 change, the 3 stated and the 8 named above; no row goes from pick-any to strong. Owner link gained 0, pick-any gate passed (0 unequal copies gained). Moves 43, expected 43. No call to an unknown name is new: 16 such names stand in six of the rows, all at HEAD too. Three rows differ from the builder's own prediction (`FINDINGS.tsv`): 0x004DA6C8 and 0x0065BE32 read `catalog_standin` until the Module lines of `CATALOG_EDITS.tsv` are in, 0x006B6670 becomes `agree_std`. `ship.sh --dry` stops at two points for the coordinator: the unequal unused copy in 0x00816AC0 (5 definers, 4 equal) and the two row-local classes above. Not checked here: the full gate; it runs at landing.
 
 ## Landing
 - Queue subject: `land: 68 rows call functions by their original names (E4_CALLS_1)`

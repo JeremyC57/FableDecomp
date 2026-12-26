@@ -1,11 +1,11 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
-0129aaf4	ED4	binder	binder	hand_port	?NullChar@CCharString@@1DB	00402130,00407e10,004138d0,004380a0,004b64e0,004fb880,005dc020,0069d090,006ba030,00702d10,0076d640,00830150,0083b3e0,0083d710,008e72d0,00995ae0,00997bb0,00998010,0099f4d0,009bba40,009cc750,009ce050,009ecb70,00a36140,00a36350,00a38420,00aaf5b0,00cd5170	
+0129aaf4	ED4	binder	binder	hand_port	?NullChar@CCharString@@1DB	00402130,00407e10,004138d0,004380a0,004b64e0,004b7980,004fb880,005dc020,0069d090,006ba030,00702d10,0076d640,00830150,0083b3e0,0083d710,008e72d0,00995ae0,00995f50,00997bb0,00998010,00998250,0099f4d0,009bba40,009cc750,009ce050,009ecb70,00a36140,00a36350,00a38420,00aaf5b0,00cd5170	
 0129cb44	ED4	binder	binder	hand_port	?NAVIGATOR_TYPE_FLYER@@3KB	00665860,00912700,0095b020	
 0139a728	ED4	binder	binder	hand_port	?StaticMapLoadingPriority@@3JA	00b6dc40,00be06b0	
-013b86a0	ED4	binder	binder	hand_port	?PMainGameComponent@CMainGameComponent@@1PAV1@A	00541f20,005dc230,006e2dc0,0073a690,0095e790	
+013b86a0	ED4	binder	binder	hand_port	?PMainGameComponent@CMainGameComponent@@1PAV1@A	00541f20,005dc230,006e28a0,006e28d0,006e2dc0,0073a690,0095e790	
 013b8774	ED4	binder	binder	hand_port	?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA	00434f60,004bd2e0,00663c40,00665860,0070d940	
 013b8a04	ED4	binder	binder	hand_port	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A	004bc4f0,004bd160,004be3e0,004c0560	
 013bc870	ED4	binder	binder	hand_port	?Manager@CThreadedFile@@0VCThreadedFileManager@@A	00401b80,0098ec40,0098ec70,0098ec90,0098f350,00991450	
 013bd804	ED4	binder	binder	hand_port	?NullString@CCharString@@2V1@A	007791f0,00779260,007792d0	
-013d2838	ED4	binder	binder	hand_port	?PActiveProcess@CASuspendableProcess@@1PAV1@A	006e71b0,006e71f0,006e7410,008902e0,00898c40,0089b5b0,00a44660,00cbf6dc	
+013d2838	ED4	binder	binder	hand_port	?PActiveProcess@CASuspendableProcess@@1PAV1@A	006e71b0,006e71f0,006e7410,006e7820,008902e0,00898c40,0089b5b0,00a44660,00cbf6dc	
 013d2880	ED4	binder	binder	hand_port	?GEnableSIMD@@3_NA	00a9d480,00bb1f50	

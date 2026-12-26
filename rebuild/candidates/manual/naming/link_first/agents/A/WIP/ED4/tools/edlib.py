@@ -12,8 +12,8 @@ def cut(a,s,e,new):
     p=path(a); t,n=rd(p); i=t.index(s); j=t.index(e,i); wr(p,t[:i]+new+t[j:],n)
 def edf(p,x,y):
     t,n=rd(p); assert t.count(x)==1,(p,x[:60],t.count(x)); wr(p,t.replace(x,y),n)
-import subprocess
+import subprocess,os
 def fresh(*A):
     """write the rows' HEAD text back (own trial edits undone)"""
     for a in A:
-        p=path(a); open(p,'wb').write(subprocess.run(['git','show','HEAD:'+p],capture_output=True,check=True).stdout)
+        p=path(a); open(p,'wb').write(subprocess.run(['git','show',os.environ.get('BASE','HEAD')+':'+p],capture_output=True,check=True).stdout)
