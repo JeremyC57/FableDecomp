@@ -10,6 +10,7 @@
 // object groups the two 1.0f stores together. The 1.0f values travel in an integer register
 // (0x3F800000 in ecx) as VC7.1 emits float-constant stores; the owner is assigned in the body.
 // Naming (kit C_SOUNDMGR_1, 2026-12-25): the argument is the sound manager (CSoundManagerLH 0x00A3EF00 passes itself). The self was ??0CSoundReceiverLH@@QAE@PAX@Z.
+#define FABLE_RETAIL_CASOUNDRECEIVER_INLINE_CTOR
 #include "engine/CSoundReceiverLH.h"
 
 CSoundReceiverLH::CSoundReceiverLH(CSoundManagerLH* manager)

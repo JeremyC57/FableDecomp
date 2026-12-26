@@ -12,8 +12,8 @@
 //   the retail fork is built with C++ EH). The class it creates is CSalOpenAL2DVoice by a second, independent line: its vftable 0x012B8D48
 //   differs from ??_7CSalOpenALVoice@@6B@ (0x012BEE40) only in slot 0 and in the SDK class's one override, GetBufferID (slot 19 -> 0x00C73340, the SDK ?GetBufferID@CSalOpenAL2DVoice body instruction for instruction).
 //   No PDB set names it. Was the stand-in ?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ (NFB28 run oal23).
-// The class has no declared constructor or destructor (engine/CSalOpenAL2DVoice.h): this translation unit therefore also emits, as
-//   COMDATs, the implicit constructor ??0CSalOpenAL2DVoice (0x00C56810, inlined here and kept out of line as the SDK object keeps it), the
+// The class has an empty inline constructor and no declared destructor (engine/CSalOpenAL2DVoice.h): this translation unit therefore also emits, as
+//   COMDATs, the constructor ??0CSalOpenAL2DVoice (0x00C56810, inlined here and kept out of line as the SDK object keeps it), the
 //   scalar deleting destructor ??_GCSalOpenAL2DVoice (0x00C56830), the implicit destructor ??1CSalOpenAL2DVoice (0x00C56850; out of line
 //   because of /EHsc) and the unwind funclet 0x01216290. Those rows are thin rows of this file.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
@@ -34,6 +34,7 @@
 #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
 #define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
 #define FABLE_RETAIL_CSALOPENAL2DVOICE_GETBUFFERID
+#define FABLE_RETAIL_CSALOPENAL2DVOICE_INLINE_CTOR
 #include "engine/CSalOpenAL2DVoice.h"
 
 CSalVoice* CSalOpenAL::Create2DVoice()

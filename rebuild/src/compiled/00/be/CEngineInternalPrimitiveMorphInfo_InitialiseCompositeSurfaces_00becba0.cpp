@@ -47,6 +47,7 @@
 #define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
 #define FABLE_RETAIL_CVECTORMAP_SWAP
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
+#define FABLE_RETAIL_CCOMPOSITESURFACEINFO_INLINE_CTOR
 #include "engine/CEngineSurfaceCompositionManager.h"
 #include "engine/CEngineTextureMorph.h"
 namespace std { template<> vector<CCompositeBlendDesc>& vector<CCompositeBlendDesc>::operator=(const vector<CCompositeBlendDesc>&); }   // 0x006CADE0

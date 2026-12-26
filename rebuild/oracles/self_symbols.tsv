@@ -34947,3 +34947,5 @@ address	symbol	status	leaf_given
 00c457c0	??_GCAmbientSoundList@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAmbientSoundList@@UAEPAXI@Z
 00c478d0	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
 00c47cf0	??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z
+00415c10	??0CAFile@@QAE@XZ	RELOCATION_MATCH	??0CAFile@@QAE@XZ
+00bed440	??0CCompositeSurfaceInfo@@QAE@XZ	RELOCATION_MATCH	??0CCompositeSurfaceInfo@@QAE@XZ

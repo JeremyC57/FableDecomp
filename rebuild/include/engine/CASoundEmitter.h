@@ -31,6 +31,9 @@ namespace std { template <class _Tp> class allocator; template <class _Tp, class
 
 class CASoundEmitter : public CBaseClass {
 public:
+#ifdef FABLE_RETAIL_CASOUNDEMITTER_INLINE_CTOR
+    CASoundEmitter() { }        // 0x00AAB980; opt-in: no PDB of the game has the class; the constructor is written out
+#endif
 #ifndef FABLE_RETAIL_CASOUNDEMITTER_IMPLICIT_DTOR      // opt-in (rows 0x00AAC4F0, 0x00AAC530, 0x00AAC580): the compiler's own destructor; 0x00AAB9A0 and 0x00AAC4F0 call ~CBaseClass 0x0099A2E0
     virtual ~CASoundEmitter();                                                        // slot  0 ??_G 0x00AAB9A0
 #endif

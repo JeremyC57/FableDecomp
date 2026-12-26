@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0063ec80   MATCH            PASS   CPlane
+
+WINS: 1
+  0063ec80 MATCH CPlane::??0CPlane@@QAE@XZ

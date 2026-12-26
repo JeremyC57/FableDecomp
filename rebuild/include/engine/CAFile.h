@@ -26,6 +26,9 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
 class CAFile : public CBaseClassNonCopyable {
 #endif
 public:
+#ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
+    CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated
+#endif
 #ifdef FABLE_RETAIL_CAFILE_ERRORCALLBACK
     // Retail opt-in (Codex pass17): original static callback chain, donor02dd7c60..a0.
 #ifdef _MSC_VER

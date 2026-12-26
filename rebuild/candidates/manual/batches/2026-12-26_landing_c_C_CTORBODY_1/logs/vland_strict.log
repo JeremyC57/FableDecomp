@@ -1,0 +1,76 @@
+addr       parity           behav  name
+00415c10   RELOCATION_MATCH PASS   CAFile
+00aab9a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aac580   RELOCATION_MATCH PASS   CSoundEmitterLH
+00aacf70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00becba0   RELOCATION_MATCH PASS   InitialiseCompositeSurfaces
+00c3f600   RELOCATION_MATCH PASS   CSalSwVoice
+00c564c0   RELOCATION_MATCH PASS   CSalOpenAL3DVoice
+00c56830   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c568c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c596a0   RELOCATION_MATCH PASS   CSalVoice
+01215220   RELOCATION_MATCH PASS   Unwind@01215220
+
+WINS: 11
+  00415c10 RELOCATION_MATCH CAFile::??0CAFile@@QAE@XZ
+  00aab9a0 RELOCATION_MATCH CASoundEmitter::??_GCASoundEmitter@@UAEPAXI@Z
+  00aac580 RELOCATION_MATCH CSoundEmitterLH::??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z
+  00aacf70 RELOCATION_MATCH CASoundReceiver::??_GCASoundReceiver@@UAEPAXI@Z
+  00becba0 RELOCATION_MATCH CEngineInternalPrimitiveMorphInfo::?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+  00c3f600 RELOCATION_MATCH CSalSwVoice::??0CSalSwVoice@@QAE@XZ
+  00c564c0 RELOCATION_MATCH CSalOpenAL3DVoice::??0CSalOpenAL3DVoice@@QAE@XZ
+  00c56830 RELOCATION_MATCH CSalOpenAL2DVoice::??_GCSalOpenAL2DVoice@@UAEPAXI@Z
+  00c568c0 RELOCATION_MATCH CSalOpenAL3DVoice::??_GCSalOpenAL3DVoice@@UAEPAXI@Z
+  00c596a0 RELOCATION_MATCH CSalVoice::??0CSalVoice@@QAE@XZ
+  01215220 RELOCATION_MATCH _global::Unwind@01215220
+addr       parity           behav  name
+004192b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aac4f0   RELOCATION_MATCH PASS   ~CSoundEmitterLH
+00aacea0   WARN STANDIN_LEAF ??_GCSoundEmitterLH@@UAEPAXI@Z (catalog CSoundEmitterLH::`scalar_deleting_destructor'; names another function)
+00aacea0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aad020   RELOCATION_MATCH PASS   CSoundReceiverLH
+00bed440   RELOCATION_MATCH PASS   CCompositeSurfaceInfo
+00c3f640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c564e0   MATCH            PASS   Is3D
+00c56850   RELOCATION_MATCH PASS   ~CSalOpenAL2DVoice
+00c568e0   RELOCATION_MATCH PASS   ~CSalOpenAL3DVoice
+00c596c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01216270   RELOCATION_MATCH PASS   Unwind@01216270
+
+WINS: 11
+  004192b0 RELOCATION_MATCH CAFile::??_GCAFile@@UAEPAXI@Z
+  00aac4f0 RELOCATION_MATCH CSoundEmitterLH::??1CSoundEmitterLH@@UAE@XZ
+  00aacea0 RELOCATION_MATCH CSoundEmitterLH::??_GCSoundEmitterLH@@UAEPAXI@Z
+  00aad020 RELOCATION_MATCH CSoundReceiverLH::??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z
+  00bed440 RELOCATION_MATCH CCompositeSurfaceInfo::??0CCompositeSurfaceInfo@@QAE@XZ
+  00c3f640 RELOCATION_MATCH CSalSwVoice::??_GCSalSwVoice@@UAEPAXI@Z
+  00c564e0 MATCH CSalOpenAL3DVoice::?Is3D@CSalOpenAL3DVoice@@UBE_NXZ
+  00c56850 RELOCATION_MATCH CSalOpenAL2DVoice::??1CSalOpenAL2DVoice@@UAE@XZ
+  00c568e0 RELOCATION_MATCH CSalOpenAL3DVoice::??1CSalOpenAL3DVoice@@UAE@XZ
+  00c596c0 RELOCATION_MATCH CSalVoice::??_GCSalVoice@@UAEPAXI@Z
+  01216270 RELOCATION_MATCH _global::Unwind@01216270
+addr       parity           behav  name
+00aab980   RELOCATION_MATCH PASS   CASoundEmitter
+00aac530   RELOCATION_MATCH PASS   CSoundEmitterLH
+00aacf40   RELOCATION_MATCH PASS   CASoundReceiver
+00aad0d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3e4b0   RELOCATION_MATCH PASS   ~CSalVoice
+00c3f760   RELOCATION_MATCH PASS   CSalSw2DVoice
+00c56810   RELOCATION_MATCH PASS   CSalOpenAL2DVoice
+00c56860   RELOCATION_MATCH PASS   Create3DVoice
+00c56cd0   RELOCATION_MATCH PASS   Create2DVoice
+00c59ba0   RELOCATION_MATCH PASS   CSalBaseVoice
+01216290   RELOCATION_MATCH PASS   Unwind@01216290
+
+WINS: 11
+  00aab980 RELOCATION_MATCH CASoundEmitter::??0CASoundEmitter@@QAE@XZ
+  00aac530 RELOCATION_MATCH CSoundEmitterLH::??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z
+  00aacf40 RELOCATION_MATCH CASoundReceiver::??0CASoundReceiver@@QAE@XZ
+  00aad0d0 RELOCATION_MATCH CSoundReceiverLH::??_GCSoundReceiverLH@@UAEPAXI@Z
+  00c3e4b0 RELOCATION_MATCH CSalVoice::??1CSalVoice@@UAE@XZ
+  00c3f760 RELOCATION_MATCH CSalSw2DVoice::??0CSalSw2DVoice@@QAE@XZ
+  00c56810 RELOCATION_MATCH CSalOpenAL2DVoice::??0CSalOpenAL2DVoice@@QAE@XZ
+  00c56860 RELOCATION_MATCH CSalOpenAL::?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+  00c56cd0 RELOCATION_MATCH CSalOpenAL::?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+  00c59ba0 RELOCATION_MATCH CSalBaseVoice::??0CSalBaseVoice@@QAE@XZ
+  01216290 RELOCATION_MATCH _global::Unwind@01216290

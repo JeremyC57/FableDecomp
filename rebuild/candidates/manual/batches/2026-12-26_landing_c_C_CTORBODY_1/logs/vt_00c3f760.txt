@@ -1,0 +1,13 @@
+00c3f760.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c3f760.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+00c3f760.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK

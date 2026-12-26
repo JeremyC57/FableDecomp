@@ -9,6 +9,9 @@
 class CSoundManagerLH;
 class CASoundReceiver : public CBaseClass {
 public:
+#ifdef FABLE_RETAIL_CASOUNDRECEIVER_INLINE_CTOR
+    CASoundReceiver() { }        // 0x00AACF40; opt-in: no PDB of the game has the class; the constructor is written out
+#endif
     virtual void SetPos(const C3DVector& position) = 0;                                 // slot 1
     virtual void MovePos(const C3DVector& position) = 0;                                // slot 2
     virtual void SetOrientation(const C3DVector& forward, const C3DVector& up) = 0;          // slot 3

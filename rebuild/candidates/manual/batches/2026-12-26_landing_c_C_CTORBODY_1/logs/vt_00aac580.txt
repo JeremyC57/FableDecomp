@@ -1,0 +1,5 @@
+00aac580.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aac580.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK

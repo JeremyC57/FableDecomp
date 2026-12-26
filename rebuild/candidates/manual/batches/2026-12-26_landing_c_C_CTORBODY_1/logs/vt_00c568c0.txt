@@ -1,0 +1,4 @@
+00c568c0.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK

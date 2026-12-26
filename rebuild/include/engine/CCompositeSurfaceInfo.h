@@ -16,6 +16,9 @@
 class CCompositeSurfaceCache;
 class CCompositeSurfaceInfo:public CBaseClass {
 public:
+#ifdef FABLE_RETAIL_CCOMPOSITESURFACEINFO_INLINE_CTOR
+ CCompositeSurfaceInfo() { }        // 0x00BED440; opt-in: both PDBs of the game flag it as written, not compiler-generated
+#endif
 #ifdef FABLE_RETAIL_CCOMPOSITESURFACEINFO_MORPH_PASS26
  CEngineTextureMorph& GetCurrentMorph()
  {

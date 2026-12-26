@@ -1,0 +1,14 @@
+??0?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@1@PAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@1@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+??0?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@QAE@XZ
+??0?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@1@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@QAE@XZ
+??1CASoundEmitter@@UAE@XZ
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@I@Z

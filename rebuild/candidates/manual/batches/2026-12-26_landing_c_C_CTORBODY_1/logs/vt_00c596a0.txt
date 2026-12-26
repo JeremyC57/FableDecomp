@@ -1,0 +1,7 @@
+00c596a0.obj ??_7CSalBaseVoice@@6B@ retail 012b5c10 slots 19 OK notes 0
+  BOUND 012b5c10 from the landed bindings; stored by the instruction at 00c3f3ed, 00c59ba8
+  0 OK 00c3f470 ??_ECSalBaseVoice@@UAEPAXI@Z ??_G by name
+00c596a0.obj ??_7CSalVoice@@6B@ retail 012b8f78 slots 17 OK notes 0
+  BOUND 012b8f78 from the landed bindings; stored by the instruction at 00c596a8
+  0 OK 00c596c0 ??_ECSalVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
