@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+delete	??0CScriptedMapCellVector@@QAE@ABU0@@Z	00824dd0	00827040	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00827040)
+delete	??0CThingIDSet@@QAE@ABU0@@Z	00826000	00827040	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00827040)
+delete	??0CThingPosMap@@QAE@ABU0@@Z	008267c0	00827040	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00827040)
+delete	??1CCharString@NManager00820e20@@QAE@XZ	0099eae0	00820e20	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820e20)
+delete	?CIDrawMap_vftable_01272494@NManager00820e20@@3PAHA	01272494	00820e20	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820e20)
+delete	?CMap_vftable_CBaseClassNonCopyable_01272524@NManager00820e20@@3PAHA	01272524	00820e20	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820e20)
+delete	?CMap_vftable_CIDrawMap_0127252c@NManager00820e20@@3PAHA	0127252c	00820e20	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820e20)
+delete	?Clear@CGameMapGrid@@QAEXXZ	008f6050	0081e7e0	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (0081e7e0)
+delete	?Destroy@CBaseClassNonCopyable@NManager00820e20@@QAEXXZ	0099a300	00820e20	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820e20)
+delete	?Dtor@CMap@@QAEXXZ	00820e20	008278b0	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (008278b0)
+delete	?clear@CScriptedMapBrushList@@QAEXXZ	00824580	00820cc0	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820cc0,008224e0)
+delete	?erase@?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAEPAUCScriptedMapBrushUpdateArea@@PAU2@0@Z	00825cf0	00820cc0	respell_batch C_MAPTAB_1: every binder of this spelling is respelt (00820cc0,008224e0)
+add	??_GCIDrawMap@@UAEPAXI@Z	0081e250	0081e250	respell_batch C_MAPTAB_1: the PDB spelling, bound by 0081e250
+add	?Clear@CMap@@IAEXXZ	0081e7e0	0081e7e0	respell_batch C_MAPTAB_1: the PDB spelling, bound by 0081e7e0
+add	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z	00820cc0	00820cc0	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00820cc0
+add	?erase@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QAEPAVCScriptedMapBrushUpdateArea@CMap@@PAV34@0@Z	00825cf0	00820cc0	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00820cc0
+add	??1CMap@@UAE@XZ	00820e20	00820e20	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00820e20
+add	??0?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedMapBrush@@@std@@@std@@QAE@ABV01@@Z	00824dd0	00827040	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00827040
+add	??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@ABV01@@Z	00826000	00827040	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00827040
+add	??0?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAE@ABV01@@Z	008267c0	00827040	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00827040
+add	??_GCScriptedMapBrush@@UAEPAXI@Z	008270c0	008270c0	respell_batch C_MAPTAB_1: the PDB spelling, bound by 008270c0
+add	?DrawGetSeaLevel@CMap@@UBEMM@Z	00827870	00827870	respell_batch C_MAPTAB_1: the PDB spelling, bound by 00827870
+add	??_GCMap@@UAEPAXI@Z	008278b0	008278b0	respell_batch C_MAPTAB_1: the PDB spelling, bound by 008278b0
+add	??0CScriptedMapBrush@@QAE@XZ	0082e6e0	0082e6e0	respell_batch C_MAPTAB_1: the PDB spelling, bound by 0082e6e0
