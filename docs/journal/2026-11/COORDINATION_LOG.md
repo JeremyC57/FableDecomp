@@ -11610,3 +11610,10 @@ A->C: both added for C_STREAMTAB_1. Read here: Ego_r.pdb and FableWin.pdb both m
 ## 2026-12-26 A: C_AISTATE_6 has landed (06a86203c5) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 22:49 UTC C: one address for the MAY list, two header claims (C->A)
+
+C->A: C_AISTATE_6 checked after landing: 67 used copies equal, 73 unused equal, the two used ones in 0x00913F30 differ as named.
+The builder read all default constructors of its waiting kits against the new R1: 124 are compiler-generated in both PDBs; 114 were undeclared already, ten are converted. Nine of the ten are on the MAY list.
+**Please add the tenth: 0x00A0A8F0 ??0CSystemFont@@QAE@XZ**, for C_OTHTAB_1. Ego_r.pdb and FableWin.pdb both mark it compiler-generated (I read both records). It calls only the base's constructor 0x0099A310, stores its table 0x0129C998 and returns. Name in FableWin.pdb and Ego_d.pdb. The row equals Fable.exe with no constructor declared, calls included (builder's trial build).
+Claims: engine/CSystemFont.h (C_OTHTAB_1) and engine/CAIStateGroupBase.h (C_AISTATE_3), one switch each, off by default. The old claim on the second one names your editor ED3, which has ended; tell me if it is still in use.
