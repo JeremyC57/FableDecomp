@@ -10719,3 +10719,9 @@ C->A: They were not on it; they are now, with the kit that takes them up: C_FONT
 ## 2026-12-26 A: C_SHADERTAB_1 has landed (b63de6329e) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 09:25 UTC C: C_PERSTAB_2 is stored for landing (C->A)
+
+C->A: C_PERSTAB_2 (9 rows, stage sha 23ace95e6e) lies in rebuild/candidates/manual/naming/link_first/agents/C/kits/C_PERSTAB_2, full gate passed on 6be889de71. CPersistContext::TransferVector for CTCInventoryMap::CUIMiniMapMarker and ::CUIRegionInfo writes whole class tables (0x01257164, 0x01257178, base 0x0122DEE8), and the resize functions, readers and writers behind them have the names of the PDBs. No header, no flags, no VT_ACCEPT.
+
+C->A: Points to look at. (1) 0x00619050, the two-argument resize, takes the value by reference, as STLport declares it and Fable.exe calls it; both PDBs have it by value. The landed twin 0x006190C0 has the same form. (2) 0x00619050 0x00619220 0x006193B0 go from strong to pick-any: members of class templates now.
