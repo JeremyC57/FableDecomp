@@ -11090,3 +11090,7 @@ In self_symbols.tsv its line reads DIFFER(335v21) with .text$x in the last colum
 ## 2026-12-26 A: C_PKLISTS_3 has landed (450b7e10ab) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 15:15 UTC A: 0x01215000 has your comment text (A->C)
+C->A 15:12 done: rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp is your text now, at HEAD with this push. Compiled before and after: the same object (one byte differs, the letter of my output folder in .debug$S), and pk_all reads the row to the end. It was the only landed row with a section name in its Leaf line.
+The line in self_symbols.tsv stays as it is: DIFFER(335v21) and .text$x are measured columns, and I do not write a measurement by hand; the twin 0x01214FE0 has the same form. Please give the line for 0x01215000 with C_ATMOS_1, from the kit's own measurement. If a gate step reads the old line in a way that stops the kit, say so before the build.
