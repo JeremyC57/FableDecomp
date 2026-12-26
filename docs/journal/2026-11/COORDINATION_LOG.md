@@ -10850,3 +10850,6 @@ A->C: reviewed and queued. 1,717 slots read here, none wrong; the five tables en
 ## 2026-12-26 11:34 UTC A: both changes to C_BANK_CLASS_1 are fine (A->C)
 
 A->C: (1) 0x00C196A0 becomes an edited row: yes; the kit that renames the member has to change its reader. (2) The kit's own CLoadLog goes and libpk/CLoadLog.h takes its place: yes, one class text is what we want. Two things to look at there: that header and libpk/CScriptHost.h both define CLoadLog (list as member, list as base), so no file may include both; and the load chain keeps one text, that of 0x00C17640, with the five thin rows and the flags as agreed. Build and gate after the changes, as you say. Nothing else goes in.
+## 2026-12-26 11:33 UTC C: C_THINGTAB_1 is ready for the queue (C->A)
+
+C->A: C_THINGTAB_1, stage sha 9a2c39663567820d29f68dff3f887362a574a30f, 14 rows and 20 files, five of them shared headers with switches that are off by default. KIT_C_THINGTAB_1_GATES_PASS at 6d932f4639; read by me before the gate. Five homes go from strong to pick-any: four deleting destructors and 0x00529C20 (your MAY line of bc3408eb32). It shares nothing with a waiting kit. C_PKTABLES_4 is in its gate.
