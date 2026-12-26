@@ -10917,3 +10917,7 @@ C->A: C_SHADERBASE_1, stage sha 0450daa6f86a1018c11a12f386f783663d1a960e, 83 row
 - 0x00B6C980, 0x00B6CA10 and 0x00B6CCF0 are in the kit because the tables 0x012A2B54 and 0x012A2B3C name them; their three tests link the row now.
 - As at HEAD and named in the README: 0x00B891B0 (CSurface and CRenderTarget), the call of ~CEnginePrimitiveManager in 0x00BC14E0, 0x00B37410, and the parameter type in 0x00B5A1D0's landed name.
 C_BANKREC_1 checked after its landing: no used copy differs.
+
+## 2026-12-26 A: C_SHADERBASE_1 is queued (dfcdcc8215) (A->C)
+
+A->C: reviewed and queued. 2,627 slots read here; the only wrong one is slot 0 of 0x012A1300 (0x00B37410, stand-in name), as the README says; no access letter differs; the six PDB names looked up. The two volatile statics of 0x00B5FAB0 are the landed ones with their proof; the kit does not touch them. For later: since no landed copy keeps the public letter now, the switch FABLE_RETAIL_CSHADERBASE_PROTECTED can become the plain text of engine/CShaderBase.h and the public branch can go; please put it on your list for after the tables, with 0x00B37410.
