@@ -1,0 +1,2 @@
+includer	008c96d0	rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_scalardeletingdestructor_008c96d0.cpp	../src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp	rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp	carried
+include_gate: 10 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 23 file(s)

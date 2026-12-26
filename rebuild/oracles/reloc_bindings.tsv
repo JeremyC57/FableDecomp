@@ -28116,9 +28116,7 @@ _time	00bfed22	008405f0
 ??_7CCreatureAction_ScorpionCharge@@6B@	01281024	008c4ea0
 ??_7CCreatureAction_ScorpionChargeStrike@@6B@	01281184	008c4f50
 ?Detach@CTCDParticleEmitter@@QAEXXZ	006e0de0	008c52c0
-??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	008c94d0	008c8c30
 ??_7CCreatureAction_BanditKingUnstuck@@6B@	01281d9c	008c8c30
-??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c95b0	008c8f70
 ??_7CCreatureAction_BanditKingAttack@@6B@	01281b0c	008c9410
 ??_7CCreatureAction_HobbeLungeAttack@@6B@	0128206c	008c9cc0
 ??_7CCreatureAction_NymphSummonOutOf@@6B@	01282354	008ca600
@@ -48044,3 +48042,12 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z	0097ca00	0097ca00
 ??0CCreatureAction_MagicBlast@@QAE@AAVCThingCreatureBase@@ABV1@@Z	00982150	00982150
 ??_GCCreatureAction_MagicBlast@@UAEPAXI@Z	009821e0	009821e0
+?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ	008c8c30	008c8c30
+??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z	008c94d0	008c8c30
+?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	008c8f70	008c8f70
+??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008c95b0	008c8f70
+?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	008c91e0	008c91e0
+?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	008c9610	008c9610
+??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z	008c9620	008c9620
+??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z	008c96d0	008c96d0
+?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	008c98e0	008c98e0

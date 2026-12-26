@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_BanditKingUnstuck@@QAE@ABV0@@Z
+EQ	EQ	008c96d0	b,c	pickany	30	30	n	y	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z

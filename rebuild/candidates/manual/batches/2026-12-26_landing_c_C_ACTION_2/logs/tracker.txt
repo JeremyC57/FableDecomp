@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	008c94d0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z
+MOVE	008c95b0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008c9610	rtti_identified	->	agree_pdb	1	?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+MOVE	008c9620	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008c96d0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z
+MOVE	008c98e0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

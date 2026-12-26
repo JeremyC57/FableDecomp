@@ -1,0 +1,8 @@
+SAME	0x008C9620 new self (pickany) v 0x008C8C30 (pickany): ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008C9620 new self (pickany) v 0x008C8F70 (pickany): ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008C9620 new self (pickany) v 0x008C91E0 (pickany): ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008C96D0 new self (pickany) v 0x008C8C30 (pickany): ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008C96D0 new self (pickany) v 0x008C8F70 (pickany): ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008C96D0 new self (pickany) v 0x008C91E0 (pickany): ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008C96D0 new self (pickany) v 0x008C9620 (pickany): ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008C96D0 new self (pickany) v 0x008C98E0 (pickany): ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z [comdat_cmp IDENTICAL]

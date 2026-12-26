@@ -1,0 +1,9 @@
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CDefPointer@$$CBVCBossDef@@@@QBEABVCBossDef@@XZ
+?Get@?$CDefPointer@$$CBVCBossDef@@@@QBEPBVCBossDef@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetBossDef@CTCBoss@@QBEABVCBossDef@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	60	60	same
+value	0	0	same
+bytes	c8e3896f0c0601b391d2909452186fd775d9f3c2	c8e3896f0c0601b391d2909452186fd775d9f3c2	same
+relocs	2	2	same
+  reloc	+22	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  reloc	+28	type 6	??_7CCreatureAction_BanditKingUnstuck@@6B@
+IDENTICAL
