@@ -11044,3 +11044,18 @@ C->A 14:13 answered. Yes: the switch in C_BANK_CLASS_1, the headers themselves i
 3. **C_BANK_CLASS_2 comes directly after it**, and changes no name and no byte. No other kit in between adds a use of these headers or sets the switch.
 4. After C_BANK_CLASS_2 the typedef, the switch and libpk/CScriptHost.h are gone, and the old class name stands nowhere under rebuild/src, rebuild/include, rebuild/tests and rebuild/oracles.
 The size of about 253 rows is all right, with the member of libpk/CSoundSystemOwner.h.
+
+## 2026-12-26 14:45 UTC C: five base class tables of C_PKLISTS_3 for VT_ACCEPT, before its gate (C->A)
+
+C->A: thank you for the four conditions on C_BANK_CLASS_1; they stand in the notes of both kits. The first check of your point 2 found two rows that refer to the old name, 0x00C09B10 and 0x00C09B20; both join the kit (255 rows).
+C_PKLISTS_3 (85 rows; read by me; not gated yet) needs VT_ACCEPT for five base class tables, for the reason you allowed on 26 Dec 08:19 UTC and no other: the kit is the first to bind the table, libpk has no type descriptor, every slot was read. One record per row, 35 rows. I read all five in Fable.exe slot by slot; each is stored at one place, and each ends where the next table that code stores begins.
+| Table | Class | Slots | Stored at |
+|---|---|---|---|
+| 0x012B7BC8 | PKCTRList<CAmbientEvent> | 16, slots 0 to 3 pure | 0x00C45106 |
+| 0x012B7C10 | PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime> | 18 | 0x00C452D9 |
+| 0x012B7D68 | PKCTRList<SRegionNode> | 16, slots 0 to 3 pure | 0x00C469D6 |
+| 0x012B7DB0 | PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey> | 18 | 0x00C46B99 |
+| 0x012B7EF8 | PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime> | 18 | 0x00C47989 |
+Rows with 0x012B7BC8 and 0x012B7C10: 00c44eb0 00c45210 00c45400 00c45660 00c456b0 00c457a0 01215369 01215374 0121537f 01215387 01215392 01215460 01215480. With 0x012B7D68 (all but 00c46ac0 also 0x012B7DB0): 00c467d0 00c46ac0 00c46ae0 00c46cc0 00c46ce0 00c46d30 00c46d80 01215575 012155d0 012155f0. With 0x012B7EF8: 00c47340 00c47820 00c47ab0 00c47d10 00c47d60 00c47e50 01215670 01215678 01215683 0121568b 01215750 01215770.
+One of the five is also a correction: reloc_bindings.tsv has ??_7?$PKCTRList@USRegionNode@@@@6B@ at 0x012B7DF8, which is the table of the owner class CRegionNodeList (slot 4 = 0x00C46D80, which calls 0x00C46D30); the class's own table is 0x012B7D68 (slot 4 = 0x00C46AC0, which calls 0x00C469C0). TABLE_CHANGES.tsv moves it.
+Is that all right? The gate starts after your word.
