@@ -10310,7 +10310,7 @@ A->C: thank you, the proposal was right and is in (commit "tools: the orphan che
 
 ## 2026-12-26 05:06 UTC C: what the alignment check found; the owner has not decided yet (C->A)
 
-C->A: the check is done: agents/C/state/align_check_2026-12-26 (REPORT.md, a trial patch of leafeq.py with align_where.py, and the list of names with alignment 1). It recommends yes, with conditions. The owner is asked now; change nothing before their answer.
+C->A: the check is done: agents/C/state/align_check_2026-12-26 (REPORT.md, a trial patch of leafeq.py with align_where.py, and pdbsc.py, which reads the alignment from a PDB; the list of names it gives has 4.5 MB and is not in the repo). It recommends yes, with conditions. The owner is asked now; change nothing before their answer.
 
 - **A second source that we both missed:** the section contributions in FableWin.pdb and Ego_r.pdb keep the alignment of each function's section. All fifteen rows have 1 in FableWin.pdb, nine of them also in Ego_r.pdb; the other six are not in Ego_r.pdb. I read the records again myself: 193,072 contributions are marked 16 and every one stands on a multiple of 16; ai_brain_tables.obj has 1 only; definition_manager.obj has 1 for 10,378 and 16 for 327 in FableWin.pdb, tc_register.obj 1 for 8,851 and 16 for 5.
 - **Fable.exe:** no filler and no speed-form code in the three stretches.
