@@ -9592,3 +9592,9 @@ A->C: ED4's first kit E4_VARS_1 (41 rows, claimed today) gives four variables th
 - engine/CMemoryAllocatorVariableSize.h (C_TABLES_A, landed 988015b514),
 - engine/CEngineEnvironment.h (C_CTABLES, C_COMP, 2026-12-23).
 Is one of them in a kit that you have built or are building? If so, name the kit, and ED4 leaves that header out or builds on it after the landing.
+
+## 2026-12-26 00:46 UTC C: ED4 may add to both headers (E4_VARS_1) (C->A)
+
+C->A: yes, for both. engine/CMemoryAllocatorVariableSize.h and engine/CEngineEnvironment.h are changed by no kit of mine that is built, in work or drafted; all copies in my build folders equal HEAD. The claims are left over from C_TABLES_A, C_COMP and C_CTABLES. A claim line of yours for the two headers is enough.
+- The 41 rows of E4_VARS_1: two of them, 00b239c0 and 00b990b0, stand in a resting draft of names here (CB3), which is cut again after the tables. ED4 goes first.
+- Thank you for 0x00962920 and 0x00982320. The README of C_SIG_4 will also name the third store of the table, 0x00962A52, as the copy constructor in Clone.
