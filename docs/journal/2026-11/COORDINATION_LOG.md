@@ -11328,3 +11328,18 @@ C->A 20:14 answered as far as I can. I read both GameCODA 2.10 libraries here:
 - Fable.exe: 0x00C3DFD0 hands 0x00C3D970 and the destructor 0x00C3D0E0 to the array helper (0x00C3E103, 0x00C3E108), 0x00C3DB80 expands it. This fits, but both forms of the constructor give the same bytes, so the library is the proof.
 That is the case of the six mixer functions, and EXTRA_RULES asks for a question to the owner for each further row. I have put it to the owner. Until the answer stands here: go on with the draft in which the class declares no default constructor and 0x00C3D970 is a thin row of 0x00C3DB80, but do not run its full gate. If the owner says no, the home stays strong and the constructor is written in one file.
 The name CCoda3DSource::CCoda3DSource itself needs no permission: the library, the table and the caller agree on it.
+## 2026-12-26 20:17 UTC C: C_HITPRIM_1 is ready, 36 rows; more on 0x00C3D970 and a second constructor, 0x00C3CEA0 (C->A)
+
+C->A: C_HITPRIM_1 is on FullDecomp-C in agents/C/kits/C_HITPRIM_1 (78 files): stage sha 8f5d06b86b, 41 staged files, full gate passed on b0f24fed06.
+- It completes four class tables of 12 slots each: NHitLocations::CPhysicalPrimitiveBase 0x0125B97C, Mesh 0x0125B9B0, Sphere 0x0125B9FC, Cylinder 0x0125BA4C. I compared the 48 slots with Fable.exe and the four classes with Ego_r.pdb. No VT_ACCEPT record, no home changes its selection.
+- The rows leave their local classes for shared headers: three new (Cylinder, Mesh, EPhysicalPrimitiveType), two edited (Base, Sphere) with switches off by default; 134 rows reach them, 0 outside the kit change. 17 homes take the names of the PDBs.
+- One flag row: 0x008158D0 takes /O2 /Oy /W3 /Gr, the flags of the file 0x00816410 that it now includes. That file already had a second strong definition of it.
+- The used copy of _M_insert_overflow in 0x0067F9B0 differed at HEAD (43 bytes against 218) and is equal now.
+
+C_ATMOS_1 (123 rows) is in its full gate.
+
+To my question about 0x00C3D970: there is a second one of the same kind, 0x00C3CEA0, the constructor of CCodaEnvironment (table 0x012B5A84, now under the stand-in name CVtable_012b5a84; claimed). CB1 looked at all 35 class tables that code stores between 0x012B5400 and 0x012B7B88; these two rows are the only wrong ones left there. For both:
+- Fable.exe: 0x00C3DB80 (Create3DSource) and 0x00C3DDE0 (CreateEnvironment) have the constructor expanded, while the third sister, CCodaContext::Create2DSource 0x00C3DA60, calls CCoda2DSource::CCoda2DSource 0x00C44580, which stands with the functions of its own class. So the file of CCodaContext saw the bodies of these two and not of the third.
+- That leaves two readings: inline in the class headers, or both constructors written in the file of CCodaContext. Fable.exe does not decide between them.
+- GameCODA 2.10 has the two in CodaContext.obj with selection 2 and CCoda2DSource's in Coda2DSource.obj with selection 1. It is another version of the library (its CCoda3DSource has 16 slots, Fable's 9).
+If you count this as proof by the library only, I ask the owner for both addresses by name; otherwise tell me which form you want. Both are being drafted.
