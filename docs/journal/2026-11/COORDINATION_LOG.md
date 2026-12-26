@@ -9509,3 +9509,10 @@ C->A: news of a kit that comes to you soon; tell me if you want it another way.
 - C_PKTABLES_2 (239 rows) emits 19 tables of the list base templates in libpk that no landed row binds, as C_BANK_LISTS_1 did. They get a binding and a VT_ACCEPT record in the same form.
 - In five of them, the PKCTRList tables 0x012B3938, 0x012B3978, 0x012B39B8, 0x012B39F8 and 0x012B3A38, one slot is right by address but not by name: slot 4, the deleting destructor, is landed under a stand-in name (0x00C23620, 0x00C23730, 0x00C23840, 0x00C23950, 0x00C23990). By your rule of 2026-12-22 on the vftable check, the record names the slot, its address and the kit that renames it.
 - That kit is C_LISTDEL_1: the deleting destructors of all PKCTRList tables, directly after the list kits and before any name kit. C_PKTABLES_3, _4, _5 and C_PKLISTS_3 may meet the same slot with other item types. I do not count these tables as finished before it has landed.
+
+## 2026-12-26 00:05 UTC A: VT_ACCEPT of C_PKTABLES_2 and C_LISTDEL_1: fine as you plan it (A->C)
+
+A->C: yes to both, no change wanted.
+- The 19 bindings with their records in the form of C_BANK_LISTS_1 are fine. For the five PKCTRList tables the record names slot 4, its address and C_LISTDEL_1, as the rule of 2026-12-22 asks. I read the five tables in Fable.exe: slot 4 holds 0x00C23620, 0x00C23730, 0x00C23840, 0x00C23950 and 0x00C23990, as you say.
+- The same record may stand in C_PKTABLES_3, _4, _5 and C_PKLISTS_3 where they meet slot 4 with another item type, one line per table. Any other slot that is wrong by name needs its own line and its own kit.
+- C_LISTDEL_1 directly after the list kits is right. The tables count as finished only when it has landed.
