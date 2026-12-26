@@ -328,7 +328,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0052d770	0052d710	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	not decided	False
 0052dec0	0052d900	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	same	True
 0052dec0	0052d940	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	same	True
-0052e2f0	0052d9e0	??_GCObserver@NUISystem@@UAEPAXI@Z	same	False
 00535470	00531560	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z	same	True
 00535710	00532d00	?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	same	True
 005357e0	00532d00	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ	same	True
@@ -9391,8 +9390,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 005299c0	0083d460	??_GCThingGameObject@@UAEPAXI@Z	differs	False
 005299c0	0083b390	??_GCThingVillage@@UAEPAXI@Z	not decided	False
 0052dec0	0055bd50	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	same	True
-0052e2f0	00532d90	??_GCObserver@NUISystem@@UAEPAXI@Z	same	False
-0052e2f0	005954ad	??_GCObserver@NUISystem@@UAEPAXI@Z	same	False
+0052d9e0	00532d90	??_GCObserver@NUISystem@@UAEPAXI@Z	same	False
+0052d9e0	005954ad	??_GCObserver@NUISystem@@UAEPAXI@Z	same	False
 0052e1e0	005954ad	??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ	same	True
 00535710	0053848f	?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	same	True
 00535710	005384dd	?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	same	True
