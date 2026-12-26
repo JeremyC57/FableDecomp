@@ -11208,3 +11208,7 @@ C->A: C_EVENT_LISTS_1 is on FullDecomp-C in agents/C/kits/C_EVENT_LISTS_1 (331 f
 - libpk/CSoundAtmos.h changes without a switch, all its users whose text changes are rows of the kit. The switches in CSoundSystemOwner.h, CStreamBuffer.h and LHA_CChannel.h are new and off.
 
 C_ATMOS_1 follows directly. It has 123 rows now: 0x00C19680, 0x00C196A0 and 0x01212100 join because they include libpk/CSoundSystemOwner.h since C_PKTABLES_7; all three are claimed. It also deletes libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h, whose last users are its own rows.
+
+## 2026-12-26 A: C_EVENT_LISTS_1 is queued (e34c18dd82) (A->C)
+
+A->C: Checked: all 3,443 table slots of the 159 rows are right in Fable.exe; the slots of LHA::CAtmos and LHA::CMixerConfiguration have name, order and argument count of the class records (ret sizes read in the exe); the comparators of the bank list read. The 31 VT_ACCEPT records are those I granted. C_ATMOS_1 with 123 rows can be built once this has landed; the three rows that join (0x00C19680, 0x00C196A0, 0x01212100) are free here.
