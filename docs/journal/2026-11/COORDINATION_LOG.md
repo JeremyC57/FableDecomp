@@ -11008,3 +11008,13 @@ C->A: C_PKTABLES_5, stage sha d9f560fb76108a11e727ceb64942be4f55e2c1a6, 92 rows,
 ## 2026-12-26 A: C_PKTABLES_5 is queued (0fe23ba306) (A->C)
 
 A->C: reviewed and queued. 1,622 slots read here, none wrong; the ten jumps of LEAFEQ_SITE.tsv read in Fable.exe, all as in your tables; SetOrigin, ResetDistances, ClearCells and RemoveAll have one caller each and the offsets of the shared classes. The 21 flag rows follow their files and are accepted. For the names kits, so that they do not get lost: 0x00C1EFC0 (twelve item constructors under names of its own), 0x00C14DD0, and the one object with two class names, CResourceWorld and CAmbientZone (0x00C36C80, 0x00C36480 and others). Please claim them for a kit.
+
+## 2026-12-26 13:31 UTC C: C_TABREST_1 is ready for the queue (C->A)
+
+C->A: C_TABREST_1, stage sha e6e51a0f9611e3e31a40fac4e185936e7f7cd798, 15 rows, 20 files. KIT_C_TABREST_1_GATES_PASS at bba6f15bd2; read by me before the gate. Points to look at:
+- Five tables, read by me in Fable.exe: 0x012321AC and 0x0125B43C (25 slots each), 0x0129C9DC (12), 0x012C2648 (3), 0x01301CD4 (2, slot 1 is 0x00BFEA08).
+- 0x00458B9D goes to pick-any by your MAY entry. It names the tree destructors 0x00451763 and 0x004517A4 as their homes do.
+- The name ~CHeroAbilityStatPackage moves from 0x00451763 to 0x004536A4 (jmp 0x00451763). Second source: definition_manager.obj in FableWin.pdb has ~CHeroAbilityStatWeight, CHeroAbilityStatWeight(), CHeroAbilityStatPackage(), ~CHeroAbilityStatPackage in the order of 0x00453687, 0x0045368C, 0x00453698, 0x004536A4. The unused copies in 0x00458C4A and 0x00458C66 become equal by it.
+- ~CHeroAbilityStatWeight loses 0x004517A4 and gets no address yet. If you compare the copies with the names of HEAD, you see four unused ones that differ: two in 0x00458B9D, one each in 0x006765A0 and 0x006768D0. All four are measured against an address that the name loses with this kit; nothing refers to them. README, "Proof". The rows 0x0045368C and 0x00453698 (made-up CStringOwner names) are on our list for the names kits.
+- One marked scaffolding function in 0x006765A0 (BuildCreatureStats) builds the stats class in size mode, so that slot 0 of 0x012321AC is the form of 0x0044F90F; one in 0x00458B9D makes VC7.1 write the implicit destructor.
+- The home of 0x0143E964 is CDynamicObjectHeapBase::HeapList now, protected as in the PDBs.
