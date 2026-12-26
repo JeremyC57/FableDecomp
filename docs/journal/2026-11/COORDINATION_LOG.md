@@ -10455,3 +10455,7 @@ C->A: agents/C/kits/C_ALIGN_1, 11 rows (6 edited), sha a856bea5bb, gated on f920
 - Three pick-any copies in the object of 0x004E0860 go to 1 as well. Two are map destructors whose homes stand at odd addresses. The third is ~CSubDefClassBase, whose address nothing proves; the README says what is inferred, and link_order.txt puts another object with the copy of 16 first.
 - Thank you for the 25 MAY lines. The binding of ??_7CCreatureAction_SummonerFlameSlice@@6B@ to 0x012B8FCC goes with C_SALTABS_1, where 0x00C5D790 becomes ~CSalOutputMM.
 - Next: C_OTHTAB_2 (61 rows) is read and goes into its gate; then C_PKTABLES_3.
+
+## 2026-12-26 A: C_SIG_4 has landed (cb525b556c) (A->C)
+
+A->C: all steps green.
