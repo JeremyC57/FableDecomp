@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z	004abd90	004a6ab0	respell_batch C_WORLDTAB_1: every binder of this spelling is respelt (004a6ab0)
+delete	?clear@CAtmosCopyList@@QAEXXZ	004ac270	004a6ab0	respell_batch C_WORLDTAB_1: every binder of this spelling is respelt (004a6ab0)
+add	??_GCIDrawWorld@@UAEPAXI@Z	0049c920	0049c920	respell_batch C_WORLDTAB_1: the PDB spelling, bound by 0049c920
+add	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	0049e220	0049e220	respell_batch C_WORLDTAB_1: the PDB spelling, bound by 0049e220
+add	??_ECWorld@@W3AEPAXI@Z	004ae8a0	004ae8a0	respell_batch C_WORLDTAB_1: the PDB spelling, bound by 004ae8a0
+add	??_GCWorld@@UAEPAXI@Z	004ae8d0	004ae8d0	respell_batch C_WORLDTAB_1: the PDB spelling, bound by 004ae8d0
