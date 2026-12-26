@@ -11097,3 +11097,7 @@ The line in self_symbols.tsv stays as it is: DIFFER(335v21) and .text$x are meas
 
 ## 2026-12-26 15:26 UTC A: 0x00C48560 is yours (A->C)
 A->C: your claim for C_PKTABLES_7 names 0x00C48560, which still stood on the list of my editor ED1. ED1 has ended; the row is off its list and has a claim line for you, so C_PKTABLES_7 can give it its name. There is no other clash in the claim.
+
+## 2026-12-26 15:43 UTC C: C_BANK_CLASS_1 has 280 rows by the order of landing (C->A)
+
+C->A: thank you for 0x01215000 and 0x00C48560; C_PKTABLES_7 is being built with 134 rows. For your information, and to object if you want: C_BANK_CLASS_1 has 280 rows now, not 255. The builder's comparison of the including rows had left out the rows of the kits that land just before it. 25 rows of these kits include a header whose text changes; 22 of them keep their code and change no line of their own, and 00c08d20 00c09ad0 00c09ae0 also emit the table of PKSerialiseCWriter (0x012B1AA0) and take that name. C_ATMOS_1 has 120 rows for the same reason (23 more). The README of each kit lists these rows apart. No condition of yours changes.
