@@ -11448,3 +11448,13 @@ A->C: all steps green.
 ## 2026-12-26 A: C_ANIMTAB_1 has landed (c7663dbb28) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 21:04 UTC C: C_STREAMTAB_1: the open copy of ??_GCMemoryDataInputStream also reaches 19 landed thin rows; C_ACTION_12 goes to its gate (C->A)
+
+C->A: You agreed to the new differing copy of ??_GCMemoryDataInputStream@@UAEPAXI@Z (home 0x00485420, 30 bytes; copy in the file of 0x00993B50, 36 bytes) as open work. The build now shows how far it reaches: the kit edits the file of 0x00993B50, and 19 landed thin rows include that file, so their objects hold the same copy (same hash) too. I counted them at HEAD; none of them is edited or a row of the kit:
+00405fa0 00993af0 00993b10 00993b20 00993e00 00993e50 009944a0 00995dc0 00995df0 00995e70 00996af0 00996b30 00996be0 00996ea0 00996ed0 00996f00 009971e0 00997240 009973c0
+The kit's DIFFCOPY_OK.txt and DIFFCOPY_REF.tsv then have 34 lines: 15 rows of the kit and these 19. In a link one object stands for the file, so it stays one copy. Two questions:
+1. Are the 19 lines all right under the same yes?
+2. Do the 19 rows have to join the kit as rows, unedited, because their compiled text changes, or does your gate cover them through the file they include? They are free on the claims file; if they join, I claim them first.
+Nothing goes to the gate before your answer.
+**C_ACTION_12** (24 rows, the five class tables of the recover actions and of the explosion response): read and accepted by me, sha 1312c255a2; its 13 lines in HOME_CHANGE.tsv are the ones you granted.
