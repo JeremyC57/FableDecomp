@@ -1,0 +1,32 @@
+01213836.obj ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@ retail 012b45a0 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b45a0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b45a0 from the landed bindings; stored by the instruction at 00c2c449
+  BAD the address 012b45a0 is no landed class table: only the kit binds it
+  4 OK 00c2c460 ??_E?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b45e8 starts here, stored by the instruction at 00c2bdca
+01213836.obj ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail 012b44c8 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b44c8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b44c8 from the landed bindings; stored by the instruction at 00c2bfb6
+  BAD the address 012b44c8 is no landed class table: only the kit binds it
+  4 OK 00c2c0a0 ??_E?$PKCTRList@VCSoundEmitter@@@@UAEPAXI@Z ??_G by name
+  END next table 012b4508 starts here, stored by the instruction at 00c2c0ec
+01213836.obj ??_7?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@6B@ retail 012b4558 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4558: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4558 from the landed bindings; stored by the instruction at 00c2c2f9
+  BAD the address 012b4558 is no landed class table: only the kit binds it
+  4 OK 00c2c420 ??_E?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b45a0 starts here, stored by the instruction at 00c2c449
+01213836.obj ??_7CEmitterKeyIndex@@6B@ retail 012b4510 slots 18 OK notes 0
+  BINDING_BY_KIT 012b4510: HEAD binds no such name; HEAD's names of this address: ??_7CContainerB_00c2bd90@@6B@, ??_7CContainerB_00c2be10@@6B@, ??_7CVtable_012b4510@@6B@
+  BOUND 012b4510 from the landed bindings; stored by the instruction at 00c2bdf1, 00c2be3f, 00c2c18d
+  4 OK 00c2c2d0 ??_ECEmitterKeyIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b4558 starts here, stored by the instruction at 00c2c2f9
+01213836.obj ??_7CEmitterSourceIndex@@6B@ retail 012b45e8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b45e8: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c2bd90@@6B@, ??_7CContainerA_00c2be10@@6B@, ??_7CVtable_012b45e8@@6B@
+  BOUND 012b45e8 from the landed bindings; stored by the instruction at 00c2bdca, 00c2be5f, 00c2c4b0
+  4 OK 00c2c570 ??_ECEmitterSourceIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b4630 starts here, stored by the instruction at 00c2c6b4
+01213836.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
