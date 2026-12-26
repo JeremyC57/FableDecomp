@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp b/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
+index 4eec186..cbf4401 100644
+--- a/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
++++ b/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
+@@ -65,13 +65,10 @@ class CThing { public:
+ //   forwarder ??B -> inline GetString) replace the local CCharString model and the made-up N_00415dd0 overload pair. In this TU the
+ //   explicit GetString is called out of line (0x00415D70) and AnimExists's implicit conversion argument calls ??B (0x00415DD0).
+ 
+-class CAnimFilterBase { public:                                 // vtable 0x0122FFCC
+-    virtual ~CAnimFilterBase() { }
+-    virtual void v01();
+-};
+-struct CAnimFilterNoGroup : CAnimFilterBase {            // vtable 0x0122FFDC
+-    virtual void v01();
+-};
++#define FABLE_RETAIL_CANIMFILTER
++#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "engine/CAnimFilterNoGroup.h"
+ class CAnimationSet {
+ public:
+     bool AnimExists(CCharString const&a0, CAnimFilterBase const&a1) const;   // 0x005DC2E0 (Ego_r.pdb ?AnimExists@CAnimationSet@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z)

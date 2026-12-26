@@ -1,0 +1,87 @@
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp
+index 1b181e8..2a5699e 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp
+@@ -12,46 +12,41 @@
+ //   carry-slot index, a positive slot removes the carried thing (without dropping it) and a live thing (`!(flags91 & 1)`)
+ //   is killed immediately.
+ // Layout: Ego_r.pdb CActionEventBase {vptr, Finished +4, ActivationFrame +8, PThing +0xc, PCameraManager +0x10}, Hand +0x14.
+-class CTCBase;
+-class CCreatureActionBase;
+-class CGameCameraManager;
+-
++#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CBASECLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCCarrying { public:                            // interface 70
+-    CThing* RemoveThingInCarrySlot(long slot, bool drop);   // 0x006A16A0
+-};
+-
+-class CDefinitionManager { public:
+-public:
+-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();          // 0x0044C6B0
+-};
+-
+-namespace NCreatureAction {
+-struct CActionEventRemoveObject {
+-    virtual ~CActionEventRemoveObject();
+-    bool Finished;                              // +0x04
+-    long ActivationFrame;                       // +0x08
+-    CThing* PThing;                             // +0x0c
+-    CThing* GetThing() const { return PThing; }
+-    CGameCameraManager* PCameraManager;         // +0x10
+-    CCharString Hand;                           // +0x14
+-    virtual void Dispatch(CCreatureActionBase& action);
+-};
+-}
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCCARRYING_SLOTACCESS
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NCreatureActionEvents.h"
+ 
+ void NCreatureAction::CActionEventRemoveObject::Dispatch(CCreatureActionBase& action)
+ {
+     CTCCarrying* carrying;
+-    if (GetThing()->GetTC(TCI_CARRYING, &carrying)) {
++    if (GetThing().GetTC(&carrying)) {
+         long slot = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Hand);
+         if (slot > 0) {
+             CThing* thing = carrying->RemoveThingInCarrySlot(slot, false);
+@@ -59,4 +54,4 @@ void NCreatureAction::CActionEventRemoveObject::Dispatch(CCreatureActionBase& ac
+                 thing->Kill(true);
+         }
+     }
+-}
+\ No newline at end of file
++}

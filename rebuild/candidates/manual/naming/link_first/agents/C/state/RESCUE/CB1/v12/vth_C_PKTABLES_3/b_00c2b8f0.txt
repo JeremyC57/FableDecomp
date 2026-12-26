@@ -1,7 +1,0 @@
-  NEW_OK ??_7CGridCursorList@@6B@ 012b4460
-  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
-  GONE_OK ??_7CVtable_012b4460@@6B@ -> ??_7CGridCursorList@@6B@ 012b4460 in 00c2b8f0
-  GONE_OK ??_7CVtable_012b4460_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c2b8f0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
-  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@: ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ retail 012b4340 slots 18 BAD notes 0 | BINDING_BY_KIT 012b4340: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4340 from the landed bindings; stored by the instruction at 00c2b6a9 | BAD the address 012b4340 i
-  STOP NEW_WRONG ??_7?$PKCTRList@UCGridCursor@@@@6B@: ??_7?$PKCTRList@UCGridCursor@@@@6B@ retail 012b4210 slots 16 BAD notes 0 | BINDING_BY_KIT 012b4210: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4210 from the landed bindings; stored by the instruction at 00c2af26 | BAD the address 012b4210 is no landed class table: only t
-VTBETTER 00c2b8f0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2

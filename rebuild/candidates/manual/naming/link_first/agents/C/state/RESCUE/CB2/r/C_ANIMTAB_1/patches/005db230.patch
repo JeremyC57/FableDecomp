@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp b/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
+index 4a5dd6a..877836e 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
+@@ -1,10 +1,17 @@
+-// Leaf: ?CAnimComponentDelayTime_Clone@@YIPAVCAnimComponentDelayTime@@PAV1@@Z
+-#include "engine/CAnimComponentDelayTime.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentDelayTime* (__fastcall* CloneDelayFn)(CAnimComponentDelayTime*);
+-CAnimComponentDelayTime* __fastcall CAnimComponentDelayTime_Clone(CAnimComponentDelayTime* component)
++// CAnimComponentDelayTime::Clone() const -- a fresh component from the virtual Alloc, then Delay copied
++// Leaf: ?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB230, thiscall; slot 5 of the class table 0x01255698.
++// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
++// Callee: Alloc, slot 4, through the class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentDelayTime.h"
++
++CAnimComponentBase* CAnimComponentDelayTime::Clone() const
+ {
+-    CloneDelayFn* vtable = (CloneDelayFn*)component->__vftable;
+-    CAnimComponentDelayTime* copy = vtable[0x10 / 4](component);
+-    copy->Delay = component->Delay;
+-    return copy;
++    CAnimComponentDelayTime* component = (CAnimComponentDelayTime*)Alloc();
++    component->Delay = Delay;
++    return component;
+ }

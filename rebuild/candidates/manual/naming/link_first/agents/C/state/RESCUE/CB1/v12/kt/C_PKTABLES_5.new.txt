@@ -52,10 +52,13 @@
 00c20000.obj ??_7CKeyedTableItem@@6B@ retail 012b3504 slots 9 OK notes 0
 00c20050.obj ??_7CHashedRowItem@@6B@ retail 012b3528 slots 9 OK notes 0
 00c20050.obj ??_7CItem@@6B@ retail 012b3420 slots 9 OK notes 0
+00c20050.obj ??_7CNamedRowItem@@6B@ retail 012b3594 slots 9 OK notes 0
 00c20070.obj ??_7CHashedListItem@@6B@ retail 012b354c slots 9 OK notes 0
 00c20070.obj ??_7CItem@@6B@ retail 012b3420 slots 9 OK notes 0
+00c20070.obj ??_7CNamedListItem@@6B@ retail 012b35b8 slots 9 OK notes 0
 00c20090.obj ??_7CHashedTableItem@@6B@ retail 012b3570 slots 9 OK notes 0
 00c20090.obj ??_7CItem@@6B@ retail 012b3420 slots 9 OK notes 0
+00c20090.obj ??_7CNamedTableItem@@6B@ retail 012b35dc slots 9 OK notes 0
 00c200b0.obj ??_7CHashedRowItem@@6B@ retail 012b3528 slots 9 OK notes 0
 00c200b0.obj ??_7CItem@@6B@ retail 012b3420 slots 9 OK notes 0
 00c200b0.obj ??_7CNamedRowItem@@6B@ retail 012b3594 slots 9 OK notes 0

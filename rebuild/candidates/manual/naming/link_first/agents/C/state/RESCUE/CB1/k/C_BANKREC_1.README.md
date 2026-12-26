@@ -1,6 +1,6 @@
 # C_BANKREC_1: the three record visitors of a sound bank write whole class tables
 
-Account C link-first kit, 60 rows. 43 are edited. The other 17 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 61 rows. 44 are edited. 17 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -47,7 +47,7 @@ No row outside this kit holds one of the six tables.
 - Each writer has its constructor, its visit, its destructor and its deleting destructor as rows. The destructor stands in the file of the Transfer that builds the writer, and it is strong as at HEAD. The two deleting destructors of a pair stand in the file of the writer's constructor.
 - The constructors, destructors, deleting destructors and `Serialise` functions of the three records use the records of libpk/CBankProcessor.h.
 - `PKSerialiseCParser` has the members `TransferLong` 0x00C31B60, `TransferShort` 0x00C31B70 and `TransferFloat` 0x00C31B80. The type of each comes from the fields that the records send through it, and its size from the body.
-- `PKCAutoDeleteArray<unsigned long>` has `Resize` 0x00C31810 and `operator[]` 0x00C2EBC0. Both load the file name of libpk/PKCAutoDeleteArray.h for their error text.
+- `PKCAutoDeleteArray<unsigned long>` has `Resize` 0x00C31810 and `operator[]` 0x00C2EBC0. Both load the file name of libpk/PKCAutoDeleteArray.h for their error text. Its destructor is 0x00C3B650; the row was landed as `CActiveFile::OnReadFinished`. Fable.exe refers to it once, by the jump at 0x01214E50 in the unwind code of the event record's copy constructor 0x00C3B710, which destroys the values of the record there. The row instantiates the destructor of the shared template, as the landed 0x00C169A0 does for `unsigned short`; a member of a class template is pick-any, so this home goes from strong to pick-any.
 - `CBankData::Transfer` 0x00C2EE80 hands on the three lists.
 
 **An older draft.** Account C's builder CB2 had drafted a part of these rows as C_LIBPK_4, which was not finished. The names are the same in both. The tests of eight rows are taken from there.
@@ -91,6 +91,7 @@ Renamed functions of the kit:
 - 0x00C31B60 `PKSerialiseCParser::TransferLong` (at HEAD `?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z`)
 - 0x00C31B70 `PKSerialiseCParser::TransferShort` (at HEAD `?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z`)
 - 0x00C31B80 `PKSerialiseCParser::TransferFloat` (at HEAD `?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z`)
+- 0x00C3B650 `PKCAutoDeleteArray<unsigned long>::~PKCAutoDeleteArray` (at HEAD `?OnReadFinished@CActiveFile@@QAEXXZ`)
 - 0x00C3B690 `CEventRecord::CEventRecord` (at HEAD `@FableRet_c3b690@4`)
 - 0x00C3B6B0 `CEventRecord::~CEventRecord` (at HEAD `??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ`)
 - 0x00C3B7A0 `CEventRecord::Serialise` (at HEAD `?Serialise@CBankCriteria_00c3b7a0@@QAE_NAAUCPKSerialiseParser_00c3b7a0@@@Z`)
@@ -103,17 +104,21 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: libpk/CBankRecordVisitors.h (the six visitors). Changed, each by an opt-in that is off by default: engine/PKSerialiseCParser.h (FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER), libpk/PKCAutoDeleteArray.h, libpk/CBankProcessor.h (FABLE_RETAIL_SDRIVERRECORD_NAME and the values of the event record) and libpk/CBankRecordLists.h (the declaration of Transfer). `unused` at +0x08 of the driver record is a string and the two bytes at +0x20 are a half-word: `Serialise` 0x00C3B970 sends them so, and the constructor 0x00C3BAF0 clears a half-word.
+New: libpk/CBankRecordVisitors.h (the six visitors). Changed, each by an opt-in that is off by default: engine/PKSerialiseCParser.h (FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER), libpk/PKCAutoDeleteArray.h (FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG: `Resize`, `operator[]` and the array form of operator delete, 0x00BFEB1C, which the `unsigned long` array calls; no landed row outside the kit sets this switch, so none sees it), libpk/CBankProcessor.h (FABLE_RETAIL_SDRIVERRECORD_NAME and the values of the event record) and libpk/CBankRecordLists.h (the declaration of Transfer). `unused` at +0x08 of the driver record is a string and the two bytes at +0x20 are a half-word: `Serialise` 0x00C3B970 sends them so, and the constructor 0x00C3BAF0 clears a half-word.
+
+Headers that another kit of account C changes too, with the order: libpk/PKCAutoDeleteArray.h (before C_PKTABLES_7), engine/PKSerialiseCParser.h (before C_BANK_CLASS_1), libpk/CBankProcessor.h (before C_BANK_CLASS_1).
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-3 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C2F3B0, 0x00C2F3E0, 0x00C2F410.
+3 rows get new flags in the catalog (CATALOG_EDITS.tsv):
+
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C2F3B0, 0x00C2F3E0, 0x00C2F410
 
 The three destructors of the writers, 0x00C2F3B0, 0x00C2F3E0 and 0x00C2F410, are thin rows of 0x00C2F7D0, 0x00C2FA20 and 0x00C2FC70, which have the flag at HEAD. The unwind code of these files jumps to them (0x01213CF6, 0x01213D46, 0x01213D96).
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
@@ -159,5 +164,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the three record visitors of a sound bank write whole class tables, 60 rows
-- Body: 60 rows, 43 of them edited. The visitors that write the sample, driver and event records of a sound bank stand on shared classes, so VC7.1 writes both slots of their class tables. The records and the parser have one name each. The names are descriptive, since the library has no PDB. Three rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the three record visitors of a sound bank write whole class tables, 61 rows
+- Body: 61 rows, 44 of them edited. The visitors that write the sample, driver and event records of a sound bank stand on shared classes, so VC7.1 writes both slots of their class tables. The records and the parser have one name each. The names are descriptive, since the library has no PDB. Three rows get the /EHsc flag of the file they stand in.

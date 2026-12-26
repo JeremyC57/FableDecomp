@@ -1,0 +1,161 @@
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp
+index bce69dd..5fdf64b 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp
+@@ -1,5 +1,5 @@
+-// NCreatureAction::CActionEventAddObject::Dispatch(const CCreatureActionBase&) -- when the creature can carry: resolve the hand slot and the object def by name, create the object at the creature's position for the main player and put it in that carry slot, optionally tagging it to be destroyed when the action finishes
+-// Leaf: ?Dispatch@CActionEventAddObject@@UAEXABVCCreatureActionBase@@@Z
++// NCreatureAction::CActionEventAddObject::Dispatch(CCreatureActionBase&) -- when the creature can carry: resolve the hand slot and the object def by name, create the object at the creature's position for the main player and put it in that carry slot, optionally tagging it to be destroyed when the action finishes
++// Leaf: ?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+@@ -20,93 +20,66 @@
+ //          (built before the pushes, `lea`-addressed); the created thing's alive test is `p && !(p->flags & 1)`.
+ // Layout: Ego_r.pdb CActionEventAddObject (32 bytes): CActionEventBase {vptr, Finished +4, ActivationFrame +8, PThing +0xc,
+ //          PCameraManager +0x10}, Object +0x14, Hand +0x18, DestroyOnExit +0x1c.
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CCreatureActionBase;
+-class CGameCameraManager;
+-
++#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CBASECLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCCARRYING_PUTTHING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTHINGOBJECT
++#define FABLE_RETAIL_CTHINGOBJECT_CREATE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_IS_THING_ALIVE
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector First;
+-    C3DVector Second;
+-    CRightHandedSet() : First(0.0f, 0.0f, 1.0f), Second(0.0f, 1.0f, 0.0f) { }
+-};
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCCarrying { public:                            // interface 70
+-    void PutThingInCarrySlot(CThing& thing, long slot, bool immediately);   // 0x006A1F80 (Ego_r/FableWin ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z)
+-};
+-
+-class CDefinitionManager { public:
+-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();          // 0x0044C6B0
+-};
+-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+-//   GetMainPlayerNumber 0x00449700).
++#include "engine/CRightHandedSet.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NCreatureActionEvents.h"
++#include "engine/CThingObject.h"
++#include "engine/CMainGameComponent.h"
+ #include "engine/CPlayerManager.h"
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1c];
+-    CPlayerManager* PlayerManager;              // +0x1c
+-    CPlayerManager* GetPlayerManager() const { return PlayerManager; }
+-};
+-
+-class CThingObject;
+-class CThingObject { public:
+-    static CThingObject* __fastcall Create(long a0, C3DVector const&a1, long a2, CRightHandedSet const*a3, unsigned long a4, CCharString const&a5);   // 0x00703210 (Ego_r.pdb ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
+-};
++#include "engine/ThingAlive.h"
+ 
+-struct CActionEventAddObject {
+-    virtual ~CActionEventAddObject();
+-    bool Finished;                              // +0x04
+-    long ActivationFrame;                       // +0x08
+-    CThing* PThing;                             // +0x0c
+-    CThing* GetThing() const { return PThing; }
+-    CGameCameraManager* PCameraManager;         // +0x10
+-    CCharString Object;                         // +0x14
+-    CCharString Hand;                           // +0x18
+-    bool DestroyOnExit;                         // +0x1c
+-    FABLE_FORCEINLINE void CreateObjectInHand(CTCCarrying* carrying, long player, C3DVector& position,
+-        CRightHandedSet& orientation, long slot);
+-    virtual void Dispatch(const CCreatureActionBase& action);
+-};
+-
+-// Resolve the object def, create it for the player at the creature's position and hand it over.
+-FABLE_FORCEINLINE void CActionEventAddObject::CreateObjectInHand(CTCCarrying* carrying, long player, C3DVector& position,
+-    CRightHandedSet& orientation, long slot)
++void NCreatureAction::CActionEventAddObject::Dispatch(CCreatureActionBase& action)
+ {
+-    long objectDef = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Object);
+-    if (objectDef > 0) {
+-        CThing* thing = ((CThing*)CThingObject::Create(objectDef, *(&position), player, (CRightHandedSet const*)(&orientation), 0, ""));
+-        if (thing != 0 && !thing->IsDead()) {
+-            carrying->PutThingInCarrySlot(*thing, slot, true);
+-            if (DestroyOnExit)
+-                thing->AddTC("CTCDestroyThingOnActionFinish", false, 0);
++    CTCCarrying* carrying;
++    if (!GetThing().GetTC(&carrying))
++        return;
++    long player = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayerNumber();
++    C3DVector position = GetThing().GetPos();
++    CRightHandedSet orientation(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f));
++    long slot = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Hand);
++    if (slot > 0) {
++        long objectDef = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Object);
++        if (objectDef > 0) {
++            CThingObject* thing = CThingObject::Create(objectDef, position, player, &orientation, 0, "");
++            if (IS_THING_ALIVE(thing)) {
++                carrying->PutThingInCarrySlot(*thing, slot, true);
++                if (DestroyOnExit)
++                    thing->AddTC("CTCDestroyThingOnActionFinish", false, 0);
++            }
+         }
+     }
+ }
+-
+-void CActionEventAddObject::Dispatch(const CCreatureActionBase& action)
+-{
+-    CTCCarrying* carrying;
+-    if (GetThing()->GetTC(TCI_CARRYING, &carrying)) {
+-        long player = CMainGameComponent::Get()->GetPlayerManager()->GetMainPlayerNumber();
+-        C3DVector position = GetThing()->GetPos();
+-        CRightHandedSet orientation;
+-        long slot = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Hand);
+-        if (slot > 0)
+-            CreateObjectInHand(carrying, player, position, orientation, slot);
+-    }
+-}
+\ No newline at end of file

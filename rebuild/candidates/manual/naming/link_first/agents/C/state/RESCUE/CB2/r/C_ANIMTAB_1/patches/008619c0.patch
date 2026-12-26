@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/86/global_AddCombinationIdles_008619c0.cpp b/rebuild/src/compiled/00/86/global_AddCombinationIdles_008619c0.cpp
+index 6a6404b..77f8d18 100644
+--- a/rebuild/src/compiled/00/86/global_AddCombinationIdles_008619c0.cpp
++++ b/rebuild/src/compiled/00/86/global_AddCombinationIdles_008619c0.cpp
+@@ -23,17 +23,8 @@
+ //   namespace: a global-scope definition after an anonymous-namespace declaration emits `?AddCombinationIdles@@YI...`.
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CThing.h"
+-class CAnimFilterBase {
+-public:
+-    virtual bool Passes(long group) const;              // slot 0 (descriptive)
+-    virtual CAnimFilterBase* Clone() const;             // slot 1
+-    virtual ~CAnimFilterBase() { }                      // slot 2
+-};
+-class CAnimFilterAnyGroup : public CAnimFilterBase {    // vtable 0x0127261C
+-public:
+-    virtual bool Passes(long group) const;              // 0x00834CC0
+-    virtual CAnimFilterBase* Clone() const;             // 0x008350D0
+-};
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "engine/CAnimFilterAnyGroup.h"
+ 
+ class CAnimationEntry {
+ public:

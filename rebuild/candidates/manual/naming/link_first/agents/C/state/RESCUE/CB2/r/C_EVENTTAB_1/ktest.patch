@@ -1,0 +1,2079 @@
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp
+index f6ef640..c653b7c 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp
+@@ -1,28 +1,6 @@
+-// NCreatureAction::CActionEventBase::CActionEventBase() -- an unfinished action event
++// NCreatureAction::CActionEventBase::CActionEventBase() -- an unfinished event: Finished is cleared
+ // Leaf: ??0CActionEventBase@NCreatureAction@@IAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006920F0, 22 bytes, thiscall, plain `ret`.
+-// Identity (proven): it stores vtable 0x0125C0C0 (RTTI .?AVCActionEventBase@NCreatureAction@@) after the CBaseClass
+-//   constructor; FableWin.pdb ??0CActionEventBase@NCreatureAction@@IAE@XZ (protected default constructor); Ego_r.pdb
+-//   CActionEventBase::Finished is the bool at +4 it clears. The manifest's "CAIStateGroup_MoveGoodsBase" is propagated.
+-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+-// Shape (family M193, representative 0x006920F0): `CActionEventBase() : Finished(false) { }` over the out-of-line base
+-//   constructor, then the vtable store and the member. Speed TU.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-protected:
+-    CActionEventBase();
+-public:
+-    virtual ~CActionEventBase();
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-CActionEventBase::CActionEventBase()
+-    : Finished(false)
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006920F0, 22 bytes; it stores the class table 0x0125C0C0.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp
+index 062784a..573850a 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp
+@@ -1,29 +1,6 @@
+-// NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle() -- the CBase base constructor, the flag byte at +4 cleared, this class's vtable, then the two CCharString members at +0x18 and +0x1c
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00692120, length 48 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString @ 0x0099E4B0 twice. Vtable 0x0125C0D8 = NCreatureAction::CActionEventTriggerParticle (rtti-vtables.tsv; the chunk label
+-// "CFireheartMinigameDef" is propagated). Shape: the byte clear sits BEFORE the vtable store: it belongs to an intermediate (novtable) base whose inline constructor
+-// runs between CBase and the derived vtable store (a plain member initialiser of the derived class is scheduled after the vtable store); `this` is returned.
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-namespace NCreatureAction {
+-struct __declspec(novtable) CActionEventBase_00692120 : CBaseClass {   // the intermediate base: its inline constructor clears the flag byte at +4 (stored before the derived vtable)
+-    bool CActionEventBase_flag;                    // +0x04
+-    CActionEventBase_00692120() : CBaseClass(), CActionEventBase_flag(false) { }
+-};
+-struct CActionEventTriggerParticle : CActionEventBase_00692120 {                 // vtable 0x0125C0D8
+-    unsigned char _pad08[0x10];                   // +0x08 .. +0x18 (not initialised)
+-    CCharString   m_name;                          // +0x18
+-    CCharString   m_text;                          // +0x1c
+-    virtual void v00();
+-    CActionEventTriggerParticle();
+-};
+-}
+-
+-NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle()
+-    : CActionEventBase_00692120()
+-{
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle() -- the default constructor over the inline base constructor
++// Leaf: ??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692120, 38 bytes; it stores the class table 0x0125C0D8.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp
+index 9029c88..0969883 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp
+@@ -1,26 +1,6 @@
+-// NCreatureAction::CActionEventTriggerParticle::GetHook() -- the animation hook name this creature-action event listens for: "PARTICLE"
++// NCreatureAction::CActionEventTriggerParticle::GetHook() const -- the name by which the animation data calls the event: "PARTICLE"
+ // Leaf: ?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/69/CActionDoCreatureAction_GetActionName_00692150.cpp: vtable slot 2 of NCreatureAction::CActionEventTriggerParticle; Ego_r.pdb lists GetHook as a per-class method of the CActionEvent classes (Alloc/Dispatch/GetHook/SetDataFromString) and the literal "PARTICLE" is an animation hook tag; method name inferred from that list (not from a slot dump)
+-#pragma optimize("g",on)
+-
+-// Retail: value-returning __fastcall. ecx = CActionEventTriggerParticle* (this, unused);
+-// hidden return-struct pointer arrives on the stack. Body constructs a CCharString
+-// from a string literal (0x125c0ec) via ctor 0x99ebf0 and returns it by value.
+-//   push esi; mov esi,[esp+8]; push -1; push 0x125c0ec; mov ecx,esi;
+-//   call 0x99ebf0; mov eax,esi; ret 4
+-// esi = hidden return slot, ecx set to it for the ctor thiscall.
+-class CCharString { public:
+-    int dummy;
+-    CCharString(const char* lit, long len);
+-};
+-
+-namespace NCreatureAction {
+-struct CActionEventTriggerParticle {
+-    virtual CCharString GetHook() const;
+-};
+-}
+-
+-CCharString NCreatureAction::CActionEventTriggerParticle::GetHook() const
+-{
+-    return CCharString("PARTICLE", -1);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692150, 25 bytes; slot 2 of the class table 0x0125C0D8.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp
+index 51c79ec..0c30fdf 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp
+@@ -1,32 +1,6 @@
+-// NCreatureAction::CActionEventCameraShake::CActionEventCameraShake() -- an unfinished CActionEventCameraShake action event
++// NCreatureAction::CActionEventCameraShake::CActionEventCameraShake() -- the default constructor over the inline base constructor
+ // Leaf: ??0CActionEventCameraShake@NCreatureAction@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00692170, 22 bytes, thiscall, plain `ret`.
+-// Identity (proven): it stores vtable 0x0125C0FC (RTTI .?AVCActionEventCameraShake@NCreatureAction@@); FableWin.pdb
+-//   ??0CActionEventCameraShake@NCreatureAction@@QAE@XZ. The manifest's "CGameJoystickManager::CGameJoystickManager" is propagated.
+-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+-// Shape (family M194, representative 0x00692170): the default constructor over the inline protected CActionEventBase()
+-//   (`Finished(false)`, its own out-of-line copy is 0x006920F0, family M193): base constructor call, the Finished store, then
+-//   this class's vtable (CActionEventBase's store is dead). Speed TU.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-protected:
+-    CActionEventBase() : Finished(false) { }
+-public:
+-    virtual ~CActionEventBase();
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-class CActionEventCameraShake : public CActionEventBase {
+-public:
+-    CActionEventCameraShake();
+-    virtual ~CActionEventCameraShake();
+-};
+-CActionEventCameraShake::CActionEventCameraShake()
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692170, 22 bytes; it stores the class table 0x0125C0FC.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp
+index 2616330..d91bbc9 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp
+@@ -1,19 +1,6 @@
+-// NCreatureAction::CActionEventCameraShake::GetHook() -- the animation hook name this creature-action event listens for: "RUMBLE"
++// NCreatureAction::CActionEventCameraShake::GetHook() const -- the name by which the animation data calls the event: "RUMBLE"
+ // Leaf: ?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/69/CActionDoCreatureAction_GetActionName_00692190.cpp: vtable slot 2 of NCreatureAction::CActionEventCameraShake; Ego_r.pdb lists GetHook as a per-class method of the CActionEvent classes (Alloc/Dispatch/GetHook/SetDataFromString) and the literal "RUMBLE" is an animation hook tag; method name inferred from that list (not from a slot dump)
+-class CCharString { public:
+-    // real member ctor => __fastcall(->__fastcall): this in ECX, (lit,-1) pushed, callee-cleaned.
+-    CCharString(const char* lit, long len);
+-    int dummy;
+-};
+-
+-namespace NCreatureAction {
+-struct CActionEventCameraShake {
+-    virtual CCharString GetHook() const;
+-};
+-}
+-
+-CCharString NCreatureAction::CActionEventCameraShake::GetHook() const
+-{
+-    return CCharString("RUMBLE", -1);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692190, 25 bytes; slot 2 of the class table 0x0125C0FC.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp
+index f05de91..f183a61 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp
+@@ -1,32 +1,6 @@
+-// NCreatureAction::CActionEventSound::CActionEventSound() -- an unfinished CActionEventSound action event
++// NCreatureAction::CActionEventSound::CActionEventSound() -- the default constructor over the inline base constructor
+ // Leaf: ??0CActionEventSound@NCreatureAction@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006921B0, 22 bytes, thiscall, plain `ret`.
+-// Identity (proven): it stores vtable 0x0125C11C (RTTI .?AVCActionEventSound@NCreatureAction@@); FableWin.pdb
+-//   ??0CActionEventSound@NCreatureAction@@QAE@XZ. The manifest's "CGameJoystickManager::CGameJoystickManager" is propagated.
+-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+-// Shape (family M194, representative 0x00692170): the default constructor over the inline protected CActionEventBase()
+-//   (`Finished(false)`, its own out-of-line copy is 0x006920F0, family M193): base constructor call, the Finished store, then
+-//   this class's vtable (CActionEventBase's store is dead). Speed TU.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-protected:
+-    CActionEventBase() : Finished(false) { }
+-public:
+-    virtual ~CActionEventBase();
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-class CActionEventSound : public CActionEventBase {
+-public:
+-    CActionEventSound();
+-    virtual ~CActionEventSound();
+-};
+-CActionEventSound::CActionEventSound()
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006921B0, 22 bytes; it stores the class table 0x0125C11C.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp
+index 11a40dc..8268dcf 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp
+@@ -1,20 +1,6 @@
+-// NCreatureAction::CActionEventSound::GetHook() -- the animation hook name this creature-action event listens for: "SOUND"
++// NCreatureAction::CActionEventSound::GetHook() const -- the name by which the animation data calls the event: "SOUND"
+ // Leaf: ?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/69/CActionDoCreatureAction_GetActionName_006921d0.cpp: vtable slot 2 of NCreatureAction::CActionEventSound; Ego_r.pdb lists GetHook as a per-class method of the CActionEvent classes (Alloc/Dispatch/GetHook/SetDataFromString) and the literal "SOUND" is an animation hook tag; method name inferred from that list (not from a slot dump)
+-class CCharString { public:
+-    int d;
+-    CCharString(const char* lit, long len);
+-};
+-
+-namespace NCreatureAction {
+-struct CActionEventSound {
+-    virtual CCharString GetHook() const;
+-};
+-}
+-
+-// __fastcall member returning CCharString by value: this in ecx, hidden return
+-// ptr on stack, ret 4. this is unused.
+-CCharString NCreatureAction::CActionEventSound::GetHook() const
+-{
+-    return CCharString("SOUND", -1);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006921D0, 25 bytes; slot 2 of the class table 0x0125C11C.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp
+index faa0a79..e87e53c 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp
+@@ -1,32 +1,6 @@
+-// NCreatureAction::CActionEventShot::CActionEventShot() -- an unfinished CActionEventShot action event
++// NCreatureAction::CActionEventShot::CActionEventShot() -- the default constructor over the inline base constructor
+ // Leaf: ??0CActionEventShot@NCreatureAction@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006921F0, 22 bytes, thiscall, plain `ret`.
+-// Identity (proven): it stores vtable 0x0125C13C (RTTI .?AVCActionEventShot@NCreatureAction@@); FableWin.pdb
+-//   ??0CActionEventShot@NCreatureAction@@QAE@XZ. The manifest's "CGameJoystickManager::CGameJoystickManager" is propagated.
+-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+-// Shape (family M194, representative 0x00692170): the default constructor over the inline protected CActionEventBase()
+-//   (`Finished(false)`, its own out-of-line copy is 0x006920F0, family M193): base constructor call, the Finished store, then
+-//   this class's vtable (CActionEventBase's store is dead). Speed TU.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-protected:
+-    CActionEventBase() : Finished(false) { }
+-public:
+-    virtual ~CActionEventBase();
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-class CActionEventShot : public CActionEventBase {
+-public:
+-    CActionEventShot();
+-    virtual ~CActionEventShot();
+-};
+-CActionEventShot::CActionEventShot()
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006921F0, 22 bytes; it stores the class table 0x0125C13C.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp
+index 8c52583..c304ac2 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp
+@@ -1,23 +1,6 @@
+-// NCreatureAction::CActionEventShot::GetHook() -- the animation hook name this creature-action event listens for: "SHOT"
++// NCreatureAction::CActionEventShot::GetHook() const -- the name by which the animation data calls the event: "SHOT"
+ // Leaf: ?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/69/CActionDoCreatureAction_GetActionName_00692210.cpp: vtable slot 2 of NCreatureAction::CActionEventShot; Ego_r.pdb lists GetHook as a per-class method of the CActionEvent classes (Alloc/Dispatch/GetHook/SetDataFromString) and the literal "SHOT" is an animation hook tag; method name inferred from that list (not from a slot dump)
+-// (was: NCreatureAction::CActionEventShot::GetHook - retail 0x00692210)
+-// Returns a fixed CCharString by value (NRV hidden return pointer).
+-
+-class CCharString {
+-public:
+-    CCharString(const char* s, long n);   // extern ctor -> real call (matches call 0x99ebf0)
+-    char* m_data;
+-};
+-
+-namespace NCreatureAction {
+-class CActionEventShot {
+-public:
+-    virtual CCharString GetHook() const;
+-    int m_dummy;
+-};
+-}
+-
+-CCharString NCreatureAction::CActionEventShot::GetHook() const {
+-    return CCharString("SHOT", -1);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692210, 25 bytes; slot 2 of the class table 0x0125C13C.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp
+index f456548..293a1d2 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp
+@@ -1,44 +1,6 @@
+-// NCreatureAction::CActionEventExplosion::CActionEventExplosion() -- the inlined abstract CActionEventBase (CBaseClass, Finished cleared), this class's vtable, then the AttachmentObject string
++// NCreatureAction::CActionEventExplosion::CActionEventExplosion() -- the default constructor over the inline base constructor
+ // Leaf: ??0CActionEventExplosion@NCreatureAction@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00692230, length 30 bytes, thiscall, returns this.
+-// Identity: the vtable stored is 0x0125C154 (RTTI NCreatureAction::CActionEventExplosion : NCreatureAction::CActionEventBase :
+-//   CBaseClass, ghidra_out/rtti_bases.tsv). Ego_r lists the class's GetHook / Alloc / SetDataFromString / Dispatch and the
+-//   abstract base's CCountedPointer<CActionEventBase> containers; the constructor itself is inline in the donor builds.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (engine/CBaseClass.h), CCharString::CCharString() @ 0x0099E4B0 (fable_string.h).
+-// Layout (Ego_r, no containers, so retail offsets are the PDB's): CActionEventBase {vptr, Finished +4, ActivationFrame +8,
+-//   PThing +0xc, PCameraManager +0x10}; CActionEventExplosion AttachmentObject (CCharString) +0x14, ExplosionDefIndex +0x18,
+-//   Dummy +0x1c, UseActionHelper +0x1d. The constructor sets only Finished and the string.
+-// Shape: the Finished store sits BEFORE this class's vtable store, so it belongs to the inlined base constructor, whose own
+-//   vtable store is dead (the abstract base is `__declspec(novtable)`).
+-// Repair (chunk 705): the landed source had no `// Leaf:` line. engine/CBaseClass.h's virtual ~CBaseClass gives this class an
+-//   implicit virtual dtor, so the TU now also emits ??_GCActionEventExplosion (40 bytes) through the vtable; with no leaf the
+-//   verifier grades the largest symbol containing the class name -- that ??_G -- hence DIFFER(40v30). The constructor's own
+-//   bytes never changed (no EH frame: the base flags have no /EHsc, the object holds no __ehhandler). Retail has the same
+-//   virtual dtor chain (the derived ??_G exists in Ego_r for the sibling CActionEventRemoveObject).
+-#include "fable_string.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0)
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-
+-namespace NCreatureAction {
+-class __declspec(novtable) CActionEventBase : public CBaseClass { public:   // abstract
+-    bool                Finished;                     // +0x04
+-    long                ActivationFrame;              // +0x08
+-    CThingCreatureBase* PThing;                       // +0x0c
+-    CGameCameraManager* PCameraManager;               // +0x10
+-    CActionEventBase() : Finished(false) { }
+-};
+-
+-class CActionEventExplosion : public CActionEventBase { public:   // vtable 0x0125C154
+-    CCharString AttachmentObject;                     // +0x14
+-    long        ExplosionDefIndex;                    // +0x18
+-    bool        Dummy;                                // +0x1c
+-    bool        UseActionHelper;                      // +0x1d
+-    CActionEventExplosion();
+-};
+-
+-CActionEventExplosion::CActionEventExplosion()
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692230, 30 bytes; it stores the class table 0x0125C154.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp
+index c54f5bd..327a0ae 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp
+@@ -1,21 +1,6 @@
+-// NCreatureAction::CActionEventExplosion::GetHook() -- the animation hook name this creature-action event listens for: "EXPLOSION"
++// NCreatureAction::CActionEventExplosion::GetHook() const -- the name by which the animation data calls the event: "EXPLOSION"
+ // Leaf: ?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/69/CActionDoCreatureAction_GetActionName_00692250.cpp: vtable slot 2 of NCreatureAction::CActionEventExplosion; Ego_r.pdb lists GetHook as a per-class method of the CActionEvent classes (Alloc/Dispatch/GetHook/SetDataFromString) and the literal "EXPLOSION" is an animation hook tag; method name inferred from that list (not from a slot dump)
+-// (was: NCreatureAction::CActionEventExplosion::GetHook @ 00692250)
+-// Returns a CCharString by value constructed from a literal string pointer.
+-
+-class CCharString { public:
+-    int d;
+-    CCharString(const char* s, long n);
+-};
+-
+-namespace NCreatureAction {
+-struct CActionEventExplosion {
+-    virtual CCharString GetHook() const;
+-};
+-}
+-
+-CCharString NCreatureAction::CActionEventExplosion::GetHook() const
+-{
+-    return CCharString("EXPLOSION", -1);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692250, 25 bytes; slot 2 of the class table 0x0125C154.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp
+index 61c579c..c6d4c04 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp
+@@ -1,29 +1,6 @@
+-// NCreatureAction::CActionEventAddObject::CActionEventAddObject() -- the CBase base constructor, the flag byte at +4 cleared, this class's vtable, then the two CCharString members at +0x14 and +0x18
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00692270, length 48 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString @ 0x0099E4B0 twice. Vtable 0x0125C178 = NCreatureAction::CActionEventAddObject (rtti-vtables.tsv; the chunk label
+-// "CFireheartMinigameDef" is propagated). Shape: the byte clear sits BEFORE the vtable store: it belongs to an intermediate (novtable) base whose inline constructor
+-// runs between CBase and the derived vtable store (a plain member initialiser of the derived class is scheduled after the vtable store); `this` is returned.
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-namespace NCreatureAction {
+-struct __declspec(novtable) CActionEventBase_00692270 : CBaseClass {   // the intermediate base: its inline constructor clears the flag byte at +4 (stored before the derived vtable)
+-    bool CActionEventBase_flag;                    // +0x04
+-    CActionEventBase_00692270() : CBaseClass(), CActionEventBase_flag(false) { }
+-};
+-struct CActionEventAddObject : CActionEventBase_00692270 {                 // vtable 0x0125C178
+-    unsigned char _pad08[0xc];                   // +0x08 .. +0x14 (not initialised)
+-    CCharString   m_name;                          // +0x14
+-    CCharString   m_text;                          // +0x18
+-    virtual void v00();
+-    CActionEventAddObject();
+-};
+-}
+-
+-NCreatureAction::CActionEventAddObject::CActionEventAddObject()
+-    : CActionEventBase_00692270()
+-{
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventAddObject::CActionEventAddObject() -- the default constructor over the inline base constructor
++// Leaf: ??0CActionEventAddObject@NCreatureAction@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00692270, 38 bytes; it stores the class table 0x0125C178.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp
+index a0a6aaa..890912f 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp
+@@ -1,31 +1,6 @@
+-// NCreatureAction::CActionEventAddObject::GetHook() const -- the action-event hook name "CARRYTHINGADD" as a CCharString
++// NCreatureAction::CActionEventAddObject::GetHook() const -- the name by which the animation data calls the event: "CARRYTHINGADD"
+ // Leaf: ?GetHook@CActionEventAddObject@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006922A0, 25 bytes: push esi; mov esi, [esp+8] (hidden result); push -1;
+-//   push "CARRYTHINGADD" 0x0125C18C; mov ecx, esi; call CCharString::CCharString(const char*, long) 0x0099EBF0;
+-//   mov eax, esi; pop esi; ret 4 -- a virtual const member returning CCharString by value (`this` unused).
+-// Identity (namepass 2026-10-26): RTTI vtable 0x0125C178 (.?AVCActionEventAddObject@NCreatureAction@@) slot 2; the
+-//   PDB name sets give every NCreatureAction::CActionEvent* class exactly one CCharString-returning virtual,
+-//   ?GetHook@<class>@NCreatureAction@@UBE?AVCCharString@@XZ (CActionEventAddObject's included). The catalog's
+-//   "vfunc_2" and the source's old "CActionDoCreatureAction::GetActionName" were placeholders.
+-// Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+-//   FableCharStringResult_006922a0::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-namespace NCreatureAction {
+-class CActionEventAddObject
+-{
+-public:
+-    virtual CCharString GetHook() const;                    // vtable 0x0125C178 slot 2
+-};
+-}
+-
+-CCharString NCreatureAction::CActionEventAddObject::GetHook() const
+-{
+-    return CCharString("CARRYTHINGADD", -1);   // "CARRYTHINGADD"
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006922A0, 25 bytes; slot 2 of the class table 0x0125C178.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp
+index a520194..f6210e1 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp
+@@ -1,41 +1,6 @@
+-// NCreatureAction::CActionEventRemoveObject::CActionEventRemoveObject() -- the inlined abstract CActionEventBase (CBaseClass, Finished cleared), this class's vtable, then the Hand string
++// NCreatureAction::CActionEventRemoveObject::CActionEventRemoveObject() -- the default constructor over the inline base constructor
+ // Leaf: ??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006922C0, length 30 bytes (byte twin of CActionEventExplosion() 0x00692230 up to the vtable), thiscall, returns this.
+-// Identity: the vtable stored is 0x0125C1A0 (RTTI NCreatureAction::CActionEventRemoveObject : NCreatureAction::CActionEventBase :
+-//   CBaseClass, ghidra_out/rtti_bases.tsv). Ego_r lists the class's GetHook / Alloc / ??_G / SetDataFromString / Dispatch;
+-//   the constructor itself is inline in the donor builds.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (engine/CBaseClass.h), CCharString::CCharString() @ 0x0099E4B0 (fable_string.h).
+-// Layout (Ego_r, no containers, so retail offsets are the PDB's): CActionEventBase {vptr, Finished +4, ActivationFrame +8,
+-//   PThing +0xc, PCameraManager +0x10}; CActionEventRemoveObject Hand (CCharString) +0x14 (0x18 bytes). The constructor sets
+-//   only Finished and the string.
+-// Shape: the Finished store sits BEFORE this class's vtable store, so it belongs to the inlined base constructor, whose own
+-//   vtable store is dead (the abstract base is `__declspec(novtable)`).
+-// Repair (chunk 705): the landed source had no `// Leaf:` line. engine/CBaseClass.h's virtual ~CBaseClass gives this class an
+-//   implicit virtual dtor, so the TU now also emits ??_GCActionEventRemoveObject (40 bytes) through the vtable; with no leaf the
+-//   verifier grades the largest symbol containing the class name -- that ??_G -- hence DIFFER(40v30). The constructor's own
+-//   bytes never changed (no EH frame: the base flags have no /EHsc, the object holds no __ehhandler). Retail has the same
+-//   virtual dtor chain (Ego_r ??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z).
+-#include "fable_string.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0)
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-
+-namespace NCreatureAction {
+-class __declspec(novtable) CActionEventBase : public CBaseClass { public:   // abstract
+-    bool                Finished;                     // +0x04
+-    long                ActivationFrame;              // +0x08
+-    CThingCreatureBase* PThing;                       // +0x0c
+-    CGameCameraManager* PCameraManager;               // +0x10
+-    CActionEventBase() : Finished(false) { }
+-};
+-
+-class CActionEventRemoveObject : public CActionEventBase { public:   // vtable 0x0125C1A0
+-    CCharString Hand;                                 // +0x14
+-    CActionEventRemoveObject();
+-};
+-
+-CActionEventRemoveObject::CActionEventRemoveObject()
+-{
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006922C0, 30 bytes; it stores the class table 0x0125C1A0.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/global_GetNameCARRYTHINGREMOVE_006922e0.cpp b/rebuild/src/compiled/00/69/global_GetNameCARRYTHINGREMOVE_006922e0.cpp
+index 9806a98..0f596a4 100644
+--- a/rebuild/src/compiled/00/69/global_GetNameCARRYTHINGREMOVE_006922e0.cpp
++++ b/rebuild/src/compiled/00/69/global_GetNameCARRYTHINGREMOVE_006922e0.cpp
+@@ -1,14 +1,6 @@
+-// NCreatureAction::CActionEventRemoveObject::GetHook() const -- returns the event name "CARRYTHINGREMOVE" as a CCharString
++// NCreatureAction::CActionEventRemoveObject::GetHook() const -- the name by which the animation data calls the event: "CARRYTHINGREMOVE"
+ // Leaf: ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006922E0, oracle length 25 bytes.
+-// Name: Ego_r.pdb and FableWin.pdb. The class table of CActionEventRemoveObject (0x0125C1A0) holds this function in slot 2, the place of
+-//   GetHook in the virtual list of the base class CActionEventBase.
+-// Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with length -1 (strlen).
+-// Shape: a CCharString returned by value: the literal is constructed in the hidden result slot (first stack argument), whose address is
+-//   returned in eax; `this` is unused.
+-#include "engine/NCreatureActionEvents.h"
+-
+-CCharString NCreatureAction::CActionEventRemoveObject::GetHook() const
+-{
+-    return CCharString("CARRYTHINGREMOVE", -1);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006922E0, 25 bytes; slot 2 of the class table 0x0125C1A0.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp b/rebuild/src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp
+index 6ab2d35..d28995d 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp
+@@ -4,6 +4,7 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+ #include "engine/CCreatureActionBase.h"
++#define FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
+ #include "engine/NCreatureActionEvents.h"
+ void __fastcall CCreatureActionBase::RegisterActionEventTypes()
+ {
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp
+index 5e3ed4c..fb1d70c 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventBase::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventBase::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006953C0, 30 bytes; slot 0 of the class table 0x0125C0C0.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp
+index 7ce6833..5a70d34 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp
+@@ -1,37 +1,6 @@
+-// NCreatureAction::CActionEventTriggerParticle::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventTriggerParticle for an action instance (0 when the allocation fails)
++// NCreatureAction::CActionEventTriggerParticle::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventTriggerParticle for an action
+ // Leaf: ?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006953E0, 26 bytes, thiscall, `ret 0Ch`.
+-// Identity (proven): slot 3 of vtable 0x0125C0D8 (RTTI .?AVCActionEventTriggerParticle@NCreatureAction@@); FableWin.pdb
+-//   ?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z. The manifest's
+-//   "vfunc_3" is a placeholder.
+-// Callees: operator new 0x00BFEA1A (0x24 bytes), CActionEventTriggerParticle::CActionEventTriggerParticle(long, CThingCreatureBase&, CGameCameraManager&) 0x00695400
+-//   (landed; a tail jump).
+-// Shape (family M195, representative 0x006953E0): `return new CActionEventTriggerParticle(activationFrame, thing, camera);` -- the constructor is out
+-//   of line here, so VC7.1 null-tests new's result and jumps to the constructor with this call's own arguments still in place
+-//   (its `ret 0Ch` returns for both). Unlike the landed CActionEventRemoveObject::Alloc 0x00695710, whose constructor inlines.
+-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-public:
+-    virtual void UnprovenSlot01();
+-    virtual void UnprovenSlot02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-class CActionEventTriggerParticle : public CActionEventBase {
+-public:
+-    CActionEventTriggerParticle(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera);   // 0x00695400
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-    unsigned char Members[0x24 - 0x14];               // +0x14
+-};
+-CActionEventBase* CActionEventTriggerParticle::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventTriggerParticle(activationFrame, thing, camera);
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006953E0, 26 bytes; slot 3 of the class table 0x0125C0D8.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400.cpp
+index 250c757..6031c8c 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400.cpp
+@@ -1,43 +1,6 @@
+-// NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle(long a, CThingCreatureBase& b, CGameCameraManager& c) -- inlined event base (CBase(), a cleared flag byte at +4), the three words at +8/+0xc/+0x10, this class's vtable, two CCharStrings at +0x18 / +0x1c default-constructed out of line, a cleared byte at +0x21
++// NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) -- the constructor that Alloc uses
+ // Leaf: ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Naming (NF544, 2026-11-30): Ego_r.pdb / FableWin.pdb: (long, CThingCreatureBase&, CGameCameraManager&), the Alloc arguments; the inlined
+-//   novtable base stores ActivationFrame, &thing and &camera manager at +0x08 / +0x0c / +0x10 (Ego_r CActionEventBase: PThing,
+-//   PCameraManager pointers; were three longs). engine/NCreatureActionEvents.h declares only the default constructor (NF533-1). Was
+-//   ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JJJ@Z.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00695400, length 63 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString() @ 0x0099E4B0 twice. Vtable 0x0125C0D8 = NCreatureAction::CActionEventTriggerParticle (rtti-vtables.tsv). Shape: the
+-// three arguments are loaded into ecx/eax/edx first, the flag byte and the three words belong to an intermediate `novtable` base (see the landed CActionEventRemoveObject @ 0x006922C0:
+-// they are all stored before this class's vtable, around the first string's `lea ecx`), then the vtable, the two strings, the trailing byte, and `this` is returned.
+-// The chunk label "CEnginePrimitiveManager::CEnginePrimitiveManager" is propagated (the 0x0069xxxx module is game code).
+-#include "fable_string.h"
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-struct __declspec(novtable) CActionEventBase : CBaseClass {   // abstract: no vtable store of its own; it owns the flag and the three words
+-    bool m_bTriggered;                             // +0x04
+-    long m_a;                                      // +0x08
+-    CThingCreatureBase* m_b;                       // +0x0c PThing
+-    CGameCameraManager* m_c;                       // +0x10 PCameraManager
+-    CActionEventBase(long a, CThingCreatureBase& b, CGameCameraManager& c) : CBaseClass(), m_bTriggered(false), m_a(a), m_b(&b), m_c(&c) { }
+-};
+-
+-struct CActionEventTriggerParticle : CActionEventBase {               // vtable 0x0125C0D8
+-    long        m_d;                               // +0x14 (not initialised here)
+-    CCharString m_name;                            // +0x18
+-    CCharString m_param;                           // +0x1c
+-    bool        m_flag0;                           // +0x20 (not initialised here)
+-    bool        m_flag;                            // +0x21
+-    virtual void v00();
+-    CActionEventTriggerParticle(long a, CThingCreatureBase& b, CGameCameraManager& c);
+-};
+-}
+-
+-NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle(long a, CThingCreatureBase& b, CGameCameraManager& c)
+-    : CActionEventBase(a, b, c)
+-    , m_name(), m_param()
+-    , m_flag(false)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695400, 65 bytes; it stores the class table 0x0125C0D8.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp
+index b485d79..497be5d 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp
+@@ -1,31 +1,6 @@
+-// NCreatureAction::CActionEventTriggerParticle::`scalar deleting destructor' @ 0x00695450 (retail, 48 bytes) -- a scalar deleting destructor body (`??_G`, flags in the
+-// stack slot, __thiscall shape modelled as __fastcall with a dead edx): destroys the members last-to-first,
+-// +0x1c CCharString (~ @ 0x0099EAE0), +0x18 CCharString (~ @ 0x0099EAE0), then the base CBaseClass (~ @ 0x0099A2E0), and frees the block with operator delete
+-// (MSVCR71 thunk 0x00BFE9BC) when flags & 1. Each callee is declared under its own identity (vtable RTTI /
+-// retail labels); the class itself is not attributed, so it is named by address.
+-#pragma optimize("t", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CCharString { public:                        // one word: CCharStringData*
+-    void* PStringData;
+-    ~CCharString();                         // 0x0099EAE0 (release @ 0x0099E9B0, instance count 0x013BD800)
+-};
+-void __cdecl operator delete(void* block);  // MSVCR71 import thunk 0x00BFE9BC
+-
+-#pragma pack(push, 1)
+-struct CObject_00695450 : CBaseClass {
+-    unsigned char _pad18[0x14];
+-    CCharString Member18;                       // +0x18
+-    CCharString Member1c;                       // +0x1c
+-};
+-#pragma pack(pop)
+-
+-void* __fastcall CActionEventTriggerParticle_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    CObject_00695450* object = static_cast<CObject_00695450*>(action);
+-    object->Member1c.~CCharString();
+-    object->Member18.~CCharString();
+-    object->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(object);
+-    return action;
+-}
++// NCreatureAction::CActionEventTriggerParticle::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695450, 48 bytes; slot 0 of the class table 0x0125C0D8.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480.cpp
+index f1be2e3..e87f236 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480.cpp
+@@ -1,51 +1,6 @@
+-// NCreatureAction::CActionEventCameraShake::Alloc(long, CThingCreatureBase&, CGameCameraManager&) const -- allocate a new camera-shake event for an action instance
++// NCreatureAction::CActionEventCameraShake::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventCameraShake for an action
+ // Leaf: ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00695480, length 71 bytes (+ int3 padding), `ret 0Ch`, vtable 0x0125C0FC slot 3.
+-// Callees: operator new @ 0x00BFEA1A (0x20 bytes), CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125C0FC.
+-// Name: FableWin.pdb `?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z`
+-//   (the manifest "vfunc_3" is the third virtual after the dtor). Layout: Ego_r.pdb CActionEventBase {vptr, Finished +4,
+-//   ActivationFrame +8, PThing +0xc, PCameraManager +0x10}; CActionEventCameraShake adds Strength +0x14, Length +0x18, Global +0x1c.
+-// Shape: `new` with its null test, then the inlined (activationFrame, thing, camera) constructor: the base members are stored
+-//   BEFORE this class's vtable store, so they belong to an inlined `__declspec(novtable)` CActionEventBase ctor (landed twin
+-//   model 0x006955F0); Strength/Length are left uninitialised and Global is cleared in the derived ctor.
+-// P4A_R11B5: the return type is the PDB's class CActionEventBase* (PAV; was the struct PAU), so the self is the two-PDB
+-//   ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z (R11b + R11c: vftable 0x0125C0FC slot 3, common base
+-//   NCreatureAction::CActionEventBase slot 3 = _purecall, sibling anchor 0x006955D0 ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-namespace NCreatureAction {
+-class __declspec(novtable) CActionEventBase : public CBaseClass {
+-public:
+-    bool Finished;                                 // +0x04
+-    long ActivationFrame;                          // +0x08
+-    CThingCreatureBase* PThing;                    // +0x0c
+-    CGameCameraManager* PCameraManager;            // +0x10
+-    CActionEventBase(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CBaseClass(), Finished(false), ActivationFrame(activationFrame), PThing(&thing), PCameraManager(&camera) { }
+-    virtual void v01();
+-    virtual void v02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-};
+-
+-struct CActionEventCameraShake : CActionEventBase {   // vtable 0x0125C0FC
+-    long Strength;                                 // +0x14 EQuakeStrength
+-    long Length;                                   // +0x18 EQuakeLength
+-    bool Global;                                   // +0x1c
+-    CActionEventCameraShake(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CActionEventBase(activationFrame, thing, camera)
+-    {
+-        Global = false;
+-    }
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-};
+-}
+-
+-NCreatureAction::CActionEventBase* NCreatureAction::CActionEventCameraShake::Alloc(long activationFrame,
+-    CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventCameraShake(activationFrame, thing, camera);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695480, 71 bytes; slot 3 of the class table 0x0125C0FC.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp
+index 9c4d1da..e456652 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventCameraShake : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventCameraShake::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventCameraShake::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006954D0, 30 bytes; slot 0 of the class table 0x0125C0FC.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_Alloc_006954f0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_Alloc_006954f0.cpp
+index e5477d7..d626912 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_Alloc_006954f0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_Alloc_006954f0.cpp
+@@ -1,45 +1,6 @@
+-// NCreatureAction::CActionEventSound::Alloc(long, CThingCreatureBase&, CGameCameraManager&) const -- allocate a new sound event for an action instance
++// NCreatureAction::CActionEventSound::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventSound for an action
+ // Leaf: ?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006954F0, length 67 bytes (+ int3 padding), `ret 0Ch`, vtable 0x0125C11C slot 3.
+-// Callees: operator new @ 0x00BFEA1A (0x14 bytes), CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125C11C.
+-// Name: FableWin.pdb `?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z`
+-//   (the manifest "vfunc_3" is the third virtual after the dtor). Layout: Ego_r.pdb CActionEventBase {vptr, Finished +4,
+-//   ActivationFrame +8, PThing +0xc, PCameraManager +0x10}; CActionEventSound adds no data members (Ego_r.pdb: 20 bytes).
+-// Shape: `new` with its null test, then the inlined (activationFrame, thing, camera) constructor: the base members are stored
+-//   BEFORE this class's vtable store, so they belong to an inlined `__declspec(novtable)` CActionEventBase ctor (landed twin
+-//   model 0x006955F0); the derived ctor only stores its vtable.
+-// P4A_R11B5: the return type is the PDB's class CActionEventBase* (PAV; was the struct PAU), so the self is the two-PDB
+-//   ?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z (R11b + R11c: vftable 0x0125C11C slot 3, common base
+-//   NCreatureAction::CActionEventBase slot 3 = _purecall, sibling anchor 0x006955D0 ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-namespace NCreatureAction {
+-class __declspec(novtable) CActionEventBase : public CBaseClass {
+-public:
+-    bool Finished;                                 // +0x04
+-    long ActivationFrame;                          // +0x08
+-    CThingCreatureBase* PThing;                    // +0x0c
+-    CGameCameraManager* PCameraManager;            // +0x10
+-    CActionEventBase(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CBaseClass(), Finished(false), ActivationFrame(activationFrame), PThing(&thing), PCameraManager(&camera) { }
+-    virtual void v01();
+-    virtual void v02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-};
+-
+-struct CActionEventSound : CActionEventBase {   // vtable 0x0125C11C
+-    CActionEventSound(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CActionEventBase(activationFrame, thing, camera) { }
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-};
+-}
+-
+-NCreatureAction::CActionEventBase* NCreatureAction::CActionEventSound::Alloc(long activationFrame,
+-    CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventSound(activationFrame, thing, camera);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006954F0, 67 bytes; slot 3 of the class table 0x0125C11C.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540.cpp
+index b5fb5f5..0a51e52 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventSound : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventSound::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventSound::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695540, 30 bytes; slot 0 of the class table 0x0125C11C.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_Alloc_00695560.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_Alloc_00695560.cpp
+index adacbdf..8606eed 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_Alloc_00695560.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_Alloc_00695560.cpp
+@@ -1,45 +1,6 @@
+-// NCreatureAction::CActionEventShot::Alloc(long, CThingCreatureBase&, CGameCameraManager&) const -- allocate a new shot event for an action instance
++// NCreatureAction::CActionEventShot::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventShot for an action
+ // Leaf: ?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00695560, length 67 bytes (+ int3 padding), `ret 0Ch`, vtable 0x0125C13C slot 3.
+-// Callees: operator new @ 0x00BFEA1A (0x14 bytes), CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125C13C.
+-// Name: FableWin.pdb `?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z`
+-//   (the manifest "vfunc_3" is the third virtual after the dtor). Layout: Ego_r.pdb CActionEventBase {vptr, Finished +4,
+-//   ActivationFrame +8, PThing +0xc, PCameraManager +0x10}; CActionEventShot adds no data members (Ego_r.pdb: 20 bytes).
+-// Shape: `new` with its null test, then the inlined (activationFrame, thing, camera) constructor: the base members are stored
+-//   BEFORE this class's vtable store, so they belong to an inlined `__declspec(novtable)` CActionEventBase ctor (landed twin
+-//   model 0x006955F0); the derived ctor only stores its vtable.
+-// P4A_R11B5: the return type is the PDB's class CActionEventBase* (PAV; was the struct PAU), so the self is the two-PDB
+-//   ?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z (R11b + R11c: vftable 0x0125C13C slot 3, common base
+-//   NCreatureAction::CActionEventBase slot 3 = _purecall, sibling anchor 0x006955D0 ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-namespace NCreatureAction {
+-class __declspec(novtable) CActionEventBase : public CBaseClass {
+-public:
+-    bool Finished;                                 // +0x04
+-    long ActivationFrame;                          // +0x08
+-    CThingCreatureBase* PThing;                    // +0x0c
+-    CGameCameraManager* PCameraManager;            // +0x10
+-    CActionEventBase(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CBaseClass(), Finished(false), ActivationFrame(activationFrame), PThing(&thing), PCameraManager(&camera) { }
+-    virtual void v01();
+-    virtual void v02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-};
+-
+-struct CActionEventShot : CActionEventBase {   // vtable 0x0125C13C
+-    CActionEventShot(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CActionEventBase(activationFrame, thing, camera) { }
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-};
+-}
+-
+-NCreatureAction::CActionEventBase* NCreatureAction::CActionEventShot::Alloc(long activationFrame,
+-    CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventShot(activationFrame, thing, camera);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695560, 67 bytes; slot 3 of the class table 0x0125C13C.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp
+index d80009f..f4982e0 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CActionEventShot : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CActionEventShot::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventShot::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006955B0, 30 bytes; slot 0 of the class table 0x0125C13C.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0.cpp
+index 7e4be0b..b479175 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0.cpp
+@@ -1,37 +1,6 @@
+-// NCreatureAction::CActionEventExplosion::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventExplosion for an action instance (0 when the allocation fails)
++// NCreatureAction::CActionEventExplosion::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventExplosion for an action
+ // Leaf: ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006955D0, 26 bytes, thiscall, `ret 0Ch`.
+-// Identity (proven): slot 3 of vtable 0x0125C154 (RTTI .?AVCActionEventExplosion@NCreatureAction@@); FableWin.pdb
+-//   ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z. The manifest's
+-//   "vfunc_3" is a placeholder.
+-// Callees: operator new 0x00BFEA1A (0x20 bytes), CActionEventExplosion::CActionEventExplosion(long, CThingCreatureBase&, CGameCameraManager&) 0x006955F0
+-//   (landed; a tail jump).
+-// Shape (family M195, representative 0x006953E0): `return new CActionEventExplosion(activationFrame, thing, camera);` -- the constructor is out
+-//   of line here, so VC7.1 null-tests new's result and jumps to the constructor with this call's own arguments still in place
+-//   (its `ret 0Ch` returns for both). Unlike the landed CActionEventRemoveObject::Alloc 0x00695710, whose constructor inlines.
+-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-public:
+-    virtual void UnprovenSlot01();
+-    virtual void UnprovenSlot02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-class CActionEventExplosion : public CActionEventBase {
+-public:
+-    CActionEventExplosion(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera);   // 0x006955F0
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-    unsigned char Members[0x20 - 0x14];               // +0x14
+-};
+-CActionEventBase* CActionEventExplosion::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventExplosion(activationFrame, thing, camera);
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006955D0, 26 bytes; slot 3 of the class table 0x0125C154.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0.cpp
+index 7deb302..26396d3 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0.cpp
+@@ -1,52 +1,6 @@
+-// NCreatureAction::CActionEventExplosion::CActionEventExplosion(long, long, long) -- inlined intermediate base taking
++// NCreatureAction::CActionEventExplosion::CActionEventExplosion(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) -- the constructor that Alloc uses
+ // Leaf: ??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Naming (NF544, 2026-11-30): Ego_r.pdb / FableWin.pdb: (long, CThingCreatureBase&, CGameCameraManager&), the Alloc arguments; the inlined
+-//   novtable base stores ActivationFrame, &thing and &camera manager at +0x08 / +0x0c / +0x10 (Ego_r CActionEventBase: PThing,
+-//   PCameraManager pointers; were three longs). engine/NCreatureActionEvents.h declares only the default constructor (NF533-1). Was
+-//   ??0CActionEventExplosion@NCreatureAction@@QAE@JJJ@Z.
+-// the three arguments, own vtable, a CCharString at +0x14, then -1 / false / false.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006955F0, length 68 bytes (+ int3 padding), `ret 0Ch`.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString() @ 0x0099E4B0. Vtable 0x0125C154 (rtti-vtables:
+-// NCreatureAction::CActionEventExplosion; same class as the landed default constructor @ 0x00692230). The manifest
+-// label "CAIStateGroup_OpinionReactionRoot ctor" is propagated and rejected.
+-// Shape: the flag byte at +4 and the three argument stores (+8, +0xc, +0x10) all sit BEFORE this class's vtable
+-// store, so they belong to an inlined `__declspec(novtable)` intermediate base constructor (its own vtable store is
+-// dead); then the vtable, the name member default-constructed out of line, and the body: +0x18 = -1, +0x1c and
+-// +0x1d cleared.
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                              // 0x0099E4B0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-struct __declspec(novtable) CActionEventBase : CBaseClass {   // abstract: no vtable store of its own
+-    bool m_bTriggered;                          // +0x04
+-    long m_actionId;                            // +0x08
+-    CThingCreatureBase* m_eventType;            // +0x0c PThing
+-    CGameCameraManager* m_param;                // +0x10 PCameraManager
+-    CActionEventBase(long actionId, CThingCreatureBase& eventType, CGameCameraManager& param)
+-        : CBaseClass(), m_bTriggered(false), m_actionId(actionId), m_eventType(&eventType), m_param(&param) { }
+-};
+-
+-struct CActionEventExplosion : CActionEventBase {          // vtable 0x0125C154
+-    CCharString m_name;                         // +0x14
+-    long m_index;                               // +0x18
+-    bool m_flag1c;                              // +0x1c
+-    bool m_flag1d;                              // +0x1d
+-    virtual void v00();
+-    CActionEventExplosion(long actionId, CThingCreatureBase& eventType, CGameCameraManager& param);
+-};
+-}
+-
+-NCreatureAction::CActionEventExplosion::CActionEventExplosion(long actionId, CThingCreatureBase& eventType, CGameCameraManager& param)
+-    : CActionEventBase(actionId, eventType, param)
+-    , m_name()
+-{
+-    m_index = -1;
+-    m_flag1c = false;
+-    m_flag1d = false;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006955F0, 68 bytes; it stores the class table 0x0125C154.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640.cpp
+index 1c9511f..bfc9e8c 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640.cpp
+@@ -1,13 +1,6 @@
+-#pragma optimize("t", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-void* __fastcall CActionEventExplosion_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(action) + 20))->~CCharString();
+-    ((CBaseClass*)(action))->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventExplosion::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695640, 40 bytes; slot 0 of the class table 0x0125C154.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_Alloc_00695670.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_Alloc_00695670.cpp
+index 706e73e..577c597 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_Alloc_00695670.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_Alloc_00695670.cpp
+@@ -1,37 +1,6 @@
+-// NCreatureAction::CActionEventAddObject::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventAddObject for an action instance (0 when the allocation fails)
++// NCreatureAction::CActionEventAddObject::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventAddObject for an action
+ // Leaf: ?Alloc@CActionEventAddObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00695670, 26 bytes, thiscall, `ret 0Ch`.
+-// Identity (proven): slot 3 of vtable 0x0125C178 (RTTI .?AVCActionEventAddObject@NCreatureAction@@); FableWin.pdb
+-//   ?Alloc@CActionEventAddObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z. The manifest's
+-//   "vfunc_3" is a placeholder.
+-// Callees: operator new 0x00BFEA1A (0x20 bytes), CActionEventAddObject::CActionEventAddObject(long, CThingCreatureBase&, CGameCameraManager&) 0x00695690
+-//   (landed; a tail jump).
+-// Shape (family M195, representative 0x006953E0): `return new CActionEventAddObject(activationFrame, thing, camera);` -- the constructor is out
+-//   of line here, so VC7.1 null-tests new's result and jumps to the constructor with this call's own arguments still in place
+-//   (its `ret 0Ch` returns for both). Unlike the landed CActionEventRemoveObject::Alloc 0x00695710, whose constructor inlines.
+-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-namespace NCreatureAction {
+-class CActionEventBase : public CBaseClass {
+-public:
+-    virtual void UnprovenSlot01();
+-    virtual void UnprovenSlot02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-    bool Finished;                                        // +0x04
+-    long ActivationFrame;                                 // +0x08
+-    CThingCreatureBase* PThing;                           // +0x0C
+-    CGameCameraManager* PCameraManager;                   // +0x10
+-};
+-class CActionEventAddObject : public CActionEventBase {
+-public:
+-    CActionEventAddObject(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera);   // 0x00695690
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-    unsigned char Members[0x20 - 0x14];               // +0x14
+-};
+-CActionEventBase* CActionEventAddObject::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventAddObject(activationFrame, thing, camera);
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695670, 26 bytes; slot 3 of the class table 0x0125C178.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690.cpp
+index 56382b7..75e24dd 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690.cpp
+@@ -1,41 +1,6 @@
+-// NCreatureAction::CActionEventAddObject::CActionEventAddObject(long a, CThingCreatureBase& b, CGameCameraManager& c) -- inlined event base (CBase(), a cleared flag byte at +4), the three words at +8/+0xc/+0x10, this class's vtable, two CCharStrings at +0x14 / +0x18 default-constructed out of line, a cleared byte at +0x1c
++// NCreatureAction::CActionEventAddObject::CActionEventAddObject(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) -- the constructor that Alloc uses
+ // Leaf: ??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Naming (NF544, 2026-11-30): Ego_r.pdb / FableWin.pdb: (long, CThingCreatureBase&, CGameCameraManager&), the Alloc arguments; the inlined
+-//   novtable base stores ActivationFrame, &thing and &camera manager at +0x08 / +0x0c / +0x10 (Ego_r CActionEventBase: PThing,
+-//   PCameraManager pointers; were three longs). engine/NCreatureActionEvents.h declares only the default constructor (NF533-1). Was
+-//   ??0CActionEventAddObject@NCreatureAction@@QAE@JJJ@Z.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00695690, length 63 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString() @ 0x0099E4B0 twice. Vtable 0x0125C178 = NCreatureAction::CActionEventAddObject (rtti-vtables.tsv). Shape: the
+-// three arguments are loaded into ecx/eax/edx first, the flag byte and the three words belong to an intermediate `novtable` base (see the landed CActionEventRemoveObject @ 0x006922C0:
+-// they are all stored before this class's vtable, around the first string's `lea ecx`), then the vtable, the two strings, the trailing byte, and `this` is returned.
+-// The chunk label "CEnginePrimitiveManager::CEnginePrimitiveManager" is propagated (the 0x0069xxxx module is game code).
+-#include "fable_string.h"
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-namespace NCreatureAction {
+-struct __declspec(novtable) CActionEventBase : CBaseClass {   // abstract: no vtable store of its own; it owns the flag and the three words
+-    bool m_bTriggered;                             // +0x04
+-    long m_a;                                      // +0x08
+-    CThingCreatureBase* m_b;                       // +0x0c PThing
+-    CGameCameraManager* m_c;                       // +0x10 PCameraManager
+-    CActionEventBase(long a, CThingCreatureBase& b, CGameCameraManager& c) : CBaseClass(), m_bTriggered(false), m_a(a), m_b(&b), m_c(&c) { }
+-};
+-
+-struct CActionEventAddObject : CActionEventBase {               // vtable 0x0125C178
+-    CCharString m_name;                            // +0x14
+-    CCharString m_param;                           // +0x18
+-    bool        m_flag;                            // +0x1c
+-    virtual void v00();
+-    CActionEventAddObject(long a, CThingCreatureBase& b, CGameCameraManager& c);
+-};
+-}
+-
+-NCreatureAction::CActionEventAddObject::CActionEventAddObject(long a, CThingCreatureBase& b, CGameCameraManager& c)
+-    : CActionEventBase(a, b, c)
+-    , m_name(), m_param()
+-    , m_flag(false)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695690, 65 bytes; it stores the class table 0x0125C178.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0.cpp
+index a44d7bc..c5de608 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0.cpp
+@@ -1,31 +1,6 @@
+-// NCreatureAction::CActionEventAddObject::`scalar deleting destructor' @ 0x006956E0 (retail, 48 bytes) -- a scalar deleting destructor body (`??_G`, flags in the
+-// stack slot, __thiscall shape modelled as __fastcall with a dead edx): destroys the members last-to-first,
+-// +0x18 CCharString (~ @ 0x0099EAE0), +0x14 CCharString (~ @ 0x0099EAE0), then the base CBaseClass (~ @ 0x0099A2E0), and frees the block with operator delete
+-// (MSVCR71 thunk 0x00BFE9BC) when flags & 1. Each callee is declared under its own identity (vtable RTTI /
+-// retail labels); the class itself is not attributed, so it is named by address.
+-#pragma optimize("t", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CCharString { public:                        // one word: CCharStringData*
+-    void* PStringData;
+-    ~CCharString();                         // 0x0099EAE0 (release @ 0x0099E9B0, instance count 0x013BD800)
+-};
+-void __cdecl operator delete(void* block);  // MSVCR71 import thunk 0x00BFE9BC
+-
+-#pragma pack(push, 1)
+-struct CObject_006956e0 : CBaseClass {
+-    unsigned char _pad14[0x10];
+-    CCharString Member14;                       // +0x14
+-    CCharString Member18;                       // +0x18
+-};
+-#pragma pack(pop)
+-
+-void* __fastcall CActionEventAddObject_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    CObject_006956e0* object = static_cast<CObject_006956e0*>(action);
+-    object->Member18.~CCharString();
+-    object->Member14.~CCharString();
+-    object->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(object);
+-    return action;
+-}
++// NCreatureAction::CActionEventAddObject::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006956E0, 48 bytes; slot 0 of the class table 0x0125C178.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710.cpp
+index 1ffe60c..c47f86c 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710.cpp
+@@ -1,48 +1,6 @@
+-// NCreatureAction::CActionEventRemoveObject::Alloc(long, CThingCreatureBase&, CGameCameraManager&) const -- allocate a new remove-object event for an action instance
++// NCreatureAction::CActionEventRemoveObject::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventRemoveObject for an action
+ // Leaf: ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00695710, length 75 bytes (+ int3 padding), `ret 0Ch`, vtable 0x0125C1A0 slot 3.
+-// Callees: operator new @ 0x00BFEA1A (0x18 bytes), CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString() @ 0x0099E4B0. Vtable 0x0125C1A0.
+-// Name: FableWin.pdb `?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z`
+-//   (the manifest "vfunc_3" is the third virtual after the dtor). Layout: Ego_r.pdb CActionEventBase {vptr, Finished +4,
+-//   ActivationFrame +8, PThing +0xc, PCameraManager +0x10}; CActionEventRemoveObject adds Hand (CCharString) +0x14.
+-// Shape: `new` with its null test, then the inlined (activationFrame, thing, camera) constructor: the base members are stored
+-//   BEFORE this class's vtable store, so they belong to an inlined `__declspec(novtable)` CActionEventBase ctor (landed twin
+-//   model 0x006955F0); after the vtable store the Hand string is default-constructed out of line (landed default ctor 0x006922C0).
+-#include "fable_string.h"
+-
+-// P4A_R11B5: the return type is the PDB's class CActionEventBase* (PAV; was the struct PAU), so the self is the two-PDB
+-//   ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z (R11b + R11c: vftable 0x0125C1A0 slot 3, common base
+-//   NCreatureAction::CActionEventBase slot 3 = _purecall, sibling anchor 0x006955D0 ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CThingCreatureBase;
+-class CGameCameraManager;
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-namespace NCreatureAction {
+-class __declspec(novtable) CActionEventBase : public CBaseClass {
+-public:
+-    bool Finished;                                 // +0x04
+-    long ActivationFrame;                          // +0x08
+-    CThingCreatureBase* PThing;                    // +0x0c
+-    CGameCameraManager* PCameraManager;            // +0x10
+-    CActionEventBase(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CBaseClass(), Finished(false), ActivationFrame(activationFrame), PThing(&thing), PCameraManager(&camera) { }
+-    virtual void v01();
+-    virtual void v02();
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
+-};
+-
+-struct CActionEventRemoveObject : CActionEventBase {   // vtable 0x0125C1A0
+-    CCharString Hand;                              // +0x14
+-    CActionEventRemoveObject(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera)
+-        : CActionEventBase(activationFrame, thing, camera), Hand() { }
+-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
+-};
+-}
+-
+-NCreatureAction::CActionEventBase* NCreatureAction::CActionEventRemoveObject::Alloc(long activationFrame,
+-    CThingCreatureBase& thing, CGameCameraManager& camera) const
+-{
+-    return new CActionEventRemoveObject(activationFrame, thing, camera);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695710, 75 bytes; slot 3 of the class table 0x0125C1A0.
++// Name: FableWin.pdb, among the functions of creature_action_base.obj that stand behind their first user, RegisterActionEventTypes (numbers 16 to 61).
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760.cpp b/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760.cpp
+index 02f2eb3..8fc80bd 100644
+--- a/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760.cpp
++++ b/rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760.cpp
+@@ -1,13 +1,6 @@
+-#pragma optimize("t", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-void* __fastcall CActionEventRemoveObject_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(action) + 20))->~CCharString();
+-    ((CBaseClass*)(action))->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// NCreatureAction::CActionEventRemoveObject::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
++// Leaf: ??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695760, 40 bytes; slot 0 of the class table 0x0125C1A0.
++// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
++// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
++#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventSound_Dispatch_00870c50.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventSound_Dispatch_00870c50.cpp
+index 049ef19..9c790b7 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventSound_Dispatch_00870c50.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventSound_Dispatch_00870c50.cpp
+@@ -10,26 +10,11 @@
+ // P4A_R11B5: the PDB signature (Ego_r + FableWin ?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z; R11b + R11c: vftable
+ //   0x0125C11C slot 1, common base NCreatureAction::CActionEventBase slot 1 = _purecall, sibling anchor 0x00871A10
+ //   ?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z); was the stand-in QAEXABUCActionEventContext@2@@Z.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString();                                           // 0x0099E4B0
+-    ~CCharString();                                          // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/NCreatureActionEvents.h"
+ 
+-class CCreatureActionBase;
+-
+-namespace NCreatureAction {
+-
+-class CActionEventSound {                                    // vtable 0x0125C11C
+-public:
+-    virtual void v00();
+-    virtual void Dispatch(CCreatureActionBase& action);      // slot 1
+-};
+-
+-void CActionEventSound::Dispatch(CCreatureActionBase& /*action*/)
++void NCreatureAction::CActionEventSound::Dispatch(CCreatureActionBase& /*action*/)
+ {
+     CCharString soundName;
+     CCharString boneName;
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_SetDataFromString_00870d70.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_SetDataFromString_00870d70.cpp
+index 5e3552a..c46c105 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_SetDataFromString_00870d70.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_SetDataFromString_00870d70.cpp
+@@ -1,4 +1,5 @@
+ // NCreatureAction::CActionEventAddObject::SetDataFromString(const CCharString&) -- parse "object, hand[, destroy]" event data
++// Leaf: ?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00870D70, length 102 bytes (+ int3 padding).
+ // Callees: GetDataFromEventString(const CCharString&, long index, CCharString& out) @ 0x00870C90 (__fastcall:
+ // string in ecx, index in edx, out reference on the stack), CCharString::CCharString() @ 0x0099E4B0,
+@@ -10,27 +11,12 @@
+ // the false tail to the end). Field 2 is parsed into a default-constructed CCharString local
+ // that VC homes in the dead argument slot (`lea ecx,[esp+0Ch]`, the string reference already lives in edi);
+ // its presence sets DestroyOnExit (+0x1c). The string argument is a reference (its slot is read once).
+-// No engine header exists; the CActionBase words before +0x14 are pads.
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                              // 0x0099E4B0
+-    ~CCharString();                             // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/NCreatureActionEvents.h"
+ 
+ namespace { bool __fastcall GetDataFromEventString(const CCharString& data, long index, CCharString& out); }   // 0x00870C90
+-//   (Ego_r / FableWin ?GetDataFromEventString@?A0xaf422eae@@YI_NABVCCharString@@JAAV2@@Z: the file-static of its own TU)
+-
+-struct CActionEventAddObject {
+-    void* __vftable;                            // +0x00
+-    unsigned char _base[0x10];                  // +0x04 CActionEventBase words
+-    CCharString Object;                         // +0x14
+-    CCharString Hand;                           // +0x18
+-    bool DestroyOnExit;                         // +0x1c
+-    bool SetDataFromString(const CCharString& data);
+-};
+ 
+-bool CActionEventAddObject::SetDataFromString(const CCharString& data)
++bool NCreatureAction::CActionEventAddObject::SetDataFromString(const CCharString& data)
+ {
+     if (!GetDataFromEventString(data, 0, Object))
+         return false;
+@@ -40,4 +26,4 @@ bool CActionEventAddObject::SetDataFromString(const CCharString& data)
+     if (GetDataFromEventString(data, 2, destroyOnExit))
+         DestroyOnExit = true;
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp
+index 0f9cd5e..ef76b52 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp
+@@ -7,22 +7,12 @@
+ //   virtual). Layout: Ego_r.pdb CActionEventRemoveObject {CActionEventBase 0x14 bytes, Hand +0x14}.
+ // Shape: `return GetDataFromEventString(...) ? true : false;` re-normalises the callee's bool as `test al,al ; setne al`;
+ //   the `!= false` and `!!` spellings give `neg al ; sbb eax,eax ; neg eax` instead.
+-#include "fable_string.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/NCreatureActionEvents.h"
+ 
+ namespace { bool __fastcall GetDataFromEventString(const CCharString& data, long index, CCharString& out); }   // 0x00870C90
+-//   (Ego_r / FableWin ?GetDataFromEventString@?A0xaf422eae@@YI_NABVCCharString@@JAAV2@@Z: the file-static of its own TU)
+-
+-namespace NCreatureAction {
+-struct CActionEventRemoveObject {
+-        unsigned char _base[0x10];                     // +0x04 CActionEventBase words (Finished, ActivationFrame, PThing, PCameraManager)
+-    CCharString Hand;                              // +0x14
+-    protected:
+-    virtual bool SetDataFromString(const CCharString& data);
+-    public:
+-};
+-}
+ 
+ bool NCreatureAction::CActionEventRemoveObject::SetDataFromString(const CCharString& data)
+ {
+     return GetDataFromEventString(data, 0, Hand) ? true : false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp
+index df4008a..212d58d 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventCameraShake_Dispatch_00871250.cpp
+@@ -1,58 +1,49 @@
+-// NCreatureAction::CActionEventCameraShake::Dispatch(const CActionEventContext&) -- starts a camera shake at the context thing's (bone) position unless the thing is gone or flagged dead
+-// Leaf: ?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z
++// NCreatureAction::CActionEventCameraShake::Dispatch(CCreatureActionBase&) -- starts a camera shake at the creature's (bone) position unless the thing is gone or flagged dead
++// Leaf: ?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00871250, length 59 bytes.
+-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (on the intelligent pointer at +8 of the
+-// context), CThing::GetPos @ 0x004C73D0 (Ego_r.pdb; the "CVertexBufferWin32::DoSizeof" label is propagated),
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (on PCreature, +8 of the
++// action), CThing::GetPos @ 0x004C73D0 (Ego_r.pdb; the "CVertexBufferWin32::DoSizeof" label is propagated),
+ // CreateCameraShake @ 0x007F1B70 (__fastcall(position, strength, bone, flag): `ret 8`, so the bone and flag pushes are
+ // its two stack parameters, evaluated before the register pair; labelled "Create").
+ // Shape: the thing is fetched, null-tested and its one-bit flag at +0x91 tested (a branch on a
+ // bitfield); the byte member at +0x1c is zero-extended (`xor ecx,ecx ; mov cl`) for an unsigned char
+ // parameter and pushed first (last argument), the long at +0x18 second; the position result feeds
+ // the __fastcall creator with the strength at +0x14 in edx.
+-class C3DVector;
++#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CBASECLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_GETPCREATURE
++#define FABLE_RETAIL_RUMBLE_CREATE_PASS31
++#define FABLE_RETAIL_IS_THING_ALIVE
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/NCreatureActionEvents.h"
++#include "engine/CTCDRumble.h"
++#include "engine/ThingAlive.h"
+ 
+-#include "engine/CThing.h"
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-
+-struct CActionEventContext {
+-    unsigned char       _pad[0x8];
+-    CIntelligentPointer<CThing> m_pThing;                       // +0x08
+-};
+-
+-enum EQuakeStrength { };                                  // agentNF19: CTCDRumble quake enums (values unused here)
+-enum EQuakeLength { };
+-class CTCDRumble { public:
+-    static CThing* __fastcall Create(const C3DVector& position, EQuakeStrength strength, EQuakeLength length, bool flag);   // 0x007F1B70 ?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z (Ego_r 0x007EB500)
+-};
+-
+-struct CActionEventCameraShake {
+-    virtual void v00();
+-    unsigned char _pad[0x14 - 0x04];
+-    long          m_strength;                           // +0x14
+-    long          m_bone;                               // +0x18
+-    bool          m_boneFlag;                           // +0x1c
+-    void Dispatch(const CActionEventContext& context);
+-};
+-
+-void CActionEventCameraShake::Dispatch(const CActionEventContext& context)
++void NCreatureAction::CActionEventCameraShake::Dispatch(CCreatureActionBase& action)
+ {
+-    CThing* thing = const_cast<CIntelligentPointer<CThing>&>(context.m_pThing).GetPItem();
+-    if (thing && !thing->IsDead())
+-        CTCDRumble::Create(thing->GetPos(), (EQuakeStrength)m_strength, (EQuakeLength)m_bone, m_boneFlag);
+-}
+\ No newline at end of file
++    const CThingCreatureBase* creature = action.GetPCreature();
++    if (IS_THING_ALIVE(creature))
++        CTCDRumble::Create(creature->GetPos(), Strength, Length, Global);
++}
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp
+index bce69dd..5fdf64b 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventAddObject_Dispatch_008718b0.cpp
+@@ -1,5 +1,5 @@
+-// NCreatureAction::CActionEventAddObject::Dispatch(const CCreatureActionBase&) -- when the creature can carry: resolve the hand slot and the object def by name, create the object at the creature's position for the main player and put it in that carry slot, optionally tagging it to be destroyed when the action finishes
+-// Leaf: ?Dispatch@CActionEventAddObject@@UAEXABVCCreatureActionBase@@@Z
++// NCreatureAction::CActionEventAddObject::Dispatch(CCreatureActionBase&) -- when the creature can carry: resolve the hand slot and the object def by name, create the object at the creature's position for the main player and put it in that carry slot, optionally tagging it to be destroyed when the action finishes
++// Leaf: ?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+@@ -20,93 +20,66 @@
+ //          (built before the pushes, `lea`-addressed); the created thing's alive test is `p && !(p->flags & 1)`.
+ // Layout: Ego_r.pdb CActionEventAddObject (32 bytes): CActionEventBase {vptr, Finished +4, ActivationFrame +8, PThing +0xc,
+ //          PCameraManager +0x10}, Object +0x14, Hand +0x18, DestroyOnExit +0x1c.
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CCreatureActionBase;
+-class CGameCameraManager;
+-
++#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CBASECLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCCARRYING_PUTTHING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTHINGOBJECT
++#define FABLE_RETAIL_CTHINGOBJECT_CREATE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_IS_THING_ALIVE
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector First;
+-    C3DVector Second;
+-    CRightHandedSet() : First(0.0f, 0.0f, 1.0f), Second(0.0f, 1.0f, 0.0f) { }
+-};
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCCarrying { public:                            // interface 70
+-    void PutThingInCarrySlot(CThing& thing, long slot, bool immediately);   // 0x006A1F80 (Ego_r/FableWin ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z)
+-};
+-
+-class CDefinitionManager { public:
+-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();          // 0x0044C6B0
+-};
+-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+-//   GetMainPlayerNumber 0x00449700).
++#include "engine/CRightHandedSet.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NCreatureActionEvents.h"
++#include "engine/CThingObject.h"
++#include "engine/CMainGameComponent.h"
+ #include "engine/CPlayerManager.h"
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1c];
+-    CPlayerManager* PlayerManager;              // +0x1c
+-    CPlayerManager* GetPlayerManager() const { return PlayerManager; }
+-};
+-
+-class CThingObject;
+-class CThingObject { public:
+-    static CThingObject* __fastcall Create(long a0, C3DVector const&a1, long a2, CRightHandedSet const*a3, unsigned long a4, CCharString const&a5);   // 0x00703210 (Ego_r.pdb ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
+-};
++#include "engine/ThingAlive.h"
+ 
+-struct CActionEventAddObject {
+-    virtual ~CActionEventAddObject();
+-    bool Finished;                              // +0x04
+-    long ActivationFrame;                       // +0x08
+-    CThing* PThing;                             // +0x0c
+-    CThing* GetThing() const { return PThing; }
+-    CGameCameraManager* PCameraManager;         // +0x10
+-    CCharString Object;                         // +0x14
+-    CCharString Hand;                           // +0x18
+-    bool DestroyOnExit;                         // +0x1c
+-    FABLE_FORCEINLINE void CreateObjectInHand(CTCCarrying* carrying, long player, C3DVector& position,
+-        CRightHandedSet& orientation, long slot);
+-    virtual void Dispatch(const CCreatureActionBase& action);
+-};
+-
+-// Resolve the object def, create it for the player at the creature's position and hand it over.
+-FABLE_FORCEINLINE void CActionEventAddObject::CreateObjectInHand(CTCCarrying* carrying, long player, C3DVector& position,
+-    CRightHandedSet& orientation, long slot)
++void NCreatureAction::CActionEventAddObject::Dispatch(CCreatureActionBase& action)
+ {
+-    long objectDef = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Object);
+-    if (objectDef > 0) {
+-        CThing* thing = ((CThing*)CThingObject::Create(objectDef, *(&position), player, (CRightHandedSet const*)(&orientation), 0, ""));
+-        if (thing != 0 && !thing->IsDead()) {
+-            carrying->PutThingInCarrySlot(*thing, slot, true);
+-            if (DestroyOnExit)
+-                thing->AddTC("CTCDestroyThingOnActionFinish", false, 0);
++    CTCCarrying* carrying;
++    if (!GetThing().GetTC(&carrying))
++        return;
++    long player = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayerNumber();
++    C3DVector position = GetThing().GetPos();
++    CRightHandedSet orientation(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f));
++    long slot = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Hand);
++    if (slot > 0) {
++        long objectDef = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Object);
++        if (objectDef > 0) {
++            CThingObject* thing = CThingObject::Create(objectDef, position, player, &orientation, 0, "");
++            if (IS_THING_ALIVE(thing)) {
++                carrying->PutThingInCarrySlot(*thing, slot, true);
++                if (DestroyOnExit)
++                    thing->AddTC("CTCDestroyThingOnActionFinish", false, 0);
++            }
+         }
+     }
+ }
+-
+-void CActionEventAddObject::Dispatch(const CCreatureActionBase& action)
+-{
+-    CTCCarrying* carrying;
+-    if (GetThing()->GetTC(TCI_CARRYING, &carrying)) {
+-        long player = CMainGameComponent::Get()->GetPlayerManager()->GetMainPlayerNumber();
+-        C3DVector position = GetThing()->GetPos();
+-        CRightHandedSet orientation;
+-        long slot = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Hand);
+-        if (slot > 0)
+-            CreateObjectInHand(carrying, player, position, orientation, slot);
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp
+index 1b181e8..2a5699e 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_Dispatch_00871a10.cpp
+@@ -12,46 +12,41 @@
+ //   carry-slot index, a positive slot removes the carried thing (without dropping it) and a live thing (`!(flags91 & 1)`)
+ //   is killed immediately.
+ // Layout: Ego_r.pdb CActionEventBase {vptr, Finished +4, ActivationFrame +8, PThing +0xc, PCameraManager +0x10}, Hand +0x14.
+-class CTCBase;
+-class CCreatureActionBase;
+-class CGameCameraManager;
+-
++#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CBASECLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCCarrying { public:                            // interface 70
+-    CThing* RemoveThingInCarrySlot(long slot, bool drop);   // 0x006A16A0
+-};
+-
+-class CDefinitionManager { public:
+-public:
+-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();          // 0x0044C6B0
+-};
+-
+-namespace NCreatureAction {
+-struct CActionEventRemoveObject {
+-    virtual ~CActionEventRemoveObject();
+-    bool Finished;                              // +0x04
+-    long ActivationFrame;                       // +0x08
+-    CThing* PThing;                             // +0x0c
+-    CThing* GetThing() const { return PThing; }
+-    CGameCameraManager* PCameraManager;         // +0x10
+-    CCharString Hand;                           // +0x14
+-    virtual void Dispatch(CCreatureActionBase& action);
+-};
+-}
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCCARRYING_SLOTACCESS
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NCreatureActionEvents.h"
+ 
+ void NCreatureAction::CActionEventRemoveObject::Dispatch(CCreatureActionBase& action)
+ {
+     CTCCarrying* carrying;
+-    if (GetThing()->GetTC(TCI_CARRYING, &carrying)) {
++    if (GetThing().GetTC(&carrying)) {
+         long slot = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(Hand);
+         if (slot > 0) {
+             CThing* thing = carrying->RemoveThingInCarrySlot(slot, false);
+@@ -59,4 +54,4 @@ void NCreatureAction::CActionEventRemoveObject::Dispatch(CCreatureActionBase& ac
+                 thing->Kill(true);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/69/NCreatureActionCActionEventShot_GetHook_00692210_test.cpp b/rebuild/tests/00/69/NCreatureActionCActionEventShot_GetHook_00692210_test.cpp
+index 32c0580..0fed242 100644
+--- a/rebuild/tests/00/69/NCreatureActionCActionEventShot_GetHook_00692210_test.cpp
++++ b/rebuild/tests/00/69/NCreatureActionCActionEventShot_GetHook_00692210_test.cpp
+@@ -30,6 +30,53 @@ static int g_calls = 0;
+ static const void* g_slot = 0;
+ static char g_storage[1024];
+ CCharString::CCharString(const char* s, long n) { g_text = s; g_len = n; ++g_calls; g_slot = this; }
++// The row is thin on RegisterActionEventTypes 0x006932B0: its object names the whole class tables. Everything that GetHook does not call ends the test.
++#include <stdlib.h>
++extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
++extern "C" char NF420TrapData[64] = { 0 };
++extern "C" void __cdecl NF420Trap0() { NF420TrapHit("??0CBaseClass@@QAE@XZ"); }
++#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=_NF420Trap0")
++extern "C" void __cdecl NF420Trap1() { NF420TrapHit("??0CCharString@@QAE@ABV0@@Z"); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NF420Trap1")
++extern "C" void __cdecl NF420Trap2() { NF420TrapHit("??0CCharString@@QAE@XZ"); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_NF420Trap2")
++extern "C" void __cdecl NF420Trap3() { NF420TrapHit("??1CBaseClass@@UAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_NF420Trap3")
++extern "C" void __cdecl NF420Trap4() { NF420TrapHit("??1CCharString@@QAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NF420Trap4")
++#pragma comment(linker, "/alternatename:?DebugEventTrace@CCreatureActionBase@@0_NA=_NF420TrapData")
++extern "C" void __cdecl NF420Trap5() { NF420TrapHit("?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap5")
++extern "C" void __cdecl NF420Trap6() { NF420TrapHit("?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap6")
++extern "C" void __cdecl NF420Trap7() { NF420TrapHit("?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap7")
++extern "C" void __cdecl NF420Trap8() { NF420TrapHit("?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap8")
++extern "C" void __cdecl NF420Trap9() { NF420TrapHit("?Dispatch@CActionEventShot@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventShot@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap9")
++extern "C" void __cdecl NF420Trap10() { NF420TrapHit("?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap10")
++extern "C" void __cdecl NF420Trap11() { NF420TrapHit("?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap11")
++#pragma comment(linker, "/alternatename:?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@4@@std@@A=_NF420TrapData")
++extern "C" void __cdecl NF420Trap12() { NF420TrapHit("?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap12")
++extern "C" void __cdecl NF420Trap13() { NF420TrapHit("?SetDataFromString@CActionEventCameraShake@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventCameraShake@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap13")
++extern "C" void __cdecl NF420Trap14() { NF420TrapHit("?SetDataFromString@CActionEventExplosion@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventExplosion@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap14")
++extern "C" void __cdecl NF420Trap15() { NF420TrapHit("?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap15")
++extern "C" void __cdecl NF420Trap16() { NF420TrapHit("?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap16")
++extern "C" void __cdecl NF420Trap17() { NF420TrapHit("?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap17")
++extern "C" void __cdecl NF420Trap18() { NF420TrapHit("?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap18")
++extern "C" void __cdecl NF420Trap19() { NF420TrapHit("?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharSt..."); }
++#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@2@@Z=_NF420Trap19")
++
+ int main(void)
+ {
+     const void* where = 0;
+diff --git a/rebuild/tests/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0_test.cpp b/rebuild/tests/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0_test.cpp
+index 2de3380..55b7015 100644
+--- a/rebuild/tests/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0_test.cpp
++++ b/rebuild/tests/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0_test.cpp
+@@ -30,6 +30,52 @@ public:
+ };
+ }
+ 
++#include <stdio.h>
++// The row is thin on RegisterActionEventTypes 0x006932B0: its object names the whole class tables. Everything that GetHook does not call ends the test.
++#include <stdlib.h>
++extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
++extern "C" char NF420TrapData[64] = { 0 };
++extern "C" void __cdecl NF420Trap0() { NF420TrapHit("??0CBaseClass@@QAE@XZ"); }
++#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=_NF420Trap0")
++extern "C" void __cdecl NF420Trap1() { NF420TrapHit("??0CCharString@@QAE@ABV0@@Z"); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NF420Trap1")
++extern "C" void __cdecl NF420Trap2() { NF420TrapHit("??0CCharString@@QAE@XZ"); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_NF420Trap2")
++extern "C" void __cdecl NF420Trap3() { NF420TrapHit("??1CBaseClass@@UAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_NF420Trap3")
++#pragma comment(linker, "/alternatename:?DebugEventTrace@CCreatureActionBase@@0_NA=_NF420TrapData")
++extern "C" void __cdecl NF420Trap4() { NF420TrapHit("?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap4")
++extern "C" void __cdecl NF420Trap5() { NF420TrapHit("?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap5")
++extern "C" void __cdecl NF420Trap6() { NF420TrapHit("?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap6")
++extern "C" void __cdecl NF420Trap7() { NF420TrapHit("?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap7")
++extern "C" void __cdecl NF420Trap8() { NF420TrapHit("?Dispatch@CActionEventShot@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventShot@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap8")
++extern "C" void __cdecl NF420Trap9() { NF420TrapHit("?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap9")
++extern "C" void __cdecl NF420Trap10() { NF420TrapHit("?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z=_NF420Trap10")
++#pragma comment(linker, "/alternatename:?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@4@@std@@A=_NF420TrapData")
++extern "C" void __cdecl NF420Trap11() { NF420TrapHit("?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap11")
++extern "C" void __cdecl NF420Trap12() { NF420TrapHit("?SetDataFromString@CActionEventCameraShake@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventCameraShake@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap12")
++extern "C" void __cdecl NF420Trap13() { NF420TrapHit("?SetDataFromString@CActionEventExplosion@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventExplosion@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap13")
++extern "C" void __cdecl NF420Trap14() { NF420TrapHit("?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap14")
++extern "C" void __cdecl NF420Trap15() { NF420TrapHit("?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap15")
++extern "C" void __cdecl NF420Trap16() { NF420TrapHit("?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap16")
++extern "C" void __cdecl NF420Trap17() { NF420TrapHit("?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z=_NF420Trap17")
++extern "C" void __cdecl NF420Trap18() { NF420TrapHit("?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharSt..."); }
++#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@2@@Z=_NF420Trap18")
++
+ int main()
+ {
+     {
+diff --git a/rebuild/include/engine/CCreatureActionBase.h b/rebuild/include/engine/CCreatureActionBase.h
+index 8bc080e..459970a 100644
+--- a/rebuild/include/engine/CCreatureActionBase.h
++++ b/rebuild/include/engine/CCreatureActionBase.h
+@@ -346,6 +346,11 @@ public:
+ private:
+     static long StaticCurrentActionID;                                   // 0x013BA8B4
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_GETPCREATURE
++public:
++ // Opt-in (row 0x00871250): Ego_r.pdb and FableWin.pdb ?GetPCreature@CCreatureActionBase@@QAEPBVCThingCreatureBase@@XZ, inline in Fable.exe.
++ const CThingCreatureBase* GetPCreature() { return PCreature.Get(); }
++#endif
+ protected:
+  CIntelligentPointer<CThingCreatureBase> PCreature;
+ #ifdef FABLE_RETAIL_DRAGON_SWOOP_PASS29
+diff --git a/rebuild/include/engine/NCreatureActionEvents.h b/rebuild/include/engine/NCreatureActionEvents.h
+index e03446c..bc2757b 100644
+--- a/rebuild/include/engine/NCreatureActionEvents.h
++++ b/rebuild/include/engine/NCreatureActionEvents.h
+@@ -16,6 +16,11 @@ public:
+  virtual bool SetDataFromString(const CCharString&)=0;
+ protected:
+  CActionEventBase():Finished(false){}
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ // Opt-in (row 0x006932B0 CCreatureActionBase::RegisterActionEventTypes): the bodies that the classes hold. FableWin.pdb has these constructors, GetHook and
++ // Alloc behind their first user, that function (numbers 16 to 61 of creature_action_base.obj); its object writes them all.
++ CActionEventBase(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):Finished(false),ActivationFrame(activationFrame),PThing(&thing),PCameraManager(&camera){}
++#endif
+ #if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32)
+  // FableWin 0x02837100 and the inlined +0x0C receiver in Dispatch.
+  CThingCreatureBase& GetThing() { return *PThing; }
+@@ -27,8 +32,14 @@ class CActionEventTriggerParticle:public CActionEventBase {
+ public:
+  CActionEventTriggerParticle(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventTriggerParticle(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ DropRatherThanAttach=false; }
++ virtual CCharString GetHook()const{return CCharString("PARTICLE",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventTriggerParticle(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:
+@@ -42,8 +53,14 @@ class CActionEventCameraShake:public CActionEventBase {
+ public:
+  CActionEventCameraShake(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventCameraShake(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ Global=false; }
++ virtual CCharString GetHook()const{return CCharString("RUMBLE",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventCameraShake(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:
+@@ -55,8 +72,14 @@ class CActionEventSound:public CActionEventBase {
+ public:
+  CActionEventSound(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventSound(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ }
++ virtual CCharString GetHook()const{return CCharString("SOUND",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventSound(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:
+@@ -65,8 +88,14 @@ class CActionEventShot:public CActionEventBase {
+ public:
+  CActionEventShot(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventShot(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ }
++ virtual CCharString GetHook()const{return CCharString("SHOT",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventShot(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:
+@@ -75,8 +104,14 @@ class CActionEventExplosion:public CActionEventBase {
+ public:
+  CActionEventExplosion(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventExplosion(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ ExplosionDefIndex=-1; Dummy=false; UseActionHelper=false; }
++ virtual CCharString GetHook()const{return CCharString("EXPLOSION",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventExplosion(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:
+@@ -89,8 +124,14 @@ class CActionEventAddObject:public CActionEventBase {
+ public:
+  CActionEventAddObject(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventAddObject(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ DestroyOnExit=false; }
++ virtual CCharString GetHook()const{return CCharString("CARRYTHINGADD",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventAddObject(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:
+@@ -102,8 +143,14 @@ class CActionEventRemoveObject:public CActionEventBase {
+ public:
+  CActionEventRemoveObject(){}
+  virtual void Dispatch(CCreatureActionBase&);
++#ifdef FABLE_RETAIL_ACTION_EVENTS_CLASS_BODIES
++ CActionEventRemoveObject(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera):CActionEventBase(activationFrame,thing,camera){ }
++ virtual CCharString GetHook()const{return CCharString("CARRYTHINGREMOVE",-1);}
++ virtual CActionEventBase* Alloc(long activationFrame,CThingCreatureBase& thing,CGameCameraManager& camera)const{return new CActionEventRemoveObject(activationFrame,thing,camera);}
++#else
+  virtual CCharString GetHook()const;
+  virtual CActionEventBase* Alloc(long,CThingCreatureBase&,CGameCameraManager&)const;
++#endif
+ protected:
+  virtual bool SetDataFromString(const CCharString&);
+ private:

@@ -1,0 +1,68 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp
+index f50dff3..6761bdc 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp
+@@ -14,40 +14,32 @@
+ // RecoverFromStunned its 4 extra bytes. CScriptThing is declared locally with its virtuals (engine/CScriptThing.h
+ // flattens the vptr).
+ // Shape: /O2 (16-aligned entry).
+-class CCharString;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+ #define FABLE_RETAIL_NSCRIPT
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_RecoverFromStunned.h"
++#include "engine/CCombatAction_FallStunned.h"
+ #include "engine/CScriptThing.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();
+-};
+-class CThingCreatureBase;
+-class CCombatActionBase : public CCreatureActionBase {
+-public:
+-    CCombatActionBase(CThingCreatureBase& creature, CThingCreatureBase* other);
+-    virtual ~CCombatActionBase();                        // 0x0062E900
+-    unsigned char _pad04[0x114 - 4];
+-};
+-class CCombatAction_RecoverFromStunned : public CCombatActionBase {
+-public:
+-    CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip);   // 0x008AE1B0 (Ego_r + FableWin _N)
+-    unsigned long _pad114;
+-};
+-class CCombatAction_FallStunned : public CCombatActionBase {
+-public:
+-    CCombatAction_FallStunned(CThingCreatureBase& creature, CThingCreatureBase* other, const CCharString& anim); // 0x008EDA90
+-};
+-class CThingCreatureBase : public CThing {
+-public:
+-    bool SetCurrentAction(const CCreatureActionBase& action);    // 0x006644F0
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+ void CGameScriptInterface::SetThingAsConscious(const CScriptThing& thing, bool conscious, const CCharString& anim) const

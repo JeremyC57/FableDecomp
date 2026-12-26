@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp b/rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp
+index ff4c27f..eb73965 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp
+@@ -16,13 +16,8 @@ public:
+     CCharString(const char* text, long length);      // 0x0099EBF0
+     ~CCharString();                                  // 0x0099EAE0
+ };
+-class CAnimFilterBase { public:                             // vtable 0x0122FFCC
+-    virtual ~CAnimFilterBase() { }
+-    virtual void v01();
+-    virtual void v02();
+-};
+-struct CAnimFilterAnyGroup : CAnimFilterBase {       // vtable 0x0127261C (implicit constructor: the vtable store sinks to the call)
+-};
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "engine/CAnimFilterAnyGroup.h"
+ extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+ struct CCreatureSpeedSource {                        // descriptive: the +0xE0 pointee
+     unsigned char _pad00[0xb0];

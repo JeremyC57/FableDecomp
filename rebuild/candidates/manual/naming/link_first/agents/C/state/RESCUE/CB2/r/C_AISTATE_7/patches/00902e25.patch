@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp
-index 12ff2b4..228c2d4 100644
+index 12ff2b4..c898ada 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp
-@@ -1,51 +1,32 @@
+@@ -1,51 +1,33 @@
  // CAIStateGroup_MinionBehaviourSad::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionBehaviourSad (operator new 0x00BFEA1A, 0x44 bytes), then a tail jump to the out-of-line default constructor 0x00902825 when the block is not null
  // Leaf: ?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ
 +#pragma optimize("s",on)
@@ -18,6 +18,7 @@ index 12ff2b4..228c2d4 100644
  #define FABLE_RETAIL_CAISTATEGROUPBASE
  #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
  #define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_WRITTEN_CTOR
 +#define FABLE_RETAIL_CCHARSTRING
  #define FABLE_RETAIL_CCLASS
  #define FABLE_RETAIL_DEF_CLASS_BASE

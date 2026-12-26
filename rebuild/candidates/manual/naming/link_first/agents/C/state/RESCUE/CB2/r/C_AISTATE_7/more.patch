@@ -1,8 +1,19 @@
 diff --git a/rebuild/include/engine/CAIStateGroupBehaviourBase.h b/rebuild/include/engine/CAIStateGroupBehaviourBase.h
-index b9565ae..ecf35a8 100644
+index b9565ae..38c3535 100644
 --- a/rebuild/include/engine/CAIStateGroupBehaviourBase.h
 +++ b/rebuild/include/engine/CAIStateGroupBehaviourBase.h
-@@ -41,6 +41,12 @@ protected:
+@@ -9,6 +9,10 @@ enum EReactionSpeechType;
+ // Raw PDB full original class; native target14, perception1c, size34.
+ class CAIStateGroupBehaviourBase : public CAIStateGroupBase {
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_WRITTEN_CTOR
++    // Opt-in, off by default: 0x009009A7. Compiler-generated in both PDBs; the class has no Alloc factory, so its empty body is written here.
++    CAIStateGroupBehaviourBase() { }
++#endif
+     virtual void Initialise(CAIBrain&,CThingAICreature&,long,EScriptAIPriority,const CCharString&);
+     virtual bool IsRunnable();
+     virtual void OnActivate();
+@@ -41,6 +45,12 @@ protected:
  protected:
      bool UpdateFocusAttentionOnThingEmote();                             // 0x00957B80
  #endif
@@ -289,36 +300,6 @@ index 0000000..5a82147
 +};
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_StayNearSchool) == 0x14);
 +#endif // FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
-diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-new file mode 100644
-index 0000000..ef88941
---- /dev/null
-+++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-@@ -0,0 +1,24 @@
-+// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
-+// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
-+// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
-+// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
-+// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
-+// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
-+#error define FABLE_SPEED_DELETING_DTOR_ITEM first
-+#endif
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
-+class FABLE_SPEED_DELETING_DTOR_ITEM;
-+#endif
-+#ifdef _MSC_VER
-+#pragma optimize("",on)
-+#endif
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
-+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
-+#ifdef _MSC_VER
-+#pragma optimize("s",on)
-+#endif
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
 diff --git a/rebuild/include/engine/CTCVillage.h b/rebuild/include/engine/CTCVillage.h
 index 9bb470a..85d85d8 100644
 --- a/rebuild/include/engine/CTCVillage.h

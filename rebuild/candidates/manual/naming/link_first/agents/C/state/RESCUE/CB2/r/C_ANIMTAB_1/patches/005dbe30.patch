@@ -1,0 +1,64 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_TransferBinaryIn_005dbe30.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_TransferBinaryIn_005dbe30.cpp
+index 813b1d6..876cff4 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_TransferBinaryIn_005dbe30.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_TransferBinaryIn_005dbe30.cpp
+@@ -1,40 +1,20 @@
+-// Retail 0x00996bc0:
+-//   add ecx, 8
+-//   jmp  0x997330
+-// A _Cons_val forwarder for allocator< pair<EHeroMorphType,CParticleMorphs::CEntry> >.
+-// The outer allocator embeds the real element-allocator subobject at +8; the
+-// forwarder shifts `this` to that subobject and tail-calls its _Cons_val.
++// CAnimComponentFollowingOnAnim::TransferBinaryIn(CMemoryDataInputStream& stream) -- reads the name of the animation that follows
++// Leaf: ?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DBE30, 8 bytes: `add ecx,8 ; jmp 0x0044FC00`; slot 6 of the class table 0x01255788.
++// Name: Ego_r.pdb and FableWin.pdb. The row was an allocator's _Cons_val, a label carried over from equal bytes elsewhere.
++// Callee: CDefString::TransferBinaryIn @ 0x0044FC00, as in 0x005DBED0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CAnimComponentFollowingOnAnim.h"
+ 
+-enum EHeroMorphType { HMT_NONE };
+-
+-struct CEntry {
+-    int a;
+-    int b;
+-    int c;
+-};
+-
+-struct Pair {
+-    EHeroMorphType first;
+-    CEntry second;
+-};
+-
+-// The inner element-allocator subobject (lives at outer+8).
+-struct InnerAlloc {
+-    // real target at 0x997330 (declared, resolved by linker/relocation)
+-    void Cons_val(Pair* p, const Pair* v);
+-};
+-
+-// Outer allocator: 8 bytes of preceding state, then the inner subobject at +8.
+-struct OuterAlloc {
+-    int pad0;
+-    int pad4;
+-    InnerAlloc inner;   // at +8
+-
+-    void Cons_val(Pair* p, const Pair* v);
+-};
+-
+-void OuterAlloc::Cons_val(Pair* p, const Pair* v)
++void CAnimComponentFollowingOnAnim::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+-    // ecx += 8 (adjust to inner), then tail-jmp into inner.Cons_val
+-    inner.Cons_val(p, v);
+-}
+\ No newline at end of file
++    NextAnimName.TransferBinaryIn(stream);
++}

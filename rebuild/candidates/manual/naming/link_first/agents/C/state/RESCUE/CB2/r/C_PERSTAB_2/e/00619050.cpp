@@ -1,5 +1,5 @@
 // std::vector<CTCInventoryMap::CUIMiniMapMarker>::resize(size_type, const T&) -- erases the tail, or inserts the missing elements at the end (28-byte elements)
-// Leaf: ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z
+// Leaf: ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00619050, 105 bytes, `ret 8`.
 // Identity: called by 0x00619220 and 0x006193B0 (slot 1 of the class table 0x01257164, RTTI) with a CUIMiniMapMarker; both PDBs have vector<CTCInventoryMap::CUIMiniMapMarker>::resize with two
 //   arguments (by value there, as their library has it; STLport's form takes the value by reference: Fable.exe passes its address).

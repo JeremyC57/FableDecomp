@@ -1,0 +1,2 @@
+address	from	to	rule
+008ac3c0	NODUPLICATES	ANY	class body in the shared header: expanded in another source file at 0x0090F897 (CAIStateGroup_MinionListenToStory::SitDown); game_script_interface_actions.obj in both PDBs, the own functions of the class in tc_creature_mode_manager.obj (home_change.py MAY list, f3e76145b5)

@@ -28,7 +28,7 @@ for a in rows:
 if os.path.exists(R+'HAND0.tsv'):
     for l in open(R+'HAND0.tsv'):
         q=l.rstrip('\n').split('\t')
-        if len(q)>2: N[q[0]]=q[2]
+        if len(q)>2 and (len(q)<4 or q[3]==q[0]): N[q[0]]=q[2]   # 2026-12-26: a line with another address in column 4 names a callee, not the row
 open(R+'cc/kit.tsv','w').write(''.join('%s\t%s\n'%x for x in N.items()))
 with open(R+'cc/homes.tsv','w') as f:
     for a,z in N.items(): f.write('%s\t%s\n'%(a,z))

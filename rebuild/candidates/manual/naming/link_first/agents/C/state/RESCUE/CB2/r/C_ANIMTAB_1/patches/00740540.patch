@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740540.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740540.cpp
+index 0b8465e..de49e85 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740540.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740540.cpp
+@@ -17,13 +17,12 @@
+ //   emit this out-of-line `??1`, nothing more.
+ // Layout: local -- engine/CModeStandBase.h flattens the vptr into a data member; the base is sized to Ego_r's 0x68.
+ class CThing;
+-class CCharStringData;
+ 
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    ~CCharString();                               // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+ #pragma pack(push, 1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -38,18 +37,7 @@ public:
+     C3DVector Forward;
+ };
+ 
+-class CAnimFilterBase {                           // vtable 0x0122FFCC
+-public:
+-    CAnimFilterBase();
+-    virtual ~CAnimFilterBase() { }
+-};
+ 
+-class CAnimFilterOfGroup : public CAnimFilterBase {
+-public:
+-    CAnimFilterOfGroup();
+-    CCharString   Group;                          // +0x04
+-    unsigned long GroupCRC;                       // +0x08
+-};
+ 
+ class CModeStandBase {                            // RTTI .?AVCModeStandBase@@ : CTCCreatureModeManager::CModeBase; Ego_r 0x68 bytes
+ public:

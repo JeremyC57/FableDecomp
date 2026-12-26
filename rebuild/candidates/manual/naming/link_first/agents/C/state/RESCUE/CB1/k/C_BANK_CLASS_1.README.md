@@ -1,6 +1,6 @@
 # C_BANK_CLASS_1: the sound bank is one class, CStreamSoundBank, and the rows that build it and the sound system write whole class tables
 
-Account C link-first kit, 229 rows. 131 are edited. 98 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 230 rows. 131 are edited. 98 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -72,7 +72,7 @@ The seven slot names are the interface's. libpk itself has no PDB and no RTTI, s
 
 - **0x00C08D40** is CSoundSystem::LoadBank, slot 10 of LHA::CSystem. It called 0x00C17640 as `CProcessor_00c09110::Load`; that function is OpenBankFile. It called the bank's constructor 0x00C0EDF0 and the owner's accessors 0x00C09920 and 0x00C099F0 with a class of its own, and 0x00C10100 / 0x00C100F0 as `CLockPair_00c10100::Lock / Unlock`, while their rows were `C::Act` and a free function `Activate`: they are CItemDispatcher::Lock and Unlock.
 - **0x00C098F0** is the destructor of the same owner, PKCAutoDelete<CStreamSoundBank>. It was `CScopedObjectPointer::~CScopedObjectPointer`. Its only reference in Fable.exe is the jump at 0x01210AB3, unwind code of 0x00C08D40, and it deletes through slot 6 of the object's table, the bank's deleting destructor. Its descriptive line is replaced.
-- **The load chain.** 0x00C16CE0 was RunProcessor in its row and RunBankProcessor in its callers; 0x00C174A0 was LoadBankFile in its row and LoadBankByFormat in 0x00C17640. Each has the callers' name now. The three unwind rows 0x01211E57, 0x01211E62 and 0x01211E6D still had the parent's older name LoadLookupTableBank; they follow the parent.
+- **The load chain.** 0x00C16CE0 was RunProcessor in its row and RunBankProcessor in its callers; 0x00C174A0 was LoadBankFile in its row and LoadBankByFormat in 0x00C17640. Each has the callers' name now. The text of the chain stood in six rows, and each defined OpenBankFile 0x00C17640 as a strong function. It stands in the row of 0x00C17640 alone now; 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400 and 0x00C174A0 are thin rows of it. The five are file-local, each is called only from inside the chain, and VC7.1 gives them private calling conventions, so they need one file. All five are `static` in the text, as they were in their own rows at HEAD (0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0); OpenBankFile has external linkage and stays strong. The three unwind rows 0x01211E57, 0x01211E62 and 0x01211E6D still had the parent's older name LoadLookupTableBank; they follow the parent.
 - **0x00C08940** was `CEventQueue_00c08940::Process`; the bank's DeleteMe and 0x00C08A00 called it by two more names. It is CSoundSystem::DeleteBank. 0x00C08A00 was `CEventQueue_00c08a00::ProcessAll`; the destructor 0x00C09380 calls it. It is DeleteAllBanks.
 - **PKCAutoFile**, the holder of an open file: its destructor 0x00C31D90 was `CChangingStateComponent::AddChildDynamically`, and GetChecked 0x00C31DB0 returned `void*` in its row and `CAudioFile*` for its callers.
 - **0x00C2E0C0**, the constructor of the bank processor, had one spelling in its row and another in libpk/CBankProcessor.h.
@@ -375,21 +375,32 @@ libpk/CStreamSoundBank.h has the class now (`FABLE_RETAIL_BANK_CLASS`; `FABLE_RE
 - libpk/CItem.h: CItemDispatcher declares Lock and Unlock. libpk/CSoundAtmos.h: the accessor of the bank needs no cast.
 - engine/CString.h: the one declaration of 0x00C0DF20 named above.
 
+Off by default, and set by 0x00C17640 alone: `FABLE_RETAIL_LIBPK_WORD_MEMBERS`. Under it libpk/PKCCriticalSection.h holds a CRITICAL_SECTION (engine/Win32Types.h) in place of 0x18 bytes, and the first 0x48 bytes of the reader in libpk/PKCBufferedReader.h are words, with the two known members by name. As byte arrays they gave our 0x00C16F00 a security cookie under /GS, which Fable.exe does not have. That shows only that no byte array stands there; the unnamed members of the reader are unknown.
+
 Off by default: `FABLE_RETAIL_CAUDIOFORMAT_CTOR` (libpk/CAudioFormat.h), `FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK` (libpk/CSoundEventManager.h), `FABLE_RETAIL_SAMPLE_CLASSES` (libpk/CCustomDriver.h) and `FABLE_RETAIL_PKSERIALISECPARSER_CONSTRUCTORS` (engine/PKSerialiseCParser.h: the two constructors, and the writer by its class).
 
 libpk/CScriptHost.h has no user after this kit and C_BANK_CLASS_2. The file stays as it is; A decides whether it goes.
 
-The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
+Headers that another kit of account C changes too, with the order: engine/PKSerialiseCParser.h (after C_BANKREC_1), libpk/CBankProcessor.h (after C_BANKREC_1), libpk/CItem.h (after C_PKTABLES_5), libpk/CDriverGroup.h (after C_PKLISTS_3), libpk/CSoundEventManager.h (after C_PKTABLES_4, C_PKTABLES_7), libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1, C_ATMOS_1), engine/CString.h (after C_PKTABLES_7), libpk/CSoundAtmos.h (after C_EVENT_LISTS_1), libpk/CAudioFormat.h (after C_DRIVERTAB_1), libpk/PKCBinaryDataWriterStream.h (after C_PKTABLES_7).
+
+**Two tables of interface classes get a name.** The constructors of the kit hold the tables of two base classes that no row bound: `LHA::CCustomDrivers` 0x012B2AA8 (two pure slots, stored at 0x00C16612 by its constructor 0x00C16610, which has no row; in the object of 0x00C165A0 and its unwind row 0x01211CE4) and `LHA::CDriver` 0x012B33DC (five pure slots, stored at 0x00C1E252 by its constructor 0x00C1E250, which has no row; in the object of 0x00C1E5A0). TABLE_CHANGES.tsv binds both, and VT_ACCEPT.tsv has the record for the three rows: no landed row binds the address, there is no type descriptor, and every slot was read and is equal.
+
+**0x00C0F010** (the deleting destructor of `CDriverVisitor`) makes the compiler write the table by a helper that calls the destructor. A first form with a derived class of its own would have left the table of that class in the object, which Fable.exe does not have.
 
 ## Compiler flags
 
-9 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C09DB0, 0x00C0A470, 0x00C0A530, 0x00C0F4B0, 0x00C0FFA0, 0x00C1E230, 0x00C0E580, 0x00C0E590, 0x00C1D8B0.
+19 rows get new flags in the catalog (CATALOG_EDITS.tsv):
 
-Six of them belong to the rename part; the other three are named in part 2. Of the six, four are thin rows and take the flags of their files. 0x00C0FFA0 stands in slot 6 of 0x012B25A8 and 0x00C0E590 in slot 6 of 0x012B221C, which the file of 0x00C0ECE0 stores; 0x00C0E580 is the destructor of LHA::CBank, which that file defines. 0x00C1E230 stands in slot 0 of 0x012B33C0, which the file of 0x00C1E110 stores. 0x00C0F4B0, the deleting destructor of the visitor CFindDriverByIndex, calls the implicit destructor 0x00C0F000 in Fable.exe; VC7.1 writes that call only with /EHsc and expands the destructor without it. The same holds for 0x00C1D8B0, ~CStreamedSample: 0x00C1DD30 calls it, and without /EHsc the copy of the deleting destructor in its file had it expanded.
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C09DB0, 0x00C0A470, 0x00C0A530, 0x00C0F4B0, 0x00C0FFA0, 0x00C1E230, 0x00C0E580, 0x00C0E590, 0x00C1D8B0
+- from `/O2 /Oy /W3 /EHsc` to `/O2 /Oy /W3 /EHsc /GS`: 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x01211DAC, 0x01211DC1, 0x01211DE8, 0x01211DF3, 0x01211DFE, 0x01211E45
+
+**The load chain (ten rows).** 0x00C16CE0, 0x00C16D90, 0x00C16F00 and 0x00C17400 and their unwind rows 0x01211DAC, 0x01211DC1, 0x01211DE8, 0x01211DF3, 0x01211DFE and 0x01211E45 take the flags of the file they include, 0x00C17640: /GS is added. In Fable.exe only 0x00C174A0 and 0x00C17640 have a security cookie; the other four have no local byte array and need none.
+
+**Nine rows with /EHsc.** Six of them belong to the rename part; the other three are named in part 2. Of the six, four are thin rows and take the flags of their files. 0x00C0FFA0 stands in slot 6 of 0x012B25A8 and 0x00C0E590 in slot 6 of 0x012B221C, which the file of 0x00C0ECE0 stores; 0x00C0E580 is the destructor of LHA::CBank, which that file defines. 0x00C1E230 stands in slot 0 of 0x012B33C0, which the file of 0x00C1E110 stores. 0x00C0F4B0, the deleting destructor of the visitor CFindDriverByIndex, calls the implicit destructor 0x00C0F000 in Fable.exe; VC7.1 writes that call only with /EHsc and expands the destructor without it. The same holds for 0x00C1D8B0, ~CStreamedSample: 0x00C1DD30 calls it, and without /EHsc the copy of the deleting destructor in its file had it expanded.
 
 **The bank's file.** The file of 0x00C0ECE0 defines three functions in the order of Fable.exe: `LHA::CBank::~CBank` 0x00C0E580, `~CStreamSoundBank` 0x00C0ECE0 and the constructor 0x00C0EDF0. ~CBank is expanded in 0x00C0ECE0 (the store of 0x012B221C at 0x00C0EDDC) and in its deleting destructor 0x00C0E590; the table 0x012B221C is stored nowhere else but at 0x00C0E572, 0x00C0E580, 0x00C0E598 and 0x00C0EDDC. So it is an ordinary function of the same source file and stays strong. The rows 0x00C0E580, 0x00C0E590 and 0x00C0EDF0 are thin rows of that file.
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
@@ -403,6 +414,7 @@ These rows include the file that emits their function, and have no code of their
 - 0x00C09DB0, 0x00C0A160, 0x00C0A470, 0x00C0A530 of 0x00C0A660
 - 0x00C0EF10 of 0x00C0EB20
 - 0x00C0E580, 0x00C0E590, 0x00C0EDF0, 0x00C0FFA0 of 0x00C0ECE0
+- 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 of 0x00C17640
 - 0x00C1DD30 of 0x00C1D880
 - 0x00C1E230 of 0x00C1E110
 - 0x00C1EC40 of 0x00C1EAA0
@@ -435,5 +447,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables, 229 rows
-- Body: 229 rows, 131 of them edited. The class with table 0x012B25A8 had ten names in the tree. It is CStreamSoundBank now, and the functions that work with it have one name each. The constructors and destructors of the bank, its samples and the sound system stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive or those of the interfaces LHA::CBank and LHA::CSystem.
+- Queue subject: land: the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables, 230 rows
+- Body: 230 rows, 131 of them edited. The class with table 0x012B25A8 had ten names in the tree. It is CStreamSoundBank now, and the functions that work with it have one name each. The constructors and destructors of the bank, its samples and the sound system stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive or those of the interfaces LHA::CBank and LHA::CSystem.

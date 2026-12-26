@@ -1,7 +1,0 @@
-  NEW_OK ??_7?$PKCTRList@UCLoadMessage@@@@6B@ 012b4c30
-  NEW_OK ??_7CLoadMessageList@@6B@ 012b4cc0
-  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
-  GONE_OK ??_7CVtable_012b4cc0@@6B@ -> ??_7CLoadMessageList@@6B@ 012b4cc0 in 00c30dd0
-  GONE_OK ??_7CVtable_012b4cc0_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c30dd0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
-  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@6B@ retail 012b4c78 slots 18 BAD notes 0 | BINDING_BY_KIT 012b4c78: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4c78 from the landed bindings; stored by the instruction at 00c30c89 | BAD the address 012b
-VTBETTER 00c30dd0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1

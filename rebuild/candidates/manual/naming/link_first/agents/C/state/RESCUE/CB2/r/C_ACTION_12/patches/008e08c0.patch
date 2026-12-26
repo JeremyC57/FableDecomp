@@ -1,0 +1,175 @@
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp
+index 207934e..ff10d60 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp
+@@ -7,124 +7,64 @@
+ // (+0xa0, enable) and 44 (+0xb0, wake); CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase*, bool)
+ // 0x00867AF0 (then the derived CCombatAction_GenericStrikeResponseKnockdownRecover vtable 0x0127191C from its inline ctor);
+ // Name fix (agentNF7 2026-11-10): SetCurrentAction 0x006644F0 takes const CCreatureActionBase& (Ego_r.pdb); the local CCombatActionBase stand-in (no base) replaced by the shared engine/CCombatActionBase.h, so the temporary's dtor binds ??1CCombatActionBase@@UAE@XZ 0x0062E900.
+-class CCreatureActionBase;
+-// CThingCreatureBase::SetCurrentAction(const CCreatureActionBase&) 0x006644F0; ~CCombatActionBase 0x0062E900;
+-// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inlined GetInterface, CTCCreatureModeManager = type 0x31,
+-// bit 17 of +0x24); CTCCreatureModeManager::RemoveMode(unsigned long) 0x0073ABA0.
+-// Layout (PDB CModeCreatureIsProjectile 0x88, matches retail): CModeStandBase 0x68, StartThrow +0x68, Filter +0x74,
+-// OldTargetFlags +0x80, PCreature +0x84. Creature: state byte +0x10, physics object +0x60. The recover action is a 0x118-byte
+-// frame temporary (retail CCombatActionBase is 0x114 bytes; CanBeHit/Flip follow).
+-// Shape: the action is an unnamed temporary passed by reference (built, used, destroyed by the implicit derived dtor = the
+-// out-of-line base dtor); VC duplicates the RemoveMode tail for the GetInterface miss arm.
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
+-#include "fable_compiler.h"
+-class CTCBase;
+-
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-struct CPhysicsObject {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void SetEnabled(bool enabled);   // slot 40 (+0xa0)
+-    virtual void v041(); virtual void v042(); virtual void v043();
+-    virtual void Wake();   // slot 44 (+0xb0)
+-};
+-
+-class CCombatActionBase;
+-
+-class CThingAICreature { public:
+-    void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+-};
+-struct CThingAnimatable {                  // empty here: only its member is called (thing base at offset 0)
+-};
+-
+-class CThingCreatureBase : public CThingAnimatable { public:
+-    unsigned char   _pad00[0x10];
+-    unsigned char   m_state;               // +0x10 creature state byte (compared with 1)
+-    unsigned char   _pad11[0x0f];
+-    unsigned long   m_presentBits[9];      // +0x20 std::bitset of interface types
+-    CInterfaceMap   m_interfaces;          // +0x44
+-    unsigned char   _pad54[0xc];
+-    CPhysicsObject* PPhysics;              // +0x60
+-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCCreatureModeManager { public:            // interface type 0x31
+-    void RemoveMode(unsigned long mode);   // 0x0073ABA0
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CANIMFILTER
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+-#include "engine/CCombatActionBase.h"   // ~CCombatActionBase 0x0062E900 (virtual), base CCreatureActionBase (Ego_r.pdb)
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:   // vtable 0x01271BAC
+-    bool CanBeHit;                         // +0x114
+-    bool Flip;                             // +0x115
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip);   // 0x00867AF0 (Ego_r + FableWin AAV)
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:   // vtable 0x0127191C
+-    virtual void v00();
+-    CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase* owner, bool flip)
+-        : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(*owner, flip)
+-    {
+-    }
+-};
+-
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    void*         Group;                   // +4 (CCharString)
+-    unsigned long GroupCRC;                // +8
+-};
+-
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-};
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h"
+ 
+ namespace NCreatureMode {
+-
+-struct CModeCreatureIsProjectile : CModeStandBase {
+-    C3DVector           StartThrow;        // +0x68
+-    CAnimFilterOfGroup  Filter;            // +0x74
+-    unsigned long       OldTargetFlags;    // +0x80
+-    CThingCreatureBase* PCreature;         // +0x84
+-    private:
++class CModeCreatureIsProjectile : public CModeStandBase {   // Ego_r.pdb and FableWin.pdb; 0x88 bytes in Fable.exe
++private:
+     void Recover();
+-    public:
++    C3DVector StartThrow;            // +0x68
++    CAnimFilterOfGroup Filter;       // +0x74
++    unsigned long OldTargetFlags;    // +0x80
++    CThingCreatureBase* PCreature;   // +0x84
+ };
+ 
+ void CModeCreatureIsProjectile::Recover()
+ {
+     CThingCreatureBase* creature = PCreature;
+-    if (creature->m_state == 1) {
+-        ((CThingAICreature*)creature)->SuspendAI(false, 0);
+-        creature->PPhysics->SetEnabled(true);
+-        creature->PPhysics->Wake();
++    if (creature->GetType() == 1) {
++        static_cast<CThingAICreature*>(creature)->SuspendAI(false, 0);
++        creature->GetPhysicsTC()->EnableNavigator(true);
++        creature->GetPhysicsTC()->ReturnToDefaultInteractionFlags();
+     }
+-    PCreature->SetCurrentAction(CCombatAction_GenericStrikeResponseKnockdownRecover(PCreature, false));
++    PCreature->SetCurrentAction(CCombatAction_GenericStrikeResponseKnockdownRecover(*PCreature, false));
+     CTCCreatureModeManager* modes;
+-    PCreature->GetInterface(&modes, 0x31);
++    PCreature->GetTC(&modes);
+     modes->RemoveMode(0x39);
+ }
+-
+-}
+\ No newline at end of file
++}

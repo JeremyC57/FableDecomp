@@ -1,0 +1,11 @@
+006953c0	??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+00695450	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z
+006954d0	??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
+00695540	??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z
+006955b0	??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z
+00695640	??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z
+006956e0	??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z
+00695760	??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z
+00870d70	?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z
+00871250	?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+008718b0	?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z

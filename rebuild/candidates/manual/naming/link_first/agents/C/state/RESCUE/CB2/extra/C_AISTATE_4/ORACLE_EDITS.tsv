@@ -1,5 +1,0 @@
-address	field	old	new
-0094b730	name	ReturnTrue_0094b730	CAIStateGroup_SitInPub::IsPubTime
-0090190f	name	_unattributed::~CAggregate_0090190f	CAIStateGroup_Thunder::~CAIStateGroup_Thunder
-00903265	name	_unattributed::~CAggregate_00903265	CAIStateGroup_JackOfBladesStage1::~CAIStateGroup_JackOfBladesStage1
-00903456	name	_unattributed::~CAggregate_00903456	CAIStateGroup_ScorpionKing::~CAIStateGroup_ScorpionKing

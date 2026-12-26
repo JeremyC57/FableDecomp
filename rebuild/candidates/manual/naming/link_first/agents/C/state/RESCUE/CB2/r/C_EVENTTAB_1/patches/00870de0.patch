@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp
+index 0f9cd5e..ef76b52 100644
+--- a/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp
++++ b/rebuild/src/compiled/00/87/NCreatureActionCActionEventRemoveObject_SetDataFromString_00870de0.cpp
+@@ -7,22 +7,12 @@
+ //   virtual). Layout: Ego_r.pdb CActionEventRemoveObject {CActionEventBase 0x14 bytes, Hand +0x14}.
+ // Shape: `return GetDataFromEventString(...) ? true : false;` re-normalises the callee's bool as `test al,al ; setne al`;
+ //   the `!= false` and `!!` spellings give `neg al ; sbb eax,eax ; neg eax` instead.
+-#include "fable_string.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/NCreatureActionEvents.h"
+ 
+ namespace { bool __fastcall GetDataFromEventString(const CCharString& data, long index, CCharString& out); }   // 0x00870C90
+-//   (Ego_r / FableWin ?GetDataFromEventString@?A0xaf422eae@@YI_NABVCCharString@@JAAV2@@Z: the file-static of its own TU)
+-
+-namespace NCreatureAction {
+-struct CActionEventRemoveObject {
+-        unsigned char _base[0x10];                     // +0x04 CActionEventBase words (Finished, ActivationFrame, PThing, PCameraManager)
+-    CCharString Hand;                              // +0x14
+-    protected:
+-    virtual bool SetDataFromString(const CCharString& data);
+-    public:
+-};
+-}
+ 
+ bool NCreatureAction::CActionEventRemoveObject::SetDataFromString(const CCharString& data)
+ {
+     return GetDataFromEventString(data, 0, Hand) ? true : false;
+-}
+\ No newline at end of file
++}
