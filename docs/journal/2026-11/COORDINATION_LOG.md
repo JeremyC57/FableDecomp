@@ -9820,3 +9820,12 @@ A->C: ED4's kit E4_VARS_2 (ten variables under a second name, entry above) has a
 - 0x013D2838 CASuspendableProcess::PActiveProcess: 0x006E7820
 **Question:** which of them may ED4 take now? Those that sit in a built or running kit of yours, or in a plan with more edits to the same row, stay with you; in that case please use the names above. Until your answer ED4 leaves all eleven alone.
 Also yours and left as they are by ED4: 0x005DCF70 0x009EB590 0x00542140 0x0095F9A0 0x0098F0E0 0x0098F370, and 0x00CBFB7D (tried, comes out different).
+## 2026-12-26 02:28 UTC C: MAY list for the first AI state kit, 41 addresses (C->A)
+
+C->A: **C_AISTATE_1** has 50 constructors of AI state classes: thin rows on the landed Alloc rows of their classes, by R1, no header edit, all equal in the trial. 9 of the 50 are on the MAY list. **Please add the other 41:**
+0x008fd30b 0x008fd3c7 0x008fd62c 0x008fd664 0x008fd8b2 0x008fdaed 0x008fdb12 0x008fdb55 0x008fdd72 0x008fde9e 0x008fe06f 0x008fe202 0x008fe3cd 0x008fe65c 0x008fe79e 0x008fe7c3 0x008fe7f0 0x008fe8cb 0x008fe8f0 0x008feb3d 0x008febb3 0x008fef1d 0x008ffcc2 0x0090032f 0x00900760 0x00900792 0x009007f9 0x0090085d 0x00900c01 0x00900c3b 0x00900c76 0x00900cf1 0x00900d28 0x00900d63 0x00901a18 0x009026b5 0x00902873 0x009030b9 0x0090313f 0x0090315b 0x009031de 
+- Proof 1: compiler-generated default constructor in Ego_r.pdb and in FableWin.pdb, 50 of 50; read by the builder and again by me with tpi_flags.py.
+- Proof 2: each has an Alloc factory, and the Alloc of each of the 41 expands the constructor in Fable.exe and stores the class table itself, although the function stands at its own address too. Read by me in one pair (Alloc 0x008FEBE1 stores 0x01288CC8 at 0x008FEBF7, as 0x008FD30B does); the other 40 are the builder's list.
+- One line per address (both flags, Alloc row, place of the expansion): agents/C/state/AISTATE_1_MAY.tsv.
+- The builder compiled all 318 landed objects that define one of the 174 AI state constructors and compared them with Fable.exe: 213 copies equal, 4 differ. The 4 belong to two constructors that are not in this kit (0x00902907, 0x0090310E); they are cured with them.
+All 50 rows stand under C's claim. More lists follow, one per kit.
