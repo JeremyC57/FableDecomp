@@ -1,0 +1,136 @@
+action	symbol	target	witness	note
+delete	??0CGroupB_00c3ee10@@QAE@XZ	00c573e0	00c3ee10	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3ee10)
+delete	??0CLimitedMixBuffer@@QAE@XZ	00c3efa0	00c3f660	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3efa0,00c3f660,00c3f7b0)
+delete	??0CLimiter@@QAE@XZ	00c59570	00c3efa0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3efa0,00c59570)
+delete	??0CMixBuffer@@QAE@XZ	00c591f0	00c3efa0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3efa0,00c591f0)
+delete	??0CVtable_012b8ed4@@QAE@XZ	00c57780	00c3ee10	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3ee10,00c57780)
+delete	??1CLimiter@@UAE@XZ	00c592c0	00c3efa0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3efa0,00c3f030,00c592c0)
+delete	??1CMixBuffer@@UAE@XZ	00c57ef0	00c3f030	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f030,00c57ef0,00c59250,01215180,012151a0)
+delete	??1CVtable_012b8ed4@@UAE@XZ	00c577b0	00c57410	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57410)
+delete	??_7C3DAnimationUtil@@6B@	012b5d40	00c3f660	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f660)
+delete	??_7C3DAnimationUtil@@6B@	012b5de0	00c3f7b0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f7b0)
+delete	??_7C3DAnimationUtil@@6B@	012b8e20	00c573e0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c573e0)
+delete	??_7CActionBase_00c5d790@@6B@	012b5868	00c5d790	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d790)
+delete	??_7CActionParamBase_00c577b0@@6B@	012b5868	00c577b0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c577b0)
+delete	??_7CActionParamBase_00c5eef0@@6B@	012b5868	00c5eef0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5eef0)
+delete	??_7CActionParamCountedPointer_00c577b0@@6B@	012b8ed4	00c577b0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c577b0)
+delete	??_7CActionParamCountedPointer_00c5eef0@@6B@	012b9174	00c5eef0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5eef0)
+delete	??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	00c5d790	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d790)
+delete	??_7CCriticalSectionObject_012b8fc8@@6B@	012b8fc8	00c5d750	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d750)
+delete	??_7CLimitedMixBuffer@@6B@	012b5be0	00c3efa0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3efa0)
+delete	??_7CLimiter@@6B@	012b8f64	00c59570	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c592c0,00c59570)
+delete	??_7CLockedHandler_00c5d750@@6B@	012b8fcc	00c5d750	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d750)
+delete	??_7CMixBuffer@@6B@	012b8f38	00c591f0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c591f0)
+delete	??_7CVtable_012b8e20@@6B@	012b8e20	00c57410	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57410)
+delete	??_7CVtable_012b8ed4@@6B@	012b8ed4	00c57780	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57780)
+delete	??_7CVtable_012b8f64@@6B@	012b8f64	00c595a0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c595a0)
+delete	??_7CVtable_012b9174@@6B@	012b9174	00c5eec0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5eec0)
+delete	?Allocate_00c3ee10@@YAPAXI@Z	00c3c360	00c3ee10	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3ee10)
+delete	?AudioAlloc@@YAPAXK@Z	00c3c360	00c5d7f0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d7f0)
+delete	?CLandscapeBackgroundPatch_dtor_00c3f7f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3f7f0	00c3f7d0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f7d0)
+delete	?Clear@CLimiter@@QAEXXZ	00c592d0	00c3f000	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f000,00c592d0)
+delete	?CreateSwBufferedDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	00c3ee10	00c3f9d0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f9d0)
+delete	?DoNothing_00c59240@T@@QAEXXZ	00c59240	00c59240	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c59240)
+delete	?Dtor@CCreatureAction_SummonerFlameSlice@@QAEXXZ	00c5d790	00c5da40	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5da40)
+delete	?Dtor_00c3f030@T@@QAEXXZ	00c3f030	00c3f090	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f090)
+delete	?Dtor_00c3f680@T@@QAEXXZ	00c3f680	00c3f690	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f690)
+delete	?Dtor_00c57410@T@@QAEXXZ	00c57410	00c57440	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57440)
+delete	?Dtor_00c577b0@T@@QAEXXZ	00c577b0	00c57d60	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57d60)
+delete	?Dtor_00c5eef0@T@@QAEXXZ	00c5eef0	00c5ef40	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5ef40)
+delete	?ForwardToVirtual_00c5d600@T@@QAEXXZ	00c5d600	00c5d600	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d600)
+delete	?GetMemberAddress_00c5eea0@T@@QAEPAUSub@@XZ	00c5eea0	00c5eea0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5eea0)
+delete	?Process@CLimiter@@QAEXPAFKPBJJ@Z	00c593c0	00c591c0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c591c0,00c593c0)
+delete	?QueueChunk@CVtable_012b8ed4@@QAEXXZ	00c57b60	00c57d80	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57b60,00c57d80)
+delete	?ReturnConstant_00c57400@T@@QAEHXZ	00c57400	00c57400	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57400)
+delete	?ReturnConstant_00c5d780@T@@QAEHXZ	00c5d780	00c5d780	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d780)
+delete	?ReturnConstant_00c5eee0@T@@QAEHXZ	00c5eee0	00c5eee0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5eee0)
+delete	?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z	00c57440	00c57440	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57440)
+delete	?ScalarDeletingDestructor_00c57d60@T@@QAEPAXI@Z	00c57d60	00c57d60	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57d60)
+delete	?UnqueueBuffer@COpenALVoice@@QAEXXZ	00c57c90	00c57d80	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57c90,00c57d80)
+delete	?UpdateEnvelope@CLimiter@@QAEXXZ	00c592f0	00c593c0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c592f0,00c593c0)
+delete	?WaveOutProc@@YGXPAXIKKK@Z	00c5d720	00c5d7f0	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d720,00c5d7f0)
+delete	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c57460	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c57460)
+delete	_CUnprovenMixShortBlocks_00C5BE20	00c5be20	00c5c070	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5c070)
+delete	_CUnprovenMixShortBlocks_00C5D150	00c5d150	00c5d510	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c5d510)
+delete	_ForwardTarget_00c3f030	00c3f030	00c3f680	respell_batch C_SALTABS_1: every binder of this spelling is respelt (00c3f680,00c3f7f0)
+add	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	00c3ee10	00c3ee10	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3ee10
+add	??0CSalOutputOpenALReverb@@QAE@XZ	00c573e0	00c3ee10	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3ee10
+add	??0CSalOutputOpenAL@@QAE@XZ	00c57780	00c3ee10	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3ee10
+add	??0CSalMixer@@QAE@XZ	00c591f0	00c3efa0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3efa0
+add	??1CSalLimiter@@UAE@XZ	00c592c0	00c3efa0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3efa0
+add	??0CSalLimiter@@QAE@XZ	00c59570	00c3efa0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3efa0
+add	??_7CSalMixerLimiter@@6B@	012b5be0	00c3efa0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3efa0
+add	?Reset@CSalMixerLimiter@@UAEXXZ	00c3f000	00c3f000	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f000
+add	?Reset@CSalLimiter@@QAEXXZ	00c592d0	00c3f000	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f000
+add	??1CSalMixerLimiter@@UAE@XZ	00c3f030	00c3f030	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f030
+add	??1CSalMixer@@UAE@XZ	00c57ef0	00c3f030	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f030
+add	??_GCSalMixerLimiter@@UAEPAXI@Z	00c3f090	00c3f090	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f090
+add	??0CSalMixerLimiterMMX@@QAE@XZ	00c3f660	00c3f660	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f660
+add	??1CSalMixerLimiterMMX@@UAE@XZ	00c3f680	00c3f680	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f680
+add	??_GCSalMixerLimiterMMX@@UAEPAXI@Z	00c3f690	00c3f690	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f690
+add	??0CSalMixerLimiterSSE2@@QAE@XZ	00c3f7b0	00c3f7b0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f7b0
+add	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z	00c3f7d0	00c3f7d0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f7d0
+add	??1CSalMixerLimiterSSE2@@UAE@XZ	00c3f7f0	00c3f7d0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c3f7d0
+add	??_7CSalOutputOpenALReverb@@6B@	012b8e20	00c573e0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c573e0
+add	?GetMinBufferSamples@CSalOutputOpenAL@@UBEIXZ	00c57400	00c57400	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57400
+add	??1CSalOutputOpenALReverb@@UAE@XZ	00c57410	00c57410	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57410
+add	??1CSalOutputOpenAL@@UAE@XZ	00c577b0	00c57410	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57410
+add	?CreateReverbBuffer@CSalOutputOpenALReverb@@UAE_NI@Z	00c57420	00c57420	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57420
+add	??_GCSalOutputOpenALReverb@@UAEPAXI@Z	00c57440	00c57440	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57440
+add	?Create@CSalOutputOpenAL@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	00c57460	00c57460	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57460
+add	?Release@CSalOutputOpenAL@@UAEXXZ	00c57490	00c57490	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57490
+add	?FrameLock@CSalOutputOpenAL@@UAEPAXXZ	00c574a0	00c574a0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c574a0
+add	??_7CSalOutputOpenAL@@6B@	012b8ed4	00c57780	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57780
+add	?CreateBuffer@CSalOutputOpenAL@@UAE_NII@Z	00c57800	00c57800	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57800
+add	?ReleaseBuffer@CSalOutputOpenAL@@UAEXXZ	00c579c0	00c579c0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c579c0
+add	?FrameIsReady@CSalOutputOpenAL@@UAE_NXZ	00c57af0	00c57af0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57af0
+add	?QueueFrame@CSalOutputOpenAL@@IAEXXZ	00c57b60	00c57b60	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57b60
+add	?UnqueueFrame@CSalOutputOpenAL@@IAEXXZ	00c57c90	00c57c90	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57c90
+add	??_GCSalOutputOpenAL@@UAEPAXI@Z	00c57d60	00c57d60	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57d60
+add	?FrameUnlock@CSalOutputOpenAL@@UAEXPAX@Z	00c57d80	00c57d80	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57d80
+add	?MixFrameClear@CSalMixer@@UAEXXZ	00c57f00	00c57f00	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57f00
+add	?MixFrame@CSalMixer@@UAEXPBMPAH@Z	00c57f20	00c57f20	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57f20
+add	?MixFrame@CSalMixer@@UAEXPBMPAHG@Z	00c57f60	00c57f60	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57f60
+add	?MixFrame@CSalMixer@@UAEXPBMPAHM@Z	00c57fc0	00c57fc0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c57fc0
+add	?MixFrame@CSalMixer@@UAEXPBHPAH@Z	00c58000	00c58000	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c58000
+add	?MixFrame@CSalMixer@@UAEXPBHPAHG@Z	00c58040	00c58040	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c58040
+add	?MixFrame@CSalMixer@@UAEXPBFPAHG@Z	00c580c0	00c580c0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c580c0
+add	?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z	00c58140	00c58140	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c58140
+add	?GetFrame@CSalMixerLimiter@@UAEXPAFI@Z	00c591c0	00c591c0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c591c0
+add	?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z	00c593c0	00c591c0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c591c0
+add	??_7CSalMixer@@6B@	012b8f38	00c591f0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c591f0
+add	?Reset@CSalMixer@@UAEXXZ	00c59240	00c59240	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c59240
+add	??_GCSalMixer@@UAEPAXI@Z	00c59250	00c59250	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c59250
+add	??_7CSalLimiter@@6B@	012b8f64	00c592c0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c592c0
+add	?ProcessAGCSample@CSalLimiter@@AAEXXZ	00c592f0	00c592f0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c592f0
+add	??_GCSalLimiter@@UAEPAXI@Z	00c595a0	00c595a0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c595a0
+add	?MixFrameClear@CSalMixerLimiterMMX@@UAEXXZ	00c5c050	00c5c050	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5c050
+add	?MixFrame@CSalMixerLimiterMMX@@UAEXPBFPAHG@Z	00c5c070	00c5c070	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5c070
+add	?ScaleAccumulate16MMX_00c5be20@@YAXPBFKPAJF@Z	00c5be20	00c5c070	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5c070
+add	?MixFrameFade@CSalMixerLimiterMMX@@UAEXPBFPAHGF@Z	00c5c090	00c5c090	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5c090
+add	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBMPAH@Z	00c5d490	00c5d490	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d490
+add	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z	00c5d4b0	00c5d4b0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d4b0
+add	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBFPAHG@Z	00c5d510	00c5d510	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d510
+add	?ScaleAccumulate16@Row00c5d150@@YAXPBFKPAJF@Z	00c5d150	00c5d510	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d510
+add	?MixFrameFade@CSalMixerLimiterSSE2@@UAEXPBFPAHGF@Z	00c5d530	00c5d530	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d530
+add	?Create@CSalOutputMM@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	00c5d5f0	00c5d5f0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d5f0
+add	?Release@CSalOutputMM@@UAEXXZ	00c5d600	00c5d600	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d600
+add	?ReleaseBuffer@CSalOutputMM@@UAEXXZ	00c5d610	00c5d610	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d610
+add	?FrameIsReady@CSalOutputMM@@UAE_NXZ	00c5d690	00c5d690	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d690
+add	?FrameLock@CSalOutputMM@@UAEPAXXZ	00c5d6a0	00c5d6a0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d6a0
+add	?FrameUnlock@CSalOutputMM@@UAEXPAX@Z	00c5d6b0	00c5d6b0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d6b0
+add	?WaveCallback@CSalOutputMM@@CGXPAUHWAVEOUT__@@IKKK@Z	00c5d720	00c5d720	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d720
+add	??_7CSalOutputMM@@6B@	012b8fcc	00c5d750	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d750
+add	?GetMinBufferSamples@CSalOutputMM@@UBEIXZ	00c5d780	00c5d780	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d780
+add	??1CSalOutputMM@@UAE@XZ	00c5d790	00c5d790	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d790
+add	?CreateBuffer@CSalOutputMM@@UAE_NII@Z	00c5d7f0	00c5d7f0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5d7f0
+add	??_GCSalOutputMM@@UAEPAXI@Z	00c5da40	00c5da40	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5da40
+add	?Create@CSalOutputNull@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	00c5ee10	00c5ee10	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5ee10
+add	?ReleaseBuffer@CSalOutputNull@@UAEXXZ	00c5ee50	00c5ee50	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5ee50
+add	?FrameLock@CSalOutputNull@@UAEPAXXZ	00c5eea0	00c5eea0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5eea0
+add	??_7CSalOutputNull@@6B@	012b9174	00c5eec0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5eec0
+add	?GetMinBufferSamples@CSalOutputNull@@UBEIXZ	00c5eee0	00c5eee0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5eee0
+add	??1CSalOutputNull@@UAE@XZ	00c5eef0	00c5eef0	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5eef0
+add	??_GCSalOutputNull@@UAEPAXI@Z	00c5ef40	00c5ef40	respell_batch C_SALTABS_1: the PDB spelling, bound by 00c5ef40
+delete	??0CNavigationLayer@N_00c57780@@QAE@XZ	00c57780	00c573e0	by hand: every binder of this spelling is respelt (00c573e0)
+add	??_7CSalOutput@@6B@	012b8dd0	00c572d0	C_SALTABS_1: the class table of the base class; its slot 0 is 0x00C572D0, the class's deleting destructor, and slot 4 is 0x00C572C0, CreateReverbBuffer; stored at 0x00C572B2 by the constructor 0x00C572B0, which has no row

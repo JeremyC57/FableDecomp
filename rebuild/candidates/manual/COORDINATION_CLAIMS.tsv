@@ -5810,3 +5810,5 @@ date	account	item	kind	status	note
 2026-12-26	C	009e2b20,00b8ebc0,00bc2260	naming	claimed	C_SHADERTAB_1: landed thin rows of files the kit changes; no text of theirs changes
 2026-12-26	C	009fc380	naming	claimed	C_SURFCACHE_1 (builder CB2): CResourceBank::AddResource takes its PDB name
 2026-12-26	C	00b0d360,00b1a870	naming	claimed	C_PERSTAB_1 (builder CB2): unused copies of CPersistTraits<C3DVector>::TransferBinaryIn
+2026-12-26	C	libpk/CRegionVisitors.h	naming	claimed	C_PKLISTS_3 (builder CB1): one switch, off by default, the declaration of ToC2DVectorF 0x00C620B0
+2026-12-26	C	00c5d790	naming	claimed	taken from ED1 (claim line only, as agreed); kit C_SALTABS_1 (builder CB1)
