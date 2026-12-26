@@ -1,0 +1,9 @@
+LEAFEQ_EH HOME_CHANGE 00c20000 NODUPLICATES -> ANY (implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES))
+LEAFEQ_EH funclet: label $L331 in HEAD, $L1133 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CMember_00c34e60@@QAE@XZ -> ??1CRowTable@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3420@@QAE@XZ -> ??1CItem@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3420_Derived_00c20000@@QAE@XZ -> ??1CKeyedTableItem@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CVtable_012b3420@@6B@ -> ??_7CItem@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CVtable_012b3420_Derived_00c20000@@QAE@XZ -> __ehhandler$??1CKeyedTableItem@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 67 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)

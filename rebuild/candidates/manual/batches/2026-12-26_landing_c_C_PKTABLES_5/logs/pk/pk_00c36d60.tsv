@@ -1,0 +1,9 @@
+# leaf ??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CResourceWorldVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CResourceWorldVisitor@@UAE@XZ
+EQ	EQ	00c2ac50	b,c	pickany	31	31	n	y	??_GCResourceWorldVisitor@@UAEPAXI@Z
+EQ	EQ	00c37390	a2,b,c	strong	7	7	n	y	??1CGridBeginVisitor@@UAE@XZ
+EQ	EQ	00c36e00	b,c	strong	77	77	n	n	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1383
+EQ	EQ	0121453c	a2	static	10	-	n	n	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+EQ	EQ	00c373a0	b,c	pickany	30	30	n	y	??_GCGridBeginVisitor@@UAEPAXI@Z

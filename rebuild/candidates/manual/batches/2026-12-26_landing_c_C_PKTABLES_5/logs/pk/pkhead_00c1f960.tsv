@@ -1,0 +1,5 @@
+# leaf ??0CVtable_012b3504@@QAE@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b3504_Base@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b3504_Base@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L682
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CVtable_012b3504@@QAE@PAX@Z

@@ -15,6 +15,9 @@ public:
 #ifdef FABLE_RETAIL_AMBIENT_EMITTER_ADDCELL
     void Add(unsigned long key);                      // 00C61BE0
 #endif
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS   // opt-in (kit C_PKTABLES_5)
+    void RemoveAll();                                 // 00C61C50
+#endif
 };
 
 #include "libpk/CFloatPair.h"
@@ -157,6 +160,9 @@ public:
 #endif
 #ifdef FABLE_RETAIL_AMBIENT_EMITTER_ADDCELL
     void AddCell(unsigned long index);                // 00C44B50
+#endif
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS   // opt-in (kit C_PKTABLES_5)
+    void ClearCells();                                // 00C44B40
 #endif
 };
 class CPKVoiceHandle {

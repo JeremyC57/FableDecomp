@@ -13,7 +13,11 @@ struct CEmitterVisitor {                                  // table 0x012B44A8
 };
 struct CEmitterDeactivateVisitor : public CEmitterVisitor {     // table 0x012B44B0
     virtual void Invoke(void* emitter);                             // 0x00C2BAA0
+#ifdef FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL   // opt-in (kit C_PKTABLES_5): declared, for the one file that defines it
+    virtual ~CEmitterDeactivateVisitor();          // 0x00C2BEE0
+#else
     virtual ~CEmitterDeactivateVisitor() { }
+#endif
 };
 struct CEmitterCreateEntryVisitor : public CEmitterVisitor {    // table 0x012B44B8
     SEmitterSourceItem* m_pItem;                             // +0x04

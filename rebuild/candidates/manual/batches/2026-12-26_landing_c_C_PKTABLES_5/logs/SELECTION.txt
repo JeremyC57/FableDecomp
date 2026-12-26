@@ -1,0 +1,37 @@
+SELECTION_CHANGE 00c1f550 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHashedRowItem@@UAE@XZ
+SELECTION_CHANGE 00c1f5a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHashedListItem@@UAE@XZ
+SELECTION_CHANGE 00c1f5f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHashedTableItem@@UAE@XZ
+SELECTION_CHANGE 00c1ff00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCKeyedRowItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c1ff20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CKeyedRowItem@@UAE@XZ
+SELECTION_CHANGE 00c1ff70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCKeyedListItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c1ff90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CKeyedListItem@@UAE@XZ
+SELECTION_CHANGE 00c1ffe0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCKeyedTableItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20000 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CKeyedTableItem@@UAE@XZ
+SELECTION_CHANGE 00c20050 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHashedRowItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20070 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHashedListItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHashedTableItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c200b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedRowItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c200d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNamedRowItem@@UAE@XZ
+SELECTION_CHANGE 00c20130 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedListItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20150 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNamedListItem@@UAE@XZ
+SELECTION_CHANGE 00c201b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedTableItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c201d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNamedTableItem@@UAE@XZ
+SELECTION_CHANGE 00c202d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bef0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c36740 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterClearCellsVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c37370 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridRestartVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c373a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridBeginVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c373e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridEndVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 01212680 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CHashedRowItem@@UAE@XZ
+SELECTION_CHANGE 012126a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CHashedListItem@@UAE@XZ
+SELECTION_CHANGE 012126c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CHashedTableItem@@UAE@XZ
+SELECTION_CHANGE 01212840 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CKeyedRowItem@@UAE@XZ
+SELECTION_CHANGE 01212860 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CKeyedListItem@@UAE@XZ
+SELECTION_CHANGE 01212880 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CKeyedTableItem@@UAE@XZ
+SELECTION_CHANGE 012128a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedRowItem@@UAE@XZ
+SELECTION_CHANGE 012128a8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedRowItem@@UAE@XZ
+SELECTION_CHANGE 012128c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedListItem@@UAE@XZ
+SELECTION_CHANGE 012128c8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedListItem@@UAE@XZ
+SELECTION_CHANGE 012128e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedTableItem@@UAE@XZ
+SELECTION_CHANGE 012128e8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedTableItem@@UAE@XZ
+SELECTION_CHANGE summary: 92 rows measured, 56 unchanged, 36 changed, 0 not measured

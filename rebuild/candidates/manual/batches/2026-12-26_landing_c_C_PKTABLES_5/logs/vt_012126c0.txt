@@ -1,0 +1,15 @@
+012126c0.obj ??_7CHashedTableItem@@6B@ retail 012b3570 slots 9 OK notes 0
+  BINDING_BY_KIT 012b3570: HEAD binds no such name; HEAD's names of this address: ??_7CPointerBase_00c1fe00@@6B@, ??_7CVtable_012b3570@@6B@
+  BOUND 012b3570 from the landed bindings; stored by the instruction at 00c1fc0c, 00c1fe2c
+  8 OK 00c20090 ??_ECHashedTableItem@@UAEPAXI@Z ??_G by name
+  END next table 012b3594 starts here, stored by the instruction at 00c1fd0a
+012126c0.obj ??_7CItem@@6B@ retail 012b3420 slots 9 OK notes 0
+  BOUND 012b3420 from the landed bindings; stored by the instruction at 00c1ed80, 00c1ed98, 00c1f532
+  8 OK 00c1ed90 ??_ECItem@@UAEPAXI@Z ??_G by name
+  END next table 012b3444 starts here, stored by the instruction at 00c1edb0
+012126c0.obj ??_7CNamedTableItem@@6B@ retail 012b35dc slots 9 OK notes 0
+  BINDING_BY_KIT 012b35dc: HEAD binds no such name; HEAD's names of this address: ??_7CIntelligentPointer_00c1fe00@@6B@
+  BOUND 012b35dc from the landed bindings; stored by the instruction at 00c1fe4a
+  8 OK 00c201b0 ??_ECNamedTableItem@@UAEPAXI@Z ??_G by name
+  END next table 012b3600 starts here, stored by the instruction at 00c2027a
+GATE2 OK

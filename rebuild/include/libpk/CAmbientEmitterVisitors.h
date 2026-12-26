@@ -16,7 +16,11 @@ struct CAmbientEmitterUpdateVisitor : public CAmbientEmitterVisitor {  // table 
 };
 struct CEmitterClearCellsVisitor : public CAmbientEmitterVisitor {     // table 0x012B50DC
     virtual void Visit(CAmbientEmitter* emitter);                   // 0x00C36240
+#ifdef FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL   // opt-in (kit C_PKTABLES_5): declared, for the one file that defines it
+    virtual ~CEmitterClearCellsVisitor();          // 0x00C36730
+#else
     virtual ~CEmitterClearCellsVisitor() { }
+#endif
 };
 struct CEmitterAddCellVisitor : public CAmbientEmitterVisitor {        // table 0x012B50E4
     unsigned long Index;                                     // +0x04

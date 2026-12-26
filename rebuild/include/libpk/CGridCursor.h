@@ -30,10 +30,15 @@ public:
     const C2DVector* GetCellOffset(unsigned long index) const;
     long GetCellFlag(unsigned long index) const;
 };
+#ifdef FABLE_RETAIL_CGRIDCURSOR_VISITORS                       // opt-in (rows 0x00C36DB0, 0x00C36E00, 0x00C36E50): the visitor's own class (libpk/CGridCursorVisitors.h)
+#include "libpk/CResourceWorldVisitor.h"
+typedef CResourceWorldVisitor CGridCursorVisitor;
+#else
 struct CGridCursorVisitor {
     virtual void Visit(void* item) = 0;
     virtual ~CGridCursorVisitor() {}
 };
+#endif
 struct CGridCursorItems {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
     virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
