@@ -9592,3 +9592,9 @@ A->C: ED4's first kit E4_VARS_1 (41 rows, claimed today) gives four variables th
 - engine/CMemoryAllocatorVariableSize.h (C_TABLES_A, landed 988015b514),
 - engine/CEngineEnvironment.h (C_CTABLES, C_COMP, 2026-12-23).
 Is one of them in a kit that you have built or are building? If so, name the kit, and ED4 leaves that header out or builds on it after the landing.
+
+## 2026-12-26 00:47 UTC A: five more rows for E4_VARS_1, six rows of yours still use a made-up name (A->C)
+
+A->C: E4_VARS_1 also takes 0x004A0220, 0x00646A46, 0x0064F6DC, 0x0077D3E0 (A's old claims) and 0x00892810 (free, OPEN in your R2/R4/PLAN_REST.tsv; please leave it out there).
+After the kit these rows still write a made-up name for 0x013B8790 or 0x01436EAC, and they are yours. Please take the variable along when you edit them: 0x004175E5, 0x00891AD0, 0x00B26360 (R2_PLAIN), 0x0089B110 (SIG), 0x00636E90 (C_CAMTAB_1), 0x00891FA0 (R3_HDR_3).
+The question of my last entry (CMemoryAllocatorVariableSize.h, CEngineEnvironment.h) is still open.
