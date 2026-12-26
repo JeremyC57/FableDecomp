@@ -1,0 +1,154 @@
+00401fe0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00407e10 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00434f60 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-01 | A | done | handed back; landing with the other screened pool
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-01 | A | done | handed back; landing with the other screened pool
+004380a0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00472b63 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0047db73 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0048f1f4 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0048f230 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+004b64e0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+004bd160 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+004cdb10 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+004fb880 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00557960 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-11-29 | A | done | landed b1 (3 rows) + b2 (3 rows) (batches/2026-11-29_landing_nf496_b*); 0x00557960 held; pilot + triage in pen
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-11-29 | A | done | landed b1 (3 rows) + b2 (3 rows) (batches/2026-11-29_landing_nf496_b*); 0x00557960 held; pilot + triage in pen
+005bcafe 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+005dc020 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0069d090 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+006aa2e0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+006d8580 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+006e71b0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0072ab40 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0073a690 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0076e4d0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-23 | B | done | rows of landed B kits that no open B kit needs
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-23 | B | done | rows of landed B kits that no open B kit needs
+007791f0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-11-19 | A | done | batches/2026-11-19_landing_nf106, _nf104, _b791_getregionname
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-11-19 | A | done | batches/2026-11-19_landing_nf106, _nf104, _b791_getregionname
+007ed2c0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00830150 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+008918c0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp ROWS.tsv : 008918c0 | calls | RS6:G004 |  | 
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-B ROWS.tsv : 008918c0 | calls | RS6:G004 |  | 
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-C ROWS.tsv : 008918c0 | calls | RS6:G004 |  | 
+00891c30 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00892050 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp ROWS.tsv : 00892050 | calls | RS6:G001 |  | 
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-B ROWS.tsv : 00892050 | calls | RS6:G001 |  | 
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-C ROWS.tsv : 00892050 | calls | RS6:G001 |  | 
+008922c0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00892d80 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+008a8440 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+008cffe0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp ROWS.tsv : 008cffe0 | calls | RS5 RS6:G023 |  | 
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-B ROWS.tsv : 008cffe0 | calls | RS5 RS6:G023 |  | 
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-C ROWS.tsv : 008cffe0 | calls | RS5 RS6:G023 |  | 
+00912700 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0095e790 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0098f350 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+009a25d0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-23 | B | released | released to A, to be given to C (B ends its work, owner 2026-12-23; hand-over agents/B/state/HANDOVER_2026-12-
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-23 | B | released | released to A, to be given to C (B ends its work, owner 2026-12-23; hand-over agents/B/state/HANDOVER_2026-12-
+009a60d0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+009be8f0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+009cc750 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+009ecb70 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00a62c90 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00a64560 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00a64db0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00a651b0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00a65260 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00a9d480 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b23b90 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b23ce0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b25950 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b31d10 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b32660 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b3b4f0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b52b30 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b6dc40 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00b990b0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00bb8090 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00d9e9e0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00e1f3e0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+00f38930 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0121f780 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+    FullDecomp ROWS.tsv : 0121f780 | calls | RS5 |  | 
+    FullDecomp-B COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-B ROWS.tsv : 0121f780 | calls | RS5 |  | 
+    FullDecomp-C COORDINATION_CLAIMS.tsv : 2026-12-23 | A | claimed | editor ED1: wrong calls and other spellings (RS5, RS6); list research/editors/ROWS.tsv; A releases a row on re
+    FullDecomp-C ROWS.tsv : 0121f780 | calls | RS5 |  | 
+0121f7c0 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW
+0122a780 
+    FullDecomp COORDINATION_CLAIMS.tsv : 2026-12-26 | A | claimed | editor ED4 (one editor, owner 2026-12-26): addresses with two or more spellings; list research/editors/ED4_ROW

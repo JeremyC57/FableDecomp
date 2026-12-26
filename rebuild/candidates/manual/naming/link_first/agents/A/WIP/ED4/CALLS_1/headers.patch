@@ -1,0 +1,149 @@
+diff --git a/rebuild/include/engine/CAreaOfEffectAttackDef.h b/rebuild/include/engine/CAreaOfEffectAttackDef.h
+index 22d68b586f..a1a4831812 100644
+--- a/rebuild/include/engine/CAreaOfEffectAttackDef.h
++++ b/rebuild/include/engine/CAreaOfEffectAttackDef.h
+@@ -15,6 +15,11 @@ public:
+     virtual void Copy(const CDefClassBase*);                  // slot 19 0x004E6CC1
+     virtual unsigned long GetSizeofClass();                   // slot 20 0x004E3F77
+ #endif
++#ifdef FABLE_RETAIL_CAREAOFEFFECTATTACKDEF_ASSIGN
++    // Opt-in (row 0x004E6CC6): ??4CAreaOfEffectAttackDef@@QAEAAV0@ABV0@@Z, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb. The row
++    // writes the member-wise body out as an inline function. Declaration only; no layout change.
++public: CAreaOfEffectAttackDef& operator=(const CAreaOfEffectAttackDef& other);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(13, sizeof(CAreaOfEffectAttackDef) == 0x4c);
+ #endif
+diff --git a/rebuild/include/engine/CCameraManagerSetDef.h b/rebuild/include/engine/CCameraManagerSetDef.h
+index ab7597b6f3..52e6ce89b7 100644
+--- a/rebuild/include/engine/CCameraManagerSetDef.h
++++ b/rebuild/include/engine/CCameraManagerSetDef.h
+@@ -27,6 +27,11 @@ public:
+ // ?Alloc@CCameraManagerSetDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
+ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CCAMERAMANAGERSETDEF_ASSIGN
++    // Opt-in (row 0x0045D57D): ??4CCameraManagerSetDef@@QAEAAV0@ABV0@@Z, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb. The row
++    // writes the member-wise body out as an inline function. Declaration only; no layout change.
++public: CCameraManagerSetDef& operator=(const CCameraManagerSetDef& other);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(26, sizeof(CCameraManagerSetDef) == 0x4c);
+ #endif // FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/include/engine/CDefendingCombatantInfo.h b/rebuild/include/engine/CDefendingCombatantInfo.h
+index e10e9670d2..4b0d287196 100644
+--- a/rebuild/include/engine/CDefendingCombatantInfo.h
++++ b/rebuild/include/engine/CDefendingCombatantInfo.h
+@@ -15,6 +15,9 @@ class CCombatTypeDef; // parameter type of the CCombatRing constructor (opt-in b
+ #ifdef FABLE_RETAIL_CCOMBATRING_ISOUTERRING
+ class CCombatTypeDef; // parameter type of CCombatRing::IsOuterRing (opt-in below)
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATWHEEL_RINGQUERIES
++class CCombatTypeDef;class CAttackingCombatantInfo; // parameter types of the CCombatWheel members (opt-in below)
++#endif
+ class CDefendingCombatantInfo {
+ public:
+ #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+@@ -112,6 +115,16 @@ public:
+   // Opt-in (hand4a, row 0x006ECEA0): Ego_r.pdb + FableWin.pdb ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ (FableWin
+   // 0x02411220), out of line in retail at 0x006E8560 (landed). Declaration only.
+   void Update();                                                                 // 0x006E8560
++#endif
++#ifdef FABLE_RETAIL_CCOMBATWHEEL_RINGQUERIES
++  // Opt-in (kit E4_CALLS_1, rows 0x006E84A0, 0x006E9680, 0x006E9700, 0x006E9D10): the CCombatWheel members of Ego_r.pdb + FableWin.pdb that these
++  // rows call or define, all public and out of line in retail. Declarations only.
++  bool IsCombatRingOuterRing(const CCombatTypeDef& def, long ring) const;  // 0x006E84A0
++  void SetAttackerProngAsBlocked(const CThingCreatureBase& attacker, CAttackingCombatantInfo& attacker_info);   // 0x006E9200
++#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
++  // Ego_r.pdb / FableWin.pdb ?GetWheelRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMXZ, inline in retail (0x006E9680 expands it).
++  float GetWheelRadius() const { return GetRingRadius(CombatRings.size() - 1); }
++#endif
+ #endif
+   std::vector<CCombatRing> CombatRings;};
+ #ifdef FABLE_RETAIL_CCOMBATANTINFO_COPIES_OUTOFLINE
+diff --git a/rebuild/include/engine/CRegionMinimap.h b/rebuild/include/engine/CRegionMinimap.h
+index 98aa385863..72d5c60b5d 100644
+--- a/rebuild/include/engine/CRegionMinimap.h
++++ b/rebuild/include/engine/CRegionMinimap.h
+@@ -197,6 +197,12 @@ public:
+ #else
+ #pragma pack(push, 1)
+ struct CRegionMinimap {
++#ifdef FABLE_RETAIL_CREGIONMINIMAP_SETEXTENTS_DECL
++    // Opt-in (ED4, rows 0x0066C630, 0x0066CB00 and 0x0066CC40): Ego_r.pdb / FableWin.pdb member functions; declarations only.
++    void SetRegionMapExtents(const class CMap& map);                                                    // 0x0066C630
++    void InitialiseTexture();                                                                           // 0x0066CB00
++    void InitialiseRegionMinimapSize(const class CWorldMap& world_map, const class CRegion& region);    // 0x0066CC40
++#endif
+     long          RegionMinimapSize;                         // +0x00
+     long          RegionMapBox_TLX;                          // +0x04 C2DBoxI::TLX
+     long          RegionMapBox_TLY;                          // +0x08 C2DBoxI::TLY
+diff --git a/rebuild/include/engine/CTCHeroExperience.h b/rebuild/include/engine/CTCHeroExperience.h
+index 56c1ffac61..976375b69d 100644
+--- a/rebuild/include/engine/CTCHeroExperience.h
++++ b/rebuild/include/engine/CTCHeroExperience.h
+@@ -183,6 +183,11 @@ public:
+     // order ForceSpendableExperienceTo / GetExperienceSpentOnStat = retail 0x006D6470 / 0x006D64A0; the body reads ExperienceSpentOnStats +0x44).
+     long GetExperienceSpentOnStat(EHeroTrainableStatType)const;                // 0x006D64A0
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_SETSPENTONSTAT
++    // Opt-in (kit E4_CALLS_1, rows 0x006D65C0 self, 0x00572672 UpdateExternalExperienceSpendStat): the PDB name
++    // ?SetExperienceSpentOnStat@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z (public). Declaration only.
++    void SetExperienceSpentOnStat(EHeroTrainableStatType stat, long amount);   // 0x006D65C0
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FORCEEXPERIENCE
+     // NF125 opt-in (rows 0x0056F4BA SExpSpendUndo::RevertExperiencePoints): Ego_r.pdb 0x00587BE0 / 0x00587E80, FableWin.pdb 0x01EEF510 /
+     // 0x01EF5720 ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z and
+diff --git a/rebuild/include/engine/CTCInventoryExperience.h b/rebuild/include/engine/CTCInventoryExperience.h
+index 6fbd5e11b3..4f4a1b5521 100644
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -491,6 +491,14 @@ public:
+     long          PointsStrength;                            // +0x264
+     long          PointsSkill;                               // +0x268
+     long          PointsWill;                                // +0x26c
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_EXTERNALSPEND_DECL
++    // Opt-in (kit E4_CALLS_1, row 0x00572672): Ego_r.pdb ?UpdateExternalExperienceSpendStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z
++    // (public) and ?GetTCHeroExperience@CTCInventoryExperience@@AAEPAVCTCHeroExperience@@XZ (private). Declarations only.
++public:
++    void UpdateExternalExperienceSpendStat(enum EHeroTrainableStatType stat, long amount);   // 0x00572672
++private:
++    class CTCHeroExperience* GetTCHeroExperience();          // 0x0056FF3D
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+ public:
+     void ProcessExperienceAction();
+diff --git a/rebuild/include/engine/CTCVillage.h b/rebuild/include/engine/CTCVillage.h
+index b8042336b7..9bb470a4e0 100644
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -57,6 +57,13 @@ private:
+     template<class T> bool IsTaskTaken(const CThing&,std::list<CCountedPointer<T> >&) const;
+     template<class T> void RemoveThingFromTaskList(const CThing&,std::list<CCountedPointer<T> >&) const;
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_CLEAROUTINVALIDTASKS
++    // Opt-in (kit E4_CALLS_1, rows 0x0065BE32 and 0x0066106D..0x006610B5): Ego_r.pdb / FableWin.pdb ?ClearOutInvalidTasks@CTCVillage@@AAEXXZ and
++    // FableWin.pdb ??$ClearOutInvalidTasks@V<task class>@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@...@Z, one per task list. Private;
++    // declarations only, no layout change.
++    void ClearOutInvalidTasks();                                         // 0x0065BE32
++    template<class T> void ClearOutInvalidTasks(std::list<CCountedPointer<T> >& tasks) const;
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_PEEKCAMPFIRES_PASS26
+ public:const std::list<CIntelligentPointer<CThing> >& PeekVillageCampfires()const{return VillageCampfires;}
+ private:
+@@ -660,4 +667,15 @@ FABLE_STATIC_ASSERT_AT(491, offsetof(CTCVillage, CurrentIsHeroCriminal) == 0xe4)
+ 
+ #endif // FABLE_RETAIL_CTCVILLAGE
+ 
++#ifdef FABLE_RETAIL_CTCVILLAGE_CLEAROUTINVALIDTASKS_BODY
++// Nested opt-in (kit E4_CALLS_1, rows 0x0066106D 0x0066107F 0x00661091 0x006610A3 0x006610B5): the body of the member template and the
++// predicate of its remove_if (CIsNotValid<T>, Ego_r.pdb). The empty predicate is passed by value: VC7.1 pushes the word of the dead
++// argument slot. It is a named object: a temporary `CIsNotValid<T>()` would be zeroed first.
++template<class T> class CIsNotValid { public: bool operator()(const CCountedPointer<T>& task) const; };
++template<class T> void CTCVillage::ClearOutInvalidTasks(std::list<CCountedPointer<T> >& tasks) const
++{
++    CIsNotValid<T> is_not_valid;
++    tasks.remove_if(is_not_valid);
++}
++#endif
+ #endif // FABLE_ENGINE_CTCVILLAGE_H

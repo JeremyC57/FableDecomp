@@ -1,0 +1,21 @@
+address	name	evidence
+0045d57d	CCameraManagerSetDef::operator=	PDB name
+0047c250	std::_Construct<CHeroLogBook::CQuestDesc, CHeroLogBook::CQuestDesc>	SEE README
+004da6c8	NHitLocations::CHitLocation::~CHitLocation	PDB name
+004dd7ea	NHitLocations::CHitLocation::`scalar deleting destructor'	SEE README
+004e6cc6	CAreaOfEffectAttackDef::operator=	PDB name
+00516d90	CAFile::ReadVar<unsigned long>	PDB name
+00572672	CTCInventoryExperience::UpdateExternalExperienceSpendStat	PDB name
+006448a4	NPlayerGui::CDrawMorality::Draw	PDB name
+0065be32	CTCVillage::ClearOutInvalidTasks	PDB name
+0066106d	CTCVillage::ClearOutInvalidTasks<CVillageTaskTorch>	PDB name
+0066107f	CTCVillage::ClearOutInvalidTasks<CVillageTaskHorn>	PDB name
+00661091	CTCVillage::ClearOutInvalidTasks<CVillageTaskPatrol>	PDB name
+006610a3	CTCVillage::ClearOutInvalidTasks<CVillageTaskPickCrops>	PDB name
+006610b5	CTCVillage::ClearOutInvalidTasks<CVillageTaskSecuritySweep>	PDB name
+0066c630	CRegionMinimap::SetRegionMapExtents	PDB name
+0066cb00	CRegionMinimap::InitialiseTexture	PDB name
+0066cc40	CRegionMinimap::InitialiseRegionMinimapSize	PDB name
+006b6670	std::_Construct<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry, NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>	SEE README
+006d65c0	CTCHeroExperience::SetExperienceSpentOnStat	PDB name
+006e84a0	CDefendingCombatantInfo::CCombatWheel::IsCombatRingOuterRing	PDB name

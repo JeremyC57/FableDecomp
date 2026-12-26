@@ -1,0 +1,2 @@
+address	from	to	rule
+00a643b0	NODUPLICATES	ANY	class-body member of the shared header: FableWin.pdb writes ?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ directly after its first user (the constructor), Fable.exe has it before GFCheckBlackHeight, the first function written in the file (MAY list 2026-12-26)
