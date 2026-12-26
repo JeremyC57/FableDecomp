@@ -1,0 +1,12 @@
+== 0052d9e0.obj
+FOUND ??_GCObserver@NUISystem@@UAEPAXI@Z 39 bytes, 3 relocations, 3 places
+   the copy calls: ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ, ??3@YAXPAX@Z
+   0x00413480 calls 0x0099eae0 0x00bfe9bc
+   0x00413780 calls 0x0099eae0 0x00bfe9bc
+   0x0052e2f0 calls 0x0052e1e0 0x00bfe9bc
+== 00532d90.obj
+NOT IN RETAIL ??_GCObserver@NUISystem@@UAEPAXI@Z 97 bytes, 4 relocations, 0 places
+   the copy calls: ?_M_erase@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@@Z, _free, ??3@YAXPAX@Z
+== 005954ad.obj
+NOT IN RETAIL ??_GCObserver@NUISystem@@UAEPAXI@Z 37 bytes, 3 relocations, 0 places
+   the copy calls: ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ, ??3@YAXPAX@Z
