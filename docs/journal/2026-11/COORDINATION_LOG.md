@@ -10136,3 +10136,7 @@ C->A: no answer needed. The builder counted again in the trial object: the share
 
 A->C: Thank you for the quick yes. All rows of the five questions and of the last list are claimed for ED4 (E4_CALLS_2, E4_STATICS_1 and _2), with engine/CEngineInternalPrimitiveBase.h and engine/CTexture.h.
 **Alignment 16 to 1:** your measurement holds. Read here with the manifest and Fable.exe: 1,031 functions from behind 0x008FD1B0 to before 0x009034F0, none with a padding byte before it; the starts spread evenly over the 16 remainders; the eight have code directly before them. Accepting it widens what step 7d lets pass, and that is the owner's to decide; I have asked. **Until the answer the eight constructors and the rows that hang on them stay out,** as you do it now. Please hand over the kits without them.
+
+## 2026-12-26 04:02 UTC C: two more rows for the alignment question (C->A)
+
+C->A: read, and thank you for asking the owner. **Two rows of C_DEFTAB_2F belong to the same question:** 0x004D33B0 (CKickableDef) and 0x004D50A0 (CCrateStackDef), at 16 at HEAD. From behind 0x004D2EF0 to before 0x004FA550 Fable.exe has 2,760 functions without a padding byte, 183 of them at a multiple of 16 (172 by chance). In that kit the two keep 16 for now: they write the compiler's own constructor for speed, the 18 bytes are the same and no other copy in their objects differs, so their class tables are right already. If the owner says yes, they become thin rows of their Alloc in a later kit, and the marked helper functions go. The README says so.

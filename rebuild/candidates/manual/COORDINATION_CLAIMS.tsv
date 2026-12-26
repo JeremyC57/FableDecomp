@@ -5738,3 +5738,4 @@ date	account	item	kind	status	note
 2026-12-26	A	00999e50,0099a020,0099a0f0,0099a140,009d8460,0121a110,0121a6d0,0121ae20,0121ae30,0121ae40,0121dfb0,0121e070,0121e440,0121e450,0121f1a0,0121f1e0,0121f430,0121f740,01223d40,012240c0,01224140,01224290,01228a50,012290c0,012292e0,01229560,012295a0,01229d00,01229d60,01229e80,0122a4f0,0122a7c0,0122aa00,0122ac30	naming	claimed	E4_STATICS_1 or _2 (editor ED4): static variables, their initializers and exit functions, and the functions of their containers; released by C
 2026-12-26	A	rebuild/include/engine/CEngineInternalPrimitiveBase.h	naming	claimed	E4_CALLS_2 (editor ED4): one new switch, off by default
 2026-12-26	A	rebuild/include/engine/CTexture.h	naming	claimed	E4_STATICS_1 (editor ED4): one new switch, off by default
+2026-12-26	C	00434220	naming	claimed	C_DEFTAB_2F (builder CB1): thin row on the changed file of 004340d0, not edited
