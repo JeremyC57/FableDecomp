@@ -27,9 +27,9 @@
 //   sibling container ctor 0x00C0A6D0 does).
 #include "libpk/PKCProtectionInstance.h"
 struct CSoundSystemSetup {
-    float  A0;              // +0x00
-    float  A4;              // +0x04
-    float  A8;              // +0x08
+    long   A0;              // +0x00
+    long   A4;              // +0x04
+    long   A8;              // +0x08
     int    LimitB;          // +0x0c
     int    LimitA;          // +0x10
     int    AgentCount;      // +0x14
@@ -68,11 +68,14 @@ struct CSBDefaultAgents : CSBAgentsBase {
     char Pad[0x88];
 };
 struct CAudioParamBlock { CAudioParamBlock(CSoundSystem* g); char Pad[0x3c8]; };   // 0x00C0B200
-struct CSoundEventManager {
-    CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry);   // 0x00C11D00
-    char Pad[0x890];
-};
-struct CSteeringHelper68 { CSteeringHelper68(CSoundSystem* g); char Pad[8]; };     // 0x00C19E40
+// Naming (kit C_PKTABLES_4, 2026-12-25): the constructor of the event manager 0x00C11D00 takes its three sizes as whole numbers (libpk/CSoundEventManager.h;
+//   floats before), and the +0x68 object is the shared class PKCEventTriggers (was the local CSteeringHelper68).
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+#define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
+#define FABLE_RETAIL_CFADER_CTOR_DTOR
+#include "libpk/CSoundEventManager.h"
+#include "libpk/PKCEventTriggers.h"
 // Binder respell (pass 34 r02): the +0x6c object is the shared libpk/PKCCustomDrivers.h class (best-guess name; was the local placeholder
 //   with a CSoundSystem* parameter); its constructor 0x00C165A0 takes the owner as `void* source`.
 #include "libpk/PKCCustomDrivers.h"
@@ -98,7 +101,7 @@ struct CSoundSystem : CSoundSystemBase {
     CSBAgentsBase*      Agents;         // +0x5c
     void*               P60;            // +0x60
     void*               P64;            // +0x64
-    CSteeringHelper68*  Helper68;       // +0x68
+    PKCEventTriggers*   Helper68;       // +0x68
     PKCCustomDrivers*   CustomDrivers;  // +0x6c
     int                 LimitA;         // +0x70
     int                 LimitB;         // +0x74
@@ -128,6 +131,6 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
         Agents = new CSBDefaultAgents(1);
     Params = new CAudioParamBlock(this);
     EventManager = new CSoundEventManager(this, record->A4, record->A0, record->A8, 100.0f, 100.0f, entry);
-    Helper68 = new CSteeringHelper68(this);
+    Helper68 = new PKCEventTriggers(this);
     CustomDrivers = new PKCCustomDrivers(this);
 }

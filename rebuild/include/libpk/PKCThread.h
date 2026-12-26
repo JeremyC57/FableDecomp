@@ -18,6 +18,9 @@ public:
     virtual ~PKCThread();                          // slot 0; 0x00C2A2D0
     virtual long ProcessNextRequest();             // slot 1; 0x00C2A260
     void StartThread();                            // 0x00C2A270: CreateThread with the stack size, the handle to +0x0C
+#ifdef FABLE_RETAIL_PKCTHREAD_JOIN
+    void Join();                                   // 0x00C2A2A0: waits for the thread and closes its handle
+#endif
     CSemaphore m_finished;                         // +0x04
     unsigned long m_stackSize;                     // +0x08
     void* m_hThread;                               // +0x0C

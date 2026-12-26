@@ -29,8 +29,8 @@ long CSoundEventManager::PlaySoundList(CNamedEntry* source,const CPKVoiceParams*
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
     CSoundEvent* last=0;
-    for (unsigned long index=0; index<source->GetList()->GetCount(); ++index) {
-        if (!source->GetList()->IsValid(index))
+    for (unsigned long index=0; index<source->GetList()->GetSubEventCount(); ++index) {
+        if (!source->GetList()->GetVariationCount(index))
             continue;
         CSoundEvent* event=StartEvent(source->GetList()->GetItem(index),0,params,0);
         if (!event)

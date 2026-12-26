@@ -1,7 +1,7 @@
 // EH unwind funclet @ 0x0121165D of CSoundEventManager::CSoundEventManager (parent @ 0x00C11D00): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x2f of the parent's
-// block and is produced by the parent's translation unit, included below (no code of its own).
+// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the CAudioResources (operator delete 0x00BFE9BC).
 // Parent evidence: retail FuncInfo 0x0136A624 lists 0x0121165D in its unwind map; its __ehhandler thunk
 // 0x01211673 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C11D00.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121165D, oracle length 11 bytes.

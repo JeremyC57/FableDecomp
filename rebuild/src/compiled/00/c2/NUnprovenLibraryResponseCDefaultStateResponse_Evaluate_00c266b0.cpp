@@ -1,5 +1,16 @@
-// NUnprovenLibraryResponse::CDefaultStateResponse::Evaluate(void*,int*) -- Return the default response and its integer output.
-// Leaf: ?Evaluate@CDefaultStateResponse@NUnprovenLibraryResponse@@UAEMPAXPAH@Z
-// Identity: descriptive. Own virtual table012b3fdc slot9 identified by constructor vptr stores (00c266e0 or00c37cc0); target ignores receiver and first native-width argument, writes signed output 0 and returns float 0.0f. No original library PDB coverage; class/method/argument semantics remain descriptive ABI projections. Constant is actual compiler literal, not an invented external variable.
-// Layout: only virtual interface slots are projected; no instance data is accessed or size claimed. No applicable engine header.
-namespace NUnprovenLibraryResponse{class CDefaultStateResponse{public:virtual void UnknownSlot0(){}virtual void UnknownSlot1(){}virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void UnknownSlot4(){}virtual void UnknownSlot5(){}virtual void UnknownSlot6(){}virtual void UnknownSlot7(){}virtual void UnknownSlot8(){}virtual float Evaluate(void*,int*);};float CDefaultStateResponse::Evaluate(void*,int* out){*out=0;return 0.0f;}}
+// CPooledResource::GetPosition(CSoundEventManager* manager, long* remaining) -- a resource that waits for its data has played nothing
+// Leaf: ?GetPosition@CPooledResource@@UAEMPAUCSoundEventManager@@PAJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C266B0, 19 bytes; slot 9 of the table 0x012B3FDC.
+// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
+//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Evaluate@CDefaultStateResponse@NUnprovenLibraryResponse@@UAEMPAXPAH@Z, on a local class.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
+#include "libpk/CPooledResource.h"
+
+float CPooledResource::GetPosition(CSoundEventManager* manager, long* remaining)
+{
+    *remaining = 0;
+    return 0.0f;
+}

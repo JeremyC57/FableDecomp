@@ -1,0 +1,3 @@
+?GetEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+?GetNumEvents@CSoundEventManager@@QAEKXZ
+?IsPlaying@CSoundEvent@@QAE_NXZ

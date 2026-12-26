@@ -1,0 +1,4 @@
+# leaf ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2380
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2381
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z

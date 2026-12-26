@@ -1,0 +1,3 @@
+# leaf ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1986
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetWaitingEventCount@CSoundEventManager@@UAEIXZ

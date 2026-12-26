@@ -44100,7 +44100,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c113b0	EventSetGain	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11430	EventSetPitch	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c114b0	EventRelease	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c11520	Inventory_ProcessNavigationItem	_global	unknown	undefined	0		0	yes	accepted									
+00c11520	EventSet3DPos	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c115d0	EventSetPan	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11650	EventGetPosition	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11700	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
@@ -44123,11 +44123,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c12140	ReleaseTarget	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c12270	CTCHero_OnEntityCreatedByScript	_global	unknown	undefined	0		0	yes	accepted									
 00c12300	GetItemStatistics	CPanel	unknown	undefined	0		0	yes	accepted									
-00c123b0	Shutdown	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c12460	StopEventsWithField10	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c12520	StopEventsWithField24	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c125e0	CountWaitingEvents	CSoundEventManager	__thiscall	ulong	2	CPreallocTexturePool *,ulong	1	yes	accepted									
-00c12680	CountPlayingEvents	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c123b0	StopAllEvents	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c12460	StopEventsWithUserData	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c12520	StopEmitterEvents	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c125e0	GetWaitingEventCount	CSoundEventManager	__thiscall	ulong	2	CPreallocTexturePool *,ulong	1	yes	accepted									
+00c12680	GetPlayingEventCount	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c12720	TraceEvents	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c127c0	TracePlaybacks	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c12880	Update	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
@@ -44166,12 +44166,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c14270	_Insert_n	std::vector<PKCRequest *, std::allocator<PKCRequest *>>	unknown	undefined	0		0	yes	accepted									
 00c14460	~CBuffer_00c14460	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c14490	~CBuffer_00c14490	CBuffer_00c14490	unknown	undefined	0		0	yes	accepted									
-00c14560	~PKCWorkerQueue_00c14560	PKCWorkerQueue_00c14560	unknown	undefined	0		0	yes	accepted									
-00c14630	~PKCWorkerQueue_00c14630	PKCWorkerQueue_00c14630	unknown	undefined	0		0	yes	accepted									
-00c14700	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
-00c14710	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
-00c14720	ScalarDeletingDtor_00c14720	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp
-00c14740	ScalarDeletingDtor_00c14740	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp
+00c14560	~CStreamRequestWorker	CStreamRequestWorker	unknown	undefined	0		0	yes	accepted									
+00c14630	~CRequestWorker	CRequestWorker	unknown	undefined	0		0	yes	accepted									
+00c14700	~CStreamLoadQueue	CStreamLoadQueue	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
+00c14710	~CStreamCompletionQueue	CStreamCompletionQueue	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
+00c14720	`scalar_deleting_destructor'	CStreamLoadQueue	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp
+00c14740	`scalar_deleting_destructor'	CStreamCompletionQueue	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp
 00c14770	SetMemberConst_00c14770	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c14770.cpp
 00c14780	ScalarDeletingDestructor	CVtable_012b27e0	unknown	undefined	0		0			discovered	gapscan							
 00c147b0	ScalarDeletingDestructor	CVtable_012b2828	unknown	undefined	0		0			discovered	gapscan							
@@ -44378,20 +44378,20 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c19640	FreeBlock_00c19640	_global	unknown	undefined	0		0			discovered	gapscan							
 00c19650	AllocateConstant_00c19650	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c19660	`scalar deleting destructor'	PKCTRRedblackTree	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660.cpp
-00c19680	GetScope	CObjectMap	__fastcall	void	3	allocator<std::pair<EClothingSuitPart_const_,long>_> *,pair<EClothingSuitPart_const_,long> *,pair<EClothingSuitPart,long> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\ConsvalstdallocatorstdpairEClothingSuitPartconstlongstdpairEClothingSuitPartcons_pairEClothingSuitPartlong_00c19680.cpp
-00c196a0	Find	CObjectMap	unknown	undefined	0		0	yes	accepted									
-00c19760	HeroExperience_QueryDamageWithRange	_global	unknown	undefined	0		0	yes	accepted									
-00c19850	GetDamageValue_00c19850	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c198c0	HeroExperience_QueryClampedValue	_global	unknown	undefined	0		0	yes	accepted									
-00c19970	Hash	CVtable_012b2f98	unknown	undefined	0		0			discovered	gapscan							
-00c199a0	Weapon_GetMaxDamageInAnimation	_global	unknown	undefined	0		0	yes	accepted									
-00c19ad0	vfunc_1	CVtable_012b2f98	unknown	undefined	0		0	yes	accepted									
-00c19b70	HeroExperience_GetDamageValue	_global	unknown	undefined	0		0	yes	accepted									
-00c19c10	vfunc_3	CVtable_012b2f98	unknown	undefined	0		0	yes	accepted									
-00c19cb0	ClothingSuitPartMap_InsertNode_c19cb0	_global	unknown	undefined	0		0	yes	accepted									
-00c19d20	Query_00c19d20	_unattributed	unknown	undefined	0		0	yes	accepted									
+00c19680	GetScope	PKCEventTriggers	__fastcall	void	3	allocator<std::pair<EClothingSuitPart_const_,long>_> *,pair<EClothingSuitPart_const_,long> *,pair<EClothingSuitPart,long> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\ConsvalstdallocatorstdpairEClothingSuitPartconstlongstdpairEClothingSuitPartcons_pairEClothingSuitPartlong_00c19680.cpp
+00c196a0	Find	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19760	GetEntryDriver	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19850	GetEntrySubEventCount	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c198c0	GetEntryVariationCount	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19970	GetHashCode	PKCEventTriggers	unknown	undefined	0		0			discovered	gapscan							
+00c199a0	GetRange	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19ad0	GetDriver	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19b70	GetSubEventCount	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19c10	GetVariationCount	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19cb0	GetTextEventTriggerCount	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
+00c19d20	GetNumEventTriggerCount	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
 00c19d90	GetEventTriggers	PKCEventTriggers	unknown	undefined	0		0	yes	accepted									
-00c19e40	CVtable_012b2f98	CVtable_012b2f98	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c19e40	PKCEventTriggers	PKCEventTriggers	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
 00c19e90	Visit	CTextEventTriggerVisitor	unknown	undefined	0		0			discovered	gapscan							
 00c19ee0	Visit	CNumericEventTriggerVisitor	__thiscall	long	1	CMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CMap_GetWorldMapNumber_00c19ee0.cpp
 00c19f00	~CTextEventTriggerVisitor	CTextEventTriggerVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c19f00.cpp
@@ -45090,36 +45090,36 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c265a0	IsActive	CPooledResource	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
 00c265b0	Release	CPooledResource	__thiscall	void	1	CTCInventoryWeapons *	1	yes	accepted									
 00c265e0	EventStop	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
-00c26600	SetDword_00c26600	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c26610	sub_00c26610	_global	unknown	undefined	0		0			discovered	gapscan							
-00c26620	SetDword_00c26620	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00c26600	SetUserGain	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c26610	QueryPlaying	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c26620	SetUserPitch	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
 00c26630	EventRelease	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
-00c26650	SetRecord54	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
-00c26670	sub_00c26670	_global	unknown	undefined	0		0			discovered	gapscan							
-00c26680	SetStateValues	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
-00c266a0	SetDword_00c266a0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c266b0	Evaluate	NUnprovenLibraryResponse::CDefaultStateResponse	unknown	undefined	0		0			discovered	gapscan							
-00c266d0	sub_00c266d0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c26650	Set3DPosition	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c26670	GetPositionFlag	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c26680	SetPositionParameters	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c266a0	ApplyPan	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c266b0	GetPosition	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
+00c266d0	GetPlaybackKind	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
 00c266e0	CPooledResource	CPooledResource	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
-00c26740	sub_00c26740	_global	unknown	undefined	0		0			discovered	gapscan							
+00c26740	GetIndexSlot	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
 00c267e0	Process	CStreamLoadHandler	unknown	undefined	0		0	yes	accepted									
-00c26a30	CVtable_012b401c	CVtable_012b401c	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
-00c26a60	PostRequest	CVtable_012b401c	unknown	undefined	0		0			discovered	gapscan							
+00c26a30	CStreamLoadQueue	CStreamLoadQueue	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
+00c26a60	PostRequest	CStreamLoadQueue	unknown	undefined	0		0			discovered	gapscan							
 00c26a80	`scalar deleting destructor'	PKCWorkerThread	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c26a80.cpp
 00c26aa0	TailJmp__CChunkedFileChunk_00c26aa0	_global	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CChunkedFileChunk_CChunkedFileChunk_00c26aa0.cpp
 00c26b20	ProcessNextRequest	PKCWorkerThread	unknown	undefined	0		0	yes	accepted									
 00c26bc0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 00c26c10	CRequestWorker	CRequestWorker	unknown	undefined	0		0	yes	accepted									
-00c26cd0	PostMessage	CMailboxQueue_00c26cd0	__thiscall	void	4	CEditControlCentre *,CWideString *,C2DCoordI *,CMapInit *	1	yes	accepted									
+00c26cd0	Push	CRequestWorker	__thiscall	void	4	CEditControlCentre *,CWideString *,C2DCoordI *,CMapInit *	1	yes	accepted									
 00c26de0	UIControl_EquipItem	_global	unknown	undefined	0		0	yes	accepted									
-00c26e90	CVtable_012b4030	CVtable_012b4030	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
-00c26ec0	PostRequest	CVtable_012b4030	unknown	undefined	0		0			discovered	gapscan							
+00c26e90	CStreamCompletionQueue	CStreamCompletionQueue	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
+00c26ec0	PostRequest	CStreamCompletionQueue	unknown	undefined	0		0			discovered	gapscan							
 00c26ee0	`scalar deleting destructor'	PKCStreamWorkerThread	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c26ee0.cpp
 00c26f00	TailJmp__CChunkedFileChunk_00c26f00	_global	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CChunkedFileChunk_CChunkedFileChunk_00c26f00.cpp
 00c26f80	ProcessNextRequest	PKCStreamWorkerThread	unknown	undefined	0		0	yes	accepted									
 00c27020	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 00c27070	CStreamRequestWorker	CStreamRequestWorker	unknown	undefined	0		0	yes	accepted									
-00c27130	PostMessage	CMailboxQueue_00c27130	__thiscall	void	4	CEditControlCentre *,CWideString *,C2DCoordI *,CMapInit *	1	yes	accepted									
+00c27130	Push	CStreamRequestWorker	__thiscall	void	4	CEditControlCentre *,CWideString *,C2DCoordI *,CMapInit *	1	yes	accepted									
 00c271d0	~CCodaPlayback	CCodaPlayback	unknown	undefined	0		0	unmeasured	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_SoundObjectSetVtablec271d0_00c271d0.cpp
 00c271e0	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	std	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_Consval_00c271e0.cpp
 00c271f0	CTCInventory_OnItemEquippedHelper	_global	unknown	undefined	0		0	yes	accepted									
@@ -45793,7 +45793,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c34050	Enable2DSceneRenderingOnAcceptingObject	_global	__thiscall	void	2	CDisplayViewManager *,CViewBase *	1	yes	accepted									
 00c34140	SetVectorC	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
 00c34180	SetHeadTurnStatesOnAcceptingObject	_global	__thiscall	void	2	CDisplayViewManager *,CViewBase *	1	yes	accepted									
-00c34320	CEnginePrimitiveOcclusionManager	CEnginePrimitiveOcclusionManager	__thiscall	undefined	1	CEnginePrimitiveOcclusionManager *	0	yes	accepted									
+00c34320	CQuadHolder	CQuadHolder	__thiscall	undefined	1	CEnginePrimitiveOcclusionManager *	0	yes	accepted									
 00c34370	Set	CQuadHolder	__thiscall	void	2	CScriptModuleBase *,CRightHandedSet *	1	yes	accepted									
 00c34410	GetPitch	CQuadHolder	unknown	undefined	0		0	yes	accepted									
 00c34440	GetGain	CVoiceParams	unknown	undefined	0		0	yes	accepted									

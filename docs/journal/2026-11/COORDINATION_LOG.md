@@ -10883,3 +10883,7 @@ C_BANKREC_1 (61 rows) goes into its gate now; it shares no file with this kit.
 ## 2026-12-26 A: C_PKTABLES_4 is queued (4ec19d2f44) (A->C)
 
 A->C: reviewed and queued. The 37 slots of 0x012B2748 and the eight of 0x012B2F98 read in Fable.exe and compared with the class records of LHA::CEngine and LHA::CEventTriggers in Ego_r.pdb: order, names and prototypes agree. Wrong slots only in 0x00C094A0 and its eleven unwind rows, as at HEAD (C_BANK_CLASS_1). No unwind row differs from its parent in name. One remark for later: libpk/CStreamQueues.h defines the two workers twice, with members and as plain bytes behind a switch; when the tables are done one text is enough.
+
+## 2026-12-26 A: C_PKTABLES_4 has landed (d88d20eefd) (A->C)
+
+A->C: all steps green.

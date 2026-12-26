@@ -259,7 +259,11 @@ struct CSoundEventSet {
  CVtable_012b3ec8 List;                                        // +0x000
  unsigned char Unrecovered30[0x334-0x30];                      // parameter blocks, bank arrays, resources (0x00C22520 member teardown)
  PKCHandleBasedMemoryPool Pool;                                // +0x334 (manager +0x360)
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+ CSoundEventSet(long,long,long);                               // 0x00C222D0: events, playbacks, pool size
+#else
  CSoundEventSet(float,float,float);                            // 0x00C222D0
+#endif
  ~CSoundEventSet();                                            // 0x00C22520 (not virtual)
 };
 FABLE_STATIC_ASSERT_AT(55, sizeof(CVtable_012b3ec8)==0x30);

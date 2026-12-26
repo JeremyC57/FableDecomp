@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L1830 in HEAD, $L1892 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z -> ?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z
+LEAFEQ_EH map line used: __ehhandler$?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z -> __ehhandler$?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 163 bytes, 2 tied and 0 named sections, 54 bytes, 14 relocations, 2 map lines used)

@@ -1,15 +1,9 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c14740@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c14740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor; no reference found by gtable.py; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c14710(); void* ScalarDeletingDestructor_00c14740(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c14740(unsigned flags) {
-    this->Dtor_00c14710();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CStreamCompletionQueue::`scalar deleting destructor' -- calls the destructor 0x00C14710 and frees the queue when bit 0 of the flags is set
+// Leaf: ??_GCStreamCompletionQueue@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14740, 30 bytes. Nothing in Fable.exe refers to it: ~CSoundEventManager 0x00C13470 has the delete expanded.
+// Identity: it calls 0x00C14710, the destructor of the queue with the class table 0x012B4030, and then operator delete. The class has no virtual destructor.
+//   VC7.1 writes the function in every file that deletes such an object.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?ScalarDeletingDestructor_00c14740@T@@QAEPAXI@Z, a label of a family of like functions.
+// Thin row: the function stands in the file of ~CSoundEventManager 0x00C13470, which deletes the queue; the compiler writes it there.
+// Flags: /O2 /Oy /W3 /EHsc
+#include "../src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp"

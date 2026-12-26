@@ -1,0 +1,3 @@
+# leaf ?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L481
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z

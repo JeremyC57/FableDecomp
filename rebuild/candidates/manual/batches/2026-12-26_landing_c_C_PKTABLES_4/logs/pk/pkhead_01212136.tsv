@@ -1,0 +1,3 @@
+# leaf ?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L350
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z
