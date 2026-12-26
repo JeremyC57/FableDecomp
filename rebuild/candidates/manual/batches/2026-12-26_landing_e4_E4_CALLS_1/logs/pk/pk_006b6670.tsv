@@ -1,0 +1,15 @@
+# leaf ??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV12@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CArray@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAE@XZ
+EQ	EQ	006b62b0	b,c	pickany	67	67	n	n	??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z

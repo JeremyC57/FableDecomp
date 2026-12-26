@@ -1,5 +1,5 @@
 // CCreatureGeneratorDef::Transfer(CPersistContext&) -- persist RandomEffects (vector<long>), RandomSoundCriteria (def string), SecondsBetweenEffects and SecondsBetweenSoundEffects
-// Leaf: Transfer
+// Leaf: ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074C5F0, length 216 bytes (+ int3 padding), virtual, `ret 4`.
 // Callees: CPersistContext::CheckCRC @ 0x00404500 (x4, the empty key "" @ 0x0122D70E), the vector<long> writer @ 0x00466A75 and
 // reader @ 0x00466AA7 (`__fastcall` (stream, vector*); manifest labels "GFSerialiseVectorBinaryOut<float>" /
@@ -28,13 +28,9 @@ class CDefString { public:                                     // a name stored 
     void TransferBinaryIn(CDataInputStream&);   // 0x0044FC00
 };
 
-struct CLongVector {                                    // std::vector<long> (retail 12 bytes)
-    long* _First;
-    long* _Last;
-    long* _End;
-};
-void __fastcall GFSerialiseVectorBinaryOutLong(CDataOutputStream* stream, CLongVector* value);     // 0x00466A75
-void __fastcall GFSerialiseVectorBinaryInLong(CMemoryDataInputStream* stream, CLongVector* value); // 0x00466AA7
+#include "stlport/fable_containers.h"
+template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);      // <long> 0x00466A75
+template<class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T, std::allocator<T> >& value);  // <long> 0x00466AA7
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<long> {
@@ -67,15 +63,15 @@ class CPersistContext { public:
             break;
         }
     }
-    void Transfer(const char* name, CLongVector& value)
+    void Transfer(const char* name, std::vector<long>& value)
     {
         CheckCRC(name);
         switch (m_mode) {
         case 2:
-            GFSerialiseVectorBinaryInLong(m_pLoadStream, &value);
+            GFSerialiseVectorBinaryIn(*m_pLoadStream, value);
             break;
         default:
-            GFSerialiseVectorBinaryOutLong(m_pSaveStream, &value);
+            GFSerialiseVectorBinaryOut(*m_pSaveStream, value);
             break;
         }
     }
@@ -84,7 +80,7 @@ class CPersistContext { public:
 class CCreatureGeneratorDef { public:
     virtual void Transfer(CPersistContext& context);
     unsigned char _pad04[0x28 - 4];
-    CLongVector   RandomEffects;                        // +0x28
+    std::vector<long>   RandomEffects;                        // +0x28
     CDefString    RandomSoundCriteria;                  // +0x34
     long          SecondsBetweenEffects;                // +0x38
     long          SecondsBetweenSoundEffects;           // +0x3c

@@ -197,6 +197,12 @@ public:
 #else
 #pragma pack(push, 1)
 struct CRegionMinimap {
+#ifdef FABLE_RETAIL_CREGIONMINIMAP_SETEXTENTS_DECL
+    // Opt-in (ED4, rows 0x0066C630, 0x0066CB00 and 0x0066CC40): Ego_r.pdb / FableWin.pdb member functions; declarations only.
+    void SetRegionMapExtents(const class CMap& map);                                                    // 0x0066C630
+    void InitialiseTexture();                                                                           // 0x0066CB00
+    void InitialiseRegionMinimapSize(const class CWorldMap& world_map, const class CRegion& region);    // 0x0066CC40
+#endif
     long          RegionMinimapSize;                         // +0x00
     long          RegionMapBox_TLX;                          // +0x04 C2DBoxI::TLX
     long          RegionMapBox_TLY;                          // +0x08 C2DBoxI::TLY

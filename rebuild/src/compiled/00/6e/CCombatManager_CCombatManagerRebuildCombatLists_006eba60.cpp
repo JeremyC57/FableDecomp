@@ -1,6 +1,6 @@
 // 006eba60 CCombatManager_RebuildCombatLists
 // Flags: /O2 /Oy /W3
-// Leaf: CCombatManager_RebuildCombatLists
+// Leaf: ?CCombatManager_RebuildCombatLists@CombatLists@@YIXPAU_Rb_tree@1@ABUC3DVector@1@PAUlist@1@2@Z
 // Rebuild the ranged and melee combatant lists from the combatant tree: clear both STLport lists, walk the tree in
 // order, append each creature to the ranged list when its combat type prefers the outer ring, else to the melee
 // list, then sort both by distance from the position.
@@ -8,15 +8,16 @@
 // CThingCreatureBase::GetCombatTypeDef 0x00666D10, list::sort(CCompareByDistance) 0x006F3A30.
 #include "fable_compiler.h"
 #include <stdlib.h>
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF
+#define FABLE_RETAIL_GROUP_ACTION_FACING
 #include "engine/CThingCreatureBase.h"
 #include "engine/CCombatTypeDef.h"
 namespace CombatLists {
-struct CCombatManager;
 // Layout: engine/CCombatTypeDef.h with the retail 12-byte containers (PreferOuterRing +0x68).
-struct CThingCreatureBase : ::CThingCreatureBase {
-    CCombatManager* GetCombatManager();          // 0x00661EC0
-    ::CCombatTypeDef* GetCombatTypeDef();        // 0x00666D10
-};
 struct C3DVector { float X, Y, Z; C3DVector() {} FABLE_FORCEINLINE C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {} FABLE_FORCEINLINE C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) {} };
 struct CCompareByDistance {
     C3DVector Position;
@@ -54,8 +55,8 @@ void __fastcall CCombatManager_RebuildCombatLists(_Rb_tree* tree, const C3DVecto
     melee->clear();
     for (_Rb_tree_node* node = tree->header->left; node != tree->header; ) {
         CThingCreatureBase* creature = node->creature;
-        creature->GetCombatManager();
-        if (creature->GetCombatTypeDef()->PreferOuterRing)
+        const CCombatManager& manager = static_cast<const CThingCreatureBase*>(creature)->GetCombatManager(); (void)&manager;   // retail makes the call and drops the result
+        if (creature->GetCombatTypeDef().PreferOuterRing)
             ranged->push_back(creature);
         else
             melee->push_back(creature);

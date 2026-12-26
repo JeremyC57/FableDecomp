@@ -1,0 +1,6 @@
+# leaf ?CCombatManager_RebuildCombatLists@CombatLists@@YIXPAU_Rb_tree@1@ABUC3DVector@1@PAUlist@1@2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@CombatLists@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@CombatLists@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCompareByDistance@CombatLists@@QAE@ABUC3DVector@1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@list@CombatLists@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@list@CombatLists@@QAEXABQAVCThingCreatureBase@@@Z

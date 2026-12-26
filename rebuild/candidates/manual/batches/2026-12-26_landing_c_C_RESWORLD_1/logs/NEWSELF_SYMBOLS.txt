@@ -1,0 +1,5 @@
+??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ
+??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z
+?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z
+?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z
+?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z

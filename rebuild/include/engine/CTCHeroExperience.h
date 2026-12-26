@@ -183,6 +183,11 @@ public:
     // order ForceSpendableExperienceTo / GetExperienceSpentOnStat = retail 0x006D6470 / 0x006D64A0; the body reads ExperienceSpentOnStats +0x44).
     long GetExperienceSpentOnStat(EHeroTrainableStatType)const;                // 0x006D64A0
 #endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_SETSPENTONSTAT
+    // Opt-in (kit E4_CALLS_1, rows 0x006D65C0 self, 0x00572672 UpdateExternalExperienceSpendStat): the PDB name
+    // ?SetExperienceSpentOnStat@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z (public). Declaration only.
+    void SetExperienceSpentOnStat(EHeroTrainableStatType stat, long amount);   // 0x006D65C0
+#endif
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FORCEEXPERIENCE
     // NF125 opt-in (rows 0x0056F4BA SExpSpendUndo::RevertExperiencePoints): Ego_r.pdb 0x00587BE0 / 0x00587E80, FableWin.pdb 0x01EEF510 /
     // 0x01EF5720 ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z and

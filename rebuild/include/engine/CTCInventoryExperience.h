@@ -491,6 +491,14 @@ public:
     long          PointsStrength;                            // +0x264
     long          PointsSkill;                               // +0x268
     long          PointsWill;                                // +0x26c
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_EXTERNALSPEND_DECL
+    // Opt-in (kit E4_CALLS_1, row 0x00572672): Ego_r.pdb ?UpdateExternalExperienceSpendStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+    // (public) and ?GetTCHeroExperience@CTCInventoryExperience@@AAEPAVCTCHeroExperience@@XZ (private). Declarations only.
+public:
+    void UpdateExternalExperienceSpendStat(enum EHeroTrainableStatType stat, long amount);   // 0x00572672
+private:
+    class CTCHeroExperience* GetTCHeroExperience();          // 0x0056FF3D
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
 public:
     void ProcessExperienceAction();

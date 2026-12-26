@@ -1,33 +1,18 @@
-#pragma optimize("s",on)
-// Leaf: ?VectorDeletingDtor@CLandscapeBackgroundPatch@@QAEPAXI@Z
-// Byte-exact reconstruction of CLandscapeBackgroundPatch::`vector deleting destructor'
-// retail 0x004dd7ea (28 bytes)
-//
-// Layout:
-//   push esi; mov esi,ecx
-//   call 0x4da6c8            ; scalar/inner destructor
-//   test byte ptr [esp+8],1  ; flags & 1  (flags is a STACK arg -> real __fastcall)
-//   je +7
-//   push esi; call operator delete (0xbfe9bc); pop ecx
-//   mov eax,esi; pop esi; ret 4
+// NHitLocations::CHitLocation::`scalar deleting destructor'(unsigned int) -- the destructor 0x004DA6C8, then operator delete when bit 0 is set; returns this
+// Leaf: ??_GCHitLocation@NHitLocations@@QAEPAXI@Z
+// Retail: Fable.exe @ 0x004DD7EA, 28 bytes, thiscall, `ret 4`; compiler-generated, non-virtual form.
+// Callees: ??1CHitLocation@NHitLocations@@QAE@XZ 0x004DA6C8, operator delete 0x00BFE9BC.
+// Was CLandscapeBackgroundPatch::VectorDeletingDtor (a label propagated across identical bodies).
+// Fidelity: the helper below is scaffolding, not retail: it destroys an object, so that VC7.1 emits the deleting destructor as a pick-any COMDAT. Never called.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_HITLOCATIONS_BOUND
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CThing.h"
+#include "engine/NHitLocations_CHitLocation.h"
 
-typedef unsigned int uint;
-
-// operator delete @ 0xbfe9bc
-
-class CLandscapeBackgroundPatch
-{ public:
-    // inner scalar destructor @ 0x4da6c8
-    void ScalarDtor();
-    // the vector deleting destructor itself (real member -> native __fastcall:
-    //   this in ecx, flags pushed on the stack)
-    void* VectorDeletingDtor(uint flags);
-};
-
-void* CLandscapeBackgroundPatch::VectorDeletingDtor(uint flags)
+namespace {
+void EmitCHitLocationDeletingDestructor(NHitLocations::CHitLocation* p)
 {
-    this->ScalarDtor();
-    if (flags & 1)
-        operator delete(this);
-    return this;
+    p->~CHitLocation();
+}
 }

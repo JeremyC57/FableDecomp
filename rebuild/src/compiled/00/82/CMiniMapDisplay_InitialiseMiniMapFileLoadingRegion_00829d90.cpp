@@ -95,7 +95,7 @@ struct CWorldRegion {
 class CTexture;
 struct CRegionMinimap {
     void Initialise();                                                      // 0x0066DBB0
-    void InitialiseRegionMinimapSize(CWorldMap* map, const CWorldRegion* region);   // 0x0066CC40
+    void InitialiseRegionMinimapSize(const CWorldMap& map, const class CRegion& region);   // 0x0066CC40
     void LoadRegionMinimapTGAFile(const CWideString& path);                 // 0x0066CA80
     void CreateRegionMinimapTGAFile(const CWorldMap& worldMap, const CWideString& filename);   // 0x0066DC50 (Ego_r.pdb / FableWin.pdb)
     bool IsValid() const;                                                   // 0x0066C610
@@ -120,7 +120,7 @@ void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* re
     if (!CAFile::PathExists(minimapFilePathProgmr))
         CAFile::CreateDirectoryW(minimapFilePathProgmr);
     CWorldMap* worldMap = CMainGameComponent::Get()->World->GetWorldMap();
-    RegionMinimap.InitialiseRegionMinimapSize(worldMap, region);
+    RegionMinimap.InitialiseRegionMinimapSize(*worldMap, *reinterpret_cast<const CRegion*>(region));
     CWideString tgaName = ToWide(region->GetName() + ".tga");
     CWideString cachePath = minimapFilePathProgmr + tgaName;
     CWideString dataPath = minimapFilePathArtist + tgaName;

@@ -1,5 +1,5 @@
 // CTCHeroExperience::IsReadyToLevelUp() const -- true when the hero can afford the next level of any trainable stat track (its stat pool plus the spendable points against that track's next ExperienceCost) or the first upgrade of any potentially-available, not-maxed ability 1..19
-// Leaf: IsReadyToLevelUp
+// Leaf: ?IsReadyToLevelUp@CTCHeroExperience@@QBE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 //
 // Retail 0x006D7CB0, 304 bytes incl. padding (plain `ret`). Ego_r.pdb `?IsReadyToLevelUp@CTCHeroExperience@@QBE_NXZ`.
@@ -36,11 +36,12 @@ public:
         return false;
     }
 };
+enum EHeroExperienceStatCategory { };
 enum EHeroAbility { HERO_ABILITY_NONE = 0 };
 class CTCInventoryAbilities { public:
     bool IsAbilityPotentiallyAvailable(EHeroAbility ability) const;       // 0x005EE02E
     long GetAbilityLevel(EHeroAbility ability) const;                     // 0x005EDE93
-    long GetAbilityStatType(EHeroAbility ability);                  // 0x005EDEEB
+    EHeroExperienceStatCategory GetAbilityStatType(EHeroAbility ability) const;                  // 0x005EDEEB
     long GetExperienceCostToUpgradeAbility(EHeroAbility ability, long levels, bool flag) const;   // 0x005EE77C (Ego_r/FableWin QBE)
 public:
     long GetAbilityMaximumLevel(EHeroAbility) const;   // 0x005EDEA3

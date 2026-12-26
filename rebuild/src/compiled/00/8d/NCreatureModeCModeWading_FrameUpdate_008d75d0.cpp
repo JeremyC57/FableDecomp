@@ -19,7 +19,8 @@ class CCharString { public:
     ~CCharString();                                    // 0x0099EAE0
 };
 
-bool __fastcall IsThingCarryingMeleeWeapon(CThing* thing);   // 0x006A15A0
+#define FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGMELEEWEAPON
+#include "engine/CTCCarrying.h"                      // IsThingCarryingMeleeWeapon 0x006A15A0
 
 class CAnimFilterOfGroup { public:                    // vtable 0x01267568
     virtual void v00();
@@ -44,7 +45,7 @@ struct CModeWading : CModeBase {
 
 void CModeWading::FrameUpdate()
 {
-    if (IsThingCarryingMeleeWeapon(m_pThing))
+    if (CTCCarrying::IsThingCarryingMeleeWeapon(*m_pThing))
         m_filter.SetCurrentGroupName("WADING_WITH_WEAPON");
     else
         m_filter.SetCurrentGroupName("WADING_NO_WEAPON");

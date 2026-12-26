@@ -1,4 +1,4 @@
-// Behaviour test for 0x006448A4 DrawMoralityNative::Draw: sets the bar's update graphic; a non-zero (retail's pooled 0.0f, 0x0122DEDC)
+// Behaviour test for 0x006448A4 NPlayerGui::CDrawMorality::Draw: sets the bar's update graphic; a non-zero (retail's pooled 0.0f, 0x0122DEDC)
 // morality draws the bar on the good (> 0) or evil side with alpha 255.0f (0x01230014) * the gui's alpha.
 // NF420 (2026-11-25): LINKED test -- it links the row object (the row function is declared here, not defined); callees are defined
 // here under the row spellings (or as thiscall-compatible __fastcall fixtures), so the test observes the float literal(s) the row uses:
@@ -9,10 +9,11 @@
 extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
 extern "C" char NF420TrapData[4096] = { 0 };
 class CEnginePrimitivePrepareInfo;
-struct DrawMoralityNative { void Draw(const CEnginePrimitivePrepareInfo&); };
+namespace NPlayerGui { class CDrawMorality { public: void Draw(const CEnginePrimitivePrepareInfo&); }; }
 static unsigned char g_def[0x560]; static long g_graphics[8];
-struct PlayerGuiDefNative;
-PlayerGuiDefNative* __fastcall PeekGuiDef() { return (PlayerGuiDefNative*)g_def; }
+class CPlayerGuiDef;
+class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef() { return *(const CPlayerGuiDef*)g_def; }
 static char g_log[128]; static const void* g_bank = 0;
 // StatBarNative slot 0: DrawStatBarOnLeft(info, bank, pos, offset, colour, alpha, positive)
 extern "C" void __fastcall NF420_DrawStatBarOnLeft(void*, int, const void*, const void* bank, const float* pos, const float* offset, const void*, int alpha, int positive)
@@ -30,7 +31,7 @@ int main()
     g_graphics[5] = 55; *(long**)(g_def + 0x54c) = g_graphics;
     *(float*)(g_def + 0x4fc) = 1.0f; *(float*)(g_def + 0x504) = 2.0f; *(float*)(g_def + 0x4ac) = 3.0f; *(float*)(g_def + 0x4b4) = 4.0f;
     *(long*)(g_def + 0x530) = 66; *(long*)(g_def + 0x534) = 77;
-    DrawMoralityNative* d = (DrawMoralityNative*)self;
+    NPlayerGui::CDrawMorality* d = (NPlayerGui::CDrawMorality*)self;
     *(float*)(bar + 0x10) = 0.0f; d->Draw(*(const CEnginePrimitivePrepareInfo*)0);
     bool ok = g_log[0] == 0 && *(long*)(bar + 0x50) == 55 && self[0x18] == 1;
     *(float*)(bar + 0x10) = -0.25f; d->Draw(*(const CEnginePrimitivePrepareInfo*)0);

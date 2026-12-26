@@ -1,7 +1,7 @@
 // IsKnockdownToStun(const CThingCreatureBase&) -- a knockdown stuns when the combat type allows it, the creature is killable, not player-controlled and its health is below the stunned threshold
-// Leaf: ?IsKnockdownToStun@?A0x
+// Leaf: ?IsKnockdownToStun@?A0xc5a3f66e@@YI_NABVCThingCreatureBase@@@Z
 // (Leaf is a prefix: the anonymous-namespace hash varies with the file path; it excludes the Call... wrapper.)
-// Retail 0x00865AC0, 0x50 bytes, __fastcall (creature in ecx). PDB (Ego_r): ?IsKnockdownToStun@?A0x2d832f72@@YI_NABVCThingCreatureBase@@@Z
+// Retail 0x00865AC0, 0x50 bytes, __fastcall (creature in ecx). PDB (Ego_r): ?IsKnockdownToStun@?A0x
 // (a file-static of the creature combat-response TU, next to the landed CCombatActionGenericStrikeResponse* rows).
 // Callees: CThingCreatureBase::GetCombatTypeDef() const @ 0x00666D10, CThingCreatureBase vtable slot 77 (+0x134; the
 // CThingPlayerCreature body returns true, CThingAICreature's false -- descriptive name IsPlayerControlled),
@@ -29,7 +29,7 @@ public:
     unsigned char Damageable : 1;                    // +0xBC bit 0
     unsigned char Killable : 1;                      // +0xBC bit 1
 
-    const CCombatTypeDef* GetCombatTypeDef() const;  // 0x00666D10
+    const CCombatTypeDef& GetCombatTypeDef() const;  // 0x00666D10
     float GetStunnedHealthThreshold() const;         // 0x00662030
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -54,7 +54,7 @@ public:
 namespace {
 bool __fastcall IsKnockdownToStun(const CThingCreatureBase& creature)
 {
-    if (creature.GetCombatTypeDef()->KnockdownCausesStun && creature.Killable && !creature.IsPlayerControlled())
+    if (creature.GetCombatTypeDef().KnockdownCausesStun && creature.Killable && !creature.IsPlayerControlled())
     {
         float health = creature.Health;
         if (health < creature.GetStunnedHealthThreshold())

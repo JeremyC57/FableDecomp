@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 1 of them are still a landed row's live self (Leaf line, naming_status reader; 13848 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 1915 landed candidate objects
+orphan check: preprocessor cache 2369 hits, 56 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1871 hits (510 of them thin rows read from their unit), 44 compiled ($S/orphan_cache)
+  ??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

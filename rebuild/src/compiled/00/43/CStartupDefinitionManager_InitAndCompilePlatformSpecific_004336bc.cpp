@@ -14,37 +14,21 @@
 #pragma optimize("y", off)
 class CDefClassInit;
 
-class CWideString {
-public:
-    unsigned short* m_pData;
-    CWideString(const unsigned short* text);                  // 0x0099B6B0
-    ~CWideString();                                    // 0x0099B510
-};
-CWideString __fastcall operator+(const CWideString& left, const CWideString& right);   // 0x0099BE70
-CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);       // 0x0099BF30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CUIDEF
+#define FABLE_RETAIL_CUIDEF_ALLOC
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "fable_string.h"
+#include "engine/NUISystem_CUIDef.h"                   // NUISystem::CUIDef::Alloc 0x00433670
 namespace NBankFileManager { CWideString __fastcall GetHeaderDir(); }                 // 0x009A76A0
 namespace NResourceDirectoryNames { CWideString __fastcall GetDefDir(); }             // 0x0041A080
 
-class CCharString {
-public:
-    void* m_pStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-};
-namespace std {
-template <class _Tp> class allocator { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~vector();                                         // 0x00412130
-    void push_back(const _Tp& __x);                    // 0x004128A0
-    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);   // 0x00433DF0
-};
-}
 class CDefinitionManager;
 typedef void* (*TDefCreator)();
 struct SDefinitionType {
@@ -56,7 +40,6 @@ struct SDefinitionType {
 class CDefClassBase;  // NF481: forward declaration
 class CEngineVideoOptionsDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                   // 0x00434540
 class CEngineDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                               // 0x004343F0
-void* CreateUIDef();                                   // 0x00433670
 class CControlsDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                        // 0x00432180
 class CConfigOptionsDefaultsDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                // 0x00434660
 
@@ -112,7 +95,7 @@ void CStartupDefinitionManager::InitAndCompilePlatformSpecific(bool testFrontEnd
     }
     AddDefClass(*(CDefClassInit const*)&(SDefinitionType("ENGINE_VIDEO_OPTIONS", reinterpret_cast<void * (__cdecl *)()>(&CEngineVideoOptionsDef::Alloc))));
     AddDefClass(*(CDefClassInit const*)&(SDefinitionType("ENGINE", reinterpret_cast<void * (__cdecl *)()>(&CEngineDef::Alloc))));
-    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("UI", CreateUIDef)));
+    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("UI", reinterpret_cast<void * (__cdecl *)()>(&NUISystem::CUIDef::Alloc))));
     AddDefClass(*(CDefClassInit const*)&(SDefinitionType("CONTROL_SCHEME", reinterpret_cast<void * (__cdecl *)()>(&CControlsDef::Alloc))));
     AddDefClass(*(CDefClassInit const*)&(SDefinitionType("CONFIG_OPTIONS_DEFAULTS_DEF", reinterpret_cast<void * (__cdecl *)()>(&CConfigOptionsDefaultsDef::Alloc))));
     SymbolPathList = headers;

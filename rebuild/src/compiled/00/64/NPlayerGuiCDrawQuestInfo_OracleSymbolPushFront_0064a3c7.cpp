@@ -9,16 +9,15 @@
 // (`mov [ebp+8],eax ; lea eax,[ebp+8]`); `jle` skips non-positive indices.
 class CCharString;
 
-struct CRetailLongList {                           // VC6 Dinkumware list<long>: one sentinel pointer
-    void* head;
-    void push_front(const long& value);             // 0x00655ECE
-};
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"               // list<long>::push_front 0x00655ECE
+namespace std { template<> void list<long>::push_front(const long& value); }   // only declared: the row calls it
 
 namespace NPlayerGui {
 
 class CDrawQuestInfo { public:
     unsigned char   _pad[0x40];
-    CRetailLongList OracleSymbols;                 // +0x40
+    std::list<long> OracleSymbols;                 // +0x40
     long GetScriptSpriteBySymbol(const CCharString& symbol) const;   // 0x0064A37B   // naming step 3: ?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z (PDB access/const)
     void OracleSymbolPushFront(const CCharString& symbol);
 };

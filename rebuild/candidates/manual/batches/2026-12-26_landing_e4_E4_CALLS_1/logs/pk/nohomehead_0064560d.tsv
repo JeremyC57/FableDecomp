@@ -1,0 +1,14 @@
+??0?$CListIter@USScriptLineNode@@@@QAE@PAUSScriptLineNode@@@Z
+??0C2DVector@@QAE@MM@Z
+??0C2DVector@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??9?$CListIter@USScriptLineNode@@@@QBE_NABU0@@Z
+??E?$CListIter@USScriptLineNode@@@@QAEAAU0@XZ
+?begin@?$CList@USScriptTextNode@@@@QBEPAUSScriptTextNode@@XZ
+?empty@?$CList@USScriptLineNode@@@@QBE_NXZ
+?empty@?$CList@USScriptTextNode@@@@QBE_NXZ
+?end@?$CList@USScriptTextNode@@@@QBEPAUSScriptTextNode@@XZ
+?ibegin@?$CList@USScriptLineNode@@@@QBE?AU?$CListIter@USScriptLineNode@@@@XZ
+?iend@?$CList@USScriptLineNode@@@@QBE?AU?$CListIter@USScriptLineNode@@@@XZ

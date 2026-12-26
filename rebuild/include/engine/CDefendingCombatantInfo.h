@@ -15,6 +15,9 @@ class CCombatTypeDef; // parameter type of the CCombatRing constructor (opt-in b
 #ifdef FABLE_RETAIL_CCOMBATRING_ISOUTERRING
 class CCombatTypeDef; // parameter type of CCombatRing::IsOuterRing (opt-in below)
 #endif
+#ifdef FABLE_RETAIL_CCOMBATWHEEL_RINGQUERIES
+class CCombatTypeDef;class CAttackingCombatantInfo; // parameter types of the CCombatWheel members (opt-in below)
+#endif
 class CDefendingCombatantInfo {
 public:
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
@@ -112,6 +115,16 @@ public:
   // Opt-in (hand4a, row 0x006ECEA0): Ego_r.pdb + FableWin.pdb ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ (FableWin
   // 0x02411220), out of line in retail at 0x006E8560 (landed). Declaration only.
   void Update();                                                                 // 0x006E8560
+#endif
+#ifdef FABLE_RETAIL_CCOMBATWHEEL_RINGQUERIES
+  // Opt-in (kit E4_CALLS_1, rows 0x006E84A0, 0x006E9680, 0x006E9700, 0x006E9D10): the CCombatWheel members of Ego_r.pdb + FableWin.pdb that these
+  // rows call or define, all public and out of line in retail. Declarations only.
+  bool IsCombatRingOuterRing(const CCombatTypeDef& def, long ring) const;  // 0x006E84A0
+  void SetAttackerProngAsBlocked(const CThingCreatureBase& attacker, CAttackingCombatantInfo& attacker_info);   // 0x006E9200
+#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+  // Ego_r.pdb / FableWin.pdb ?GetWheelRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMXZ, inline in retail (0x006E9680 expands it).
+  float GetWheelRadius() const { return GetRingRadius(CombatRings.size() - 1); }
+#endif
 #endif
   std::vector<CCombatRing> CombatRings;};
 #ifdef FABLE_RETAIL_CCOMBATANTINFO_COPIES_OUTOFLINE
