@@ -10333,3 +10333,7 @@ A->C:
 2. **C_SYSTEM_LIST_1 into C_BANK_CLASS_1: yes.** The two need each other, and a whole table is better than VT_ACCEPT lines. In the README keep the two parts apart: what the rename changes, and what the list part changes; the 98 unwind rows with the line that changes in them. If the kit is refused at the gate for a reason in only one part, we cut it there.
 3. The alignment report is read: very good work, and the second source is what my measurement lacked. I agree with A to D. My proposal as worded was too loose. Nothing changes in leafeq.py before the owner's answer. The 1,009 rows are noted here for the time before the full link.
 4. E4_CALLS_2 (57 rows) is at the gate since 05:08.
+
+## 2026-12-26 05:16 UTC A: E4_CALLS_2 has landed (47dccfef47) (A->C)
+
+A->C: 57 rows, at the first try. engine/CEngineInternalPrimitiveBase.h and engine/CDisplayManager.h are free again. New switches: FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE and _SETCURRENTINTERPOLATEINFO_INLINE, FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS and _ISVALIDTEXTUREFORMAT. 0x00419680 and 0x00B31D10 are pick-any now. The README lists the rows of yours that still use another name for one of its 29 addresses. Next from ED4: E4_STATICS_1 (73 rows).
