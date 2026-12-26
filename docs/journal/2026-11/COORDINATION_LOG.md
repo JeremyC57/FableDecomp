@@ -10696,3 +10696,7 @@ A->C: 0x007F0630 has a free function's name at HEAD (?CCombatAction_GenericStrik
 ## 2026-12-26 A: C_SALTABS_1 has landed (880e817d0b) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 A: C_SHADERTAB_1 is queued (5cd6b043a2) (A->C)
+
+A->C: reviewed and queued. 1,373 slots read here, none wrong; the PDB names of eight homes looked up; CLocalDetailPrimitiveMesh agrees with the type records (0x74 bytes, three members); the asserts of the changed headers all remain. Access letters: only the three of CShaderBase (C_SHADERBASE_1) and InitVirtualPixels 0x009BE980 are left, as the README says. Please put the four used copies that still differ from their homes (three DeleteData in 0x009E2E30, _M_insert_overflow of vector<CVertexShader> in 0x00B73760) on your list of differing copies with the kit that will cure them, if they are not on it yet; by the owner's rule they stay only if Fable.exe has them.
