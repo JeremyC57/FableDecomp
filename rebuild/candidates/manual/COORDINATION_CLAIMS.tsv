@@ -5742,3 +5742,5 @@ date	account	item	kind	status	note
 2026-12-26	C	0070be40,engine/CAnimateThing.h	naming	claimed	C_OTHTAB_2 (builder CB2): one unit animate_thing.obj; one add-only switch, declaration only
 2026-12-26	C	00bce630	naming	claimed	C_PRIMTAB_2 (builder CB2): thin row on the changed file of 00bce070, not edited
 2026-12-26	C	008fd255,008fd288,008fd29b	naming	claimed	C_AISTATE_3 (builder CB2): constructor, destructor and slot 0 of the base class CAIStateGroupBase
+2026-12-26	A	00999f90,00999fe0,0099a0b0,01221840,0122a230,0090b750,01224320,00a47ef0,0077f510,0121a630,0121ef30,005d9320,005d94b0,0122aaa0,00769270	naming	claimed	E4_STATICS_2 (editor ED4): static variables, their initializers, exit functions and containers
+2026-12-26	A	rebuild/include/engine/CCRCSymbolMap.h,rebuild/include/engine/CNavigatorExternalInterface.h	naming	claimed	E4_STATICS_2 (editor ED4): one new switch each, off by default

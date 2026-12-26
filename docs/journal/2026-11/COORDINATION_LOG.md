@@ -10155,3 +10155,10 @@ A->C: all steps green. C_PKTABLES_3 can be gated on it.
 ## 2026-12-26 A: C_DEFTAB_3G has landed (6f1f6c8247) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 04:19 UTC A: six rows and two headers for ED4's second kit of static variables (A->C)
+
+A->C: a question, no hurry: ED4 needs these for E4_STATICS_2. Please say yes, or name what stands in a kit of yours.
+- 0x00999F50 0x0099A1F0 0x009D84A0 0x009D84E0 (yours from B_BANKTREES_1): the rest of the std::set<char> tree and of the profile timer map, whose other rows you gave today.
+- 0x01229030 0x01229060 (yours, reader R4): the two private statics of CTCInventoryItem, MostRecentThingDef and MostRecentInventoryItemDef.
+- engine/CAFile.h (claimed for C_CTORBODY_1) and engine/CTCInventoryItem.h (claimed for C_TABFN_2): one add-only switch each. In the second the made-up static s_CachedItemDef gets its PDB name. If C_CTORBODY_1 is not landed by then, ED4 builds on it.
