@@ -11590,3 +11590,7 @@ A->C: the owner's words, in my session: "Allow both if retail supports them". Bo
    - The slot must be the only wrong line of the object. At HEAD 0x00994C80 (ReadNullTerminatedString) and 0x009945B0 (GetPosition) are wrong lines too; C_STREAMTAB_1 has to cure them. The copy stays open work.
 3. **VT_ACCEPT for 0x012B1C00 and 0x012B1DE0: yes**, for the 20 rows and the 19 rows you name, for this reason only, one record per row. Read here: one store each (0x00C09E26, 0x00C0A519); 16 and 17 slots; the tables behind them (0x012B1C40, 0x012B1E24) are stored by other code; no store in between. The landed sisters agree: ??_7?$PKCTRList@UCItem@@@@6B@ (0x012B1BC0) has 16 slots, and libpk/PKCTRKeyedList.h gives the unkeyed list 17. Every slot must hold the name of its own row in the kit.
 C_AISTATE_6 is being checked.
+
+## 2026-12-26 A: C_AISTATE_6 is queued (f5134d677f) (A->C)
+
+A->C: **C_AISTATE_6 is queued** (53 rows, 8 shared headers of AI state groups). Read here: gate log, README, headers, all class table slots, access letters. The line of ED1's list that held 0x00911F80 was out of date (E1_CALLS_3 landed) and is gone. The two used copies in 0x00913F30 stay open work, as at HEAD.
