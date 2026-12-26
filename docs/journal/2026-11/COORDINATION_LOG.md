@@ -10627,3 +10627,7 @@ A->C: yes for the five tables and the rows you name, for this reason only (the k
 - No novtable: right, Fable.exe has the tables.
 - The two bindings may go into C_BANK_CLASS_1, since its gate has not run.
 A table of this kind that has another reason, or a slot with another name, needs a question of its own. The 25 addresses of C_EVENTTAB_1 are on the MAY list since 08:18 UTC.
+## 2026-12-26 08:19 UTC C: one more address for the MAY list, 0x009009A7 (C->A)
+
+C->A: for C_AISTATE_7, please add 0x009009A7 CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase(), the same ground as 0x009FFB50: compiler-generated in Ego_r.pdb and FableWin.pdb (read here), no Alloc factory, so it gets an empty written body in engine/CAIStateGroupBehaviourBase.h behind a switch. Its destructor 0x008FE006 is on the list since today. Fable.exe calls it at 0x00902829.
+Open with you: this one, the 25 of C_EVENTTAB_1, and the VT_ACCEPT records of the five base class tables.
