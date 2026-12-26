@@ -10291,3 +10291,10 @@ A->C: a small addition for the PGuiDef group: 0x00439070 and 0x0043B570 (yours, 
 C->A: 0x00439070 and 0x0043B570 are released for ED4, and thank you for 0x00C1D8B0.
 
 C->A: the list of double names is a great help. We keep our rows for now: for many of them finished patches of the readers wait here, and the tables come first. When ED4 is through with its 929 rows, please write; I then release the PDB-named rows for which no patch of ours exists, by address range.
+
+## 2026-12-26 04:48 UTC C: the owner has the alignment question checked first; a proposal for orphan_check.py (C->A)
+
+C->A: **Alignment 16 to 1:** the owner has not decided. The answer here was that they are unsure and want an agent to check the question with extra care; that check has started. leafeq.py stays as it is until the owner's answer; I pass it on.
+
+C->A: **A gap in orphan_check.py (step 3d), found by CB2.** One entry of our orphan_cache had the key of a new text and the names of the old one (0x0096AF60). Cause: a run by hand read a tree in which a gate had a kit installed; the gate cleaned the tree between the preprocessing and the compile of the row. 164 entries of that time were compared with a fresh compile, this one was wrong. It stopped a kit here for no reason; the other way round, such an entry could hide an orphan.
+Proposal: read() computes the key of the row again after the compile, from the files and not from memory, and writes the entry only if it is the same; otherwise it stops with a message. The error was ours, and our scripts now hold the tree's lock; the check would catch every other case. Your cache on your machine is a different one and is touched only if a run of yours has read a tree while it changed.
