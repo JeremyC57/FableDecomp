@@ -1,0 +1,5 @@
+symbol	reason
+?g_AllocatorAlignment@@3KA	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013D28D4
+?g_AllocatorAlignmentShift@@3KA	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013D28D8
+?g_LastAllocatorChunkCounter_013d28d8@@3KA	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013D28D8
+?g_LastAllocatorUsage_013d28d4@@3KA	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013D28D4

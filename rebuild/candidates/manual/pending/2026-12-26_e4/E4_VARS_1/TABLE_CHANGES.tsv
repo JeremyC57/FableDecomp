@@ -1,0 +1,33 @@
+action	symbol	target	witness	note
+delete	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A	013b8790	0064f6dc	respell_batch E4_VARS_1: every binder of this spelling is respelt (0064f6dc)
+delete	?PackedBitMasks@@3PAKA	013979e8	00a62c90	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a62c90)
+delete	?ShowOnScreenMessage@CGameUI_Retail@@QAEXABVCWideString@@JJJ@Z	0043a2a0	00892810	respell_batch E4_VARS_1: every binder of this spelling is respelt (00892810)
+delete	?g_AllocatorAlignment@@3KA	013d28d4	00a64db0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a64db0)
+delete	?g_AllocatorAlignmentShift@@3KA	013d28d8	00a64db0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a64db0)
+delete	?g_CurrentAlignment@@3KA	013d28d4	00a65260	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a643b0,00a65260,00a65410,00a65590,00a65830)
+delete	?g_CurrentAlignmentShift@@3KA	013d28d8	00a65260	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a643b0,00a65260,00a65410,00a65590,00a65830)
+delete	?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A	013b8790	008a8440	respell_batch E4_VARS_1: every binder of this spelling is respelt (008a8440)
+delete	?g_LastAllocatorChunkCounter_013d28d8@@3JA	013d28d8	00a64560	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a64560)
+delete	?g_LastAllocatorChunkCounter_013d28d8@@3KA	013d28d8	00a651b0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a651b0,00a651e0,00a65210,00a652d0,00a65330)
+delete	?g_LastAllocatorUsage_013d28d4@@3JA	013d28d4	00a64560	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a64560)
+delete	?g_LastAllocatorUsage_013d28d4@@3KA	013d28d4	00a651b0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00a651b0,00a651e0,00a65210,00a652d0,00a65330)
+delete	?g_RegistryKeyLocation@@3VCWideString@@A	013bca28	00401fe0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00401fe0)
+delete	?g_cutscene@@3PAUInner@@A	013b8790	008922c0	respell_batch E4_VARS_1: every binder of this spelling is respelt (008922c0)
+delete	?g_envHost_b23b90@@3PAUCEnvHost@@A	01436e48	00b23b90	respell_batch E4_VARS_1: every binder of this spelling is respelt (00b23b90)
+delete	?g_gameObj@@3PAUGameObj@@A	013b8790	00891c30	respell_batch E4_VARS_1: every binder of this spelling is respelt (00891c30)
+delete	?g_hud@@3PAUCHud@@A	013b8790	00892050	respell_batch E4_VARS_1: every binder of this spelling is respelt (00892050)
+delete	?g_pEngineGlobals_01436e48@@3PAUSEngineGlobals_01436e48@@A	01436e48	00b52b30	respell_batch E4_VARS_1: every binder of this spelling is respelt (00b52b30)
+rewitness	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A	01436eac	00b26360	respell_batch E4_VARS_1: the witness is respelt; 1 binders remain
+delete	?g_pEngineSystem_01436e48@@3PAUSEngineSystem_01436e48@@A	01436e48	00b990b0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00b990b0)
+delete	?g_pGameUI@@3PAUCGameUI@@A	013b8790	0048f230	respell_batch E4_VARS_1: every binder of this spelling is respelt (0048f230,00645ce9,00645f2e,00646a46)
+delete	?g_pGameUI@@3PAUCPlayerGui@@A	013b8790	0048f1f4	respell_batch E4_VARS_1: every binder of this spelling is respelt (0048f1f4,00646010)
+rewitness	?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	013b8790	00891ad0	respell_batch E4_VARS_1: the witness is respelt; 2 binders remain
+delete	?g_pGlobalGui@@3PAUGlobalGui@@A	013b8790	0047db73	respell_batch E4_VARS_1: every binder of this spelling is respelt (0047db73)
+delete	?g_pPlayerGui@@3PAUCPlayerGuiCalls_Retail@@A	013b8790	0089d600	respell_batch E4_VARS_1: every binder of this spelling is respelt (0089d600)
+rewitness	?g_pPlayerGui@@3PAVCPlayerGui@@A	013b8790	00636e90	respell_batch: 0x00636E90 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?g_pQuestManager@@3PAUCQuestManager_Retail@@A	013b89fc	00892d80	respell_batch E4_VARS_1: every binder of this spelling is respelt (00892d80)
+delete	?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A	013b8790	005eadc0	respell_batch E4_VARS_1: every binder of this spelling is respelt (005eadc0,005eaf30)
+delete	?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A	01436eac	00b3b4f0	respell_batch E4_VARS_1: every binder of this spelling is respelt (00b239c0,00b3b4f0,00b3b7f0)
+delete	?g_singleton_13b8790@@3PAUCSingletonTarget@@A	013b8790	0077d3e0	respell_batch E4_VARS_1: every binder of this spelling is respelt (0077d3e0)
+add	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	0043a2a0	00892810	respell_batch E4_VARS_1: the PDB spelling, bound by 00892810
+add	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ	00a643b0	00a643b0	respell_batch E4_VARS_1: the PDB spelling, bound by 00a643b0

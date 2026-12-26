@@ -1,0 +1,40 @@
+[gate_slot] slot 1 01:06:44 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/codex_review/kits/E4_VARS_1 $S/lanes/ED4/out_E4_VARS_1
+fatal: not a git repository (or any of the parent directories): .git
+[step 0] 01:06:45 +1s
+[step 0b] 01:06:56 +12s
+[step 0e] 01:06:58 +14s
+header snapshot: 48 staged sources / tests (0 new); HDR_AS_HEAD 39 rows
+[step 1] 01:06:59 +15s
+include_gate: 48 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 96 file(s)
+placeholder_gate: 52 staged files, 0 new placeholder identifiers
+[step 1e] 01:07:03 +19s
+header policy: 48 staged sources / tests, 0 gained warnings, 2 notes (HDR_GATE.txt)
+[step 1b] 01:07:03 +19s
+oracle edits 0
+rows: 0; owners: 46
+[step 2] 01:07:03 +19s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 1 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 01:07:07 +23s
+strict headers: 46 rows, 39 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 46 owners, 0 the regrade refuses
+[step 3] 01:07:10 +26s
+table lines 32 to apply; 0 adds already in the table
+{'delete': 27, 'rewitness': 3, 'add': 2} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 0 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 1; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 01:07:11 +27s
+# residual binders: 0
+[step 8] 01:07:33 +49s
+moves 9 expected 9
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 01:07:46 +62s
+KIT_E4_VARS_1_PRECHECK_PASS
