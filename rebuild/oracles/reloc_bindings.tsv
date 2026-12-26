@@ -3203,7 +3203,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CParticleContext@@6B@	012a38e0	00b80660
 ?g_object_01436e68@@3PAUCGlobalObject@@A	01436e68	00b806c0
 ??_7CEngineSimulationBase@@6B@	012a38fc	00b80900
-?g_pPhysicsSettings_01436e68@@3PAUSPhysicsSettings_01436e68@@A	01436e68	00b80900
 ?GetWindVectorNoise@CEngineSimulationManager@@QBE?AVC3DVector@@ABV2@@Z	00b80b70	00b80fe0
 ?CalculateRunState@CEngineSimulationBase@@QAEJABVC3DVector@@M@Z	00b80940	00b81230
 ??_7CEngineSimulationManager@@6BCEngineComponent@@@	012a394c	00b81cf0
@@ -3214,7 +3213,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??1CListMember_00b83df0@@QAE@XZ	00b83df0	00b84070
 ?g_sortDistanceNumerator@@3MA	012a3a20	00b84290
 ?Helper@ConsAlloc@@QAEXPAUPair24@@@Z	00b84400	00b847b0
-?Override_00b866a0@CMulti_00b866a0@@UAEXXZ	00b866a0	00b86510
 ??_7CEnginePrimitiveRenderUtil@@6B@	012a3bd0	00b8b5e0
 ??_7CEngineEnvironment@@6B@	012a3c68	00b8cee0
 ?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ	00b8fe60	00b8ff70
@@ -24960,7 +24958,6 @@ _wcscpy	00bfed76	00999850
 ?GetVertexShader@CShaderResource@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	00a5d5f0	00bca770
 ?Initialise@CEngineTreeFilerBase@@QAEXJ@Z	00bf3180	00bca770
 ??_7CEnginePrimitiveManagerWeaponTrails@@6B@	012a6aec	00bcc5f0
-??0CEnginePrimitiveGroupManager@N_00bacf70@@QAE@PAUCEngineSceneArray@@@Z	00bacf70	00bce070
 ??_7CEnginePrimitiveManagerFlareSprites@@6B@	012a6c18	00bce070
 ?PeekRepeatedMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	00a24290	00be27b0
 ?Calc@CCRC@@SIKKPBXK@Z	004014a0	004023f0
@@ -28994,7 +28991,6 @@ __beginthread	00bfed3a	0098f3a0
 ??_7CChunkedFileChunk@@6B@	0129e474	00aa8360
 ??_7CChunkedFileSuperChunk@@6B@	0129e4f0	00aa8360
 ??_7CRandomAcceleration@NParticleEngine@@6B@	0129fc08	00b0a210
-?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A	01436e68	00b81ad0
 ??_7CEngineScene@@6B@	012a3e68	00b94a80
 ??_7CLocalDetailObjectCollectionType@@6B@	012a7d94	00be26c0
 ??_7CEmptyData@NScript@@6B@	012c2724	00cd4ac0
@@ -37239,8 +37235,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CCutsceneCastMap@@QAE@XZ	00cdbfb0	00e12f20
 ??1CDisplayEngine@@UAE@XZ	004354c0	00437070
 ??1CDisplayManager@@UAE@XZ	009c01c0	009c30b0
-??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	00b84030	00b841e0
-??1CEngineClothSimulationStaticMesh@@UAE@XZ	00b81e60	00b84170
 ??1CEngineInit@@QAE@XZ	0042f7c1	0042e204
 ??1CEngineLandscapeMap@@UAE@XZ	00bdd210	00bdd640
 ??1CEngineOcclusionManager@@UAE@XZ	00b8da80	00b8f930
@@ -37976,11 +37970,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CConsole_dtor@@YIXPAVCConsole@@@Z	009ecf30	009f0040
 ?CCreatureDef_dtor@@YIXPAVCCreatureDef@@@Z	006768f0	006768d0
 ?CDeviceIndependent_dtor_00a98470@@YIXPAUCDeviceIndependent@@@Z	00a98470	00a98450
-?CEngineClothRenderer_dtor@@YIXPAVCEngineClothRenderer@@@Z	00bb6730	00bb6710
 ?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z	00bd9ed0	00bdaf60
 ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
 ?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0
-?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0
 ?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z	00b36ec0	00b37410
 ?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060
 ?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z	006b7380	006b7360
@@ -48047,3 +48039,24 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCScorpionKingBattleDef@@UAEPAXI@Z	004e3b50	004e3b50
 ??_GCClockDef@@UAEPAXI@Z	004e4552	004e4552
 ??_GCTrapDef@@UAEPAXI@Z	004e5eec	004e5eec
+??1CSimpleMemoryPool@@UAE@XZ	00987f10	00987f10
+??0CParticleContext@@QAE@XZ	00b80660	00b80660
+??_GCParticleContext@@UAEPAXI@Z	00b806a0	00b806a0
+??0CEngineSimulationBase@@IAE@XZ	00b80900	00b80900
+?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A	01436e68	00b80900
+??1CEngineClothSimulationMeshBase@@UAE@XZ	00b81e60	00b81e60
+??_GCEngineSimulationBase@@UAEPAXI@Z	00b829d0	00b829d0
+??1CEngineClothSimulationAnimatedMesh@@UAE@XZ	00b84030	00b84030
+??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z	00b84120	00b84120
+??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z	00b84170	00b84170
+??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z	00b84190	00b84190
+??_GCEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z	00b841e0	00b841e0
+??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z	00b86510	00b86510
+??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z	00b866a0	00b866a0
+??0CEnginePrimitiveRenderUtil@@QAE@XZ	00b8b5e0	00b8b5e0
+??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	00b8b600	00b8b600
+??_GCEngineBillboardGenerator@@UAEPAXI@Z	00b8c7a0	00b8c7a0
+??_GCEngineClothRenderer@@UAEPAXI@Z	00bb6710	00bb6710
+??1CEngineClothRenderer@@UAE@XZ	00bb6730	00bb6710
+??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z	00bc99e0	00bc99e0
+??1CEnginePrimitiveManagerLines@@UAE@XZ	00bc9a00	00bc99e0

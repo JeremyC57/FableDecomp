@@ -44,6 +44,10 @@ private:
 public:
     CEngineSimulationManager();                // 0x00B81BC0 ??0CEngineSimulationManager@@QAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;
+#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETNEXTSIMSTEPOFFSET
+    // Opt-in (row 0x00B81AD0): a public member in Ego_r.pdb and FableWin.pdb, expanded in retail (0x00B80915..0x00B80922, 0x00B81AE5..0x00B81AF2).
+    unsigned char GetNextSimStepOffset() { return NextSimStepOffset++; }
+#endif
 #ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
     // Nested opt-in (egod e03, row 0x00B81820 FrameStart): the own members in Ego_r.pdb order, names and types (struct_layouts_egor.tsv;
     // the three lists are retail STLport lists, one head-node pointer each; CPerlinNoise kept opaque) and the FrameStart override

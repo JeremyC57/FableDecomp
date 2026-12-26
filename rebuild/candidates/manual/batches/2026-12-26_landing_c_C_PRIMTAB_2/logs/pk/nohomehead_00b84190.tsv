@@ -1,0 +1,11 @@
+??$_Destroy@V?$CCountedPointer@VCParticleSimulation@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCParticleSimulation@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAE@XZ
+??1?$CCountedPointer@VCParticleSimulation@@@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAE@XZ
+??1CEngineSimulationBase@@UAE@XZ
+??1CParticleContext@@UAE@XZ
+??_G?$CCountedPointer@VCParticleSimulation@@@@QAEPAXI@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@I@Z

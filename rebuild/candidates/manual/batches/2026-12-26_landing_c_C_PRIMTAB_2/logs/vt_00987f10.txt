@@ -1,0 +1,3 @@
+00987f10.obj ??_7CSimpleMemoryPool@@6B@ retail 0129a064 slots 1 OK notes 0
+  0 OK 00987f30 ??_ECSimpleMemoryPool@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33520.cpp: 6 declarations added to the local model of CEnginePrimitiveRenderer, which has a shared header
+NOTE	rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp: 1 declarations added to the local model of CEngineSubPrimitiveRenderer, which has a shared header

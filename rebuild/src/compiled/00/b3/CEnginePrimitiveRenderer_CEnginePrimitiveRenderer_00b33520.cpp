@@ -1,5 +1,5 @@
 // CEnginePrimitiveRenderer::~CEnginePrimitiveRenderer() -- delete every scene in SceneList, clear it and the global renderer pointer, then destroy the members (scene array, 23 counted manager pointers, the manager array) and the CEngineComponent / CEnginePrimitiveRendererSharedData bases
-// Leaf: ??1CEnginePrimitiveRenderer
+// Leaf: ??1CEnginePrimitiveRenderer@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B33520, length 1472 bytes (body 0x5bd), plain `ret`.
 // Callees: CEngineScene virtual deleting dtor (slot 0, flag 1), memmove @ 0x00BFEAE6 (STLport __copy_trivial in clear()),
@@ -105,13 +105,8 @@ struct CScenePointerArray {                         // STLport vector<CEngineSce
 #include "engine/CEnginePrimitiveRendererSharedData.h"
 namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }   // 0x01436E78
 
-class CEngineComponent { public:                          // +0x268, vtable 0x012A1348
-    virtual ~CEngineComponent();                     // 0x00B59730
-    void** GlobalPointerAddress;
-    bool RenderEnabled;
-    unsigned char KeepAlive;
-    unsigned char Padding[2];
-};
+#define FABLE_RETAIL_CENGINECOMPONENT
+#include "engine/CEngineComponent.h"
 
 class CEnginePrimitiveRenderer : public CEnginePrimitiveRendererSharedData, public CEngineComponent { public:
     CManagerPointerArray PrimitiveManagers;          // +0x274
@@ -140,6 +135,13 @@ class CEnginePrimitiveRenderer : public CEnginePrimitiveRendererSharedData, publ
     CCountedPointer<CEnginePrimitiveManagerWeatherMask> WeatherMaskManager; // +0x330
     CScenePointerArray SceneList;                    // +0x338
     virtual ~CEnginePrimitiveRenderer();
+    // CEngineComponent overrides, table 0x012A1348
+    virtual void FrameStart(const CEngineComponentParams&);                      // slot 1 0x00B32660
+    virtual void FrameEnd(const CEngineComponentParams&);                        // slot 2 0x00B32820
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);        // slot 3 0x00B328C0
+    virtual void Render(const CEngineComponentRenderParams&);                    // slot 4 0x00B33010
+    virtual CCharString GetConsoleEnableFunctionName();                          // slot 9 0x00B38C90
+    virtual unsigned long PeekSceneFilterFlags() const;                          // slot 10 0x00B38CB0
 };
 
 

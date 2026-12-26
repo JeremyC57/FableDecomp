@@ -1,0 +1,13 @@
+??0CEnginePrimitiveGroupManager@N_00bacf70@@QAE@PAUCEngineSceneArray@@@Z	00bacf70
+??0CEngineSimulationBase@@QAE@XZ	00b80900
+??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	00b84030
+??1CEngineClothSimulationStaticMesh@@UAE@XZ	00b81e60
+?CEngineClothRenderer_dtor@@YIXPAVCEngineClothRenderer@@@Z	00bb6730
+?CEngineClothRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineClothRenderer@@HI@Z	00bb6710
+?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00
+?CEnginePrimitiveManagerLines_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerLines@@HI@Z	00bc99e0
+?Override_00b866a0@CMulti_00b866a0@@UAEXXZ	00b866a0
+?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ	00b86510
+?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z	00b8b600
+?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A	01436e68
+?g_pPhysicsSettings_01436e68@@3PAUSPhysicsSettings_01436e68@@A	01436e68

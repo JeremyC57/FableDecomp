@@ -1,0 +1,8 @@
+SELECTION_CHANGE 00987f10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSimpleMemoryPool@@UAE@XZ
+SELECTION_CHANGE 00b80660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CParticleContext@@QAE@XZ
+SELECTION_CHANGE 00b84030 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ
+SELECTION_CHANGE 00b8b5e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEnginePrimitiveRenderUtil@@QAE@XZ
+SELECTION_CHANGE 00b8b600 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+SELECTION_CHANGE 00bb6710 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineClothRenderer@@UAEPAXI@Z
+SELECTION_CHANGE 00bc99e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z
+SELECTION_CHANGE summary: 33 rows measured, 26 unchanged, 7 changed, 0 not measured

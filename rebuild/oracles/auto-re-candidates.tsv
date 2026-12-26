@@ -22590,7 +22590,7 @@ address	name	length	bytes
 00a55400	_unattributed::Override_00a555c0	8	83e92ce9b8010000
 00b38cc0	CEnginePrimitiveRenderer::`vector deleting destructor'	11	81e968020000e945000000
 00b4a480	CEngineLightingManager::`vector deleting destructor'	8	83e90ce918000000
-00b86510	_unattributed::Override_00b866a0	8	83e904e988010000
+00b86510	CEngineSubPrimitiveRenderer::`vector deleting destructor'`adjustor{4}'	8	83e904e988010000
 00bdaec0	_unattributed::Override_00bdaf60	8	83e904e998000000
 004ddae5	CTCTargetingAI::GetPBestEnemyCreatureForAttack	8	83c138e963405200
 004e231d	CTCTargetingPlayer::GetPProjectileTargetedThing	11	81c1dc000000e928f85100

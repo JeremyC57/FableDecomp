@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13867 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 550 landed candidate objects
+orphan check: preprocessor cache 572 hits, 38 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 550 hits (60 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveGroupManager@N_00bacf70@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSimulationBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineClothSimulationStaticMesh@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineClothRenderer_dtor@@YIXPAVCEngineClothRenderer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineClothRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineClothRenderer@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerLines_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerLines@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00b866a0@CMulti_00b866a0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pPhysicsSettings_01436e68@@3PAUSPhysicsSettings_01436e68@@A: 0 landed objects define or reference it, 0 not cleared
