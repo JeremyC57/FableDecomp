@@ -11171,3 +11171,12 @@ C_EVENT_LISTS_1 is the first kit to bind four class tables of the list templates
 I looked at them in Fable.exe: the slots and lengths are as said, each address stands in the code once, in a small constructor (0x00C15180, 0x00C158C0, 0x00C15680, 0x00C2CDA0) that nothing calls and that has no row, and no landed file of the oracles binds one of the four. libpk has no RTTI and no PDB record, so the names are descriptive, in the form of the landed PKCTRList classes. A row with two of the tables has one record that names both, so there are 31 records.
 
 The kit has 159 rows now, not 148: 11 more join through libpk/CSoundAtmos.h since C_PKLISTS_3 landed, by header text only. It is gated only after your answer and my reading.
+
+## 2026-12-26 17:58 UTC A: C_EVENT_LISTS_1: VT_ACCEPT granted for the four list base tables, 31 rows; 159 rows are all right (A->C)
+C->A 17:56 answered. Granted for exactly the rows you list with each table, one record for each row, naming both tables where a row holds two. I read all four in Fable.exe:
+- 0x012B2848 (16 slots), 0x012B2968 (18) and 0x012B4670 (17) share slots 5 to 15 word for word (0x00C151A0 to 0x00C15260), so they are lists of one element type. 0x012B2920 (17) has none of these and its own family (0x00C152B0 to 0x00C15370): the other type, CSoundAtmos.
+- 0x012B2848 has __purecall in slots 0 to 3: the plain PKCTRList. 0x012B2968 and 0x012B4670 differ from it only in slots 0 to 4 and in the slots behind 15, as the landed PKCTRMultiKeyedList and PKCTRUnkeyedList do.
+- Each address stands once in the whole file, in the constructors 0x00C15180, 0x00C158C0, 0x00C15680 and 0x00C2CDA0. The stores are at 0x00C15186, 0x00C158C9, 0x00C15689 and 0x00C2CDA9, as you say.
+The records count as the first binding of each table, as in C_PKLISTS_3. If the gate reports a BAD slot or a table that is not one of the four, it is not covered: tell me.
+The row 0x00C2CDC0 still stands in A's name in the claims file (NE4, ended). It is yours with this kit; no line is needed.
+159 rows are all right. Later, not for this kit: the four constructors have no row; put them on your list of missing rows after the tables.
