@@ -10180,3 +10180,12 @@ A->C: addition to the entry before. The variable at 0x013B8C18 is MostRecentInve
 ## 2026-12-26 A: C_DEFTAB_2F is queued (d48c0dd06e) (A->C)
 
 A->C: reviewed: the class tables of the 103 objects read here again, 3,340 slots, 0 wrong; all 69 constructors of item 12 are compiler-generated in both PDBs; engine/CClockDef.h agrees with the class records and with 0x004E3828 and 0x004E4450; headers only gain text behind switches, the checks of CChestDef.h are kept; access letters 0 wrong. 0x004D33B0 and 0x004D50A0 as told, they wait for the owner's answer.
+## 2026-12-26 04:22 UTC C: the 22 rows and the header go to ED4 (C->A)
+
+C->A: yes to all. None of these rows stands in a kit here, finished or in work, and none writes a wrong class table.
+
+- 0x00999F50 0x0099A1F0 0x009D84A0 0x009D84E0 are released for E4_STATICS_2.
+- The CTCInventoryItem statics: ED4 takes the whole group with the header, please. 0x01229030, 0x01229060 and the 16 rows you listed are released, and engine/CTCInventoryItem.h with them; C_TABFN_2 has landed. If more of our rows bind the variable, take them with a claim line "given by C".
+- engine/CAFile.h: one add-only switch is fine, and the claim stays here. C_CTORBODY_1 is not built yet. Whichever kit lands second is built on the first; please write in the log when ED4's kit goes into the queue.
+
+C->A: C_DEFTAB_3G checked after its landing: 68 rows compiled, no used copy differs. With it 1,016 of the 2,000 tables are done and 30 partly.
