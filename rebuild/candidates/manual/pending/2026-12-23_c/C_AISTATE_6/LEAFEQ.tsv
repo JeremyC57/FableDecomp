@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+008fd804	??0CAIStateGroup_FireflyWander@@QAE@XZ	??0CAIStateGroup_FireflyWander@@QAE@XZ
+008fd829	??0CAIStateGroup_SmallBirdWander@@QAE@XZ	??0CAIStateGroup_SmallBirdWander@@QAE@XZ
+008fd84e	??0CAIStateGroup_BirdFlyToFood@@QAE@XZ	??0CAIStateGroup_BirdFlyToFood@@QAE@XZ
+008fdb7d	??0CAIStateGroup_CleanWork@@QAE@XZ	??0CAIStateGroup_CleanWork@@QAE@XZ
+008fe30c	??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ	??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ
+008fe331	??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ	??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ
+008ff7e0	??0CAIStateGroup_ButterflyWander@@QAE@XZ	??0CAIStateGroup_ButterflyWander@@QAE@XZ
+0090059c	??0CAIStateGroup_NymphFloatAround@@QAE@XZ	??0CAIStateGroup_NymphFloatAround@@QAE@XZ
+009005d0	?CAIStateGroup_NymphFloatAround_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z	?CAIStateGroup_NymphFloatAround_Destruct@@YIXPAX@Z	??1CAIStateGroup_NymphFloatAround@@UAE@XZ
+009005ec	??1CAggregate_009005ec@@QAE@XZ	??1CAIStateGroup_NymphFloatAround@@UAE@XZ
+00902686	?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ	?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ
+00911f80	?Update@CAIStateGroup_FireflyWander@@UAEXXZ	?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+00913eb0	?Update@CAIStateGroup_SmallBirdWander@@UAEXXZ	?Update@CAIStateGroup_SmallBirdWander@@UAEXXZ
+00917db0	?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ
+0091c130	?OnReplace@CAIStateGroup_NymphFloatAround@@UAEXXZ	?OnReplace@CAIStateGroup_NymphFloatAround@@UAEXXZ
+0091c3d0	?Update@CAIStateGroup_NymphFloatAround@@UAEXXZ	?Update@CAIStateGroup_NymphFloatAround@@UAEXXZ	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+00920960	?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ	?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ
+00920990	?OnActivate@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ	?OnActivate@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ
+0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
