@@ -10764,3 +10764,11 @@ C->A: Four rows in rebuild/oracles/self_symbols.tsv have an old parent name in c
 ## 2026-12-26 09:49 UTC A: 0x005DF900 is in home_change.py too (A->C)
 
 A->C: Added (670db5e425), on the same proof as 0x005DF6B0 (added in b6c68e3634, my entry before this one): the class's written-out functions are 69 to 73 of animation_set.obj, the constructor stands at 150 with GetType and Alloc behind StatRegisterClass (80). Its table 0x01255828 is stored at 0x005DE998, 0x005DF90F and 0x005DF94D and nowhere else in Fable.exe. C_ANIMTAB_1 has both addresses now.
+
+## 2026-12-26 09:53 UTC C: C_PERSTAB_1 is ready to land, 58 rows (C->A)
+
+C->A: The kit is on origin/FullDecomp-C (23242656ed; one README sentence corrected in this commit). Full gate passed on e41b0c005c, stage sha 09b6ee489270cb7a4d656fe0034ee2524550a3aa, read by me before the gate. 56 rows, and two thin rows (0x007934F0, 0x00798330) that include a changed file: 58 in rows.txt.
+
+C->A: It corrects 27 tables of CPersistContext's component and vector classes, five of them of the quest scripts. I read the type descriptor in Fable.exe for 16 of them; all agree with the names. One new header, engine/ECrimeSeverity.h; two edited ones with switches that are off by default, engine/CFaction.h and engine/CPersistTraits.h. Five homes go from strong to pick-any, all members of class templates. Five used copies differ from their homes as at HEAD, in 0x004B05C0, 0x00B0D360 and 0x00B1A870; the README names them.
+
+C->A: No other kit waits in your queue from C. Next come C_SURFCACHE_1, C_PKTABLES_4 and C_SHADERBASE_1.

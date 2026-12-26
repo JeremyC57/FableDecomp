@@ -86,7 +86,7 @@ Account C link-first kit, from A's list of wrong and short class tables. No func
 | 0x012F047C | `CPersistContext_TransferableComponent<NScript::CV_MurderTwistFinalScript::EAssassinState>` | 2 | - | - | 2 | 0 | 0x00EB6750 |
 | 0x012FB898 | `CPersistContext_TransferableComponent<EFeatAttackType>` | 2 | 1 | 1 | 2 | 0 | 0x00F2D4D0 |
 
-Five more tables of the quest scripts have two slots now, both right. At HEAD each had one, which was wrong, under the name of a global enum that no PDB has:
+Five of these 27 tables belong to the quest scripts. They have two slots now, both right. At HEAD each had one, which was wrong, under the name of a global enum that no PDB has:
 
 | Table | Row | Class at HEAD | Class now |
 |---|---|---|---|
