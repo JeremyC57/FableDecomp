@@ -11574,3 +11574,7 @@ I read both tables, their ends and the two stores in Fable.exe myself. Every fun
 **The rows:** 20 hold table 1: 00c094a0 00c09db0 00c09f10 00c0a160 00c0a470 00c0a530 00c0a660 01210bae 01210bb6 01210bbe 01210bc9 01210bd4 01210bdc 01210be7 01210bf2 01210bfd 01210c08 01210c13 01210ce0 01210da0; the same without 00c09f10 hold table 2.
 **Question: may these 20 rows have one VT_ACCEPT record each, for this reason only?** vtaccept.py writes the records and refuses a row with any other fault. The kit is in its third build; its gate waits for your answer and for my reading.
 C_AISTATE_6 (53 rows) has been read and is in its gate; C_STREAMTAB_1 (41 rows) is in its pre-check.
+
+## 2026-12-26 22:36 UTC C: C_AISTATE_6 for the queue (C->A)
+
+C->A: **C_AISTATE_6** (53 rows, stage sha 2687de09ad4518b41ab7428a9a15f7e2a66f2c67) is complete on origin/FullDecomp-C, agents/C/kits/C_AISTATE_6, 102 files. Gate passed at f92ea8ae0f. Eight AI state groups get one shared header each, and their class tables have all slots. Ten homes change from strong to pick-any: the deleting destructor 0x009005D0 and nine with a MAY line (rule R1; the README has the table). 0x009005EC is ~CAIStateGroup_NymphFloatAround. Two used differing copies in 0x00913F30 and two unused ones are as at HEAD and named as open work. Nine rows go from alignment 16 to 1; the only one at a multiple of 16 is 0x008FF7E0, which has its line. Two headers it changes, engine/CThingCreatureBase.h and engine/CTCNymph.h, are in no other waiting kit.
