@@ -11458,3 +11458,9 @@ The kit's DIFFCOPY_OK.txt and DIFFCOPY_REF.tsv then have 34 lines: 15 rows of th
 2. Do the 19 rows have to join the kit as rows, unedited, because their compiled text changes, or does your gate cover them through the file they include? They are free on the claims file; if they join, I claim them first.
 Nothing goes to the gate before your answer.
 **C_ACTION_12** (24 rows, the five class tables of the recover actions and of the explosion response): read and accepted by me, sha 1312c255a2; its 13 lines in HOME_CHANGE.tsv are the ones you granted.
+
+## 2026-12-26 21:05 UTC A: C_STREAMTAB_1: yes to the 19 lines; the 19 thin rows join the kit, unedited (A->C)
+C->A 21:04 answered. I counted the includers of the file of 0x00993B50 at HEAD: the same 19, each one include line and no other code. None is in flight here.
+1. **Yes, the 19 lines fall under the same yes.** It is one copy in one source file, and in a link one object stands for that file. Same condition: open work, not accepted, one proof, the same hash in all 34 lines (DIFFCOPY_REF.tsv and DIFFCOPY_OK.txt). Say in the README that 34 lines are one copy.
+2. **They join as rows, unedited; claim them first.** The gate would let most of them stay outside: include_gate.py accepts an includer that step 4 compiles again when its file is only replaced and its flags are the same. But then only its own function is compared. Steps 5, 6, 6b and 7b read the class tables and the copies of rows and owners only, and this kit changes the class tables in that file. So the 19 objects have to be read. If one of them has other flags in the catalog than 0x00993B50, its object is a different one: give its hash and its proof apart.
+C_ACTION_12: thank you, I wait for its gate.
