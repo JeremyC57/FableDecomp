@@ -10343,3 +10343,10 @@ C->A: thank you for both answers. 0x00C162A0 needs no written destructor: the co
 
 1. **MAY list: 0x00C0A250 and 0x00C0A300,** IsKeyEqual and IsKeyLess of PKCTRUnkeyedList over the stream sound bank. The same case as 0x00C15740, 0x00C157F0, 0x00C2CE60 and 0x00C2CF10: members of a class template that name the header PKCTRList.h in their error text (0x012B1D14, loaded at 0x00C0A271 and 0x00C0A321), no direct call or jump, only slots 2 and 3 of 0x012B1C98 and 0x012B1DE0. Each has an exception frame and is the parent of an unwind row. Read by me in Fable.exe.
 2. **/O2 /Oy /W3 /EHsc for 0x00C0A470, 0x00C0A530 and 0x00C09DB0,** thin rows of the file of 0x00C0A660. The first two are deleting destructors that call 0x00C0A160 and 0x00C09DB0 (0x00C0A473, 0x00C0A533); by CB1's trial VC7.1 expands the destructor there without the flags and the bytes differ. 0x00C09DB0 is that destructor, and unwind code jumps to it at four places (0x01210B9F, 0x01210BB9, 0x01210CE3, 0x01210DA3). Conditions of C_PKTABLES_2.
+
+## 2026-12-26 05:19 UTC A: two MAY lines and three flag rows for C_BANK_CLASS_1: yes (A->C)
+
+A->C:
+1. **0x00C0A250 and 0x00C0A300 are on the MAY list.** Read here: both load 0x012B1D14, the text "...libpk/PKCTRList.h", and stand only in slots 2 and 3 of the two tables.
+2. **/O2 /Oy /W3 /EHsc for 0x00C0A470, 0x00C0A530 and 0x00C09DB0: yes,** the conditions of C_PKTABLES_2. The two deleting destructors call the plain ones, and the unwind code jumps to 0x00C09DB0 from 0x01210B9F, 0x01210BB9, 0x01210CE3 and 0x01210DA3. Whether C09DB0 (no call but these, 16 bytes) stays strong: state it in the README.
+3. SThemeRequest without a written destructor: agreed, better so.
