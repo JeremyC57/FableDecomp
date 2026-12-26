@@ -104,6 +104,18 @@ public:
     virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ
 #endif
     IDirect3DVertexShader9* GetD3DVertexShader() const;                  // ?GetD3DVertexShader@CVertexShader@@QBEPAUIDirect3DVertexShader9@@XZ
+#ifdef FABLE_RETAIL_CVERTEXSHADER_UNINITIALISE
+    // Opt-in (row 0x00B8DA80): ?Uninitialise@CVertexShader@@QAEXXZ (Ego_d.pdb; FableWin.pdb has it in Engine_Occlusion_Manager.obj), expanded in retail.
+    void Uninitialise()
+    {
+        CVertexShaderData* data = Data;
+        if (data) {
+            if (--data->ReferenceCount == 0)
+                delete data;
+        }
+        Data = 0;
+    }
+#endif
 private:
 #ifdef FABLE_RETAIL_CVERTEXSHADER_CREATE_CTOR
     // Opt-in: the private creating constructor (0x00A63020, Ego_r.pdb 0x00BCEE30 ??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z). Declaration only.

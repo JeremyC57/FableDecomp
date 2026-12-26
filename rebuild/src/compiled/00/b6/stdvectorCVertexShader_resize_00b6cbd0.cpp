@@ -11,6 +11,7 @@
 //   erase(begin() + n, end()); else insert(end(), n - size(), x); }` with insert the inline _M_fill_insert forwarder;
 //   the temporary's address comes back in eax from its constructor (pushed as &x), and its inline ~CVertexShader runs
 //   on both paths (the own-vtable store, then the reference drop with the virtual delete at zero).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "engine/CShaderBase.h"

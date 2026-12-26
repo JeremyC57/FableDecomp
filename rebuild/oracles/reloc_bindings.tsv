@@ -3172,7 +3172,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?FinishRender@CEngineScreenEffectGlowRenderer@@QAEXXZ	00b5ec90	00b619b0
 ?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b61690	00b619b0
 ??_7CLandscapeGPUUpdateQueue@@6B@	012a2b1c	00b67040
-?SetSize@CBridgeVertexBufferMethods@@QAEXJPAUCBridgeVertexBufferResult@@@Z	00b6cd10	00b6ccf0
 ??0CWaterSeaGenerator_00b6d420@@QAE@XZ	00be9140	00b6d420
 ??1CWaterSeaGenerator_00b6d420@@QAE@XZ	00be9150	00b6d420
 ??_7CTriangleStripifierBase@@6B@	012a3310	00b7a880
@@ -32693,7 +32692,6 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?IsToFaceTarget@CCreatureAction_VillagerBackOff@@UBE_NXZ	0097d100	0097d230
 ??_ECCreatureAction_VillagerAttack@@UAEPAXI@Z	0097d110	0097d190
 ?Clone@CCreatureAction_SendMessage@@UBEPAVCCreatureActionBase@@XZ	00982720	009810b0
-??_ECShaderBase@@UAEPAXI@Z	00987d10	009d9a30
 ??_ECSimpleMemoryPool@@UAEPAXI@Z	00987f30	00a5c570
 ??_ECPixelShader@@UAEPAXI@Z	0098c3d0	00b33b50
 ??_ECVertexShaderConstantLayout@@UAEPAXI@Z	0098d990	0098d490
@@ -37839,7 +37837,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CComponent@@QAEXXZ	00532d90	00535c10
 ?Dtor@CDataBank@@QAEXXZ	009c87c0	009cb840
 ?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0
-?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
 ?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ	0098d710	00bdb5a0
 ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
@@ -47973,7 +47970,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	00c2acb0	00c2acb0
 ??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z	00c2adf0	00c2adf0
 ??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z	00c2af00	00c2af00
-??_GCShaderBase@@UAEPAXI@Z	00987d10	00987d10
 ??1CPixelShader@@UAE@XZ	00987e20	00987e20
 ??_GCPixelShader@@UAEPAXI@Z	0098c3d0	0098c3d0
 ??_GCShaderRenderManager@@UAEPAXI@Z	0098de90	0098de90
@@ -48159,3 +48155,13 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z	00c31b80	00c31b80
 ??1?$PKCAutoDeleteArray@K@@QAE@XZ	00c3b650	00c3b650
 ?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z	00c31b90	00c3b7a0
+??_GCShaderBase@@MAEPAXI@Z	00987d10	00987d10
+??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009d9a30
+??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z	00b5a1d0	00b5a1d0
+??1CEngineLandscapeRenderer@@UAE@XZ	00b67920	00b67920
+?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ	00b6c980	00b6c980
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b6ca10	00b6ca10
+??_GCEngineLandscapeRenderer@@UAEPAXI@Z	00b6cab0	00b6cab0
+?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z	00b6ccf0	00b6ccf0
+?resize@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXIABVCTVertexLandscapeBackground@@@Z	00b6cd10	00b6ccf0
+??_ECShaderBase@@MAEPAXI@Z	00987d10	009d9a30

@@ -5,6 +5,7 @@
 // flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase. Shape: members are destroyed in reverse
 // order (the counted pointer first: `dec [eax] ; cmp [eax],0 ; jne ; call [eax+4] ; delete`, both words cleared), then the vertex shader's inlined destructor;
 // no vtable store of this class's own (abstract: `__declspec(novtable)`).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

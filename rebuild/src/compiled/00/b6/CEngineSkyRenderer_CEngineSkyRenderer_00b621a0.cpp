@@ -37,52 +37,14 @@ public:
     unsigned char KeepAlive;                                     // +0x09
 };
 
-class CShaderBase {                                              // vtable 0x0129A030
-public:
-    virtual ~CShaderBase() { }
-protected:
-    virtual CCharString GetDebugName() const;
-private:
-    virtual unsigned long CountReferences() = 0;
-public:
-
-};
-class CVertexShaderData {
-public:
-    virtual ~CVertexShaderData();
-    void* VertexDeclaration;
-    void* VertexShader;
-    const void* FormatDecl;
-    long ReferenceCount;                                         // +0x10
-    long RemoveReference() { return --ReferenceCount; }
-};
-class CPixelShaderData {
-public:
-    virtual ~CPixelShaderData();
-    void* PixelShader;
-    long ReferenceCount;                                         // +0x08
-    long RemoveReference() { return --ReferenceCount; }
-};
-class CVertexShader : public CShaderBase {                       // vtable 0x0129B3D0, 8 bytes
-public:
-    CVertexShaderData* Data;
-    CVertexShader();                                             // 0x00A62FB0
-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
-private:
-    virtual unsigned long CountReferences();
-public:
-
-};
-class CPixelShader : public CShaderBase {                        // vtable 0x0129A054, 8 bytes
-public:
-    CPixelShaderData* Data;
-    CPixelShader();                                              // 0x00A5EC00
-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
-private:
-    virtual unsigned long CountReferences();
-public:
-
-};
+// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#include "engine/CVertexShader.h"
+#define FABLE_RETAIL_CPIXELSHADER
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+#include "engine/CPixelShader.h"
 
 class CMovableResource {                                         // vtable 0x0129B860
 public:

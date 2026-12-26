@@ -8,13 +8,21 @@
 #include "rebuild_abi.h"
 class CCharString;
 class CShaderBase {
+#ifdef FABLE_RETAIL_CSHADERBASE_PROTECTED
+// Opt-in (kit C_SHADERBASE_1, off by default): the constructor and the destructor are written and protected in Ego_r.pdb and FableWin.pdb
+// (??0CShaderBase@@IAE@XZ, ??1CShaderBase@@MAE@XZ, ??_GCShaderBase@@MAEPAXI@Z).
+protected:
+    CShaderBase() { }
+    virtual ~CShaderBase() { }                                           // slot 0  ??_G 0x00987D10
+#else
 public:
     virtual ~CShaderBase() { }                                           // slot 0  ??_G 0x00987D10
+#endif
 protected:
     virtual CCharString GetDebugName() const;                            // slot 1  0x00987CF0
 private:
     virtual unsigned long CountReferences() = 0;                         // slot 2  (_purecall)
 };
-FABLE_STATIC_ASSERT(sizeof(CShaderBase) == 0x4);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CShaderBase) == 0x4);
 
 #endif // FABLE_ENGINE_CSHADERBASE_H

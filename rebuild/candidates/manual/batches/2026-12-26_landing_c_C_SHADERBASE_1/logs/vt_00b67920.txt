@@ -1,0 +1,13 @@
+00b67920.obj ??_7CEngineLandscapeRenderer@@6B@ retail 012a2b54 slots 13 OK notes 0
+  0 OK 00b6cab0 ??_ECEngineLandscapeRenderer@@UAEPAXI@Z ??_G bytes EQ (30)
+00b67920.obj ??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+  0 OK 00ac2070 ??_ECIndexBuffer@@UAEPAXI@Z ??_G bytes EQ (42)
+00b67920.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00b67920.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 OK notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+00b67920.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@MAEPAXI@Z ??_G bytes EQ (31)
+00b67920.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

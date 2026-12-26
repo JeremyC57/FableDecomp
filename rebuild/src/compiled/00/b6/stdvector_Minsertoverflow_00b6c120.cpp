@@ -10,6 +10,7 @@
 //   the element's virtual destructor (slot 0, `push 0`), free 0x00BFEA14.
 // Shape: this chunk's CActiveSoundInfo row 0x00AACDA0 (the landed 0x007B6EF0 recipe) with CVertexShader's user copy
 //   constructor (vtable store, Data, `if (Data) ++Data->ReferenceCount`) inline for the fill_len == 1 copy.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR

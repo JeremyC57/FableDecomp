@@ -9,6 +9,7 @@
 // Member construction is the implicit one of the shared retail class (engine/CEngineWaterRenderer.h, declaration order; the two tesselators'
 //   ctors and CVertexShader's copy ctor inline through new overlay opt-ins, see hdr/README.md). Statement order and bank numbers follow the
 //   retail call sequence 0x00B73AFA..0x00B751DE; EnvMapOverlay* shaders are not looked up in retail. No flags, no fitted spelling.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_compiler.h"

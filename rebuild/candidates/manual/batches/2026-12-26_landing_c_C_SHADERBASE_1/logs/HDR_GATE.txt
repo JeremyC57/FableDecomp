@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980_test.cpp: gains SHARED_HEADER_AVAILABLE CLandscapePatchTesselator (engine/CLandscapePatchTesselator.h)
+NOTE	rebuild/tests/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+NOTE	rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp: new local class CTVertexLandscapeBackground (no shared header)
+NOTE	rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp: new local class allocator (no shared header)
+NOTE	rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp: new local class vector (no shared header)

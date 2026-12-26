@@ -8,6 +8,7 @@
 //   shaders of engine/CVertexShader.h and engine/CPixelShader.h.
 // Shape: no user destructor (no own vtable store); each CVertexShader[4] is the eh-vector destructor loop (`mov ebx,4`,
 //   pointer walked down by 8); the base destructor is tail-jumped.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA

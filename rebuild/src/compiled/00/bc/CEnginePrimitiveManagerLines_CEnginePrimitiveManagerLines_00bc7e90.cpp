@@ -7,6 +7,7 @@
 // (FableWin.pdb inline GetVShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader const by value,
 // Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in, a CVertexShader model and an explicit
 // hidden-result call.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE                // slot 1 of the shader tables is CShaderBase::GetDebugName 0x00987CF0
 #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the destructors of the bases are implicit and store no class table
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER

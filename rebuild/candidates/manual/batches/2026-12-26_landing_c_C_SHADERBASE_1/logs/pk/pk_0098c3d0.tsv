@@ -1,0 +1,5 @@
+# leaf ??_GCPixelShader@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+EQ	EQ	00987d10	b,c	pickany	31	31	n	y	??_GCShaderBase@@MAEPAXI@Z
+EQ	EQ	00987e20	b,c	pickany	35	35	n	n	??1CPixelShader@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyOne@?A0xcc4daef0@@YAXPAVCPixelShader@@@Z

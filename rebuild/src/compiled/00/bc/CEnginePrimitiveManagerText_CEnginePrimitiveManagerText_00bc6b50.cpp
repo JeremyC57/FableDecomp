@@ -13,6 +13,7 @@
 //   engine/CEnginePrimitiveRenderUtil.h (opt-in FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR, which leaves its destructor implicit) over
 //   CBaseClassNonCopyable. So this unit emits ??1CEnginePrimitiveManagerText (EQ at 0x00BC7B20) and ??_GCEnginePrimitiveManagerText (EQ at 0x00BC7B00),
 //   which call ~CBaseClassNonCopyable 0x0099A300 as retail does; both become Option S thin rows of this unit in the follow-on kit N1_E1EN. The constructor's bytes are unchanged.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING

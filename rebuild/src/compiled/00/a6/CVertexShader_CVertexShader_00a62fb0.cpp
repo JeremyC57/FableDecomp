@@ -7,6 +7,7 @@
 //   ??1CVertexShader@@UAE@XZ in FableWin.pdb). Was catalogued CBaseIntelligentPointer::CBaseIntelligentPointer (a
 //   generated tiny-body label shared with 0x0099A380).
 // Shape: `mov eax,ecx ; mov [eax],vtable ; mov [eax+4],0 ; ret` -- the member initialiser after the vptr store.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

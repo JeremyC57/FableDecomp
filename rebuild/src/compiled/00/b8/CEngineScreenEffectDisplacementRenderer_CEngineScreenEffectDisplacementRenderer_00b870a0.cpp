@@ -18,10 +18,6 @@
 #include "engine/CSurface.h"
 #undef CSurface
 
-#define CVertexShader CVertexShader_PDB
-#include "engine/CVertexShader.h"
-#undef CVertexShader
-
 #include "engine/CRenderStateManager.h"
 #include "fable_render_capture.h"
 
@@ -33,15 +29,15 @@ class CEngineComponentLoadNewSceneParams;
 class CEngineComponentParams;
 class CEngineComponentRenderParams;
 class CEngineVideoOptionsDef;
-class CShaderBase { public:
-    virtual ~CShaderBase();
-protected:
-    virtual CCharString GetDebugName() const;
-private:
-    virtual unsigned long CountReferences() = 0;
-public:
-
-};
+// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#include "engine/CVertexShader.h"
+#define FABLE_RETAIL_CPIXELSHADER
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+#include "engine/CPixelShader.h"
 
 class CEngineComponent { public:
     virtual ~CEngineComponent();
@@ -78,39 +74,9 @@ class CRenderTarget : public CBaseClass { public:
     CSurface ZBufferSurface;
 };
 
-struct CVertexShaderData {
-    virtual ~CVertexShaderData(); // RTTI vtable 0x0129DA50 slot0 -> deleting dtor 0x00A630D0
-    void* VertexDeclaration;
-    void* VertexShader;
-    void* FormatDecl;
-    unsigned int ReferenceCount;
-};
 
-struct CPixelShaderData {
-    virtual ~CPixelShaderData(); // RTTI vtable 0x0129D58C slot0 -> deleting dtor 0x00A5ED00
-    void* PixelShader;
-    unsigned int ReferenceCount;
-    unsigned int ConstCount;
-    int* ConstIndices;
-};
 
-class CVertexShader : public CShaderBase { public:
-    CVertexShaderData* Data;
-    virtual ~CVertexShader();
-private:
-    virtual unsigned long CountReferences();
-public:
 
-};
-
-class CPixelShader : public CShaderBase { public:
-    CPixelShaderData* Data;
-    virtual ~CPixelShader();
-private:
-    virtual unsigned long CountReferences();
-public:
-
-};
 
 struct CRenderStateCaptureBlockRetail {
     bool Open;
@@ -196,28 +162,6 @@ FABLE_STATIC_ASSERT(sizeof(CEngineScreenEffectDisplacementRenderer) == 0x1ac);
 CSurface::~CSurface()
 {
     Uninitialise();
-}
-
-inline CShaderBase::~CShaderBase()
-{
-}
-
-inline CVertexShader::~CVertexShader()
-{
-    CVertexShaderData* data = Data;
-    if (data == 0)
-        return;
-    if (--data->ReferenceCount == 0)
-        delete data;
-}
-
-inline CPixelShader::~CPixelShader()
-{
-    CPixelShaderData* data = Data;
-    if (data == 0)
-        return;
-    if (--data->ReferenceCount == 0)
-        delete data;
 }
 
 CEngineScreenEffectDisplacementRenderer::~CEngineScreenEffectDisplacementRenderer()

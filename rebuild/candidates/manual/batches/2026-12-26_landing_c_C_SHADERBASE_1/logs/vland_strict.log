@@ -1,0 +1,203 @@
+addr       parity           behav  name
+00987d10   WARN STANDIN_LEAF ??_GCShaderBase@@MAEPAXI@Z (catalog CShaderBase::ScalarDeletingDestructor; names another function)
+00987d10   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0098de90   WARN STANDIN_LEAF ??_GCShaderRenderManager@@UAEPAXI@Z (catalog CShaderRenderManager::`scalar_deleting_destructor'; names another function)
+0098de90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a5d720   RELOCATION_MATCH PASS   GetPixelShader
+00a62fb0   RELOCATION_MATCH PASS   CVertexShader
+00a630d0   WARN STANDIN_LEAF ??_GCVertexShaderData@@EAEPAXI@Z (catalog CVertexShaderData::`scalar_deleting_destructor'; names another function)
+00a630d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b33ae0   RELOCATION_MATCH PASS   AddPrimitiveManager
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b5eb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b61a20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b69000   RELOCATION_MATCH PASS   CEngineLandscapeRenderer
+00b6bb10   RELOCATION_MATCH PASS   uninitialized_fill_n<CVertexShader *, unsigned int, CVertexShader>
+00b6c980   MATCH            PASS   GetSizeOfVertex
+00b6ccf0   RELOCATION_MATCH PASS   SetBridgeVertexBufferSize
+00b86c00   RELOCATION_MATCH PASS   CEngineScreenEffectDisplacementRenderer
+00b898d0   RELOCATION_MATCH PASS   ~CEngineScreenEffectOutlineGlow
+00b8b600   WARN STANDIN_LEAF ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z (catalog CEnginePrimitiveRenderUtil::`scalar_deleting_destructor'; names another function)
+00b8b600   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b8c7a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b90270   RELOCATION_MATCH PASS   CEnginePrimitiveManagerOcclusionBase
+00b9ece0   RELOCATION_MATCH PASS   CEnginePrimitiveManagerStaticMeshesBase
+00bac970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb6710   WARN STANDIN_LEAF ??_GCEngineClothRenderer@@UAEPAXI@Z (catalog CEngineClothRenderer::`scalar_deleting_destructor'; names another function)
+00bb6710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bba480   RELOCATION_MATCH PASS   CEnginePrimitiveManagerDecal
+00bbf1a0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z (catalog CEnginePrimitiveManagerParticleSpriteTrailGroup::`scalar_deleting_destructor'; names another function)
+00bbf1a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc2260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc5400   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z (catalog CEnginePrimitiveManagerParticleLineGroup::`scalar_deleting_destructor'; names another function)
+00bc5400   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc7b20   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerText
+00bcbe80   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z (catalog CEnginePrimitiveManagerSpriteTrails::`scalar_deleting_destructor'; names another function)
+00bcbe80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcd7c0   WARN RELOC_NAME: ??1CEngineTreeFilerBase@@QAE@XZ -> 00bf3160 labelled 'CFileInstaller::CActiveFile::OnReadFinished'
+00bcd7c0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerWeaponTrails
+00bce630   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 29
+  00987d10 RELOCATION_MATCH CShaderBase::??_GCShaderBase@@MAEPAXI@Z
+  0098de90 RELOCATION_MATCH CShaderRenderManager::??_GCShaderRenderManager@@UAEPAXI@Z
+  00a5d720 RELOCATION_MATCH CShaderResource::?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z
+  00a62fb0 RELOCATION_MATCH CVertexShader::??0CVertexShader@@QAE@XZ
+  00a630d0 RELOCATION_MATCH CVertexShaderData::??_GCVertexShaderData@@EAEPAXI@Z
+  00b33ae0 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+  00b5eb00 RELOCATION_MATCH CEngineScreenEffectRadialBlurRenderer::??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z
+  00b61a20 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::??_GCEngineScreenEffectGlowRenderer@@UAEPAXI@Z
+  00b69000 RELOCATION_MATCH CEngineLandscapeRenderer::??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z
+  00b6bb10 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@@Z
+  00b6c980 MATCH CLandscapePatchTesselator::?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ
+  00b6ccf0 RELOCATION_MATCH CLandscapePatchTesselator::?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z
+  00b86c00 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+  00b898d0 RELOCATION_MATCH CEngineScreenEffectOutlineGlow::??1CEngineScreenEffectOutlineGlow@@UAE@XZ
+  00b8b600 RELOCATION_MATCH CEnginePrimitiveRenderUtil::??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+  00b8c7a0 RELOCATION_MATCH CEngineBillboardGenerator::??_GCEngineBillboardGenerator@@UAEPAXI@Z
+  00b90270 RELOCATION_MATCH CEnginePrimitiveManagerOcclusionBase::??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00b9ece0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::??0CEnginePrimitiveManagerStaticMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bac970 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::??_GCEnginePrimitiveManagerRepeatedZSprites@@UAEPAXI@Z
+  00bb6710 RELOCATION_MATCH CEngineClothRenderer::??_GCEngineClothRenderer@@UAEPAXI@Z
+  00bba480 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bbf1a0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
+  00bc2260 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteGroup::??_GCEnginePrimitiveManagerParticleSpriteGroup@@UAEPAXI@Z
+  00bc5400 RELOCATION_MATCH CEnginePrimitiveManagerParticleLineGroup::??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
+  00bc7b20 RELOCATION_MATCH CEnginePrimitiveManagerText::??1CEnginePrimitiveManagerText@@UAE@XZ
+  00bcbe80 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+  00bcd7c0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ
+  00bce630 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::??_GCEnginePrimitiveManagerFlareSprites@@UAEPAXI@Z
+addr       parity           behav  name
+00987e20   RELOCATION_MATCH PASS   ~CPixelShader
+009be1e0   RELOCATION_MATCH PASS   ~CVertexShader
+00a5ec00   RELOCATION_MATCH PASS   CPixelShader
+00a62fc0   RELOCATION_MATCH PASS   CVertexShaderData
+00b2cb40   RELOCATION_MATCH PASS   CEngineSurfaceCompositionManager
+00b38870   WARN STANDIN_LEAF ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z (catalog CEnginePrimitiveOcclusionGroupManager::`scalar_deleting_destructor'; names another function)
+00b38870   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b56690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b5f090   RELOCATION_MATCH PASS   CEngineScreenEffectGlowRenderer
+00b625e0   RELOCATION_MATCH PASS   CEngineSkyRenderer
+00b6b700   RELOCATION_MATCH PASS   __uninitialized_fill_n<CVertexShader *, unsigned int, CVertexShader>
+00b6c120   RELOCATION_MATCH PASS   _M_insert_overflow
+00b6ca10   MATCH            PASS   PeekSceneFilterFlags
+00b73760   RELOCATION_MATCH PASS   CEngineWaterRenderer
+00b89050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b8b5b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b8b630   RELOCATION_MATCH PASS   CEngineBillboardGenerator
+00b8c7c0   RELOCATION_MATCH PASS   ~CEngineBillboardGenerator
+00b91460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ba9270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb18e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb6730   RELOCATION_MATCH PASS   ~CEngineClothRenderer
+00bbbba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbf1c0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerParticleSpriteTrailGroup
+00bc3c00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc5420   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerParticleLineGroup
+00bc7e90   RELOCATION_MATCH PASS   CEnginePrimitiveManagerLines
+00bcbea0   WARN RELOC_NAME: ??1CEngineTreeFilerBase@@QAE@XZ -> 00bf3160 labelled 'CFileInstaller::CActiveFile::OnReadFinished'
+00bcbea0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerSpriteTrails
+00bce070   RELOCATION_MATCH PASS   CEnginePrimitiveManagerFlareSprites
+00bcff10   RELOCATION_MATCH PASS   CEnginePrimitiveManagerAnimatedMeshesBase
+
+WINS: 29
+  00987e20 RELOCATION_MATCH CPixelShader::??1CPixelShader@@UAE@XZ
+  009be1e0 RELOCATION_MATCH CVertexShader::??1CVertexShader@@UAE@XZ
+  00a5ec00 RELOCATION_MATCH CPixelShader::??0CPixelShader@@QAE@XZ
+  00a62fc0 RELOCATION_MATCH CVertexShaderData::??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
+  00b2cb40 RELOCATION_MATCH CEngineSurfaceCompositionManager::??0CEngineSurfaceCompositionManager@@QAE@XZ
+  00b38870 RELOCATION_MATCH CEnginePrimitiveOcclusionGroupManager::??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+  00b56690 RELOCATION_MATCH CEngineWeatherRenderer::??_GCEngineWeatherRenderer@@UAEPAXI@Z
+  00b5f090 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z
+  00b625e0 RELOCATION_MATCH CEngineSkyRenderer::??0CEngineSkyRenderer@@QAE@ABVCEngineInit@@@Z
+  00b6b700 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
+  00b6c120 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@ABV3@ABU__false_type@2@I_N@Z
+  00b6ca10 MATCH CEngineLandscapeRenderer::?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ
+  00b73760 RELOCATION_MATCH CEngineWaterRenderer::??0CEngineWaterRenderer@@QAE@ABVCEngineInit@@@Z
+  00b89050 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::??_GCEngineScreenEffectDisplacementRenderer@@UAEPAXI@Z
+  00b8b5b0 RELOCATION_MATCH CEngineScreenEffectOutlineGlow::??_GCEngineScreenEffectOutlineGlow@@UAEPAXI@Z
+  00b8b630 RELOCATION_MATCH CEngineBillboardGenerator::??0CEngineBillboardGenerator@@QAE@XZ
+  00b8c7c0 RELOCATION_MATCH CEngineBillboardGenerator::??1CEngineBillboardGenerator@@UAE@XZ
+  00b91460 RELOCATION_MATCH CEnginePrimitiveManagerOcclusionBase::??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z
+  00ba9270 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::??_GCEnginePrimitiveManagerStaticMeshesBase@@UAEPAXI@Z
+  00bb18e0 RELOCATION_MATCH CEnginePrimitiveManager2DSprites::??_GCEnginePrimitiveManager2DSprites@@UAEPAXI@Z
+  00bb6730 RELOCATION_MATCH CEngineClothRenderer::??1CEngineClothRenderer@@UAE@XZ
+  00bbbba0 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??_GCEnginePrimitiveManagerDecal@@UAEPAXI@Z
+  00bbf1c0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+  00bc3c00 RELOCATION_MATCH CEnginePrimitiveManagerParticleMeshGroup::??_GCEnginePrimitiveManagerParticleMeshGroup@@UAEPAXI@Z
+  00bc5420 RELOCATION_MATCH CEnginePrimitiveManagerParticleLineGroup::??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
+  00bc7e90 RELOCATION_MATCH CEnginePrimitiveManagerLines::??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bcbea0 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ
+  00bce070 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bcff10 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::??0CEnginePrimitiveManagerAnimatedMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+addr       parity           behav  name
+0098c3d0   WARN STANDIN_LEAF ??_GCPixelShader@@UAEPAXI@Z (catalog CPixelShader::`scalar_deleting_destructor'; names another function)
+0098c3d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009c1ae0   WARN STANDIN_LEAF ??_GCVertexShader@@UAEPAXI@Z (catalog CVertexShader::`scalar_deleting_destructor'; names another function)
+009c1ae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a5ecb0   RELOCATION_MATCH PASS   CPixelShader
+00a63020   RELOCATION_MATCH PASS   CVertexShader
+00b2f5d0   WARN RELOC_NAME: ??_ECEngineSurfaceCompositionManager@@UAEPAXI@Z -> 00b2f6e0 labelled 'CEngineSurfaceCompositionManager::`scalar deleting destructor''
+00b2f5d0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b38cc0   WARN RELOC_NAME: ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z -> 00b38d10 labelled 'CEnginePrimitiveRenderer::`scalar deleting destructor''
+00b38cc0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b5c460   RELOCATION_MATCH PASS   CEngineScreenEffectRadialBlurRenderer
+00b5fab0   RELOCATION_MATCH PASS   CaptureBackBuffer
+00b66e70   WARN STANDIN_LEAF ??_GCEngineSkyRenderer@@UAEPAXI@Z (catalog CEngineSkyRenderer::`scalar_deleting_destructor'; names another function)
+00b66e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b6bab0   RELOCATION_MATCH PASS   __uninitialized_copy<CVertexShader *, CVertexShader *>
+00b6c5d0   RELOCATION_MATCH PASS   _M_fill_insert
+00b6cbd0   RELOCATION_MATCH PASS   resize
+00b7ee60   WARN STANDIN_LEAF ??_GCEngineWaterRenderer@@UAEPAXI@Z (catalog CEngineWaterRenderer::`scalar_deleting_destructor'; names another function)
+00b7ee60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b891b0   RELOCATION_MATCH PASS   CEngineScreenEffectOutlineGlow
+00b8b5e0   RELOCATION_MATCH PASS   CEnginePrimitiveRenderUtil
+00b8c790   WARN RELOC_NAME: ??_ECEngineBillboardGenerator@@UAEPAXI@Z -> 00b8c7a0 labelled 'CEngineBillboardGenerator::`scalar deleting destructor''
+00b8c790   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b8f930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b9c6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00babb50   RELOCATION_MATCH PASS   CEnginePrimitiveManagerRepeatedZSprites
+00bb5040   RELOCATION_MATCH PASS   CEngineClothRenderer
+00bb9980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbbbc0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerDecal
+00bc14e0   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleSpriteGroup
+00bc3c20   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerParticleMeshGroup
+00bc7b00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc99e0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z (catalog CEnginePrimitiveManagerLines::`scalar_deleting_destructor'; names another function)
+00bc99e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcd7a0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z (catalog CEnginePrimitiveManagerWeaponTrails::`scalar_deleting_destructor'; names another function)
+00bcd7a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bce160   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerFlareSprites
+00bd8660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 29
+  0098c3d0 RELOCATION_MATCH CPixelShader::??_GCPixelShader@@UAEPAXI@Z
+  009c1ae0 RELOCATION_MATCH CVertexShader::??_GCVertexShader@@UAEPAXI@Z
+  00a5ecb0 RELOCATION_MATCH CPixelShader::??0CPixelShader@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+  00a63020 RELOCATION_MATCH CVertexShader::??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z
+  00b2f5d0 RELOCATION_MATCH CEngineSurfaceCompositionManager::??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z
+  00b38cc0 RELOCATION_MATCH CEnginePrimitiveRenderer::??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+  00b5c460 RELOCATION_MATCH CEngineScreenEffectRadialBlurRenderer::??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z
+  00b5fab0 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::?CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ
+  00b66e70 RELOCATION_MATCH CEngineSkyRenderer::??_GCEngineSkyRenderer@@UAEPAXI@Z
+  00b6bab0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
+  00b6c5d0 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXPAVCVertexShader@@IABV3@@Z
+  00b6cbd0 RELOCATION_MATCH std::vector<CVertexShader>::?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z
+  00b7ee60 RELOCATION_MATCH CEngineWaterRenderer::??_GCEngineWaterRenderer@@UAEPAXI@Z
+  00b891b0 RELOCATION_MATCH CEngineScreenEffectOutlineGlow::??0CEngineScreenEffectOutlineGlow@@QAE@ABVCEngineInit@@@Z
+  00b8b5e0 RELOCATION_MATCH CEnginePrimitiveRenderUtil::??0CEnginePrimitiveRenderUtil@@QAE@XZ
+  00b8c790 RELOCATION_MATCH CEngineBillboardGenerator::??_ECEngineBillboardGenerator@@W3AEPAXI@Z
+  00b8f930 RELOCATION_MATCH CEngineOcclusionManager::??_GCEngineOcclusionManager@@UAEPAXI@Z
+  00b9c6d0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::??_GCEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAXI@Z
+  00babb50 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bb5040 RELOCATION_MATCH CEngineClothRenderer::??0CEngineClothRenderer@@QAE@XZ
+  00bb9980 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::??_GCEnginePrimitiveManagerParticleDecalGroup@@UAEPAXI@Z
+  00bbbbc0 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??1CEnginePrimitiveManagerDecal@@UAE@XZ
+  00bc14e0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteGroup::??0CEnginePrimitiveManagerParticleSpriteGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bc3c20 RELOCATION_MATCH CEnginePrimitiveManagerParticleMeshGroup::??1CEnginePrimitiveManagerParticleMeshGroup@@UAE@XZ
+  00bc7b00 RELOCATION_MATCH CEnginePrimitiveManagerText::??_GCEnginePrimitiveManagerText@@UAEPAXI@Z
+  00bc99e0 RELOCATION_MATCH CEnginePrimitiveManagerLines::??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z
+  00bcd7a0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+  00bce160 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::??1CEnginePrimitiveManagerFlareSprites@@UAE@XZ
+  00bd8660 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::??_GCEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAXI@Z

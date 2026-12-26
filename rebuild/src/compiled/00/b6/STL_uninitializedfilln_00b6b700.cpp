@@ -1,6 +1,7 @@
 // std::__uninitialized_fill_n(CVertexShader*, ..) -- STLport 4.6, explicit instantiation of the shared template
 // Leaf: ??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6B700, 49 bytes, `__fastcall` (first ecx, n edx, &x and the
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR

@@ -21,6 +21,7 @@
 // Resource manager: FABLE_RETAIL_CENGINERESOURCEMANAGER (hand-back hdr/engine/CEngineResourceManager.h): the flattened Ego_r header
 //   places GPUScratchBufferTextureManager at +0x33C0; retail reads it at +0x3190 (here and in the landed 0x00B23F60 / 0x00B6D630),
 //   because retail CShaderDataBank is 0x14 bytes shorter (28 banks before it).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CENGINEWATERRENDERER
 #define FABLE_RETAIL_CENGINEWATERRENDERER_DELETECONSTANTBUFFERS_INLINE   // link-first B2 (B_WATERBUF_1): the one header text of the body
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER

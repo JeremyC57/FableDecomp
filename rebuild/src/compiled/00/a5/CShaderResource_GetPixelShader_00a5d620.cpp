@@ -21,6 +21,7 @@
 // virtual deleting destructor, then CShaderBase's vtable) and the name's destructor.
 void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
 
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPIXELSHADER_COPYCTOR
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

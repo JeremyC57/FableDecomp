@@ -1,0 +1,5 @@
+# leaf ??1CVertexShader@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	t	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+EQ	EQ	009c1ae0	b,c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyOne@?A0x7baa6cc0@@YAXPAVCVertexShader@@@Z

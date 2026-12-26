@@ -7,8 +7,8 @@
 // Vtables: 0x012A27CC CEngineScreenEffectGlowRenderer, 0x0129A054 CPixelShader, 0x0129B3D0 CVertexShader, 0x0129A030 CShaderBase.
 // Layout: engine/CEngineScreenEffectGlowRenderer.h (DynamicTexturePageHandle +0x30; VertexShaderCopy/Blur/ApplyGlow +0x34/+0x3c/+0x44,
 // PixelShaderGlow/GlowNeg/Blur/ApplyGlow +0x4c..+0x64, VertexShaderShowDebug +0x6c, PixelShaderShowDebug +0x74) -- modelled locally
-// because the members need their real shader classes for the destructor chain. The shader classes follow the landed
-// CPixelShader `??_G` 0x0098C3D0 (data counts at +8 for pixel shaders, +0x10 for vertex shaders).
+// because the members need their real shader classes for the destructor chain. The shader classes are the shared ones
+// (data counts at +8 for pixel shaders, +0x10 for vertex shaders).
 // Shape: own vtable store, the inline page free (`test ; jl`), then each member destructor inlined in reverse order: its own
 // vtable store, the null-tested `dec [data+N] ; jne ; call [vt]` release, the CShaderBase vtable store; the base destructor
 // is tail-called. The destructor is non-virtual in the model so the TU emits no `??_G` (the vtable comes from v00).
@@ -30,58 +30,15 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 class CCharString;
 class CEngineComponentRenderParams;
 class CEngineVideoOptionsDef;
-struct CPixelShaderData {
-    virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
-    void* m_pShader;                               // +0x04
-    long  m_refCount;                              // +0x08
-};
-struct CVertexShaderData {
-    virtual ~CVertexShaderData();                  // slot 0
-    unsigned char _pad04[0xc];
-    long  m_refCount;                              // +0x10
-};
+// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#include "engine/CVertexShader.h"
+#define FABLE_RETAIL_CPIXELSHADER
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+#include "engine/CPixelShader.h"
 
-class CShaderBase { public:                               // vtable 0x0129A030
-    virtual ~CShaderBase() { }
-protected:
-    virtual CCharString GetDebugName() const;
-private:
-    virtual unsigned long CountReferences() = 0;
-public:
-
-};
-class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
-    CPixelShaderData* Data;                        // +0x04
-    
-    FABLE_FORCEINLINE virtual ~CPixelShader()
-    {
-        CPixelShaderData* data = Data;
-        if (data) {
-            if (--data->m_refCount == 0)
-                delete data;
-        }
-    }
-private:
-    virtual unsigned long CountReferences();
-public:
-
-};
-class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
-    CVertexShaderData* Data;                       // +0x04
-    
-    FABLE_FORCEINLINE virtual ~CVertexShader()
-    {
-        CVertexShaderData* data = Data;
-        if (data) {
-            if (--data->m_refCount == 0)
-                delete data;
-        }
-    }
-private:
-    virtual unsigned long CountReferences();
-public:
-
-};
 
 // NF44 (round 6): CEngineComponent is the shared engine/CEngineComponent.h class (pulled in by CEngineResourceManager.h); was a local model.
 

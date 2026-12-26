@@ -8,6 +8,7 @@
 // local for the null test, `dec [ecx+10h] ; jne`, the virtual delete, then the base's inline
 // destructor stores its vtable. The vertex-shader data keeps its count at +0x10 (declaration and
 // two more words before it).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

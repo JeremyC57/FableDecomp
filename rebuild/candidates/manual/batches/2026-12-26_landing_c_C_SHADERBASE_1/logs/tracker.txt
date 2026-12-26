@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00987d10	rtti_conflict	->	agree_pdb	1	??_GCShaderBase@@MAEPAXI@Z
+MOVE	00b67920	split_fixable	->	agree_pdb	1	??1CEngineLandscapeRenderer@@UAE@XZ
+MOVE	00b6c980	rtti_identified	->	agree_pdb	1	?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ
+MOVE	00b6ca10	rtti_identified	->	agree_pdb	1	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ
+MOVE	00b6cab0	rtti_identified	->	agree_pdb	1	??_GCEngineLandscapeRenderer@@UAEPAXI@Z
+MOVE	00b6ccf0	rtti_identified	->	agree_pdb	1	?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z
+MOVE	00b6cd10	split_unknown	->	agree_std	1	?resize@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXIABVCTVertexLandscapeBackground@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

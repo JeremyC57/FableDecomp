@@ -15,6 +15,7 @@
 //   operator= must be the inline FableWin.pdb Release/AddReference body (as in the landed fill 0x00B6B540): with the
 //   same-TU helpers fully visible the destructor's own-vtable store becomes dead and Release() keeps Data in ecx for the
 //   in-memory `dec [ecx+10h]` (a declared-only operator= leaves the store and splits the decrement).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR

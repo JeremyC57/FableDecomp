@@ -22,6 +22,7 @@
 //   enumerator for bank 1 has no recovered name (cast literal).
 // Classes: all from the shared headers. ~CEngineBillboardGenerator (0x00B8C7C0) and ~CEnginePrimitiveRenderUtil are compiler-made in both PDBs, so no
 //   destructor is declared. This object holds the class's tables 0x012A3BF4 / 0x012A3BFC and with them 0x00B8C7A0, 0x00B8C790 and 0x00B8C7C0.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING

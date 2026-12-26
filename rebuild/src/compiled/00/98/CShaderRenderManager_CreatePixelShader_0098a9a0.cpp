@@ -18,6 +18,7 @@
 // a named CPixelShader copied out (no NRVO) and destroyed through the inline release (DecRef / GetRefCount / delete
 // this, the landed SetQuestInfoText ReleaseTemporary idiom). The same-TU noinline growth-insert stand-in is what lets
 // VC7.1 home push_back's empty tag over the live CCharString in the dead `code` slot (declared-only: frame 0x1C).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CPIXELSHADER_COPYCTOR
 #define FABLE_RETAIL_CPIXELSHADER_CREATE_CTOR
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

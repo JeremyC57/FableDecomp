@@ -1,0 +1,14 @@
+??0CEnginePrimitiveManagerAnimatedMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+??0CEnginePrimitiveManagerStaticMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+??0CEngineScreenEffectOutlineGlow@@QAE@ABVCEngineInit@@@Z
+??0CPixelShader@@QAE@XZ
+??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
+??1CEnginePrimitiveRendererSharedData@@UAE@XZ
+??_GCEngineLandscapeRenderer@@UAEPAXI@Z
+??_GCShaderBase@@MAEPAXI@Z
+?CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ
+?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z
+?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ
+?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z

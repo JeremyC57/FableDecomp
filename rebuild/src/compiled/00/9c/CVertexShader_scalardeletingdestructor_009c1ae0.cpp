@@ -10,6 +10,7 @@
 // null test, `dec dword ptr [ecx+10h] ; jne`, the plain `delete` without a second null test, then the
 // CShaderBase vtable store and the `test byte ptr [esp+8],1` free. engine/CVertexShader.h gives the
 // 8-byte {vptr, Data} layout; it is a flat record so the polymorphic model is local.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

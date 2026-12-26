@@ -7,6 +7,7 @@
 // Shape: this destructor is the class's own (it stores 0x012A6C18); those of CEnginePrimitiveManagerSprites, CEnginePrimitiveManager
 // and CEnginePrimitiveRenderUtil are implicit and store nothing. Members go in reverse order: the shader (its vtable, the release of
 // its data, CShaderBase's vtable), then the STLport map (clear() when the count is not zero, the null-tested free of the header).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERFLARESPRITES
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS
 #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the bases' destructors are implicit and store no vftable

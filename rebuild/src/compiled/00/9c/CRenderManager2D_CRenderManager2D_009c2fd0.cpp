@@ -25,6 +25,7 @@
 // TU: the destructor is implicit; the unused DestroyOne below calls it, so that the compiler writes it out. The constructor 0x009D9A30 is only declared.
 // Header debt: engine/CRenderManagerCore.h, CShaderDataBank.h (0x13C STLport-sized vs retail 0x128 here) are
 //   flat records (vptr as data), so these two are modelled locally; the vertex shader is that of engine/CVertexShader.h.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

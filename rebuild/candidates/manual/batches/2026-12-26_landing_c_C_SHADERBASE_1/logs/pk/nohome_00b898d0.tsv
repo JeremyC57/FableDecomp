@@ -1,0 +1,8 @@
+??1CRenderStateCaptureBlock@@QAE@XZ
+??1CShaderBase@@MAE@XZ
+??1CSurface@@UAE@XZ
+?CountReferences@CPixelShaderData@@ABEKXZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?GetGPUScratchBufferTextureManager@CEngineResourceManager@@QAEAAVCGPUScratchBufferTextureManager@@XZ
+?Release@CPixelShaderData@@AAEXXZ
+?Release@CVertexShaderData@@AAEXXZ

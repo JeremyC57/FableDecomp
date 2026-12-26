@@ -15,6 +15,7 @@
 // Retail layout: ShaderBank +0x04, Shaders +0x08 (12-byte vector of CShaderBase*; mutable cache), VertexShaderDeclaration
 //   +0x34 (Ego_r.pdb +0x40: the vertex-input block's containers are smaller); CShaderBankEntry ShaderCode +0x08,
 //   VSConstantLayout +0x20 (PDB +0x28).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA

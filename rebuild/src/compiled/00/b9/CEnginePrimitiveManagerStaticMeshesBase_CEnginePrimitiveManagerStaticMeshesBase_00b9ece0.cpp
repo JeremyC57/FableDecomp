@@ -8,6 +8,8 @@
 // Callees: 0x00BEBC30 CEnginePrimitiveManagerMeshBase ctor, 0x00A62FB0 CVertexShader ctor, 0x00A5EC00 CPixelShader ctor,
 //   0x0099EBF0 CCharString(const char*,long), 0x0099EAE0 ~CCharString, 0x00A5D5F0 CShaderResource::GetVertexShader,
 //   0x00A5D720 CShaderResource::GetPixelShader, 0x009BEE00 CDisplayManager::GetPixelShaderVersion.
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER

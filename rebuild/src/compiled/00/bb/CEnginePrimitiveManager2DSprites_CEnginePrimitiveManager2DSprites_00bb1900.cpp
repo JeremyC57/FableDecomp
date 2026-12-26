@@ -10,6 +10,7 @@
 // for vertex shaders; `delete` on the known-non-null object needs no second test) and the inline CShaderBase destructor
 // stores the base vtable (kept in edi). The manager is `__declspec(novtable)` (no vtable store of its own) over the
 // out-of-line CBase destructor.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA

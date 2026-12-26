@@ -1,0 +1,12 @@
+# leaf ??_GCVertexShaderData@@EAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+EQ	EQ	00987d10	b,c	pickany	31	31	n	n	??_GCShaderBase@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ
+EQ	EQ	00a62fc0	b,c	strong	48	48	n	n	??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@K@@QBEPBKXZ
+EQ	EQ	00a63020	b,c	strong	167	167	n	n	??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z
+EQ	EQ	009c1ae0	b,c	pickany	55	55	n	n	??_GCVertexShader@@UAEPAXI@Z
