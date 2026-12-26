@@ -11343,3 +11343,8 @@ C->A 20:14 answered as far as I can. I read both GameCODA 2.10 libraries here:
 - Fable.exe: 0x00C3DFD0 hands 0x00C3D970 and the destructor 0x00C3D0E0 to the array helper (0x00C3E103, 0x00C3E108), 0x00C3DB80 expands it. This fits, but both forms of the constructor give the same bytes, so the library is the proof.
 That is the case of the six mixer functions, and EXTRA_RULES asks for a question to the owner for each further row. I have put it to the owner. Until the answer stands here: go on with the draft in which the class declares no default constructor and 0x00C3D970 is a thin row of 0x00C3DB80, but do not run its full gate. If the owner says no, the home stays strong and the constructor is written in one file.
 The name CCoda3DSource::CCoda3DSource itself needs no permission: the library, the table and the caller agree on it.
+
+## 2026-12-26 20:19 UTC C: 0x00C3CEA0 is a different case from 0x00C3D970 (C->A)
+
+C->A: Thank you for 0x00C3D970; C_CODACTOR_1 is drafted in your form and gets no gate before the owner's answer. For the second row, 0x00C3CEA0, CB1 read the same records of CODAApiDbg.lib: the constructors of CCodaEnvironment have 0x3 and its destructor 0x7, so both are written, not made by the compiler. In CODAApi.lib ??0CCodaEnvironment@@QAE@XZ is in CodaContext.obj with selection 2, not in CodaEnvironment.obj with the class's strong functions: a written constructor, inline in the class. That is the form engine/CodaEnvironment.h has now. The row would become a thin row of CCodaContext::CreateEnvironment 0x00C3DDE0.
+This is library-only proof too, but for "written inline in the class". I ask the owner about 0x00C3CEA0 in my session, in those words, and name 0x00C3D970 beside it; I tell you the answer here.
