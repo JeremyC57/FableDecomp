@@ -1,0 +1,6 @@
+# leaf ?OpenMemorySource@CCompressedMemoryDataInputStream_Retail@@QAEXPBXJJ@Z  source_a=yes  
+EQ	EQ	0052ada0	b,c	pickany	33	33	n	n	??0CCompressorZlib@@QAE@XZ
+EQ	EQ	0052ae40	b,c	pickany	30	30	n	y	??_GCCompressorZlib@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?ResetStream@CDataInputStream@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$CScopedPointer@VCCompressorZlib@@@@QAEXPAVCCompressorZlib@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CScopedPointer@VCCompressorZlib@@@@QBEPAVCCompressorZlib@@XZ

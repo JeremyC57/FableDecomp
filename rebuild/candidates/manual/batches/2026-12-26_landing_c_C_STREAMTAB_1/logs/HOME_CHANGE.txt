@@ -1,0 +1,2 @@
+HOME_CHANGE 00996d80 NODUPLICATES -> ANY, as measured (destructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records); Fable.exe stores no table of the own class, only the one of the base CDataStream through its expanded destructor (EXTRA_RULES 2026-12-19, four conditions))
+HOME_CHANGE 009c7060 NODUPLICATES -> ANY, as measured (copy constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records, argument const CCompressorZlib&); memberwise copy in Fable.exe (EXTRA_RULES 2026-12-19, extended to copy constructors 2026-12-22))

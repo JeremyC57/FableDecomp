@@ -1,0 +1,5 @@
+# leaf ??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z  source_a=yes  
+NEQ	NEQ	00993b20	b,c	pickany	29	35	n	n	??0CDataInputStream@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?ResetSource@CDataInputStream@@QAEXPBEJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NEQ	NEQ	009971a0	b,c	pickany	30	49	n	y	??_GCFileDataInputStream@@UAEPAXI@Z

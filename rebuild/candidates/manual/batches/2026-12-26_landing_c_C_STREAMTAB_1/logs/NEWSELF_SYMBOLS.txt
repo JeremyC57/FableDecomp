@@ -1,0 +1,11 @@
+??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z
+??0CCompressorZlib@@QAE@ABV0@@Z
+??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z
+??1CDataOutputStream@@UAE@XZ
+?CompressStream@CCompressorZlib@@QAEKPAXK@Z
+?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+?GetLength@CMemoryDataOutputStream@@QBEKXZ
+?GetPosition@CMemoryDataOutputStream@@UBEKXZ
+?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z
+?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ
+?WriteSLONG@CDataOutputStream@@QAEXJ@Z

@@ -36,6 +36,15 @@ public:
     // Retail opt-in (Codex pass17): both PDBs, native00a3a840 takes bool reference.
     unsigned long DecompressStream(void*,unsigned long,bool&);
 #endif
+#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
+    // Opt-in (rows 0x009967E0, 0x00A3A7F0, 0x00A3A8C0, 0x00A3ACC0): Ego_r.pdb + FableWin.pdb. Declarations only.
+    unsigned long CompressStream(void* dst, unsigned long dst_size);                       // 0x00A3A7F0
+    unsigned long FinishCompressStream(void* dst, unsigned long dst_size, bool& finished); // 0x00A3A8C0
+    void FinishCompressStream();                                                           // 0x00A3A930
+private:
+    void SetupStream(z_stream_s& stream, const void* src, unsigned long src_size, void* dst, unsigned long dst_size);   // expanded in 0x00A3ACC0
+public:
+#endif
 #ifdef FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
     // Opt-in (hand3c2, row 0x009C3C20 CFileInstaller::ProcessActiveFileForDecompression): the stream-input members the row calls,
     // spellings and parameter names from Ego_d.pdb: ?HasStreamInput@CCompressorZlib@@QBE_NXZ (retail 0x00A3A7E0),
