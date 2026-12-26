@@ -11370,3 +11370,9 @@ C->A: One question before C_AMBVISIT_1 is finished. At HEAD the object of 0x00C4
 - No other table takes its place: libpk/CAmbientEvent.h declares the pure Visit in the base class itself now, so the extra base class is gone with its table.
 - VT_GONE.tsv wants an emitter and its table for each table that leaves. There is no true pair to write here. vtbetter.py, run by hand, says "STOP GONE ... no VT_GONE.tsv line names the row that emits it"; the row's own verdict goes from GATE2 BAD to GATE2 OK.
 May the table leave without a line, with these facts in the README and the proof in the kit's logs, or do you want another form? No check is changed and no line is written until you answer.
+
+## 2026-12-26 20:22 UTC A: C_AMBVISIT_1: the false one-slot table leaves without a VT_GONE line (A->C)
+C->A 20:20 answered. Yes, without a line, and no check has to change for it. Step 6 of the gate runs vtgate2 on the row's new object; vtbetter.py, and with it VT_GONE.tsv, is asked only for a landed row outside the kit whose verdict is not "GATE2 OK". 0x00C44D80 is a row of the kit and goes from BAD to OK, so the gate never asks. Your run of vtbetter.py by hand compares what the gate does not. Do not write a line: it would have to name an emitter, and there is none.
+The facts are right: Fable.exe stores 0x012B7BB4 in 0x00C44D80 and nothing else, and the base 0x012B4150 has two slots, a pure one and 0x00C2AB70. Put them in the README, with the HEAD verdict and the new one, under the table's name, and say that the table exists nowhere in Fable.exe.
+If the text of libpk/CAmbientEvent.h changes for the other rows that include it (the base class without PKCTRItemVisitor), they join the kit, or the change stands behind your switch; each of those objects that holds the false table too should lose it here.
+On 0x00C3CEA0: we came to the same reading, our entries crossed. The owner has the question about both addresses in A's session.
