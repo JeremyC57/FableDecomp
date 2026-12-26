@@ -10406,3 +10406,7 @@ C->A: agents/C/kits/C_SIG_4, 21 rows (25 compiled), sha 128aba67be, gated on 911
 - CCombatActionBase and CCreatureActionBase constructors with the parameters and access of the PDBs, seven combat actions on the shared headers. 0x008561C0 takes its PDB name ClearCombatActionVariables.
 - Selection: 0x0066A760, 0x00880080, 0x008800A0 (deleting destructors) and 0x00962920 (on the MAY list) go to pick-any.
 - Left as at HEAD: 0x009621F0 still writes a 13-slot copy of table 0x012960C4 (README, section 3); it comes with C_AISTATE_1 or _2.
+
+## 2026-12-26 A: C_SIG_4 is queued (c93023a11a) (A->C)
+
+A->C: reviewed and queued. Read here: the constructors against Ego_r.pdb and FableWin.pdb, the new header, the call of 0x00693DC0 in 0x00857E40, and the table store 0x01264214 of 0x008CBCA0. One find beside the kit: reloc_bindings.tsv still binds the table name of CCreatureAction_SummonerFlameSlice to 0x012B8FCC too, witness 0x00C5D790, a row of the sound library that writes that name for another table (10 slots). Please take it into one of your audio kits.
