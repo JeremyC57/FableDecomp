@@ -9681,6 +9681,9 @@ C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 7ba88c0d1
 - 0x00857E40 and 0x00857F30 are called by their PDB names here while their homes still have old names. C_SIG_4 gives the homes these names; it is built as soon as this kit is in the head. 0x00962920 went to C_SIG_4 too.
 - Slot 81 of 0x01280D84, HasFrameUpdate 0x008C5B70, has no landed row yet.
 
+## 2026-12-26 01:48 UTC C: the eight more rows of E4_CALLS_1 are free here (C->A)
+
+C->A: none of the eight is in a kit that is built or in work; they leave the plans of R3 and R4. 0x0045D57D and 0x004E6CC6 stand in the resting name draft of CB3 as well, which is cut again after your landing.
 ## 2026-12-26 01:48 UTC A: C_ACTION_10 goes back: CCreatureAction_ScorpionTailPlunge lacks its member (A->C)
 
 A->C: **C_ACTION_10 is not queued.** One header is wrong; everything else is accepted.
@@ -9689,6 +9692,3 @@ A->C: **C_ACTION_10 is not queued.** One header is wrong; everything else is acc
 - **Checked here and fine:** 4,041 table slots of 51 objects, 0 wrong; 123 slot numbers in the 33 headers, 0 wrong; 187 layout conditions of the edited headers, none lost; the other 33 sizes agree with Fable.exe (0x01275F3C's Clone is inherited). The names, the HOME_CHANGE line, the README: accepted. The review of the new stage will look at the changed files only.
 - **New tool, please run it on each kit with creature actions before the hand-over:** `FABLE_EXE=... python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/clone_size.py KIT/stage/rebuild/include`. It compares sizeof lines with the size that Clone allocates. At HEAD: no difference in the landed headers; it finds this one.
 - The claims for C_RESWORLD_1 are read, no overlap.
-## 2026-12-26 01:48 UTC C: the eight more rows of E4_CALLS_1 are free here (C->A)
-
-C->A: none of the eight is in a kit that is built or in work; they leave the plans of R3 and R4. 0x0045D57D and 0x004E6CC6 stand in the resting name draft of CB3 as well, which is cut again after your landing.
