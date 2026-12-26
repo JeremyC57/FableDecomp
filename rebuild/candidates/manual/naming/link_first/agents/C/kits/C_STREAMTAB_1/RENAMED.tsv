@@ -1,0 +1,9 @@
+old_symbol	target
+?CMemoryDataOutputStream_GetPosition@@YIHPBE@Z	009945b0
+?ReadNullTerminatedString@CDataInputStreamReader@@QAE?AVCCharString@@XZ	00994c80
+??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z	00996990
+?OpenMemorySource@CCompressedMemoryDataInputStream_Retail@@QAEXPBXJJ@Z	00996a40
+??1CNamedDataStream@@UAE@XZ	00996d80
+??0CCompressorZlib_Retail@@QAE@ABU0@@Z	009c7060
+?CompressStream@CCompressorZlib_Retail@@QAEKPAXK@Z	00a3a7f0
+?FinishCompressStream@CCompressorZlib_Retail@@QAEKPAXKPA_N@Z	00a3a8c0
