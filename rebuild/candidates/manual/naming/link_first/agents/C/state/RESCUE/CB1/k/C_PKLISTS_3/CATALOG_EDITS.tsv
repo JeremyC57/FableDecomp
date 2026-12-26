@@ -1,0 +1,60 @@
+address	field	old	new
+00c1e750	Module	_global	CDriverGroup
+00c36cf0	Module	_unattributed	CGridCursor
+00c37b90	Module	CEntryHost_00c37b90	CSoundEmitter
+00c45210	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c45210	Module	_global	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c452f0	Module	_unattributed	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c45360	Module	CVtable_012b7c10	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c45380	Module	_gapscan	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c453a0	Module	_unattributed	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c453c0	Module	_gapscan	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c453e0	Module	_gapscan	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c45400	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c45400	Module	CVtable_012b7c10	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>
+00c45660	Module	CVtable_012b7ca0	CAmbientEventList
+00c456b0	Module	CVtable_012b7ca0	CAmbientEventList
+00c457a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c457a0	Module	CVtable_012b7ca0	CAmbientEventList
+00c465f0	Module	_unattributed	CRegionCollector
+00c466f0	Module	_unattributed	CRegionCollector
+00c469c0	Module	_global	PKCTRList<SRegionNode>
+00c469f0	Module	_gapscan	PKCTRList<SRegionNode>
+00c46a00	Module	_gapscan	PKCTRList<SRegionNode>
+00c46a10	Module	CTCCreatureNavigation	PKCTRList<SRegionNode>
+00c46a50	Module	CVtable_012b7d68	PKCTRList<SRegionNode>
+00c46ac0	Module	CVtable_012b7d68	PKCTRList<SRegionNode>
+00c46ae0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c46ae0	Module	_global	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>
+00c46bb0	Module	_unattributed	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>
+00c46c20	Module	CVtable_012b7db0	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>
+00c46cc0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c46cc0	Module	CVtable_012b7db0	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>
+00c46ce0	Module	CVtable_012b7df8	CRegionNodeList
+00c46d30	Module	CVtable_012b7df8	CRegionNodeList
+00c46d80	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c46d80	Module	CVtable_012b7df8	CRegionNodeList
+00c47170	Module	SContext_00c62500	CAmbientSource
+00c471c0	Module	SContext_00c62500	CAmbientSource
+00c47340	Module	_unattributed	CAmbientSource
+00c473f0	Module	_unattributed	CAmbientSource
+00c474b0	Module	_global	global
+00c474d0	Module	_global	global
+00c47820	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c47820	Module	_global	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c479a0	Module	_unattributed	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47a10	Module	CVtable_012b7ef8	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47a30	Module	_gapscan	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47a50	Module	_unattributed	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47a70	Module	_gapscan	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47a90	Module	_gapscan	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47ab0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c47ab0	Module	CVtable_012b7ef8	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>
+00c47d10	Module	CVtable_012b7f88	CAmbientTriggerList
+00c47d60	Module	CVtable_012b7f88	CAmbientTriggerList
+00c47e50	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c47e50	Module	CVtable_012b7f88	CAmbientTriggerList
+00c62140	Module	_global	CAmbientChannel
+00c62180	Module	CHandleOwner_00c62180	CAmbientChannel
+00c62340	Module	_global	CAmbientTrigger
+00c62500	Module	CHandleOwner_00c62500	CAmbientTrigger

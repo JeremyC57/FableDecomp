@@ -236,3 +236,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 01214077	C_BANK_CLASS_1	self	self	hand_port	?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	01214077	
 01214e60	C_BANK_CLASS_1	self	self	hand_port	?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z	01214e60	
 01214e75	C_BANK_CLASS_1	self	self	hand_port	?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z	01214e75	
+00c09b10	C_BANK_CLASS_1	self	self	hand_port	??1CPurgeOwnersVisitor@@UAE@XZ	00c09b10	
+00c09b20	C_BANK_CLASS_1	self	self	hand_port	??_GCPurgeOwnersVisitor@@UAEPAXI@Z	00c09b20	
+00c088c0	C_BANK_CLASS_1	binder	binder	hand_port	?Visit@CPurgeOwnersVisitor@@UAEXPAVCStreamSoundBank@@@Z	00c09b10,00c09b20	

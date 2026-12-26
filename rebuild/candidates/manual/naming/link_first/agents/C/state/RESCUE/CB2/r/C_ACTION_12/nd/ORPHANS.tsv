@@ -1,0 +1,3 @@
+symbol	row	use	verdict
+?OnItemUsed@CTCResurrectionItem@@QAEXAAVCThingCreatureBase@@@Z	006ab300	references	ORPHAN
+?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	00667d30	references	ORPHAN

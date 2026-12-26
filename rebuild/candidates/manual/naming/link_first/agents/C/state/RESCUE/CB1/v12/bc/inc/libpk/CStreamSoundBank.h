@@ -28,6 +28,13 @@
 #include "libpk/PKCTRRedblackTree.h"
 #include "libpk/CCustomDriver.h"
 #include "libpk/CDriverGroup.h"
+#ifndef FABLE_RETAIL_SAMPLE_CLASSES                                     // else the whole class, libpk/CCustomDriver.h
+struct CBufferedSample {                                                // a sample that is read from the bank file; only the key is known here
+    const unsigned long& GetPosition() const { return m_position; }
+    unsigned char _pad00[0x28];
+    unsigned long m_position;                                           // +0x28 where it starts in the file: CSoundEventManager::PlayEvent 0x00C12E50 looks it up by the position it is given
+};
+#endif
 struct CDeferredTrigger {                                               // 12 bytes, made by the bank's member 0x00C0E9E0 from a key, an offset and a length of the bank's lookup table
     const unsigned long& GetKey() const { return m_key; }
     unsigned long m_key;                                                // +0x00

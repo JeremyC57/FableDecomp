@@ -157,13 +157,13 @@ public:
 #include "libpk/CDriverGroup.h"
 inline LHA::CBank* const& CSoundAtmosChannel::GetBank() const { return reinterpret_cast<LHA::CBank* const&>(m_pGroup->m_pBank); }      // the group calls the bank's class CStreamSoundBank, which implements LHA::CBank
 #endif
-FABLE_STATIC_ASSERT(sizeof(CFlagOverride) == 12);
-FABLE_STATIC_ASSERT(sizeof(CSoundAtmosChannelList) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(PKCDeferredBank, m_channels) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(PKCDeferredBank, m_generalMixer) == 0x78);
-FABLE_STATIC_ASSERT(sizeof(PKCDeferredBank) == 0xa4);
-FABLE_STATIC_ASSERT(offsetof(CSoundAtmos, m_mixer) == 0x38);
-FABLE_STATIC_ASSERT(sizeof(CSoundAtmos) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CSoundAtmosChannel, m_mixer) == 0x40);
-FABLE_STATIC_ASSERT(sizeof(CSoundAtmosChannel) == 0x4c);
+FABLE_STATIC_ASSERT_AT(137, sizeof(CFlagOverride) == 12);
+FABLE_STATIC_ASSERT_AT(138, sizeof(CSoundAtmosChannelList) == 0x30);
+FABLE_STATIC_ASSERT_AT(139, offsetof(PKCDeferredBank, m_channels) == 0x40);
+FABLE_STATIC_ASSERT_AT(140, offsetof(PKCDeferredBank, m_generalMixer) == 0x78);
+FABLE_STATIC_ASSERT_AT(141, sizeof(PKCDeferredBank) == 0xa4);
+FABLE_STATIC_ASSERT_AT(142, offsetof(CSoundAtmos, m_mixer) == 0x38);
+FABLE_STATIC_ASSERT_AT(143, sizeof(CSoundAtmos) == 0x44);
+FABLE_STATIC_ASSERT_AT(144, offsetof(CSoundAtmosChannel, m_mixer) == 0x40);
+FABLE_STATIC_ASSERT_AT(145, sizeof(CSoundAtmosChannel) == 0x4c);
 #endif

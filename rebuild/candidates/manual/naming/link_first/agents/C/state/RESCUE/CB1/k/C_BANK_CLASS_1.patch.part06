@@ -1,3 +1,23 @@
+ //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
+@@ -1,7 +1,7 @@
+ // EH funclet @ 0x01211DFE of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
+-// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
++// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+ // Flags: /EHsc
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x16 of the parent's 43-byte `$L` block. Proof
+ //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01211E13 of LoadBank (parent @ 0x00C17260): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
 -// block and is produced by the parent's translation unit, included below (no code of its own).
 +// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CBankData (0x00C2EF30).
@@ -229,13 +249,13 @@ diff --git a/rebuild/include/libpk/PKCBinaryDataWriterStream.h b/rebuild/include
  };
 -struct PKCBinaryDataWriterStream : CRequest_00c09110 {
 +struct PKCBinaryDataWriterStream : PKSerialiseCWriter {
-     PKCBinaryDataWriterStream(void* writer);                 // 0x00C08D20
+     PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* writer);   // 0x00C08D20
      virtual bool Write(void* data, unsigned int size);       // slot 0; 0x00C088B0
      LHA::CBinaryDataWriter* m_pWriter;                       // +0x04
 diff --git a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
 --- a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
 +++ b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
-@@ -8,14 +8,15 @@
+@@ -9,14 +9,15 @@
  static bool observe;
  static unsigned stage;
  static unsigned destroyed;
@@ -255,7 +275,7 @@ diff --git a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.c
  inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
  inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
  inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
-@@ -44,10 +45,31 @@
+@@ -45,10 +46,31 @@
  inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
  inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
  inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }

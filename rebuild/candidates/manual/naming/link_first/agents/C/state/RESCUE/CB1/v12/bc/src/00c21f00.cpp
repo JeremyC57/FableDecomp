@@ -5,6 +5,7 @@
 //   CSoundEventSet::ReleaseBankBuffers 0x00C22260. libpk has no PDB or RTTI; the class name is descriptive.
 // Shape: a null test of the buffer's sample (+0), the compare of the sample's bank (+4), then the call with ecx = the buffer (`mov ecx,edx`).
 //   CStreamSoundBank (the sample's +4) and CStreamSoundBank (the pooled resource's +0x20) are two landed descriptive models of the same bank object.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
 #define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31

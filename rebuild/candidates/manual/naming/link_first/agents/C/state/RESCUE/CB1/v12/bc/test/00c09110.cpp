@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#define FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM
 #include "libpk/CSoundSystem.h"
 
 static bool observe;

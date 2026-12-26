@@ -3,6 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F010, 31 bytes.
 // Identity: slot 1 of table 0x012B2238, the abstract visitor of a list of drivers. Descriptive.
 // Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ??_GCVtable_012b2238@@UAEPAXI@Z.
+#define FABLE_RETAIL_CDRIVERVISITOR_CLASSES
 #define FABLE_RETAIL_BANK_CLASS
 #include "libpk/CStreamSoundBank.h"
 #include "libpk/CSoundSystemVisitors.h"

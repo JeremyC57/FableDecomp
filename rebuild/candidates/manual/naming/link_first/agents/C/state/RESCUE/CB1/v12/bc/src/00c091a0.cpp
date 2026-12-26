@@ -6,6 +6,7 @@
 // Identity: the only caller is CSoundSystem::Update 0x00C091F0, on its own object; the list at +0x4 of the sound system holds the sound banks, and slot 0 of the visitor
 //   0x012B1B70 calls CStreamSoundBank::DeleteUnreferencedSamples 0x00C0EC90. libpk has no PDB or RTTI; the name is descriptive (was the stand-in CActivator_00c091a0::OnActivate).
 // Shape: inline constructor (vtable only), empty inline destructor that gives the frame EH state 0; the list is an embedded member (virtual slot 10 = ForEach).
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #define FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
 #include "libpk/CSoundSystem.h"

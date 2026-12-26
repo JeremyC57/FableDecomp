@@ -27,11 +27,142 @@ index d5e1bdf0f8..f73e0f13ca 100644
  #endif
      virtual ~CDefinitionManager();
  #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23
+diff --git a/rebuild/include/engine/CHeroCombatDef.h b/rebuild/include/engine/CHeroCombatDef.h
+index 0714861e47..ace34261ed 100644
+--- a/rebuild/include/engine/CHeroCombatDef.h
++++ b/rebuild/include/engine/CHeroCombatDef.h
+@@ -59,10 +59,12 @@ public:
+  virtual void Transfer(CPersistContext & p0);
+  CHeroCombatDef(const CHeroCombatDef & p0);
+  CHeroCombatDef();
++#ifndef FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_DTOR   // opt-in: both PDBs mark the destructor compiler-generated (0x00458B9D stores no class table)
+  virtual ~CHeroCombatDef();
++#endif
+  CHeroCombatDef & operator=(const CHeroCombatDef & p0);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CHeroCombatDef)==328);
++FABLE_STATIC_ASSERT_AT(65, sizeof(CHeroCombatDef)==328);
+ #else
+ #include "engine/CParentDefClassBase.h"
+ // Raw TPI0x14e2c CParentDefClassBase; original MeleeStrikeNumFramesPauseOnHeroStrike
+diff --git a/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp b/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp
+index 419fe48cd0..5c0e6eaff2 100644
+--- a/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp
++++ b/rebuild/src/compiled/00/45/CHeroCombatDef_CHeroCombatDef_00458b9d.cpp
+@@ -1,93 +1,23 @@
+ // CHeroCombatDef::~CHeroCombatDef() -- destroy the members in reverse (the heavy-weapons stat package, the two POD vectors, the seven stat-weight maps), then the CParentDefClassBase part
+-// Leaf: ??1CHeroCombatDef
++// Leaf: ??1CHeroCombatDef@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00458B9D, length 124 bytes. Size-optimised def module (`#pragma optimize("s", on)`:
+ // `pop ecx` after each free).
+ // Label correction: catalogued as CTCAssassinRush::FinishMove (propagated). The only caller is 0x00458B84 inside the deleting
+ // destructor 0x00458B81, which sits right after CHeroCombatDef's slot-20 Sizeof 0x00458B7B (`mov eax,148h`, vtable 0x01234CF4);
+ // no vtable store of its own (def destructors run with the base's).
+-// Callees: map<EHeroTrainableStatType,long>::~map @ 0x00451763 (HeavyWeapons' StatThresholds), free @ 0x00BFEA14 (the inline
+-// vector<float>/vector<long> dtors), map<EHeroTrainableStatType,float>::~map @ 0x004517A4 (x7; catalog labels for both maps are
+-// the propagated "CActiveFile::OnReadFinished"), ~CParentDefClassBase @ 0x00430300 (tail jump; catalog "CTCInventoryItem::OnDie").
+-// Layout: Ego_r.pdb CHeroCombatDef (0x174) with retail containers: STLport maps 12 bytes (PDB 16), vectors 12 (PDB 16), the
+-// PDB members 4 bytes lower from the start (retail 0x148, slot 20): stat weights at +0x54/+0x68/+0x78/+0x9C/+0xB0/+0xC4/+0xF8,
+-// DefaultCombatAbilities +0x11C, ProjectileWeaponFirstPersonModeMaxFOVValues +0x128, HeavyWeapons +0x13C.
+-// Shape: as the landed def dtors (0x0045784B, 0x0047747C): empty body, `__forceinline` POD-vector dtors, out-of-line map
+-// dtors; no vtable store of its own (`__declspec(novtable)` on the derived def, as 0x0047747C).
+-#include "fable_compiler.h"
++// Callees: the tree destructor of map<EHeroTrainableStatType, long> 0x00451763 (HeavyWeapons), free 0x00BFEA14 (the two vectors), the tree destructor of
++//   map<EHeroTrainableStatType, float> 0x004517A4 (seven times), CParentDefClassBase::~CParentDefClassBase 0x00430300 (tail jump). The destructors of the maps, of
++//   CHeroAbilityStatPackage and of CHeroAbilityStatWeight are expanded here.
++// Naming (kit C_TABREST_1, 2026-12-26): 0x00451763 and 0x004517A4 were bound as ??1CHeroAbilityStatPackage and ??1CHeroAbilityStatWeight.
++// Shape: the compiler's own destructor (both PDBs mark it compiler-generated), so no class table is stored; it is written where it is called first, here for size.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void* memory);        // 0x00BFEA14
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-template <class T> struct CPODVector {             // retail std::vector<T> (12 bytes)
+-    T* m_first;
+-    T* m_last;
+-    T* m_end;
+-    FABLE_FORCEINLINE ~CPODVector() { if (m_first) free(m_first); }
+-};
+-class CFloatRange { public: float Min, Max; };
+-class CHeroAbilityStatWeight { public:                    // map<EHeroTrainableStatType, float> (STLport, 12 bytes)
+-    unsigned char StatWeights[12];
+-    ~CHeroAbilityStatWeight();                     // 0x004517A4
+-};
+-class CHeroAbilityStatPackage { public:                   // map<EHeroTrainableStatType, long> (STLport, 12 bytes)
+-    unsigned char StatThresholds[12];
+-    ~CHeroAbilityStatPackage();                    // 0x00451763
+-};
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER            // CHeroAbilityStatWeight with its map member
++#define FABLE_RETAIL_FIRE_RANGED_WEAPON               // the complete class
++#define FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "engine/CHeroCombatDef.h"
+ 
+-class __declspec(novtable) CHeroCombatDef : public CParentDefClassBase { public:   // vtable 0x01234CF4, retail 0x148 bytes
+-    virtual void Transfer(CPersistContext& context);              // ?Transfer@CHeroCombatDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase* other);                // ?Copy@CHeroCombatDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CHeroCombatDef@@UAEKXZ
+-    CFloatRange RangedAccuracySecondsForMaximumWithSkill;      // +0x3c
+-    CFloatRange RangedAccuracyPercentFractionWithBuildup;      // +0x44
+-    CFloatRange RangedAccuracyPercentWithStats;                // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;            // +0x54
+-    CFloatRange RangedAccuracyShakeyCursor;                    // +0x60
+-    CHeroAbilityStatWeight RangedAccuracyShakeyCursorWeighting;    // +0x68
+-    float RangedAccuracyShakeFractionOfRadius;                 // +0x74
+-    CHeroAbilityStatWeight RangedDamageMultiplierWeighting;    // +0x78
+-    float RangedDamageMultiplierSpeedWithStatParameter;        // +0x84
+-    float RangedDamageMultiplierSpeedWithDistance;             // +0x88
+-    float RangedDamageMultiplierSpeedNominalBuildup;           // +0x8c
+-    float RangedDamageMultiplierScaleNominalBuildup;           // +0x90
+-    float RangedDamageMultiplierSpeedSuperBuildup;             // +0x94
+-    float RangedDamageMultiplierScaleSuperBuildup;             // +0x98
+-    CHeroAbilityStatWeight RangedWeaponReloadSpeedWeighting;   // +0x9c
+-    CFloatRange MeleeDamageMultiplierWithStats;                // +0xa8
+-    CHeroAbilityStatWeight MeleeDamageWeighting;               // +0xb0
+-    CFloatRange HitDamageMultiplierWithStats;                  // +0xbc
+-    CHeroAbilityStatWeight HitDamageWeighting;                 // +0xc4
+-    bool MeleeFlourishValidOnMultiplierLevelIncrease;          // +0xd0
+-    long MeleeFlourishNumMultiplierLevelsPerFlourish;          // +0xd4
+-    bool MeleeFlourishAllowBreakingOfRotation;                 // +0xd8
+-    float MeleeFlourishSecondsForAvailibility;                 // +0xdc
+-    bool MeleeFlourishOneShot;                                 // +0xe0
+-    bool MeleeFlourishUsable;                                  // +0xe1
+-    bool MeleeCombatPlayStrikeSounds;                          // +0xe2
+-    float TargetingPressureFractionThresholdForToggle;         // +0xe4
+-    float MaxAngleToTurnToShootAtTargetInThirdPersonBowMode;   // +0xe8
+-    long MeleeStrikeNumFramesPauseOnHeroStrike;                // +0xec
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats;    // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting; // +0xf8
+-    float AutoBlockSkillThreshold;                             // +0x104
+-    float AutoBlockStrengthThreshold;                          // +0x108
+-    float MeleeRecoilMaintainHandednessSkillThreshold;         // +0x10c
+-    float MeleeRecoilMaintainHandednessStrengthThreshold;      // +0x110
+-    float MeleeRecoilMaintainComboChainSkillThreshold;         // +0x114
+-    float MeleeRecoilMaintainComboChainStrengthThreshold;      // +0x118
+-    CPODVector<long> DefaultCombatAbilities;                   // +0x11c
+-    CPODVector<float> ProjectileWeaponFirstPersonModeMaxFOVValues; // +0x128
+-    bool ProjectileTargetingAcquireTargetTag;                  // +0x134
+-    bool ProjectileTargetingAcquireTargetsAuto;                // +0x135
+-    bool ProjectileTargetingUseAnalogueZoom;                   // +0x136
+-    float ProjectileWeaponAnalogueZoomControlWeight;           // +0x138
+-    CHeroAbilityStatPackage HeavyWeapons;                      // +0x13c
+-    ~CHeroCombatDef();
+-};
+-
+-CHeroCombatDef::~CHeroCombatDef()
+-{
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail
++void EmitHeroCombatDefDestructor(CHeroCombatDef* definition) { definition->CHeroCombatDef::~CHeroCombatDef(); }
++}
 diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
-index d12a335c92..a84eda0bae 100644
+index d12a335c92..a6befd5475 100644
 --- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
 +++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
-@@ -1,155 +1,55 @@
+@@ -1,155 +1,50 @@
 -// CCreatureDef::CCreatureDef() -- the creature definition's default constructor: the def-class root (CResource, no manager, flag bits cleared), four empty counted pointers, two empty long vectors, the empty PhonemeAnim map, the empty DialogueVoices vector, BattleCrySound = -1, the radius-weight map and range zeroed, then PWoundMorphs / PRandomAppearanceMorph / PExpressions / PStats each reset to a freshly built default object
 -// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x006765A0, length 381 bytes (+ int3 padding), plain `ret`. Vtable 0x0125B43C (CCreatureDef,
@@ -184,10 +315,9 @@ index d12a335c92..a84eda0bae 100644
 +//   operator new 0x00BFEA1A (0x10 CWoundMorphs, 0x3C CRandomAppearanceMorph, 0x10 CExpressionSet, 0x48 CCreatureStatsDef),
 +//   CRandomAppearanceMorph::CRandomAppearanceMorph 0x0086C4D0, CCountedPointer<T>::Reset(T*) 0x00675060 (CWoundMorphs), 0x00676840
 +//   (CRandomAppearanceMorph), 0x006750D0 (CExpressionSet), 0x00673500 (CCreatureStatsDef).
-+// One file: the destructor 0x006768F0 and the deleting destructor 0x006768D0 are thin rows of this file, which stores the class table.
++// The destructor 0x006768F0 and the deleting destructor 0x006768D0 stand in a file of their own.
 +// Shape: the constructors of CDefClassBase and CSubDefClassBase are expanded over the called CResource constructor; so is the implicit
-+//   constructor of CCreatureStatsDef (both PDBs mark it compiler-generated); each Reset argument is a null-checked `new`. The destructor's
-+//   body is empty: what 0x006768F0 does is the destruction of the members and of the bases.
++//   constructor of CCreatureStatsDef (both PDBs mark it compiler-generated); each Reset argument is a null-checked `new`.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -231,19 +361,14 @@ index d12a335c92..a84eda0bae 100644
 \ No newline at end of file
 +}
 +
-+CCreatureDef::~CCreatureDef()
-+{
-+}
-+
 +#pragma optimize("s", on)   // the map members that VC7.1 writes at the end of the file have the size form in Fable.exe (0x00430022, 0x0043020A, 0x004506ED)
 diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
-index d46bbf0822..6c7f703746 100644
+index d46bbf0822..5321687da3 100644
 --- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
 +++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
-@@ -1,224 +1,8 @@
+@@ -1,224 +1,34 @@
 -// CCreatureDef::~CCreatureDef() -- the creature definition's destructor: free the radius-weight map, the DialogueVoices vector, the PhonemeAnim map and the two action/modifier vectors, release the PStats / PExpressions / PRandomAppearanceMorph / PWoundMorphs counted pointers, then run the CDefPointeeBase / CResource base destructors
 +// CCreatureDef::~CCreatureDef() -- frees the radius-weight map, the DialogueVoices vector, the PhonemeAnim map and the two vectors of longs, releases the four counted pointers, then runs the destructors of the bases
-+// Thin row of 0x006765A0: the constructor's unit, which stores the class table.
  // Leaf: ??1CCreatureDef@@UAE@XZ
 -// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 -// Retail: Fable.exe (TLC, VC7.1) @ 0x006768F0, 352 bytes (349 without padding), thiscall, ends in `jmp` to the base dtor.
@@ -463,16 +588,40 @@ index d46bbf0822..6c7f703746 100644
 -    bool AGhostIsWhatIBe;                              // +0xe8
 -    virtual ~CCreatureDef();
 -};
--
--CCreatureDef::~CCreatureDef()
--{
--}
-\ No newline at end of file
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x006768F0, 352 bytes, thiscall, ends in `jmp` to CResource::~CResource 0x009FC550. Called by the deleting
 +//   destructor 0x006768D0. Class tables: CCreatureDef 0x0125B43C, CDefPointeeBase 0x01230BA0 (the store of the expanded base destructor).
 +// Callees: _Rb_tree::_M_erase for map<EHeroTrainableStatType, float> 0x004506ED and map<CCharString, long> 0x0043020A, free 0x00BFEA14,
 +//   operator delete 0x00BFE9BC (the CCPPointerInfo blocks), CCPPointerInfo::DeleteFunc (__fastcall, through the pointer).
-+#include "../src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp"
++// Shape: the body is empty: the code is the destruction of the members and of the bases, whose destructors are expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_CCREATURESTATSDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CCREATURESTATSDEF_RTTI_DECLS
++#define FABLE_RETAIL_CCREATUREDEF_DTOR
++#define FABLE_RETAIL_CFLOATRANGE_ORIGINAL_CTOR_PASS22
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
++#define FABLE_RETAIL_CPERSISTTRAITS_CREATURE_FULL_TYPES_PASS22
++#include "fable_string.h"
++#include "engine/CCreatureDef.h"
++#include "engine/CCreatureStatsDef.h"
++#include "engine/CWoundMorphs.h"
++#include "engine/CRandomAppearanceMorph.h"
++#include "engine/CExpressionSet.h"
+ 
+ CCreatureDef::~CCreatureDef()
+ {
+-}
+\ No newline at end of file
++}
++
++#pragma optimize("s", on)   // the map members that VC7.1 writes at the end of the file have the size form in Fable.exe (0x00430022, 0x0043020A, 0x004506ED)
 diff --git a/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp
 index a0d5f7d3bc..479ac0d430 100644
 --- a/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp
@@ -482,7 +631,7 @@ index a0d5f7d3bc..479ac0d430 100644
 +// CCreatureDef::GetSizeofClass() -- the size of the definition class: 0xE8
 +// Leaf: ?GetSizeofClass@CCreatureDef@@UAEKXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x006768C0, 6 bytes: `mov eax,0E8h ; ret`; slot 20 of the class table 0x0125B43C (RTTI: CCreatureDef).
-+// Name: FableWin.pdb ?GetSizeofClass@CCreatureDef@@UAEKXZ (one PDB name set); both PDBs' class records declare the override.
++// Name: ?GetSizeofClass@CCreatureDef@@UAEKXZ in Ego_r.pdb and FableWin.pdb (both creature_def.obj); the class records of both PDBs declare the override.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -499,7 +648,7 @@ index a0d5f7d3bc..479ac0d430 100644
 +    return sizeof(CCreatureDef);
 +}
 diff --git a/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp
-index 32f362e192..79a251f46b 100644
+index 32f362e192..ab09722f9b 100644
 --- a/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp
 +++ b/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp
 @@ -1,14 +1,6 @@
@@ -519,11 +668,11 @@ index 32f362e192..79a251f46b 100644
 -}
 \ No newline at end of file
 +// CCreatureDef::`scalar deleting destructor'(unsigned int) -- calls the destructor, then operator delete when bit 0 of the flags is set
-+// Thin row of 0x006765A0: the constructor's unit, which stores the class table.
++// Thin row of 0x006768F0: the file of the destructor that it calls, which stores the class table.
 +// Leaf: ??_GCCreatureDef@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x006768D0, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0125B43C (RTTI: CCreatureDef).
 +// Callees: CCreatureDef::~CCreatureDef 0x006768F0, operator delete 0x00BFE9BC.
-+#include "../src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp"
++#include "../src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp"
 diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp
 index 458ad2d617..78ef209b11 100644
 --- a/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp

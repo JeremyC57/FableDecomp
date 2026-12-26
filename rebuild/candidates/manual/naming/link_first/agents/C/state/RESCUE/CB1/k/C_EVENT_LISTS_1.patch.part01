@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/libpk/CSoundAtmos.h b/rebuild/include/libpk/CSoundAtmos.h
-index b74cbe05c5..df0dd16021 100644
+index b74cbe05c5..dc8ac33dd9 100644
 --- a/rebuild/include/libpk/CSoundAtmos.h
 +++ b/rebuild/include/libpk/CSoundAtmos.h
 @@ -20,16 +20,21 @@
@@ -26,7 +26,7 @@ index b74cbe05c5..df0dd16021 100644
  class CInstanceRegistry;
  
  // Which faders of the mixer take part in the gain and in the pitch: a mask of the faders that are set here and their on / off bits.
-@@ -40,6 +45,8 @@ public:
+@@ -40,6 +45,8 @@
      virtual void SetPitchFaderSend(unsigned int fader, bool on);        // slot 1: 0x00C2C600
  #ifdef FABLE_RETAIL_FLAG_OVERRIDE_DESTRUCTOR_DECLARED
      virtual ~CFlagOverride();                                           // opt-in (row 0x00C38570): its unwind funclet 0x01214787 calls 0x00C147D0; declared only, so that the unit adds no copy
@@ -35,7 +35,7 @@ index b74cbe05c5..df0dd16021 100644
  #endif
      unsigned short m_pitchMask;                                         // +0x04
      unsigned short m_pitchValue;                                        // +0x06
-@@ -47,40 +54,73 @@ public:
+@@ -47,40 +54,73 @@
      unsigned short m_gainValue;                                         // +0x0A
  };
  
@@ -49,6 +49,18 @@ index b74cbe05c5..df0dd16021 100644
 -    virtual int IsKeyEqual(const void* key, const void* item) const;
 -    virtual int IsKeyLess(const void* key, const void* item) const;
 -    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree
+-};
+-class CSoundAtmosBankChannelList : public PKCTRList<CSoundAtmosChannel> {   // table 0x012B28D8: every channel of the system, keyed by the bank its group belongs to
+-public:
+-    CSoundAtmosBankChannelList();
+-    virtual int IsEqual(const void* a, const void* b) const;
+-    virtual int IsLess(const void* a, const void* b) const;
+-    virtual int IsKeyEqual(const void* key, const void* item) const;
+-    virtual int IsKeyLess(const void* key, const void* item) const;
+-    virtual void TransferAllFrom(PKCTRList<CSoundAtmosChannel>* source);                    // slot 16: 0x00C15540
+-    virtual CSoundAtmosChannel* FindByKey(LHA::CBank* const& bank);                         // slot 17: 0x00C155B0
+-    CSoundAtmosChannel* FindBankChannel(LHA::CBank* bank) { return FindByKey(bank); }       // the bank by value: retail copies it into a new local for every call (0x00C14AD0)
+-    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree
 +    CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain);                // 0x00C38570
 +    virtual void DeleteMe();                                            // slot 0: 0x00C38410
 +    virtual void SetGain(float gain, float time);                       // slot 1: 0x00C38600
@@ -61,18 +73,11 @@ index b74cbe05c5..df0dd16021 100644
 +    CRampedParam m_gain;                                                // +0x0C
 +    CFlagOverride m_mixer;                                              // +0x40
  };
--class CSoundAtmosBankChannelList : public PKCTRList<CSoundAtmosChannel> {   // table 0x012B28D8: every channel of the system, keyed by the bank its group belongs to
-+
+ 
+-// The atmosphere system (LHA::CAtmosSystem, table 0x012B29F8, constructor 0x00C14E40, 0xA4 bytes), as far as its atmospheres use it.
 +// The two lists of the atmosphere system.
 +class CSoundAtmosList : public PKCTRUnkeyedList<CSoundAtmos> {          // table 0x012B29B0; its base has 0x012B2920
- public:
--    CSoundAtmosBankChannelList();
--    virtual int IsEqual(const void* a, const void* b) const;
--    virtual int IsLess(const void* a, const void* b) const;
--    virtual int IsKeyEqual(const void* key, const void* item) const;
--    virtual int IsKeyLess(const void* key, const void* item) const;
--    virtual void TransferAllFrom(PKCTRList<CSoundAtmosChannel>* source);                    // slot 16: 0x00C15540
--    virtual CSoundAtmosChannel* FindByKey(LHA::CBank* const& bank);                         // slot 17: 0x00C155B0
++public:
 +    CSoundAtmosList(PKCTRAllocator* allocator) : PKCTRUnkeyedList<CSoundAtmos>(&m_tree), m_tree(allocator) { }                             // 0x00C15900
 +    virtual ~CSoundAtmosList() { }                                      // 0x00C15950
 +    PKCTRRedblackTree m_tree;                                           // +0x08
@@ -81,12 +86,10 @@ index b74cbe05c5..df0dd16021 100644
 +public:
 +    CSoundAtmosBankChannelList(PKCTRAllocator* allocator) : PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>(&m_tree), m_tree(allocator) { }     // 0x00C159A0
 +    virtual ~CSoundAtmosBankChannelList() { }                           // 0x00C154F0
-     CSoundAtmosChannel* FindBankChannel(LHA::CBank* bank) { return FindByKey(bank); }       // the bank by value: retail copies it into a new local for every call (0x00C14AD0)
--    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree
++    CSoundAtmosChannel* FindBankChannel(LHA::CBank* bank) { return FindByKey(bank); }       // the bank by value: retail copies it into a new local for every call (0x00C14AD0)
 +    PKCTRRedblackTree m_tree;                                           // +0x08
- };
- 
--// The atmosphere system (LHA::CAtmosSystem, table 0x012B29F8, constructor 0x00C14E40, 0xA4 bytes), as far as its atmospheres use it.
++};
++
 +// Two counters the constructor of the system sets to nothing and to its limit; no landed function reads them.
 +struct CAtmosLimits {
 +    CAtmosLimits(long first, long second);                              // 0x00C2D0C0
@@ -128,7 +131,7 @@ index b74cbe05c5..df0dd16021 100644
      CFlagOverride m_generalMixer;                                       // +0x78 GetGeneralMixerConfiguration 0x00C147F0
      CFlagOverride m_ambientMixer;                                       // +0x84 GetAmbientMixerConfiguration 0x00C14800
      CFlagOverride m_sfxMixer;                                           // +0x90 GetSFXMixerConfiguration 0x00C14810
-@@ -89,15 +129,10 @@ public:
+@@ -89,15 +129,10 @@
  };
  
  // The channels of one atmosphere, in no order but that of their addresses.
@@ -146,7 +149,7 @@ index b74cbe05c5..df0dd16021 100644
      PKCTRRedblackTree m_tree;                                           // +0x08
  };
  
-@@ -112,28 +147,16 @@ public:
+@@ -112,35 +147,23 @@
      virtual LHA::CMixerConfiguration* GetMixerConfiguration();          // slot 5: 0x00C2C730
      virtual int AddToMapSystem(unsigned int id, float a, float b, float c, float d, float e);                                       // slot 6: 0x00C2CA40
      virtual ~CSoundAtmos();                                             // 0x00C2CC60; slot 7: 0x00C2D0A0
@@ -176,28 +179,44 @@ index b74cbe05c5..df0dd16021 100644
 -    CRampedParam m_gain;                                                // +0x0C
 -    CFlagOverride m_mixer;                                              // +0x40
 -};
- FABLE_STATIC_ASSERT(sizeof(CFlagOverride) == 12);
- FABLE_STATIC_ASSERT(sizeof(CSoundAtmosChannelList) == 0x30);
- FABLE_STATIC_ASSERT(offsetof(PKCDeferredBank, m_channels) == 0x40);
+-FABLE_STATIC_ASSERT(sizeof(CFlagOverride) == 12);
+-FABLE_STATIC_ASSERT(sizeof(CSoundAtmosChannelList) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(PKCDeferredBank, m_channels) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(PKCDeferredBank, m_generalMixer) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(PKCDeferredBank) == 0xa4);
+-FABLE_STATIC_ASSERT(offsetof(CSoundAtmos, m_mixer) == 0x38);
+-FABLE_STATIC_ASSERT(sizeof(CSoundAtmos) == 0x44);
+-FABLE_STATIC_ASSERT(offsetof(CSoundAtmosChannel, m_mixer) == 0x40);
+-FABLE_STATIC_ASSERT(sizeof(CSoundAtmosChannel) == 0x4c);
++FABLE_STATIC_ASSERT_AT(137, sizeof(CFlagOverride) == 12);
++FABLE_STATIC_ASSERT_AT(138, sizeof(CSoundAtmosChannelList) == 0x30);
++FABLE_STATIC_ASSERT_AT(139, offsetof(PKCDeferredBank, m_channels) == 0x40);
++FABLE_STATIC_ASSERT_AT(140, offsetof(PKCDeferredBank, m_generalMixer) == 0x78);
++FABLE_STATIC_ASSERT_AT(141, sizeof(PKCDeferredBank) == 0xa4);
++FABLE_STATIC_ASSERT_AT(142, offsetof(CSoundAtmos, m_mixer) == 0x38);
++FABLE_STATIC_ASSERT_AT(143, sizeof(CSoundAtmos) == 0x44);
++FABLE_STATIC_ASSERT_AT(144, offsetof(CSoundAtmosChannel, m_mixer) == 0x40);
++FABLE_STATIC_ASSERT_AT(145, sizeof(CSoundAtmosChannel) == 0x4c);
+ #endif
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -49,13 +49,8 @@
+@@ -49,6 +49,7 @@
  #endif
  };
  #endif
--struct PKCDeferredBank {
--    struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
--    PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
--    unsigned char Head[8];
--    MapOwner* Owner;
--    unsigned char State[0x98];
--};
-+// PKCDeferredBank, the atmosphere system, stands in libpk/CSoundAtmos.h (kit C_EVENT_LISTS_1).
-+
- // The write stream of ExtractMetaData and its interface (0x012B1B40, 0x012B1AA0) stand in a header of their own (kit C_PKTABLES_7).
++#ifndef FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS    // opt-in (kit C_EVENT_LISTS_1): the row takes the class of the atmosphere system from libpk/CSoundAtmos.h
+ struct PKCDeferredBank {
+     struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
+     PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
+@@ -56,6 +57,7 @@
+     MapOwner* Owner;
+     unsigned char State[0x98];
+ };
++#endif
+ #ifdef FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM   // opt-in (kit C_PKTABLES_7, row 0x00C09110): the write stream of ExtractMetaData with its class tables 0x012B1B40 and 0x012B1AA0
  #include "libpk/PKCBinaryDataWriterStream.h"
- 
+ #else
 diff --git a/rebuild/include/libpk/LHA_CChannel.h b/rebuild/include/libpk/LHA_CChannel.h
 index 1a72f2f051..f2c39536e6 100644
 --- a/rebuild/include/libpk/LHA_CChannel.h
@@ -225,11 +244,14 @@ index 1a72f2f051..f2c39536e6 100644
  };
  }
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Initialize00c08b80_00c08b80.cpp b/rebuild/src/compiled/00/c0/unattributed_Initialize00c08b80_00c08b80.cpp
-index fc1756f7b3..087984640c 100644
+index fc1756f7b3..45224013b8 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Initialize00c08b80_00c08b80.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Initialize00c08b80_00c08b80.cpp
-@@ -3,15 +3,17 @@
+@@ -1,17 +1,20 @@
+ // Leaf: ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
  // Descriptive: libpk sound system. Slot and lifetime evidence in 00C16580.
++#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
  #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
  #include "libpk/CSoundSystem.h"
 +#include "libpk/CSoundAtmos.h"
@@ -2725,12 +2747,3 @@ index 98774d9630..4ae6252e97 100644
 -// TU: a pick-any COMDAT of the translation unit of 0x00C2CBD0 CEventScript::CEventScript, included below with no code of its own
 -//   (the nf251 0x00B2AB10 / 0x00BBBBA0 thin-row pattern).
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D0A0, 30 bytes.
-+// Identity: slot 7 of LHA::CAtmos (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B46FC; the class name CSoundAtmos is descriptive.
-+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??_GCEventScript@@UAEPAXI@Z.
-+// Option S thin row (no home change): the unit of 0x00C2CBD0 emits this function.
- #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
-diff --git a/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp b/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp
-index d0578d8f13..a1a3ca9e43 100644
---- a/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp
-+++ b/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp
-@@ -1,59 +1,28 @@

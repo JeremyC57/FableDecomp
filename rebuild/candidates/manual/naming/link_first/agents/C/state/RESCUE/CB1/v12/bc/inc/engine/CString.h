@@ -26,7 +26,11 @@ class CString {
 public:
     char* m_pchData;
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#ifdef FABLE_RETAIL_CSTRING_APPEND_POINTER
     CString& __fastcall operator<<(const void* pointer);       // 0x00C0DF20: appends the pointer itself with "%p"
+#else
+    CString& __fastcall operator<<(const unsigned short* text); // Native C0DF20 wide appender.
+#endif
 #endif
 #if defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
     // Actual MFC methods called by native decoder classification C73A00.

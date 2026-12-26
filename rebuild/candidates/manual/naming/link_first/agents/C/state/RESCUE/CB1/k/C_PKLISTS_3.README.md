@@ -1,6 +1,6 @@
 # C_PKLISTS_3: the emitter, the source and the region map of the audio library write whole class tables
 
-Account C link-first kit, 85 rows. 55 are edited. 30 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 85 rows. 55 are edited. 30 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys.
 
 ## Why
 
@@ -118,9 +118,15 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: libpk/CAmbientEventItem.h, libpk/CAmbientEventList.h, libpk/CRegionNodeList.h and libpk/CRegionMap.h. Changed, each by an opt-in that is off by default: libpk/CAmbientEvent.h (FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME), CAmbientTrigger.h (FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME), SRegionLookupKey.h (FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR), CGridCursorOwners.h (FABLE_RETAIL_CREGIONMAP_NODES), CGridCursor.h (the declaration of `CountCells`) CDriverGroup.h (FABLE_RETAIL_CDRIVERGROUP_COUNTS) and CRegionVisitors.h (FABLE_RETAIL_C2DVECTORI_TOFLOAT: the declaration of `ToC2DVectorF` 0x00C620B0 in its `C2DVectorI`, which 0x00C466F0 uses in place of a class of its own). 0x00C47340 and 0x00C473F0 use the switch FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME of libpk/CAmbientSource.h, which C_PKTABLES_3 brought in.
+New: libpk/CAmbientEventItem.h, libpk/CAmbientEventList.h, libpk/CRegionNodeList.h and libpk/CRegionMap.h. Changed, each by an opt-in that is off by default: libpk/CAmbientEvent.h (FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME), CAmbientTrigger.h (FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME), SRegionLookupKey.h (FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR), CGridCursorOwners.h (FABLE_RETAIL_CREGIONMAP_NODES), CGridCursor.h (the declaration of `CountCells`), CDriverGroup.h (FABLE_RETAIL_CDRIVERGROUP_COUNTS) and CRegionVisitors.h (FABLE_RETAIL_C2DVECTORI_TOFLOAT: the declaration of `ToC2DVectorF` 0x00C620B0 in its `C2DVectorI`, which 0x00C466F0 uses in place of a class of its own). No other landed file reads another text through these headers. 0x00C47340 and 0x00C473F0 use the switch FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME of libpk/CAmbientSource.h, which C_PKTABLES_3 brought in.
 
-Headers that another kit of account C changes too, with the order: libpk/CAmbientEvent.h (after C_PKTABLES_5), libpk/CGridCursor.h (after C_PKTABLES_5), libpk/CDriverGroup.h (before C_BANK_CLASS_1).
+Headers that another kit of account C changes too:
+
+- libpk/CAmbientEvent.h, with C_PKTABLES_5 (landed). Its switch FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS declares two members, `RemoveAll` 0x00C61C50 of the array and `ClearCells` 0x00C44B40 of the emitter. The switch of this kit, FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME, declares the constructor, the destructor and the other members of the emitter and gives its data members their classes. This kit also moves `CPKVoiceHandle` and `CAmbientEvent` into libpk/CAmbientEventItem.h, which the header includes at the same place.
+- libpk/CGridCursor.h, with C_PKTABLES_5 (landed). Its switch FABLE_RETAIL_CGRIDCURSOR_VISITORS takes the class of the visitors from libpk/CResourceWorldVisitor.h. This kit declares `CountCells` 0x00C36CF0, under FABLE_RETAIL_CREGIONMAP_NODES or FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME.
+- libpk/CDriverGroup.h, with C_BANK_CLASS_1, which comes later.
+
+libpk/CGridCursorOwners.h has at HEAD a model of `CRegionMap` of fifteen words. With FABLE_RETAIL_CREGIONMAP_NODES it takes the whole class from libpk/CRegionMap.h in its place, so no file has both. The files that do not set the switch keep the short model.
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
@@ -190,25 +196,118 @@ LEAFEQ_SITE.tsv has 14 lines for 14 unwind rows of 3 functions. At HEAD each of 
 | 4 | 0x012156C1 | 0x00C47820 | `PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::~PKCTRMultiKeyedList` | yes |
 | | the unwind rows, each with its number of lines | 0x012156A0: 1, 0x012156AB: 1, 0x012156B6: 1, 0x012156BE: 1 | | |
 
+## Class tables that no landed row binds at HEAD
+
+The objects also write the tables of the base classes. Five of them had no line in rebuild/oracles/reloc_bindings.tsv, and libpk has no RTTI, so the gate cannot check them by itself. TABLE_CHANGES.tsv adds the five lines, and VT_ACCEPT.tsv has a record for each of the 35 rows that hold one of them, for this reason only: no landed row binds the address, there is no type descriptor, and every slot was read and is equal (logs/vtnortti_*.txt). HEAD bound the name of `PKCTRList<SRegionNode>` to 0x012B7DF8, which is the table of `CRegionNodeList`; its own table is 0x012B7D68, stored at 0x00C469D6.
+
+| Table | Class | Stored at |
+|---|---|---|
+| 0x012B7C10 | `PKCTRMultiKeyedList<class CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime(void) const>` | 0x00C452D9 |
+| 0x012B7DB0 | `PKCTRKeyedList<struct SRegionNode, struct SRegionLookupKey, &SRegionNode::GetKey(void) const>` | 0x00C46B99 |
+| 0x012B7EF8 | `PKCTRMultiKeyedList<class CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime(void) const>` | 0x00C47989 |
+
+| Slot | 0x012B7C10 | 0x012B7DB0 | 0x012B7EF8 |
+|---|---|---|---|
+| 0 | 0x00C45380 PKCTRMultiKeyedList::IsEqual | 0x00C46C40 PKCTRKeyedList::IsEqual | 0x00C47A30 PKCTRMultiKeyedList::IsEqual |
+| 1 | 0x00C453A0 PKCTRMultiKeyedList::IsLess | 0x00C46C60 PKCTRKeyedList::IsLess | 0x00C47A50 PKCTRMultiKeyedList::IsLess |
+| 2 | 0x00C453C0 PKCTRMultiKeyedList::IsKeyEqual | 0x00C46C80 PKCTRKeyedList::IsKeyEqual | 0x00C47A70 PKCTRMultiKeyedList::IsKeyEqual |
+| 3 | 0x00C453E0 PKCTRMultiKeyedList::IsKeyLess | 0x00C46CA0 PKCTRKeyedList::IsKeyLess | 0x00C47A90 PKCTRMultiKeyedList::IsKeyLess |
+| 4 | 0x00C45400 PKCTRMultiKeyedList::deleting destructor | 0x00C46CC0 PKCTRKeyedList::deleting destructor | 0x00C47AB0 PKCTRMultiKeyedList::deleting destructor |
+| 5 | 0x00C45120 PKCTRList::MorphToArray | 0x00C469F0 PKCTRList::MorphToArray | 0x00C47620 PKCTRList::MorphToArray |
+| 6 | 0x00C45130 PKCTRList::MorphToTree | 0x00C46A00 PKCTRList::MorphToTree | 0x00C47630 PKCTRList::MorphToTree |
+| 7 | 0x00C45140 PKCTRList::Find | 0x00C46A10 PKCTRList::Find | 0x00C47640 PKCTRList::Find |
+| 8 | 0x00C45160 PKCTRList::Remove | 0x00C46A30 PKCTRList::Remove | 0x00C47660 PKCTRList::Remove |
+| 9 | 0x00C45180 PKCTRList::Add | 0x00C46A50 PKCTRList::Add | 0x00C47680 PKCTRList::Add |
+| 10 | 0x00C45220 PKCTRList::ForEach | 0x00C46AF0 PKCTRList::ForEach | 0x00C47830 PKCTRList::ForEach |
+| 11 | 0x00C451A0 PKCTRList::GetFirst | 0x00C46A70 PKCTRList::GetFirst | 0x00C476A0 PKCTRList::GetFirst |
+| 12 | 0x00C451B0 PKCTRList::GetLast | 0x00C46A80 PKCTRList::GetLast | 0x00C476B0 PKCTRList::GetLast |
+| 13 | 0x00C451C0 PKCTRList::GetItemByIndex | 0x00C46A90 PKCTRList::GetItemByIndex | 0x00C476C0 PKCTRList::GetItemByIndex |
+| 14 | 0x00C451D0 PKCTRList::Reserve | 0x00C46AA0 PKCTRList::Reserve | 0x00C476D0 PKCTRList::Reserve |
+| 15 | 0x00C451E0 PKCTRList::GetCount | 0x00C46AB0 PKCTRList::GetCount | 0x00C476E0 PKCTRList::GetCount |
+| 16 | 0x00C452F0 PKCTRMultiKeyedList::TransferAllFrom | 0x00C46BB0 PKCTRKeyedList::TransferAllFrom | 0x00C479A0 PKCTRMultiKeyedList::TransferAllFrom |
+| 17 | 0x00C45360 PKCTRMultiKeyedList::FindByKey | 0x00C46C20 PKCTRKeyedList::FindByKey | 0x00C47A10 PKCTRMultiKeyedList::FindByKey |
+
+| Table | Class | Stored at |
+|---|---|---|
+| 0x012B7BC8 | `PKCTRList<class CAmbientEvent>` | 0x00C45106 |
+| 0x012B7D68 | `PKCTRList<struct SRegionNode>` | 0x00C469D6 |
+
+| Slot | 0x012B7BC8 | 0x012B7D68 |
+|---|---|---|
+| 0 | 0x00BFEA08 __purecall | 0x00BFEA08 __purecall |
+| 1 | 0x00BFEA08 __purecall | 0x00BFEA08 __purecall |
+| 2 | 0x00BFEA08 __purecall | 0x00BFEA08 __purecall |
+| 3 | 0x00BFEA08 __purecall | 0x00BFEA08 __purecall |
+| 4 | 0x00C451F0 PKCTRList::deleting destructor | 0x00C46AC0 PKCTRList::deleting destructor |
+| 5 | 0x00C45120 PKCTRList::MorphToArray | 0x00C469F0 PKCTRList::MorphToArray |
+| 6 | 0x00C45130 PKCTRList::MorphToTree | 0x00C46A00 PKCTRList::MorphToTree |
+| 7 | 0x00C45140 PKCTRList::Find | 0x00C46A10 PKCTRList::Find |
+| 8 | 0x00C45160 PKCTRList::Remove | 0x00C46A30 PKCTRList::Remove |
+| 9 | 0x00C45180 PKCTRList::Add | 0x00C46A50 PKCTRList::Add |
+| 10 | 0x00C45220 PKCTRList::ForEach | 0x00C46AF0 PKCTRList::ForEach |
+| 11 | 0x00C451A0 PKCTRList::GetFirst | 0x00C46A70 PKCTRList::GetFirst |
+| 12 | 0x00C451B0 PKCTRList::GetLast | 0x00C46A80 PKCTRList::GetLast |
+| 13 | 0x00C451C0 PKCTRList::GetItemByIndex | 0x00C46A90 PKCTRList::GetItemByIndex |
+| 14 | 0x00C451D0 PKCTRList::Reserve | 0x00C46AA0 PKCTRList::Reserve |
+| 15 | 0x00C451E0 PKCTRList::GetCount | 0x00C46AB0 PKCTRList::GetCount |
+
+| Row with a record | Tables in it |
+|---|---|
+| 0x00C44EB0 | 0x012B7BC8, 0x012B7C10 |
+| 0x00C45210 | 0x012B7BC8, 0x012B7C10 |
+| 0x00C45400 | 0x012B7BC8, 0x012B7C10 |
+| 0x00C45660 | 0x012B7BC8, 0x012B7C10 |
+| 0x00C456B0 | 0x012B7BC8, 0x012B7C10 |
+| 0x00C457A0 | 0x012B7BC8, 0x012B7C10 |
+| 0x00C467D0 | 0x012B7D68, 0x012B7DB0 |
+| 0x00C46AC0 | 0x012B7D68 |
+| 0x00C46AE0 | 0x012B7D68, 0x012B7DB0 |
+| 0x00C46CC0 | 0x012B7D68, 0x012B7DB0 |
+| 0x00C46CE0 | 0x012B7D68, 0x012B7DB0 |
+| 0x00C46D30 | 0x012B7D68, 0x012B7DB0 |
+| 0x00C46D80 | 0x012B7D68, 0x012B7DB0 |
+| 0x00C47340 | 0x012B7EF8 |
+| 0x00C47820 | 0x012B7EF8 |
+| 0x00C47AB0 | 0x012B7EF8 |
+| 0x00C47D10 | 0x012B7EF8 |
+| 0x00C47D60 | 0x012B7EF8 |
+| 0x00C47E50 | 0x012B7EF8 |
+| 0x01215369 | 0x012B7BC8, 0x012B7C10 |
+| 0x01215374 | 0x012B7BC8, 0x012B7C10 |
+| 0x0121537F | 0x012B7BC8, 0x012B7C10 |
+| 0x01215387 | 0x012B7BC8, 0x012B7C10 |
+| 0x01215392 | 0x012B7BC8, 0x012B7C10 |
+| 0x01215460 | 0x012B7BC8, 0x012B7C10 |
+| 0x01215480 | 0x012B7BC8, 0x012B7C10 |
+| 0x01215575 | 0x012B7D68, 0x012B7DB0 |
+| 0x012155D0 | 0x012B7D68, 0x012B7DB0 |
+| 0x012155F0 | 0x012B7D68, 0x012B7DB0 |
+| 0x01215670 | 0x012B7EF8 |
+| 0x01215678 | 0x012B7EF8 |
+| 0x01215683 | 0x012B7EF8 |
+| 0x0121568B | 0x012B7EF8 |
+| 0x01215750 | 0x012B7EF8 |
+| 0x01215770 | 0x012B7EF8 |
+
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** 51 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 37 homes, 0x00C45210, 0x00C452F0, 0x00C45360, 0x00C45380, 0x00C453A0, 0x00C453C0, 0x00C453E0, 0x00C45400, 0x00C45660, 0x00C456B0, 0x00C457A0, 0x00C469C0, 0x00C469F0, 0x00C46A00, 0x00C46A10, 0x00C46A50, 0x00C46AC0, 0x00C46AE0, 0x00C46BB0, 0x00C46C20, 0x00C46CC0, 0x00C46CE0, 0x00C46D30, 0x00C46D80, 0x00C474B0, 0x00C474D0, 0x00C47820, 0x00C479A0, 0x00C47A10, 0x00C47A30, 0x00C47A50, 0x00C47A70, 0x00C47A90, 0x00C47AB0, 0x00C47D10, 0x00C47D60, 0x00C47E50, go from strong to pick-any. 9 of them are deleting destructors (0x00C45400 0x00C457A0 0x00C46AC0 0x00C46CC0 0x00C46D80 0x00C474B0 0x00C474D0 0x00C47AB0 0x00C47E50), which VC7.1 always makes pick-any. 22 are members of class templates (0x00C45210 0x00C452F0 0x00C45360 0x00C45380 0x00C453A0 0x00C453C0 0x00C453E0 0x00C469C0 0x00C469F0 0x00C46A00 0x00C46A10 0x00C46A50 0x00C46AE0 0x00C46BB0 0x00C46C20 0x00C47820 0x00C479A0 0x00C47A10 0x00C47A30 0x00C47A50 0x00C47A70 0x00C47A90): the language rule makes them pick-any. 6 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x00C45660 0x00C456B0 0x00C46CE0 0x00C46D30 0x00C47D10 0x00C47D60). The 6 unwind rows of such a home change with it: 0x01215460 0x01215480 0x012155D0 0x012155F0 0x01215750 0x01215770. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 85 rows have a test and pass it with the text of the kit (kit_tests.log). Only the test of 0x00C1E750 links the object of its row. The other 84 pass without it: they print a line or check a model of their own. The bytes of every row are proved by the comparison with Fable.exe, not by its test.
+- **Rows that include the headers or a changed source (--headers).** 1009 landed rows outside the kit include one of the 7 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 85 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 87 addresses that got a name: 54 end as agree_descriptive, 18 end as agree_std, 15 end as agree_unverified.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): no name of this kit has another signature in the PDBs. The library itself has no PDB record, so the check covers only names that a PDB set has.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 85 rows proved.
 
 **Open work.** The handle table that 0x00C62180 and 0x00C62500 get from their source has a stand-in class of its own in each of the two rows, as at HEAD.
 
