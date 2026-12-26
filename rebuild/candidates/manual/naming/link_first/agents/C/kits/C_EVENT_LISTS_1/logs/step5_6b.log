@@ -1,0 +1,93 @@
+step4 regrade 170 / 170
+CALLTARGETS C_EVENT_LISTS_1: 377 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 54 funclet rows left out
+ROWDATA C_EVENT_LISTS_1: 159 rows read, 20 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_EVENT_LISTS_1 159 objects
+step5 C_EVENT_LISTS_1 135 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 93 new selves (orphan cache census)
+strong-definition pre-check: 135 row objects, 62 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 125 new selves (0 homes define no copy, 0 anonymous-namespace), 16453 candidate objects read (2 landed compiled, 0 not compilable), 182 define the self: 182 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c15110 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c15150 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ
+SELECTION_CHANGE 00c15170 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ
+SELECTION_CHANGE 00c151a0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+SELECTION_CHANGE 00c151b0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+SELECTION_CHANGE 00c151c0 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z
+SELECTION_CHANGE 00c15200 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+SELECTION_CHANGE 00c15270 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c15440 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ
+SELECTION_CHANGE 00c154f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundAtmosBankChannelList@@UAE@XZ
+SELECTION_CHANGE 00c15540 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+SELECTION_CHANGE 00c155b0 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAVCSoundAtmosChannel@@ABQAVCBank@LHA@@@Z
+SELECTION_CHANGE 00c155d0 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c155f0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15620 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15640 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundAtmosBankChannelList@@UAEPAXI@Z
+SELECTION_CHANGE 00c156a0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEXPAV?$PKCTRList@VCSoundAtmos@@@@@Z
+SELECTION_CHANGE 00c15710 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15730 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c15740 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c157f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c158a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c158e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c15900 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c15950 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundAtmosList@@UAE@XZ
+SELECTION_CHANGE 00c159a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c159f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundAtmosList@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c6e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFlagOverride@@UAEPAXI@Z
+SELECTION_CHANGE 00c2cd50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c2cdc0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+SELECTION_CHANGE 00c2ce30 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ce50 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ce60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2cf10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2cfc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c2cfe0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01211b10 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundAtmosBankChannelList@@UAE@XZ
+SELECTION_CHANGE 01211b30 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01211b50 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01211b70 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01211b90 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundAtmosList@@UAE@XZ
+SELECTION_CHANGE 01211bb0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213a40 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01213a60 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01213a80 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE summary: 135 rows measured, 89 unchanged, 46 changed, 0 not measured
+ 
+00c147d0 as recorded in VT_ACCEPT.tsv
+00c15170 as recorded in VT_ACCEPT.tsv
+00c15270 as recorded in VT_ACCEPT.tsv
+00c15440 as recorded in VT_ACCEPT.tsv
+00c154f0 as recorded in VT_ACCEPT.tsv
+00c15660 as recorded in VT_ACCEPT.tsv
+00c158a0 as recorded in VT_ACCEPT.tsv
+00c158e0 as recorded in VT_ACCEPT.tsv
+00c15900 as recorded in VT_ACCEPT.tsv
+00c15950 as recorded in VT_ACCEPT.tsv
+00c159a0 as recorded in VT_ACCEPT.tsv
+00c159f0 as recorded in VT_ACCEPT.tsv
+00c2c700 as recorded in VT_ACCEPT.tsv
+00c2c710 as recorded in VT_ACCEPT.tsv
+00c2cbd0 as recorded in VT_ACCEPT.tsv
+00c2cd90 as recorded in VT_ACCEPT.tsv
+00c2cfc0 as recorded in VT_ACCEPT.tsv
+00c2cfe0 as recorded in VT_ACCEPT.tsv
+00c2d030 as recorded in VT_ACCEPT.tsv
+00c2d080 as recorded in VT_ACCEPT.tsv
+00c2d0a0 as recorded in VT_ACCEPT.tsv
+01211b10 as recorded in VT_ACCEPT.tsv
+01211b70 as recorded in VT_ACCEPT.tsv
+01211b90 as recorded in VT_ACCEPT.tsv
+01211bb0 as recorded in VT_ACCEPT.tsv
+012139db as recorded in VT_ACCEPT.tsv
+012139e3 as recorded in VT_ACCEPT.tsv
+012139eb as recorded in VT_ACCEPT.tsv
+012139f6 as recorded in VT_ACCEPT.tsv
+01213a80 as recorded in VT_ACCEPT.tsv
+01213aa0 as recorded in VT_ACCEPT.tsv
+step6 C_EVENT_LISTS_1: 78 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
