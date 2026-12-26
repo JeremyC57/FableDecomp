@@ -1,0 +1,5 @@
+00b81e00.obj ??_7CEnginePrimitiveSimulationInfo@@6B@ retail 012a398c slots 2 OK notes 0
+  0 OK 00b84070 ??_ECEnginePrimitiveSimulationInfo@@UAEPAXI@Z ??_G bytes EQ (39)
+00b81e00.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

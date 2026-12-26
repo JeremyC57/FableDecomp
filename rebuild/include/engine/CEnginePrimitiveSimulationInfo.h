@@ -11,6 +11,10 @@
 #include "engine/CEngineSimulationBase.h"
 class CEnginePrimitiveSimulationInfo : public CIVCountedPointeeBase {
 public:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVESIMULATIONINFO_CTOR_DECL
+    // Opt-in (row 0x00B81E00): ??0CEnginePrimitiveSimulationInfo@@QAE@XZ (Ego_r.pdb, FableWin.pdb). The destructor is compiler-made in both PDBs.
+    CEnginePrimitiveSimulationInfo();                                    // 0x00B81E00
+#endif
     void RunSimulation();                                                // 0x00B80B40
     void Clear();                                                        // 0x00B81E20
     CArray<CCountedPointer<CEngineSimulationBase> > Simulations;         // +0x08

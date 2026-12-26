@@ -1,0 +1,7 @@
+0084b080.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0084b080.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+0084b080.obj ??_7CEventOpenedChest@NEntityEvents@@6B@ retail 01274258 slots 5 OK notes 0
+  0 OK 0084b0d0 ??_ECEventOpenedChest@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (39)
+GATE2 OK

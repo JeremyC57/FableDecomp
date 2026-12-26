@@ -170,11 +170,15 @@ private:
  // Nested opt-in (B24C6, row 0x0070D940): Ego_r.pdb / FableWin.pdb ?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z, out of line at 0x0070BE40
  // (landed, same body) and expanded in place inside the transition loop of 0x0070D940: an inline body the size-mode inliner
  // expands once its budget allows. DELTA_NOTIONAL_ZERO 0x0129BA3C.
+#ifdef FABLE_RETAIL_CANIMATETHING_PROGRESSFROMALPHA_DECL   // opt-in (account C, 2026-12-26; row 0x0070D940): declaration only, the unit defines the function
+ float GetProgressFromAlpha(float alpha, float totalAlpha) const;                    // 0x0070BE40
+#else
  float GetProgressFromAlpha(float alpha, float totalAlpha) const
  {
   if (totalAlpha >= DELTA_NOTIONAL_ZERO && DELTA_NOTIONAL_ZERO + 1.0f >= totalAlpha) return alpha / totalAlpha;
   return 1.0f;
  }
+#endif
 #endif
  const CThing& GetParentThing() const { return ParentThing; }
 #else

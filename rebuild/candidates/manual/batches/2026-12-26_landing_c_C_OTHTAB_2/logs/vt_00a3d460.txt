@@ -1,0 +1,5 @@
+00a3d460.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3d460.obj ??_7CSharedData@C3DAnimationBlendState@@6B@ retail 0129d1f8 slots 2 OK notes 0
+  0 OK 00a3d440 ??_ECSharedData@C3DAnimationBlendState@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

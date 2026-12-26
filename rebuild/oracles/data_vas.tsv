@@ -5422,7 +5422,7 @@ va	section	kind	evidence
 0x013BABD0	.data	bound	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B (witness 0121e480)
 0x013BAC18	.data	bound	?DAY_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B (witness 0121e5c0)
 0x013BAC1C	.data	bound	?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B (witness 0121e5e0)
-0x013BAC20	.data	bound	?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A (witness 01229630)
+0x013BAC20	.data	bound	?sorted_combination_anims@?BH@??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A (witness 0070d940)
 0x013BAC2C	.data	bound	?$S1@?BH@??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4IA (witness 0070d940)
 0x013BAC30	.data	bound	?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B (witness 00670d50)
 0x013BAC34	.data	bound	?SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B (witness 00670d50)

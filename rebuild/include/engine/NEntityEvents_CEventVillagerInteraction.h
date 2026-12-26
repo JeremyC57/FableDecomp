@@ -10,7 +10,9 @@ class CEventVillagerInteraction : public CEventBase {
 public:
     CEventVillagerInteraction(CThingAICreature* other, const CDefPointer<const CVillagerInteractionsDef>& def, long frame)
         : ImComingToYou(false), POther(other), PInteractionDef(def), ImReady(false), ReadyOnFrame(0x7fffffff), StillWaitingFrame(frame) { }
+#ifndef FABLE_RETAIL_CEVENTVILLAGERINTERACTION_IMPLICIT_DTOR // retail opt-in: compiler-generated, 0x009825C0 stores no class table of its own
     virtual ~CEventVillagerInteraction();
+#endif
     virtual EEventType GetType() const;
     static EEventType FABLE_FASTCALL StatGetType() { return EVENT_VILLAGER_INTERACTION; }
     virtual long GetLifeTime() const;

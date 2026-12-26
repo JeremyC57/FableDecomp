@@ -1229,7 +1229,7 @@ _JR_Helper@8	00687d50	006a40b0
 ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z	006e0230	006e0db0
 ?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ	006e0df0	006e0fc0
 ?SetParticleCreationDisabled@CTCDParticleEmitter@@IAEX_N@Z	006e0690	006e0fc0
-?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	00a01b90	008110a0
+?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	00a01b90	0084b010
 ??4CUpdateParamVector@NParticleEngine@@QAEAAU01@ABU01@@Z	006e22f0	006e2570
 ??4CVectorParamVector@NParticleEngine@@QAEAAU01@ABU01@@Z	006e2000	006e2570
 ??_7CParticleUpdateParameters@NParticleEngine@@6B@	0125ffdc	00af0380
@@ -1739,7 +1739,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?WorldUpdate@CThingPhysical@@UAE_NXZ	006a6880	00838ba0
 ?UpdateStandingOnThing@CThingGameObject@@IAEXXZ	00838aa0	00838ba0
 ??_7CHitThing@NHeroStatModifierEvent@@6B@	01272fa0	0083ae30
-??_7CEventHitBy@@6B@	01272fa8	0083af30
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083b610
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083ba20
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083be20
@@ -3202,7 +3201,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	00b81d60	00b81e60
 ?resize@CSimulationArray@@QAEXKABUCCountedPointer@@@Z	00b840c0	00b82330
 ?clear@list_T_00b83950@std@@QAEXXZ	00b836e0	00b83950
-??1CListMember_00b83df0@@QAE@XZ	00b83df0	00b84070
 ?g_sortDistanceNumerator@@3MA	012a3a20	00b84290
 ?Helper@ConsAlloc@@QAEXPAUPair24@@@Z	00b84400	00b847b0
 ??_7CEnginePrimitiveRenderUtil@@6B@	012a3bd0	00b8b5e0
@@ -4981,7 +4979,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?RefreshSpyAllegiences@CQ_AmbushTradersScript@NScript@@QAEXXZ	00f05a10	00f0f680
 ?WatchForArcherSpawnConditions@CQ_AmbushTradersScript@NScript@@QAEXXZ	00f0f910	00f0f680
 ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ	00aed010	00aebc90
-??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	00a3be70	0070cad0
 ?DoMission@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ	00d66ca0	00d66620
 ?WatchForTermination@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ	00d66880	00d66620
 ?CheckBanditFollowStatus@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	00d6c830	00d6c4a0
@@ -9865,7 +9862,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?RenderUpdate@CThing@@UAE_NPBVCInterpolationInfo@@@Z	004c7460	00836ad0
 ?SetTrackName@CThingTrackNode@@QAEXABVCCharString@@@Z	00836ee0	00836ee0
 ?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	004c8da0	00839080
-??0CEventHitBase@@QAE@PAVCHitParameters@@@Z	00811760	0083af30
 ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z	008388d0	0083b340
 ?ConstructFromParams@CThingVillage@@IAE_NJABVC3DVector@@J@Z	0083b340	0083b7f0
 ?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	006a64d0	0083ba70
@@ -12063,7 +12059,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ?PID_KEY_NAME@CSystemRegistry@@2VCWideString@@B	013bca34	01223e80
 ?RegisteredComponentDefaults@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c38	01229090
 ?RegisteredComponentsByType@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c28	01229120
-?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	013bac20	01229630
 ?sphere_list@?1??CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ@4V?$vector@VC3DBoundingSphere@@V?$allocator@VC3DBoundingSphere@@@std@@@std@@A	0143b978	0122adb0
 ??$__copy@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	004aa580	004adaa0
 ??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	004abd90	004adaa0
@@ -20932,7 +20927,6 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ?OnTrophyUseAction@CTCTrophy@@QAEXAAVCThingCreatureBase@@@Z	006ddd30	007edee0
 ??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z	00801670	00801a50
 ??0CHitParameters@@QAE@ABV0@@Z	00812170	00811760
-?GetPWeapon@CTCWeaponHolder_77@@QAEPAVCThing@@XZ	007beff0	00811760
 ?Reset@?$CCountedPointer@VCHitParameters@@@@QAEXPAVCHitParameters@@@Z	00812280	00811760
 ?_M_erase@CPointerSet@@QAEXPAUSRbTreeNode@@@Z	009d7430	009d5a90
 ?RestartAbortedReads@CBankFileAsync@@AAEXXZ	009d5a90	009d5b60
@@ -37927,9 +37921,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060
 ?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z	006b7380	006b7360
 ?CEventExpressionPerformedTo_dtor@@YIXPAUCEventExpressionPerformedTo@@@Z	0084b690	0084b670
-?CEventHitBySpecialAbility_dtor@@YIXPAUCEventHitBySpecialAbility@@@Z	00811be0	00812320
 ?CEventShownItem_dtor@@YIXPAUCEventShownItem@@@Z	008116d0	00812130
-?CEventVillagerInteraction_dtor@@YIXPAUCEventVillagerInteraction@@@Z	009825c0	009825a0
 ??1CGameScriptThing@@UAE@XZ	008d4740	008d4720
 ?CGraphicBankManager_dtor@@YIXPAVCGraphicBankManager@@@Z	009f86c0	009f8af0
 ?CGraphicDataBank_dtor@@YIXPAVCGraphicDataBank@@@Z	009febc0	00a01800
@@ -37937,7 +37929,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CGuiVarTransferBool_Sink_004eb9a6@@YIXPAXHE@Z	004eb9a6	004ebace
 ?CGuiVarTransferBool_Sink_00721fe0@@YIXPAXHE@Z	00721fe0	00722070
 ?CLandscapeBackgroundPatch_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f35b40	00ea5130
-?CLandscapeBackgroundPatch_dtor_00710900@@YIXPAVCLandscapeBackgroundPatch@@@Z	00710900	007108e0
 ?CLandscapeBackgroundPatch_dtor_00c098d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c098d0	00c09f10
 ?CLandscapeBackgroundPatch_dtor_00c0ece0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0ece0	00c0ffa0
 ?CLandscapeBackgroundPatch_dtor_00c0f000@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0f000	00c0f4b0
@@ -38008,7 +37999,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ	00884b60	00884bc0
 ?CScriptConversation_dtor@@YIXPAVCScriptConversation@@@Z	0099a430	00718840
 ?CScriptGameResourceObjectScriptedThing_dtor@@YIXPAVCScriptGameResourceObjectScriptedThing@@@Z	00903ac0	009054d0
-?CSharedData_dtor@@YIXPAUCSharedData@@@Z	00a3d460	00a3d440
 ?CSteeringAgent_dtor@@YIXPAVCSteeringAgent@@@Z	00a1c950	00a470e0
 ?CTCBoss_dtor@@YIXPAVCTCBoss@@@Z	007aff70	007aff50
 ?CTCBuyableHouse_dtor@@YIXPAVCTCBuyableHouse@@@Z	006c1be0	006c1bc0
@@ -38116,7 +38106,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
 ?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220
 ?Dtor@CEngineWaterRenderer@@QAEXXZ	00b71880	00b7ee60
-?Dtor@CEventHitBy@@QAEXXZ	00811be0	0083b0f0
 ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0
 ?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790
 ?Dtor@CJoystick@@QAEXXZ	009e4420	009e4980
@@ -48016,3 +48005,33 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00962920	00962920
 ??0CKickableDef@@QAE@XZ	004d33b0	004d33b0
 ??0CCrateStackDef@@QAE@XZ	004d50a0	004d50a0
+??_GCEventDied@NEntityEvents@@UAEPAXI@Z	00669360	00669360
+??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z	006957e0	006957e0
+?PerformAction@CCreatureAction_UseObject@@UAEXXZ	0069fe60	0069fe60
+?GetStartMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ	0070cad0	0070cad0
+?GetEndMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ	0070cc70	0070cc70
+??_GC3DAnimationTransitionState@@UAEPAXI@Z	007108e0	007108e0
+??1C3DAnimationTransitionState@@UAE@XZ	00710900	007108e0
+??1CEventHitBase@NEntityEvents@@UAE@XZ	00811be0	00811be0
+??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z	00811c30	00811c30
+??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z	00812320	00812320
+??_7CEventHitBy@NEntityEvents@@6B@	01272fa8	0083af30
+??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z	0083b0f0	0083b0f0
+?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	008448e0	008448e0
+??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z	0084b080	0084b080
+??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z	0084b150	0084b150
+?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ	0087f3a0	0087f3a0
+??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z	008ab810	008ab810
+??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z	008ab8a0	008ab8a0
+??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z	008ab930	008ab930
+??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z	008bfe80	008bfe80
+??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z	009156c0	009156c0
+??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z	00915720	00915720
+??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z	00982320	00982320
+??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z	009825a0	009825a0
+??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ	009825c0	009825a0
+??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z	00a3d440	00a3d440
+??1CSharedData@C3DAnimationBlendState@@UAE@XZ	00a3d460	00a3d440
+?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	00a9f0d0	00a9f0d0
+??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z	00b84070	00b84070
+??1?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ	00b83df0	00b84070

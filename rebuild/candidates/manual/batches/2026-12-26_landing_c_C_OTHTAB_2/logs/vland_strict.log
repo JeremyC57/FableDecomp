@@ -1,0 +1,109 @@
+addr       parity           behav  name
+00669300   RELOCATION_MATCH PASS   CEventDied
+006a0750   RELOCATION_MATCH PASS   CEventItemUsed
+0070e2a0   RELOCATION_MATCH PASS   CalcCachedAnims
+00792460   MATCH            PASS   find
+00795300   WARN RELOC_NAME: ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z -> 0078e5b0 labelled 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer'
+00795300   RELOCATION_MATCH PASS   FrameUpdate
+00798330   RELOCATION_MATCH PASS   operator[]
+00812320   WARN STANDIN_LEAF ??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventHitBySpecialAbility::`scalar_deleting_destructor'; names another function)
+00812320   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0083cf20   RELOCATION_MATCH PASS   CEventTriggered
+0084b100   RELOCATION_MATCH PASS   CEventTalkedToAnyone
+0087fed0   RELOCATION_MATCH PASS   CEventKillLocked
+008ab840   RELOCATION_MATCH PASS   CEventHeroHasBeenSpottedPickingLock
+008ab930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009156c0   RELOCATION_MATCH PASS   CEventChildHurtGoToMother
+00a3bf10   RELOCATION_MATCH PASS   CreateInterpolate
+0070be40   RELOCATION_MATCH PASS   GetProgressFromAlpha
+01229630   RELOCATION_MATCH PASS   _$E2
+
+WINS: 16
+  00669300 RELOCATION_MATCH NEntityEvents::CEventDied::??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+  006a0750 RELOCATION_MATCH NEntityEvents::CEventItemUsed::??0CEventItemUsed@NEntityEvents@@QAE@AAVCThing@@@Z
+  0070e2a0 RELOCATION_MATCH CAnimateThing::?CalcCachedAnims@CAnimateThing@@ABEXXZ
+  00792460 MATCH std::_Rb_tree<CUnprovenKey_00792460,CUnprovenValue_00792460,CUnprovenKeyOfValue_00792460,std::less<CUnprovenKey_00792460>,std::allocator<CUnprovenValue_00792460> >::?find@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@2@@2@ABQAVCThingCreatureBase@@@Z
+  00795300 RELOCATION_MATCH CTCUnholyPower::?FrameUpdate@CTCUnholyPower@@UAEXXZ
+  00798330 RELOCATION_MATCH UnholyPowerCreatureMap::??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCUnholyPower@@ABQAVCThingCreatureBase@@@Z
+  00812320 RELOCATION_MATCH NEntityEvents::CEventHitBySpecialAbility::??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z
+  0083cf20 RELOCATION_MATCH NEntityEvents::CEventTriggered::??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z
+  0084b100 RELOCATION_MATCH NEntityEvents::CEventTalkedToAnyone::??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z
+  0087fed0 RELOCATION_MATCH NEntityEvents::CEventKillLocked::??0CEventKillLocked@NEntityEvents@@QAE@PBVCThing@@@Z
+  008ab840 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickingLock::??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z
+  008ab930 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedStealing::??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z
+  009156c0 RELOCATION_MATCH NEntityEvents::CEventChildHurtGoToMother::??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z
+  00a3bf10 RELOCATION_MATCH C3DAnimationBlendState::?CreateInterpolate@C3DAnimationBlendState@@CI?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@ABVC3DAnimationStateBase@@0M@Z
+  0070be40 RELOCATION_MATCH CAnimateThing::?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z
+  01229630 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+00669360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006c6e80   RELOCATION_MATCH PASS   FrameUpdate
+0070fe30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00792880   RELOCATION_MATCH PASS   ~_Rb_tree
+007978c0   MATCH            PASS   find
+00811be0   RELOCATION_MATCH PASS   ~CEventHitBase
+0083af30   RELOCATION_MATCH PASS   CEventHitBy
+0084af90   RELOCATION_MATCH PASS   CEventTalkedTo
+0084b150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ab7b0   RELOCATION_MATCH PASS   CEventHeroHasBeenSpottedPickpocketing
+008ab8a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bfe20   RELOCATION_MATCH PASS   CEventFiredShot
+00915720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a3c3b0   RELOCATION_MATCH PASS   SetInterpolate
+0070c900   RELOCATION_MATCH PASS   GetMeshAnim
+
+WINS: 15
+  00669360 RELOCATION_MATCH NEntityEvents::CEventDied::??_GCEventDied@NEntityEvents@@UAEPAXI@Z
+  006c6e80 RELOCATION_MATCH CTCHeroOpinionDeedLog::?FrameUpdate@CTCHeroOpinionDeedLog@@UAEXXZ
+  0070fe30 RELOCATION_MATCH C3DAnimationStateAlpha::??_GC3DAnimationStateAlpha@@UAEPAXI@Z
+  00792880 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@3@@std@@QAE@XZ
+  007978c0 MATCH std::_Rb_tree<CUnprovenKey_007978c0,CUnprovenValue_007978c0,CUnprovenKeyOfValue_007978c0,std::less<CUnprovenKey_007978c0>,std::allocator<CUnprovenValue_007978c0> >::?find@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@ABQAVCThingCreatureBase@@@Z
+  00811be0 RELOCATION_MATCH CEventHitBase::??1CEventHitBase@NEntityEvents@@UAE@XZ
+  0083af30 RELOCATION_MATCH CEventHitBy::??0CEventHitBy@NEntityEvents@@QAE@ABVCHitParameters@@@Z
+  0084af90 RELOCATION_MATCH NEntityEvents::CEventTalkedTo::??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z
+  0084b150 RELOCATION_MATCH NEntityEvents::CEventTalkedToAnyone::??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z
+  008ab7b0 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z
+  008ab8a0 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickingLock::??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z
+  008bfe20 RELOCATION_MATCH NEntityEvents::CEventFiredShot::??0CEventFiredShot@NEntityEvents@@QAE@AAVCThing@@@Z
+  00915720 RELOCATION_MATCH NEntityEvents::CEventChildHurtGoToMother::??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z
+  00a3c3b0 RELOCATION_MATCH C3DAnimationBlendState::?SetInterpolate@C3DAnimationBlendState@@QAEXABV1@0M@Z
+  0070c900 RELOCATION_MATCH CAnimSet::?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z
+addr       parity           behav  name
+006957e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0070d940   RELOCATION_MATCH PASS   CalcInterpolatedMeshAnim
+0078fd60   WARN RELOC_NAME: ?erase@?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@2@@2@@Z -> 00792640 labelled '_global::CCreatureGroupCrowd_RemoveAt'
+0078fd60   WARN RELOC_NAME: ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z -> 0078e5b0 labelled 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer'
+0078fd60   RELOCATION_MATCH PASS   FrameUpdate
+007934f0   WARN RELOC_NAME: ??0PerCreatureInfo@CTCDivineWrath@@QAE@ABU01@@Z -> 0078e4a0 labelled 'SIcicleRecord_0078e4a0::SIcicleRecord_0078e4a0'
+007934f0   RELOCATION_MATCH PASS   operator[]
+00797c20   RELOCATION_MATCH PASS   ~_Rb_tree
+00811c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0083b0f0   WARN STANDIN_LEAF ??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventHitBy::`scalar_deleting_destructor'; names another function)
+0083b0f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084b080   RELOCATION_MATCH PASS   CEventOpenedChest
+0087f3a0   RELOCATION_MATCH PASS   PerformAction
+008ab810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ab8d0   RELOCATION_MATCH PASS   CEventHeroHasBeenSpottedStealing
+008bfe80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009825a0   WARN STANDIN_LEAF ??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventVillagerInteraction::`scalar_deleting_destructor'; names another function)
+009825a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a3d440   WARN STANDIN_LEAF ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z (catalog C3DAnimationBlendState::CSharedData::`scalar_deleting_destructor'; names another function)
+00a3d440   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00710560   MATCH            PASS   SetStartState
+
+WINS: 15
+  006957e0 RELOCATION_MATCH NEntityEvents::CEventCutSceneAnimEvent::??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z
+  0070d940 RELOCATION_MATCH CAnimateThing::?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z
+  0078fd60 RELOCATION_MATCH CTCDivineWrath::?FrameUpdate@CTCDivineWrath@@UAEXXZ
+  007934f0 RELOCATION_MATCH DivineWrathCreatureMap::??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCDivineWrath@@ABQAVCThingCreatureBase@@@Z
+  00797c20 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE@XZ
+  00811c30 RELOCATION_MATCH NEntityEvents::CEventHitBase::??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z
+  0083b0f0 RELOCATION_MATCH NEntityEvents::CEventHitBy::??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z
+  0084b080 RELOCATION_MATCH NEntityEvents::CEventOpenedChest::??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z
+  0087f3a0 RELOCATION_MATCH CCombatAction_KickThingOnGround::?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ
+  008ab810 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z
+  008ab8d0 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedStealing::??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z
+  008bfe80 RELOCATION_MATCH NEntityEvents::CEventFiredShot::??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z
+  009825a0 RELOCATION_MATCH NEntityEvents::CEventVillagerInteraction::??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z
+  00a3d440 RELOCATION_MATCH C3DAnimationBlendState::CSharedData::??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
+  00710560 MATCH C3DAnimationTransitionState::?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z

@@ -1,0 +1,7 @@
+009825a0.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009825a0.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+009825a0.obj ??_7CEventVillagerInteraction@NEntityEvents@@6B@ retail 012995a8 slots 5 OK notes 0
+  0 OK 009825a0 ??_ECEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

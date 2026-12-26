@@ -1,0 +1,5 @@
+00669360.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+00669360.obj ??_7CEventDied@NEntityEvents@@6B@ retail 0125aaf4 slots 5 OK notes 0
+  0 OK 00669360 ??_ECEventDied@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (47)
+GATE2 OK

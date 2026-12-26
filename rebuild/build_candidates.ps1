@@ -186414,7 +186414,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009825c0'
-        Module = 'CEvent_009825c0'
+        Module = 'NEntityEvents::CEventVillagerInteraction'
         Source = '00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp'
         TestSource = '00/98/CEvent009825c0_CEvent009825c0_009825c0_test.cpp'
         PassPattern = '009825c0_TEST PASS'
@@ -203774,7 +203774,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00710900'
-        Module = 'CHitLocation'
+        Module = 'C3DAnimationTransitionState'
         Source = '00/71/CHitLocation_CHitLocation_00710900.cpp'
         TestSource = '00/71/CHitLocation_CHitLocation_00710900_test.cpp'
         PassPattern = '00710900_TEST PASS'

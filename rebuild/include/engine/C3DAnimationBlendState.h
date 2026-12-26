@@ -15,6 +15,30 @@
 #include "engine/CCountedPointer.h"
 #include "engine/C3DAnimationStateAlpha.h"
 class C3DSkeletalMorph;
+#ifdef FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH_POINTER_SIZE_BODY
+// Opt-in (account C, 2026-12-26; rows 0x00A3D440, 0x00A3D460), off by default. Fidelity: scaffolding, not retail. Fable.exe holds the destructor and
+// ReleaseData of CCountedPointer<const C3DSkeletalMorph> as size-mode code (0x005BA4E5, a jump, and 0x005BA0CC); ~CSharedData still expands both.
+// Include this header before any optimize pragma (the restore uses optimize("",on)).
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline void CCountedPointer<const C3DSkeletalMorph>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> inline CCountedPointer<const C3DSkeletalMorph>::~CCountedPointer() { ReleaseData(); }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
 #endif
 #ifdef FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SETSKELETALMORPH
 #include "engine/CCountedPointer.h"
@@ -81,6 +105,9 @@ private:
     // C3DAnimationBlendState::CSharedData (a CIVCountedPointeeBase; BaseAnimation +0x08, CombinationBlends +0x0C, SkeletalMorph
     // after it: retail 0x20 bytes, the CArray being a 12-byte STLport vector) and the private Ego_r.pdb / FableWin.pdb
     // ?MakeOwnCopyOfData@C3DAnimationBlendState@@AAEXXZ (0x00A3C1A0). Needs FABLE_RETAIL_DEF_CLASS_BASE.
+#ifdef FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA_ACCESS   // opt-in (row 0x00A3D460): its emission helper names the private class
+public:
+#endif
     class CSharedData : public CIVCountedPointeeBase {
     public:
         CIVCountedPointer<C3DAnimationStateBase> BaseAnimation;              // +0x08

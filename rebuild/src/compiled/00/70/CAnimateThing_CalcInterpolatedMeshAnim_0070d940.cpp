@@ -95,9 +95,9 @@
 #define FABLE_RETAIL_C3DANIMATIONINFO
 #define FABLE_RETAIL_C3DANIMATIONINFO_ISLOADED
 #define FABLE_RETAIL_CANIMSET_MESHANIM
-#define FABLE_RETAIL_CANIMSET_GETMESHANIM_INLINE_BODY
 #define FABLE_RETAIL_CANIMATETHING_CALCCACHEDANIMS
 #define FABLE_RETAIL_CANIMATETHING_PROGRESSFROMALPHA
+#define FABLE_RETAIL_CANIMATETHING_PROGRESSFROMALPHA_DECL
 #define FABLE_RETAIL_CANIMATETHING_GETMESHBANK
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
@@ -106,6 +106,7 @@
 #define FABLE_RETAIL_CWORLD_MESH_BANK
 #define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE   // CalcCachedAnims and the size-mode copy of PeekTC have HasTC expanded
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
@@ -140,6 +141,23 @@ namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x01375
                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
                                                                     //   bound NGlobalConsole::DrawProximityFadeOutMeshes / CombatParticleEffects -- an open doubt, see NOTES)
 typedef std::list<CAnimSet>::const_iterator CAnimSetIt;
+
+// CAnimateThing::GetProgressFromAlpha 0x0070BE40 (row 0x0070BE40, a thin row of this file): both PDBs have it in animate_thing.obj; one of its two uses below is expanded in Fable.exe.
+float CAnimateThing::GetProgressFromAlpha(float alpha, float totalAlpha) const
+{
+    if (totalAlpha >= DELTA_NOTIONAL_ZERO && DELTA_NOTIONAL_ZERO + 1.0f >= totalAlpha) return alpha / totalAlpha;
+    return 1.0f;
+}
+
+// CAnimSet::GetMeshAnim 0x0070C900 (row 0x0070C900, a thin row of this file): both PDBs have it in animate_thing.obj beside this function, and the caller needs its body.
+CIVCountedPointer<C3DAnimationStateBase> CAnimSet::GetMeshAnim(float fraction) const
+{
+    CIVCountedPointer<C3DAnimationState> start(new C3DAnimationState(Anims[0],GetInterpolatedTime(fraction,0)));
+    if(Anims.size()==1) return start;
+    CIVCountedPointer<C3DAnimationState> end(new C3DAnimationState(Anims[1],GetInterpolatedTime(fraction,1)));
+    CIVCountedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start,end,GetInterpolatedInternalAlpha(fraction,1)));
+    return transition;
+}
 
 C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAnimation& anim, const CDelayedAnimation& delayed, float alpha) const
 {
@@ -226,6 +244,23 @@ C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAn
 #include "fable_assert.h"
 #include "fable_string.h"
 #include "engine/CTCSkeletalMorph.h"
+// The copy that the compiler writes beside CalcCachedAnims is the size-mode function 0x005BB7C4; the call below is expanded.
+#pragma optimize("s", on)
+template<> FABLE_FORCEINLINE bool CThing::PeekTC<const CTCSkeletalMorph>(const CTCSkeletalMorph** result) const
+{
+    if (HasTC(TCI_SKELETAL_MORPH)) {
+        ETCInterfaceType type = TCI_SKELETAL_MORPH;
+        typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+        const CInterfaceMap* map = &Components;
+        const CInterfaceMap::value_type* it = map->LowerBound(type);
+        if (it == map->end() || TCI_SKELETAL_MORPH < it->first)
+            it = map->end();
+        *result = reinterpret_cast<const CTCSkeletalMorph*>(it->second);
+        return true;
+    }
+    return false;
+}
+#pragma optimize("", on)
 void CAnimateThing::CalcCachedAnims() const
 {
     StartAnimState = CalcInterpolatedMeshAnim(CurrentAnim, DelayedAnimQueue.front(), 0.0f);

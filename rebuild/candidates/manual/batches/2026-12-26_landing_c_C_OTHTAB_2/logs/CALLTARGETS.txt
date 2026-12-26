@@ -1,0 +1,20 @@
+stand-in 00694020 -> 00695b20 ?For_each@@YI?AUCDispatchActionEventIfActivationFrame@@PAUCActionEvent | home self ??$for_each@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@
+stand-in 00694020 -> 00695e30 ?Find_if@@YIPAUCActionEventPointer@@PAU1@0UCIsActionEventDone@@ABUSRan | home self ??$__find_if@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@
+stand-in 00694020 -> 00696240 ?Remove_copy_if@@YIPAUCActionEventPointer@@PAU1@00UCIsActionEventDone@ | home self ??$remove_copy_if@PAV?$CCountedPointer@VCActionEventBase@NCreatureActi
+stand-in 00694020 -> 006962c0 ?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z | home self ?Move_CountedPointer_006962c0@@YIPAUCCountedPointer@@PAU1@00USIterator
+stand-in 00694020 -> 00696790 ?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z | home self ??$__destroy_aux@PAV?$CCountedPointer@VCActionEventBase@NCreatureActio
+stand-in 00694020 -> 0042a34e ?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z | home self ?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@P
+stand-in 0070d940 -> 004012bc _atexit | home self _atexit_impl
+stand-in 0078fd60 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 0078fd60 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 0078fd60 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 0078fd60 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 0078fd60 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 007934f0 -> 0078e4a0 ??0PerCreatureInfo@CTCDivineWrath@@QAE@ABU01@@Z | home self ??0SIcicleRecord_0078e4a0@@QAE@ABU0@@Z
+stand-in 00795300 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00795300 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00795300 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 00795300 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00795300 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 00798330 -> 00793a80 ??0PerCreatureInfo@CTCUnholyPower@@QAE@ABU01@@Z | home self ??0SIcicleRecord_00793a80@@QAE@ABU0@@Z
+CALLTARGETS C_OTHTAB_2: 1537 references, 0 BAD, 0 BAD VALUE, 19 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 1 funclet rows left out

@@ -1,0 +1,54 @@
+orphan check: 48 symbols to census (--symbols)
+orphan check: 36361 landed candidate objects
+orphan check: 700 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E2
+orphan check: preprocessor cache 38496 hits, 77 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36338 hits (2212 of them thin rows read from their unit), 23 compiled ($S/orphan_cache)
+  ??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveSimulationInfo@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventFiredShot@NEntityEvents@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventHitBy@NEntityEvents@@QAE@ABVCHitParameters@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventItemUsed@NEntityEvents@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventKillLocked@NEntityEvents@@QAE@PBVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z: 8 landed objects define or reference it, 8 not cleared
+  ??1C3DAnimationTransitionState@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEventHitBase@NEntityEvents@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??1CPhysicsMesh@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CSharedData@C3DAnimationBlendState@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DAnimationTransitionState@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventDied@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z: 8 landed objects define or reference it, 8 not cleared
+  ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInterpolate@C3DAnimationBlendState@@CI?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@ABVC3DAnimationStateBase@@0M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEndMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetStartMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PerformAction@CCreatureAction_UseObject@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?SendMessageToMother@CAIStateGroup_KidHurtSelfRunToMother@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetInterpolate@C3DAnimationBlendState@@QAEXABV1@0M@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  _$E2: 792 landed objects define or reference it, 792 not cleared

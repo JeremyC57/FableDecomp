@@ -1,0 +1,9 @@
+selection	2	2	same
+size	39	39	same
+value	0	0	same
+bytes	2d824c2d9d0e4006138fc2f02a3fd1b21b2ffaad	2d824c2d9d0e4006138fc2f02a3fd1b21b2ffaad	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+12	type 6	??_7CEventBase@NEntityEvents@@6B@
+  reloc	+1a	type 20	??3@YAXPAX@Z
+IDENTICAL

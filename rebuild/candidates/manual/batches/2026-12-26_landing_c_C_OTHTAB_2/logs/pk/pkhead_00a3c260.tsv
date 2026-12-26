@@ -1,0 +1,6 @@
+# leaf ?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CIVCountedPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAEAAV0@PAVC3DAnimationStateBase@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0C3DAnimationStateBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0C3DAnimationState@@QAE@ABV0@@Z

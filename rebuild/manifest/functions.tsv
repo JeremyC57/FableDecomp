@@ -18415,8 +18415,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0070c770	IsAnimStateBlendValid	`anonymous namespace'	unknown	undefined	0		0	yes	accepted									
 0070c800	GetInterpolatedTime	CAnimSet	__thiscall	float	3	CAnimSet *,float,long	1	yes	accepted									
 0070c900	GetMeshAnim	CAnimSet	__thiscall	CIVCountedPointer<C3DAnimationStateBase>	2	CAnimSet *,float	1	yes	accepted									
-0070cad0	GetLastMeshAnim	CAnimSet	__thiscall	CIVCountedPointer<C3DAnimationStateBase>	1	CAnimSet *	1	yes	accepted									
-0070cc70	GetStartMeshAnim	CAnimSet	__thiscall	CIVCountedPointer<C3DAnimationStateBase>	1	CAnimSet *	1	yes	accepted									
+0070cad0	GetStartMeshAnim	CAnimSet	__thiscall	CIVCountedPointer<C3DAnimationStateBase>	1	CAnimSet *	1	yes	accepted									
+0070cc70	GetEndMeshAnim	CAnimSet	__thiscall	CIVCountedPointer<C3DAnimationStateBase>	1	CAnimSet *	1	yes	accepted									
 0070ce10	UpdateDistanceMoved	CAnimSet	__thiscall	void	2	CAnimSet *,float	1	yes	accepted									
 0070d030	Update	CAnimSet	__thiscall	void	2	CAnimSet *,CAnimateThingUpdate *	1	yes	accepted									
 0070d0a0	GetAllCombinationAnimsFromType	CAnimateThing	unknown	undefined	0		0	yes	accepted									

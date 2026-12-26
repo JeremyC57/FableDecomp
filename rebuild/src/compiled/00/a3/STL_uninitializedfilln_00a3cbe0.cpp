@@ -1,5 +1,5 @@
 // std::__uninitialized_fill_n(C3DAnimationStateAlpha* first, unsigned int n, const C3DAnimationStateAlpha& x, const __false_type&) -- STLport placement copy of x into n raw slots; returns the end of the run
-// Leaf: ??$__uninitialized_fill_n@
+// Leaf: ??$__uninitialized_fill_n@PAVC3DAnimationStateAlpha@@IV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe @ 0x00A3CBE0, 72 bytes (+ int3 padding), `ret 8`. /Gr TU written as explicit __fastcall: first in
 //   ecx (moved to eax as `cur`), n in edx counted down, &x and the empty __false_type tag reference on the stack.
 // Callers: the uninitialized_fill_n forwarder 0x00A3CCB0 and vector<C3DAnimationStateAlpha>::_M_insert_overflow /
@@ -8,6 +8,16 @@
 // Shape: STLport _uninitialized.h `for (; n > 0; --n, ++cur) _Construct(&*cur, x); return cur;` (unsigned size_t:
 //   `test edx,edx ; jbe`), placement-new null test, implicit copy constructor (three vtable stores).
 
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_C3DANIMATIONSTATE
+#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
+#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
+#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "engine/CIVCountedPointeeBase.h"
+#include "engine/C3DAnimationStateAlpha.h"
 inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
 
 // Local polymorphic model (engine/C3DAnimationStateAlpha.h flattens the vptr into a data member, which cannot produce
@@ -15,28 +25,6 @@ inline void* operator new(unsigned int, void* p) { return p; }   // placement ne
 // {vptr, IVRefCount} (8 bytes), C3DAnimationState adds AnimationIndex +0x08 / AnimationTime +0x0C, and
 // C3DAnimationStateAlpha adds AlphaWeight +0x10 (0x14 bytes). Copy constructor and assignment are implicit: the copy
 // stores the three vtables 0x012354D0 / 0x01249F50 / 0x01265128 in base-to-derived order, the assignment skips them.
-class CIVCountedPointeeBase {                               // vtable 0x012354D0
-public:
-    virtual ~CIVCountedPointeeBase();                       // slot 0
-    unsigned long IVRefCount;                               // +0x04
-};
-
-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
-public:
-    virtual ~C3DAnimationState();
-    virtual long GetType() const;
-    virtual void Validate();
-    long  AnimationIndex;                                   // +0x08
-    float AnimationTime;                                    // +0x0C
-};
-
-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
-public:
-    virtual long GetType() const;                           // 0x0070FE20
-    virtual void Validate();                                // 0x00A3BE20
-    float AlphaWeight;                                      // +0x10
-};
-
 namespace std {
 struct __false_type { __false_type() { } };
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
