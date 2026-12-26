@@ -1,0 +1,41 @@
+action	symbol	target	witness	note
+delete	??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f710	respell_batch C_HITPRIM_1: every binder of this spelling is respelt (0067f710,0067f770,0067f7b0)
+delete	?GetFirstIntersectionWithFiniteLine@CCylinder@@QBE_NABVC3DVector@@0PAV2@1@Z	00a59fd0	00815ba0	respell_batch C_HITPRIM_1: every binder of this spelling is respelt (00815ba0)
+delete	?GetFirstIntersectionWithTriangle@CCylinder@@QBE_NPBXPAVC3DVector@@1@Z	00a593f0	00815c40	respell_batch C_HITPRIM_1: every binder of this spelling is respelt (00815c40)
+delete	?GetFirstIntersectionWithTriangle@CSphere@@QBE_NABU?$vector@VC3DVector@@@@AAVC3DVector@@1@Z	00a58b50	00814d90	respell_batch C_HITPRIM_1: every binder of this spelling is respelt (00814d90)
+add	?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ	0067f5b0	0067f5b0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f5b0
+add	?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ	0067f5d0	0067f5d0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f5d0
+add	??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z	0067f710	0067f710	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f710
+add	?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ	0067f740	0067f740	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f740
+add	?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ	0067f760	0067f760	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f760
+add	??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z	0067f770	0067f770	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f770
+add	?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ	0067f790	0067f790	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f790
+add	??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z	0067f7b0	0067f7b0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067f7b0
+add	?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ	0067fdb0	0067fdb0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067fdb0
+add	?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ	0067fdd0	0067fdd0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 0067fdd0
+add	?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	00814b80	00814b80	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814b80
+add	?TransferBinaryIn@CPhysicalPrimitiveMesh@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z	00814b90	00814b90	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814b90
+add	?TransferBinaryOut@CPhysicalPrimitiveMesh@NHitLocations@@UBEXAAVCDataOutputStream@@@Z	00814ba0	00814ba0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814ba0
+add	?IsPosInside@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z	00814bb0	00814bb0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814bb0
+add	?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z	00814bc0	00814bc0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814bc0
+add	?TransferBinaryOut@CPhysicalPrimitiveSphere@NHitLocations@@UBEXAAVCDataOutputStream@@@Z	00814c10	00814c10	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814c10
+add	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z	00814d10	00814d10	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814d10
+add	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z	00814d90	00814d90	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814d90
+add	?GetFirstIntersectionWithTriangle@CSphere@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z	00a58b50	00814d90	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814d90
+add	?IsPosInside@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z	00814e10	00814e10	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814e10
+add	?GetBoundingSphere@CPhysicalPrimitiveSphere@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z	00814f90	00814f90	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00814f90
+add	?TransferBinaryOut@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXAAVCDataOutputStream@@@Z	00815010	00815010	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815010
+add	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z	00815070	00815070	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815070
+add	?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z	00815200	00815200	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815200
+add	?TransferBinaryIn@CPhysicalPrimitiveSphere@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z	00815620	00815620	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815620
+add	?TransferBinaryIn@CPhysicalPrimitiveCylinder@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z	008156a0	008156a0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 008156a0
+add	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z	00815770	00815770	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815770
+add	?GetBoundingSphere@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z	00815aa0	00815aa0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815aa0
+add	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z	00815ba0	00815ba0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815ba0
+add	?GetFirstIntersectionWithFiniteLine@CCylinder@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z	00a59fd0	00815ba0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815ba0
+add	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z	00815c40	00815c40	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815c40
+add	?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z	00a593f0	00815c40	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815c40
+add	?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z	00815ce0	00815ce0	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00815ce0
+add	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	00816000	00816000	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00816000
+add	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	00816150	00816150	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00816150
+add	?GetClosestPointToPos2D@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z	00816410	00816410	respell_batch C_HITPRIM_1: the PDB spelling, bound by 00816410
