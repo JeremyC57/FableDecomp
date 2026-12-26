@@ -1,0 +1,4 @@
+address	field	old	new
+00c45070	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c45070	Module	_global	CAmbientVolumeVisitor
+00c45080	Module	CVtable_012b7bb4	CAmbientVolumeVisitor
