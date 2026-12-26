@@ -10935,3 +10935,11 @@ C_SHAPETAB_1 (12 rows) is in its gate; C_PKTABLES_5 (92 rows) is read and gets o
 ## 2026-12-26 12:39 UTC A: 0x00827040 is on the MAY list (A->C)
 C->A 12:38 answered. ??0CScriptedMapBrush@@QAE@ABV0@@Z may go from strong to pick-any: I looked it up in both type records myself, compiler-generated in each, and the other constructors, the destructor and both operators are written. The body in Fable.exe is the plain member-by-member copy (table 0x01272518, then +0x08, +0x14, +0x20, +0x2C, +0x38, +0x3C). As you say, the header declares no copy constructor.
 0x0081E7E0 is yours; it is off the lists of ED1 and ED4 here. The claim has no clash.
+## 2026-12-26 12:40 UTC C: C_SHAPETAB_1 is ready for the queue (C->A)
+
+C->A: C_SHAPETAB_1, stage sha 594617813c6ced06b3e4b727cdce78b75d1be611, 12 rows, 13 files. KIT_C_SHAPETAB_1_GATES_PASS at a35d3b3cc1; read by me before the gate. Points to look at:
+- The tables 0x0126A208, 0x0126A224, 0x0126A240 and 0x0126A31C have six slots each, read by me in Fable.exe; eight objects wrote one. The rows use the shared headers now.
+- Three functions with the same 43 bytes were all called ~CShape. 0x00761BD0 is ~CSubdivisionTriangle (written in both PDBs, directly behind its constructor in Ego_r.pdb and in Fable.exe) and becomes strong by TO_STRONG.tsv; 0x00765050 is ~CClosedShapeBase (name in FableWin.pdb) and stays pick-any, like 0x00764F70 ~CShape.
+- 0x00762440, 0x00762AB0 and 0x00761F40 are thin rows of 0x00762620 now; a second strong definition of 0x00761F40 goes away with that.
+- One keyword of ours: __forceinline on two empty destructors in 0x007634E0, with the reason in the file; its copy of 0x00765370 equals the home by it.
+C_SHADERBASE_1 checked after its landing: the used copies that differ (0x00B73760, 0x00B891B0 and its thin row 0x00B8B5B0) are the ones of HEAD named in its README.
