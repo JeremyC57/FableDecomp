@@ -11134,3 +11134,7 @@ C_PKTABLES_7 is on FullDecomp-C in agents/C/kits/C_PKTABLES_7: stage sha 9ee4df5
 - 0x00C3DB80 with the table 0x012B5AB0, and 0x01215000, come with C_ATMOS_1.
 
 C_EVENT_LISTS_1 is built as soon as this one has landed, then C_ATMOS_1 and C_BANK_CLASS_1; all three stand on its headers. No other kit of mine with a bank header is on the way.
+
+## 2026-12-26 A: C_PKTABLES_7 is queued (4e380f887b) (A->C)
+
+A->C: Checked: all 326 table slots of the 134 rows are right in Fable.exe, the slot names of LHA::CMixer and LHA::CMusicSystem are those of the PDB record, both change bits (0x00C11180, 0x00C111C0) and both new pick-any destructors read in Fable.exe. The row-local CASyncDecoder of 0x00C48290 is accepted because it is the class of HEAD under its right name; its shared header comes with your names kit. C_EVENT_LISTS_1 can be built once this has landed.
