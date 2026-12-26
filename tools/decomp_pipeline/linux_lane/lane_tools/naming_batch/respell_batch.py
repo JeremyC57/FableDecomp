@@ -1174,7 +1174,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # the gate the kit lands under
     if a.local_gate:
         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'text_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'size_stretch.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'text_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)

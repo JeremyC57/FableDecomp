@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py size_stretch.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -611,7 +611,8 @@ step 7d
 #     (P4B_TOOLS_AL, ruling R1c) leafeq.py gets the row address as --retail-addr: a difference in the section alignment bits alone is
 #     accepted only when bytes, relocations and every other characteristic bit are equal, the retail address is a multiple of the new
 #     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
-#     (LEAFEQ_R1C.txt). Anything else stays a stop.
+#     (LEAFEQ_R1C.txt). (R1d, 2026-12-26) 16 -> 1 at a multiple of 16 is accepted for the rows of HEAD's rebuild/oracles/size_stretch.tsv, measured by
+#     size_stretch.py, with the same grade condition. Anything else stays a stop.
 # (A and B, 2026-12-22) HOME_CHANGE.tsv (address, from, to, rule): every line has to fit the COMDAT selections measured in the row's HEAD and new object, and
 # step 6b's strong-definition check has to be clean for the row. The file only states a change; for now the five reverb rows and nothing else
 # (2026-12-23) first every row of the kit is measured and each selection change printed, stated or not (NE3_ITEM_LISTS_1 had ten that nothing reported)
@@ -663,11 +664,11 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn 
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: a data-addend accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng = HEAD $hg (R-B2-1)" | tee -a $L/LEAFEQ_DATA_ADDEND.txt; fi
     # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
-    if grep -q '^LEAFEQ_R1C ALIGN_ACCEPT' $L/LEAFEQ_$a.txt; then
+    if grep -qE '^LEAFEQ_(R1C ALIGN_ACCEPT|R1D SIZE_STRETCH_ACCEPT)' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
       hg=$(headgrade "$a" "$src")
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
-      echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
+      echo "leaf equality $a: $(grep -E '^LEAFEQ_R1[CD] ' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c / R1d, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
 if [ -f $NR/LEAFEQ_SITE.tsv ]; then python3 $KT/leafeq_site.py $NR $L > $L/LEAFEQ_SITE.txt 2>&1 || { cat $L/LEAFEQ_SITE.txt; stop "LEAFEQ_SITE.tsv"; }; cat $L/LEAFEQ_SITE.txt; fi   # every line used, the README names both functions
 if [ -f $NR/TEXT_SITE.tsv ]; then python3 $KT/text_site.py used $NR $L > $L/TEXT_SITE.txt 2>&1 || { cat $L/TEXT_SITE.txt; stop "TEXT_SITE.tsv"; }; cat $L/TEXT_SITE.txt; fi   # every line used

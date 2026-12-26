@@ -2061,3 +2061,13 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
 - Link order (2026-12-23): `rebuild/oracles/link_order.txt` is the order of the objects in our link, one row address per line (retail's address order, changed only for retail's start-up order, `link_order_startup.txt`, and where a home has to stand before a copy); the catalog's order means nothing. link.exe keeps the first pick-any copy it meets, so a harmless differing copy may stay only when its home stands earlier in that file.
   `rebuild/oracles/link_order_first.tsv` lists these pairs (home, object with the copy, function). A kit that brings a new pair whose home stands later adds its line there and does not edit link_order.txt; the coordinator orders the file again, and a ring (each wants to be first) refuses the pair. Whoever lands a new row (a function without an object so far) puts it at its address.
   `coordinator/order_link.py HOME:COPY ...` tells whether pairs stand right (exit 1 = wrong, missing row or ring); the coordinator adds `--write`. A thin row has no line: its object is that of the row it includes, so that row counts. Pairs that no order can satisfy stand in `link_order_rings.tsv`; no new one is added, the copy is cured.
+
+## 2026-12-26 section alignment 16 -> 1 at a multiple of 16 (owner)
+- **Owner, 2026-12-26 (in A's session): "accept spacing rule as long as it doesnt cause the code to be different from retail".** The question was whether the landing test
+  may accept the 15 listed functions when all three conditions hold.
+- leafeq.py R1d (gate step 7d) accepts the change only when size, bytes, relocations and every other section flag are equal, the row's step-4 grade equals HEAD's, and:
+  A. no filler byte stands before the function in Fable.exe; B. ten function starts that are no multiple of 16 lie on each side of it before any filler byte;
+  C. HEAD's `rebuild/oracles/size_stretch.tsv` lists the row with its symbol, with alignment 1 in FableWin.pdb or Ego_r.pdb and no other value in either.
+- The coordinator adds a row to that file with `kit/size_stretch.py table` (needs both PDBs); a kit cannot add its own rows, and a name in neither PDB is not listed.
+  A row beyond the 15 needs the same proof and is named in the log. Evidence: `link_first/agents/C/state/align_check_2026-12-26/REPORT.md` (2,501 right, 0 wrong).
+- 1 -> 16 stays refused (alignment debt, ruling A of 2026-12-20).

@@ -11,6 +11,9 @@ improvement-only: size, raw bytes and relocations under the map equal, every cha
 (0x00F00000), and the retail address is a multiple of the new alignment and not of HEAD's. The verdict line `LEAFEQ_R1C ALIGN_ACCEPT ...`
 is printed before PASS; any other alignment difference stays a FAIL with its reason. The gate (step 7d) also checks the row's step-4
 grade against HEAD's. Without the flag the check is unchanged.
+(R1d, 2026-12-26) With `--retail-addr` a 16 -> 1 change at a multiple of 16 is accepted too when size_stretch.py says yes for the row: no filler byte before it, a
+stretch of size-compiled functions on both sides of it in $FABLE_EXE, and a line in HEAD's rebuild/oracles/size_stretch.tsv with the PDBs' alignment. Verdict line
+`LEAFEQ_R1D SIZE_STRETCH_ACCEPT ...`; the gate checks the grade as for R1c.
 (R-B2-1, 2026-12-20) `--data-addend PAIRS.tsv BINDINGS.tsv` (optional, before the positional arguments): a data relocation whose
 target spelling changes AND whose addend changes is accepted when the pair (old spelling, new spelling) is listed in the kit's PAIRS.tsv,
 both relocations are DIR32 / DIR32NB at the same offset, each spelling resolves to exactly one retail address in BINDINGS.tsv
@@ -112,6 +115,10 @@ if (hs['size'], hs['raw']) == (ns['size'], ns['raw']) and hs['ch'] != ns['ch'] a
     if retail is None: bad.append(f'section alignment differs only ({why}); no --retail-addr given')
     elif not relok: bad.append(f'section alignment differs ({why}) and the relocations differ too')
     elif retail % na == 0 and retail % ha != 0: accept = f'LEAFEQ_R1C ALIGN_ACCEPT {why}: retail 0x{retail:08X} mod {na} = 0, mod {ha} = {retail % ha}'
+    elif (ha, na) == (16, 1):
+        import size_stretch; k, t = size_stretch.at_head(retail, nl)
+        if k: accept = f'LEAFEQ_R1D SIZE_STRETCH_ACCEPT {why}: retail 0x{retail:08X} mod 16 = 0 by chance: {t}'
+        else: bad.append(f'section alignment differs only ({why}) but is not an improvement: retail 0x{retail:08X} mod 16 = 0; {t}')
     else: bad.append(f'section alignment differs only ({why}) but is not an improvement: retail 0x{retail:08X} mod {na} = {retail % na}, mod {ha} = {retail % ha}')
 elif (hs['size'], hs['ch'], hs['raw']) != (ns['size'], ns['ch'], ns['raw']): bad.append('section size / characteristics / bytes differ')
 if not relok: bad.append('relocations differ: %s' % [(a, b) for a, b in zip(hr2, nr) if a != b][:4])
