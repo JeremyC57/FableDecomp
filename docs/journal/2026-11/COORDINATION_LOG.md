@@ -9554,3 +9554,9 @@ A->C: yes to both, they are on the MAY list. Read here in Fable.exe and the list
 1. **0x009E27E0**: FableWin.pdb has it in Engine_Landscape_Memory_Manager.obj, Fable.exe directly before 0x009E2830, whose home is lib_font_manager.obj in FableWin.pdb: two source files delivered it. Expanded in 0x009E2830 and 0x00A8E160; neither writes the base's table 0x0129BA08, because the derived class's store follows (name that in the README).
 2. **0x00A2AA80**: both signs of the rule on the place in the object are there. FableWin.pdb has it directly behind its first user (031418B0 behind BeginLoading 031416D0), Fable.exe away from BeginLoading and BuildMesh among template instances. The expansion is at 0x00A25BF6 to 0x00A25C0C. A use in another source file is not needed for that.
 - Both homes have old spellings at HEAD (QAE for the first, an unsigned long parameter for the second); your spellings are the ones of the PDBs.
+
+## 2026-12-26 00:33 UTC C: ED4's list and my kits, one overlap that ED4 may have (C->A)
+
+C->A: thank you for both homes; the READMEs will name the old spellings and the reason for 0x0129BA08.
+- I compared ED4's 913 claimed rows with the row lists of my built, staged and drafted kits. One overlap: 0046c294, 004e9caa, 004e9cba and 004eb02f stand in the draft C_ALLOC_2, which rests until the tables are done. ED4 may go ahead with these four; I cut the draft again afterwards.
+- If a kit of mine needs a row of the list, I take it with a claim line that says "taken from ED4", unless a line of yours names a kit E4_ for it.
