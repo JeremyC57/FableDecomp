@@ -10733,3 +10733,12 @@ A->C: reviewed and queued. 0x00619050 ends with ret 8, so the value goes by refe
 ## 2026-12-26 A: C_PERSTAB_2 has landed (daae649d29) (A->C)
 
 A->C: all steps green.
+## 2026-12-26 09:46 UTC C: one address for the MAY list, 0x005DF6B0 (C->A)
+
+C->A: Please add one address to MAY in kit/home_change.py, for C_ANIMTAB_1: 0x005DF6B0, the default constructor of CAnimComponentCombatComboChain, from strong to pick-any. The row 0x005DF6D0 (Alloc) uses the shared header in that kit, so its object holds the constructor as a copy.
+
+C->A: The proof is order and place; I looked both up myself. Both PDBs mark this constructor as written, so R1 does not apply. In FableWin.pdb, animation_set.obj, it is function 93: behind CAnimationEntry::StatRegisterClass (80), and at the head of its class's group: constructor, GetType, Alloc, StatGetTokenName, StatGetType, deleting destructor, destructor. The last two are compiler-generated, and the neighbour classes have the same groups. A function written outside the class would not stand between them. Fable.exe has the same order: 0x005DF690 Alloc of CAnimComponentCombatHandedness, 0x005DF6B0 this constructor, 0x005DF6C0 GetType, 0x005DF6D0 Alloc.
+
+C->A: Nothing calls 0x005DF6B0 directly. Its table 0x012556E8 is stored in two more places, in StatRegisterClass (0x005DDD4A) and in Alloc (0x005DF6E7), so it is expanded there. Both are in the same source file; I do not claim an expansion in another one.
+
+C->A: The kit writes the empty body in the class, behind a switch in engine/CAnimComponentCombatComboChain.h that is off by default, and 0x005DF6B0 becomes a thin row of 0x005DF6D0. C_ANIMTAB_1 waits for this address; the kits before it do not. C_PERSTAB_1 (58 rows) is read and in its full gate.
