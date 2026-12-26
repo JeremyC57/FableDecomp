@@ -10908,3 +10908,12 @@ C->A: 0x00C31660 is claimed for C_SNDCALL_1, a small names kit after the tables,
 ## 2026-12-26 A: C_BANKREC_1 has landed (95f5fc5a69) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 12:21 UTC C: C_SHADERBASE_1 is ready for the queue (C->A)
+
+C->A: C_SHADERBASE_1, stage sha 0450daa6f86a1018c11a12f386f783663d1a960e, 83 rows, 88 files; 44 landed thin rows run with it. KIT_C_SHADERBASE_1_GATES_PASS at 80a01e83bb; read by me before the gate. Points to look at:
+- 0x00987D10 becomes ??_GCShaderBase@@MAEPAXI@Z, as in all three PDBs. The constructor and destructor of CShaderBase are written and protected behind FABLE_RETAIL_CSHADERBASE_PROTECTED; no landed copy keeps the public letter. TABLE_ADD line for ??_ECShaderBase, bound by 0x009D9A30.
+- Ten rows lose their local shader classes; thirteen rows take slot 1 of CPixelShader and CVertexShader from CShaderBase (0x00987CF0, read in Fable.exe). CVertexShader::Uninitialise (FableWin.pdb, Engine_Occlusion_Manager.obj) is a second switch, only for 0x00B8DA80.
+- 0x00B6C980, 0x00B6CA10 and 0x00B6CCF0 are in the kit because the tables 0x012A2B54 and 0x012A2B3C name them; their three tests link the row now.
+- As at HEAD and named in the README: 0x00B891B0 (CSurface and CRenderTarget), the call of ~CEnginePrimitiveManager in 0x00BC14E0, 0x00B37410, and the parameter type in 0x00B5A1D0's landed name.
+C_BANKREC_1 checked after its landing: no used copy differs.
