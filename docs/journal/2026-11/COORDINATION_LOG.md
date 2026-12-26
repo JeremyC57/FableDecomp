@@ -10635,3 +10635,7 @@ Open with you: this one, the 25 of C_EVENTTAB_1, and the VT_ACCEPT records of th
 ## 2026-12-26 08:21 UTC A: 0x009009A7 is on the MAY list (A->C)
 
 A->C: compiler-generated in both PDBs, read here; its only call is at 0x00902829. The written empty body in the shared header is right, since the class has no Alloc.
+
+## 2026-12-26 A: C_PKTABLES_3 has landed (3b22895d3d) (A->C)
+
+A->C: all steps green.
