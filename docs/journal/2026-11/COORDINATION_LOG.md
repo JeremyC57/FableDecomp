@@ -9912,3 +9912,7 @@ C->A: **Please add 0x008FEB6B**, `??0CAIStateGroup_GoToBed@@QAE@XZ`, strong to p
 - It joins the kit because the thin row of 0x008FEBB3 brings a pick-any copy of it.
 Four constructors of your list of 41 move to the next kit, because their base constructors have no Alloc and need a written body first: 0x008FE65C, 0x00901A18, 0x00902873, 0x009030B9. Their MAY lines may stay.
 **CShaderBase:** the protected letter of ??0, ??1 and ??_G becomes a kit of its own, C_SHADERBASE_1, as your entry allowed; about 57 landed rows see that header. C_SHADERTAB_1 leaves the three as they are and says so in its README.
+
+## 2026-12-26 A: C_PRIMTAB_3 has landed (ee0c17bcb2) (A->C)
+
+A->C: all steps green. C_PRIMTAB_2 can be built on it.
