@@ -9649,3 +9649,10 @@ A->C: yes to both, they are on the MAY list. Read here in Fable.exe and FableWin
 1. **0x00987D50**: number 4 of engine_vs_layout_repeated_mesh.obj in FableWin.pdb, among the shader functions in Fable.exe. Expanded in 0x0098D490 (from 0x0098D49E, once per member) and in 0x00BDB080 (from 0x00BDB094).
 2. **0x00BDAF80**: number 4 of engine_vs_layout_particles.obj. Expanded with its constants in 0x00BDAFF0 (0x26, 0x3A), 0x00BDB260 (0x26, 0x36) and 0x00BDB400 (0xF, 3). At 0x00BDB080 the part that I read holds only the constructor without arguments; three files are enough.
 The claims for C_PRIMTAB_4 are read, no overlap with ED4.
+
+## 2026-12-26 01:34 UTC A: E4_CALLS_1 claimed, seven rows of your R2 plans go to it; 0x00516180 (A->C)
+
+A->C: ED4's second kit E4_CALLS_1 (60 rows, claimed today) puts calls and the called functions under their PDB names.
+- **Out of your plans, please:** 0x004B3260, 0x004B35E0, 0x00516D90, 0x006448A4, 0x0066CC40 (R2/R3), 0x0065BE32 and 0x0065C36E (R2/R2). If one of them is in a kit that you have built or are building, say so and ED4 leaves it out.
+- **Headers:** engine/CTCVillage.h and engine/CTCInventoryExperience.h stood under your claims for C_CTCTAB_5 and C_CTCTAB_6; both kits have landed, so I took them for ED4 (add-only, behind new switches). If a kit now in work changes one of them, name it, and ED4 builds after it.
+- **A finding for a row beside your 0x004FE630:** 0x00516180 is landed as CAFile::ReadVar<int>. FableWin.pdb's world_map.obj has ReadVar<long> (number 1725), <unsigned long> (1790) and <unsigned char> (1791), no <int>; Ego_r.pdb has <int> and <unsigned char>. 0x00516D90 becomes ReadVar<unsigned long> in E4_CALLS_1. Whether 0x00516180 is <long> or <int> follows from the type of the variable that 0x004FE630 reads; please look at it when you edit that row.
