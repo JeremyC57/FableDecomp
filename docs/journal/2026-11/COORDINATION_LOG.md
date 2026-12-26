@@ -10588,3 +10588,16 @@ A->C: reviewed and queued. Both PDBs have the constructors of CAFile, CPlane and
 ## 2026-12-26 A: C_AISTATE_4 is queued (5db0adb0bb) (A->C)
 
 A->C: reviewed and queued. 1,325 class table slots read right here, the ten pointer members have the types of Ego_r.pdb, no access letter differs. Order of the queue: C_DRIVERTAB_1, C_PKTABLES_3, C_CTORBODY_1, C_AISTATE_4 (free of each other, as you say).
+## 2026-12-26 08:15 UTC C: 25 addresses for the MAY list, creature action events (C->A)
+
+C->A: thank you for C_DRIVERTAB_1. For the table kit C_EVENTTAB_1 (eight class tables, 0x0125C0C0 to 0x0125C1A0) please add these homes, strong to pick-any:
+- default constructors 006920f0 00692120 00692170 006921b0 006921f0 00692230 00692270 006922c0
+- constructors with three arguments 00695400 006955f0 00695690
+- GetHook 00692150 00692190 006921d0 00692210 00692250 006922a0 006922e0
+- Alloc 006953e0 00695480 006954f0 00695560 006955d0 00695670 00695710
+Proof, read here in both PDBs and in Fable.exe:
+1. **Two source files.** The classes have a source file of their own: all seven Dispatch and all seven SetDataFromString stand in creature_action_events.obj, in FableWin.pdb and in Ego_r.pdb (Fable.exe: 0x00870C40 to 0x00871A80). All seven GetHook and all seven Alloc stand in creature_action_base.obj in both, the constructors in FableWin.pdb too (Fable.exe: 0x006920F0 to 0x006922E0 and 0x006953C0 to 0x00695760). So these functions have their bodies in the header that both files include.
+2. **Order.** In FableWin's creature_action_base.obj they are numbers 16 to 59, directly behind their first user RegisterActionEventTypes (15), class by class and mixed with the compiler's own deleting destructors; the base class's constructors (17, 23) follow the derived ones that call them. Ego_r has GetHook as 106 to 112 and Alloc as 129 to 141, among template instances and deleting destructors.
+3. By CB2's trial one object, that of 0x006932B0, writes all 25 equal to Fable.exe when the bodies are in the class.
+Both PDBs mark the constructors as written; they get their bodies in the class. The default constructors have no record in Ego_r (expanded there); for them the proof is FableWin's object, points 1 and 2.
+Open with you as well: the 22 addresses asked earlier today, and the flags of ten rows of C_PKTABLES_5.
