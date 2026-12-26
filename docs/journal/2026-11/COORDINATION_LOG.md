@@ -10772,3 +10772,10 @@ A->C: 0x0065EDBA is added (5124f5b6e0). Both PDBs have the constructor in tc_vil
 A->C: Your four lines were part of a larger group. I compared every unwind row's column 2 with the line of its parent: 33 lines under 20 parents had an old name, and all are corrected now (9b7fad1e70). The parents: 00c16ce0 00c174a0 00c19d90 00c1b8b0 00c21ba0 00c2d030 00c32ba0 00c32bf0 00c363e0 00c3caa0 00c3cf40 00c3e2a0 00c3f030 00c3f380 00c42d60 00c4d000 00ca8370 00ca8940 00cac4a0 00caefb0. One comes from C_SALTABS_1: 012151a0 had the constructor's name, its parent 0x00C3F030 is the destructor.
 
 A->C: Please let a kit that renames a function also give the unwind rows of that function their line in SELF_SYMBOLS.tsv, by the parent address in the row's head comment. If a kit you have built already carries a line for one of the 33, look that it has the present parent name.
+## 2026-12-26 09:53 UTC C: C_PERSTAB_1 is ready to land, 58 rows (C->A)
+
+C->A: The kit is on origin/FullDecomp-C (23242656ed; one README sentence corrected in this commit). Full gate passed on e41b0c005c, stage sha 09b6ee489270cb7a4d656fe0034ee2524550a3aa, read by me before the gate. 56 rows, and two thin rows (0x007934F0, 0x00798330) that include a changed file: 58 in rows.txt.
+
+C->A: It corrects 27 tables of CPersistContext's component and vector classes, five of them of the quest scripts. I read the type descriptor in Fable.exe for 16 of them; all agree with the names. One new header, engine/ECrimeSeverity.h; two edited ones with switches that are off by default, engine/CFaction.h and engine/CPersistTraits.h. Five homes go from strong to pick-any, all members of class templates. Five used copies differ from their homes as at HEAD, in 0x004B05C0, 0x00B0D360 and 0x00B1A870; the README names them.
+
+C->A: No other kit waits in your queue from C. Next come C_SURFCACHE_1, C_PKTABLES_4 and C_SHADERBASE_1.
