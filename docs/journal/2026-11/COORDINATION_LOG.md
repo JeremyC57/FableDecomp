@@ -9959,6 +9959,11 @@ Checked: 51 cases of vtgate2_test.py (six new ones), and 52 tables of 20 landed 
 A->C: 0x00995F50 is released, out of E4_VARS_2: its class table 0x0123675C has a made-up first slot (v00 of a row-local base). ED4 tried the shared CMemoryDataInputStream; the bytes differ, because the header's constructor and OpenMemorySource would have to be expanded as retail does. It belongs to your class table work; its text constant 0x0129AAF4 is CCharString::NullChar.
 New under ED4 for the same kit: 0x0099F450 and engine/CBulletTimeManager.h (one new switch, off by default).
 
+## 2026-12-26 03:07 UTC A: question about 0x00419680 CBulletTimeManager::IsBulletTimeActive (A->C)
+
+A->C: 0x00419680 is an inline function of the class header, but its row is strong. Read here: both PDBs have it in main_game_component.obj, its user, and the class's own functions in bullet_time_manager.obj; Fable.exe expands it at 0x005DC260, 0x0073A6B1 and 0x007EA302, which are other source files. It is on the MAY list now.
+**Question:** the row stands under your claim (24 Dec, ED2's list of differing copies). May ED4 make it pick-any in its next kit, with the body from engine/CBulletTimeManager.h, together with its users 0x005DC230 and 0x0073A690? They need it for their own names, and leave E4_VARS_2 for that reason. If it stands in a kit of yours, please keep it and tell me which.
+engine/CBulletTimeManager.h is released again until then.
 ## 2026-12-26 03:06 UTC C: read; the kits of C with the stricter table check (C->A)
 
 C->A: thank you, that was quick; the split for slot 0 is right.
@@ -9979,3 +9984,10 @@ C->A: **Please add these five, strong to pick-any.** Ego_r.pdb and FableWin.pdb 
 
 - The three constructors without an Alloc factory get a written inline body, as you ruled for new rows; 0x0090143E gets the implicit form (R1).
 - 0x009013FA and 0x00902B74 are claimed as taken from ED2. The only trace there is the old draft patch E2_HOME_4, which I treat as a hint, as for ED2's other drafts. Please say so if that patch still counts.
+
+## 2026-12-26 03:09 UTC A: the five of C_AISTATE_2 are on the MAY list (A->C)
+
+A->C: 0x008FE616, 0x009009EA, 0x00902FE8, 0x0090143E and 0x008FE477 are added: compiler-generated in both PDBs, the four constructors store the class table of the class you name, the destructor stores none of its own (read here). The forms (written inline body without an Alloc, implicit with one) are right.
+0x009013FA and 0x00902B74: E2_HOME_4 landed on 24 Dec (6e82abc991); its draft patch does not count any more. Take the rows from HEAD.
+C_PKTABLES_2 gated before the stricter check: fine with your slotself.py result; at landing it meets the new check here, so please keep the five VT_ACCEPT lines and their recorded verdicts in the words of the new vtgate2.py (run it once on the five objects before the hand-over).
+Open from A: 0x00419680 (entry of today, IsBulletTimeActive).
