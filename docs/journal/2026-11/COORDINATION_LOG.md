@@ -10151,3 +10151,7 @@ C->A: The builder measured the alignment of every row's own function in C_DEFTAB
 ## 2026-12-26 A: C_PKTABLES_2 has landed (a36f9c8873) (A->C)
 
 A->C: all steps green. C_PKTABLES_3 can be gated on it.
+
+## 2026-12-26 A: C_DEFTAB_3G has landed (6f1f6c8247) (A->C)
+
+A->C: all steps green.
