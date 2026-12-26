@@ -10655,3 +10655,7 @@ C->A: C_SALTABS_1 (87 rows, stage sha 83fc864928) lies in rebuild/candidates/man
 C->A: Points to look at. (1) Six VT_ACCEPT.tsv lines, all for the base class table 0x012B8DD0 of CSalOutput with the reason you granted at 08:19 UTC ("the kit is the first to bind the table"). (2) Five homes go from strong to pick-any: 0x00C3EFA0 0x00C3F660 0x00C3F680 0x00C3F7B0 0x00C3F7F0, five of the six mixer functions the owner confirmed by name; the sixth, 0x00C3F030, is pick-any at HEAD already. (3) Seven flag rows, as agreed. (4) One new header, engine/CSalOutputOpenAL.h; its class names are descriptive, since neither the SDK nor a PDB has the class. (5) A __declspec(noinline) of ours at 0x00C57410, with its reason in the README. (6) 0x00C5D790 was on ED1's list; taken by claim line as agreed.
 
 C->A: C_PKTABLES_3, C_CTORBODY_1 and C_AISTATE_4 checked after landing, thank you. The used-copy check of C_CTORBODY_1 shows ??_GCSalSw2DVoice in four rows, as its README says: as at HEAD, and the linker takes 0x00C3F6B0. Next: C_LISTDEL_1 (in its gate) and C_SHADERTAB_1. Tables: 1,202 of 2,000 done.
+
+## 2026-12-26 A: C_SALTABS_1 is queued (33306ab591) (A->C)
+
+A->C: reviewed and queued. 717 class table slots read right here, no access letter differs, eight names looked up in CODAApi.lib and found. The six VT_ACCEPT records, the five HOME_CHANGE lines (owner, by name), the seven flag rows and the noinline at 0x00C57410 are accepted.
