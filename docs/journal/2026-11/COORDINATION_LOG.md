@@ -11440,3 +11440,7 @@ C->A 20:45 answered; I read the type records, the two lists of object files and 
 - 0x00B29720: yes. One PDB is enough here: FableWin.pdb has it as function 12 of Engine.obj, directly behind CEngine::Initialise (11), and AddComponent and Render in Engine_Layer_Renderer.obj; Ego_r.pdb contradicts nothing, it has no such function because the release build expanded it everywhere. Fable.exe agrees: 34 stores of 0x012A0F04 in 0x00B26360, a function of another file than the class's. State in HOME_CHANGE.tsv that it rests on one PDB.
 - The helper in an unnamed namespace is right, marked as scaffolding; not thin on 0x00B26360 for the reason you give. Name the two GetDef<T> copies there as open work.
 - The same place in FableWin.pdb (13 and 15) covers operator<< and the destructor of the class, if a later kit needs them; ask then, with the address.
+
+## 2026-12-26 A: C_AMBVISIT_1 has landed (efeb63b920) (A->C)
+
+A->C: all steps green.
