@@ -32,5 +32,8 @@ for r in rows:
         if (a,b) in seen: continue
         seen.add((a,b)); H.append('\t'.join((r,a,b,'%08x'%z))); B.setdefault(('%08x'%z,b),[]).append(r)
         if x!=z: print('ADDR',r,hex(ra),a,hex(x),b,hex(z))
+W1={l.split('\t')[0] for l in H[1:]}
+for r in rows:
+    if r not in W1: K.append('\t'.join((r,fam,'self','self','hand_port',leaf(L+'/try/%s.obj'%r,r)[2],r,''))); print('row without a HAND line, self line added:',r)
 for (t,b),v in sorted(B.items()): K.append('\t'.join((t,fam,'binder','binder','hand_port',b,','.join(dict.fromkeys(v)),'')))
 open(KF+'/%s.tsv'%k,'w').write('\n'.join(K)+'\n'); open(KF+'/HAND.tsv','w').write('\n'.join(H)+'\n'); print(len(K)-1,'kit lines',len(H)-1,'hand lines',len(rows),'rows')

@@ -1,0 +1,9 @@
+symbol	address	reason
+_$E2	01229270	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a4d0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a6a0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a780	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122ae00	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122ae10	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122ae20	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	01223d20	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it

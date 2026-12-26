@@ -6,7 +6,6 @@ A=[('01229270','0121e000','CTCBase::RegisteredTCs',10,'0x013BA89C',P%('tc_base.o
 ('0122a4d0','01223d20','CThreadedFile::Manager',10,'0x013BC870',P%('lib_threaded_file.obj','CThreadedFile::Manager')),
 ('0122a6a0','01224010','NBankFileManager::GBankFileManager',10,'',P%('lib_bank_file_manager.obj','GBankFileManager')),
 ('0122a780','012240a0','GDefStringTable',10,'0x013CA828',P%('lib_definition_string.obj','GDefStringTable')),
-('0122aaa0','01224320','CNavigatorExternalInterface::AgentLists',10,'0x013D2834',P%('lib_navigator_base.obj','CNavigatorExternalInterface::AgentLists')),
 ('0122ae00','01224b60','g_EmptyCString',10,'0x0143BB3C','the function is compiler-generated; the name of the static (libpk) is descriptive, see the initializer row'),
 ('0122ae10','01224b80','CODA_Buffers',10,'0x0143BC00','the function is compiler-generated; the static is named in the initializer row'),
 ('0122ae20','01224ba0','CODA',10,'0x0143BB58','the function is compiler-generated; the static is named in the initializer row')]
