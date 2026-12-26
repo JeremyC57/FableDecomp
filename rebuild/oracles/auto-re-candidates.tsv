@@ -7925,7 +7925,7 @@ address	name	length	bytes
 00c3f640	CSalSwVoice::`scalar deleting destructor'	30	568bf1e8d8fffffff644240801740956e81bcdffff83c4048bc65ec20400
 00c3f7d0	CSalMixerLimiterSSE2::scalar_deleting_destructor	30	568bf1e818000000f644240801740956e88bcbffff83c4048bc65ec20400
 00c449a0	CCoda2DSource::`scalar deleting destructor'	30	568bf1e82887fffff644240801740956e8bb79ffff83c4048bc65ec20400
-00c45080	CVtable_012b7bb4::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e82799fbff83c4048bc65ec20400
+00c45080	CAmbientVolumeVisitor::`scalar_deleting_destructor'	30	568bf1e8e8fffffff644240801740956e82799fbff83c4048bc65ec20400
 00c451f0	PKCTRList<CAmbientEvent>::`scalar deleting destructor'	30	568bf1e8f8fefffff644240801740956e8b797fbff83c4048bc65ec20400
 00c452a0	PKCTRItemAdapter<CAmbientEvent>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e80797fbff83c4048bc65ec20400
 00c45640	PKCTRUnkeyedList<CSoundResource>::`scalar_deleting_destructor'	30	568bf1e878fcfffff644240801740956e86793fbff83c4048bc65ec20400
@@ -13858,7 +13858,7 @@ address	name	length	bytes
 00c3e510	_global::SetMemberConst_00c3e510	7	c70168582b01c3
 00c3f620	CSalSwVoice::~CSalSwVoice	5	e96bfeffff
 00c42a60	CPlaybackEntry::CPlaybackEntry	13	8bc133c98908894804894808c3
-00c45070	_global::SetMemberConst_00c45070	7	c70150412b01c3
+00c45070	CAmbientVolumeVisitor::~CAmbientVolumeVisitor	7	c70150412b01c3
 00c450a0	_global::SetMemberConst_00c450a0	7	c701ac7b2b01c3
 00c450f0	PKCTRList<CAmbientEvent>::~PKCTRList	7	c701b01a2b01c3
 00c45210	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::~PKCTRMultiKeyedList	7	c701b01a2b01c3

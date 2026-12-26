@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00c377b0   MATCH            PASS   Accumulate
+00c44dc0   WARN RELOC_NAME: ?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ -> 00c44ab0 labelled 'CMouseCursor::Initialize'
+00c44dc0   RELOCATION_MATCH PASS   UpdateVolume
+00c45080   WARN STANDIN_LEAF ??_GCAmbientVolumeVisitor@@UAEPAXI@Z (catalog CAmbientVolumeVisitor::`scalar_deleting_destructor'; names another function)
+00c45080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00c377b0 MATCH CUnprovenListItem_012b4190::?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z
+  00c44dc0 RELOCATION_MATCH _unattributed::?UpdateVolume@CAmbientEmitter@@QAEXXZ
+  00c45080 RELOCATION_MATCH CAmbientVolumeVisitor::??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+addr       parity           behav  name
+00c44bc0   RELOCATION_MATCH PASS   Visit
+00c45070   RELOCATION_MATCH PASS   ~CAmbientVolumeVisitor
+
+WINS: 2
+  00c44bc0 RELOCATION_MATCH CAmbientVolumeVisitor::?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
+  00c45070 RELOCATION_MATCH CAmbientVolumeVisitor::??1CAmbientVolumeVisitor@@UAE@XZ
+addr       parity           behav  name
+00c44d80   RELOCATION_MATCH PASS   CAmbientVolumeVisitor
+01215345   RELOCATION_MATCH PASS   Unwind@01215345
+
+WINS: 2
+  00c44d80 RELOCATION_MATCH CAmbientVolumeVisitor::??0CAmbientVolumeVisitor@@QAE@M@Z
+  01215345 RELOCATION_MATCH _global::?UpdateVolume@CAmbientEmitter@@QAEXXZ

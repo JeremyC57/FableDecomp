@@ -1,0 +1,6 @@
+# leaf ??1CAmbientVolumeVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b4150@@UAE@XZ
+EQ	EQ	00c2ab70	b,c	pickany	31	31	n	y	??_GCVtable_012b4150@@UAEPAXI@Z
+EQ	EQ	00c44dc0	b,c	strong	103	103	n	n	?UpdateVolume@CAmbientEmitter@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2721
+EQ	EQ	0121534d	a2	static	10	-	n	n	__ehhandler$?UpdateVolume@CAmbientEmitter@@QAEXXZ

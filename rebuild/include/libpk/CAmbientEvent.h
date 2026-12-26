@@ -121,7 +121,7 @@ public:
     float Peak;
     void Accumulate(float);
 };
-struct CVtable_012b4150 : PKCTRItemVisitor<CUnprovenListItem_012b4190> {
+struct CVtable_012b4150 { virtual void Visit(CUnprovenListItem_012b4190* item) = 0;   // table 0x012B4150: slot 0 pure, slot 1 0x00C2AB70
     virtual ~CVtable_012b4150() {}
 };
 struct CAmbientVolumeVisitor : CVtable_012b4150 {
@@ -130,10 +130,9 @@ struct CAmbientVolumeVisitor : CVtable_012b4150 {
     virtual void Visit(CUnprovenListItem_012b4190*);
     virtual ~CAmbientVolumeVisitor();
 };
-#if defined(_MSC_VER) && defined(FABLE_RETAIL_VOLUME_VISITOR_CTOR_PASS33)
-__declspec(noinline)
-#endif
+#ifndef FABLE_RETAIL_AMBIENT_VOLUME_DTOR_DECL   // opt-in (kit C_AMBVISIT_1): declared only; 0x00C44DC0 defines it
 inline CAmbientVolumeVisitor::~CAmbientVolumeVisitor() {}
+#endif
 struct CAmbientVolumeList : PKCTRList<CUnprovenListItem_012b4190> {
     virtual int IsEqual(const void*, const void*) const;
     virtual int IsLess(const void*, const void*) const;

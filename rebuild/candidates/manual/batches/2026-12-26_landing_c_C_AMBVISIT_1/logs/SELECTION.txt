@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00c45080 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+SELECTION_CHANGE summary: 7 rows measured, 6 unchanged, 1 changed, 0 not measured

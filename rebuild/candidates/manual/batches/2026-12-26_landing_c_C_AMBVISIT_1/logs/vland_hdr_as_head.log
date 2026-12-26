@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c45080   WARN STANDIN_LEAF ??_GCAmbientVolumeVisitor@@UAEPAXI@Z (catalog CAmbientVolumeVisitor::`scalar_deleting_destructor'; names another function)
+00c45080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00c45080 RELOCATION_MATCH CAmbientVolumeVisitor::??_GCAmbientVolumeVisitor@@UAEPAXI@Z

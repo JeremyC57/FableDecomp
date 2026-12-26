@@ -37482,7 +37482,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c1d8b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1d8b0	00c1dd30
 ?CLandscapeBackgroundPatch_dtor_00c2d9b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2d9b0	00c2dca0
 ?CLandscapeBackgroundPatch_dtor_00c309e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c309e0	00c30a90
-?CLandscapeBackgroundPatch_dtor_00c45070@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c45070	00c45080
 ?CLandscapeBackgroundPatch_dtor_00c4c370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c4c370	00c4ceb0
 ?CLandscapeBackgroundPatch_dtor_00c55130@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c55130	00c55660
 ?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6da30	00c6e1d0
@@ -38180,7 +38179,6 @@ _sub	004292c0	005925ca
 ??_7CTBaseSingleton@@6B@	0129c75c	009f1560
 ??_7T@@6B@	012b1ab0	00c098d0
 ??_7T@@6B@	012b2238	00c0f000
-??_7T@@6B@	012b4150	00c45070
 ?GetTargetingRangeForTargetType@?A0x58ed6966@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	008028d0	00802b60
 ?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z	00961b90	00961c50
 ?JACK_POWERUP_DURATION@?A0xcee9a82c@@3JA	01388a80	008d7f10
@@ -48281,3 +48279,5 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_7CSoundAtmosChannel@@6B@	012b53b0	00c38470
 ?SetGain@CSoundAtmosChannel@@UAEXMM@Z	00c38600	00c38600
 ??_GCSoundAtmosChannel@@UAEPAXI@Z	00c38680	00c38680
+??1CAmbientVolumeVisitor@@UAE@XZ	00c45070	00c45070
+??_GCAmbientVolumeVisitor@@UAEPAXI@Z	00c45080	00c45080

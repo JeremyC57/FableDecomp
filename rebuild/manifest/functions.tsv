@@ -46575,8 +46575,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c44eb0	CAmbientEmitter	CAmbientEmitter	unknown	undefined	0		0	yes	accepted									
 00c44f80	~CAmbientEmitter	CAmbientEmitter	__thiscall	void	1	_Pair_base<CCharString_const_,CScriptGameResourceObjectScriptedThingBase> *	1	yes	accepted									
 00c45030	ScalarDeletingDtor_00c45030	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c45030.cpp
-00c45070	SetMemberConst_00c45070	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBase_CBase_00c45070.cpp
-00c45080	`scalar deleting destructor'	CVtable_012b7bb4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp
+00c45070	~CAmbientVolumeVisitor	CAmbientVolumeVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBase_CBase_00c45070.cpp
+00c45080	`scalar_deleting_destructor'	CAmbientVolumeVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp
 00c450a0	SetMemberConst_00c450a0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBase_CBase_00c450a0.cpp
 00c450b0	`scalar deleting destructor'	CVtable_012b7bbc	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c450b0.cpp
 00c450d0	ScalarDeletingDestructor	CVtable_012b7bac	unknown	undefined	0		0			discovered	gapscan							

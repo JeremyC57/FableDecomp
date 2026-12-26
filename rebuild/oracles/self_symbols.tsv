@@ -35256,3 +35256,5 @@ address	symbol	status	leaf_given
 00c2aa90	??_GCGridCursor@@QAEPAXI@Z	RELOCATION_MATCH	??_GCGridCursor@@QAEPAXI@Z
 00c38680	??_GCSoundAtmosChannel@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSoundAtmosChannel@@UAEPAXI@Z
 00c3db80	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	RELOCATION_MATCH	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+00c45070	??1CAmbientVolumeVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAmbientVolumeVisitor@@UAE@XZ
+00c45080	??_GCAmbientVolumeVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAmbientVolumeVisitor@@UAEPAXI@Z

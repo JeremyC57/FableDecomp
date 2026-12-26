@@ -56044,7 +56044,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45080'
-        Module = 'CVtable_012b7bb4'
+        Module = 'CAmbientVolumeVisitor'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c45080_TEST PASS'
@@ -122807,9 +122807,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45070'
-        Module = '_global'
+        Module = 'CAmbientVolumeVisitor'
         Source = '00/c4/CBase_CBase_00c45070.cpp'
         TestSource = '00/c4/CBase_CBase_00c45070_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c45070'
     }
     [pscustomobject]@{

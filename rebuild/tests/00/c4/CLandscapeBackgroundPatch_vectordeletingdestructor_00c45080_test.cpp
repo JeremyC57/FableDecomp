@@ -1,55 +1,34 @@
 #include <cstdio>
+#include <cstdlib>
+#include <new>
+#include "../src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp"   // the row's own code
 
-class CLandscapeBackgroundPatch { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CLandscapeBackgroundPatch* g_last_dtor = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c45070(CLandscapeBackgroundPatch* self)
-{
-    g_last_dtor = self;
-    self->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c45070(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+static int g_visits = 0, g_freed = 0, g_destroyed = 0;
+static float g_volume = 0.0f;
+static void* g_block = 0;
+void operator delete(void* p) { if (p == g_block) ++g_freed; }                             // counts only; main frees the memory
+void CAmbientVolumeVisitor::Visit(CUnprovenListItem_012b4190*) { ++g_visits; g_volume = Volume; }
+CAmbientVolumeVisitor::~CAmbientVolumeVisitor() { ++g_destroyed; }                          // stands for 0x00C45070, which is in another file
+typedef void* (__fastcall* DeletingDestructor)(CAmbientVolumeVisitor* object, int unused, unsigned int flags);   // the thiscall slot, called by hand to see its result
 
 int main()
 {
-    CLandscapeBackgroundPatch a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
+    int failed = 0;
+    void* block = std::malloc(sizeof(CAmbientVolumeVisitor)); g_block = block;
+    for (unsigned int flags = 0; flags < 4; ++flags) {                                      // only bit 0 frees
+        g_freed = 0; g_destroyed = 0;
+        CAmbientVolumeVisitor* visitor = new (block) CAmbientVolumeVisitor(0.5f);
+        void** own = *reinterpret_cast<void***>(visitor);
+        void* result = reinterpret_cast<DeletingDestructor>(own[1])(visitor, 0, flags);    // slot 1 of the class table
+        void** left = *reinterpret_cast<void***>(visitor);
+        if (result != block || left == own || g_destroyed != 1 || g_freed != (int)(flags & 1)) { std::printf("00c45080 FAIL flags %u\n", flags); failed = 1; }
     }
-
-    CLandscapeBackgroundPatch b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    g_freed = 0; g_destroyed = 0;
+    CVtable_012b4150* base = new (block) CAmbientVolumeVisitor(0.5f);
+    delete base;                                                                             // through the base's table
+    if (g_freed != 1 || g_destroyed != 1 || g_visits != 0) { std::printf("00c45080 FAIL delete\n"); failed = 1; }
+    std::free(block);
+    if (failed) return 1;
     std::printf("CLandscapeBackgroundPatch_00c45080_TEST PASS\n");
     return 0;
 }

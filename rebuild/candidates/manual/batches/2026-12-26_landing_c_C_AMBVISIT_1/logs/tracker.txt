@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00c45070	split_unknown	->	agree_descriptive	1	??1CAmbientVolumeVisitor@@UAE@XZ
+MOVE	00c45080	standin	->	agree_descriptive	1	??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+MOVE	012b4150	split_unknown	->	standin	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
