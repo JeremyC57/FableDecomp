@@ -30,9 +30,10 @@ class CDefClassBase : public CDefPointeeBase { public:
     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // GetSubDef<CHeroSuitDef> 0x005935C4 / <CAppearanceModifierDef> 0x0057FF92 (Ego_r / FableWin templates)
 };
 class CHeroSuitDef : public CDefClassBase { public:};
+enum EClothingSuitPart { };
 class CAppearanceModifierDef : public CDefClassBase { public:
     unsigned char _pad_0x08[0x4c - 0x08];
-    long SuitPart;                                   // +0x4c EClothingSuitPart
+    EClothingSuitPart SuitPart;                                 // +0x4c EClothingSuitPart
 };
 class CThingBaseDef : public CDefClassBase { public: };
 void* FindDef_s7r_0();
@@ -122,10 +123,9 @@ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(
     return true;
 }
 #pragma auto_inline(on)
-struct CSuitPartMap {                                // map<EClothingSuitPart, long>
-    void* _M_header; unsigned long _M_node_count; long _M_key_compare;
-    long& operator[](const long& part);              // 0x005BBBF3
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY          // operator[] 0x005BBBF3
+#include "stlport/fable_map.h"
 
 class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
 class CTCBase { public:                              // the component base (members this row reads)
@@ -142,7 +142,7 @@ class CTCInventoryClothing : public NInventory::CTCInventoryBase { public:
     unsigned char _pad_0x004[0x58 - 0x4];
     bool InventoryOpen;                              // +0x58
     unsigned char _pad_0x059[0x140 - 0x59];
-    CSuitPartMap CurrentClothingSelected;            // +0x140
+    std::map<EClothingSuitPart, long> CurrentClothingSelected;            // +0x140
     unsigned char _pad_0x14c[0x158 - 0x14c];
     CThing* PMannequin;                              // +0x158
     bool UseMannequin;                               // +0x15c

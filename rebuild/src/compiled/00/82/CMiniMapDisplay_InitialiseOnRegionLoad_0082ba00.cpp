@@ -35,7 +35,8 @@ class CPlayerGuiDef { public:
     unsigned char      _pad00[0x94c];
     CCharStringLongMap MiniMapGraphics;         // +0x94c
 };
-CPlayerGuiDef* __fastcall PeekGuiDef();         // 0x00438570
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+#include "engine/CPlayerGui.h"                   // CPlayerGui::PeekGuiDef 0x00438570
 class CWorldMap;
 class CWorld { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -62,7 +63,7 @@ class CRegion { public:
 struct CRegionMinimap {
     unsigned char _body[0x64];
     void Initialise();                                              // 0x0066DBB0
-    void InitialiseRegionMinimapSize(CWorldMap* map, CRegion* region);   // 0x0066CC40
+    void InitialiseRegionMinimapSize(const CWorldMap& map, const CRegion& region);   // 0x0066CC40
 };
 class CMiniMapDisplay { public:
     void*          __vftable;                   // +0x00
@@ -84,7 +85,7 @@ void CMiniMapDisplay::InitialiseOnRegionLoad(const CRegion& region)
 {
     if (CMainGameComponent::Get()->IsLevelPersistent())
         return;
-    CPlayerGuiDef* def = PeekGuiDef();
+    CPlayerGuiDef* def = const_cast<CPlayerGuiDef*>(&CPlayerGui::PeekGuiDef());
     MiniMapIsPrisonCourtyard1 = false;
     MiniMapIsPrisonCourtyard2 = false;
     MiniMapIsHeadsmansHillNorth = false;
@@ -110,7 +111,7 @@ void CMiniMapDisplay::InitialiseOnRegionLoad(const CRegion& region)
     }
     CWorldMap* map = CMainGameComponent::Get()->World->PeekWorldMap();
     RegionMinimap.Initialise();
-    RegionMinimap.InitialiseRegionMinimapSize(map, const_cast<CRegion*>(&region));
+    RegionMinimap.InitialiseRegionMinimapSize(*map, region);
     PRegion = const_cast<CRegion*>(&region);
     UpdateRequired = true;
 }

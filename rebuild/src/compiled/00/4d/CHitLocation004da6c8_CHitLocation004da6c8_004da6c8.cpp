@@ -1,34 +1,22 @@
-// CHitLocation_004da6c8::~CHitLocation_004da6c8() -- release the two counted pointers at +8 and +4 (the count at the pointee's +4 decremented, virtual slot 1 at zero, the word cleared)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA6C8, length 47 bytes.
-// The chunk label "CHitLocation::~CHitLocation" names a class without a vtable store here; named by address. Shape: the size-optimised module (`and dword ptr [esi+8],0`), no vtable store.
-#include "fable_compiler.h"
+// NHitLocations::CHitLocation::~CHitLocation() -- release the two def pointers (PArmourDef +0x08, then PDef +0x04)
+// Leaf: ??1CHitLocation@NHitLocations@@QAE@XZ
+// Retail: Fable.exe @ 0x004DA6C8, 47 bytes; size-optimised module (`and dword ptr [esi+8],0`). No out-of-line callee.
+// Name: Ego_r.pdb / FableWin.pdb; the class has no vtable (sizeof 24). Was the made-up ~CHitLocation_004da6c8.
+//   Both type records flag it compiler-generated: it is inline (pick-any) here, with an empty body.
 #pragma optimize("s", on)
-class CIVCountedPointeeBase { public:
-    virtual void Destroy(int flags);               // slot 0
-    virtual void Delete();                         // slot 1
-    unsigned long IVRefCount;                      // +4
-};
-struct CIVCountedPointer {
-    CIVCountedPointeeBase* Object;
-    FABLE_FORCEINLINE void Release()
-    {
-        CIVCountedPointeeBase* old = Object;
-        if (old) {
-            if (--old->IVRefCount == 0)
-                old->Delete();
-            Object = 0;
-        }
-    }
-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
-};
+#define FABLE_RETAIL_HITLOCATIONS_BOUND
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CThing.h"
+#include "engine/NHitLocations_CHitLocation.h"
 
-struct CHitLocation_004da6c8 {
-    long             m_0;
-    CIVCountedPointer m_pointer4;                  // +0x04
-    CIVCountedPointer m_pointer8;                  // +0x08
-    ~CHitLocation_004da6c8();
-};
-
-CHitLocation_004da6c8::~CHitLocation_004da6c8()
+inline NHitLocations::CHitLocation::~CHitLocation()
 {
+}
+
+namespace {
+// Fidelity: scaffolding, not retail: destroys an object, so that VC7.1 emits the inline function. Never called.
+void EmitCHitLocationDestructor(NHitLocations::CHitLocation* p)
+{
+    p->NHitLocations::CHitLocation::~CHitLocation();
+}
 }

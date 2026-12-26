@@ -1,0 +1,4 @@
+# leaf ?InitAndCompilePlatformSpecific@CStartupDefinitionManager@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0SDefinitionType@@QAE@ABVCCharString@@P6APAXXZ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1SDefinitionType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ

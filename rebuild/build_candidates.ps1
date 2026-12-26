@@ -35619,7 +35619,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006d65c0'
-        Module = 'CEngineLandscapeRenderer'
+        Module = 'CTCHeroExperience'
         Source = '00/6d/CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation_006d65c0.cpp'
         TestSource = '00/6d/CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation_006d65c0_test.cpp'
         PassPattern = '006d65c0_TEST PASS'
@@ -64496,7 +64496,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd7ea'
-        Module = '_global'
+        Module = 'NHitLocations::CHitLocation'
         Source = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004dd7ea.cpp'
         TestSource = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004dd7ea_test.cpp'
         PassPattern = 'VDD_OK'
@@ -128564,35 +128564,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066106d'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf006603a0_0066106d.cpp'
         TestSource = '00/66/global_InvokeOnSelf006603a0_0066106d_test.cpp'
         PassPattern = '0066106d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0066107f'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf006603dd_0066107f.cpp'
         TestSource = '00/66/global_InvokeOnSelf006603dd_0066107f_test.cpp'
         PassPattern = '0066107f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00661091'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf0066041a_00661091.cpp'
         TestSource = '00/66/global_InvokeOnSelf0066041a_00661091_test.cpp'
         PassPattern = '00661091_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006610a3'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf00660457_006610a3.cpp'
         TestSource = '00/66/global_InvokeOnSelf00660457_006610a3_test.cpp'
         PassPattern = '006610a3_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006610b5'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf00660494_006610b5.cpp'
         TestSource = '00/66/global_InvokeOnSelf00660494_006610b5_test.cpp'
         PassPattern = '006610b5_TEST PASS'
@@ -168952,7 +168952,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045d57d'
-        Module = '_unattributed'
+        Module = 'CCameraManagerSetDef'
         Source = '00/45/unattributed_operator_0045d57d.cpp'
         TestSource = '00/45/unattributed_operator_0045d57d_test.cpp'
         PassPattern = '0045d57d_TEST PASS'
@@ -169022,7 +169022,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e6cc6'
-        Module = '_unattributed'
+        Module = 'CAreaOfEffectAttackDef'
         Source = '00/4e/unattributed_operator_004e6cc6.cpp'
         TestSource = '00/4e/unattributed_operator_004e6cc6_test.cpp'
         PassPattern = '004e6cc6_TEST PASS'
@@ -195246,7 +195246,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e84a0'
-        Module = 'CCombatWheel'
+        Module = 'CDefendingCombatantInfo::CCombatWheel'
         Source = '00/6e/CCombatWheel_IsCombatRingOuterRing_006e84a0.cpp'
         TestSource = '00/6e/CCombatWheel_IsCombatRingOuterRing_006e84a0_test.cpp'
         PassPattern = '006e84a0_TEST PASS'
@@ -203690,7 +203690,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da6c8'
-        Module = 'CHitLocation_004da6c8'
+        Module = 'NHitLocations::CHitLocation'
         Source = '00/4d/CHitLocation004da6c8_CHitLocation004da6c8_004da6c8.cpp'
         TestSource = '00/4d/CHitLocation004da6c8_CHitLocation004da6c8_004da6c8_test.cpp'
         PassPattern = '004da6c8_TEST PASS'
@@ -203886,7 +203886,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065be32'
-        Module = 'CGuiControlComboBox_0065be32'
+        Module = 'CTCVillage'
         Source = '00/65/CGuiControlComboBox0065be32_ReleaseMembers_0065be32.cpp'
         TestSource = '00/65/CGuiControlComboBox0065be32_ReleaseMembers_0065be32_test.cpp'
         PassPattern = '0065be32_TEST PASS'
@@ -237849,7 +237849,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006448a4'
-        Module = 'NPlayerGui_CDrawMorality'
+        Module = 'NPlayerGui::CDrawMorality'
         Source = '00/64/NPlayerGuiCDrawMorality_Draw_006448a4.cpp'
         TestSource = '00/64/NPlayerGuiCDrawMorality_Draw_006448a4_test.cpp'
         PassPattern = '006448a4_TEST PASS'
@@ -282545,7 +282545,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047c250'
-        Module = '_global'
+        Module = 'std'
         Source = '00/47/global_ConstructPairULongDefClassInfo0047c250_0047c250.cpp'
         TestSource = '00/47/global_ConstructPairULongDefClassInfo0047c250_0047c250_test.cpp'
         PassPattern = '0047c250_TEST PASS'

@@ -9,8 +9,8 @@
 // locals keep TLX in ebx and shift every register. Each edge is a two-condition `if (v < edge || edge == -1)` (the
 // comparison operand order picks `jl`/`jg`), the size store last. CMap::GetWorldSize is an inline stand-in (no
 // out-of-line copy found; the PDB has WorldSizeX/WorldSizeY as two longs).
-// The method is attached through a derived shell because the generated header is a plain layout struct.
-// Leaf: SetRegionMapExtents
+// Leaf: ?SetRegionMapExtents@CRegionMinimap@@QAEXABVCMap@@@Z
+#define FABLE_RETAIL_CREGIONMINIMAP_SETEXTENTS_DECL
 #include "engine/CRegionMinimap.h"
 
 class C2DCoordI { public:
@@ -29,11 +29,7 @@ class CMap { public:
     C2DCoordI GetWorldSize() const { return C2DCoordI(WorldSizeX, WorldSizeY); }
 };
 
-struct CRegionMinimap_SetRegionMapExtents : CRegionMinimap {
-    void SetRegionMapExtents(const CMap& map);
-};
-
-void CRegionMinimap_SetRegionMapExtents::SetRegionMapExtents(const CMap& map)
+void CRegionMinimap::SetRegionMapExtents(const CMap& map)
 {
     C2DCoordI size = map.GetWorldSize();
     C2DCoordI tl = map.WorldPos;

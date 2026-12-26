@@ -1,0 +1,18 @@
+# leaf ?ReadFromFile@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader8@@VCOldFileFormatMapHeader7@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader7@@VCOldFileFormatMapHeader6@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader6@@VCOldFileFormatMapHeader5@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader5@@VCOldFileFormatMapHeader4@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader4@@VCOldFileFormatMapHeader3@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader3@@VCOldFileFormatMapHeader2@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetMaxSize@?$CBaseSerialise@VCOldFileFormatMapHeader1@@$00@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatMapHeader2@@VCOldFileFormatMapHeader1@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader2@@VCOldFileFormatMapHeader1@@@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	y	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader3@@VCOldFileFormatMapHeader2@@@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader4@@VCOldFileFormatMapHeader3@@@@SIJJJ@Z
+NEQ	NEQ	00515fa0	a2,b	pickany	110	100	n	y	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader5@@VCOldFileFormatMapHeader4@@@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader6@@VCOldFileFormatMapHeader5@@@@SIJJJ@Z
+EQ	EQ	00519630	a,a2,b	pickany	110	110	y	y	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader7@@VCOldFileFormatMapHeader6@@@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader8@@VCOldFileFormatMapHeader7@@@@SIJJJ@Z
+EQ	EQ	0051adf0	c	pickany	110	110	n	n	?GetMaxSize@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SIJJJ@Z

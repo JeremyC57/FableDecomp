@@ -1,0 +1,8 @@
+selection	2	2	same
+size	114	114	same
+value	0	0	same
+bytes	0767c140c7e8c2eb2f87caa1e0cff95a4293b2b5	0767c140c7e8c2eb2f87caa1e0cff95a4293b2b5	same
+relocs	2	2	same
+  reloc	+42	type 20	??0?$CArray@E@@QAE@I@Z
+  reloc	+63	type 20	_free
+IDENTICAL

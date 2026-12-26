@@ -1,0 +1,11 @@
+??4?$CArray@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@@QAEAAV0@ABV0@@Z
+??4?$CArray@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@@QAEAAV0@ABV0@@Z
+??4?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEAAV0@ABV0@@Z
+??4?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEAAV0@ABV0@@Z
+??4?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAV01@ABV01@@Z
+??4CExpressionSet@@QAEAAV0@ABV0@@Z
+??4CWoundMorphs@@QAEAAV0@ABV0@@Z
+??D?$CCountedPointer@VCCreatureStatsDef@@@@QBEAAVCCreatureStatsDef@@XZ
+??D?$CCountedPointer@VCExpressionSet@@@@QBEAAVCExpressionSet@@XZ
+??D?$CCountedPointer@VCRandomAppearanceMorph@@@@QBEAAVCRandomAppearanceMorph@@XZ
+??D?$CCountedPointer@VCWoundMorphs@@@@QBEAAVCWoundMorphs@@XZ

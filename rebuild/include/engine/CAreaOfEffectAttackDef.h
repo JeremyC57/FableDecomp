@@ -15,6 +15,11 @@ public:
     virtual void Copy(const CDefClassBase*);                  // slot 19 0x004E6CC1
     virtual unsigned long GetSizeofClass();                   // slot 20 0x004E3F77
 #endif
+#ifdef FABLE_RETAIL_CAREAOFEFFECTATTACKDEF_ASSIGN
+    // Opt-in (row 0x004E6CC6): ??4CAreaOfEffectAttackDef@@QAEAAV0@ABV0@@Z, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb. The row
+    // writes the member-wise body out as an inline function. Declaration only; no layout change.
+public: CAreaOfEffectAttackDef& operator=(const CAreaOfEffectAttackDef& other);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(13, sizeof(CAreaOfEffectAttackDef) == 0x4c);
 #endif

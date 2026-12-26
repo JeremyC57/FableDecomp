@@ -11,7 +11,7 @@
 //   ConvertToThisVersion is 0x00825D40 (manifest label CAFile_ReadRigidBody is propagated).
 // Layout: {ByteLength +0, SerialiseVersionNumber +4} then the payload; the retail record is 0x49 bytes (`push 49h`, `rep movsd`
 //   x0x12 + `movsb`) -- GetMaxSize folds to that constant, so no version arithmetic survives.
-// Callees: CAFile::ReadVar<int> 0x00516D90, CAFile::ReadVar<unsigned char> 0x00516E10, CAFile virtual slots 7 (+0x1C, the
+// Callees: CAFile::ReadVar<unsigned long> 0x00516D90, CAFile::ReadVar<unsigned char> 0x00516E10, CAFile virtual slots 7 (+0x1C, the
 //   position), 5 (+0x14, seek back) and 3 (+0x0C, Read(void*, long, CASuspendableProcess*)), operator new[] 0x00BFEB22,
 //   operator delete[] 0x00BFEB1C, and the static __fastcall ConvertToThisVersion(void*) named below.
 // Body: read the record length, peek the version byte and seek back; the current version is read straight over this record
@@ -24,17 +24,9 @@ class CASuspendableProcess;
 void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22 (the lane <new> lacks it)
 void __cdecl operator delete[](void* block);              // 0x00BFEB1C
 
-class CAFile {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void Read(void* buffer, long size, CASuspendableProcess* process);   // slot 3 (+0x0C)
-    virtual void v04();
-    virtual void SetPosition(long position);                                    // slot 5 (+0x14)
-    virtual void v06();
-    virtual long GetPosition();                                                 // slot 7 (+0x1C)
-    void ReadVar(int* value, CASuspendableProcess* process);                    // 0x00516D90 ReadVar<int>
-    void ReadVar(unsigned char* value, CASuspendableProcess* process);          // 0x00516E10 ReadVar<unsigned char>
-};
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_READVAR_DECL
+#include "engine/CAFile.h"                              // ReadVar<unsigned long> 0x00516D90, ReadVar<unsigned char> 0x00516E10
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #pragma pack(push, 1)
@@ -55,11 +47,11 @@ public:
 
 template <class T, class TOld> void CReplaceSerialise<T, TOld>::ReadFromFile(CAFile& file, CASuspendableProcess* process)
 {
-    int length;
-    file.ReadVar(&length, process);
+    unsigned long length;
+    file.ReadVar(length, process);
     long position = file.GetPosition();
     unsigned char version;
-    file.ReadVar(&version, process);
+    file.ReadVar(version, process);
     file.SetPosition(position);
     if (version == GetClassVersionNumber())
     {

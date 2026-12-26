@@ -18,32 +18,18 @@
 #define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #include "stlport/fable_map.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+#define FABLE_RETAIL_CCOMBATWHEEL_RINGQUERIES
+#include "engine/CDefendingCombatantInfo.h"                 // CCombatWheel
 class CThingCreatureBase {
 public:
     unsigned char    _pad[0x18];
     unsigned __int64 UniqueID;                              // +0x18
     unsigned __int64 GetUID() const { return UniqueID; }
-};
-
-template <class T> struct CRetailVector {                   // retail std::vector: {first, last, end_of_storage}
-    T* first;
-    T* last;
-    T* end_of_storage;
-    unsigned long size() const { return (unsigned long)(last - first); }
-};
-
-struct CCombatRing {                                        // CDefendingCombatantInfo::CCombatRing, 28 bytes in retail
-    float RotationAngle;                                    // +0x00
-    float DeltaRotation;                                    // +0x04
-    long  Index;                                            // +0x08
-    float RingThickness;                                    // +0x0C
-    unsigned char Prongs[0x0c];                             // +0x10 vector<CProng>
-};
-
-struct CCombatWheel {                                       // CDefendingCombatantInfo::CCombatWheel
-    CRetailVector<CCombatRing> CombatRings;                 // +0x00
-    float GetRingRadius(long index) const;                  // 0x006E8850
-    float GetWheelRadius() const { return GetRingRadius(CombatRings.size() - 1); }
 };
 
 class CAttackingCombatantInfo { public:
@@ -57,7 +43,7 @@ struct CCombatantInfo {                                     // retail layout (Eg
     const CThingCreatureBase* Parent;                       // +0x00
     CAttackingCombatantInfo AttackerInfo;                   // +0x04
     unsigned char Attackers[0x0c];                          // +0x34
-    CCombatWheel CombatWheel;                               // +0x40
+    CDefendingCombatantInfo::CCombatWheel CombatWheel;                               // +0x40
 };
 
 

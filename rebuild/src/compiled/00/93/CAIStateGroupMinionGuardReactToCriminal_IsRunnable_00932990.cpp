@@ -8,7 +8,7 @@
 // @ 0x00449970, CPlayer::GetPControlledCreature @ 0x00487DC0, CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 /
 // SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10, CTCPerceiveThing::GetPerceivedThing @ 0x007446A0 (twice), the this-TU
 // operator==(const CThing*, const CIntelligentPointer&) @ 0x00933250 (register arguments; manifest label propagated),
-// CTCPerceiveThing::CanSeeOrSmellPerceivedThing @ 0x00661600, CTCVillage::GetWarningStringForCurrentCrimes @ 0x0065A075,
+// CTCPerceiveThing::IsThingPerceived @ 0x00661600, CTCVillage::GetWarningStringForCurrentCrimes @ 0x0065A075,
 // CBasicString<char>::operator== @ 0x004115A0, ~CCharString @ 0x0099EAE0, IS_THING_ALIVE<CThing*> @ 0x004A88F0.
 // Globals: the empty literal @ 0x0122D70E; CIntelligentPointer<CThingPlayerCreature> vtable 0x01231C4C.
 // Shape: the villager lookup is the out-pointer GetInterface whose miss path passes the never-written word; nested ifs
@@ -61,7 +61,7 @@ class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007E
 
 class CTCPerceiveThing { public:                       // interface 0x34
     const CThing* GetPerceivedThing() const;                // 0x007446A0 Ego_r/FableWin ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ (agentNF16)
-    bool CanSeeOrSmellPerceivedThing() const;   // 0x00661600
+    bool IsThingPerceived() const;   // 0x00661600
 };
 
 class CAIBrain { public:
@@ -97,7 +97,7 @@ bool CAIStateGroup_MinionGuardReactToCriminal::IsRunnable()
         if (creature->PeekTC(TCI_PERCEIVE_THING, &perceive)) {
             PHero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
             if (((CThing*)PHero.GetPItem()) != 0 && perceive->GetPerceivedThing() != 0
-                && perceive->GetPerceivedThing() == PHero && perceive->CanSeeOrSmellPerceivedThing()) {
+                && perceive->GetPerceivedThing() == PHero && perceive->IsThingPerceived()) {
                 bool isFine;
                 long amount;
                 bool noWarning = village->GetWarningStringForCurrentCrimes(0, isFine, amount) == "";

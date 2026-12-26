@@ -1,0 +1,7 @@
+# leaf ?InitialiseTexture@CRegionMinimap_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSurface@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsInitialised@CTexture@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Surface@CRegionMinimap_Methods@@QAEAAVCSurface@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Texture@CRegionMinimap_Methods@@QAEAAVCTexture@@XZ

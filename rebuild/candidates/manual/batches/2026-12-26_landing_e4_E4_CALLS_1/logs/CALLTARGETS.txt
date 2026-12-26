@@ -1,0 +1,20 @@
+stand-in 005580b0 -> 00557d20 ?Redefine@CKeyRedefiner@NUISystem@@QAEXPAVCActionInputControl@@_N@Z | home self ?Redefine@CKeyRedefiner@NUISystem@@QAEXABUCActionInputControl@2@_N@Z
+stand-in 0065c781 -> 0065d55f ?IS_THING_ALIVE@@YI_NABQAVCThingSoundEmitter@@@Z | home self ??$IS_THING_ALIVE@PAVCThingSoundEmitter@@@@YI_NABQAVCThingSoundEmitter
+stand-in 00665e90 -> 00661600 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ | home self ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ
+stand-in 006eba60 -> 006f3a30 ?sort@list@CombatLists@@QAEXUCCompareByDistance@2@@Z | home self ??$_S_sort@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@
+stand-in 006eba60 -> 006f3a30 ?sort@list@CombatLists@@QAEXUCCompareByDistance@2@@Z | home self ??$_S_sort@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@
+stand-in 007a9fe0 -> 006e11f0 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z | home self ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z
+stand-in 007a9fe0 -> 006b8730 ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4Screen | home self ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEXJJMJMJJJ@Z
+stand-in 007a9fe0 -> 006b8310 ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEX | home self ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEX
+stand-in 008275b0 -> 00826560 ?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z | home self ?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatHeightMapCell6@@VCOldFi
+stand-in 00829d90 -> 0066caf0 ?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ | home self ?M@C_0066caf0@@QAEPAXXZ
+stand-in 008330d0 -> 00411570 ?Compare@@YIJPBD0@Z | home self ?Compare@?$CBasicString@D@@KIJPBD0@Z
+stand-in 00864d00 -> 00661600 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ | home self ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ
+stand-in 008b8cb0 -> 006925e0 ?GetPercentageComplete@CCreatureActionBase@@QBEMXZ | home self ?GetMovementRatio@CInputTypeMouseMovementEvent@@QAEMXZ
+stand-in 008d75d0 -> 0073ac50 ?FrameUpdate@CModeBase@NCreatureMode@@QAEXXZ | home self ?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ
+stand-in 008ec3f0 -> 006925e0 ?GetPercentageComplete@CCreatureActionBase@@QBEMXZ | home self ?GetMovementRatio@CInputTypeMouseMovementEvent@@QAEMXZ
+stand-in 00932990 -> 00661600 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ | home self ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ
+stand-in 00932990 -> 004a88f0 ??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z | home self ??$IS_THING_ALIVE@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z
+stand-in 0093d800 -> 00661600 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ | home self ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ
+stand-in 009444e0 -> 00658e09 ?IsThereACratePutDownTask@CTCVillage@@QBE_NXZ | home self ?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ
+CALLTARGETS E4_CALLS_1: 779 references, 0 BAD, 0 BAD VALUE, 19 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

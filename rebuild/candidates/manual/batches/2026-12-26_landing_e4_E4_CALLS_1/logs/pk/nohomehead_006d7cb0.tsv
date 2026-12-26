@@ -1,0 +1,9 @@
+??$GetInterface@VCTCInventoryAbilities@@@CThing@@QBE_NPAPAVCTCInventoryAbilities@@J@Z
+??A?$CRetailVector@J@@QBEABJI@Z
+??A?$CRetailVector@VCAbilityTrackDef@@@@QBEABVCAbilityTrackDef@@I@Z
+??A?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEABVCAbilityTrackLevelDef@@I@Z
+??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+?GetThing@CTCHeroExperience@@QBEPBVCThing@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?size@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEIXZ

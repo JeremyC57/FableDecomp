@@ -1,0 +1,6 @@
+# leaf ??1CHitLocation@NHitLocations@@QAE@XZ  source_a=yes  
+EQ	EQ	004d6c20	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCHitLocationDef@@@@QAEXXZ
+EQ	EQ	004d6c38	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCArmourDef@@@@QAEXXZ
+EQ	EQ	004d9bbc	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCHitLocationDef@@@@QAE@XZ
+EQ	EQ	004d9bd4	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCArmourDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCHitLocationDestructor@?A0xaa95df80@@YAXPAVCHitLocation@NHitLocations@@@Z

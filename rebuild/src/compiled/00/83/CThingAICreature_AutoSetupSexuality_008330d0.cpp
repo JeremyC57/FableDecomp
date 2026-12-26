@@ -1,5 +1,5 @@
 // CThingAICreature::AutoSetupSexuality(float maleChance) -- decide whether the creature can be courted and married: a female with interfaces 0x4F and 0xD7 can; a male can when he has a talk component voiced "AM3" and a random roll comes in under the chance; a courtable creature without a wife component gets a CTCWife
-// Leaf: AutoSetupSexuality
+// Leaf: ?AutoSetupSexuality@CThingAICreature@@QAEXM@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008330D0, length 340 bytes (`ret 4`, no frame pointer; Ego_r.pdb
 //   `?AutoSetupSexuality@CThingAICreature@@QAEXM@Z`).
@@ -80,6 +80,7 @@ public:
 class CThingCreatureBase : public CThingGameObject
 {
 public:
+    ESex GetSex() const;                                // 0x00661FF0
 };
 
 class CThingAICreature : public CThingCreatureBase {
@@ -115,7 +116,6 @@ public:
         }
         return false;
     }
-    ESex GetSex() const;                                // 0x00661FF0 (CThingCreatureBase)
     void AutoSetupSexuality(float maleChance);
 };
 

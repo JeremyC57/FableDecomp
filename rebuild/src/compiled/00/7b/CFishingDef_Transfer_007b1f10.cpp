@@ -1,5 +1,5 @@
 // CFishingDef::Transfer(CPersistContext& context) -- persist the fishing definition: the FishTypes vector, the fishing-spot geometry, fishing speeds, weather weight multipliers, wait/hook timings and hook-press counts
-// Leaf: Transfer
+// Leaf: ?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B1F10, length 1016 bytes, virtual, `ret 4`.
 // Callees: CPersistContext::CheckCRC @ 0x00404500 (x19, the empty key "" @ 0x0122D70E), the vector<long> writer @ 0x00466A75 and
 // reader @ 0x00466AA7 (`__fastcall` (stream, vector*), labels propagated), CDataOutputStream::WriteFloat @ 0x00993EE0 (manifest
@@ -17,13 +17,9 @@ class CDataOutputStream { public:
     void WriteFloat(float value);                       // 0x00993EE0
 };
 
-struct CLongVector {                                    // std::vector<long> (retail 12 bytes)
-    long* _First;
-    long* _Last;
-    long* _End;
-};
-void __fastcall GFSerialiseVectorBinaryOutLong(CDataOutputStream* stream, CLongVector* value);     // 0x00466A75
-void __fastcall GFSerialiseVectorBinaryInLong(CMemoryDataInputStream* stream, CLongVector* value); // 0x00466AA7
+#include "stlport/fable_containers.h"
+template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);      // <long> 0x00466A75
+template<class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T, std::allocator<T> >& value);  // <long> 0x00466AA7
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<long> {
@@ -56,15 +52,15 @@ class CPersistContext { public:
             break;
         }
     }
-    void Transfer(const char* name, CLongVector& value)
+    void Transfer(const char* name, std::vector<long>& value)
     {
         CheckCRC(name);
         switch (m_mode) {
         case 2:
-            GFSerialiseVectorBinaryInLong(m_pLoadStream, &value);
+            GFSerialiseVectorBinaryIn(*m_pLoadStream, value);
             break;
         default:
-            GFSerialiseVectorBinaryOutLong(m_pSaveStream, &value);
+            GFSerialiseVectorBinaryOut(*m_pSaveStream, value);
             break;
         }
     }
@@ -73,7 +69,7 @@ class CPersistContext { public:
 class CFishingDef { public:
     virtual void Transfer(CPersistContext& context);
     unsigned char _pad04[0x28 - 4];
-    CLongVector FishTypes;                              // +0x28
+    std::vector<long> FishTypes;                              // +0x28
     float FishingSpotProximity;                         // +0x34
     float FishingSpotMinDepth;                          // +0x38
     float FishingSpotMinHeightDiff;                     // +0x3c
