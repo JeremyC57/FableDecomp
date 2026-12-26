@@ -1,0 +1,7 @@
+00c23990.obj ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail 012b3a38 slots 16 OK notes 0
+  BOUND 012b3a38 from the landed bindings; stored by the instruction at 00c23976
+  4 OK 00c23990 ??_E?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z ??_G by name
+00c23990.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

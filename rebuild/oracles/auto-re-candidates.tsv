@@ -7835,7 +7835,7 @@ address	name	length	bytes
 00c22e30	CPanelFailedAllocationHandler::`scalar deleting destructor'	30	568bf1e858f9fffff644240801740956e877bbfdff83c4048bc65ec20400
 00c234d0	CIdleBufferList::`scalar_deleting_destructor'	30	568bf1e818fafffff644240801740956e8d7b4fdff83c4048bc65ec20400
 00c234f0	CBusyBufferList::`scalar_deleting_destructor'	30	568bf1e828fcfffff644240801740956e8b7b4fdff83c4048bc65ec20400
-00c23990	CVtable_012b3a38::`scalar deleting destructor'	30	568bf1e828eefffff644240801740956e817b0fdff83c4048bc65ec20400
+00c23990	PKCTRList<CStreamBuffer>::`scalar_deleting_destructor'	30	568bf1e828eefffff644240801740956e817b0fdff83c4048bc65ec20400
 00c242b0	CVtable_012b3840::`scalar deleting destructor'	30	568bf1e838ebfffff644240801740956e8f7a6fdff83c4048bc65ec20400
 00c242d0	CVtable_012b3848::`scalar deleting destructor'	30	568bf1e848ebfffff644240801740956e8d7a6fdff83c4048bc65ec20400
 00c242f0	CVtable_012b3858::`scalar deleting destructor'	30	568bf1e858ebfffff644240801740956e8b7a6fdff83c4048bc65ec20400
@@ -11643,10 +11643,10 @@ address	name	length	bytes
 00c1e230	CVtable_012b33c0::`scalar deleting destructor'	30	568bf1e848fffffff644240801740956e87707feff83c4048bc65ec20400
 00c1ec40	CVtable_012b3404::`scalar deleting destructor'	30	568bf1e8c8fefffff644240801740956e867fdfdff83c4048bc65ec20400
 00c23510	CLoadingBufferList::`scalar_deleting_destructor'	30	568bf1e868fdfffff644240801740956e897b4fdff83c4048bc65ec20400
-00c23620	CVtable_012b3938::`scalar deleting destructor'	30	568bf1e858f8fffff644240801740956e887b3fdff83c4048bc65ec20400
-00c23730	CVtable_012b3978::`scalar deleting destructor'	30	568bf1e858f7fffff644240801740956e877b2fdff83c4048bc65ec20400
-00c23840	CVtable_012b39b8::`scalar deleting destructor'	30	568bf1e858f6fffff644240801740956e867b1fdff83c4048bc65ec20400
-00c23950	CVtable_012b39f8::`scalar deleting destructor'	30	568bf1e858eefffff644240801740956e857b0fdff83c4048bc65ec20400
+00c23620	PKCTRList<CPooledResource>::`scalar_deleting_destructor'	30	568bf1e858f8fffff644240801740956e887b3fdff83c4048bc65ec20400
+00c23730	PKCTRList<CSoundControl>::`scalar_deleting_destructor'	30	568bf1e858f7fffff644240801740956e877b2fdff83c4048bc65ec20400
+00c23840	PKCTRList<CSoundEvent>::`scalar_deleting_destructor'	30	568bf1e858f6fffff644240801740956e867b1fdff83c4048bc65ec20400
+00c23950	PKCTRList<CCodaPlayback>::`scalar_deleting_destructor'	30	568bf1e858eefffff644240801740956e857b0fdff83c4048bc65ec20400
 00c24c40	CCachedBufferList::`scalar_deleting_destructor'	30	568bf1e898fdfffff644240801740956e8679dfdff83c4048bc65ec20400
 00c24da0	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::`scalar_deleting_destructor'	30	568bf1e868f5fffff644240801740956e8079cfdff83c4048bc65ec20400
 00c24f00	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::`scalar_deleting_destructor'	30	568bf1e8b8f4fffff644240801740956e8a79afdff83c4048bc65ec20400
@@ -11662,8 +11662,8 @@ address	name	length	bytes
 00c2ab50	CSoundResourceResetVisitor::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8573efdff83c4048bc65ec20400
 00c2abe0	CGridCursorUpdateVisitor::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8c73dfdff83c4048bc65ec20400
 00c2ac30	CAllocateEmitterVisitor::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8773dfdff83c4048bc65ec20400
-00c2adf0	CVtable_012b4190::`scalar deleting destructor'	30	568bf1e8a8fefffff644240801740956e8b73bfdff83c4048bc65ec20400
-00c2af00	CVtable_012b41d0::`scalar deleting destructor'	30	568bf1e8a8fdfffff644240801740956e8a73afdff83c4048bc65ec20400
+00c2adf0	PKCTRList<CSoundResource>::`scalar_deleting_destructor'	30	568bf1e8a8fefffff644240801740956e8b73bfdff83c4048bc65ec20400
+00c2af00	PKCTRList<CResourceWorld>::`scalar_deleting_destructor'	30	568bf1e8a8fdfffff644240801740956e8a73afdff83c4048bc65ec20400
 00c2b680	CResourceOwnerIndex::`scalar_deleting_destructor'	30	568bf1e858fefffff644240801740956e82733fdff83c4048bc65ec20400
 00c2b810	PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::`scalar_deleting_destructor'	30	568bf1e858f9fffff644240801740956e89731fdff83c4048bc65ec20400
 00c2b850	PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::`scalar_deleting_destructor'	30	568bf1e878f4fffff644240801740956e85731fdff83c4048bc65ec20400
@@ -13744,17 +13744,17 @@ address	name	length	bytes
 00c1f540	_global::SetMemberConst_00c1f540	7	c70144342b01c3
 00c21d80	PKCFailedAllocationHandler::~PKCFailedAllocationHandler	7	c701fc372b01c3
 00c22790	CPanelFailedAllocationHandler::~CPanelFailedAllocationHandler	7	c701fc372b01c3
-00c227b0	_global::SetMemberConst_00c227b0	7	c701b01a2b01c3
-00c227c0	_global::SetMemberConst_00c227c0	7	c701b01a2b01c3
+00c227b0	PKCTRList<CCodaPlayback>::~PKCTRList	7	c701b01a2b01c3
+00c227c0	PKCTRList<CStreamBuffer>::~PKCTRList	7	c701b01a2b01c3
 00c227d0	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::~PKCTRKeyedList	7	c701b01a2b01c3
 00c227e0	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::~PKCTRMultiKeyedList	7	c701b01a2b01c3
 00c227f0	PKCTRUnkeyedList<CStreamBuffer>::~PKCTRUnkeyedList	7	c701b01a2b01c3
 00c22df0	_global::SetMemberConst_00c22df0	7	c70104382b01c3
 00c22e20	_global::SetMemberConst_00c22e20	7	c70104382b01c3
 00c22e50	_global::SetMemberConst_00c22e50	7	c7010c382b01c3
-00c22e80	_global::SetMemberConst_00c22e80	7	c701b01a2b01c3
-00c22e90	_global::SetMemberConst_00c22e90	7	c701b01a2b01c3
-00c22ea0	_global::SetMemberConst_00c22ea0	7	c701b01a2b01c3
+00c22e80	PKCTRList<CPooledResource>::~PKCTRList	7	c701b01a2b01c3
+00c22e90	PKCTRList<CSoundControl>::~PKCTRList	7	c701b01a2b01c3
+00c22ea0	PKCTRList<CSoundEvent>::~PKCTRList	7	c701b01a2b01c3
 00c22eb0	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::~PKCTRMultiKeyedList	7	c701b01a2b01c3
 00c22ec0	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::~PKCTRKeyedList	7	c701b01a2b01c3
 00c22ed0	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::~PKCTRMultiKeyedList	7	c701b01a2b01c3
@@ -13776,8 +13776,8 @@ address	name	length	bytes
 00c2abd0	CGridCursorUpdateVisitor::~CGridCursorUpdateVisitor	7	c70158412b01c3
 00c2ac20	CAllocateEmitterVisitor::~CAllocateEmitterVisitor	7	c70160412b01c3
 00c2ac70	CReleaseEmitterVisitor::~CReleaseEmitterVisitor	7	c70160412b01c3
-00c2aca0	_global::SetMemberConst_00c2aca0	7	c701b01a2b01c3
-00c2acb0	_global::SetMemberConst_00c2acb0	7	c701b01a2b01c3
+00c2aca0	PKCTRList<CSoundResource>::~PKCTRList	7	c701b01a2b01c3
+00c2acb0	PKCTRList<CResourceWorld>::~PKCTRList	7	c701b01a2b01c3
 00c2acc0	PKCTRList<CGridCursor>::~PKCTRList	7	c701b01a2b01c3
 00c2acd0	PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::~PKCTRKeyedList	7	c701b01a2b01c3
 00c2ace0	PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::~PKCTRKeyedList	7	c701b01a2b01c3

@@ -32457,10 +32457,10 @@ address	symbol	status	leaf_given
 00c158a0	?ScalarDeletingDestructor_00c158a0@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c158a0@T@@QAEPAXI@Z
 00c162c0	?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z
 00c1e230	?ScalarDeletingDestructor_00c1e230@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c1e230@T@@QAEPAXI@Z
-00c23620	?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z
-00c23730	?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z
-00c23840	?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z
-00c23950	?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z
+00c23620	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c23730	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c23840	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c23950	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
 00c24da0	??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z
 00c24f00	??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z
 00c25050	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z
@@ -32474,8 +32474,8 @@ address	symbol	status	leaf_given
 00c2aab0	?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z
 00c2ab50	??_GCSoundResourceResetVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSoundResourceResetVisitor@@UAEPAXI@Z
 00c2ac30	??_GCAllocateEmitterVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAllocateEmitterVisitor@@UAEPAXI@Z
-00c2adf0	?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z
-00c2af00	?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z
+00c2adf0	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2af00	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
 00c2b680	??_GCResourceOwnerIndex@@UAEPAXI@Z	RELOCATION_MATCH	??_GCResourceOwnerIndex@@UAEPAXI@Z
 00c2b810	??_G?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z
 00c2b850	??_G?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
@@ -35035,3 +35035,11 @@ address	symbol	status	leaf_given
 00c5da40	??_GCSalOutputMM@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutputMM@@UAEPAXI@Z
 00c5ee50	?ReleaseBuffer@CSalOutputNull@@UAEXXZ	RELOCATION_MATCH	?ReleaseBuffer@CSalOutputNull@@UAEXXZ
 00c5ef40	??_GCSalOutputNull@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutputNull@@UAEPAXI@Z
+00c227b0	??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ
+00c227c0	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
+00c22e80	??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@VCPooledResource@@@@UAE@XZ
+00c22e90	??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@VCSoundControl@@@@UAE@XZ
+00c22ea0	??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ
+00c23990	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c2aca0	??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCSoundResource@@@@UAE@XZ
+00c2acb0	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ

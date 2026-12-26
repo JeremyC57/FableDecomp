@@ -55326,7 +55326,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23990'
-        Module = 'CVtable_012b3a38'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c23990_TEST PASS'
@@ -82122,28 +82122,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23620'
-        Module = 'CVtable_012b3938'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620_test.cpp'
         PassPattern = 'PASS_00c23620'
     }
     [pscustomobject]@{
         Address = '00c23730'
-        Module = 'CVtable_012b3978'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730_test.cpp'
         PassPattern = 'PASS_00c23730'
     }
     [pscustomobject]@{
         Address = '00c23840'
-        Module = 'CVtable_012b39b8'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840_test.cpp'
         PassPattern = 'PASS_00c23840'
     }
     [pscustomobject]@{
         Address = '00c23950'
-        Module = 'CVtable_012b39f8'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950_test.cpp'
         PassPattern = 'PASS_00c23950'
@@ -82268,14 +82268,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2adf0'
-        Module = 'CVtable_012b4190'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0_test.cpp'
         PassPattern = 'PASS_00c2adf0'
     }
     [pscustomobject]@{
         Address = '00c2af00'
-        Module = 'CVtable_012b41d0'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00_test.cpp'
         PassPattern = 'PASS_00c2af00'
@@ -121885,14 +121885,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c227b0'
-        Module = '_global'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CBase_CBase_00c227b0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227b0_test.cpp'
         PassPattern = 'PASS_00c227b0'
     }
     [pscustomobject]@{
         Address = '00c227c0'
-        Module = '_global'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CBase_CBase_00c227c0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227c0_test.cpp'
         PassPattern = 'PASS_00c227c0'
@@ -121947,21 +121947,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22e80'
-        Module = '_global'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CBase_CBase_00c22e80.cpp'
         TestSource = '00/c2/CBase_CBase_00c22e80_test.cpp'
         PassPattern = 'PASS_00c22e80'
     }
     [pscustomobject]@{
         Address = '00c22e90'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CBase_CBase_00c22e90.cpp'
         TestSource = '00/c2/CBase_CBase_00c22e90_test.cpp'
         PassPattern = 'PASS_00c22e90'
     }
     [pscustomobject]@{
         Address = '00c22ea0'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CBase_CBase_00c22ea0.cpp'
         TestSource = '00/c2/CBase_CBase_00c22ea0_test.cpp'
         PassPattern = 'PASS_00c22ea0'
@@ -122127,14 +122127,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2aca0'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/CBase_CBase_00c2aca0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2aca0_test.cpp'
         PassPattern = 'PASS_00c2aca0'
     }
     [pscustomobject]@{
         Address = '00c2acb0'
-        Module = '_global'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CBase_CBase_00c2acb0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2acb0_test.cpp'
         PassPattern = 'PASS_00c2acb0'

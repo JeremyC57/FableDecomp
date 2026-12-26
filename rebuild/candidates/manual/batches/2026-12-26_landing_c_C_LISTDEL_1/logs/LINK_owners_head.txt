@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+00c227c0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227b0.obj
+00c22e80.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227b0.obj
+00c22e90.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227b0.obj
+00c22ea0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227b0.obj
+00c2aca0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227b0.obj
+00c2acb0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_LISTDEL_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
