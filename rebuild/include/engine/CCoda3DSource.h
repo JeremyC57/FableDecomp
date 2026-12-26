@@ -40,6 +40,11 @@ public:
  virtual void SetLPFilter(const _CLPFILTER* pFilter);
  virtual void SetEQFilter(const _CEQFILTER* pFilter);
 #endif
+#ifdef FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN
+ // Retail opt-in (row 0x00C412D0): the override of slot 5 of CCodaSource (vftable 0x012B5AB0), as in engine/CCoda2DSource.h. Declaration only; needs
+ // FABLE_RETAIL_CCODASOURCE_EAX. Add-only.
+ virtual float GetEffectiveGain() const;
+#endif
 #ifdef FABLE_RETAIL_CCODA3DSOURCE_ALLOCATEVOICE
  // Retail opt-in (row 0x00C418C0): the override of slot 8 of CCodaSource (vftable 0x012B5AB0), protected as in the GameCODA SDK 2.10. Declaration only;
  // needs FABLE_RETAIL_CCODASOURCE_EAX and FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE.

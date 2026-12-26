@@ -1,0 +1,5 @@
+00c3a110.obj ??_7?$PKCOneShotQueue@VCInstanceFrameMessage@@@@6B@ retail 012b54a4 slots 4 OK notes 0
+  BINDING_BY_KIT 012b54a4: HEAD binds no such name; HEAD's names of this address: ??_7CSlotTable_00c3a110@@6B@
+  BOUND 012b54a4 from the landed bindings; stored by the instruction at 00c3a112
+  END next table 012b54b4 starts here, stored by the instruction at 00c3a312
+GATE2 OK

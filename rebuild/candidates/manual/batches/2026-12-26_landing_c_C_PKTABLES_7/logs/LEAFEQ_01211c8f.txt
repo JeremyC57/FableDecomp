@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L343 in HEAD, $L1283 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CAInputProcessBase_00c16130@@QAE@XZ -> ??1CMusicSystem@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??1CAInputProcess_00c16130@@QAE@XZ -> ??1CSoundPlayer@@UAE@XZ
+LEAFEQ_EH map line used: ??1CInputObject_00c16130@@QAE@XZ -> ??1CInstanceManager@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CAInputProcessBase_00c16130@@6B@ -> ??_7CMusicSystem@LHA@@6B@
+LEAFEQ_EH map line used: ??_7CAInputProcess_00c16130@@6B@ -> ??_7CSoundPlayer@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CAInputProcess_00c16130@@QAE@XZ -> __ehhandler$??1CSoundPlayer@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 97 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 6 map lines used)

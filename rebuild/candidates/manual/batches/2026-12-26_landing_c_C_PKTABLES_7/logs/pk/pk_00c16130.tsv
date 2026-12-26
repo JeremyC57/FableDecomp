@@ -1,0 +1,7 @@
+# leaf ??1CSoundPlayer@@UAE@XZ  source_a=yes  
+EQ	EQ	00c15a40	b,c	pickany	7	7	n	n	??1CMusicSystem@LHA@@UAE@XZ
+EQ	EQ	00c15a50	b,c	pickany	31	31	n	y	??_GCMusicSystem@LHA@@UAEPAXI@Z
+EQ	EQ	00c16280	b,c	pickany	30	30	n	n	??_GCInstanceManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1282
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSoundPlayer@@UAE@XZ
+EQ	EQ	00c162c0	b,c	pickany	30	30	n	y	??_GCSoundPlayer@@UAEPAXI@Z

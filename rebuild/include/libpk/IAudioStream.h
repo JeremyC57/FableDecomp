@@ -59,8 +59,15 @@ public:
  virtual long Read(SAudioBuffer*,unsigned long);
  virtual long GetRate();
  virtual long GetState();
+#ifdef FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
+ // Opt-in (row 0x00C73F10): the members by their use in Read, which takes the sine of +0x08 and adds +0x04 to it.
+ float m_step;       // +0x04: 2*pi*440/44100, the phase step of one frame
+ float m_phase;      // +0x08
+ long m_sampleRate;  // +0x0C
+#else
  float m_scale;
  long m_position,m_sampleRate;
+#endif
 };
 // Free fastcall classifier is the native const-CString& ABI. Its original
 // source scope is unavailable; no fabricated CString subclass is required.

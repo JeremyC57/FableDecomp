@@ -1,15 +1,7 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c73f80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012BF014 (slot 0); the table's landed class name CVtable_012bf014 is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c73ea0(); void* ScalarDeletingDestructor_00c73f80(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c73f80(unsigned flags) {
-    this->Dtor_00c73ea0();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CTestToneAudioStream's deleting destructor
+// Leaf: ??_GCTestToneAudioStream@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73F80, 30 bytes.
+// Identity: slot 0 of the class table 0x012BF014. It calls the destructor 0x00C73EA0.
+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z.
+// Option S thin row: the unit of 0x00C73EF0 emits this function.
+#include "../src/compiled/00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp"

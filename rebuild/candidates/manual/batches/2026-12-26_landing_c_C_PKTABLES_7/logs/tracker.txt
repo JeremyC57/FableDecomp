@@ -1,0 +1,125 @@
+moves 122 expected 122
+
+MOVE	00c088b0	standin	->	agree_descriptive	1	?Write@PKCBinaryDataWriterStream@@UAE_NPAXI@Z
+MOVE	00c08d20	standin	->	agree_descriptive	1	??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z
+MOVE	00c09ad0	split_unknown	->	agree_descriptive	1	??1PKCBinaryDataWriterStream@@UAE@XZ
+MOVE	00c09ae0	generated_linkonly	->	agree_descriptive	1	??_GPKCBinaryDataWriterStream@@UAEPAXI@Z
+MOVE	00c0aa10	standin	->	agree_descriptive	1	?GetGainSendFaderCount@CAudioParamBlock@@UAEIXZ
+MOVE	00c0aa40	standin	->	agree_descriptive	1	?SetGainSendFaderName@CAudioParamBlock@@UAEXIPBD@Z
+MOVE	00c0aad0	standin	->	agree_descriptive	1	?GetPitchSendFader@CAudioParamBlock@@UAEMI@Z
+MOVE	00c0ab60	standin	->	agree_descriptive	1	?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z
+MOVE	00c0ac00	standin	->	agree_descriptive	1	?GetPitchSendFaderCount@CAudioParamBlock@@UAEIXZ
+MOVE	00c0ac30	standin	->	agree_descriptive	1	?SetPitchSendFaderName@CAudioParamBlock@@UAEXIPBD@Z
+MOVE	00c0b130	split_unknown	->	agree_unverified	1	?GetPitch@CAudioParamBlock@@QBEMMG@Z
+MOVE	00c0b380	agree_unverified	->	agree_descriptive	1	?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z
+MOVE	00c11180	standin	->	agree_descriptive	1	?MarkGainChanged@CSoundEventManager@@QAEXXZ
+MOVE	00c111c0	standin	->	agree_descriptive	1	?MarkPitchChanged@CSoundEventManager@@QAEXXZ
+MOVE	00c15a70	split_unknown	->	agree_descriptive	1	?GetGain@CSoundPlayer@@QAEMXZ
+MOVE	00c15b90	split_unknown	->	agree_descriptive	1	?UpdateGain@CSoundPlayer@@QAEXXZ
+MOVE	00c16050	split_unknown	->	agree_descriptive	1	??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+MOVE	00c16130	split_unknown	->	agree_descriptive	1	??1CSoundPlayer@@UAE@XZ
+MOVE	00c161a0	standin	->	agree_descriptive	1	?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+MOVE	00c16280	standin	->	agree_descriptive	1	??_GCInstanceManager@@QAEPAXI@Z
+MOVE	00c162a0	agree_unverified	->	agree_descriptive	1	??1SThemeRequest@@QAE@XZ
+MOVE	00c162c0	generated_linkonly	->	agree_descriptive	1	??_GCSoundPlayer@@UAEPAXI@Z
+MOVE	00c2d1a0	split_unknown	->	agree_descriptive	1	??0SThemeRequest@@QAE@XZ
+MOVE	00c2d1e0	split_unknown	->	agree_descriptive	1	?SetScale@CInstanceManager@@QAEXM@Z
+MOVE	00c2d2f0	split_unknown	->	agree_descriptive	1	??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+MOVE	00c2d3b0	split_unknown	->	agree_descriptive	1	??1CInstanceManager@@QAE@XZ
+MOVE	00c2d5e0	split_unknown	->	agree_unverified	1	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+MOVE	00c38850	split_unknown	->	agree_unverified	1	?SetScale@CInstance@@QAEXM@Z
+MOVE	00c38a40	split_unknown	->	agree_descriptive	1	?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z
+MOVE	00c38ac0	split_unknown	->	agree_descriptive	1	?Current@CInstance@@QAEPAVCCodaFrame@@XZ
+MOVE	00c38af0	split_unknown	->	agree_descriptive	1	?Stop@CInstance@@QAEXXZ
+MOVE	00c38b10	split_unknown	->	agree_descriptive	1	?Final@CInstance@@QAEXXZ
+MOVE	00c38b20	split_unknown	->	agree_descriptive	1	??1CInstance@@QAE@XZ
+MOVE	00c39130	split_unknown	->	agree_descriptive	1	??0CInstance@@QAE@XZ
+MOVE	00c39290	standin	->	agree_descriptive	1	??0CInstanceFinalMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	00c393f0	split_unknown	->	agree_descriptive	1	?GetCount@CInstanceFinalMailbox@@QAEJXZ
+MOVE	00c39450	standin	->	agree_descriptive	1	??0CInstanceFormatMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	00c395b0	split_unknown	->	agree_descriptive	1	?GetCount@CInstanceFormatMailbox@@QAEJXZ
+MOVE	00c39610	standin	->	agree_descriptive	1	??0CInstanceFrameMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	00c39770	split_unknown	->	agree_descriptive	1	?GetCount@CInstanceFrameMailbox@@QAEJXZ
+MOVE	00c397d0	standin	->	agree_descriptive	1	??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	00c39930	split_unknown	->	agree_descriptive	1	?GetCount@CInstanceStartMailbox@@QAEJXZ
+MOVE	00c39990	standin	->	agree_descriptive	1	??0CInstanceStopMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	00c39d30	standin	->	agree_descriptive	1	??0?$PKCOneShotQueue@VCInstanceFinalMessage@@@@QAE@XZ
+MOVE	00c39ef0	generated_linkonly	->	agree_descriptive	1	?HasValue@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ
+MOVE	00c39f00	generated_linkonly	->	agree_descriptive	1	?Count@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ
+MOVE	00c39f10	standin	->	agree_descriptive	1	??0?$PKCOneShotQueue@VCInstanceFormatMessage@@@@QAE@XZ
+MOVE	00c3a0f0	generated_linkonly	->	agree_descriptive	1	?HasValue@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
+MOVE	00c3a100	generated_linkonly	->	agree_descriptive	1	?Count@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
+MOVE	00c3a110	standin	->	agree_descriptive	1	??0?$PKCOneShotQueue@VCInstanceFrameMessage@@@@QAE@XZ
+MOVE	00c3a2f0	generated_linkonly	->	agree_descriptive	1	?HasValue@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
+MOVE	00c3a300	generated_linkonly	->	agree_descriptive	1	?Count@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
+MOVE	00c3a310	standin	->	agree_descriptive	1	??0?$PKCOneShotQueue@USInstanceStartMessage@@@@QAE@XZ
+MOVE	00c3a500	generated_linkonly	->	agree_descriptive	1	?HasValue@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
+MOVE	00c3a510	generated_linkonly	->	agree_descriptive	1	?Count@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
+MOVE	00c3a520	standin	->	agree_descriptive	1	??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ
+MOVE	00c3a6e0	generated_linkonly	->	agree_descriptive	1	?HasValue@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
+MOVE	00c3a6f0	generated_linkonly	->	agree_descriptive	1	?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
+MOVE	00c3a7a0	split_unknown	->	agree_descriptive	1	??1CInterpolatedFloat@@QAE@XZ
+MOVE	00c3d990	generated_linkonly	->	agree_descriptive	1	?Is3D@CCoda3DSource@@UBE_NXZ
+MOVE	00c412d0	agree_unverified	->	agree_descriptive	1	?GetEffectiveGain@CCoda3DSource@@UBEMXZ
+MOVE	00c48290	split_unknown	->	agree_descriptive	1	??1CASyncDecoder@@QAE@XZ
+MOVE	00c73ea0	split_unknown	->	agree_descriptive	1	??1CTestToneAudioStream@@UAE@XZ
+MOVE	00c73eb0	standin	->	agree_descriptive	1	?GetLength@CTestToneAudioStream@@UAEJXZ
+MOVE	00c73ec0	standin	->	agree_descriptive	1	?Seek@CTestToneAudioStream@@UAEJK_N@Z
+MOVE	00c73ed0	generated_linkonly	->	agree_descriptive	1	?GetRate@CTestToneAudioStream@@UAEJXZ
+MOVE	00c73ee0	generated_linkonly	->	agree_descriptive	1	?GetState@CTestToneAudioStream@@UAEJXZ
+MOVE	00c73ef0	split_unknown	->	agree_descriptive	1	??0CTestToneAudioStream@@QAE@M@Z
+MOVE	00c73f10	standin	->	agree_descriptive	1	?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z
+MOVE	00c73f80	generated_linkonly	->	agree_descriptive	1	??_GCTestToneAudioStream@@UAEPAXI@Z
+MOVE	01210e12	standin	->	agree_std	1	?SetGainSendFaderName@CAudioParamBlock@@UAEXIPBD@Z
+MOVE	01210e1a	standin	->	agree_std	1	?SetGainSendFaderName@CAudioParamBlock@@UAEXIPBD@Z
+MOVE	01210e2c	standin	->	agree_std	1	?GetPitchSendFader@CAudioParamBlock@@UAEMI@Z
+MOVE	01210e3e	standin	->	agree_std	1	?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z
+MOVE	01210e50	standin	->	agree_std	1	?SetPitchSendFaderName@CAudioParamBlock@@UAEXIPBD@Z
+MOVE	01210e58	standin	->	agree_std	1	?SetPitchSendFaderName@CAudioParamBlock@@UAEXIPBD@Z
+MOVE	01210f03	agree_unverified	->	agree_std	1	?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z
+MOVE	01211bf4	standin	->	agree_std	1	?UpdateGain@CSoundPlayer@@QAEXXZ
+MOVE	01211c06	standin	->	agree_unverified	1	?UpdatePitch@CSoundPlayer@@QAEXXZ
+MOVE	01211c72	standin	->	agree_std	1	??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+MOVE	01211c7a	standin	->	agree_std	1	??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+MOVE	01211c8f	standin	->	agree_std	1	??1CSoundPlayer@@UAE@XZ
+MOVE	01211ca1	standin	->	agree_std	1	?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+MOVE	01211ca9	standin	->	agree_std	1	?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+MOVE	01213ac0	standin	->	agree_std	1	??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+MOVE	01213ad9	standin	->	agree_std	1	??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+MOVE	01213af1	standin	->	agree_std	1	??1CInstanceManager@@QAE@XZ
+MOVE	01213b0a	standin	->	agree_std	1	??1CInstanceManager@@QAE@XZ
+MOVE	01214850	standin	->	agree_std	1	??0CInstanceFinalMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	01214890	agree_unverified	->	agree_std	1	?GetCount@CInstanceFinalMailbox@@QAEJXZ
+MOVE	012148b0	standin	->	agree_std	1	??0CInstanceFormatMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	012148f0	agree_unverified	->	agree_std	1	?GetCount@CInstanceFormatMailbox@@QAEJXZ
+MOVE	01214910	standin	->	agree_std	1	??0CInstanceFrameMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	01214950	agree_unverified	->	agree_std	1	?GetCount@CInstanceFrameMailbox@@QAEJXZ
+MOVE	01214970	standin	->	agree_std	1	??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	012149b0	agree_unverified	->	agree_std	1	?GetCount@CInstanceStartMailbox@@QAEJXZ
+MOVE	012149d0	standin	->	agree_std	1	??0CInstanceStopMailbox@@QAE@PAUCMessageQueue@@J@Z
+MOVE	01214a4a	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214a52	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214a5d	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214a68	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214a76	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214a84	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214a92	standin	->	agree_std	1	??1CInstance@@QAE@XZ
+MOVE	01214acf	standin	->	agree_std	1	??0CInstance@@QAE@XZ
+MOVE	01214ad7	standin	->	agree_std	1	??0CInstance@@QAE@XZ
+MOVE	01214ae2	standin	->	agree_std	1	??0CInstance@@QAE@XZ
+MOVE	01214aed	standin	->	agree_std	1	??0CInstance@@QAE@XZ
+MOVE	01214afb	standin	->	agree_std	1	??0CInstance@@QAE@XZ
+MOVE	01214b09	standin	->	agree_std	1	??0CInstance@@QAE@XZ
+MOVE	01215960	standin	->	agree_std	1	??1CASyncDecoder@@QAE@XZ
+MOVE	012b1aa0	split_unknown	->	standin	1	
+MOVE	012b1b40	standin	->	agree_descriptive	1	
+MOVE	012b1e60	-	->	agree_unverified	1	
+MOVE	012b2a40	split_unknown	->	agree_descriptive	1	
+MOVE	012b2a74	split_unknown	->	agree_descriptive	1	
+MOVE	012b5484	standin	->	agree_unverified	1	
+MOVE	012b5494	standin	->	agree_unverified	1	
+MOVE	012b54a4	standin	->	agree_unverified	1	
+MOVE	012b54b4	standin	->	agree_unverified	1	
+MOVE	012b54c4	standin	->	agree_unverified	1	
+MOVE	012bf014	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

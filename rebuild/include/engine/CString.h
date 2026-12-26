@@ -92,6 +92,9 @@ public:
     // FABLE_RETAIL_CSTRING_LEFT declares the same constructor). Needs FABLE_RETAIL_CSTRING_ALLOCCOPY (Init).
     CString() { Init(); }
 #endif
+#ifdef FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL
+    CString();                                               // opt-in (row 0x00C0B200): called out of line at 0x00C08880, as the element constructor of an array
+#endif
 #ifdef FABLE_RETAIL_CSTRING_LEFT
     // Chunk 870 (row 0x00C0E1F0 CString::Left): MFC strcore.cpp `CString::Left(int nCount) const` (?Left@CString@@QBE?AV1@H@Z) and
     // the inline default constructor (afx.inl `CString::CString() { Init(); }`) the body's empty `dest` uses. Needs

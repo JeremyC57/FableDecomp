@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#define FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM
 #include "libpk/CSoundSystem.h"
 
 static bool observe;
@@ -92,15 +93,15 @@ struct Writer : LHA::CBinaryDataWriter {
 static Writer output;
 static unsigned short fileName[3];
 static bool result;
-inline CVtable_012b1b40::CVtable_012b1b40(void* p) : Writer(static_cast<LHA::CBinaryDataWriter*>(p))
+inline PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* p) : m_pWriter(p)
 {
     if (current) { assert(entered && p==&output); ++made; }
 }
-inline void CVtable_012b1b40::Invoke() { abort(); }
+inline bool PKCBinaryDataWriterStream::Write(void*,unsigned int) { abort(); return false; }
 inline bool FABLE_FASTCALL Process_00c172f0(CProcessor_00c09110* loader, void* name, void* capacity, CRequest_00c09110* request)
 {
     assert(entered && loader==current->Loader && name==fileName && (unsigned)capacity==current->Capacity);
-    assert(static_cast<CVtable_012b1b40*>(request)->Writer==&output && made==1);
+    assert(static_cast<PKCBinaryDataWriterStream*>(request)->m_pWriter==&output && made==1);
     ++made;
     return result;
 }
@@ -109,7 +110,7 @@ int main()
 {
     { PKCProtectionInstance guard(&g_lock_0143bb14); }
     require(&Process_00c172f0);
-    CVtable_012b1b40 request(&output);
+    PKCBinaryDataWriterStream request(&output);
     for (unsigned i=0;i<4096;++i) {
         CSoundSystem owner(0,0);
         current=&owner;

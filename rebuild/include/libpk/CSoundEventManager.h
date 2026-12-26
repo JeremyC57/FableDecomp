@@ -198,7 +198,15 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  CAudioResources* Resources;                             // +0x7BC, constructed in 00C11D00
  float Gain;                                             // +0x7C0 (1.0)
  CTimerHost* Timer;                                      // +0x7C4 (50 Hz, the resources as its target)
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS   // opt-in (kit C_PKTABLES_7): the bits of the word that Update 0x00C12880 passes on, and the two functions that set one of them. Descriptive names.
+ unsigned long PitchChanged : 1;                         // +0x7C8 bit 0
+ unsigned long GainChanged : 1;                          // bit 1
+ unsigned long RolloffChanged : 1;                       // bit 2 (SetRolloffCurve 0x00C10DD0 sets it with bit 1)
+ void MarkPitchChanged();                                // 0x00C111C0
+ void MarkGainChanged();                                 // 0x00C11180
+#else
  long Member7c8;                                         // +0x7C8
+#endif
  long Member7cc;                                         // +0x7CC
  float Width;                                            // +0x7D0
  float Height;                                           // +0x7D4

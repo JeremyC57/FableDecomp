@@ -1,15 +1,11 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CInstanceManager's scalar deleting destructor, called by ~CSoundPlayer 0x00C16130: the destructor 0x00C2D3B0, then operator delete
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c2d3b0(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+// Leaf: ??_GCInstanceManager@@QAEPAXI@Z
+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+#include "libpk/CInstanceManager.h"
+namespace {   // Fidelity: scaffolding, not retail
+void DeleteCInstanceManager(CInstanceManager* object)
 {
-    CLandscapeBackgroundPatch_dtor_00c2d3b0(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    delete object;
+}
 }

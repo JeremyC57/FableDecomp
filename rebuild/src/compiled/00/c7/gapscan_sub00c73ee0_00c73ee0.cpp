@@ -1,9 +1,15 @@
-// Leaf: ?GetIntMember_00c73ee0@T@@QAEHXZ
-// Name: GetIntMember_00c73ee0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x2. __fastcall this=ecx.
-struct T { int GetIntMember_00c73ee0(); };
-int T::GetIntMember_00c73ee0() { return 0x2; }
+// CTestToneAudioStream::GetState() -- always 2
+// Leaf: ?GetState@CTestToneAudioStream@@UAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73EE0, 6 bytes, thiscall.
+// Identity: slot 5 of the class table 0x012BF014, which the constructor 0x00C73EF0 stores; the slots are those of the interface IAudioStream (table 0x012BEFFC).
+// Name: descriptive, the class of the shared libpk/IAudioStream.h (libpk has no PDB or RTTI).
+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c73ee0@T@@QAEHXZ.
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#define FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
+#define FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS
+#include "libpk/IAudioStream.h"
+
+long CTestToneAudioStream::GetState()
+{
+    return 2;
+}

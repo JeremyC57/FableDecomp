@@ -1,4 +1,4 @@
-// Behaviour test for the CActivationReceptor_00c38b20 constructor (0x00C39130): construction order of the five
+// Behaviour test for the CInstance constructor (0x00C39130): construction order of the five
 // head+entry parts (each entry built from its own part and 1), the state word, registry and interpolated float, and
 // the tail words, through a copy of the model with logging constructors.
 #include <cstdio>

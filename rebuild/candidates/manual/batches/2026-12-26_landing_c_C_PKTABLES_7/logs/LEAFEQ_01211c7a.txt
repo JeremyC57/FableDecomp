@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L388 in HEAD, $L3326 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z -> ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+LEAFEQ_EH map line used: ??0C3DMeshVolume_00c16050@@QAE@PAXPBUC3DVector_00c16050@@000M@Z -> ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+LEAFEQ_EH map line used: ??1CMeshBase_00c16050@@QAE@XZ -> ??1CMusicSystem@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??_7C3DMeshObject_00c16050@@6B@ -> ??_7CSoundPlayer@@6B@
+LEAFEQ_EH map line used: ?GetScale@C3DMeshObject_00c16050@@QAEMXZ -> ?GetGain@CSoundPlayer@@QAEMXZ
+LEAFEQ_EH map line used: __ehhandler$??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z -> __ehhandler$??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 212 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 6 map lines used)

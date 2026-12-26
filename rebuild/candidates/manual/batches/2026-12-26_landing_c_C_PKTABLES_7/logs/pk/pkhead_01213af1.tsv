@@ -1,0 +1,5 @@
+# leaf ??1CArtResourceSet_00c2d3b0@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CUnprovenHolder_00c162a0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L342
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L343
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CArtResourceSet_00c2d3b0@@QAE@XZ

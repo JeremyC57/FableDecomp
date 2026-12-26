@@ -1,24 +1,22 @@
 #include <cstdio>
 #include <new>
+#define FABLE_RETAIL_PKCWIDESTRING_LIFETIME
+#include "libpk/PKCWideString.h"
 
-struct CActiveFile {
-    void* m_buffer;
-};
-
-void __fastcall ReleaseAndFreeBuffer_00c167c0(CActiveFile* self);
-
+// The destructor of the wide string frees the text that it owns and clears the pointer; without a text it does nothing.
 int main()
 {
-    CActiveFile a;
-    a.m_buffer = operator new(64);
-    ReleaseAndFreeBuffer_00c167c0(&a);
-    if (a.m_buffer != 0) { printf("FAIL nonnull\n"); return 1; }
+    void* mem[2];
+    mem[0] = operator new(64);
+    mem[1] = (void*)32;
+    ((PKCWideString*)mem)->~PKCWideString();
+    if (mem[0] != 0) { printf("FAIL nonnull\n"); return 1; }
 
     // null case: must be a no-op, no crash
-    CActiveFile b;
-    b.m_buffer = 0;
-    ReleaseAndFreeBuffer_00c167c0(&b);
-    if (b.m_buffer != 0) { printf("FAIL nullcase\n"); return 1; }
+    mem[0] = 0;
+    mem[1] = (void*)7;
+    ((PKCWideString*)mem)->~PKCWideString();
+    if (mem[0] != 0 || mem[1] != (void*)7) { printf("FAIL nullcase\n"); return 1; }
 
     printf("ONREADFINISHED_OK\n");
     return 0;

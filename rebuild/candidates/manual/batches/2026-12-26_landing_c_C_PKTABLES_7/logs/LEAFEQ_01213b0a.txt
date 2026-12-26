@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L343 in HEAD, $L1154 in new, at section 1 (.text$x) +0x19
+LEAFEQ_EH map line used: ??1CActivationReceptor_00c38b20@@QAE@XZ -> ??1CInstance@@QAE@XZ
+LEAFEQ_EH map line used: ??1CArtResourceSet_00c2d3b0@@QAE@XZ -> ??1CInstanceManager@@QAE@XZ
+LEAFEQ_EH map line used: ??1CMember_00c2d3b0@@QAE@XZ -> ??1PKCWideString@@QAE@XZ
+LEAFEQ_EH map line used: ??1CUnprovenHolder_00c162a0@@QAE@XZ -> ??1SThemeRequest@@QAE@XZ
+LEAFEQ_EH map line used: ?Reset@CArtResourceSet_00c2d3b0@@QAEXJ@Z -> ?FadeOutAll@CInstanceManager@@QAEXM@Z
+LEAFEQ_EH map line used: __ehhandler$??1CArtResourceSet_00c2d3b0@@QAE@XZ -> __ehhandler$??1CInstanceManager@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 105 bytes, 2 tied and 0 named sections, 93 bytes, 16 relocations, 6 map lines used)

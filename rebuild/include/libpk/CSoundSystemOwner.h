@@ -32,6 +32,9 @@ struct CSoundSystem;
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
 struct CInstanceManager;
 #endif
+#ifdef FABLE_RETAIL_CSOUNDPLAYER_CLASS   // opt-in (kit C_PKTABLES_7): the whole class with the table 0x012B2A74
+#include "libpk/CSoundPlayer.h"
+#else
 class CSoundPlayer {
 public:
     CSoundPlayer(CSoundSystem*, const LHA::CInitialiseMusicOptions&, long);
@@ -45,6 +48,7 @@ public:
     unsigned char State[0x14];
 #endif
 };
+#endif
 struct PKCDeferredBank {
     struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
     PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
@@ -52,6 +56,9 @@ struct PKCDeferredBank {
     MapOwner* Owner;
     unsigned char State[0x98];
 };
+#ifdef FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM   // opt-in (kit C_PKTABLES_7, row 0x00C09110): the write stream of ExtractMetaData with its class tables 0x012B1B40 and 0x012B1AA0
+#include "libpk/PKCBinaryDataWriterStream.h"
+#else
 struct CRequest_00c09110 {
     virtual void Invoke() = 0;
     virtual ~CRequest_00c09110() {}
@@ -61,6 +68,7 @@ struct CVtable_012b1b40 : CRequest_00c09110 {
     virtual void Invoke();
     LHA::CBinaryDataWriter* Writer;
 };
+#endif
 
 class CLockPair_00c10100 {
 public:

@@ -1,51 +1,27 @@
-// Independent behaviour test for the _Cons_val +4 forwarder.
-#include <cstdio>
+// Behaviour test for 0x00C162A0, SThemeRequest::~SThemeRequest(): it destroys the file name at +0x04, once, and touches nothing else of the request.
+#include <stdio.h>
+#include <string.h>
+#include "../src/compiled/00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0.cpp"
 
-struct Pair;
-
-struct AllocSub {
-    void Cons_val_worker(Pair* a, Pair* b);
-};
-struct AllocOuter {
-    int      lead;
-    AllocSub sub;
-    void _Cons_val_fwd(Pair* a, Pair* b);
-};
-
-// Capture what the worker received, to prove the +4 adjust + arg pass-through.
-static void* g_self;
-static Pair* g_a;
-static Pair* g_b;
-
-void AllocSub::Cons_val_worker(Pair* a, Pair* b)
+static void* g_destroyed;
+static int g_count;
+template <class T> PKCAutoDeleteArray<T>::~PKCAutoDeleteArray() { }      // the base part of the file name: nothing to free here
+PKCWideString::~PKCWideString()
 {
-    g_self = this;
-    g_a = a;
-    g_b = b;
-}
-
-// Provide the forwarder body here (matches the source under test).
-void AllocOuter::_Cons_val_fwd(Pair* a, Pair* b)
-{
-    this->sub.Cons_val_worker(a, b);
+    g_destroyed = this;
+    ++g_count;
 }
 
 int main()
 {
-    AllocOuter o;
-    o.lead = 0x11223344;
-    Pair* pa = (Pair*)0x1000;
-    Pair* pb = (Pair*)0x2000;
-
-    o._Cons_val_fwd(pa, pb);
-
-    void* expect_self = (void*)((char*)&o + 4);
-    bool ok = (g_self == expect_self) && (g_a == pa) && (g_b == pb);
-
-    if (ok) {
-        printf("CONS_VAL_FWD_OK\n");
-        return 0;
-    }
-    printf("CONS_VAL_FWD_FAIL self=%p exp=%p\n", g_self, expect_self);
-    return 1;
+    long storage[sizeof(SThemeRequest) / sizeof(long) + 1];
+    long before[sizeof(SThemeRequest) / sizeof(long) + 1];
+    unsigned int i;
+    for (i = 0; i < sizeof(storage) / sizeof(storage[0]); ++i)
+        storage[i] = 0x11223344 + i;
+    memcpy(before, storage, sizeof(storage));
+    EmitRequestDestructor((SThemeRequest*)storage);
+    bool ok = g_count == 1 && g_destroyed == (char*)storage + 4 && memcmp(before, storage, sizeof(storage)) == 0;
+    printf(ok ? "CONS_VAL_FWD_OK\n" : "CONS_VAL_FWD_FAIL\n");
+    return ok ? 0 : 1;
 }

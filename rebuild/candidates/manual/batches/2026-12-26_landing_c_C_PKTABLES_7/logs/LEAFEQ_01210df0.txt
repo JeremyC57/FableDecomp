@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L312 in HEAD, $L508 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CAudioParamBlock@@QAE@XZ -> ??1CAudioParamBlock@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CAudioParamBlock@@QAE@XZ -> __ehhandler$??1CAudioParamBlock@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 109 bytes, 2 tied and 0 named sections, 70 bytes, 15 relocations, 2 map lines used)

@@ -8,6 +8,6 @@
 //   libpk has no PDB or RTTI; the class name is descriptive (landed with the destructor).
 // Callees: 0x00C39F10, 0x00C39450, spelled as in 0x00C39130.
 // Naming (GEN5, 2026-12-22, hand kit 3): the self was the stand-in ?Transfer@@YIPAXPAX@Z.
-// TU: the constructor of CActivationReceptor_00c38b20 0x00C39130 builds this part inline, so its unit emits the out-of-line copy as a pick-any COMDAT; the unit is included
+// TU: the constructor of CInstance 0x00C39130 builds this part inline, so its unit emits the out-of-line copy as a pick-any COMDAT; the unit is included
 //   with no code of its own (Option S), which gives this row the same selection as that copy (gate step 6b).
 #include "../src/compiled/00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130.cpp"

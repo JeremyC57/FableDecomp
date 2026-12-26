@@ -1,0 +1,10 @@
+00c162c0.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
+  BOUND 012b2a40 from the landed bindings; stored by the instruction at 00c15a32, 00c15a40, 00c15a58
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2a74 starts here, stored by the instruction at 00c1607b
+00c162c0.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
+  BINDING_BY_KIT 012b2a74: HEAD binds no such name; HEAD's names of this address: ??_7C3DMeshObject_00c16050@@6B@, ??_7CAInputProcess_00c16130@@6B@
+  BOUND 012b2a74 from the landed bindings; stored by the instruction at 00c1607b, 00c1614e
+  0 OK 00c162c0 ??_ECSoundPlayer@@UAEPAXI@Z ??_G by name
+  END next table 012b2aa8 starts here, stored by the instruction at 00c16612
+GATE2 OK

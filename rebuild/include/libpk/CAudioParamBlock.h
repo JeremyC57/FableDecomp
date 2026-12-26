@@ -7,6 +7,27 @@
 struct CSoundSystem;
 // Descriptive libpk names used by the landed constructor and its GetPitch callers.
 // The constructor at 00C0B200 installs the 9-slot table at 012B1E84. Slot 0 is SetSlot.
+#ifdef FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
+// Opt-in (kit C_PKTABLES_7, off by default; defines the whole class, with the class table 0x012B1E84). LHA::CSystem::GetMixer returns this object: it is the
+// implementation of LHA::CMixer, whose nine virtual functions are the nine slots, in the order of the type records in FableWin.pdb and Ego_r.pdb.
+// CAudioParamBlock itself is a descriptive name (libpk has no PDB and no RTTI).
+#include "engine/LHA_CMixer.h"
+struct CAudioParamBlock : public LHA::CMixer {
+    CAudioParamBlock(CSoundSystem*);                                                        // 0x00C0B200
+    ~CAudioParamBlock();                                                                    // 0x00C0A9A0
+    virtual void SetGainSendFader(unsigned int fader, float gain, float time);              // slot 0: 0x00C0B380
+    virtual float GetGainSendFader(unsigned int fader);                                     // slot 1: 0x00C0AF90
+    virtual float GetInstantaneousGainSendFader(unsigned int fader);                        // slot 2: 0x00C0B060
+    virtual unsigned int GetGainSendFaderCount();                                           // slot 3: 0x00C0AA10
+    virtual void SetGainSendFaderName(unsigned int fader, const char* name);                // slot 4: 0x00C0AA40
+    virtual void SetPitchSendFader(unsigned int fader, float pitch);                        // slot 5: 0x00C0AB60
+    virtual float GetPitchSendFader(unsigned int fader);                                    // slot 6: 0x00C0AAD0
+    virtual unsigned int GetPitchSendFaderCount();                                          // slot 7: 0x00C0AC00
+    virtual void SetPitchSendFaderName(unsigned int fader, const char* name);               // slot 8: 0x00C0AC30
+    void Update();                                                                          // 0x00C0AF20
+    float GetGain(float value, unsigned short mask) const;                                  // 0x00C0B420
+    float GetPitch(float value, unsigned short mask) const;                                 // 0x00C0B130
+#else
 struct CAudioParamBlock {
 #ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
     CAudioParamBlock(CSoundSystem*);
@@ -26,6 +47,7 @@ struct CAudioParamBlock {
     float GetPitch(float value, unsigned short mask) const;
 #else
     float GetPitch(float value, unsigned short mask) const;
+#endif
 #endif
 
     CRampedParam m_gains[16];

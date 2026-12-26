@@ -7,7 +7,11 @@ void __cdecl operator delete[](void* block);       // 0x00BFEB1C; without it VC7
 #endif
 template <class T> class PKCAutoDeleteArray {
 public:
+#ifdef FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL
+    PKCAutoDeleteArray();                          // out of line in retail: 0x00C167B0 for unsigned short
+#else
     PKCAutoDeleteArray() : Data(0), Count(0) { }
+#endif
 #ifdef FABLE_RETAIL_PKCAUTODELETEARRAY_DTOR_DECL
     ~PKCAutoDeleteArray();                         // out of line in retail
 #else

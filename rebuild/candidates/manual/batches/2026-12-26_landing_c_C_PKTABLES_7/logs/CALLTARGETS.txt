@@ -1,0 +1,15 @@
+stand-in 00c0a9a0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c0a9a0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c2d3b0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c38b20 -> 00c48560 ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z | home self ?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z
+stand-in 00c38b20 -> 00c48560 ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z | home self ?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z
+stand-in 00c38b20 -> 00c48430 ?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z | home self ?Update@CAIStateGroup_BirdFlyToFood_00c48430@@QAEXPAX@Z
+stand-in 00c38d60 -> 00c388a0 ?CheckFrameStreamer@CInstance@@QAEJXZ | home self ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ
+stand-in 00c38d60 -> 00c483a0 ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMai | home self ?Update@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXUSPair_00c483a0@@@Z
+stand-in 00c38d60 -> 00c3a8f0 ?IsSettledAtZero@CInterpolatedFloat@@QAE_NXZ | home self ?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ
+stand-in 00c38d60 -> 00c48560 ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z | home self ?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z
+stand-in 00c38d60 -> 00c3a7d0 ?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z | home self ?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z
+stand-in 00c38d60 -> 00c48560 ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z | home self ?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z
+stand-in 00c38d60 -> 00c39af0 ?GetCount@CInstanceStopMailbox@@QAEJXZ | home self ?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ
+stand-in 00c48290 -> 00c48220 ??1CInputBase_00c48290@@QAE@XZ | home self ??1CScriptDefinitionManager_00c48220@@QAE@XZ
+CALLTARGETS C_PKTABLES_7: 428 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 53 funclet rows left out

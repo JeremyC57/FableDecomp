@@ -1,0 +1,3 @@
+  CURED ??_7CAudioParamBlock@@6B@ 012b1e84
+  STOP NEW_WRONG ??_7CMixer@LHA@@6B@: ??_7CMixer@LHA@@6B@ retail 012b1e60 slots 9 BAD notes 0 | BINDING_BY_KIT 012b1e60: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1e60 from the landed bindings; stored by the instruction at 00c0a992 | BAD the address 012b1e60 is no landed class table: only the kit binds it |
+VTBETTER 00c0b200 tables compared: HEAD 1 of 1, now 2 of 2; cured or new 1, gone 0, stopping 1

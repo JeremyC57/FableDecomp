@@ -1,0 +1,4 @@
+# leaf ?SetName@CNameTable_00c0ac30@@QAEXKPBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L343
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L344
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetName@CNameTable_00c0ac30@@QAEXKPBD@Z

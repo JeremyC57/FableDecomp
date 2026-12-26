@@ -1,0 +1,17 @@
+00c08d20,00c09ae0	??0CRequest_00c09110@@QAE@XZ	listed: unbooked, unreached
+00c08d20,00c09ad0,00c09ae0	??1CRequest_00c09110@@UAE@XZ	listed: unbooked, unreached
+00c0b200,01210eb9,01210ed1,01210ee9,01210ef1	??0CMixer@LHA@@QAE@XZ	listed: unbooked, unreached
+00c16050,01211c72,01211c7a	??0CMusicSystem@LHA@@QAE@XZ	listed: unbooked, unreached
+00c2d1a0	??0PKCWideString@@QAE@XZ	listed: unbooked, unreached
+00c38d60,01214aaa,01214ab5,01214abd	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c39130,00c3a700,00c3a720,00c3a740,00c3a760,00c3a780,01214acf,01214ad7,01214ae2,01214aed,01214afb,01214b09	??1CInstanceFinalMailbox@@QAE@XZ	listed: unbooked, unreached
+00c39130,00c3a700,00c3a720,00c3a740,00c3a760,00c3a780,01214acf,01214ad7,01214ae2,01214aed,01214afb,01214b09	??1CInstanceFormatMailbox@@QAE@XZ	listed: unbooked, unreached
+00c39130,00c3a700,00c3a720,00c3a740,00c3a760,00c3a780,01214acf,01214ad7,01214ae2,01214aed,01214afb,01214b09	??1CInstanceFrameMailbox@@QAE@XZ	listed: unbooked, unreached
+00c39130,00c3a700,00c3a720,00c3a740,00c3a760,00c3a780,01214acf,01214ad7,01214ae2,01214aed,01214afb,01214b09	??1CInstanceStartMailbox@@QAE@XZ	listed: unbooked, unreached
+00c39130,00c3a700,00c3a720,00c3a740,00c3a760,00c3a780,01214acf,01214ad7,01214ae2,01214aed,01214afb,01214b09	??1CInstanceStopMailbox@@QAE@XZ	listed: unbooked, unreached
+00c39d30	??0CInstanceFinalMessage@@QAE@XZ	listed: unbooked, unreached
+00c39f10	??0CInstanceFormatMessage@@QAE@XZ	listed: unbooked, unreached
+00c3a110	??0CInstanceFrameMessage@@QAE@XZ	listed: unbooked, unreached
+00c3a310	??0SInstanceStartMessage@@QAE@XZ	listed: unbooked, unreached
+00c3a520	??0CInstanceStopMessage@@QAE@XZ	listed: unbooked, unreached
+00c73ef0,00c73f80	??0IAudioStream@@QAE@XZ	listed: unbooked, unreached

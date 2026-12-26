@@ -1,0 +1,59 @@
+rc=145 LNK2005/LNK1169 lines=58
+00c09860.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+00c3a700.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+00c3a720.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+00c3a740.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+00c3a760.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+00c3a780.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01210b1c.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+01210b24.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+01210df0.obj : error LNK2005: "public: __thiscall CAudioParamBlock::~CAudioParamBlock(void)" (??1CAudioParamBlock@@QAE@XZ) already defined in 00c0a9a0.obj
+01210e12.obj : error LNK2005: "public: void __thiscall CNameTable_00c0aa40::SetName(unsigned long,char const *)" (?SetName@CNameTable_00c0aa40@@QAEXKPBD@Z) already defined in 00c0aa40.obj
+01210e1a.obj : error LNK2005: "public: void __thiscall CNameTable_00c0aa40::SetName(unsigned long,char const *)" (?SetName@CNameTable_00c0aa40@@QAEXKPBD@Z) already defined in 00c0aa40.obj
+01210e2c.obj : error LNK2005: "public: float __thiscall CCombatAbilityDef_00c0aad0::GetElement(unsigned long)" (?GetElement@CCombatAbilityDef_00c0aad0@@QAEMK@Z) already defined in 00c0aad0.obj
+01210e3e.obj : error LNK2005: "public: void __thiscall CCombatAbilityDef_00c0ab60::SetElement(unsigned long,float)" (?SetElement@CCombatAbilityDef_00c0ab60@@QAEXKM@Z) already defined in 00c0ab60.obj
+01210e50.obj : error LNK2005: "public: void __thiscall CNameTable_00c0ac30::SetName(unsigned long,char const *)" (?SetName@CNameTable_00c0ac30@@QAEXKPBD@Z) already defined in 00c0ac30.obj
+01210e58.obj : error LNK2005: "public: void __thiscall CNameTable_00c0ac30::SetName(unsigned long,char const *)" (?SetName@CNameTable_00c0ac30@@QAEXKPBD@Z) already defined in 00c0ac30.obj
+01210e95.obj : error LNK2005: "public: virtual float __thiscall CAudioParamBlock::GetGainTarget(unsigned long)" (?GetGainTarget@CAudioParamBlock@@UAEMK@Z) already defined in 00c0af90.obj
+01210ea7.obj : error LNK2005: "public: virtual float __thiscall CAudioParamBlock::GetGainValue(unsigned long)" (?GetGainValue@CAudioParamBlock@@UAEMK@Z) already defined in 00c0b060.obj
+01210eb9.obj : error LNK2005: "public: __thiscall CAudioParamBlock::CAudioParamBlock(struct CSoundSystem *)" (??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0b200.obj
+01210ed1.obj : error LNK2005: "public: __thiscall CAudioParamBlock::CAudioParamBlock(struct CSoundSystem *)" (??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0b200.obj
+01210ee9.obj : error LNK2005: "public: __thiscall CAudioParamBlock::CAudioParamBlock(struct CSoundSystem *)" (??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0b200.obj
+01210ef1.obj : error LNK2005: "public: __thiscall CAudioParamBlock::CAudioParamBlock(struct CSoundSystem *)" (??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0b200.obj
+01210f03.obj : error LNK2005: "public: void __thiscall CAudioParamBlock::SetSlot(unsigned long,void *,void *)" (?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z) already defined in 00c0b380.obj
+01211bf4.obj : error LNK2005: "public: void __thiscall CTCGraphicAppearanceSprite_00c15b90::Update(void)" (?Update@CTCGraphicAppearanceSprite_00c15b90@@QAEXXZ) already defined in 00c15b90.obj
+01211c06.obj : error LNK2005: "public: void __thiscall CTCGraphicAppearanceSprite_00c15c00::Update(void)" (?Update@CTCGraphicAppearanceSprite_00c15c00@@QAEXXZ) already defined in 00c15c00.obj
+01211c2a.obj : error LNK2005: "public: virtual void __thiscall CSoundPlayer::Stop(unsigned int)" (?Stop@CSoundPlayer@@UAEXI@Z) already defined in 00c15cd0.obj
+01211c4e.obj : error LNK2005: "public: virtual void __thiscall CSoundPlayer::SetGlobalGain(float)" (?SetGlobalGain@CSoundPlayer@@UAEXM@Z) already defined in 00c15e30.obj
+01211c72.obj : error LNK2005: "public: __thiscall C3DMeshObject_00c16050::C3DMeshObject_00c16050(struct CMeshOwner_00c16050 *,struct CMeshDesc_00c16050 const *,void *)" (??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z) already defined in 00c16050.obj
+01211c7a.obj : error LNK2005: "public: __thiscall C3DMeshObject_00c16050::C3DMeshObject_00c16050(struct CMeshOwner_00c16050 *,struct CMeshDesc_00c16050 const *,void *)" (??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z) already defined in 00c16050.obj
+01211c8f.obj : error LNK2005: "public: __thiscall CAInputProcess_00c16130::~CAInputProcess_00c16130(void)" (??1CAInputProcess_00c16130@@QAE@XZ) already defined in 00c16130.obj
+01211ca1.obj : error LNK2005: "public: void __thiscall CMesh_00c161a0::LoadVolumeData(struct CBuffer_00c161a0 const *,struct CVolumeSource_00c161a0 const *)" (?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z) already defined in 00c161a0.obj
+01211ca9.obj : error LNK2005: "public: void __thiscall CMesh_00c161a0::LoadVolumeData(struct CBuffer_00c161a0 const *,struct CVolumeSource_00c161a0 const *)" (?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z) already defined in 00c161a0.obj
+01213ac0.obj : error LNK2005: "public: __thiscall C3DMeshVolume_00c2d2f0::C3DMeshVolume_00c2d2f0(void *,struct C3DVector_00c2d2f0 const *,void *,void *,void *,void *)" (??0C3DMeshVolume_00c2d2f0@@QAE@PAXPBUC3DVector_00c2d2f0@@0000@Z) already defined in 00c2d2f0.obj
+01213ad9.obj : error LNK2005: "public: __thiscall C3DMeshVolume_00c2d2f0::C3DMeshVolume_00c2d2f0(void *,struct C3DVector_00c2d2f0 const *,void *,void *,void *,void *)" (??0C3DMeshVolume_00c2d2f0@@QAE@PAXPBUC3DVector_00c2d2f0@@0000@Z) already defined in 00c2d2f0.obj
+01213af1.obj : error LNK2005: "public: __thiscall CArtResourceSet_00c2d3b0::~CArtResourceSet_00c2d3b0(void)" (??1CArtResourceSet_00c2d3b0@@QAE@XZ) already defined in 00c2d3b0.obj
+01213b0a.obj : error LNK2005: "public: __thiscall CArtResourceSet_00c2d3b0::~CArtResourceSet_00c2d3b0(void)" (??1CArtResourceSet_00c2d3b0@@QAE@XZ) already defined in 00c2d3b0.obj
+01214850.obj : error LNK2005: "public: __thiscall CScriptEntry_00c39290::CScriptEntry_00c39290(void *,void *)" (??0CScriptEntry_00c39290@@QAE@PAX0@Z) already defined in 00c39290.obj
+012148b0.obj : error LNK2005: "public: __thiscall CScriptEntry_00c39450::CScriptEntry_00c39450(void *,void *)" (??0CScriptEntry_00c39450@@QAE@PAX0@Z) already defined in 00c39450.obj
+01214910.obj : error LNK2005: "public: __thiscall CScriptEntry_00c39610::CScriptEntry_00c39610(void *,void *)" (??0CScriptEntry_00c39610@@QAE@PAX0@Z) already defined in 00c39610.obj
+01214970.obj : error LNK2005: "public: __thiscall CScriptEntry_00c397d0::CScriptEntry_00c397d0(void *,void *)" (??0CScriptEntry_00c397d0@@QAE@PAX0@Z) already defined in 00c397d0.obj
+012149d0.obj : error LNK2005: "public: __thiscall CScriptEntry_00c39990::CScriptEntry_00c39990(void *,void *)" (??0CScriptEntry_00c39990@@QAE@PAX0@Z) already defined in 00c39990.obj
+01214a4a.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a52.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a5d.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a68.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a76.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a84.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a92.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214aaa.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214ab5.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214abd.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214acf.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214ad7.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214ae2.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214aed.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214afb.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214b09.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01215960.obj : error LNK2005: "public: __thiscall CAInputProcess_00c48290::~CAInputProcess_00c48290(void)" (??1CAInputProcess_00c48290@@QAE@XZ) already defined in 00c48290.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_PKTABLES_7\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

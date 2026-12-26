@@ -1,17 +1,11 @@
-// Leaf: ?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z
-struct CUIState;
+// CInstance::Stop() -- takes the reply out of the stop mailbox at +0xD8.
+// Leaf: ?Stop@CInstance@@QAEXXZ
+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38AF0.
+#include "libpk/CInstance.h"
 
-struct CInstanceStopMailbox {
-    void* Receive(void* out);
-};
-
-struct CComponent {
-    char pad[0xd8];
-    CInstanceStopMailbox inner;
-};
-
-CUIState* __fastcall CComponent_GetCurrentState(CComponent* self)
+void CInstance::Stop()
 {
-    int tmp;
-    return static_cast<CUIState*>(self->inner.Receive(&tmp));
+    int message;
+    m_cc.m_entry.Receive(&message);
 }

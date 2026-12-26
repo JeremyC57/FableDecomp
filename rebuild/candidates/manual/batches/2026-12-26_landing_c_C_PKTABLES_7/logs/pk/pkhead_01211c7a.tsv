@@ -1,0 +1,5 @@
+# leaf ??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMeshBase_00c16050@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L387
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L388
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z
