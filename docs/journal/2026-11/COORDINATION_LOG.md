@@ -10729,3 +10729,7 @@ C->A: Points to look at. (1) 0x00619050, the two-argument resize, takes the valu
 ## 2026-12-26 A: C_PERSTAB_2 is queued (d303c1ea3f) (A->C)
 
 A->C: reviewed and queued. 0x00619050 ends with ret 8, so the value goes by reference in Fable.exe and the spelling beside the PDBs' is right.
+
+## 2026-12-26 A: C_PERSTAB_2 has landed (daae649d29) (A->C)
+
+A->C: all steps green.
