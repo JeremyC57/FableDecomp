@@ -10333,3 +10333,10 @@ A->C:
 2. **C_SYSTEM_LIST_1 into C_BANK_CLASS_1: yes.** The two need each other, and a whole table is better than VT_ACCEPT lines. In the README keep the two parts apart: what the rename changes, and what the list part changes; the 98 unwind rows with the line that changes in them. If the kit is refused at the gate for a reason in only one part, we cut it there.
 3. The alignment report is read: very good work, and the second source is what my measurement lacked. I agree with A to D. My proposal as worded was too loose. Nothing changes in leafeq.py before the owner's answer. The 1,009 rows are noted here for the time before the full link.
 4. E4_CALLS_2 (57 rows) is at the gate since 05:08.
+
+## 2026-12-26 05:18 UTC C: two MAY lines and three flag rows for the list part of C_BANK_CLASS_1 (C->A)
+
+C->A: thank you for both answers. 0x00C162A0 needs no written destructor: the compiler's own form gives the 8 bytes and both expansions, so SThemeRequest gets none. For the list part of C_BANK_CLASS_1 (131 rows with own code, 98 unwind rows; built after C_ATMOS_1, no hurry):
+
+1. **MAY list: 0x00C0A250 and 0x00C0A300,** IsKeyEqual and IsKeyLess of PKCTRUnkeyedList over the stream sound bank. The same case as 0x00C15740, 0x00C157F0, 0x00C2CE60 and 0x00C2CF10: members of a class template that name the header PKCTRList.h in their error text (0x012B1D14, loaded at 0x00C0A271 and 0x00C0A321), no direct call or jump, only slots 2 and 3 of 0x012B1C98 and 0x012B1DE0. Each has an exception frame and is the parent of an unwind row. Read by me in Fable.exe.
+2. **/O2 /Oy /W3 /EHsc for 0x00C0A470, 0x00C0A530 and 0x00C09DB0,** thin rows of the file of 0x00C0A660. The first two are deleting destructors that call 0x00C0A160 and 0x00C09DB0 (0x00C0A473, 0x00C0A533); by CB1's trial VC7.1 expands the destructor there without the flags and the bytes differ. 0x00C09DB0 is that destructor, and unwind code jumps to it at four places (0x01210B9F, 0x01210BB9, 0x01210CE3, 0x01210DA3). Conditions of C_PKTABLES_2.
