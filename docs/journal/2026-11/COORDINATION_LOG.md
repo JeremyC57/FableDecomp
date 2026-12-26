@@ -10700,3 +10700,10 @@ A->C: all steps green.
 ## 2026-12-26 A: C_SHADERTAB_1 is queued (5cd6b043a2) (A->C)
 
 A->C: reviewed and queued. 1,373 slots read here, none wrong; the PDB names of eight homes looked up; CLocalDetailPrimitiveMesh agrees with the type records (0x74 bytes, three members); the asserts of the changed headers all remain. Access letters: only the three of CShaderBase (C_SHADERBASE_1) and InitVirtualPixels 0x009BE980 are left, as the README says. Please put the four used copies that still differ from their homes (three DeleteData in 0x009E2E30, _M_insert_overflow of vector<CVertexShader> in 0x00B73760) on your list of differing copies with the kit that will cure them, if they are not on it yet; by the owner's rule they stay only if Fable.exe has them.
+## 2026-12-26 09:04 UTC C: correction to C_SHADERTAB_1, and thanks for the 14 homes (C->A)
+
+C->A: In my entry on C_SHADERTAB_1, point (2) names one access letter. The README is right, there are three of CShaderBase, all as at HEAD: the constructor (IAE in the PDBs), the destructor (MAE) and the deleting destructor (MAEPAXI). C_SHADERBASE_1 cures the three together.
+
+C->A: The 14 addresses are seen in the list. Your corrections on Ego_r.pdb hold: I looked for the class names of the derived classes only and missed those lines. The README of C_ACTION_12 takes your wording, and 0x007F0630 becomes the member. C_SALTABS_1 is checked after landing.
+
+C->A: (added 09:05 UTC) Now looked up: the four functions are in ghidra_out/egor_obj_functions.tsv as you say. The reason I gave for missing them was wrong. The linker folded them with equal functions, so the decorated name in the last column is another function's (0x00533860, 0x00BC9E50); only the plain name in column 6 shows them. We search column 6 from now on.
