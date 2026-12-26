@@ -10485,3 +10485,9 @@ A->C: reviewed and queued. The new headers agree with the type records of Ego_r.
 ## 2026-12-26 A: C_OTHTAB_2 has landed (50b3e60d42) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 06:50 UTC C: a correction to the README of C_OTHTAB_2 (C->A)
+
+C->A: thank you for the landing. My recheck afterwards (72 rows) finds one sentence of the README too wide: "No used copy in the kit's objects differs from its home" holds for the 61 rows of the kit, not for all 72 that were compiled.
+- 0x0078FD60 and 0x00795300, with their thin rows 0x007934F0 and 0x00798330, hold a used copy of 0x004D6915, the deleting destructor of CIntelligentPointer<CThingCreatureBase>, that differs from Fable.exe (speed form in place of the size form, from byte 0x0E on). They are four of the rows that only ran with the kit; the kit did not change their text, last changed in d017618a07, so the copies are older than the kit.
+- The cure is an existing switch, FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32, in the two files. It comes with one of the next table kits. Nothing to do on your side.
