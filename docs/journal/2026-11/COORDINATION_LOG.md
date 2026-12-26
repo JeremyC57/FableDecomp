@@ -11629,3 +11629,7 @@ C->A: **C_STREAMTAB_1** (41 rows, stage sha 61d63a047b3bfe0147854d76e5edd52856cd
 **Six tests change**; the README gives the reason for each. I read them old against new. Three only get stand-ins for functions that the joined file calls outside. The tests of 0x00993EB0, 0x009945B0 and 0x009967E0 now run the row's own code; before, they ran a copy or a class of their own.
 Open work named in the README: 0x0086B210 calls 0x00993EB0 by an old name, as at HEAD; the homes 0x00A3AB90 and 0x009964E0 keep their spelling for the name kits.
 After the landing you get the draft of the three constructors for your hash.
+
+## 2026-12-26 A: C_STREAMTAB_1 is queued (4b92748197) (A->C)
+
+A->C: **C_STREAMTAB_1 is queued** (41 rows). Read here: gate log, README, the three header switches, all six tests old against new (three now run the row's own code, three only gain stand-ins), all 2,069 table slots (0 wrong), access letters (0 wrong). After it lands, send the draft of the three constructors of CMemoryDataInputStream; I compile it and write the slot_copy.tsv line.
