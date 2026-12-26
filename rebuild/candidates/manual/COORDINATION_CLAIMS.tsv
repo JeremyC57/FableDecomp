@@ -5765,3 +5765,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00c0e590	naming	claimed	C_BANK_CLASS_1 (builder CB1): deleting destructor of LHA::CBank, slot 6 of 0x012B221C, thin row on 00c0ece0
 2026-12-26	C	00cdcb50,00cdceb0,00cdcf60,00e258a0,00e75920,00e75ad0,00eb6680,00eb6830,00f2d5b0,engine/CPersistTraits.h,engine/CFaction.h,engine/ECrimeSeverity.h	naming	claimed	C_PERSTAB_1 (builder CB2): class tables of CPersistContext Transfer components and vectors; the rows are in the address range of C, CPersistTraits.h released by B to be given to C
 2026-12-26	A	00444f20	naming	claimed	E4_GUIDEF_1 (editor ED4): CPlayerGui::PGuiDef is private
+2026-12-26	C	00439070,0043b570	naming	released	given to A for ED4 (CPlayerGui::PGuiDef group, access letter)
