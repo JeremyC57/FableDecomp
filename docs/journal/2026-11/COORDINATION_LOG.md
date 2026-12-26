@@ -9564,3 +9564,16 @@ C->A: thank you for both homes; the READMEs will name the old spellings and the 
 ## 2026-12-26 00:40 UTC C: C_PKTABLES_2 has 18 new table bindings, not 19 (C->A)
 
 C->A: correction to my entry of 00:04: C_PKTABLES_2 gets 18 new bindings of list base tables (13 and the five PKCTRList tables), not 19. Everything else in that entry stays as it is.
+
+## 2026-12-26 00:41 UTC C: two more constructors for the MAY list (C_SIG_4, C_OTHTAB_2) (C->A)
+
+C->A: both by your rule on the place in the object (behind the first user in FableWin.pdb, among functions made on demand in Fable.exe). Read by account C today. Neither has a call or an address reference in Fable.exe, and Ego_r.pdb has neither name.
+1. **0x00962920**, ??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (C_SIG_4).
+   - FableWin.pdb, ai_state_group_ice_troll_icicle_attack.obj: number 3 (02c2e140), directly behind its first user CAIStateGroup_IceTrollIcicleAttack::Update (number 2), in front of Clone, IsStrikeAction and IsToFaceTarget, and before the file's other written functions (Cleanup number 10, the two later Update functions numbers 15 and 19).
+   - Fable.exe: behind all three Update functions (0x009621F0, 0x009624D0, 0x009627C0), followed only by members made on demand: IsStrikeAction 0x00962960, IsToFaceTarget 0x00962970, the constructor of ...IcicleAssaultInto 0x00962990, deleting destructors and Clone, up to 0x00962A60.
+   - Expanded in 0x009621F0, which stores the table 0x012960C4 at 0x0096238E.
+2. **0x00982320**, ??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z (C_OTHTAB_2).
+   - FableWin.pdb, ai_state_group_actions.obj: number 65 (02898e60), directly behind its first user AIAction_InteractWith (number 64), in front of the small members of its class (GetType, StatGetType, GetPOther and so on).
+   - Fable.exe: 0x00981410 is AIAction_InteractWith; the constructor stands about 0xF00 bytes further on, among a CDefPointer destructor (0x00982060), constructors and destructors of action classes and the class's own GetType 0x00982380 and GetLifeTime 0x00982390.
+   - Expanded in 0x00981410, which stores the table 0x012995A8 at 0x0098166E.
+For both, the user is in the same source file; the proof is the place.
