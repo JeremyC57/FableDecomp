@@ -1,3 +1,4 @@
+// Leaf: ?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@NParticleEngine@@QBEJABVCCharString@@@Z
 // CParticleEmitterDatabase::GetEmitterTemplateHandleFromName(const CCharString&) -- looks the upper-cased name up in the database's symbol map and returns its handle, or 0 when the name is unknown
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE85B0, 61 bytes (`ret 4`).
 // Callees: CCharString::ToUpper() const @ 0x0099EE20 (returns a CCharString through the hidden pointer),
@@ -17,13 +18,15 @@ class CSymbolMap { public:
     bool FindSymbol(const CCharString& name, long& value) const;   // 0x009E5170 ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z (Ego_r / FableWin; the donor GetEmitterTemplateHandleFromName calls it)
 };
 
-struct CParticleEmitterDatabase {
+namespace NParticleEngine {
+class CParticleEmitterDatabase { public:
     CSymbolMap    SymbolMap;                         // +0x00
     bool          UsingSymbolMap;                    // +0x24
-    long GetEmitterTemplateHandleFromName(const CCharString& name);
+    long GetEmitterTemplateHandleFromName(const CCharString& name) const;
 };
+}
 
-long CParticleEmitterDatabase::GetEmitterTemplateHandleFromName(const CCharString& name)
+long NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplateHandleFromName(const CCharString& name) const
 {
     long handle;
     bool found = SymbolMap.FindSymbol(name.GetAsUpperCase(), handle);

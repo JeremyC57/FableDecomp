@@ -3,33 +3,9 @@
 // Leaf: ?CalculateInterpolatedWeaponHelpers@CTCWeaponTrail@@ABEXJMAAVC3DVector@@0@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include "fable_compiler.h"
-long __fastcall Compare(const char* a, const char* b);      // 0x00411570
-#pragma pack(push, 1)
-struct CBasicStringChar {
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-    FABLE_FORCEINLINE bool operator==(const CBasicStringChar& other) const
-    {
-        if (StringLength != other.StringLength)
-            return false;
-        return Compare(PData, other.PData) == 0;
-    }
-};
-class CCharStringData { public: CBasicStringChar Data; long NoRefs; };
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-};
-FABLE_FORCEINLINE bool operator==(const CCharString& a, const CCharString& b)
-{
-    if (a.PStringData == b.PStringData)
-        return true;
-    if (a.PStringData && b.PStringData)
-        return a.PStringData->Data == b.PStringData->Data;
-    return false;
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#include "fable_string.h"
 struct CHelperNamePair { CCharString first; CCharString second; };
 struct CHelperNameVector {
     CHelperNamePair* _M_start;

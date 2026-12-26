@@ -1,0 +1,4 @@
+# leaf ?WatchForWinLoseConditions@CQ_BreakSiegeScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Destroy@@YAXPAVCScriptThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CScriptThingVector@@QAE@XZ
+EQ	EQ	008ac970	a,b	pickany	50	50	y	y	??1CScriptThingVector@@QAE@XZ

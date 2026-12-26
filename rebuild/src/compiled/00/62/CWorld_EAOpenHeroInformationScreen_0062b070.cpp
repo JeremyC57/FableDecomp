@@ -72,6 +72,7 @@
 #include "engine/CTCHero.h"
 #include "engine/ETutorialCategory.h"
 #include "engine/CInputManager.h"
+extern CInputManager* GPInputManager;                 // 0x013B8388
 #include "engine/ThingAlive.h"
 
 void CWorld::EAOpenHeroInformationScreen(const CGameEvent* event)
@@ -106,7 +107,7 @@ void CWorld::EAOpenHeroInformationScreen(const CGameEvent* event)
                     return;
             }
             if (player_mode == PLAYER_MODE_NAVIGATE_IN_GAME_MENU) {
-                PInputManager->GetJoystick(pcreature->GetJoystickDeviceNumber()).ClearAllRumbles();
+                GPInputManager->GetJoystick(pcreature->GetJoystickDeviceNumber()).ClearAllRumbles();
             } else {
                 const CTCInventory* ptc_inventory = 0;
                 pcreature->PeekTC(&ptc_inventory);

@@ -1,0 +1,11 @@
+# leaf ?Main@CArenaEnemy@CQ_ArenaScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??8CCharStringData@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CScriptTimer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cddb10	b	pickany	30	45	n	y	??_GCIsThingConscious@NScript@@UAEPAXI@Z

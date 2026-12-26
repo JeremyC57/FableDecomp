@@ -1,0 +1,7 @@
+??0C2DBoxF@@QAE@MMMM@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0C2DVector@@QAE@MM@Z
+??0CRGBColour@@QAE@EEE@Z
+?GetArea@CThingMap@NThingMap@@QBEABVC2DBoxI@@XZ
+?GetTLPos@C2DBoxI@@QBE?AVC2DCoordI@@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z

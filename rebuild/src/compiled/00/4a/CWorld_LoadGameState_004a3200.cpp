@@ -34,9 +34,9 @@ public:
         long SearchHandle;                              // +0x04
     };
     static bool __fastcall PathExists(const CWideString&);   // 0x00999230
+    static bool __fastcall IsPathFile(const CWideString& path);   // 0x00999A30
     static bool __fastcall StartFileScan(const CWideString& pattern, CFileScanInfo& info, wchar16* firstFile);   // 0x00999760
 };   // 0x00999230
-bool __fastcall IsPathFile(const CWideString& path);   // 0x00999A30
 class CUserProfileManager { public:
     static CUserProfileManager& __fastcall Get();       // 0x0040D2A0
     CWideString GetPathNameFromFileName(const CWideString& file, bool b) const;   // 0x00408120
@@ -78,7 +78,7 @@ bool CWorld::LoadGameState(const CWideString& name, bool loadNow)
             SaveGamePathName = path;
             return true;
         }
-        if (found && CAFile::PathExists(path) && IsPathFile(path)) {
+        if (found && CAFile::PathExists(path) && CAFile::IsPathFile(path)) {
             if (loadNow) {
                 SerialisingAboutToLoadHeroState = IsHeroStateFileValid(name);
                 bool loaded = LoadGameStateInternal(path, false);

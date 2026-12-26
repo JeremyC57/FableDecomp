@@ -1,0 +1,61 @@
+addr       parity           behav  name
+0062b070   WARN RELOC_NAME: ?IsRenderingNormalScene@CDisplayEngine@@QBE_NXZ -> 00434d60 labelled 'C3DAnimation2::CanRelocateData'
+0062b070   RELOCATION_MATCH PASS   EAOpenHeroInformationScreen
+006ab0e0   RELOCATION_MATCH PASS   OnHit
+00bafa00   RELOCATION_MATCH PASS   RenderClockPrim
+00bd1f70   RELOCATION_MATCH PASS   Render2DPrimitive
+00bd71b0   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bd71b0   RELOCATION_MATCH PASS   RenderPrimitive
+01229270   WARN RELOC_NAME: ?RegisteredTCs@CTCBase@@0V?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@A -> 013ba89c labelled 'CTCBase::RegisteredTCs (CVectorMap<CCharString, CTCBase::CRegisteredTCInfo, CKeyPairCompareLess<...>>)'
+01229270   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'RegisteredTCs''
+0122a6a0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GBankFileManager''
+0122ae10   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CODA_Buffers''
+
+WINS: 8
+  0062b070 RELOCATION_MATCH CWorld::?EAOpenHeroInformationScreen@CWorld@@QAEXPBVCGameEvent@@@Z
+  006ab0e0 RELOCATION_MATCH CThingPlayerCreature::?OnHit@CThingPlayerCreature@@UAEXAAVCHitParameters@@@Z
+  00bafa00 RELOCATION_MATCH CEnginePrimitiveManager2DSprites::?RenderClockPrim@CEnginePrimitiveManager2DSprites@@MAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00bd1f70 RELOCATION_MATCH CEnginePrimitiveManager2DAnimatedMeshes::?Render2DPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00bd71b0 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?RenderPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  01229270 RELOCATION_MATCH CTCBase::_$E2
+  0122a6a0 RELOCATION_MATCH NBankFileManager::_$E2
+  0122ae10 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+00637c80   RELOCATION_MATCH PASS   DebugDraw
+00b31d10   RELOCATION_MATCH PASS   SetCurrentInterpolateInfo
+00bb0970   RELOCATION_MATCH PASS   RenderSpritePrim
+00bd2d90   RELOCATION_MATCH PASS   GetBoneTransformations
+00bf18b0   RELOCATION_MATCH PASS   AddGeneratedObjects
+0122a4d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'Manager''
+0122a780   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GDefStringTable''
+0122ae20   WARN RELOC_NAME: ??1CCodaContext@@UAE@XZ -> 00c3cb30 labelled 'CVtable_012b5868::~CVtable_012b5868'
+0122ae20   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CODA''
+
+WINS: 8
+  00637c80 RELOCATION_MATCH NThingMap::CThingMapManager::?DebugDraw@CThingMapManager@NThingMap@@QBEXABVC2DCoordI@@J@Z
+  00b31d10 RELOCATION_MATCH CEngineInternalPrimitiveBase::?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z
+  00bb0970 RELOCATION_MATCH CEnginePrimitiveManager2DSprites::?RenderSpritePrim@CEnginePrimitiveManager2DSprites@@MAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00bd2d90 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?GetBoneTransformations@CEngineInternalPrimitiveAnimatedMesh@@QAEPBVCMatrix4x4@@XZ
+  00bf18b0 RELOCATION_MATCH CEnginePrimitiveRenderUtil::?AddGeneratedObjects@CEnginePrimitiveRenderUtil@@QAEXABVCEngineInternalPrimitiveAnimatedMesh@@ABVCMatrix3x4@@@Z
+  0122a4d0 RELOCATION_MATCH CThreadedFile::_$E2
+  0122a780 RELOCATION_MATCH _global::_$E2
+  0122ae20 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+006aa2e0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00b9e950   RELOCATION_MATCH PASS   Render2DPrimitive
+00bcf040   RELOCATION_MATCH PASS   IsInsideFrustum
+00bd5c90   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bd5c90   RELOCATION_MATCH PASS   RenderPrimitiveToShadowBuffer
+01223ec0   WARN RELOC_NAME: _$E2 -> 0122a5e0 labelled 'CCharString::`dynamic atexit destructor for 'NullString'''
+01223ec0   RELOCATION_MATCH PASS   $E_NullString
+0122a5e0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'NullString''
+0122ae00   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'g_EmptyCString''
+
+WINS: 7
+  006aa2e0 RELOCATION_MATCH CThingPlayerCreature::?DrawPreparePrimitivesForRendering@CThingPlayerCreature@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00b9e950 RELOCATION_MATCH CEnginePrimitiveManager2DStaticMeshes::?Render2DPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00bcf040 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?IsInsideFrustum@CEngineInternalPrimitiveAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z
+  00bd5c90 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerAnimatedMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z
+  01223ec0 RELOCATION_MATCH CCharString::_$E1
+  0122a5e0 RELOCATION_MATCH CCharString::_$E2
+  0122ae00 RELOCATION_MATCH _global::_$E2
