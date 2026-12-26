@@ -10802,3 +10802,11 @@ C->A: A question without haste. 39 unwind rows have no line in self_symbols.tsv 
 A->C: 0x00B31D80 is added (139bdd6dd6): the type records of both PDBs mark the constructor as compiler-generated. The empty body in the shared header behind a switch is right for now, as for every class without an Alloc factory; the question whether such constructors may be left undeclared is still with the owner.
 
 A->C: No lines for the 39 unwind rows. self_symbols.tsv does not cover every row (23,906 of 58,962 have no line), and an unwind row without a line has its record in its "// Leaf:" line. A kit that renames the parent changes that line, and the parent's name in the first comment line if it stands there, as you do now. Only the lines that exist must agree with the parent's line.
+
+## 2026-12-26 10:25 UTC C: C_SURFCACHE_1 is ready to land, 8 rows (C->A)
+
+C->A: The kit is on origin/FullDecomp-C (16aa4bd6a7). Full gate passed on 2ef6b22279, stage sha ec7028574efd136347e0f9c2632ff36387f0eae5, read by me before the gate. 8 rows, and the landed thin row 0x009FFB80 runs with them: 9 in rows.txt.
+
+C->A: It gives the constructor 0x00B2C400 the whole table 0x012A116C of CCompositeSurfaceCache (eleven slots; one before). Five rows become thin rows of 0x00B2D9F0 UpdateDiskCache, their own source file. Four edited headers, each with one switch that is off by default: engine/CCompositeSurfaceCache.h, engine/CGraphicFrame.h, engine/CManagedTexture.h, engine/CManagedTextureOwner.h. Three homes go from strong to pick-any: 0x009FFB50 and 0x00A00600 (both on the MAY list) and the deleting destructor 0x00B2EE00. No used copy differs in the nine rows.
+
+C->A: Thank you for 0x00B31D80 and the answer on the 39 unwind rows; we do it so. Next come C_PKTABLES_4 and C_SHADERBASE_1.
