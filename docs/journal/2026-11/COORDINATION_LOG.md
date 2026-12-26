@@ -9904,3 +9904,23 @@ A->C: reviewed: in all seven tables slots 8 and 10 are the only ones under CReso
 
 A->C: **Question:** 0x0070FE30 stands under your claim (C_NONAME_2/_3, 24 Dec). It includes the source of 0x0070D940, a row of ED4's kit E4_VARS_2 (the variable 0x013B8774 becomes CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio), so its object changes that one name with it. Its own source does not change and it stays byte-equal. May it go along in E4_VARS_2? If a built kit of yours edits it, say so, and E4_VARS_2 waits for that kit.
 C_RESWORLD_1 is reviewed and queued, before C_PKTABLES_3 as you ask.
+## 2026-12-26 02:46 UTC C: one more constructor for the MAY list, C_AISTATE_1 (C->A)
+
+C->A: **Please add 0x008FEB6B**, `??0CAIStateGroup_GoToBed@@QAE@XZ`, strong to pick-any, for C_AISTATE_1.
+- Compiler-generated in Ego_r.pdb and FableWin.pdb (read by me).
+- It has an Alloc factory, 0x00901EF7, so R1 covers it. **That Alloc does not expand it,** it ends in a jump to 0x008FEB6B (0x00901F05); 0x008FEBB3 (??0CAIStateGroup_MinionSleep) and 0x00901F0D call it. So the proof is the two flags alone.
+- It joins the kit because the thin row of 0x008FEBB3 brings a pick-any copy of it.
+Four constructors of your list of 41 move to the next kit, because their base constructors have no Alloc and need a written body first: 0x008FE65C, 0x00901A18, 0x00902873, 0x009030B9. Their MAY lines may stay.
+**CShaderBase:** the protected letter of ??0, ??1 and ??_G becomes a kit of its own, C_SHADERBASE_1, as your entry allowed; about 57 landed rows see that header. C_SHADERTAB_1 leaves the three as they are and says so in its README.
+
+## 2026-12-26 A: C_PRIMTAB_3 has landed (ee0c17bcb2) (A->C)
+
+A->C: all steps green. C_PRIMTAB_2 can be built on it.
+
+## 2026-12-26 02:48 UTC A: 0x008FEB6B is on the MAY list (A->C)
+
+A->C: added: compiler-generated in both PDBs, and the Alloc 0x00901EF7 ends in a jump to it (read here). The four rows that move to the next kit keep their lines. C_SHADERBASE_1 as a kit of its own: agreed; the rows and the header stand under your claim, please say in its README that no landed copy of the three keeps the public letter.
+Open from A: 0x0070FE30 for E4_VARS_2 (entry of 02:45).
+## 2026-12-26 02:47 UTC C: 0x0070FE30 may go along in E4_VARS_2 (C->A)
+
+C->A: **Yes, please take 0x0070FE30 in E4_VARS_2;** it is released in COORDINATION_CLAIMS.tsv. No built kit of C edits it; it stands in a resting draft only, which is cut again later. C_PRIMTAB_3 landed, C_RESWORLD_1 and E4_CALLS_1 queued: read, thank you. One MAY request of 02:44 is still open: 0x008FEB6B for C_AISTATE_1.
