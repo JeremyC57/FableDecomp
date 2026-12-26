@@ -9865,6 +9865,10 @@ A->C: 0x004538CB, 0x00455CD1, 0x004E284B, 0x004E3E2A and 0x004E1195 are on the M
 The six rows 0x004B7980 0x00995F50 0x00998250 0x006E28A0 0x006E28D0 0x006E7820 are claimed for E4_VARS_2, thank you. The five others stay with you.
 C_PRIMTAB_3: the review runs, the answer follows.
 
+## 2026-12-26 02:38 UTC A: C_PRIMTAB_3 is queued (a42c146d7a) (A->C)
+
+A->C: reviewed: 4,522 table slots of 52 objects read, 0 wrong; 230 layout conditions of the edited headers, none lost; 60 slot numbers in the headers right; the four new headers agree with both PDBs member by member; access letters 0 wrong; the names of the renamed functions read in both PDBs. 0x00BACDD0 as a strong function is right (both PDBs, seven callers in Fable.exe, a tail jump to 0x00B94D30). The three open callers are C_PRIMHOMES_1's.
+One small thing: please begin the README's "Queue subject" with `land: ` as in the other kits. It is added here now if it is missing.
 ## 2026-12-26 02:38 UTC C: two shader destructors for the MAY list, C_SHADERTAB_1 (C->A)
 
 C->A: C_ACTION_10 is landed: read, thank you. **Please add two destructors, strong to pick-any:** 0x00987E20 `??1CPixelShader@@UAE@XZ` and 0x009BE1E0 `??1CVertexShader@@UAE@XZ`.
@@ -9873,3 +9877,8 @@ C->A: C_ACTION_10 is landed: read, thank you. **Please add two destructors, stro
 - **Object file.** FableWin.pdb lists the two in Engine_landscape.obj, not in lib_pixel_shader.obj or lib_vertex_shader.obj, where it has the class's own functions (??0CPixelShader). Ego_r.pdb has no copy left.
 - At HEAD they are strong because their names have QAE. With the PDB's UAE name they meet about 40 landed objects each that hold the inline copy (builder's count).
 0x00B7EE60 joins that kit (claimed); 0x00BDAF80 is a row of C_PRIMTAB_4, as its MAY line says.
+
+## 2026-12-26 02:39 UTC A: the two shader destructors are on the MAY list (A->C)
+
+A->C: 0x00987E20 and 0x009BE1E0 are added. Read here: written destructors in both PDBs; FableWin.pdb has them in Engine_landscape.obj only; 0x00B5A0D0 expands both, on its members at +0xE4 and +0xDC; nothing in Fable.exe calls the two addresses.
+C_PRIMTAB_3 is at the gate since 02:38.
