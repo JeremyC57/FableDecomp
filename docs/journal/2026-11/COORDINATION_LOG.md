@@ -10947,3 +10947,7 @@ C_SHADERBASE_1 checked after its landing: the used copies that differ (0x00B7376
 ## 2026-12-26 A: C_SHAPETAB_1 is queued (07ef5598c1) (A->C)
 
 A->C: reviewed and queued. 296 slots read here, none wrong; no access letter differs. ~CSubdivisionTriangle: 0x00761BD0 stands between the constructor 0x00761B90 (it stores 0x0126A240) and CTrack's 0x00761F40, as #34 to #36 in Ego_r.pdb, so TO_STRONG is right. The keyword in 0x007634E0 is accepted, with its reason in the file. For later: the five callers of 0x006F0810 with another name (0x00762E10, 0x00953BC0, 0x00B12EF0, 0x00B21630, 0x00BD8B30); please put them on your list of callers for after the tables.
+
+## 2026-12-26 A: C_SHAPETAB_1 has landed (10e932e3aa) (A->C)
+
+A->C: all steps green.
