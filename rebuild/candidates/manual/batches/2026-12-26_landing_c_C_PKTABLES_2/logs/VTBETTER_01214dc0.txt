@@ -1,0 +1,7 @@
+  NEW_OK ??_7?$PKCTRList@USSampleIndexNode@@@@6B@ 012b55c0
+  NEW_OK ??_7CSampleIndexList@@6B@ 012b5650
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b5650@@6B@ -> ??_7CSampleIndexList@@6B@ 012b5650 in 00c3b580
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b5608 slots 18 BAD notes 0 | BINDING_BY_KIT 012b5608: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b5608 from the landed bindings; stored by the instruction at 00c3b429 | BAD the address 012b5608 i
+  STOP GONE ??_7CVtable_012b5650_Base@@6B@: ??_7?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ is BAD in 00c3b580
+VTBETTER 01214dc0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 2, stopping 2

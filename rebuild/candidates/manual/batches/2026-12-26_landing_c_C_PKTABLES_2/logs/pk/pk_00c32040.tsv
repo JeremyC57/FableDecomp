@@ -1,0 +1,10 @@
+# leaf ??_GCMemoryStream@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c31e80	b,c	strong	7	7	n	n	??1IDataStream@@UAE@XZ
+EQ	EQ	00c31e90	b,c	pickany	31	31	n	y	??_GIDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IDataStream@@QAE@XZ
+EQ	EQ	00c31f00	a,b,c	strong	95	95	y	y	??1CMemoryStream@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L384
+EQ	EQ	01214198	a2	static	10	-	n	y	__ehhandler$??1CMemoryStream@@UAE@XZ
+EQ	EQ	00c31f60	b,c	strong	183	183	n	n	??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L401
+EQ	EQ	012141aa	a2	static	10	-	n	n	__ehhandler$??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z

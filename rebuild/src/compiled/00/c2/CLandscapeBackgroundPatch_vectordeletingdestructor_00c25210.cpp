@@ -1,13 +1,8 @@
-// Leaf: ?ScalarDeletingDestructor_00c25210@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c25210 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3E80 (slot 4); the table's landed class name PKCTRList<CStreamBuffer> is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
-struct T { void Dtor_00c227f0(); void* ScalarDeletingDestructor_00c25210(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c25210(unsigned flags) {
-    this->Dtor_00c227f0();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRUnkeyedList<CStreamBuffer>'s deleting destructor
+// Leaf: ??_G?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25210, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3E80.
+// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25210@T@@QAEPAXI@Z.
+// Option S thin row: the unit of 0x00C255F0 emits this function.
+#include "../src/compiled/00/c2/CVtable012b38f0_CVtable012b38f0_00c255f0.cpp"

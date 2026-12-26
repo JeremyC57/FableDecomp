@@ -1,0 +1,21 @@
+# leaf ??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSample@CSoundEvent@@QBEABQAVCSoundSample@@XZ
+EQ	EQ	00c22ea0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCSoundEvent@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c23840	t	pickany	30	30	n	n	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+EQ	EQ	00c253c0	a2,b,c	pickany	73	73	n	n	??1CEventSampleList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2917
+EQ	EQ	01213158	a2	static	10	-	n	n	__ehhandler$??1CEventSampleList@@UAE@XZ
+EQ	EQ	00c25680	b,c	pickany	30	30	n	n	??_GCEventSampleList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c25050	b,c	pickany	30	30	n	n	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z
+EQ	EQ	00c25370	b,c	pickany	79	79	n	n	??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2963
+EQ	EQ	01213138	a2	static	10	-	n	n	__ehhandler$??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCEventSampleList@?A0xb371c4df@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2990
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3016
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCEventSampleList@?A0xb371c4df@@YAXXZ

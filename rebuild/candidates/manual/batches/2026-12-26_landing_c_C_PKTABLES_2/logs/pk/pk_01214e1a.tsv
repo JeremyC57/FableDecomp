@@ -1,0 +1,12 @@
+# leaf ??1CSampleIndexMap@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c3b250	b,c	pickany	7	7	n	n	??1?$PKCTRList@USSampleIndexNode@@@@UAE@XZ
+EQ	EQ	00c3b370	a,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+EQ	EQ	00c3b5d0	a2,b,c	pickany	73	73	n	y	??1CSampleIndexList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L811
+EQ	EQ	01214de8	a2	static	10	-	n	y	__ehhandler$??1CSampleIndexList@@UAE@XZ
+EQ	EQ	00c3b620	b,c	pickany	30	30	n	y	??_GCSampleIndexList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L844
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L846
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSampleIndexMap@@QAE@XZ

@@ -1,0 +1,8 @@
+# leaf ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_ECSoundEvent@@QAEPAXI@Z
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1582
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1583
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1584
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z

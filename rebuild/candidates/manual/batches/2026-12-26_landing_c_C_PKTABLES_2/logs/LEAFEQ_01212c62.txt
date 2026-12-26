@@ -1,0 +1,33 @@
+LEAFEQ_SITE 01212c62 section 1 +0xe8: ??1CKeyedTreeBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ, retail 0x00c22ee0; elsewhere ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212c62 section 1 +0xfe: ??1CKeyedTreeBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ, retail 0x00c227d0; elsewhere ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212c62 section 1 +0x114: ??1CKeyedTreeBase@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ, retail 0x00c227e0; elsewhere ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212c62 section 1 +0x12a: ??1CKeyedTreeBase@@QAE@XZ -> ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, retail 0x00c227f0; elsewhere ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 4 of 4
+LEAFEQ_EH funclet: label $L1028 in HEAD, $L4244 in new, at section 1 (.text$x) +0x118
+LEAFEQ_EH map line used: ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z -> ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+LEAFEQ_EH map line used: ??0CSoundEventSet@@QAE@JJJ@Z -> ??0CSoundEventSet@@QAE@JJJ@Z
+LEAFEQ_EH map line used: ??0CVtable_012b3ac8@@QAE@PAX@Z -> ??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CVtable_012b3b10@@QAE@PAX@Z -> ??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CVtable_012b3b58@@QAE@PAX@Z -> ??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CVtable_012b3f10@@QAE@PAX@Z -> ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CVtable_012b3f58@@QAE@PAX@Z -> ??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ -> ??1?$PKCFrallocStatic@UCSoundEvent@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CKeyedTreeBase@@QAE@XZ -> ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3860@@QAE@XZ -> ??1CIdleBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b38a8@@QAE@XZ -> ??1CBusyBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b38f0@@QAE@XZ -> ??1CLoadingBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3ac8@@QAE@XZ -> ??1CEventPriorityList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3b10@@QAE@XZ -> ??1CListeningEventList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3b58@@QAE@XZ -> ??1CPlaybackPriorityList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3ba8@@QAE@XZ -> ??1CCachedBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3ec8@@QAE@XZ -> ??1CPooledResourceList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3f10@@QAE@XZ -> ??1CSoundControlList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3f58@@QAE@XZ -> ??1CEventSampleList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CVtable_012b3860@@6B@ -> ??_7CIdleBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b38a8@@6B@ -> ??_7CBusyBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b38f0@@6B@ -> ??_7CLoadingBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b3ba8@@6B@ -> ??_7CCachedBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b3ec8@@6B@ -> ??_7CPooledResourceList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CSoundEventSet@@QAE@JJJ@Z -> __ehhandler$??0CSoundEventSet@@QAE@JJJ@Z
+LEAFEQ_EH other functions in the objects, not compared: 12 in HEAD, 105 in new
+LEAFEQ PASS (--eh: leaf 583 bytes, 2 tied and 0 named sections, 606 bytes, 92 relocations, 25 map lines used)

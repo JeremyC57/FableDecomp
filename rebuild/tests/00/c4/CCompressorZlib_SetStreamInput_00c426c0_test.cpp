@@ -1,37 +1,18 @@
+// Test for 0x00C426C0 StreamReader::Open: takes the buffer and its size, goes to the start, and answers true.
 #include <cstdio>
-
-class CCompressorZlib { public:
-    void* m_pad0;
-    void* m_input;
-    unsigned long m_pos;
-    unsigned long m_length;
-    bool SetStreamInput(void* input, unsigned long length);
-};
-
-bool CCompressorZlib::SetStreamInput(void* input, unsigned long length)
-{
-    m_input = input;
-    m_pos = 0;
-    m_length = length;
-    return true;
-}
+#include "../src/compiled/00/c4/CCompressorZlib_SetStreamInput_00c426c0.cpp"
+void StreamReader::Close() { }
+bool StreamReader::Read(void*, unsigned long) { return false; }
 
 int main()
 {
-    CCompressorZlib c;
-    c.m_pad0 = (void*)0xDEADBEEF;
-    c.m_input = 0;
-    c.m_pos = 99;
-    c.m_length = 0;
-
     int buf = 42;
-    bool r = c.SetStreamInput(&buf, 128);
-
-    if (r && c.m_input == &buf && c.m_pos == 0 && c.m_length == 128
-        && c.m_pad0 == (void*)0xDEADBEEF) {
-        printf("SETSTREAMINPUT_OK\n");
+    StreamReader r;
+    r.m_position = 99;
+    if (r.Open(&buf, 128) && r.m_pBuffer == reinterpret_cast<const unsigned char*>(&buf) && r.m_position == 0 && r.m_size == 128) {
+        std::printf("SETSTREAMINPUT_OK\n");
         return 0;
     }
-    printf("FAIL\n");
+    std::printf("FAIL\n");
     return 1;
 }

@@ -32,19 +32,7 @@ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 struct IRemoteSource {                                     // the data source (landed CMemoryStream model)
     virtual bool ReadSize(unsigned long* size);            // slot 0
 };
-struct IDataStream {                                       // vtable 0x012B4E00
-    virtual bool Read(void* dest, unsigned long size) = 0; // slot 0
-    virtual ~IDataStream() { }                             // slot 1
-};
-struct CMemoryStream : IDataStream {                       // vtable 0x012B4E08
-    char* m_pBuffer;                                       // +0x04
-    char* m_pCursor;                                       // +0x08
-    unsigned long m_remaining;                             // +0x0C
-    CMemoryStream(IRemoteSource* source);                  // 0x00C31F60
-    virtual bool Read(void* dest, unsigned long size);     // 0x00C31EB0
-    virtual ~CMemoryStream();                              // 0x00C31F00
-};
-
+#include "libpk/IDataStream.h"
 struct PKSerialiseCParser {                                // the libpk serialise parser (landed CBankData::Transfer model)
     void* m_pReader;                                       // +0x00
     void* m_pStream;                                       // +0x04

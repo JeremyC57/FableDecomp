@@ -1,0 +1,7 @@
+  NEW_OK ??_7?$PKCTRList@UCEventRecord@@@@6B@ 012b4a18
+  NEW_OK ??_7CEventRecordList@@6B@ 012b4bd8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b4bd8@@6B@ -> ??_7CEventRecordList@@6B@ 012b4bd8 in 00c304a0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@: ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ retail 012b4b00 slots 18 BAD notes 0 | BINDING_BY_KIT 012b4b00: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4b00 from the landed bindings; stored by the instruction at 00c30169 | BAD the address 01
+  STOP GONE ??_7CVtable_012b4bd8_Base@@6B@: ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ is BAD in 00c304a0
+VTBETTER 01213e70 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 2, stopping 2

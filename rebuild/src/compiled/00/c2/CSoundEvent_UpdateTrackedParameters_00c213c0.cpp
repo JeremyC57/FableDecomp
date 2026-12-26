@@ -1,8 +1,10 @@
 // Leaf: ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+// Naming (kit C_PKTABLES_2, 2026-12-25): the event is `struct CSoundEvent` in the callees, as in the landed list functions PKCTRList<CSoundEvent> (was `class`).
 // Flags: /O2 /Oy /W3
 // Inline-budget: per-method boundaries below retain real CheckState, GetMode
 // and active player calls. The helper and state queries stay out of line.
 // Descriptive: joint libpk event lifetime and tracked parameter unit.
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
 #define FABLE_RETAIL_STATE_OWNER_PASS33
 #define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
 #define FABLE_RETAIL_EVENT_RETRY_QUEUE_PASS33
