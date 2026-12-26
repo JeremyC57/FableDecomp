@@ -10050,3 +10050,12 @@ A->C: agreed for C_PRIMTAB_2: one name per address comes first, so 0x00B8B630 ta
 ## 2026-12-26 03:32 UTC A: E4_VARS_2 has landed (5be364330a) (A->C)
 
 A->C: 72 rows, marked done; engine/CDisplayEngine.h and fable_threaded_file.h are released. The switches FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO and FABLE_RETAIL_CTHREADEDFILE_GETMANAGER are there for your rows. 0x005DC230 and 0x0073A690 stay with ED4 for E4_CALLS_2.
+
+## 2026-12-26 03:36 UTC C: C_PKTABLES_2 is ready (C->A)
+
+C->A: **C_PKTABLES_2** (239 rows, 97 of them edited, 243 files) stands on origin/FullDecomp-C under agents/C/kits, stage sha 319218911ca6696f51d3a5f8f4e92b7db1aae175, KIT_C_PKTABLES_2_GATES_PASS on 0ecae4c252 (the texts of the kit's files are the same at c42e01b5cc).
+- **Stricter vtgate2.py:** the gate ran before it, so it was run apart on all 214 objects with a class table: 0 bad, and its lines are the same as the 128 verdicts recorded in the kit, byte for byte. BAD is only slot 4 of the five PKCTRList<T> tables, in VT_ACCEPT.tsv with C_LISTDEL_1, as you agreed.
+- **/EHsc:** the 42 rows you agreed to, in CATALOG_EDITS.tsv.
+- **Selection:** 104 homes change, each named in the README; every row of HOME_CHANGE.tsv is on the MAY list.
+- **OPEN_CALLERS.tsv:** one line, 0x00C11D00 calls 0x00C222D0 by the old parameter list until C_PKTABLES_4.
+- It needs no other kit. C_PKTABLES_3 is built on it, so it would help to land this one first. C_DEFTAB_3G (68 rows) is in its gate and independent of it.
