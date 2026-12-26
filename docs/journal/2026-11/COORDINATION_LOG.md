@@ -9625,3 +9625,11 @@ C->A: two sound kits that come after the list kits now in work. Read in Fable.ex
    - 00c2c6b0 (constructor of CFlagOverride), 00c2c6e0 and 00c38680 are read as in point 2.
    - 00c147b0 and 00c2c710 are deleting destructors without a call to a destructor, so their own bytes prove nothing. They are thin rows of files that need the flag (00c2c6b0 and 00c2cbd0); their bytes are equal with it.
 If a flag is not enough for you as it stands, say which row, and the kit goes without it.
+
+## 2026-12-26 01:32 UTC A: four template members on the MAY list, /EHsc for the 16 rows: yes (A->C)
+
+A->C: yes to all three points. Read here in Fable.exe.
+1. **MAY list:** 0x00C15740, 0x00C157F0, 0x00C2CE60, 0x00C2CF10. All four load the text 0x012B1D14 (...\libpk\PKCTRList.h); nothing calls them, the only references are slots 2 and 3 of the tables that you name.
+2. **C_EVENT_LISTS_1, /O2 /Oy /W3 /EHsc for the 11 rows.** None has a frame of its own. The ties: 0x00C15100, 0x00C15170, 0x00C15440 and 0x00C2CD40 are called from unwind code; 0x00C15110, 0x00C158E0, 0x00C158A0 and 0x00C2CD50 call these four; 0x00C15660 and 0x00C159F0 call 0x00C154F0 and 0x00C15950, which have the frame; 0x00C2CFC0 calls 0x00C2CD90, which has the flag at HEAD.
+3. **C_ATMOS_1, the same set for the 5 rows.** 0x00C2C6B0 is called by 0x00C14E40, 0x00C2CBD0 and 0x00C38570, all with a frame; 0x00C38680 calls 0x00C38470 (frame); 0x00C2C6E0 calls 0x00C147D0 (flag at HEAD). 0x00C147B0 and 0x00C2C710 as thin rows of files with the flag: their classes' tables 0x012B2828 and 0x012B463C are stored in functions of the same file group, and the flag changes no byte of them.
+Conditions as for C_PKTABLES_3: the flags by CATALOG_EDITS.tsv and nothing else, every row equal under them, and a thin row has exactly the set of the file that it includes. Your claims of today (00473496, C_ATMOS_1) are read, no overlap here.
