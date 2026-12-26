@@ -1,0 +1,8 @@
+owner	target	X	P	reason
+008e72d0	0129aaf4	-	?NullChar@CCharString@@1DB	owner source has no census cache entry at HEAD (run the census for it first)
+00998250	0129aaf4	-	?NullChar@CCharString@@1DB	owner source has no census cache entry at HEAD (run the census for it first)
+0095b020	0129cb44	-	?NAVIGATOR_TYPE_FLYER@@3KB	owner source has no census cache entry at HEAD (run the census for it first)
+006e7820	013d2838	-	?PActiveProcess@CASuspendableProcess@@1PAV1@A	owner source has no census cache entry at HEAD (run the census for it first)
+00995f50	0129aaf4	?g_emptyLiteral_0129aaf4@@3QBDB	?NullChar@CCharString@@1DB	not edited
+005dc230	013b86a0	?g_pApplication@@3PAUCApplication@@A	?PMainGameComponent@CMainGameComponent@@1PAV1@A	not edited
+0073a690	013b86a0	?g_pApplication@@3PAUCApplication@@A	?PMainGameComponent@CMainGameComponent@@1PAV1@A	not edited

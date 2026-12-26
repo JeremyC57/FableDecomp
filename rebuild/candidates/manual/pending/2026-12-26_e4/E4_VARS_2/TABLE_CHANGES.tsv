@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?CUnprovenGlobal_0129aaf4@@3QBDB	0129aaf4	00830150	respell_batch E4_VARS_2: every binder of this spelling is respelt (00830150,008e72d0)
+delete	?FlyingNavigatorType@@3KA	0129cb44	00912700	respell_batch E4_VARS_2: every binder of this spelling is respelt (00665860,00912700)
+delete	?g_CCharStringEmptyText@@3PADA	0129aaf4	004fb880	respell_batch E4_VARS_2: every binder of this spelling is respelt (004fb880)
+delete	?g_EmptyCharString@@3PADA	0129aaf4	00407e10	respell_batch E4_VARS_2: every binder of this spelling is respelt (00407e10,0099f450,0099f4d0)
+delete	?g_EmptyCharString@@3QBDB	0129aaf4	005dc020	respell_batch E4_VARS_2: every binder of this spelling is respelt (005dc020,006ba030)
+delete	?g_EmptyCharString_0129AAF4@@3PADA	0129aaf4	004b64e0	respell_batch E4_VARS_2: every binder of this spelling is respelt (004b64e0,00995ae0)
+delete	?g_EmptyName@@3VCCharString@@A	013bd804	007791f0	respell_batch E4_VARS_2: every binder of this spelling is respelt (007791f0,00779260,007792d0)
+delete	?g_EmptyString@@3QBDB	0129aaf4	0069d090	respell_batch E4_VARS_2: every binder of this spelling is respelt (0069d090,00702d10,0083b3e0,0083d710)
+delete	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A	0139a728	00b6dc40	respell_batch E4_VARS_2: every binder of this spelling is respelt (00b6dc40,00be06b0)
+rewitness	?g_SSEAvailable@@3_NA	013d2880	00a9d750	respell_batch E4_VARS_2: the witness is respelt; 1 binders remain
+delete	?g_ThreadedFileManager@@3VCThreadedFileManager@@A	013bc870	0098f350	respell_batch E4_VARS_2: every binder of this spelling is respelt (00401b80,0098ec40,0098ec70,0098ec90,0098f350,00991450)
+rewitness	?g_emptyLiteral_0129aaf4@@3QBDB	0129aaf4	00995f50	respell_batch E4_VARS_2: the witness is respelt; 1 binders remain
+delete	?g_emptyString@@3PADA	0129aaf4	009ecb70	respell_batch E4_VARS_2: every binder of this spelling is respelt (009ecb70)
+delete	?g_emptyString@@3QBDB	0129aaf4	009cc750	respell_batch E4_VARS_2: every binder of this spelling is respelt (009cc750)
+delete	?g_pEngine@@3PAVCEngine@@A	013b86a0	0095e790	respell_batch E4_VARS_2: every binder of this spelling is respelt (0095e790)
+rewitness	?g_pMeshDataBank@@3PAVCMeshDataBank@@A	013b8a04	004be170	respell_batch E4_VARS_2: the witness is respelt; 2 binders remain
+rewitness	?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	00cbfb7d	respell_batch: 0x00CBFB7D still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	?g_pWorld@@3PAVCWorld@@A	013b86a0	0095f9a0	respell_batch E4_VARS_2: the witness is respelt; 1 binders remain
+delete	?g_primitiveDrawDistanceScale@@3MA	013b8774	00434f60	respell_batch E4_VARS_2: every binder of this spelling is respelt (00434f60,004bd2e0,00663c40,00665860,0070d940)
+delete	?g_szEmpty@@3QBDB	0129aaf4	004380a0	respell_batch E4_VARS_2: every binder of this spelling is respelt (004380a0)
