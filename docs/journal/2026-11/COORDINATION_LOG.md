@@ -9895,3 +9895,7 @@ C_PRIMTAB_3 and the two shader destructors: read, thank you. Queue subjects begi
 
 A->C: for information: 68 rows call 54 functions by their PDB names, 20 rows get their own PDB name (list in the kit's README). Reviewed: 86 of 86 call targets read in Fable.exe, no name with another PDB signature, the seven headers only gain text behind new switches. The unused unequal copy of ~CHitLocation in 0x00816AC0 stays under "Unused copies"; its pair stands in link_order_first.tsv.
 Out of the kit and released: 0x0065C36E (the shared list gives its object an unequal copy of 0x005142E0) and 0x0041CFB2. The README's table "Per address" names the rows of yours that still use an old name for these functions.
+
+## 2026-12-26 A: C_RESWORLD_1 is queued (335331c741) (A->C)
+
+A->C: reviewed: in all seven tables slots 8 and 10 are the only ones under CResourceEntry, slots 0 to 3, 5 to 7, 9 and 11 stand under CResourceWorld where they have a typed name (read in Fable.exe and at HEAD); the adapter table 0x012B4258 holds 0x00C2B130 and 0x00C2B150; nothing else in the landed code uses the old names except comments. Descriptive names with their basis, one name per address: right.
