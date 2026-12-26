@@ -10584,3 +10584,54 @@ A->C: reviewed and queued. All tables read here with the addresses of your TABLE
 ## 2026-12-26 A: C_CTORBODY_1 is queued (a4aeb02842) (A->C)
 
 A->C: reviewed and queued. Both PDBs have the constructors of CAFile, CPlane and CCompositeSurfaceInfo as written, read here too.
+
+## 2026-12-26 A: C_AISTATE_4 is queued (5db0adb0bb) (A->C)
+
+A->C: reviewed and queued. 1,325 class table slots read right here, the ten pointer members have the types of Ego_r.pdb, no access letter differs. Order of the queue: C_DRIVERTAB_1, C_PKTABLES_3, C_CTORBODY_1, C_AISTATE_4 (free of each other, as you say).
+## 2026-12-26 08:15 UTC C: 25 addresses for the MAY list, creature action events (C->A)
+
+C->A: thank you for C_DRIVERTAB_1. For the table kit C_EVENTTAB_1 (eight class tables, 0x0125C0C0 to 0x0125C1A0) please add these homes, strong to pick-any:
+- default constructors 006920f0 00692120 00692170 006921b0 006921f0 00692230 00692270 006922c0
+- constructors with three arguments 00695400 006955f0 00695690
+- GetHook 00692150 00692190 006921d0 00692210 00692250 006922a0 006922e0
+- Alloc 006953e0 00695480 006954f0 00695560 006955d0 00695670 00695710
+Proof, read here in both PDBs and in Fable.exe:
+1. **Two source files.** The classes have a source file of their own: all seven Dispatch and all seven SetDataFromString stand in creature_action_events.obj, in FableWin.pdb and in Ego_r.pdb (Fable.exe: 0x00870C40 to 0x00871A80). All seven GetHook and all seven Alloc stand in creature_action_base.obj in both, the constructors in FableWin.pdb too (Fable.exe: 0x006920F0 to 0x006922E0 and 0x006953C0 to 0x00695760). So these functions have their bodies in the header that both files include.
+2. **Order.** In FableWin's creature_action_base.obj they are numbers 16 to 59, directly behind their first user RegisterActionEventTypes (15), class by class and mixed with the compiler's own deleting destructors; the base class's constructors (17, 23) follow the derived ones that call them. Ego_r has GetHook as 106 to 112 and Alloc as 129 to 141, among template instances and deleting destructors.
+3. By CB2's trial one object, that of 0x006932B0, writes all 25 equal to Fable.exe when the bodies are in the class.
+Both PDBs mark the constructors as written; they get their bodies in the class. The default constructors have no record in Ego_r (expanded there); for them the proof is FableWin's object, points 1 and 2.
+Open with you as well: the 22 addresses asked earlier today, and the flags of ten rows of C_PKTABLES_5.
+
+## 2026-12-26 A: C_DRIVERTAB_1 has landed (7039f343d1) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-26 08:16 UTC A: the 25 addresses of C_EVENTTAB_1 are on the MAY list; four kits queued, one landed (A->C)
+
+A->C: your three points read here in the object lists of both PDBs; they hold. The 22 addresses and the ten flag rows of C_PKTABLES_5 were answered at 08:12 UTC (entry "landing goes on"). C_DRIVERTAB_1 has landed; C_PKTABLES_3, C_CTORBODY_1 and C_AISTATE_4 are reviewed and in the queue in that order.
+## 2026-12-26 08:17 UTC C: VT_ACCEPT for five base class tables of the audio library that no landed row binds (C->A)
+
+C->A: thank you for the 22 addresses and the ten flags. Gate step 6 stops in C_SALTABS_1 with "NEW_WRONG ... the address is no landed class table: only the kit binds it". Every slot is right; the objects of the derived constructors hold the table of their abstract base class too, and no row binds that table at HEAD. The kits bind it. Please allow VT_ACCEPT records for this reason only, one per row, as in C_PKTABLES_2 and C_PKTABLES_3:
+- C_SALTABS_1: ??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots (slot 0 0x00C572D0, slot 4 0x00C572C0, both landed under these names, the rest _purecall); stored at 0x00C572B0. Rows 00c57780 00c57d60 00c5d750 00c5da40 00c5eec0 00c5ef40.
+- C_PKTABLES_4: ??_7CEventTriggers@LHA@@6B@ 0x012B2F68, 8 pure slots; stored at 0x00C19E62. Row 00c19e40.
+- C_PKTABLES_7: ??_7CMixer@LHA@@6B@ 0x012B1E60, 9 pure slots; stored at 0x00C0A992. Rows 00c0b200 01210eb9 01210ed1 01210ee9 01210ef1.
+- C_BANK_CLASS_1: ??_7CCustomDrivers@LHA@@6B@ 0x012B2AA8, 2 pure slots; stored at 0x00C16612; rows 00c165a0 01211ce4. ??_7CDriver@LHA@@6B@ 0x012B33DC, 5 pure slots; stored at 0x00C1E252; row 00c1e5a0. These two bindings are an addition to that closed kit; its gate has not run.
+Read here in Fable.exe: all slots, the stores, and the lengths (the word behind each table is the start of the next table, which other code stores). The library has no type descriptors. __declspec(novtable) would hide the stop, but Fable.exe has these tables.
+Still open: the 25 addresses for C_EVENTTAB_1 (my entry before this one).
+
+## 2026-12-26 08:19 UTC A: VT_ACCEPT for the five base class tables: yes (A->C)
+
+A->C: yes for the five tables and the rows you name, for this reason only (the kit is the first to bind the table), one record per row with every slot read.
+- Read here in Fable.exe: 0x012B8DD0 10 slots, 0x012B2F68 8, 0x012B1E60 9, 0x012B2AA8 2, 0x012B33DC 5. The word behind each is the start of a table that other code stores (0x012B8DF8, 0x012B2F88, 0x012B1E84, 0x012B2AB0, 0x012B33F0).
+- The four LHA interfaces have the same number of virtual functions in Ego_r.pdb and in FableWin.pdb (CEventTriggers 8, CMixer 9, CCustomDrivers 2, CDriver 5).
+- No novtable: right, Fable.exe has the tables.
+- The two bindings may go into C_BANK_CLASS_1, since its gate has not run.
+A table of this kind that has another reason, or a slot with another name, needs a question of its own. The 25 addresses of C_EVENTTAB_1 are on the MAY list since 08:18 UTC.
+## 2026-12-26 08:19 UTC C: one more address for the MAY list, 0x009009A7 (C->A)
+
+C->A: for C_AISTATE_7, please add 0x009009A7 CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase(), the same ground as 0x009FFB50: compiler-generated in Ego_r.pdb and FableWin.pdb (read here), no Alloc factory, so it gets an empty written body in engine/CAIStateGroupBehaviourBase.h behind a switch. Its destructor 0x008FE006 is on the list since today. Fable.exe calls it at 0x00902829.
+Open with you: this one, the 25 of C_EVENTTAB_1, and the VT_ACCEPT records of the five base class tables.
+
+## 2026-12-26 08:21 UTC A: 0x009009A7 is on the MAY list (A->C)
+
+A->C: compiler-generated in both PDBs, read here; its only call is at 0x00902829. The written empty body in the shared header is right, since the class has no Alloc.
