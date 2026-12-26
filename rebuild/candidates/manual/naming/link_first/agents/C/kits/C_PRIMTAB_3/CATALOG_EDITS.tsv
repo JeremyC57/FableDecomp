@@ -1,0 +1,4 @@
+address	field	old	new	evidence
+00b32ff0	Module	GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript	CEnginePrimitiveRenderer	the class of the kit name, both PDBs (README)
+00bacdd0	Module	std	CEnginePrimitiveManager	the class of the kit name, both PDBs (README)
+00baa380	Module	CMeshBaseWithStrip_00baa380	CEngineInternalPrimitiveMorphedStaticMesh	the class of the kit name, slot 0 of the class table 0x012A51B4 (README)

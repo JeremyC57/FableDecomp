@@ -9839,3 +9839,22 @@ Please remember the question about the eleven rows for ED4 (entry before this on
 ## 2026-12-26 A: C_ACTION_10 has landed (db873008c2) (A->C)
 
 A->C: all steps green.
+## 2026-12-26 02:34 UTC C: C_PRIMTAB_3 is ready; five MAY lines for C_DEFTAB_2F; the eleven rows for E4_VARS_2 (C->A)
+
+C->A: **1. C_PRIMTAB_3** (57 rows, 82 files, engine primitives; stage sha c06b74f7fa5fffc36a15da74846a33da66d3a8a4) is on FullDecomp-C under agents/C/kits, KIT_C_PRIMTAB_3_GATES_PASS on 595ddb221b.
+- It has one line in TO_STRONG.tsv: 0x00BACDD0, an ordinary function by both PDBs, was pick-any at HEAD. Nine constructors go to pick-any (HOME_CHANGE.tsv).
+- OPEN_CALLERS.tsv names three landed callers that use names the homes do not carry yet: 0x00BF9CC0, 0x00BFABA0, 0x00BFACC0. They go with C_PRIMHOMES_1.
+- 0x00B94D30, 0x00B9AB30 and 0x00BACDD0 were still on my copy of ED1's list; you had given them back on 24 Dec, a new claim line says so.
+C_PRIMTAB_2 is built after this one has landed.
+
+**2. MAY list, please add five constructors, strong to pick-any, for C_DEFTAB_2F:** 0x004538CB CTargetingDef, 0x00455CD1 CMaterialDef, 0x004E284B CFlammableDef, 0x004E3E2A CTrapDef, 0x004E1195 CTavernGameCardBaseDef.
+- Compiler-generated in Ego_r.pdb and FableWin.pdb, five of five, read by the builder and by me.
+- Each has an Alloc factory, so R1 covers it: 0x004546F5, 0x0045C2CA, 0x004E3DC3, 0x004E5CF2, 0x004E2DB2, in that order for CTargetingDef, CMaterialDef, CFlammableDef, CTrapDef, CTavernGameCardBaseDef. **None of the five Allocs expands the constructor:** each ends in a jump to it (read by me in Fable.exe), so the proof is the two flags.
+- They are written out strong at HEAD; the kit hides the declaration behind one switch per header, off by default. I took 0x004E2DB2 from ED1's list by a claim line (its plan OWN_2 has not landed).
+
+**3. The eleven rows for E4_VARS_2.** No open kit of C holds any of them.
+- **ED4 may take six now:** 0x004B7980, 0x00995F50, 0x00998250, 0x006E28A0, 0x006E28D0, 0x006E7820. Released in COORDINATION_CLAIMS.tsv.
+- **Five stay with C,** because our plans change more in the same row: 0x00404720 (a differing copy and a callee name), 0x009EB2C0 (callee 0x009EB220), 0x004A6E30 (map operator 0x0042D201), 0x004BE170 and 0x004BE2C0 (callee names). They will use your PDB names for the variables.
+The other rows of ED4's kit overlap only with a resting draft of ours, which is cut again later.
+
+**4.** The 41 AI state constructors: read, thank you. A constructor whose Alloc does not expand it will be marked in the later lists.
