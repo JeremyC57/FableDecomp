@@ -1,0 +1,51 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c1f550	CHashedRowItem	~CHashedRowItem	~CVtable_012b3420_Derived_00c1f550	_unattributed
+00c1f5a0	CHashedListItem	~CHashedListItem	~CVtable_012b3420_Derived_00c1f5a0	_unattributed
+00c1f5f0	CHashedTableItem	~CHashedTableItem	~CVtable_012b3420_Derived_00c1f5f0	_unattributed
+00c1f720	CKeyedItem	CKeyedItem	CVtable_012b3498	CVtable_012b3498
+00c1f7e0	CKeyedRowItem	CKeyedRowItem	CVtable_012b34bc	CVtable_012b34bc
+00c1f8a0	CKeyedListItem	CKeyedListItem	CVtable_012b34e0	CVtable_012b34e0
+00c1f960	CKeyedTableItem	CKeyedTableItem	CVtable_012b3504	CVtable_012b3504
+00c1fa20	CHashedRowItem	CHashedRowItem	CVtable_012b3528	CVtable_012b3528
+00c1fb00	CHashedListItem	CHashedListItem	CVtable_012b354c	CVtable_012b354c
+00c1fbe0	CHashedTableItem	CHashedTableItem	CVtable_012b3570	CVtable_012b3570
+00c1fcc0	CNamedRowItem	CNamedRowItem	CIntelligentPointer_00c1fcc0	_unattributed
+00c1fd60	CNamedListItem	CNamedListItem	CIntelligentPointer_00c1fd60	_unattributed
+00c1fe00	CNamedTableItem	CNamedTableItem	CIntelligentPointer_00c1fe00	_unattributed
+00c1ff00	CKeyedRowItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b34bc
+00c1ff20	CKeyedRowItem	~CKeyedRowItem	~CVtable_012b3420_Derived_00c1ff20	_unattributed
+00c1ff70	CKeyedListItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b34e0
+00c1ff90	CKeyedListItem	~CKeyedListItem	~CVtable_012b3420_Derived_00c1ff90	_unattributed
+00c1ffe0	CKeyedTableItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3504
+00c20000	CKeyedTableItem	~CKeyedTableItem	~CVtable_012b3420_Derived_00c20000	_unattributed
+00c20050	CHashedRowItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3528
+00c20070	CHashedListItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b354c
+00c20090	CHashedTableItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3570
+00c200b0	CNamedRowItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3594
+00c200d0	CNamedRowItem	~CNamedRowItem	SPair_00c200d0	_unattributed
+00c20130	CNamedListItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b35b8
+00c20150	CNamedListItem	~CNamedListItem	SPair_00c20150	_unattributed
+00c201b0	CNamedTableItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b35dc
+00c201d0	CNamedTableItem	~CNamedTableItem	SPair_00c201d0	_unattributed
+00c202a0	CNamedItem	GetKeyType	sub_00c202a0	_global
+00c202b0	CNamedItem	GetName	sub_00c202b0	_global
+00c202d0	CNamedItem	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3600
+00c2bca0	CInstanceRegistry	Update	OnActivate_00c2bca0	_unattributed
+00c2bee0	CEmitterDeactivateVisitor	~CEmitterDeactivateVisitor	SetMemberConst_00c2bee0	_global
+00c2bef0	CEmitterDeactivateVisitor	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b44b0
+00c361f0	CResourceWorld	SetOrigin	Resize	CPersistContext_TransferableVector<CHeroMarriageInfo>
+00c36730	CEmitterClearCellsVisitor	~CEmitterClearCellsVisitor	SetMemberConst_00c36730	_global
+00c36740	CEmitterClearCellsVisitor	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b50dc
+00c36c80	CGridRestartVisitor	Visit	sub_00c36c80	_unattributed
+00c36c90	CGridBeginVisitor	Visit	ForwardMember_00c36c90	_unattributed
+00c36ca0	CGridEndVisitor	Visit	sub_00c36ca0	_unattributed
+00c36d60	CGridBeginVisitor	CGridBeginVisitor	CVtable_012b51d0	CVtable_012b51d0
+00c37360	CGridRestartVisitor	~CGridRestartVisitor	SetMemberConst_00c37360	_global
+00c37370	CGridRestartVisitor	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b51c8
+00c37390	CGridBeginVisitor	~CGridBeginVisitor	SetMemberConst_00c37390	_global
+00c373a0	CGridBeginVisitor	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b51d0
+00c373d0	CGridEndVisitor	~CGridEndVisitor	SetMemberConst_00c373d0	_global
+00c373e0	CGridEndVisitor	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b51d8
+00c44b40	CAmbientEmitter	ClearCells	Method_00c44b40	CObject_00c44b40
+00c457e0	CAmbientCube	ResetDistances	NewFractalData	CFractal
+00c61c50	CPKArray	RemoveAll	SetMemberConst_00c61c50	_global

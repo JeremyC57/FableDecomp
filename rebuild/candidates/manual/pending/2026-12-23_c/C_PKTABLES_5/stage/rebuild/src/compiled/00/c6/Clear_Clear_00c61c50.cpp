@@ -1,0 +1,24 @@
+// CPKArray::RemoveAll() -- empties the array: the count at +8 is set to 0, the memory stays
+// Leaf: ?RemoveAll@CPKArray@@QAEXXZ
+// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?M@C00c61c50@@QAEXXZ. Descriptive: libpk has no PDB or RTTI.
+//   Its only caller, CAmbientEmitter::ClearCells 0x00C44B40, calls it on the array at +0x80, the CPKArray that AddCell 0x00C44B50 fills (CPKArray::Add 0x00C61BE0).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C61C50.
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_ZONE_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS
+#include "libpk/CAmbientEvent.h"
+
+void CPKArray::RemoveAll()
+{
+    Count = 0;
+}
