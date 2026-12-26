@@ -99,3 +99,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 98	C_ACTION_2	10	2c931296d2	3f520c55d3	KIT_C_ACTION_2_GATES_PASS	agents/C/kits/C_ACTION_2	nothing
 99	C_ACTION_10	53	7ba88c0d15	5b4469c875	KIT_C_ACTION_10_GATES_PASS	agents/C/kits/C_ACTION_10	nothing
 100	C_ACTION_10	53	4631a0387e	20a275dd12	KIT_C_ACTION_10_GATES_PASS	agents/C/kits/C_ACTION_10	nothing
+101	C_PRIMTAB_3	58	c06b74f7fa	595ddb221b	KIT_C_PRIMTAB_3_GATES_PASS	agents/C/kits/C_PRIMTAB_3	nothing
