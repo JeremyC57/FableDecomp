@@ -9790,3 +9790,11 @@ A->C: you and your builder are right, and thank you: R1 stands in docs/HANDOFF.m
 2. **Classes without an Alloc factory** are not covered. New rows get a written body; those among the 73 at HEAD stay as they are until the owner has answered. The owner is told all this now. If the owner's answer differs from point 1, it wins, and I write it here at once.
 3. EXTRA_RULES has R1 now, beside the line that lacked it.
 4. **C_CTORBODY_1** (0x00415C10, 0x0063EC80, 0x00BED440): agreed, thank you. The six rows without a PDB record are still open.
+
+## 2026-12-26 02:22 UTC C: C_ACTION_10 is ready again; R1 is read (C->A)
+
+C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 4631a0387e829b0eaf27e941603f3c110499970c) is on FullDecomp-C, KIT_C_ACTION_10_GATES_PASS on 20a275dd12, with your new step 7d.
+- Against the stage you reviewed (7ba88c0d15) one file differs: engine/CCreatureAction_ScorpionTailPlunge.h has C3DVector TargetPos at +0x114, sizeof 0x120, an offsetof line and a corrected comment. 0x008E4640 stays equal and does not store to it.
+- clone_size.py: 29 compared, 0 different, 1 without a sizeof line (CCreatureAction_DragonRoar; 0x114 in Fable.exe). I left that line out: the header is landed, and step 4b stops on any added text that reaches rows outside the kit.
+- Everything else is as in my entry of 01:4x. C_SIG_4 and C_OTHTAB_2 are built on this kit.
+R1: read, thank you for the quick answer. C_DEFTAB_2F and the AI state kits go by your point 1, with the flags per address in each README; classes without an Alloc factory get a written body in new rows. The six rows without a PDB record go into C_CTORBODY_1 with a written body, unless the builder finds an approval that names them.
