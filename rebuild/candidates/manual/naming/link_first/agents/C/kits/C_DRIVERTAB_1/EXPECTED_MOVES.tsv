@@ -1,0 +1,15 @@
+address	from	to
+00c1e280	standin	agree_descriptive
+00c1e300	standin	agree_descriptive
+00c1e4d0	standin	agree_descriptive
+00c1e500	standin	agree_descriptive
+00c1e570	standin	agree_descriptive
+00c1e9c0	split_unknown	agree_descriptive
+00c1e9f0	split_unknown	agree_descriptive
+00c2d800	split_unknown	agree_unverified
+00c2d820	split_unknown	agree_unverified
+00c2d920	split_unknown	agree_descriptive
+00c34630	split_unknown	agree_unverified
+01212600	standin	agree_std
+01212612	standin	agree_std
+01212624	standin	agree_std

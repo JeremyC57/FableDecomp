@@ -1,0 +1,27 @@
+#ifndef FABLE_LIBPK_CAUDIOFORMAT_H
+#define FABLE_LIBPK_CAUDIOFORMAT_H
+struct CAudioFormat {
+    unsigned long m_length, m_loopStart, m_loopEnd;
+    unsigned short m_channels, m_codec;
+    unsigned long m_sampleRate;
+    unsigned long SamplesToBytes(unsigned long samples);
+#ifdef FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+    unsigned long BytesToSamples(unsigned long);
+    float BytesToSeconds(unsigned long);
+    unsigned long GetPCMBufferSize();
+    float GetApproxDurationInSecs();
+#endif
+#ifdef FABLE_RETAIL_CAUDIOFORMAT_PCM_CTOR
+    // Opt-in (row 0x00C2D920 GetPCMBufferSize, where it is expanded): 16-bit PCM at 44.1 kHz with this number of channels, no data yet
+    CAudioFormat(unsigned short channels)
+    {
+        m_length = 0;
+        m_loopStart = 0;
+        m_loopEnd = 0;
+        m_sampleRate = 44100;
+        m_channels = channels;
+        m_codec = 0;
+    }
+#endif
+};
+#endif

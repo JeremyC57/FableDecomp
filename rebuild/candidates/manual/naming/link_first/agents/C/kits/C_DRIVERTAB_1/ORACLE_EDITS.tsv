@@ -1,0 +1,7 @@
+address	field	old	new
+00c1e280	name	_global::PathFinding_QueryDistance	CDriver::CalculateNumBytesToHold16BitData
+00c1e300	name	CVtable_012b33f0::Read	CDriver::SyncLoad16BitData
+00c1e4d0	name	CAudioOwner_00c1e4d0::GetShortValue	CDriver::GetNumChannels
+00c1e500	name	_unattributed::GetValue_00c1e500	CDriver::GetApproxDurationInSecs
+00c1e570	name	CAtmosOwner_00c1e570::GetAtmosOwnerId	CDriver::GetSampleRate
+00c2d920	name	CSoundFormat::GetPCMBufferSize	CAudioFormat::GetPCMBufferSize
