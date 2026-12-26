@@ -2028,6 +2028,11 @@ Asked (in account B's session, for the four used copies of B_LEFTOVER_1 in lande
 `docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED": no `/Zc:wchar_t`, no `__wchar_t`. A landed name takes the `G` form of the PDB name (`PB_W` in the PDB is `PBG` here, `_W` is `G`); the PDB's `_W` spelling stays in labels only. Neither a coordinator nor an editor can change this.
 Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020 (keep `PBG`), RS6 HR 0x00401490 (`?GFStringsAreEqual@@YI_NPBG0@Z`). Two landed rows still have `_W`: 0x00A10390 and 0x00A10310.
 
+## 2026-12-26: a slot of a class table has the name of the function's own row
+Found by account C (0x00B215A0, slot 28 of 0x012A0B14). `vtgate2.py` (gate step 6) took a slot name as right when any landed row binds it to the address; the function itself could have another name, and a link would not find it.
+Now the name must be the one of the function's own landed row (self_symbols.tsv with the kit's lines, else the full `// Leaf:`), or the slot is BAD: put the function's row into the kit, or give the table's row a line in VT_ACCEPT.tsv that names the later kit.
+A deleting destructor that the object brings itself is found by a link, so another name of its row is only printed (`HOME_NAME`; 645 of 2,625 tables with type information have such a row at HEAD). A kit about class tables should cure those rows too.
+
 ## 2026-12-23: every change of a row's COMDAT selection is reported
 Finding of NE4: ten rows of NE3_ITEM_LISTS_1 went from NODUPLICATES to ANY and the gate said nothing, because `home_change.py` measured only the rows that HOME_CHANGE.tsv names. Step 7d now measures every row and prints `SELECTION_CHANGE`
 lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is harmless as long as every other copy is equal, which the new-self check of step 6b has to show.

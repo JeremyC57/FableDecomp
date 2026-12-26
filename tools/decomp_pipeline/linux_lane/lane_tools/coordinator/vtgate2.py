@@ -4,6 +4,8 @@
 #   ??_G/??_E of the vftable's class -> our ??_G COMDAT bytes must equal retail at a (relocs masked; absent COMDAT = external, needs binding);
 #   a has bindings (reloc_bindings / self_symbols / landed // Leaf:) -> s must be one of them;
 #   a unbound -> s must be in a PDB name set (Ego_r, FableWin, egod_carved) [NOTE];  else BAD.
+#   and s must be the name of the function's own landed row (home_other below; proposed by account C, 2026-12-26): a name that only some caller binds to a is
+#   BAD, a link would not find it. A deleting destructor the object brings itself is found, so there another name of the row is only printed (HOME_NAME).
 # Also: slot count must equal retail (next retail dword not a code address: a function entry in .text, BEH14 ruling 1; BEH16: or after
 # a C3 / C2 xx 00 ret; a .text dword ends the table only when proven mid-instruction, else RETAIL_LONGER). Prints per-vftable summary + BAD lines; final line GATE2 OK/BAD.
 import sys,os,struct,glob,re
@@ -119,17 +121,18 @@ def _retail_vft(td):
             q=E.find(pat,q+1)
         p=E.find(td,p+1)
     return sorted(set(x for x in out if x))
-bound={}
+bound={}; own={}
 for l in open(W+'/rebuild/oracles/self_symbols.tsv',errors='replace'):
     q=l.rstrip('\n').split('\t')
-    if len(q)>1: bound.setdefault(q[0].lower(),set()).add(q[1])
+    if len(q)>1: bound.setdefault(q[0].lower(),set()).add(q[1]); own.setdefault(q[0].lower(),set()).add(q[1])
 for l in open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace'):
     q=l.rstrip('\n').split('\t')
     if len(q)>1: bound.setdefault(q[1].lower(),set()).add(q[0])
+xown={}
 for xf in filter(None,os.environ.get('VTG_EXTRA','').split(':')):   # extra bindings (a run's SELF_SYMBOLS.tsv: address symbol ...)
     for l in open(xf,errors='replace'):
         q=l.rstrip('\n').split('\t')
-        if len(q)>1 and re.match(r'^[0-9a-fA-F]{8}$',q[0]): bound.setdefault(q[0].lower(),set()).add(q[1]); print('VTG_EXTRA',q[0],q[1][:100])
+        if len(q)>1 and re.match(r'^[0-9a-fA-F]{8}$',q[0]): bound.setdefault(q[0].lower(),set()).add(q[1]); xown.setdefault(q[0].lower(),set()).add(q[1]); print('VTG_EXTRA',q[0],q[1][:100])
 _pdb=None
 def pdbset(s):
     global _pdb
@@ -148,6 +151,11 @@ def leaves(a):
         for m in (re.search(r'// Leaf: (\S+)',t),re.search(r'^// Vendor-library: \S+ (\?\S+) -- ',t,re.M)):   # a library row has no Leaf line: its proof line names it
             if m: s.add(m.group(1))
     return s
+own.update(xown)   # a run's new names take the place of the landed ones
+def home_other(s,a):
+    """the names of the landed row at a when s is none of them (??_E is the alias of ??_G, the hash of an anonymous namespace is masked), else []; a row without a full name gives []"""
+    h={x for x in own.get(a) or leaves(a) if x[:1] in ('?','_','@')}; f=lambda x: AN(x).replace('??_E','??_G',1)
+    return [] if f(s) in {f(x) for x in h} else sorted(h)
 if sys.argv[1:2]==['--selftest']:
     # planted controls for the BEH16 paths (FN emptied, so only the byte rules can call an address a function start)
     FN.clear(); ok=True
@@ -303,6 +311,9 @@ for o in sys.argv[1:]:
                 else:
                     ps=pdbset(s); ok=bool(ps); why=('NOTE unbound slot, PDB '+'+'.join(sorted(ps))) if ok else 'unbound and not in a PDB set'
                     nn+=ok
+            h=home_other(s,a) if ok and s else []
+            if h and s[:4] in ('??_G','??_E') and byname.get(s.replace('??_E','??_G',1)): why+='; HOME_NAME '+h[0][:160]
+            elif h: ok=False; why='the row of this function has another name: '+';'.join(h)[:200]
             nb+=not ok
             if not ok or 'NOTE' in why or '??_G' in why: lines.append(f'  {k} {"OK" if ok else "BAD"} {a} {s} {why}')
         nx=struct.unpack('<I',rd(rv+4*nslot,4))[0]

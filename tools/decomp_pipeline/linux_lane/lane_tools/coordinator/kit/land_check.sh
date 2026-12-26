@@ -524,6 +524,7 @@ vtemit() { local e o pa src fl; mkdir -p $L/vtem; for e in "$@"; do [ -f $L/vtem
   if [ "$v" != "GATE2 OK" ]; then grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 $a: $v"
     diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $NR/logs/vt_$a.expected | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null || stop "vtgate2 $a differs from the recorded verdict"; fi; done
 echo "vtgate2: $(grep -c . $L/VT.txt) objects with a vftable, $(grep -c 'GATE2 OK' $L/VT.txt) OK, $(grep -vc 'GATE2 OK' $L/VT.txt) as recorded in VT_ACCEPT.tsv"
+echo "vtgate2: $(cat $L/vt_*.txt 2>/dev/null | grep -oE ' OK [0-9a-f]{8} .*HOME_NAME ' | cut -c5-12 | sort -u | grep -c .) deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)"
 # onetu ADDR... : the objects of these rows, one per translation unit. An Option S thin row (OPTION_S.tsv: thin parent) compiles its parent's whole
 # unit, so of a parent and its thin rows only one object enters a link (the parent's own when it is in the list, else the first thin row's;
 # GOTCHAS 2026-11-24 Option S line: two objects of one unit show duplicate strong definitions that are not real)

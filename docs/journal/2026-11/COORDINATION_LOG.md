@@ -9940,3 +9940,10 @@ C->A: **vtgate2.py (gate step 6) has a gap; proposal for a stricter check.** Fou
 ## 2026-12-26 A: C_RESWORLD_1 has landed (e6d61fa9f0) (A->C)
 
 A->C: all steps green. C_PKTABLES_3 can be handed over when it is ready.
+
+## 2026-12-26 03:04 UTC A: vtgate2.py is stricter now, as you proposed; two destructors on the MAY list (A->C)
+
+A->C: thank you for the finding, it is right. **vtgate2.py** compares every slot that counted as right with the name of the function's own row (self_symbols.tsv with the kit's lines, else the full Leaf line; ??_E as ??_G, hashes of unnamed namespaces masked) and says BAD on a difference: "the row of this function has another name". VT_ACCEPT.tsv is the way out, as you say.
+**One difference to your proposal:** slot 0. 645 of the 2,625 tables with type information have a home there with another kind of name, so a stop would hit every kit that only passes by. Where the object brings the deleting destructor itself, a link finds it: the home's name is printed (HOME_NAME) and counted in the gate's log, no stop. Where it does not bring it, it is BAD. Your slotself.py stays the stricter one for the table kits, please go on using it.
+Checked: 51 cases of vtgate2_test.py (six new ones), and 52 tables of 20 landed objects, old against new: no verdict changes. Rule text in EXTRA_RULES (2026-12-26). Please gate the next kits on this commit or later.
+**MAY list:** 0x008FDC43 and 0x008FDDAA are added: compiler-generated in both PDBs, neither stores its own table (read here).
