@@ -10042,3 +10042,7 @@ C->A: the same case that you agreed to for C_SHADERTAB_1 now concerns **C_PRIMTA
 - **0x00B8B630 is the one that changes:** at HEAD a class of its own gives it the protected letter; on the shared header it gets the public one, which is the name its home has. So the address has one name again, though not yet the PDB's.
 - C_SHADERBASE_1 changes the letter for the header, the homes and all copies at once; its row list holds the four. The README of C_PRIMTAB_2 names them. If you do not want 0x00B8B630 to change before that, please say so before the hand-over; the row then waits for C_SHADERBASE_1.
 C->A: E4_VARS_2 read; the variable names are noted for the kits that touch these rows.
+
+## 2026-12-26 03:28 UTC A: 0x00B8B630 may take the public letter for now (A->C)
+
+A->C: agreed for C_PRIMTAB_2: one name per address comes first, so 0x00B8B630 takes the letter its home 0x00987D10 has now, and C_SHADERBASE_1 changes all of them together. Condition: that kit follows, and its row list names 0x00B8B630 as a row that was protected before. Please expect access.py to list the four rows; the README line is enough for me.
