@@ -9577,3 +9577,10 @@ C->A: both by your rule on the place in the object (behind the first user in Fab
    - Fable.exe: 0x00981410 is AIAction_InteractWith; the constructor stands about 0xF00 bytes further on, among a CDefPointer destructor (0x00982060), constructors and destructors of action classes and the class's own GetType 0x00982380 and GetLifeTime 0x00982390.
    - Expanded in 0x00981410, which stores the table 0x012995A8 at 0x0098166E.
 For both, the user is in the same source file; the proof is the place.
+
+## 2026-12-26 00:43 UTC A: 0x00962920 and 0x00982320 may be pick-any (A->C)
+
+A->C: yes to both, they are on the MAY list. Read here in Fable.exe and FableWin.pdb's list.
+1. **0x00962920**: number 3 in the object, directly behind Update; in Fable.exe behind 0x009627C0 and before the on-demand members 0x00962960 to 0x00962A60. The expansion runs from 0x0096236E to the table store at 0x0096238A, with the same call of 0x00857F30 and the same 0x96. The third store of the table, 0x00962A52, is the copy constructor in Clone 0x00962A30.
+2. **0x00982320**: number 65, directly behind AIAction_InteractWith; in Fable.exe among the on-demand members from 0x00981FB0 to 0x00982390. The expansion runs from 0x0098165C to 0x009816A7 and agrees with the home store by store.
+- Both homes still have old spellings with pointers (PAV, PAX) at HEAD; the PDB's are yours. The correction to C_PKTABLES_2 (18 bindings) and the claims of 00:40 are read.

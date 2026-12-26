@@ -196,6 +196,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c09ad0',   # ~PKCBinaryDataWriterStream() (kit C_PKTABLES_7): stands among the functions made on demand, behind the members of PKCAutoDelete (0x00C09920, 0x00C099F0) and directly before its own ??_G 0x00C09AE0; expanded at 0x00C09173 in 0x00C09110
        '009e27e0',   # CVertexBufferBase() (C_SHADERTAB_1): Fable.exe has it beside CVertexBufferWin32's constructor of lib_font_manager.obj, FableWin.pdb in Engine_Landscape_Memory_Manager.obj; expanded in 0x009E2830 and 0x00A8E160
        '00a2aa80',   # CPhysicsMeshInfo::CMeshData(const CPhysicsMeshInfo*) (C_OTHTAB_1): FableWin.pdb has it directly behind its first user BeginLoading, Fable.exe away from it among template instances (0x00A2A8F0 .. 0x00A2AC30); expanded at 0x00A25BF6
+       '00962920',   # CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase&, CThing&) (C_SIG_4): FableWin.pdb has it directly behind its first user, Fable.exe behind all Update functions of the file among members made on demand; expanded at 0x0096236E in 0x009621F0
+       '00982320',   # NEntityEvents::CEventVillagerInteraction's constructor (C_OTHTAB_2): FableWin.pdb has it directly behind its first user AIAction_InteractWith, Fable.exe 0xF10 bytes on among members made on demand; expanded at 0x0098165C in 0x00981410
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
