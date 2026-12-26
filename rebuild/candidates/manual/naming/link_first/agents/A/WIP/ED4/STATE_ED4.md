@@ -31,3 +31,6 @@
 - E4_CALLS_2 LANDED (30287c64a0). E4_STATICS_1 build started 05:2x on d6641633a1 (run_ST1.log).
 - 05:36 E4_STATICS_1 rebuilt on da2bb65fc5 (CENSUS_OWN flag in STATICS_1/, prep 0 left).
 - E4_GUIDEF_1: g1.py complete, all 14 rows byte-equal in w2 (CPlayerGui.h lines private). Next: kit files (meta: 0121a360/01228b70 table lines), then build after STATICS_2.
+- E4_STATICS_1 is 71 rows now (01224070, 01224240 out, reasons in notes.md); third build started 05:4x on b5e48ec617
+- 05:34 main/owner: end after E4_STATICS_1; no other kit starts. Save everything + RESUME.md in keep/ED4.
+- E4_STATICS_1 handed over (71 rows); ED4 ends. See RESUME.md.

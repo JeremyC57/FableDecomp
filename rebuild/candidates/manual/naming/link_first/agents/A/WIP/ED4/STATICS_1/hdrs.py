@@ -30,3 +30,28 @@ t=t[:i]+'''#define FABLE_RETAIL_STLP_VECTOR
 CArray<CCharString> GForcedStaticMapUpdateList;   // 0x013B8678
 '''
 t=t.replace('`std::vector<CCharString> GForcedStaticMapUpdateList;`','`CArray<CCharString> GForcedStaticMapUpdateList;`'); wr(path('012289b0'),t,n)
+t,n=rd(path('00b81d60')); t=one(t,'void CEngineClothSimulationMeshBase::ClearParticleSims()\n','''// 0x00B83970 is called here and expanded nowhere: a declaration only, so that this file writes no copy of it.
+namespace std {
+template<> void vector<CCountedPointer<CParticleSimulation> >::_M_insert_overflow(iterator, const CCountedPointer<CParticleSimulation>&, const __false_type&, size_type, bool);
+}
+
+void CEngineClothSimulationMeshBase::ClearParticleSims()
+''')
+t=one(t,'// storage +8); its name is descriptive.','// storage +8): CEngineClothSimulationMeshBase::StaticParticleSims (Ego_r.pdb, protected static).'); wr(path('00b81d60'),t,n)
+t,n=rd(path('012244e0')); t=one(t,'namespace NParticleEngine {\nCCounted','''// Scaffolding: retail kept the destructor's out-of-line copy of a size-optimised file (0x004191C1), so the copy that this file writes has that body.
+#pragma optimize("s", on)
+template<> inline CCountedPointer<NParticleEngine::CAEnvironmentInteraction>::~CCountedPointer()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+#pragma optimize("", on)
+namespace NParticleEngine {
+CCounted'''); wr(path('012244e0'),t,n)

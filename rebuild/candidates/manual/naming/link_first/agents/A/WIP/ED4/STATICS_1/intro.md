@@ -1,7 +1,7 @@
 **Problem.** For a static variable the compiler writes two functions: an initializer (`_$E1`) and an exit destructor (`_$E2`). Many of these rows were landed with a made-up variable (`g_tree_013b8c1c`), an empty class made for one address, or a made-up function name for the exit destructor. So one variable had up to four names.
 
 **Change.** %ROWS% rows:
-- 10 initializers of variables that a landed row already defines under the right name: now a thin row that includes that row.
+- 8 initializers of variables that a landed row already defines under the right name: now a thin row that includes that row.
 - 11 initializers that define the variable themselves now, with its original name and type, mostly from the shared class; 9 exit destructors belong to them and include the initializer's text.
 - 10 exit destructors whose initializer was right already: now a thin row of it.
 - 12 rows that read one of these variables, or define it, under another name.

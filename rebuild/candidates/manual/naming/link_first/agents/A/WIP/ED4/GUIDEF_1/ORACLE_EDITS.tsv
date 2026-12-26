@@ -1,0 +1,2 @@
+address	field	old	new
+0121a360	name	_static_init::g_CStatic_01228b70_01228b70	CPlayerGui::`dynamic initializer for 'PGuiDef''

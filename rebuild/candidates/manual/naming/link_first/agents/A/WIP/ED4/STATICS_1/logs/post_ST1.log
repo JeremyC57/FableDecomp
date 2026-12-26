@@ -1,0 +1,47 @@
+## vthead
+00699bf0 not OK, HEAD verdict unchanged
+008cff60 not OK, HEAD verdict unchanged
+0121ed80 OK
+vthead E4_STATICS_1: 3 objects, 0 refused
+## retired
+OBJECT 0122a260 U ?Invoke@AutoTinyThunkTarget@@QAEXXZ
+OBJECT 0122a390 U ?Invoke@AutoTinyThunkTarget@@QAEXXZ
+OBJECT 0122a3d0 U ?Invoke@AutoTinyThunkTarget@@QAEXXZ
+OBJECT 01228f39 U ?Invoke@AutoTinyThunkTarget@@QAEXXZ
+OBJECT 01229b94 U ?Invoke@AutoTinyThunkTarget@@QAEXXZ
+objects outside the kit with a retired symbol: 49
+## orphans
+  _g_List_RecursiveDestroy_Deleter2_01229d00: 0 landed objects define or reference it, 0 not cleared
+  _g_List_RecursiveDestroy_Deleter3_01229d60: 0 landed objects define or reference it, 0 not cleared
+orphan_check rc 0
+1 /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED4/orphan_E4_STATICS_1.Kt8qb0/ORPHANS.tsv
+?? ghidra_out/labels_kits_E4_STATICS_1_2026-12-26.tsv
+## END
+?? ghidra_out/labels_kits_E4_STATICS_1_2026-12-26.tsv
+## homes
+SELECTION_CHANGE 01229250 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01229560 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 012295a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122a680 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122aa00 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ac30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122add0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ade0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122adf0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ae30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE summary: 50 rows measured, 35 unchanged, 15 changed, 0 not measured
+
+## POST2 05:41
+NOTE: OPTION_S rows, each links as its own object here
+OWNLINK E4_STATICS_1: 50 owner objects: new rc=145 LNK2005/LNK1169 lines=11; HEAD rc=145 LNK2005/LNK1169 lines=2; gained 10
+?BlankTexture@CTexture@@0V?$CCountedPointer@VCTexture@@@@A
+?GForcedStaticMapUpdateList@@3V?$CArray@VCCharString@@@@A
+?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@
+?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@
+?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A
+?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@st
+?RegisteredComponentsByToken@CAnimationEntry@@2V?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@A
+?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A
+POSTDONE

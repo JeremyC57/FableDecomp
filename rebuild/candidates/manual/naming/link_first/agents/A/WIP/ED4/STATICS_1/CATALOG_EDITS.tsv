@@ -15,8 +15,6 @@ address	field	old	new
 0121f1a0	Module	_static_init	CTCAIScratchpad
 0121f1e0	Module	_static_init	CTCAIScratchpad
 0121f740	Module	_static_init	_global
-01224070	Module	_global	CXMVPlayer
-01224240	Module	_static_init	CMemoryAllocator
 01224290	Module	_static_init	CTexture
 012244e0	Module	_static_init	NParticleEngine
 012248d0	Module	_static_init	CEngineClothSimulationMeshBase

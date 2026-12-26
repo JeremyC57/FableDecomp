@@ -1,0 +1,28 @@
+address	field	old	new
+01221840	Module	_static_init	LHNetworkLib::LSocketServer
+0122a230	Module	_global	LHNetworkLib::LSocketServer
+01224320	Module	_static_init	CNavigatorExternalInterface
+0122aaa0	Module	_global	CNavigatorExternalInterface
+0121f430	Module	_static_init	CTCAvoidRegionExit
+01229e80	Module	_unattributed	CTCAvoidRegionExit
+01223d40	Module	_static_init	CAFile
+0122a4f0	Module	_unattributed	CAFile
+012240c0	Module	_static_init	NProfileTimer
+0122a7c0	Module	_unattributed	NProfileTimer
+0121ef30	Module	_static_init	_global
+0121a630	Module	_static_init	_global
+01224140	Module	StaticInitialization	_global
+00999e50	Module	_unattributed	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>
+00999f50	Module	_global	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>
+00999f90	Module	std::_Rb_tree_base<node0x14_00999f90>	std::_Rb_tree_base<char, std::allocator<char>>
+00999fe0	Module	std::_Rb_tree<CUnprovenKey_00999e50,CUnprovenValue_00999e50,CUnprovenKeyOfValue_00999e50,std::less<CUnprovenKey_00999e50>,std::allocator<CUnprovenValue_00999e50> >	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>
+0099a020	Module	CRetailTree_erase00999e50	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>
+0099a0b0	Module	CUnprovenContainer_00999e50	std::set<char, std::less<char>, std::allocator<char>>
+0099a0f0	Module	CRetailTree_erase00999e50	std::set<char, std::less<char>, std::allocator<char>>
+0099a140	Module	std::_Rb_tree	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>
+0099a1f0	Module	std::_Rb_tree	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>
+009d8460	Module	_unattributed	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>
+009d84a0	Module	_global	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>
+009d84e0	Module	CRetailTree_erase009d8460	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>
+0090b750	Module	_global	std::_List_base<LHNetworkLib::LSocketServer*, std::allocator<LHNetworkLib::LSocketServer*>>
+00a47ef0	Module	_global	std::_List_base<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*, std::allocator<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*>>

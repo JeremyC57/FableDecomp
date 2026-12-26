@@ -20,3 +20,7 @@ for a,b in (('01229030','ThingDef'),('01229060','ItemDef')):
 sys.argv=['x']; sys.path.insert(0,os.environ['KEEP']+'/STATICS_1')
 src=open(os.environ['KEEP']+'/STATICS_1/s1.py').read(); i=src.index('A=[('); j=src.index('for i,d,n,ad,o in A:')
 exec(src[:i]+"A=[('0121ae20','01229030','CTCInventoryItem::MostRecentThingDef','0x013B8C14','tc_inventory_item.obj'),('0121ae30','01229060','CTCInventoryItem::MostRecentInventoryItemDef','0x013B8C18','tc_inventory_item.obj')]\n"+src[j:])
+
+t,n=rd(path('0121ae30')); assert t.count('#include')==1
+wr(path('0121ae30'),t.replace('#include','// Pick-any: ??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the copy of the included row 0x01229060 (EXTRA_RULES 2026-12-18 pick-any debt)\n#include'),n)
+for a in ('0121ae20','0121ae30'): t,n=rd(path(a)); assert 'E4_STATICS_1' in t; wr(path(a),t.replace('E4_STATICS_1','E4_INVSTAT_1'),n)
