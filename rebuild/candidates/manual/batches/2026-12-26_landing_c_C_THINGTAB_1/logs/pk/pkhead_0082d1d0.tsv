@@ -1,0 +1,8 @@
+# leaf ?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCPlayerDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCPlayerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCPlayerDef@@@@QBEPAVCPlayerDef@@XZ

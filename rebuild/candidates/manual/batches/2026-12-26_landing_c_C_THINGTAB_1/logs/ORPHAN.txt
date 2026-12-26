@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13817 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 4344 landed candidate objects
+orphan check: preprocessor cache 4507 hits, 310 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4343 hits (473 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingPhysicalSwitch_del@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteHelper@CThingBuilding@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CThingMarker@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CThingMarker@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ModifyHealth@CThingMarker@@QAEXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z: 0 landed objects define or reference it, 0 not cleared

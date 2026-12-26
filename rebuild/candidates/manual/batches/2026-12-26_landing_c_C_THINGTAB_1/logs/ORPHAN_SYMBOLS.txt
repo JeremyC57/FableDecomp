@@ -1,0 +1,12 @@
+?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	00529ab0
+?CThingPhysicalSwitch_del@@YIXPAX@Z	004c73b0
+?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z	00529ca0
+?DeleteHelper@CThingBuilding@@QAEXXZ	004c73b0
+?Destroy@CThingMarker@@QAEXXZ	00838a00
+?FreeSelf@CThingMarker@@QAEXXZ	004c73b0
+?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z	0082d1d0
+?ModifyHealth@CThingMarker@@QAEXHH@Z	00529c20
+?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	005299a0
+?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	00529c30
+?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z	00529ad0
+?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z	004c73b0

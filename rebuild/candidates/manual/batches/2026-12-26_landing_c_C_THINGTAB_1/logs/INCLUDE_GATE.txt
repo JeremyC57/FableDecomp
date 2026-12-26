@@ -1,0 +1,7 @@
+includer	005299a0	rebuild/src/compiled/00/52/CThingBuilding_scalardeletingdestructor_005299a0.cpp	../src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp	rebuild/src/compiled/00/52/CThingBuilding_Alloc_0052ac10.cpp	carried
+includer	00529ad0	rebuild/src/compiled/00/52/CThingHolySite_CThingHolySite_00529ad0.cpp	../src/compiled/00/52/CThingHolySite_Alloc_0052ac90.cpp	rebuild/src/compiled/00/52/CThingHolySite_Alloc_0052ac90.cpp	carried
+includer	00529ab0	rebuild/src/compiled/00/52/CThingHolySite_scalardeletingdestructor_00529ab0.cpp	../src/compiled/00/52/CThingHolySite_Alloc_0052ac90.cpp	rebuild/src/compiled/00/52/CThingHolySite_Alloc_0052ac90.cpp	carried
+includer	00529c20	rebuild/src/compiled/00/52/CThingMarker_ModifyHealth_00529c20.cpp	../src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp	rebuild/src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp	carried
+includer	00529c30	rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp	../src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp	rebuild/src/compiled/00/52/CThingMarker_Alloc_0052ad00.cpp	carried
+includer	00529ca0	rebuild/src/compiled/00/52/CThingPhysicalSwitch_scalardeletingdestructor_00529ca0.cpp	../src/compiled/00/52/CThingPhysicalSwitch_Alloc_0052ad50.cpp	rebuild/src/compiled/00/52/CThingPhysicalSwitch_Alloc_0052ad50.cpp	carried
+include_gate: 15 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 33 file(s)

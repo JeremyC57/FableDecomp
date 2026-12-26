@@ -711,14 +711,11 @@ __stricmp	00bfeba8	004fb880
 ?insert@CUIDToThingMap@@QAE?AUSUIDMapInsertResult@@ABUSUIDMapValue@@@Z	0052a200	005202f0
 ?erase@CUIDToThingMap@@QAEKAB_K@Z	0052afb0	005215f0
 ??_7CThingPhysical@@6B@	01244e84	005296b0
-?DeleteHelper@CThingBuilding@@QAEXXZ	004c73b0	005299a0
 ??0CThingPhysical@@QAE@K@Z	005296b0	005299c0
 ??_7CThingGameObject@@6B@	01244f7c	005299c0
 ??_7CThingVillage@@6B@	012451bc	005299c0
-?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z	004c73b0	00529ab0
 ??_7CThingSwitch@@6B@	012453fc	00529b00
 ??1CThingGameObject@@UAE@XZ	00838a00	00529ba0
-?CThingPhysicalSwitch_del@@YIXPAX@Z	004c73b0	00529ca0
 ??1CThingPhysicalSwitch@@UAE@XZ	0083d6d0	00529ca0
 ?Copy@CRetailTree_00529230@@QAEPAUnode@1@PAU21@0@Z	00529230	0052a070
 ?Erase@CRetailTree_00529230@@QAEXPAUnode@1@@Z	00527860	0052a070
@@ -31289,7 +31286,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z	004d3a73	004d81e6
 ??_GCAttackHistoryCombo@@QAEPAXI@Z	004e1cfc	004e41c0
 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@@Z	00519970	0051af80
-?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z	00529ad0	00529ab0
 ?erase@CMultiplierMap@@QAEKABQAX@Z	0058119b	0079d2d0
 ?Dtor@CTCBandit@@QAEXXZ	00686830	0076d980
 ?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	00842c70
@@ -37882,7 +37878,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	008ac970	00d19af0
 ?Destroy@CThingAICreature@@QAEXXZ	008320c0	008359c0
 ?Destroy@CThingDeadCreature@@QAEXXZ	00835b10	00836680
-?Destroy@CThingMarker@@QAEXXZ	00838a00	00529c30
 ?DestructMember_004406d0@@YIXPAX@Z	004406d0	0090348f
 ?Detach_00451b4b@CTCCarryable@@QAEXI@Z	00451b4b	009f9a50
 ?Detach_004ae490@CTCCarryable@@QAEXI@Z	004ae490	004ae550
@@ -38028,7 +38023,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670
 ?FreeSelf@CThingAICreature@@QAEXXZ	004c73b0	008359c0
 ?FreeSelf@CThingDeadCreature@@QAEXXZ	004c73b0	00836680
-?FreeSelf@CThingMarker@@QAEXXZ	004c73b0	00529c30
 ?GFGetInterpolatedLoopingValue@@YIMMMMM_N@Z	0070bd80	0070c800
 ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	00643bef	0082a570
 ?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	01436e20	00be6880
@@ -48154,3 +48148,10 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??0CManagedTexture@@QAE@XZ	00a00600	00a00600
 ??_GCManagedTexture@@UAEPAXI@Z	00a00620	00a00620
 ??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00	00b2ee00
+??_GCThingBuilding@@UAEPAXI@Z	005299a0	005299a0
+??_GCThingHolySite@@UAEPAXI@Z	00529ab0	00529ab0
+??1CThingHolySite@@UAE@XZ	00529ad0	00529ab0
+?ModifyHealth@CThingMarker@@UAEXM_N@Z	00529c20	00529c20
+??_GCThingMarker@@UAEPAXI@Z	00529c30	00529c30
+??_GCThingPhysicalSwitch@@UAEPAXI@Z	00529ca0	00529ca0
+?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z	0082d1d0	0082d1d0

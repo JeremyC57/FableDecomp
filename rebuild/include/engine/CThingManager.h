@@ -119,6 +119,12 @@ public:
     // (public; the retail body is an empty `ret 4`; its only caller is ~CThingPhysical 0x006A5D50). Declaration only: no layout change.
     void RemoveFromPhysicalList(class CThingPhysical& thing);           // 0x0051DFE0
 #endif
+#ifdef FABLE_RETAIL_CTHINGMANAGER_REMOVEFROMGAMEOBJECTLIST
+    // Opt-in (account C, 2026-12-26, row 0x00838A00): Ego_r.pdb / FableWin.pdb ?RemoveFromGameObjectList@CThingManager@@QAEXAAVCThingGameObject@@@Z.
+    // Declaration only.
+public:
+    void RemoveFromGameObjectList(class CThingGameObject& thing);        // 0x0051DFF0
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_SAVEGAMESTATE
     // Opt-in (chunk 2052, row 0x0049F4C0 CWorld::SaveGameStateInternal): Ego_r.pdb ?SaveGameState@CThingManager@@QAEXAAVCPersistContext@@@Z,
     // out of line at 0x00524290. Declaration only.

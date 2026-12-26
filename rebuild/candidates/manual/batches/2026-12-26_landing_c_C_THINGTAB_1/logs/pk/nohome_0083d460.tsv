@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??0CThingGameObject@@QAE@K@Z
+??0CThingMarker@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?ConstructFromParams@CThingMarker@@IAE_NJABVC3DVector@@ABVCCharString@@@Z
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?StatGetType@CThingMarker@@SIJXZ

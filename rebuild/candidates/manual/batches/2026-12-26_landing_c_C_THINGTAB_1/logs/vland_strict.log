@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00529ab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00529c20   MATCH            PASS   ModifyHealth
+
+WINS: 2
+  00529ab0 RELOCATION_MATCH CThingHolySite::??_GCThingHolySite@@UAEPAXI@Z
+  00529c20 MATCH CThingMarker::?ModifyHealth@CThingMarker@@UAEXM_N@Z
+addr       parity           behav  name
+0052ad00   RELOCATION_MATCH PASS   Alloc
+00529c30   WARN STANDIN_LEAF ??_GCThingMarker@@UAEPAXI@Z (catalog CThingMarker::`scalar_deleting_destructor'; names another function)
+00529c30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  0052ad00 RELOCATION_MATCH CThingMarker::?Alloc@CThingMarker@@SIPAVCClass@@XZ
+  00529c30 RELOCATION_MATCH CThingMarker::??_GCThingMarker@@UAEPAXI@Z
+addr       parity           behav  name
+0083d460   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  0083d460 RELOCATION_MATCH CThingMarker::?Create@CThingMarker@@SIPAV1@JABVC3DVector@@ABVCCharString@@@Z

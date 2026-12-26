@@ -76,6 +76,19 @@ public:
 public:
     virtual bool WorldUpdate();                                          // slot 19, 0x0083D700
 #endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_OVERRIDES
+    // Opt-in (account C, 2026-12-26, row 0x0052AD50): the overrides of the class table 0x01245644 that have no switch of their own above.
+    // Slots from Fable.exe, spellings and access from both PDBs. Declarations only, no layout change.
+public:
+    virtual ~CThingPhysicalSwitch();                                     // 0x0083D6D0 (written in both PDBs, public)
+    virtual void Save(CCharString& script);                              // slot 2, 0x0083D800
+    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;   // slot 25, 0x0083D710
+#endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_CTOR
+    // Opt-in (row 0x0052AD50): the constructor, expanded in `Alloc`.
+public:
+    CThingPhysicalSwitch() : CThingGameObject(12) { }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CThingPhysicalSwitch)==0xd8);
 #ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_PEEKDEFINITION_SAMETU

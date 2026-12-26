@@ -1,0 +1,37 @@
+addr       parity           behav  name
+005299a0   WARN STANDIN_LEAF ??_GCThingBuilding@@UAEPAXI@Z (catalog CThingBuilding::`scalar_deleting_destructor'; names another function)
+005299a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00529c30   WARN STANDIN_LEAF ??_GCThingMarker@@UAEPAXI@Z (catalog CThingMarker::`scalar_deleting_destructor'; names another function)
+00529c30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0052ac90   RELOCATION_MATCH PASS   Alloc
+00838a00   RELOCATION_MATCH PASS   ~CThingGameObject
+
+WINS: 4
+  005299a0 RELOCATION_MATCH CThingBuilding::??_GCThingBuilding@@UAEPAXI@Z
+  00529c30 RELOCATION_MATCH CThingMarker::??_GCThingMarker@@UAEPAXI@Z
+  0052ac90 RELOCATION_MATCH CThingHolySite::?Alloc@CThingHolySite@@SIPAVCClass@@XZ
+  00838a00 RELOCATION_MATCH CThingGameObject::??1CThingGameObject@@UAE@XZ
+addr       parity           behav  name
+00529ad0   RELOCATION_MATCH PASS   ~CThingHolySite
+00529ca0   WARN STANDIN_LEAF ??_GCThingPhysicalSwitch@@UAEPAXI@Z (catalog CThingPhysicalSwitch::`scalar_deleting_destructor'; names another function)
+00529ca0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0052ad50   RELOCATION_MATCH PASS   Alloc
+0083d6d0   RELOCATION_MATCH PASS   ~CThingPhysicalSwitch
+
+WINS: 4
+  00529ad0 RELOCATION_MATCH CThingHolySite::??1CThingHolySite@@UAE@XZ
+  00529ca0 RELOCATION_MATCH CThingPhysicalSwitch::??_GCThingPhysicalSwitch@@UAEPAXI@Z
+  0052ad50 RELOCATION_MATCH CThingPhysicalSwitch::?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ
+  0083d6d0 RELOCATION_MATCH CThingPhysicalSwitch::??1CThingPhysicalSwitch@@UAE@XZ
+addr       parity           behav  name
+00529c20   MATCH            PASS   ModifyHealth
+0052ac10   RELOCATION_MATCH PASS   Alloc
+0082d1d0   WARN STANDIN_LEAF ?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z (catalog CThingBuilding::GetHighlightInfo_slot34; names another function)
+0082d1d0   RELOCATION_MATCH PASS   GetHighlightInfo_slot34
+00529ab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00529c20 MATCH CThingMarker::?ModifyHealth@CThingMarker@@UAEXM_N@Z
+  0052ac10 RELOCATION_MATCH CThingBuilding::?Alloc@CThingBuilding@@SIPAVCClass@@XZ
+  0082d1d0 RELOCATION_MATCH CThingBuilding::?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z
+  00529ab0 RELOCATION_MATCH CThingHolySite::??_GCThingHolySite@@UAEPAXI@Z

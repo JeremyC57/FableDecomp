@@ -66,6 +66,17 @@ public:
 public:
     virtual bool DrawIsDrawable() const;                                 // slot 27, 0x0083B9F0
 #endif
+#ifdef FABLE_RETAIL_CTHINGHOLYSITE_OVERRIDES
+    // Opt-in (account C, 2026-12-26, row 0x0052AC90): the override of the class table 0x012452DC that has no switch of its own above.
+    // Slot from Fable.exe, spelling and access from both PDBs. Declaration only, no layout change.
+public:
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);   // slot 36, 0x0083BA70
+#endif
+#ifdef FABLE_RETAIL_CTHINGHOLYSITE_CTOR
+    // Opt-in (row 0x0052AC90): the constructor, expanded in `Alloc`.
+public:
+    CThingHolySite() : CThingGameObject(7) { }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CThingHolySite)==0xd8);
 #endif

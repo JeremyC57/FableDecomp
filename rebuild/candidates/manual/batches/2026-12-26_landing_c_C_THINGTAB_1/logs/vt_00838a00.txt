@@ -1,0 +1,3 @@
+00838a00.obj ??_7CThingGameObject@@6B@ retail 01244f7c slots 71 OK notes 0
+  0 OK 005298c0 ??_ECThingGameObject@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

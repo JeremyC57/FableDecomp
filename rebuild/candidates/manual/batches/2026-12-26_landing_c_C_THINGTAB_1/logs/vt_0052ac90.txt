@@ -1,0 +1,7 @@
+0052ac90.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0052ac90.obj ??_7CThingGameObject@@6B@ retail 01244f7c slots 71 OK notes 0
+  0 OK 005298c0 ??_ECThingGameObject@@UAEPAXI@Z ??_G bytes EQ (28)
+0052ac90.obj ??_7CThingHolySite@@6B@ retail 012452dc slots 71 OK notes 0
+  0 OK 00529ab0 ??_ECThingHolySite@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

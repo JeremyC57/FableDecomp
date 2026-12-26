@@ -1,0 +1,6 @@
+SELECTION_CHANGE 005299a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingBuilding@@UAEPAXI@Z
+SELECTION_CHANGE 00529ab0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingHolySite@@UAEPAXI@Z
+SELECTION_CHANGE 00529c20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ModifyHealth@CThingMarker@@UAEXM_N@Z
+SELECTION_CHANGE 00529c30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingMarker@@UAEPAXI@Z
+SELECTION_CHANGE 00529ca0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingPhysicalSwitch@@UAEPAXI@Z
+SELECTION_CHANGE summary: 14 rows measured, 9 unchanged, 5 changed, 0 not measured

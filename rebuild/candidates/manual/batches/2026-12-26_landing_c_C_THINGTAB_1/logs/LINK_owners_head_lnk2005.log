@@ -1,0 +1,1 @@
+00838a00.obj : error LNK2005: "public: virtual __thiscall CThingGameObject::~CThingGameObject(void)" (??1CThingGameObject@@UAE@XZ) already defined in 0052ac10.obj

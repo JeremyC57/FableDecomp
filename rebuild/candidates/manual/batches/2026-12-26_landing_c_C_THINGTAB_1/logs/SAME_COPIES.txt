@@ -1,0 +1,3 @@
+SAME	0x00529C20 new self (pickany) v 0x0083D460 (pickany): ?ModifyHealth@CThingMarker@@UAEXM_N@Z [comdat_cmp IDENTICAL]
+SAME	0x00529C30 new self (pickany) v 0x0083D460 (pickany): ??_GCThingMarker@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00529CA0 new self (pickany) v 0x0083D6D0 (pickany): ??_GCThingPhysicalSwitch@@UAEPAXI@Z [comdat_cmp IDENTICAL]

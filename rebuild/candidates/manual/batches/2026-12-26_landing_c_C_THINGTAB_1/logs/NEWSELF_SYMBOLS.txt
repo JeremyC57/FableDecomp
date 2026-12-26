@@ -1,0 +1,10 @@
+??1CThingGameObject@@UAE@XZ
+??1CThingHolySite@@UAE@XZ
+??1CThingPhysicalSwitch@@UAE@XZ
+??_GCThingBuilding@@UAEPAXI@Z
+??_GCThingHolySite@@UAEPAXI@Z
+??_GCThingMarker@@UAEPAXI@Z
+??_GCThingPhysicalSwitch@@UAEPAXI@Z
+?Create@CThingMarker@@SIPAV1@JABVC3DVector@@ABVCCharString@@@Z
+?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z
+?ModifyHealth@CThingMarker@@UAEXM_N@Z

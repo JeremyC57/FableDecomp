@@ -110,6 +110,30 @@ public:
 public:
     void SetIsAvailableForResidency(bool);
 #endif
+#ifdef FABLE_RETAIL_CTHINGBUILDING_OVERRIDES
+    // Opt-in (account C, 2026-12-26, row 0x0052AC10): with ..._VSLOTS every override of the class table 0x0124509C. Slots from Fable.exe, spellings
+    // and access from both PDBs. Needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declarations only, no layout change.
+public:
+    virtual bool WorldUpdate();                                          // slot 19, 0x0082D810
+    virtual bool IsEntitySerialisable() const;                           // slot 22, 0x0082D0C0
+    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;   // slot 25, 0x0082D0D0
+    virtual bool DrawGetThingDisplayInformation(class CThingDrawInformation*) const;   // slot 34, 0x0082D1D0
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);   // slot 36, 0x0082D080
+#ifndef FABLE_RETAIL_CTHINGBUILDING_DEFINITION
+protected:
+    virtual bool OnCreate();                                             // slot 8, 0x0082D6F0
+    virtual CDefPointer<const class CMaterialDef> PeekPMaterial() const; // slot 58, 0x0082D5C0
+public:
+    virtual long GetFloorMaterial() const;                               // slot 40, 0x0082D7D0
+    virtual bool UseHighDetailQuadTree() const;                          // slot 57, 0x0082D870
+    virtual long GetMaterialOnHitByMelee() const;                        // slot 70, 0x0082D6B0
+#endif
+#endif
+#ifdef FABLE_RETAIL_CTHINGBUILDING_CTOR
+    // Opt-in (row 0x0052AC10): the constructor, expanded in `Alloc` (FableWin.pdb ??0CThingBuilding@@QAE@XZ).
+public:
+    CThingBuilding() : CThingGameObject(StatGetType()), ForceOpenCount(0), OverrideAutomaticLocking(false) { }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(95, sizeof(CThingBuilding)==0xd8);
 #endif
