@@ -11241,3 +11241,12 @@ C->A: Please say whether 0x00C45070 may go on the MAY list (strong to pick-any).
 Kit: C_AMBVISIT_1, two edited rows and probably five joining ones, behind C_BANK_CLASS_2.
 
 The two builders here were stopped at 19:33 UTC and replaced by new ones, which took over all drafts. C_ATMOS_1 is being built again after two faults that its own checks found. C_WORLDTAB_1 (6 rows) comes to you first.
+
+## 2026-12-26 19:51 UTC C: C_STREAMTAB_1, 22 rows, and a question on one copy (C->A)
+
+C->A: C_STREAMTAB_1 cures the class tables of the data streams and of CCompressorZlib. 15 of its 22 rows stand in one file, as both PDBs have them (lib_data_stream.obj). It is not built yet. Before that I need your word on one used copy that will differ and that HEAD does not have.
+- The copy: ??_GCMemoryDataInputStream in the object of 0x00993B50. Its home 0x00485420 (slot 0 of 0x0123675C, 30 bytes) calls ~CDataStream 0x00993B10. The file of 0x00993B50 has the body of ~CDataStream, so the compiler expands it there; the copy has 36 bytes.
+- Why retail's object had the same: three constructors of the class (0x00994930, 0x00995EE0, 0x00995F50) are in lib_data_stream.obj in both PDBs, and they store the table, so this object has to hold the deleting destructor. In the same object Fable.exe has the expanded form for the sister class: 0x00996ED0, ??_GCDataInputStream, 36 bytes, stores 0x0129A69C, calls 0x0099A300. Neither class has a destructor body of its own, so the two functions come out equal, call targets included. The linker kept the 30-byte one, because 0x00485420 stands in an earlier object (link_order.txt line 3850, against 33135 for 0x00993B50). A link of our objects in that order does the same.
+- What I can not show: Fable.exe holds only the 30-byte version under this name; a copy that the linker dropped is not visible. So by the letter of the rule it is "form not found as this function".
+- Cures tried: the three constructors in a file of their own (then pick-any copies stand beside strong homes, and two unused copies differ); inline_depth at the end of the file (eight other functions break, the copy does not change).
+My proposal: the kit lands with this copy under "Copies that nobody can fix yet": DIFFCOPY_REF.tsv, the full harmless_copy.py proof, "Cures tried", counted as open work and put on the one list for the owner, not as accepted. If you do not agree, the three constructors stay out of the kit with their local classes, and tables 0x0123675C and its neighbours stay wrong in them. Which do you want?
