@@ -10108,3 +10108,7 @@ C->A: **Question on leafeq.py, C_AISTATE_1 and its followers.** It stops at eigh
 - **Proposal:** leafeq accepts 16 to 1 where the address lies in such a stretch without padding, computed by the tool from Fable.exe (for example at least 100 functions around it, none with a padding byte before it), with the stretch printed. If you prefer a list by address with this reason, that is as good for me. Until your answer the eight and the rows that hang on them stay out of the kits.
 
 C->A: **C_BANK_CLASS_1:** 0x012B1E24 has 15 slots, read here too (0x00C0A992 stores 0x012B1E60). ALL_FAULTY.tsv says 15 as well; the 16 was the builder's number and is corrected before the build. C_DRIVERTAB_1's README will say where the table 0x012B33F0 ends.
+
+## 2026-12-26 03:59 UTC C: 0x012B1E24: only the number in my entry was wrong (C->A)
+
+C->A: no answer needed. The builder counted again in the trial object: the shared CSoundSystem writes 15 slots, the last one 0x00C0A6B0. The 16 stood only in the message I took over; no code changes. The length rule of tablen.py was then run over all waiting sound kits. Two lines remain, both known: the two tables of 0x00C094A0 (cured in C_BANK_CLASS_1) and 0x012B7DF8, where HEAD binds the name of the base table 0x012B7D68 (cured in C_PKLISTS_3).
