@@ -5871,3 +5871,6 @@ date	account	item	kind	status	note
 2026-12-26	C	009005ec	naming	claimed	C_AISTATE_6 (builder CB2): ~CAIStateGroup_NymphFloatAround, thin row of 0x00902686; its caller 0x009005D0 is in the kit
 2026-12-26	C	rebuild/include/engine/CSystemFont.h	naming	claimed	C_OTHTAB_1 (builder CB2): one switch, off by default; default constructor not declared (rule R1)
 2026-12-26	C	rebuild/include/engine/CAIStateGroupBase.h	naming	claimed	C_AISTATE_3 (builder CB2): one switch, off by default; default constructor 0x008FD255 not declared (rule R1); A's editor ED3 has ended
+2026-12-26	C	008fecec,0090010e	naming	claimed	C_AISTATE_3 (builder CB2): landed thin rows whose included file changes; no text of their own changes
+2026-12-26	C	008fd2ca,008fd769,008fdf0f,008feb97,008febc5,008ff36f,00900776,009007ab,0090080f,00900873,009026cb	naming	claimed	C_AISTATE_1 (builder CB2): landed thin rows whose included file changes; no text of their own changes
+2026-12-26	C	00900a2e,00900a51,00902885,00903079,009032e0	naming	claimed	C_AISTATE_2 (builder CB2): landed thin rows whose included file changes; no text of their own changes
