@@ -1,0 +1,52 @@
+step4 regrade 107 / 107
+CALLTARGETS C_PKTABLES_5: 209 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 33 funclet rows left out
+ROWDATA C_PKTABLES_5: 92 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PKTABLES_5 92 objects
+step5 C_PKTABLES_5 92 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 52 new selves (orphan cache census)
+strong-definition pre-check: 92 row objects, 187 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 78 new selves (0 homes define no copy, 0 anonymous-namespace), 6586 candidate objects read (3 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c1f550 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHashedRowItem@@UAE@XZ
+SELECTION_CHANGE 00c1f5a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHashedListItem@@UAE@XZ
+SELECTION_CHANGE 00c1f5f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHashedTableItem@@UAE@XZ
+SELECTION_CHANGE 00c1ff00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCKeyedRowItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c1ff20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CKeyedRowItem@@UAE@XZ
+SELECTION_CHANGE 00c1ff70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCKeyedListItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c1ff90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CKeyedListItem@@UAE@XZ
+SELECTION_CHANGE 00c1ffe0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCKeyedTableItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20000 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CKeyedTableItem@@UAE@XZ
+SELECTION_CHANGE 00c20050 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHashedRowItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20070 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHashedListItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHashedTableItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c200b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedRowItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c200d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNamedRowItem@@UAE@XZ
+SELECTION_CHANGE 00c20130 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedListItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c20150 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNamedListItem@@UAE@XZ
+SELECTION_CHANGE 00c201b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedTableItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c201d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNamedTableItem@@UAE@XZ
+SELECTION_CHANGE 00c202d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNamedItem@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bef0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c36740 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterClearCellsVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c37370 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridRestartVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c373a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridBeginVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c373e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridEndVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 01212680 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CHashedRowItem@@UAE@XZ
+SELECTION_CHANGE 012126a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CHashedListItem@@UAE@XZ
+SELECTION_CHANGE 012126c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CHashedTableItem@@UAE@XZ
+SELECTION_CHANGE 01212840 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CKeyedRowItem@@UAE@XZ
+SELECTION_CHANGE 01212860 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CKeyedListItem@@UAE@XZ
+SELECTION_CHANGE 01212880 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CKeyedTableItem@@UAE@XZ
+SELECTION_CHANGE 012128a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedRowItem@@UAE@XZ
+SELECTION_CHANGE 012128a8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedRowItem@@UAE@XZ
+SELECTION_CHANGE 012128c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedListItem@@UAE@XZ
+SELECTION_CHANGE 012128c8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedListItem@@UAE@XZ
+SELECTION_CHANGE 012128e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedTableItem@@UAE@XZ
+SELECTION_CHANGE 012128e8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CNamedTableItem@@UAE@XZ
+SELECTION_CHANGE summary: 92 rows measured, 56 unchanged, 36 changed, 0 not measured
+ 
+step6 C_PKTABLES_5: 81 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
