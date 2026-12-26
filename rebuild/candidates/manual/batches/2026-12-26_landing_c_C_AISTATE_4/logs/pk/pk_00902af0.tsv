@@ -1,0 +1,7 @@
+# leaf ?Alloc@CAIStateGroup_BanditKingCharge@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+EQ	EQ	0044a5a0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@XZ
+EQ	EQ	0044aa60	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	00901226	a,b,c	pickany	36	36	y	y	??0CAIStateGroup_BanditKingCharge@@QAE@XZ
+EQ	EQ	0090124e	b,c	pickany	38	38	n	y	??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z

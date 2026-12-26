@@ -30,7 +30,17 @@ private:
     // layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOTRESPASSING_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900AB7), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionReactToTrespassing();                             // 0x00900AB7
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOTRESPASSING_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name); // slot 1  0x009580D0
+    virtual void OnActivate();                                                   // slot 2  0x00958210
+    virtual void Cleanup();                                                      // slot 9  0x00958270
+    virtual bool IsRunnable();                                                   // slot 11 0x00958720
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

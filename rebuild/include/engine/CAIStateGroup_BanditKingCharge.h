@@ -14,6 +14,10 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CAIStateGroupBase.h"
 enum EAIStateGroupType;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_IMPLICIT_CTOR
+class CThingPlayerCreature;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -33,14 +37,20 @@ public:
     // CIntelligentPointer<CThingPlayerCreature> Player +0x14), same 8 bytes; the includer includes engine/CIntelligentPointer.h first.
     CIntelligentPointer<CThingPlayerCreature> Player;        // +0x14
 #else
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_IMPLICIT_CTOR
+    CIntelligentPointer<CThingPlayerCreature> Player;
+#else
     unsigned char Player[0x8];                               // +0x14 CIntelligentPointer<CThingPlayerCreature>
+#endif
 #endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902AF0 CAIStateGroup_BanditKingCharge::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x00901226 ??0CAIStateGroup_BanditKingCharge@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901226), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_BanditKingCharge();                                     // 0x00901226
+#endif
 #endif
 };
 #pragma pack(pop)

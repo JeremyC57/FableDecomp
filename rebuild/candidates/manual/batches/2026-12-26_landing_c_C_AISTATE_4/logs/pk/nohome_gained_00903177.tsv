@@ -1,0 +1,5 @@
+??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z

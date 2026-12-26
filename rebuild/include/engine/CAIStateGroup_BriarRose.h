@@ -25,10 +25,12 @@ protected:
  CIntelligentPointer<CThingCreatureBase> PEnemy;
  long NextRunFrame;
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_BRIARROSE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009008C1), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
  CAIStateGroup_BriarRose(const CAIStateGroup_BriarRose & p0);
  CAIStateGroup_BriarRose();
  virtual ~CAIStateGroup_BriarRose();
  CAIStateGroup_BriarRose & operator=(const CAIStateGroup_BriarRose & p0);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(27, sizeof(CAIStateGroup_BriarRose)==32);
 #endif

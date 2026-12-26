@@ -36,7 +36,9 @@ private:
     // change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGLUNGE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901274), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_BanditKingLunge();                                      // 0x00901274
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CAIStateGroup_BanditKingLunge) == 0x20);

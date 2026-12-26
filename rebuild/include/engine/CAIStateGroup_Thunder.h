@@ -54,6 +54,10 @@ class CCharString;
 class CThingAICreature;
 enum EAIStateGroupType;
 enum EScriptAIPriority;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_THUNDER_IMPLICIT_CTOR
+class CThing; class CThingCreatureBase;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -73,16 +77,27 @@ public:
     virtual void Update();                                                // slot 12 0x0096C4F0 ?Update@CAIStateGroup_Thunder@@UAEXXZ
     virtual bool IsCombatStateGroup() const;                              // slot 14 0x009018EC ?IsCombatStateGroup@CAIStateGroup_Thunder@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_THUNDER_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PArenaCentre;
+#else
     unsigned char PArenaCentre[0x8];                         // +0x14 CIntelligentPointer<CThing>
+#endif
     bool          bIsRangeAttack;                            // +0x1c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_THUNDER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingCreatureBase> PTargetThing;
+    unsigned char _pad_PTargetThing[3];
+#else
     unsigned char PTargetThing[0xb];                         // +0x1d CIntelligentPointer<CThingCreatureBase>
+#endif
     long          HitCount;                                  // +0x28
 #ifdef FABLE_RETAIL_CAISTATEGROUP_THUNDER_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902C3F CAIStateGroup_Thunder::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x009018B8 ??0CAIStateGroup_Thunder@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_THUNDER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009018B8), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_Thunder();                                              // 0x009018B8
+#endif
 #endif
 };
 #pragma pack(pop)

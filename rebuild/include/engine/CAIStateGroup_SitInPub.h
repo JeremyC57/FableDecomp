@@ -17,7 +17,9 @@ class CThingAICreature;
 class CWorld;
 class CAIStateGroup_SitInPub : public CAIStateGroup_UsesSeat {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SITINPUB_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009001F2), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_SitInPub();
+#endif
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
 protected:
     virtual bool IsRunnable();                                           // 0x0094B8B0

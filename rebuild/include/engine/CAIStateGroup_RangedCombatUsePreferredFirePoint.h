@@ -67,6 +67,10 @@ private:
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_CAISTATEGROUPBASE, FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
 #include "engine/CAIStateGroupBase.h"
 enum EAIStateGroupType;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_IMPLICIT_CTOR
+class CThing; class CThingCreatureBase;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -83,15 +87,25 @@ public:
     virtual void Update();                                                // slot 12 0x0095D200 ?Update@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEXXZ
     virtual bool IsCombatStateGroup() const;                              // slot 14 0x00900F20 ?IsCombatStateGroup@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_IMPLICIT_CTOR
+    CIntelligentPointer<CThingCreatureBase> PEnemy;
+#else
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThingCreatureBase>
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PFirePoint;
+#else
     unsigned char PFirePoint[0x8];                           // +0x1c CIntelligentPointer<CThing>
+#endif
     long          TimeOutCounter;                            // +0x24
 #ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902A48 CAIStateGroup_RangedCombatUsePreferredFirePoint::Alloc, which tail-jumps to it): the
     // out-of-line default constructor 0x00900EEC ??0CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE@XZ (Ego_r.pdb + FableWin.pdb;
     // public); Alloc itself comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900EEC), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_RangedCombatUsePreferredFirePoint();                    // 0x00900EEC
+#endif
 #endif
 };
 #pragma pack(pop)

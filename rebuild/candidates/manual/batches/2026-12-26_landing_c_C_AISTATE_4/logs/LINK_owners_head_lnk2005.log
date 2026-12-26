@@ -1,0 +1,2 @@
+009006dd.obj : error LNK2005: "void * __fastcall CAIStateGroup_JackDragon_ScalarDeletingDestructor(void *,int,unsigned int)" (?CAIStateGroup_JackDragon_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 009006c1.obj
+00900f43.obj : error LNK2005: "void * __fastcall CAIStateGroup_RangedCombatUsePreferredFirePoint_ScalarDeletingDestructor(void *,int,unsigned int)" (?CAIStateGroup_RangedCombatUsePreferredFirePoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00900f27.obj

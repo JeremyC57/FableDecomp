@@ -18,7 +18,17 @@ private:
     // Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090107A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_CreatureSeekEnemyUnderground();                         // 0x0090107A
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void OnActivate();                                                   // slot 2  0x00920990
+    virtual void OnReplace();                                                    // slot 10 0x00920DC0
+protected:
+    virtual bool IsRunnable();                                                   // slot 11 0x009207A0
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

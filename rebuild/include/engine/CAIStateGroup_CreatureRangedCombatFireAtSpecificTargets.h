@@ -10,7 +10,9 @@
 class CThing;
 class CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBATFIREATSPECIFICTARGETS_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900F5E), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets();
+#endif
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
 protected:
     virtual bool IsRunnable();                                           // 0x0095E260

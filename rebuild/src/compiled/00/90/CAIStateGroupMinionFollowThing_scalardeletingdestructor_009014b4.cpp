@@ -1,18 +1,5 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("s", on)
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CAIStateGroupBase {
-public:
-    virtual ~CAIStateGroupBase();   // 0x008FD288
-};
-void* __fastcall CAIStateGroup_MinionFollowThing_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
-    if (flags & 1)
-        operator delete(stateGroup);
-    return stateGroup;
-}
+// CAIStateGroup_MinionFollowThing::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009014B4, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CC24 (RTTI .?AVCAIStateGroup_MinionFollowThing@@). Name: the class name of the RTTI.
+// Unit (account C, 2026-12-25): the file of CAIStateGroup_MinionFollowThing::Alloc 0x00902BB8, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/90/CAIStateGroupMinionFollowThing_Alloc_00902bb8.cpp"

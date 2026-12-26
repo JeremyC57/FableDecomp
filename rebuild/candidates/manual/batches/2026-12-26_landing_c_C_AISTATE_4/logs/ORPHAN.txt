@@ -1,0 +1,41 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13852 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _ForwardTarget_0094b730
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CAggregate_0090190f@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_00903265@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_00903456@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMember_004406d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMember_00903046@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BalverineJumpAtFleeingEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BanditKingCharge_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BanditKingLunge_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BanditKingThrowWeapons_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BriarRoseWillUse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BriarRose_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureRangedCombat2_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_FollowPlayer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_IceTrollIcicleAssault_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_IceTrollPoundGroundAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_JackDragon_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_JackOfBladesStage1_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_JackOfBladesStage1_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_JackOfBladesStage2_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionFollowThing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionReactToTrespassing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_RangedCombatUsePreferredFirePoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ReactToDeadLeader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ScorpionKing_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ScorpionKing_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SitInPub_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SummonerSummon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_Thunder_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_Thunder_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_MinionReactToTrespassing_Methods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing_Methods@@QAE_N_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C0094b730@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0094b730: 0 landed objects define or reference it, 0 not cleared

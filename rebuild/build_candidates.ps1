@@ -357503,7 +357503,7 @@ $catalog = @(
         Module = 'CAIStateGroup_JackOfBladesStage1'
         Source = '00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216.cpp'
         TestSource = '00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00903216_TEST PASS'
     }
     [pscustomobject]@{

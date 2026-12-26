@@ -1,0 +1,5 @@
+009012ea.obj ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@ retail 01231c4c slots 1 OK notes 0
+  0 OK 0044aa60 ??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009012ea.obj ??_7CAIStateGroup_BanditKingThrowWeapons@@6B@ retail 0128cab0 slots 14 OK notes 0
+  0 OK 009012ea ??_ECAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

@@ -9,6 +9,11 @@
 #define FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 #define FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_IMPLICIT_CTOR   // R1
+// The deleting destructor of CIntelligentPointer<CThingPlayerCreature> is speed-mode code in Fable.exe (0x0044AA60), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThingPlayerCreature
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_BanditKingCharge.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_BanditKingCharge::Alloc()

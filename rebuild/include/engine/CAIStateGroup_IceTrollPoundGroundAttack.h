@@ -14,6 +14,10 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CAIStateGroupBase.h"
 enum EAIStateGroupType;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -29,13 +33,19 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x00961E80 ?IsRunnable@CAIStateGroup_IceTrollPoundGroundAttack@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x009624D0 ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PTarget;
+#else
     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902B48 CAIStateGroup_IceTrollPoundGroundAttack::Alloc, which tail-jumps to it): the
     // out-of-line default constructor 0x0090135E ??0CAIStateGroup_IceTrollPoundGroundAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public);
     // Alloc itself comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090135E), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_IceTrollPoundGroundAttack();                            // 0x0090135E
+#endif
 #endif
 };
 #pragma pack(pop)

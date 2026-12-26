@@ -1,0 +1,111 @@
+addr       parity           behav  name
+009001f2   RELOCATION_MATCH PASS   CAIStateGroup_SitInPub
+0090054e   RELOCATION_MATCH PASS   CAIStateGroup_BalverineJumpAtFleeingEnemy
+009008c1   RELOCATION_MATCH PASS   CAIStateGroup_BriarRose
+00900937   WARN STANDIN_LEAF ??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z (catalog CAIStateGroup_BriarRoseWillUse::`scalar_deleting_destructor'; names another function)
+00900937   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900e1e   RELOCATION_MATCH PASS   CAIStateGroup_CreatureRangedCombat2
+00900f5e   RELOCATION_MATCH PASS   CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets
+00900fd4   WARN STANDIN_LEAF ??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z (catalog CAIStateGroup_ReactToDeadLeader::`scalar_deleting_destructor'; names another function)
+00900fd4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090124e   WARN STANDIN_LEAF ??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z (catalog CAIStateGroup_BanditKingCharge::`scalar_deleting_destructor'; names another function)
+0090124e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009012c2   RELOCATION_MATCH PASS   CAIStateGroup_BanditKingThrowWeapons
+00901386   WARN STANDIN_LEAF ??_GCAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z (catalog CAIStateGroup_IceTrollPoundGroundAttack::`scalar_deleting_destructor'; names another function)
+00901386   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090148c   RELOCATION_MATCH PASS   CAIStateGroup_MinionFollowThing
+0090190f   RELOCATION_MATCH PASS   ~CAIStateGroup_Thunder
+00901ead   WARN STANDIN_LEAF ??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z (catalog CAIStateGroup_SummonerSummon::`scalar_deleting_destructor'; names another function)
+00901ead   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00903177   RELOCATION_MATCH PASS   CAIStateGroup_ScorpionKing
+00903456   RELOCATION_MATCH PASS   ~CAIStateGroup_ScorpionKing
+
+WINS: 15
+  009001f2 RELOCATION_MATCH CAIStateGroup_SitInPub::??0CAIStateGroup_SitInPub@@QAE@XZ
+  0090054e RELOCATION_MATCH CAIStateGroup_BalverineJumpAtFleeingEnemy::??0CAIStateGroup_BalverineJumpAtFleeingEnemy@@QAE@XZ
+  009008c1 RELOCATION_MATCH CAIStateGroup_BriarRose::??0CAIStateGroup_BriarRose@@QAE@XZ
+  00900937 RELOCATION_MATCH CAIStateGroup_BriarRoseWillUse::??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z
+  00900e1e RELOCATION_MATCH CAIStateGroup_CreatureRangedCombat2::??0CAIStateGroup_CreatureRangedCombat2@@QAE@XZ
+  00900f5e RELOCATION_MATCH CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::??0CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@QAE@XZ
+  00900fd4 RELOCATION_MATCH CAIStateGroup_ReactToDeadLeader::??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z
+  0090124e RELOCATION_MATCH CAIStateGroup_BanditKingCharge::??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z
+  009012c2 RELOCATION_MATCH CAIStateGroup_BanditKingThrowWeapons::??0CAIStateGroup_BanditKingThrowWeapons@@QAE@XZ
+  00901386 RELOCATION_MATCH CAIStateGroup_IceTrollPoundGroundAttack::??_GCAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z
+  0090148c RELOCATION_MATCH CAIStateGroup_MinionFollowThing::??0CAIStateGroup_MinionFollowThing@@QAE@XZ
+  0090190f RELOCATION_MATCH _unattributed::??1CAIStateGroup_Thunder@@UAE@XZ
+  00901ead RELOCATION_MATCH CAIStateGroup_SummonerSummon::??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z
+  00903177 RELOCATION_MATCH CAIStateGroup_ScorpionKing::??0CAIStateGroup_ScorpionKing@@QAE@XZ
+  00903456 RELOCATION_MATCH _unattributed::??1CAIStateGroup_ScorpionKing@@UAE@XZ
+addr       parity           behav  name
+00900412   RELOCATION_MATCH PASS   CAIStateGroup_FollowPlayer
+00900576   WARN STANDIN_LEAF ??_GCAIStateGroup_BalverineJumpAtFleeingEnemy@@UAEPAXI@Z (catalog CAIStateGroup_BalverineJumpAtFleeingEnemy::`scalar_deleting_destructor'; names another function)
+00900576   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009008e9   WARN STANDIN_LEAF ??_GCAIStateGroup_BriarRose@@UAEPAXI@Z (catalog CAIStateGroup_BriarRose::`scalar_deleting_destructor'; names another function)
+009008e9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900ab7   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToTrespassing
+00900e46   WARN STANDIN_LEAF ??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z (catalog CAIStateGroup_CreatureRangedCombat2::`scalar_deleting_destructor'; names another function)
+00900e46   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900f86   WARN STANDIN_LEAF ??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z (catalog CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::`scalar_deleting_destructor'; names another function)
+00900f86   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090107a   RELOCATION_MATCH PASS   CAIStateGroup_CreatureSeekEnemyUnderground
+00901274   RELOCATION_MATCH PASS   CAIStateGroup_BanditKingLunge
+009012ea   WARN STANDIN_LEAF ??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z (catalog CAIStateGroup_BanditKingThrowWeapons::`scalar_deleting_destructor'; names another function)
+009012ea   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009013ac   RELOCATION_MATCH PASS   CAIStateGroup_IceTrollIcicleAssault
+009014b4   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z (catalog CAIStateGroup_MinionFollowThing::`scalar_deleting_destructor'; names another function)
+009014b4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901a89   RELOCATION_MATCH PASS   CAIStateGroup_ScreamerPursueTarget
+00902fe8   RELOCATION_MATCH PASS   CAIStateGroup_JackOfBladesBase
+00903216   RELOCATION_MATCH PASS   CAIStateGroup_JackOfBladesStage1
+
+WINS: 14
+  00900412 RELOCATION_MATCH CAIStateGroup_FollowPlayer::??0CAIStateGroup_FollowPlayer@@QAE@XZ
+  00900576 RELOCATION_MATCH CAIStateGroup_BalverineJumpAtFleeingEnemy::??_GCAIStateGroup_BalverineJumpAtFleeingEnemy@@UAEPAXI@Z
+  009008e9 RELOCATION_MATCH CAIStateGroup_BriarRose::??_GCAIStateGroup_BriarRose@@UAEPAXI@Z
+  00900ab7 RELOCATION_MATCH CAIStateGroup_MinionReactToTrespassing::??0CAIStateGroup_MinionReactToTrespassing@@QAE@XZ
+  00900e46 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombat2::??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z
+  00900f86 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z
+  0090107a RELOCATION_MATCH CAIStateGroup_CreatureSeekEnemyUnderground::??0CAIStateGroup_CreatureSeekEnemyUnderground@@QAE@XZ
+  00901274 RELOCATION_MATCH CAIStateGroup_BanditKingLunge::??0CAIStateGroup_BanditKingLunge@@QAE@XZ
+  009012ea RELOCATION_MATCH CAIStateGroup_BanditKingThrowWeapons::??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z
+  009013ac RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAssault::??0CAIStateGroup_IceTrollIcicleAssault@@QAE@XZ
+  009014b4 RELOCATION_MATCH CAIStateGroup_MinionFollowThing::??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z
+  00901a89 RELOCATION_MATCH CAIStateGroup_ScreamerPursueTarget::??0CAIStateGroup_ScreamerPursueTarget@@QAE@XZ
+  00902fe8 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::??0CAIStateGroup_JackOfBladesBase@@QAE@XZ
+  00903216 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage1::??0CAIStateGroup_JackOfBladesStage1@@QAE@XZ
+addr       parity           behav  name
+0090043a   WARN STANDIN_LEAF ??_GCAIStateGroup_FollowPlayer@@UAEPAXI@Z (catalog CAIStateGroup_FollowPlayer::`scalar_deleting_destructor'; names another function)
+0090043a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900647   RELOCATION_MATCH PASS   CAIStateGroup_JackDragon
+0090090f   RELOCATION_MATCH PASS   CAIStateGroup_BriarRoseWillUse
+00900adb   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToTrespassing::`scalar_deleting_destructor'; names another function)
+00900adb   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900eec   RELOCATION_MATCH PASS   CAIStateGroup_RangedCombatUsePreferredFirePoint
+00900fac   RELOCATION_MATCH PASS   CAIStateGroup_ReactToDeadLeader
+00901226   RELOCATION_MATCH PASS   CAIStateGroup_BanditKingCharge
+0090129c   WARN STANDIN_LEAF ??_GCAIStateGroup_BanditKingLunge@@UAEPAXI@Z (catalog CAIStateGroup_BanditKingLunge::`scalar_deleting_destructor'; names another function)
+0090129c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090135e   RELOCATION_MATCH PASS   CAIStateGroup_IceTrollPoundGroundAttack
+009013d4   WARN STANDIN_LEAF ??_GCAIStateGroup_IceTrollIcicleAssault@@UAEPAXI@Z (catalog CAIStateGroup_IceTrollIcicleAssault::`scalar_deleting_destructor'; names another function)
+009013d4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009018b8   RELOCATION_MATCH PASS   CAIStateGroup_Thunder
+00901e85   RELOCATION_MATCH PASS   CAIStateGroup_SummonerSummon
+00903095   RELOCATION_MATCH PASS   CAIStateGroup_JackOfBladesStage2
+00903296   WARN STANDIN_LEAF ??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z (catalog CAIStateGroup_JackOfBladesStage2::`scalar_deleting_destructor'; names another function)
+00903296   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  0090043a RELOCATION_MATCH CAIStateGroup_FollowPlayer::??_GCAIStateGroup_FollowPlayer@@UAEPAXI@Z
+  00900647 RELOCATION_MATCH CAIStateGroup_JackDragon::??0CAIStateGroup_JackDragon@@QAE@XZ
+  0090090f RELOCATION_MATCH CAIStateGroup_BriarRoseWillUse::??0CAIStateGroup_BriarRoseWillUse@@QAE@XZ
+  00900adb RELOCATION_MATCH CAIStateGroup_MinionReactToTrespassing::??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z
+  00900eec RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::??0CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE@XZ
+  00900fac RELOCATION_MATCH CAIStateGroup_ReactToDeadLeader::??0CAIStateGroup_ReactToDeadLeader@@QAE@XZ
+  00901226 RELOCATION_MATCH CAIStateGroup_BanditKingCharge::??0CAIStateGroup_BanditKingCharge@@QAE@XZ
+  0090129c RELOCATION_MATCH CAIStateGroup_BanditKingLunge::??_GCAIStateGroup_BanditKingLunge@@UAEPAXI@Z
+  0090135e RELOCATION_MATCH CAIStateGroup_IceTrollPoundGroundAttack::??0CAIStateGroup_IceTrollPoundGroundAttack@@QAE@XZ
+  009013d4 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAssault::??_GCAIStateGroup_IceTrollIcicleAssault@@UAEPAXI@Z
+  009018b8 RELOCATION_MATCH CAIStateGroup_Thunder::??0CAIStateGroup_Thunder@@QAE@XZ
+  00901e85 RELOCATION_MATCH CAIStateGroup_SummonerSummon::??0CAIStateGroup_SummonerSummon@@QAE@XZ
+  00903095 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage2::??0CAIStateGroup_JackOfBladesStage2@@QAE@XZ
+  00903296 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage2::??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z

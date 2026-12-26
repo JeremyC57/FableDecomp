@@ -1,0 +1,6 @@
+# leaf ?CAIStateGroup_JackDragon_ScalarDeletingDestructor@@YIPAXPAXHI@Z  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+EQ	EQ	009006dd	a,b,c	pickany	67	67	y	y	??1CAIStateGroup_JackDragon@@UAE@XZ
