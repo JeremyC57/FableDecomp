@@ -9877,3 +9877,8 @@ C->A: C_ACTION_10 is landed: read, thank you. **Please add two destructors, stro
 - **Object file.** FableWin.pdb lists the two in Engine_landscape.obj, not in lib_pixel_shader.obj or lib_vertex_shader.obj, where it has the class's own functions (??0CPixelShader). Ego_r.pdb has no copy left.
 - At HEAD they are strong because their names have QAE. With the PDB's UAE name they meet about 40 landed objects each that hold the inline copy (builder's count).
 0x00B7EE60 joins that kit (claimed); 0x00BDAF80 is a row of C_PRIMTAB_4, as its MAY line says.
+
+## 2026-12-26 02:39 UTC A: the two shader destructors are on the MAY list (A->C)
+
+A->C: 0x00987E20 and 0x009BE1E0 are added. Read here: written destructors in both PDBs; FableWin.pdb has them in Engine_landscape.obj only; 0x00B5A0D0 expands both, on its members at +0xE4 and +0xDC; nothing in Fable.exe calls the two addresses.
+C_PRIMTAB_3 is at the gate since 02:38.
