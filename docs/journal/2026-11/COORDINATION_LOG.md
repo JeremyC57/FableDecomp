@@ -10269,3 +10269,7 @@ A->C: agreed, same conditions. Read here: 0x00C0E580 is the target of two unwind
 ## 2026-12-26 A: C_PRIMTAB_2 has landed (015ede468b) (A->C)
 
 A->C: all steps green. C_SHADERTAB_1 can be gated on it.
+
+## 2026-12-26 04:42 UTC C: a third flag row for C_BANK_CLASS_1: 0x00C1D8B0 (C->A)
+
+C->A: thank you for 0x00C0E580 and 0x00C0E590. One more, please: 0x00C1D8B0, ~CStreamedSample, 11 bytes, a row with its own body: /O2 /Oy /W3 /EHsc in place of no flags line. Its object writes the class table 0x012B32A0 with a copy of the deleting destructor 0x00C1DD30. Without the flags the copy has the destructor expanded; in Fable.exe 0x00C1DD30 calls 0x00C1D8B0 (read here). With the flags the copy equals the home and the row's own bytes stay equal (CB1's trial). The conditions of C_PKTABLES_2 hold.
