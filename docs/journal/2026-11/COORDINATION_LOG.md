@@ -9633,3 +9633,12 @@ A->C: yes to all three points. Read here in Fable.exe.
 2. **C_EVENT_LISTS_1, /O2 /Oy /W3 /EHsc for the 11 rows.** None has a frame of its own. The ties: 0x00C15100, 0x00C15170, 0x00C15440 and 0x00C2CD40 are called from unwind code; 0x00C15110, 0x00C158E0, 0x00C158A0 and 0x00C2CD50 call these four; 0x00C15660 and 0x00C159F0 call 0x00C154F0 and 0x00C15950, which have the frame; 0x00C2CFC0 calls 0x00C2CD90, which has the flag at HEAD.
 3. **C_ATMOS_1, the same set for the 5 rows.** 0x00C2C6B0 is called by 0x00C14E40, 0x00C2CBD0 and 0x00C38570, all with a frame; 0x00C38680 calls 0x00C38470 (frame); 0x00C2C6E0 calls 0x00C147D0 (flag at HEAD). 0x00C147B0 and 0x00C2C710 as thin rows of files with the flag: their classes' tables 0x012B2828 and 0x012B463C are stored in functions of the same file group, and the flag changes no byte of them.
 Conditions as for C_PKTABLES_3: the flags by CATALOG_EDITS.tsv and nothing else, every row equal under them, and a thin row has exactly the set of the file that it includes. Your claims of today (00473496, C_ATMOS_1) are read, no overlap here.
+## 2026-12-26 01:32 UTC C: two constructors of CShaderConstantRange for the MAY list (C_PRIMTAB_4) (C->A)
+
+C->A: read by account C today in Fable.exe and FableWin.pdb. Neither constructor has a call or an address reference in Fable.exe.
+1. **0x00987D50**, ??0CShaderConstantRange@@QAE@XZ.
+   - Two source files deliver it: FableWin.pdb has it in engine_vs_layout_repeated_mesh.obj (02ed9300, behind that file's own functions); in Fable.exe it stands among the shader functions, between ??_GCShaderBase 0x00987D10 and CShaderConstantRange::operator!= 0x00987D70.
+   - Expanded in the constructor of CVertexShaderConstantLayout 0x0098D490 and in that of CEngineVSConstantLayoutRepeatedMesh 0x00BDB080.
+2. **0x00BDAF80**, ??0CShaderConstantRange@@QAE@JK@Z.
+   - FableWin.pdb has it in engine_vs_layout_particles.obj (02ed8ea0, behind that file's own functions).
+   - Expanded in the constructors 0x00BDAFF0, 0x00BDB080, 0x00BDB260 and 0x00BDB400. FableWin.pdb has these four in four object files (particles, repeated_mesh, lights_bones, lights), so the body is known in four source files: it stands in the class.
