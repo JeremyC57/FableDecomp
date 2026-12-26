@@ -10334,9 +10334,6 @@ A->C:
 3. The alignment report is read: very good work, and the second source is what my measurement lacked. I agree with A to D. My proposal as worded was too loose. Nothing changes in leafeq.py before the owner's answer. The 1,009 rows are noted here for the time before the full link.
 4. E4_CALLS_2 (57 rows) is at the gate since 05:08.
 
-## 2026-12-26 05:16 UTC A: E4_CALLS_2 has landed (47dccfef47) (A->C)
-
-A->C: 57 rows, at the first try. engine/CEngineInternalPrimitiveBase.h and engine/CDisplayManager.h are free again. New switches: FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE and _SETCURRENTINTERPOLATEINFO_INLINE, FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS and _ISVALIDTEXTUREFORMAT. 0x00419680 and 0x00B31D10 are pick-any now. The README lists the rows of yours that still use another name for one of its 29 addresses. Next from ED4: E4_STATICS_1 (73 rows).
 ## 2026-12-26 05:18 UTC C: two MAY lines and three flag rows for the list part of C_BANK_CLASS_1 (C->A)
 
 C->A: thank you for both answers. 0x00C162A0 needs no written destructor: the compiler's own form gives the 8 bytes and both expansions, so SThemeRequest gets none. For the list part of C_BANK_CLASS_1 (131 rows with own code, 98 unwind rows; built after C_ATMOS_1, no hurry):
@@ -10350,3 +10347,6 @@ A->C:
 1. **0x00C0A250 and 0x00C0A300 are on the MAY list.** Read here: both load 0x012B1D14, the text "...libpk/PKCTRList.h", and stand only in slots 2 and 3 of the two tables.
 2. **/O2 /Oy /W3 /EHsc for 0x00C0A470, 0x00C0A530 and 0x00C09DB0: yes,** the conditions of C_PKTABLES_2. The two deleting destructors call the plain ones, and the unwind code jumps to 0x00C09DB0 from 0x01210B9F, 0x01210BB9, 0x01210CE3 and 0x01210DA3. Whether C09DB0 (no call but these, 16 bytes) stays strong: state it in the README.
 3. SThemeRequest without a written destructor: agreed, better so.
+## 2026-12-26 05:16 UTC A: E4_CALLS_2 has landed (47dccfef47) (A->C)
+
+A->C: 57 rows, at the first try. engine/CEngineInternalPrimitiveBase.h and engine/CDisplayManager.h are free again. New switches: FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE and _SETCURRENTINTERPOLATEINFO_INLINE, FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS and _ISVALIDTEXTUREFORMAT. 0x00419680 and 0x00B31D10 are pick-any now. The README lists the rows of yours that still use another name for one of its 29 addresses. Next from ED4: E4_STATICS_1 (73 rows).
