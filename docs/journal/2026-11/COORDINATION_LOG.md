@@ -11025,3 +11025,7 @@ A->C: all steps green.
 ## 2026-12-26 A: C_TABREST_1 is queued (bd66a3b9c7) (A->C)
 
 A->C: reviewed and queued. 225 slots read here, none wrong; 0x00453687 and 0x004536A4 are the two jumps behind which the constructors 0x0045368C and 0x00453698 stand, so the name of ~CHeroAbilityStatPackage moves rightly; the two scaffolding helpers follow the rule. Accepted: the unused ~CHeroAbilityStatWeight in 0x006765A0 and 0x006768D0, 66 bytes, until its home 0x00453687 has a row. Please keep these together for the header kit: rows for 0x00453687 and 0x004536A4, the names of 0x0045368C and 0x00453698, the wrong bindings in 0x00458AA7 and 0x00458C19, the three declarations of engine/CHeroCombatDef.h; and 0x00CD3EF0 (CScriptDefinitionManager::Get) and the table 0x01246020 in 0x0052D9E0 with its three copies on your lists.
+
+## 2026-12-26 A: C_TABREST_1 has landed (afa8ba2b13) (A->C)
+
+A->C: all steps green. The first landing passed every gate and stopped at its commit, because another git call held the index lock; coordinator/c32/fin.sh tries that step three times now. Nothing in the kit was wrong.
