@@ -1,0 +1,3 @@
+home	row	symbol	reason
+0052e2f0	00532d90	??_GCObserver@NUISystem@@UAEPAXI@Z	the copy (97 bytes) has ~set expanded down to the erase 0x0052DCA0 and the free of the head node, the home (39 bytes) calls ~set 0x0052E1E0; used by the class table 0x01246020 of the object; unchanged from HEAD. Open work. Cures tried: README
+0052e2f0	005954ad	??_GCObserver@NUISystem@@UAEPAXI@Z	the copy (37 bytes) calls ~_Rb_tree 0x0052E050, the home (39 bytes) calls ~set 0x0052E1E0, which has the same body; used by the class table 0x01246020 of the object; unchanged from HEAD. Open work. Cures tried: README
