@@ -1,5 +1,5 @@
 # vt6.sh KIT [ROW..] : gate step 6 (class tables) on the trial objects: r/KIT/cmp/ROW.head.obj against r/KIT/e/ROW.obj; names of the kit from new_names.tsv; VT_GONE.tsv of extra/KIT. Output r/KIT/vt6.txt
-S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e.sh; K=$1; shift; R=$L/r/$K; D=$R/vt6; mkdir -p $D/em; W=$S/wt_cb2_g; cd $W; LC=$LT/coordinator; [ -f $LC/vtgate2.py ] || LC=$W/tools/decomp_pipeline/linux_lane/lane_tools/coordinator
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e.sh; K=$1; shift; R=$L/r/$K; D=$R/vt6; mkdir -p $D/em; W=$S/wt_cb2_h; cd $W; LC=$LT/coordinator; [ -f $LC/vtgate2.py ] || LC=$W/tools/decomp_pipeline/linux_lane/lane_tools/coordinator
 export FABLE_ROOT=$W; X=$D/extra.tsv; cp $R/new_names.tsv $X 2>/dev/null || : > $X; G=$L/extra/$K/VT_GONE.tsv; [ -f $G ] || { G=$D/none.tsv; printf 'address\thead_table\temitter\temitter_table\n' > $G; }
 export VTG_HEAD_BINDINGS=$W/rebuild/oracles/reloc_bindings.tsv; : > $R/vt6.txt
 for a in ${@:-$(cat $R/in.txt)}; do o=$R/e/$a.obj; h=$R/cmp/$a.head.obj; [ -f $o ] || { echo "$a no object" >> $R/vt6.txt; continue; }

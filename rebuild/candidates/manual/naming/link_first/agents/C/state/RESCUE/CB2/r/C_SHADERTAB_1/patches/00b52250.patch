@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+index 221d262..9b9618e 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+@@ -14,6 +14,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER

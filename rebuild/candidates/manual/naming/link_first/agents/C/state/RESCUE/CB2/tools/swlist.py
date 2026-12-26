@@ -7,8 +7,8 @@ def swl(K):
         h='engine/'+os.path.basename(f); t=open(f,errors='replace').read(); p=subprocess.run(['git','-C',S+'wt_cb2_h','show','HEAD:rebuild/include/'+h],capture_output=True)
         o=p.stdout.decode('latin-1') if p.returncode==0 else None
         if o is None: new.append(h)
-        for m in sorted({x for x in re.findall(r'#\s*(?:ifdef|ifndef|if).*?\b(FABLE_RETAIL_\w+)',t)}-set(re.findall(r'\bFABLE_RETAIL_\w+',o or ''))):
-            if re.search(r'#define %s\b'%m,t) and not re.search(r'#ifdef %s\b'%m,t): continue
+        for m in sorted({x for l in re.findall(r'#\s*(?:ifdef|ifndef|elif|if)\b(.*)',t) for x in re.findall(r'\bFABLE_RETAIL_\w+',l.split('//')[0])}-set(re.findall(r'\bFABLE_RETAIL_\w+',o or ''))):
+            if re.search(r'#define %s\b'%m,t) and not re.search(r'#(?:ifdef|(?:el)?if defined\() ?%s\b'%m,t): continue
             out.append((h,m,sorted(a for a,x in E.items() if re.search(r'#define %s\b'%m,x))))
     return out,new
 if __name__=='__main__':

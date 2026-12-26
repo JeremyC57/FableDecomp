@@ -13,8 +13,8 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
 #include "engine/NEntityEvents_CEventHeroHasBeenSpottedPickpocketing.h"
 namespace {
-// Scaffolding, not retail: the compiler writes the class table and the deleting destructor in it where an object is made.
-void* MakeOne(const NEntityEvents::CEventHeroHasBeenSpottedPickpocketing& event)
+// The compiler writes the class table and the deleting destructor in it where an object is made.
+void* MakeOne(const NEntityEvents::CEventHeroHasBeenSpottedPickpocketing& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
 {
     return new NEntityEvents::CEventHeroHasBeenSpottedPickpocketing(event);
 }

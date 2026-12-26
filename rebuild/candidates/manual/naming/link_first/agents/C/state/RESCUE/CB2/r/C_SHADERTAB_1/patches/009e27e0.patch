@@ -1,0 +1,58 @@
+diff --git a/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp b/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp
+index 3ae23ee..c01c91e 100644
+--- a/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp
++++ b/rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp
+@@ -1,4 +1,5 @@
+ // CVertexBufferBase::CVertexBufferBase() -- CBaseClassNonCopyable(), no D3D buffer, zero length/type/stride, own vtable, identity compression params (scale 1, bias 0)
++// Leaf: ??0CVertexBufferBase@@IAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E27E0, length 61 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (manifest label "CBase").
+ // Vtable 0x0129BA08 = CVertexBufferBase (rtti-vtables.tsv); the manifest's "CCompressedMemory
+@@ -10,39 +11,11 @@
+ // sink below the vtable store.
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-struct IDirect3DVertexBuffer9;
++#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
++#include "engine/CVertexBufferBase.h"
+ 
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-    protected: CBaseClassNonCopyable(); public:                                    // 0x0099A2F0
+-};
+-
+-class CVertexCompressionParams { public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;           // +0x00..+0x0c
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;               // +0x10..+0x1c
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f)
+-        , PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f)
+-    {
+-    }
+-};
+-
+-struct CVertexBufferBase : CBaseClassNonCopyable {
+-    IDirect3DVertexBuffer9*  PVertexBuffer;                     // +0x04
+-    unsigned long            Length;                            // +0x08
+-    long                     Type;                              // +0x0c (EVertexType)
+-    unsigned char            Stride;                            // +0x10
+-    CVertexCompressionParams CompressionParams;                 // +0x14
+-    virtual void v00();                                         // own vtable 0x0129BA08
+-    CVertexBufferBase();
+-};
+-
+-CVertexBufferBase::CVertexBufferBase()
+-    : CBaseClassNonCopyable()
+-    , PVertexBuffer(0)
+-    , Length(0)
+-    , Type(0)
+-    , Stride(0)
+-    , CompressionParams()
+-{
+-}
+\ No newline at end of file
++// The constructor is a protected member of an abstract class, with its body in the class. A derived class without a table of its own makes the compiler write it out of line.
++#pragma inline_depth(0)
++class __declspec(novtable) CVertexBufferBaseScaffold : public CVertexBufferBase { public: CVertexBufferBaseScaffold(); };   // Fidelity: scaffolding, not retail
++CVertexBufferBaseScaffold::CVertexBufferBaseScaffold() { }   // Fidelity: scaffolding, not retail; the use of the constructor
++#pragma inline_depth()

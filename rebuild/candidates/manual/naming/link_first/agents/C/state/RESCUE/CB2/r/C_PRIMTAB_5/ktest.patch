@@ -1,0 +1,774 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
+index 694c909..eae2fee 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
+@@ -1,7 +1,6 @@
+ // NParticleEngine::CPSCAttractor::CPSCAttractor() -- CPSCBase base, enabled / not param-positioned, linear fall-off 0, unit radius and force, empty user-point array
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B18020, length 53 bytes.
+ // Leaf: ??0CPSCAttractor@NParticleEngine@@QAE@XZ
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Callees: NParticleEngine::CPSCBase::CPSCBase @ 0x00AF2620. Vtable 0x012A04AC = NParticleEngine::CPSCAttractor.
+ // Layout (Ego_r.pdb): AttractorEnabled / AttractorUseParamPosition bits at +0xc, AttractorInfluenceFallOff
+ // +0x10, AttractorPositionParam +0x14 and AttractorPositionParamName +0x18 (left unset),
+@@ -10,44 +9,11 @@
+ // Shape: the bit-fields are mem-initialisers (a body assignment sinks the read-modify-write to the
+ // end); with the fall-off zero they are scheduled before the vtable store, the two 1.0f floats
+ // (`mov ecx,3F800000h`) and the array's inline constructor follow it.
+-struct CBase {
+-    virtual ~CBase();
+-    CBase();                                // 0x0099A2F0
+-};
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCATTRACTOR_INTERPOLATE_PASS30
++#include "engine/CPSCAttractor.h"
+ 
+ namespace NParticleEngine {
+-class CParticleSystem;
+-
+-class CPSCBase : public CBase { public:                   // vtable 0x0129F3F4
+-    CParticleSystem* ParticleSystem;        // +0x04
+-    bool             UpdateStarted : 1;     // +0x08 bit 0
+-    bool             Initialised : 1;       // +0x08 bit 1
+-    CPSCBase();                             // 0x00AF2620
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-struct C3DVectorArray {                     // retail CArray<C3DVector> (12 bytes)
+-    C3DVector* m_pData;
+-    C3DVector* m_pLast;
+-    C3DVector* m_pEnd;
+-    C3DVectorArray() : m_pData(0), m_pLast(0), m_pEnd(0) { }
+-};
+-
+-class CPSCAttractor : public CPSCBase { public:           // vtable 0x012A04AC
+-    bool           AttractorEnabled : 1;            // +0x0c bit 0
+-    bool           AttractorUseParamPosition : 1;   // +0x0c bit 1
+-    long           AttractorInfluenceFallOff;       // +0x10
+-    unsigned long  AttractorPositionParam;          // +0x14
+-    unsigned long  AttractorPositionParamName;      // +0x18
+-    float          AttractorInfluenceRadius;        // +0x1c
+-    float          AttractorInfluenceForce;         // +0x20
+-    C3DVectorArray AttractorUserPointsArray;        // +0x24
+-    CPSCAttractor();
+-public:
+-    virtual ~CPSCAttractor();   // 0x00B18780, called by the deleting destructor 0x00B18760 in slot 0
+-};
+-
+ CPSCAttractor::CPSCAttractor()
+     : AttractorEnabled(true)
+     , AttractorUseParamPosition(false)
+@@ -56,4 +22,4 @@ CPSCAttractor::CPSCAttractor()
+     , AttractorInfluenceForce(1.0f)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp
+index 55b63f6..1f2157e 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp
+@@ -1,14 +1,5 @@
+-struct CPSCAttractor {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCAttractor_dtor(CPSCAttractor* attractor);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCAttractor_scalar_deleting_destructor(CPSCAttractor* attractor, int edx_unused, unsigned int flags)
+-{
+-    CPSCAttractor_dtor(attractor);
+-    if (flags & 1)
+-        operator delete(attractor);
+-    return attractor;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCAttractor::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A04AC: run the destructor 0x00B18780, then free the object when flag bit 0 is set
++// Leaf: ??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B18760, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B18020, included below with no code of its own (Option S).
++#include "../src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp
+index 170e033..9705d7f 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp
+@@ -1,7 +1,5 @@
+ // NParticleEngine::CPSCLight::CPSCLight() -- particle light component: CPSCBase base, lifetime/respawn timers and radii, the light flags (enabled + start colour), black fade colour, white start/mid/end colours, an empty primitive handle and an emptied user-point array
+ // Leaf: ??0CPSCLight@NParticleEngine@@QAE@XZ
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1A640, length 192 bytes. Vtable 0x012A0624 (RTTI NParticleEngine::CPSCLight).
+ // Callees: NParticleEngine::CPSCBase::CPSCBase @ 0x00AF2620, CBaseClass::CBaseClass @ 0x0099A2D0 (the handle's base),
+ //          SGI __copy<12-byte> @ 0x0074CA20 (the array's clear(): erase(begin, end) = `last = copy(end, end, begin)`,
+@@ -15,76 +13,17 @@
+ // into a B,G,R,A byte layout. The array constructor zeroes the three pointers and then clears; its third word
+ // is STLport's alloc proxy (a member with its own constructor): with three plain pointers VC7.1 forwards the
+ // zero stores into the __copy arguments, the proxy makes it re-load [esi+64h]/[esi+60h] as retail.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#include "engine/CEnginePrimitiveHandle.h"
+-
+-class CRGBColour { public:                               // B,G,R,A bytes over a packed 32-bit colour (4-aligned)
+-    union {
+-        struct { unsigned char B, G, R, A; };
+-        unsigned long Colour;
+-    };
+-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-#include "engine/CArray.h"
+-
+-template<class T> struct SAllocProxy { T* _M_data; SAllocProxy(T* p) : _M_data(p) { } };
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#define FABLE_RETAIL_CPSCLIGHT_CTOR
++#include "engine/CPSCLight.h"
+ 
+ namespace NParticleEngine {
+-class CParticleSystem;
+-
+-class CPSCBase { public:                                  // vtable 0x0129F3F4
+-    virtual void v000();
+-    CParticleSystem* ParticleSystem;               // +0x04
+-    bool             UpdateStarted : 1;            // +0x08 bit 0
+-    bool             Initialised : 1;              // +0x08 bit 1
+-    CPSCBase();                                    // 0x00AF2620
+-};
+-
+-class CPSCLight : public CPSCBase { public:                      // vtable 0x012A0624
+-    long          LightLifeTimer;                  // +0x0c
+-    long          LightRespawnDelayTimer;          // +0x10
+-    bool          LightIsAlive;                    // +0x14
+-    unsigned long LightPositionParam;              // +0x18
+-    float         LightLifeSecs;                   // +0x1c
+-    float         LightRespawnDelaySecs;           // +0x20
+-    float         LightStartTime;                  // +0x24
+-    float         LightTimelineSecs;               // +0x28
+-    float         LightStartRenderWorldRadius;     // +0x2c
+-    float         LightEndRenderWorldRadius;       // +0x30
+-    long          LightAttenuationFactor;          // +0x34
+-    long          LightFadeInEndInteger;           // +0x38
+-    long          LightFadeOutBeginInteger;        // +0x3c
+-    float         LightWorldRadiusFadeMinimum;     // +0x40
+-    CRGBColour    LightColourFadeMinimum;          // +0x44
+-    bool          LightWorldRadiusFadeEnable : 1;  // +0x48 bit 0
+-    bool          LightUseLifeSecs : 1;            // +0x48 bit 1
+-    bool          LightEnabled : 1;                // +0x48 bit 2
+-    bool          LightRespawns : 1;               // +0x48 bit 3
+-    bool          LightColourFadeEnable : 1;       // +0x48 bit 4
+-    bool          LightUseStartColour : 1;         // +0x48 bit 5
+-    bool          LightUseMidColour : 1;           // +0x48 bit 6
+-    bool          LightUseEndColour : 1;           // +0x48 bit 7
+-    bool          LightUseFadeColour : 1;          // +0x49 bit 0
+-    bool          LightUseTimelineSecs : 1;        // +0x49 bit 1
+-    bool          StartedTimer : 1;                // +0x49 bit 2
+-    CRGBColour    LightStartColour;                // +0x4c
+-    CRGBColour    LightMidColour;                  // +0x50
+-    CRGBColour    LightEndColour;                  // +0x54
+-    CEnginePrimitiveHandle PrimHandle;             // +0x58
+-    CArray<C3DVector>      LightUserPointsArray;   // +0x60
+-    CPSCLight();
+-};
+-
+ CPSCLight::CPSCLight()
+     : LightLifeTimer(0)
+     , LightRespawnDelayTimer(0)
+@@ -117,4 +56,4 @@ CPSCLight::CPSCLight()
+ {
+     LightUserPointsArray.clear();
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp b/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp
+index e025308..c015a88 100644
+--- a/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp
++++ b/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp
+@@ -1,20 +1,21 @@
+-// _global::GetName_Light() -- returns "Light" as a CCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AE40, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+-//
+-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "Light" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+-// name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++// NParticleEngine::CPSCLight::GetGUIName() const @ 0x00B1AE40 -- returns the component's editor name "Light" as a CCharString by value
++// Leaf: ?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AE40, 25 bytes.
++// Identity: slot 6 of the class table 0x012A0624, which RTTI gives to NParticleEngine::CPSCLight; Ego_r.pdb and FableWin.pdb name the slot.
++//   Was a method of a local class global_Methods, GetName_Light.
++// Body: the literal "Light" and the length -1 (strlen) go to CCharString::CCharString(const char*, long) 0x0099EBF0 on the hidden return slot; `this` is unused.
+ #include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#define FABLE_RETAIL_CPSCLIGHT_CTOR
++#include "engine/CPSCLight.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_Light();
+-};
+-
+-CCharString global_Methods::GetName_Light()
++CCharString NParticleEngine::CPSCLight::GetGUIName() const
+ {
+     return CCharString("Light", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+index 97cf69d..f8f9bee 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+@@ -1,14 +1,5 @@
+-struct CPSCLight {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCLight_dtor(CPSCLight* light);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCLight_scalar_deleting_destructor(CPSCLight* light, int edx_unused, unsigned int flags)
+-{
+-    CPSCLight_dtor(light);
+-    if (flags & 1)
+-        operator delete(light);
+-    return light;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCLight::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0624: run the destructor 0x00B1AEB0, then free the object when flag bit 0 is set
++// Leaf: ??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1AE90, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B1A640, included below with no code of its own (Option S).
++#include "../src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetComponentCost_00b1af40.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetComponentCost_00b1af40.cpp
+index 08bd70e..aa8a1c2 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetComponentCost_00b1af40.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetComponentCost_00b1af40.cpp
+@@ -1,3 +1,15 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00b202c0();
+-extern "C" void CPSCSpline_GetComponentCost() { ForwardTarget_00b202c0(); }
+\ No newline at end of file
++// NParticleEngine::CPSCSpline::GetComponentCost(CParticleSystemCost& component_cost, const CParticleSystem& system, const float max_particle_count, const float max_decal_count) -- the base class's cost
++// Leaf: ?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AF40, 5 bytes: a jump to CPSCSplineBase::GetComponentCost 0x00B202C0 with the same arguments.
++// Identity: slot 20 of the class table 0x012A0934, which RTTI gives to NParticleEngine::CPSCSpline; Ego_r.pdb and FableWin.pdb name the slot.
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
++#include "engine/CPSCSpline.h"
++
++namespace NParticleEngine {
++void CPSCSpline::GetComponentCost(CParticleSystemCost& component_cost, const CParticleSystem& system, const float max_particle_count, const float max_decal_count)
++{
++    CPSCSplineBase::GetComponentCost(component_cost, system, max_particle_count, max_decal_count);
++}
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetUpdateParam_00b1b030.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetUpdateParam_00b1b030.cpp
+index 0ff2eb9..b5e410c 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetUpdateParam_00b1b030.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetUpdateParam_00b1b030.cpp
+@@ -1,68 +1,33 @@
+-// NParticleEngine::CPSCSpline::GetUpdateParam(C3DVector* position, long, float timeScale, long, CParticleUpdateParameters& params, long) -- spline-follow component: make sure the per-update setup ran, advance along the spline by elapsed time x (speed / control-point count) x scale (backwards while bouncing in reverse), and fetch the point there
+-// Leaf: ?GetUpdateParam@CPSCSpline@NParticleEngine
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Naming wave 35c (caller respell): calls 0x00AEAA00 under its PDB name NParticleEngine::GetOneOverTickRate (?GetOneOverTickRate@NParticleEngine@@YIMXZ; no arguments, so the __fastcall call site is unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1B030, length 130 bytes (padded to 144). Virtual: slot 1 of
+-// NParticleEngine::CPSCSpline's vtable 0x012A0934 (`ret 18h`, six stack arguments; the second, fourth and sixth are unused).
+-// Callees: virtual slot 8 (+0x20) on `this` (the update set-up, taking the parameters), the global particle frame time
+-//          getter @ 0x00AEAA00 (fld of the float @ 0x01399508; manifest "GetMaxDrawDistance"),
+-//          CPSCSplineBase::GetPointAtPos(CParticleUpdateParameters&, C3DVector*, float, float) @ 0x00B21940.
+-// Layout: retail CPSCBase (0xc): UpdateStarted bit 0 of +8; CPSCSplineBase (0x34): Spline control points vector +0x10/+0x14
+-// (12-byte C3DVector elements); CPSCSpline: SplineCurrentPosition +0x34, ReverseSpline +0x38, SplineBounce +0x39,
+-// SplineAnimSpeed +0x3c (PDB offsets are 4 higher).
+-// Shape: the frame time is a named float local (called before the count is formed, kept on the FPU); the control-point
+-// count is a signed size() converted through the dead params slot; the step is `time * (speed / count) * scale`; bounce-and-reverse subtracts, the else arm adds (`step + current`).
+-#include "engine/C3DVector.h"
+-struct CParticleUpdateParameters;
+-namespace NParticleEngine { float __fastcall GetOneOverTickRate(); }   // 0x00AEAA00
++// NParticleEngine::CPSCSpline::GetUpdateParam(C3DVector& dest, unsigned long, float interp, bool, const CParticleUpdateParameters<unsigned long, unsigned long>& params, unsigned long) -- the spline-follow component: start the update if needed, step along the spline and read the point there
++// Leaf: ?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1B030, length 130 bytes (padded to 144).
++// Identity: slot 1 of the class table 0x012A0934, which RTTI gives to NParticleEngine::CPSCSpline (`ret 18h`, six stack arguments; the second, fourth and sixth are
++//   unused); Ego_r.pdb and FableWin.pdb name the slot.
++// Callees: virtual slot 8 (+0x20) of `this` (StartUpdate, with the parameters), NParticleEngine::GetOneOverTickRate @ 0x00AEAA00 (fld of the float @ 0x01399508),
++//          CPSCSplineBase::GetPointAtPos @ 0x00B21940.
++// Shape: the frame time is a named float local (called before the count is formed, kept on the FPU); the control-point count is a signed size() converted through
++// the dead params slot; the step is `time * (speed / count) * scale`; bounce-and-reverse subtracts, the else arm adds (`step + current`).
++#define FABLE_RETAIL_CPSCBASE_GETUPDATESTARTED_PASS27
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
++#include "engine/CPSCSpline.h"
+ 
+ namespace NParticleEngine {
+-class CParticleSystem;
+-class CPSCBase { public:
+-    virtual ~CPSCBase();                                                    // slot 0
+-    virtual bool GetUpdateParam(C3DVector* position, long unused1, float timeScale, long unused2,
+-                                CParticleUpdateParameters& params, long unused3);   // slot 1
+-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void SetupUpdate(CParticleUpdateParameters& params);             // slot 8 (+0x20)
+-    CParticleSystem* ParticleSystem;        // +0x04
+-    bool             UpdateStarted : 1;     // +0x08 bit 0
+-    bool             Initialised : 1;       // +0x08 bit 1
+-};
+-class CPSCSplineBase : public CPSCBase { public:
+-    float      SplineAnimSpeedBase;         // +0x0c
+-    C3DVector* m_controlFirst;              // +0x10 Spline.ControlPoints
+-    C3DVector* m_controlLast;               // +0x14
+-    C3DVector* m_controlEnd;                // +0x18
+-    float      Tension;                     // +0x1c
+-    bool       EndPointsConnected;          // +0x20
+-    void*      SplineRandomOffsetData[2];   // +0x24
+-    void*      SplinePosParamData[2];       // +0x2c
+-    long GetControlPointCount() const { return m_controlLast - m_controlFirst; }
+-    void GetPointAtPos(CParticleUpdateParameters& params, C3DVector* position, float splinePos, float timeScale);   // 0x00B21940
+-};
+-class CPSCSpline : public CPSCSplineBase { public:        // vtable 0x012A0934
+-    float SplineCurrentPosition;            // +0x34
+-    bool  ReverseSpline;                    // +0x38
+-    bool  SplineBounce;                     // +0x39
+-    bool  ScaleSplineSpeed;                 // +0x3a
+-    float SplineAnimSpeed;                  // +0x3c
+-    virtual bool GetUpdateParam(C3DVector* position, long unused1, float timeScale, long unused2,
+-                                CParticleUpdateParameters& params, long unused3);
+-};
++float FABLE_FASTCALL GetOneOverTickRate();                   // 0x00AEAA00
+ 
+-bool CPSCSpline::GetUpdateParam(C3DVector* position, long, float timeScale, long,
+-                                CParticleUpdateParameters& params, long)
++bool CPSCSpline::GetUpdateParam(C3DVector& dest, unsigned long, float interp, bool, const CParticleUpdateParameters<unsigned long, unsigned long>& params, unsigned long)
+ {
+-    if (!UpdateStarted)
+-        SetupUpdate(params);
+-    float frameTime = NParticleEngine::GetOneOverTickRate();
+-    float step = frameTime * (SplineAnimSpeed / GetControlPointCount()) * timeScale;
+-    float splinePos;
++    if (!GetUpdateStarted())
++        StartUpdate(params);
++    float frame_time = GetOneOverTickRate();
++    float step = frame_time * (SplineAnimSpeed / Spline.GetControlPointCount()) * interp;
++    float spline_pos;
+     if (SplineBounce && ReverseSpline)
+-        splinePos = SplineCurrentPosition - step;
++        spline_pos = SplineCurrentPosition - step;
+     else
+-        splinePos = step + SplineCurrentPosition;
+-    GetPointAtPos(params, position, splinePos, timeScale);
++        spline_pos = step + SplineCurrentPosition;
++    GetPointAtPos(params, dest, spline_pos, interp);
+     return true;
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp
+index 48a97e9..b1ccce9 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp
+@@ -4,30 +4,19 @@
+ // Manifest label "CGameJoystickManager::CGameJoystickManager" is propagated; the vtable names the class.
+ // Shape: the stores are not in offset order (+0x3c before +0x34), so they are body assignments in source order rather than an
+ // initialiser list (which VC emits in declaration order); all of them precede the vtable store.
+-// Leaf: ??0CPSCSpline
+-namespace NParticleEngine {
+-class CPSCSplineBase { public:
+-    virtual ~CPSCSplineBase();
+-    unsigned char _body[0x30];                      // +0x04 .. +0x34
+-    CPSCSplineBase();                               // 0x00B21530
+-};
+-
+-class CPSCSpline : public CPSCSplineBase { public:
+-    long m_pointCount;                              // +0x34
+-    bool m_looped;                                  // +0x38
+-    bool m_dirty;                                   // +0x39
+-    bool m_closed;                                  // +0x3a
+-    unsigned char _pad3b;                           // +0x3b
+-    long m_pCurrentPoint;                           // +0x3c
+-    CPSCSpline();
+-};
++// Leaf: ??0CPSCSpline@NParticleEngine@@QAE@XZ
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
++#include "engine/CPSCSpline.h"
+ 
++namespace NParticleEngine {
+ CPSCSpline::CPSCSpline()
+ {
+-    m_pCurrentPoint = 0;
+-    m_pointCount = 0;
+-    m_dirty = false;
+-    m_looped = false;
+-    m_closed = false;
++    SplineAnimSpeed = 0;
++    SplineCurrentPosition = 0;
++    SplineBounce = false;
++    ReverseSpline = false;
++    ScaleSplineSpeed = false;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470.cpp
+index 2ac1441..5720180 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470.cpp
+@@ -1,5 +1,5 @@
+ // NParticleEngine::CPSCSpline::GetGUIName() -- the component's editor name: "Spline"
+-// Leaf: ?GetGUIName@CPSCSpline@NParticleEngine@@
++// Leaf: ?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ
+ // Literal (NF418, 2026-11-25): was extern data `g_actionName_str` (table ?g_actionName_str@@3PADA -> 0x0129F608); now spelled at the use site:
+ //   "Spline", retail's pooled literal at 0x0129F608 (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
+ // Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/b1/CActionDoCreatureAction_GetActionName_00b1b470.cpp: vtable slot 6 of NParticleEngine::CPSCSpline; Ego_r.pdb lists GetGUIName / StaticGetGUIName on the particle component classes; literal "Spline"
+@@ -14,11 +14,11 @@ class CCharString { public:
+ 
+ namespace NParticleEngine {
+ class CPSCSpline { public:
+-    CCharString GetGUIName();
++    virtual CCharString GetGUIName() const;
+ };
+ }
+ 
+-CCharString NParticleEngine::CPSCSpline::GetGUIName()
++CCharString NParticleEngine::CPSCSpline::GetGUIName() const
+ {
+     return CCharString("Spline", -1);
+ }
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp
+index b143c7d..0102635 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_scalardeletingdestructor_00b1b490.cpp
+@@ -1,14 +1,5 @@
+-struct CPSCSpline {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCSpline_dtor(CPSCSpline* spline);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCSpline_scalar_deleting_destructor(CPSCSpline* spline, int edx_unused, unsigned int flags)
+-{
+-    CPSCSpline_dtor(spline);
+-    if (flags & 1)
+-        operator delete(spline);
+-    return spline;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCSpline::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0934: run the implicit destructor, which is a call of ~CPSCSplineBase 0x00B0A060, then free the object when flag bit 0 is set
++// Leaf: ??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1B490, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B1B350, included below with no code of its own (Option S).
++#include "../src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp"
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_GetComponentCost_00b202c0.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_GetComponentCost_00b202c0.cpp
+index 430eb77..7e37ac9 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_GetComponentCost_00b202c0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_GetComponentCost_00b202c0.cpp
+@@ -1,2 +1,14 @@
+-struct C00b202c0 { int x; void GetComponentCost(int cost, int p1, int p2, int p3); };
+-void C00b202c0::GetComponentCost(int cost, int p1, int p2, int p3){ }
+\ No newline at end of file
++// NParticleEngine::CPSCSplineBase::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) -- empty: a spline alone draws nothing
++// Leaf: ?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B202C0, 3 bytes, `ret 10h`.
++// Identity: slot 20 of the class table 0x012A0B14, which RTTI gives to NParticleEngine::CPSCSplineBase; Ego_r.pdb and FableWin.pdb name the slot.
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
++#include "engine/CPSCSplineBase.h"
++
++namespace NParticleEngine {
++void CPSCSplineBase::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float)
++{
++}
++}
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b21530.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b21530.cpp
+index 8e18631..0d7354b 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b21530.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b21530.cpp
+@@ -1,7 +1,5 @@
+ // NParticleEngine::CPSCSplineBase::CPSCSplineBase() -- particle spline component base: CPSCBase part, a cardinal spline seeded with two zero control points (tension 0.5, ends not connected), and empty random-offset / position-parameter data pointers
+-// Leaf: ??0CPSCSplineBase
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CPSCSplineBase@NParticleEngine@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B21530, length 112 bytes.
+ // Callees: NParticleEngine::CPSCBase::CPSCBase @ 0x00AF2620, CCardinalSpline::CCardinalSpline(const C3DVector&, const C3DVector&,
+ //          float, bool) @ 0x00A56AA0 (manifest "CPSCSplineBase_Initialize"; it zeroes the control-point vector, stores tension and
+@@ -10,43 +8,15 @@
+ // 12-byte vector, Tension, EndPointsConnected), SplineRandomOffsetData +0x24, SplinePosParamData +0x2c (counted pointers).
+ // Shape: the spline is a mem-initialiser with two C3DVector(0,0,0) temporaries (built in the frame after the vtable
+ // store, between the argument pushes); the counted pointers' inline constructors zero their words afterwards.
+-namespace NParticleEngine {
+-class CParticleSystem;
+-struct CBase {
+-    virtual ~CBase();
+-};
+-class CPSCBase : public CBase { public:                   // vtable 0x0129F3F4
+-    CParticleSystem* ParticleSystem;        // +0x04
+-    bool             UpdateStarted : 1;     // +0x08 bit 0
+-    bool             Initialised : 1;       // +0x08 bit 1
+-    CPSCBase();                             // 0x00AF2620
+-};
+-}
+-#include "engine/C3DVector.h"
+-class CCardinalSpline { public:                    // retail 0x14 bytes
+-    C3DVector* m_first;                     // +0x00 ControlPoints (vector)
+-    C3DVector* m_last;                      // +0x04
+-    C3DVector* m_end;                       // +0x08
+-    float      Tension;                     // +0x0c
+-    bool       EndPointsConnected;          // +0x10
+-    CCardinalSpline(const C3DVector& p0, const C3DVector& p1, float tension, bool endPointsConnected);   // 0x00A56AA0
+-};
+-#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CCARDINALSPLINE_TWOPOINT_CTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
++#include "engine/CPSCSplineBase.h"
+ 
+ namespace NParticleEngine {
+-class CPSCSplineBase : public CPSCBase { public:          // vtable 0x012A0B14
+-    class CSplineRandomOffsetData;
+-    class CSplinePosParamData;
+-    float                                    SplineAnimSpeed;           // +0x0c
+-    CCardinalSpline                          Spline;                    // +0x10
+-    CCountedPointer<CSplineRandomOffsetData> SplineRandomOffsetData;    // +0x24
+-    CCountedPointer<CSplinePosParamData>     SplinePosParamData;        // +0x2c
+-    virtual ~CPSCSplineBase();
+-    CPSCSplineBase();
+-};
+-
+ CPSCSplineBase::CPSCSplineBase()
+     : Spline(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(0.0f, 0.0f, 0.0f), 0.5f, false)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_scalardeletingdestructor_00b230c0.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_scalardeletingdestructor_00b230c0.cpp
+index 4ef6aba..aba730e 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_scalardeletingdestructor_00b230c0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_scalardeletingdestructor_00b230c0.cpp
+@@ -1,14 +1,5 @@
+-struct CPSCSplineBase {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCSplineBase_dtor(CPSCSplineBase* spline);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCSplineBase_scalar_deleting_destructor(CPSCSplineBase* spline, int edx_unused, unsigned int flags)
+-{
+-    CPSCSplineBase_dtor(spline);
+-    if (flags & 1)
+-        operator delete(spline);
+-    return spline;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCSplineBase::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0B14: run the destructor 0x00B0A060, then free the object when flag bit 0 is set
++// Leaf: ??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B230C0, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B21530, included below with no code of its own (Option S).
++#include "../src/compiled/00/b2/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b21530.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp
+index 77376af..b4bae21 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp
+@@ -7,85 +7,17 @@
+ // Layout (retail, 12-byte STLport vector, so each CEngineTextureMorph is 0x14 not the PDB 0x18): CResource 0x1C,
+ //   Owner +0x1C, CurrentMorph +0x20, CachedMorph +0x34, MipmapLevel +0x48 (left alone), GraphicFrame +0x4C,
+ //   ManagedTexture +0x50, BankFileIndex +0x58, LastUsedFrame +0x5C, TimeStamp +0x60 (left alone).
+-// Header debt: no engine header models CResource / CEngineTextureMorph / CManagedTexture with constructors.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CResourceList;
+-class CResource {
+-public:
+-    CResource();                                             // 0x009FBEC0
+-    virtual ~CResource();
+-    unsigned char  _base[0x4];                               // +0x04 (CBaseClass-side word)
+-    CResourceList* ResourceList;                             // +0x08
+-    CResource*     PrevResource;                             // +0x0c
+-    CResource*     NextResource;                             // +0x10
+-    unsigned long  ResourceSize;                             // +0x14
+-    unsigned long  LastUsedFrame;                            // +0x18
+-};
+-
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-};
+-}
+-
+-class CCompositeBlendDesc;
+-class CEngineTextureMorph {
+-public:
+-    long                                 OriginalTextureIndex;   // +0x00
+-    long                                 MorphID;                // +0x04
+-    std::vector<CCompositeBlendDesc>     Blends;                 // +0x08
+-    CEngineTextureMorph() : OriginalTextureIndex(0), MorphID(0) { }
+-};
+-class CGraphicFrameData;
+-class CGraphicFrame {
+-public:
+-    CGraphicFrameData* FrameData;
+-    CGraphicFrame() : FrameData(0) { }
+-};
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Data;
+-    CIVCountedPointer() : Data(0) { }
+-};
+-class CManagedTextureData;
+-class CManagedTexture : public CBaseClass {
+-public:
+-    CManagedTexture() { }
+-    virtual ~CManagedTexture();
+-    CIVCountedPointer<CManagedTextureData> Data;             // +0x04
+-};
+-
+-class CEngineSurfaceCompositionManager;
+-class CCompositeSurfaceCache : public CResource {
+-public:
+-    CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner);
+-    virtual ~CCompositeSurfaceCache();
+-    CEngineSurfaceCompositionManager* Owner;                 // +0x1c
+-    CEngineTextureMorph               CurrentMorph;          // +0x20
+-    CEngineTextureMorph               CachedMorph;           // +0x34
+-    unsigned long                     MipmapLevel;           // +0x48
+-    CGraphicFrame                     GraphicFrame;          // +0x4c
+-    CManagedTexture                   ManagedTexture;        // +0x50
+-    unsigned long                     BankFileIndex;         // +0x58
+-    unsigned long                     LastUsedFrame;         // +0x5c
+-    double                            TimeStamp;             // +0x60
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
++#define FABLE_RETAIL_CMANAGEDTEXTURE_LOCK
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
++#include "engine/CCompositeSurfaceCache.h"
+ 
+ CCompositeSurfaceCache::CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner)
+-    : Owner(&owner), BankFileIndex(0), LastUsedFrame(0)
++    : Owner(&owner), CurrentMorph(0, 0), CachedMorph(0, 0), BankFileIndex(0), LastUsedFrame(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+index 584d9e5..ff38895 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CCompositeSurfaceCache { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CCompositeSurfaceCache::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CCompositeSurfaceCache::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A116C: run the destructor 0x00B2B910, then free the object when flag bit 0 is set
++// Leaf: ??_GCCompositeSurfaceCache@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EE00, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B2C400, included below with no code of its own (Option S).
++#include "../src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp"
+diff --git a/rebuild/tests/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470_test.cpp b/rebuild/tests/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470_test.cpp
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCSpline_GetGUIName_00b1b470_test.cpp
+@@ -4,7 +4,7 @@
+ #include <cstdio>
+ #include <cstring>
+ class CCharString { public: char* m_data; CCharString(const char* s, long n); };
+-namespace NParticleEngine { class CPSCSpline { public: CCharString GetGUIName(); }; }
++namespace NParticleEngine { class CPSCSpline { public: virtual CCharString GetGUIName() const; }; }
+ static const char* g_s = 0; static long g_n = 0; static int g_calls = 0; static const void* g_this = 0;
+ CCharString::CCharString(const char* s, long n) { g_s = s; g_n = n; ++g_calls; g_this = this; m_data = 0; }
+ int main()
+diff --git a/rebuild/include/engine/CCardinalSpline.h b/rebuild/include/engine/CCardinalSpline.h
+index cfdd26b..321ae15 100644
+--- a/rebuild/include/engine/CCardinalSpline.h
++++ b/rebuild/include/engine/CCardinalSpline.h
+@@ -8,6 +8,10 @@
+ class CCardinalSpline {
+ public:
+  CCardinalSpline():Tension(0.5f),EndPointsConnected(false){}
++#ifdef FABLE_RETAIL_CCARDINALSPLINE_TWOPOINT_CTOR
++ // Opt-in (row 0x00B21530): Ego_r.pdb and FableWin.pdb ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z, out of line in Fable.exe. Declaration only.
++ CCardinalSpline(const C3DVector& p0,const C3DVector& p1,float tension,bool end_points_connected);   // 0x00A56AA0
++#endif
+ #ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
+  CCardinalSpline(const CArray<C3DVector>& points,float tension=0.5f,bool end_points_connected=false)
+    : ControlPoints(points),Tension(tension),EndPointsConnected(end_points_connected){}
+diff --git a/rebuild/include/engine/CPSCLight.h b/rebuild/include/engine/CPSCLight.h
+index 7b42992..f58137a 100644
+--- a/rebuild/include/engine/CPSCLight.h
++++ b/rebuild/include/engine/CPSCLight.h
+@@ -15,6 +15,29 @@ class CPSCLight:public CPSCBase {public:
+     virtual void PreparePrimitives(float, const CEnginePrimitivePrepareInfo&, CParticleSystem&,
+         const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);
+     float SmoothFadeValue(float) const;
++#endif
++#if defined(FABLE_RETAIL_CPSCLIGHT_CTOR) && !defined(FABLE_RETAIL_CPSCLIGHT_PREPARE_PRIMITIVES_PASS28)
++    // Opt-in (row 0x00B1A640): the constructor, the destructor and the other overrides of the class table 0x012A0624, Ego_r.pdb and FableWin.pdb
++    // names. Kill is the one new slot. Declarations only, no layout change. PreparePrimitives needs the `const float` of CPSCBase: VC7.1 takes
++    // the plain `float` of the PASS28 view as a new virtual function beside slot 13.
++    CPSCLight();
++    virtual ~CPSCLight();                                                                             // slot 0, 0x00B1AEB0
++    virtual CPSCBase* DatabaseClone() const;                                                          // slot 2, 0x00B1AE70
++    virtual CCharString GetClassTypeName() const;                                                     // slot 3, 0x00B1AE00
++    virtual EPSCType GetComponentType() const;                                                        // slot 4, 0x00B1AE20
++    virtual EPSCSubType GetComponentSubType() const;                                                  // slot 5, 0x00B1AE30
++    virtual CCharString GetGUIName() const;                                                           // slot 6, 0x00B1AE40
++    virtual void Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, bool&);   // slot 9, 0x00B18820
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, CParticleSystem&,
++        const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);     // slot 13, 0x00B19C60
++    virtual void InterpolateTo(const CPSCBase&, const float);                                         // slot 14, 0x00B18C60
++    virtual void ReadBinary(CDataInputStream&);                                                       // slot 15, 0x00B193D0
++    virtual void WriteBinary(CDataOutputStream&) const;                                               // slot 16, 0x00B18950
++    virtual void DatabaseCopy(const CPSCBase&);                                                       // slot 18, 0x00B1A700
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&);   // slot 19, 0x00B18AF0
++    virtual void GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float);   // slot 20, 0x00B187D0
++    virtual void EnterTimelineEnd();                                                                  // slot 25, 0x00B1AE60
++    virtual void Kill();                                                                              // slot 32, 0x00B19C20
+ #endif
+     long LightLifeTimer;
+     long LightRespawnDelayTimer;

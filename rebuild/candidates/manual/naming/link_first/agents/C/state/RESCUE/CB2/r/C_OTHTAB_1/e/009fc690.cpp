@@ -13,9 +13,8 @@
 // Shape: members destroyed in reverse order (LoadingQueue +0x40 first). Retail's resource TU defines ~CResource (0x009FC550)
 //   and ~CResourceList (0x009FC5C0) out of line ABOVE this body; VC7.1 expands both here on its own (same-file plain
 //   members), each ending in the CIVCountedPointeeBase / CFailedAllocationHandler vtable stores of their inline base dtors.
-// Header debt: engine/CResourceList.h is flattened (vptr word + Head bytes), so CResourceList and its base
-//   CFailedAllocationHandler (vtable 0x0129B874: slot 0 ??_G 0x009D5140, slot 1 pure HandleFailedAllocation) are local models
-//   with the PDB member names.
+// Classes: engine/CResourceBank.h, engine/CResourceList.h and engine/CFailedAllocationHandler.h (class table 0x0129B874: slot 0 ??_G
+//   0x009D5140, slot 1 pure HandleFailedAllocation).
 // The resource TU's out-of-line members above the bank destructor (retail order).
 // TU: Fable.exe has the three classes CResource, CResourceList and CResourceBank in one unit (0x009FBEC0..0x009FC750). This file holds the destructors and the two constructors of it, which expand each other;
 //   the rows 0x009FC550, 0x009FC570, 0x009FC5C0, 0x009FC5F0, 0x009FC700 and 0x009FC750 only include it (Option S).
@@ -29,8 +28,8 @@
 
 #pragma optimize("s", on)
 namespace {
-// Scaffolding, not retail: the class table of CResource and its deleting destructor 0x004664FF come from a unit that is built for size.
-void* CopyResource(const CResource& resource)
+// The class table of CResource and its deleting destructor 0x004664FF come from a unit that is built for size.
+void* CopyResource(const CResource& resource)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
 {
     return new CResource(resource);
 }

@@ -1,0 +1,12 @@
+00ba80f0	00ba7820	??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z		
+00ba81b0	00b9e8c0	??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z		
+00ba8210	00ba7820	??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z		
+00baa380	00ba7820	??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z		
+00bac6e0	00baa820	??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z		
+00bd94c0	00bd6df0	??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z		
+00bd96f0	00bd6b90	??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z		
+00bd9920	00bd6df0	??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z		
+00bd9a40	00bd6df0	??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z		
+00bd9a70	00bd6b90	??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z		
+00bc67d0	00bc64f0	??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z		
+00b9c710	00b9ab30	??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z		

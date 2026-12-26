@@ -1,5 +1,5 @@
 # CB1 STATE, 2026-12-26 00:46 UTC (newest block)
-- C_PKTABLES_2: built; vtall.sh (tree wt_cb4_t) runs vtk write + second vthead; then: kit tests again in a tree on the head (28 new tests in the stage), pre-check again, `python3 $L/t/step6swap.py C_PKTABLES_2` puts the clean vthead run into the step56 log, README (readme_tabs.py + fillauto.py), ready.sh, shaonly.sh, sha + 42 flags to main.
+- C_PKTABLES_2: built; vtall.sh (tree wt_cb4_t) runs vtk write + second vthead; then: kit tests again in a tree on the head (28 new tests in the stage), pre-check again, (step6swap.py is retired, step6.sh reads VT_ACCEPT.tsv itself), README (readme_tabs.py + fillauto.py), ready.sh, shaonly.sh, sha + 42 flags to main.
 - C_PKTABLES_3: SECOND build (c995ed6457) running in W since 00:35: 00c37990/00c37b90/01214660 were LEFT (local class CAmbientSource); cured by FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME in libpk/CAmbientSource.h (out of C_PKLISTS_3, both READMEs say so). After CHAIN END: vtall (slot 4 of 012b4190, 012b41d0 -> C_LISTDEL_1).
 - C_DEFTAB_3G: second build done (66 rows proven, 0 left), queue8 goes on; then c4chk.sh, README draft, c4fill.sh, sha. 0x004E088A before C_R4NAMES_08 (main agreed).
 - C_DEFTAB_2F = 96 rows, holds the draft C_DEFTAB_10 (main agreed); pm/c4d.sh runs qk/lm/prep/sdr, then pretest and queue line.
@@ -570,3 +570,7 @@ selreadme.py (main 25 Dec 18:20): python3 $S/research/selreadme.py KIT_DIR after
 SAL: 5 HEADPAIR homes 00c4d910 00c57500 00c4d870 00c57690 00c576e0 -> inline pick-any later (MAY list first)
 LISTBASE_1: WAIT for main's answer on /Oa before build; then bookcommit + flagcommit (HC=)
 after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind rows from the parent rows)
+
+## Two rules of main, 2026-12-26 02:10 UTC
+1. A log is only ever written by the tool that made it. Never edit a log, a verdict or a stamp by hand or by a script of mine: rerun the step in full, or keep the stopped log and put the partial log beside it, named as partial.
+2. When a check stops, the first question is whether the code is right; a README sentence comes only after that.

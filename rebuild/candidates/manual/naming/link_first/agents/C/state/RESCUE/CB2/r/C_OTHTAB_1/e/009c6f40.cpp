@@ -20,7 +20,7 @@ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
 #include "engine/CACompressor.h"
 
 namespace {
-// Scaffolding, not retail: writes the class table and with it the deleting destructor; one expanded use of the destructor makes VC7.1 expand it there too.
-void* CopyOne(const CACompressor& other) { return new CACompressor(other); }
-void KillOne(CACompressor* compressor) { compressor->CACompressor::~CACompressor(); }
+// Writes the class table and with it the deleting destructor; one expanded use of the destructor makes VC7.1 expand it there too.
+void* CopyOne(const CACompressor& other) { return new CACompressor(other); }   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+void KillOne(CACompressor* compressor) { compressor->CACompressor::~CACompressor(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 }

@@ -1,2 +1,4 @@
 address	from	to	rule
 00b3eb90	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, stores no class table (EXTRA_RULES 2026-12-19); on the MAY list at 474ecc3918
+00987d50	NODUPLICATES	ANY	inline function of engine/CShaderConstantRange.h: FableWin.pdb has it in engine_vs_layout_repeated_mesh.obj, Fable.exe between CShaderBase and operator!= at 0x00987D70; expanded in 0x00BDB080 (from 0x00BDB094) and in 0x0098D490 (from 0x0098D49E, once per member) (home_change.py MAY list, log entry 01:33)
+00bdaf80	NODUPLICATES	ANY	inline function of engine/CShaderConstantRange.h: FableWin.pdb has it in engine_vs_layout_particles.obj; expanded in the constructors of four layout classes in four object files: 0x00BDAFF0 (constants 0x26, 0x3A), 0x00BDB080 (0x00BDB10B: 0x33, 0x10; 0x00BDB13D: 0x43, 0x10; 0x00BDB16F: 0x13, 0x10), 0x00BDB260 (0x26, 0x36) and 0x00BDB400 (0xF, 3) (home_change.py MAY list, log entry 01:33)

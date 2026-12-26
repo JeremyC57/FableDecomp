@@ -1,0 +1,15 @@
+// CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::CAIStateGroup_MinionBehaviourPodiumEmoteNeutral() -- base CAIStateGroup_MinionBehaviourCrowdBase() then this class's vtable
+// Leaf: ??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00902873, oracle length 18 bytes.
+// Name fix (NF380): the base at 0x009009EA is CAIStateGroup_MinionBehaviourCrowdBase (retail RTTI base list (ghidra_out/rtti_bases.tsv) and the FableWin (debug) caller agree; was CAIStateGroup_CarryCrateAndFollow).
+// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+//
+// Retail bytes:  push esi ; mov esi,ecx ; call CAIStateGroup_MinionBehaviourCrowdBase::CAIStateGroup_MinionBehaviourCrowdBase ; mov dword ptr [esi],offset CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::`vftable' ; mov eax,esi ; pop esi ; ret
+// Default constructor of a polymorphic class with no members of its own to initialise: the base
+// constructor @ 0x009009EA runs, then the compiler stores this class's vtable (0x0128D16C
+// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+// bodies of this shape.
+// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc 0x00902E3B writes it, together with
+//   the class table, so this row includes that file and has no code of its own.
+#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_Alloc_00902e3b.cpp"

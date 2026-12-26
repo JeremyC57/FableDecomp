@@ -1,4 +1,4 @@
-// C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress)
+// C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>& start, const CIVCountedPointer<C3DAnimationStateBase>& end, float progress)
 // Leaf: ??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3BE70, length 57 bytes. No callees.
 // Layout from engine/C3DAnimationTransitionState.h (0x14 bytes): vptr, +4 IVRefCount (the

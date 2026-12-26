@@ -1,9 +1,7 @@
 // CResource::CResource(const CResource& other) -- compiler-generated copy constructor: base CIVCountedPointeeBase (its vtable, the reference count), then CResource's vtable and its five words
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046649A, length 57 bytes (+13 int3 padding).
 // Leaf: ??0CResource@@QAE@ABV0@@Z
-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CIVCountedPointeeBase::`vftable' ; mov edx,[ecx+4] ;
-//                mov [eax+4],edx ; mov dword ptr [eax],offset CResource::`vftable' ; mov edx,[ecx+8] ; mov [eax+8],edx ; ... ;
-//                mov ecx,[ecx+18h] ; mov [eax+18h],ecx ; ret 4
+// Shape: `this` in eax, the argument in ecx; the base table 0x012354D0 and the reference count first, then the own table 0x012354A4 and the five words, one mov pair each.
 // Vtables (rtti-vtables.tsv): 0x012354D0 = CIVCountedPointeeBase, 0x012354A4 = CResource. Members are the PDB ones
 // (engine/CResource.h: +8 ResourceList, +0xC PrevResource, +0x10 NextResource, +0x14 ResourceSize, +0x18 LastUsedFrame;
 // the unnamed +4 word is the counted-pointee base's reference count).
@@ -17,7 +15,7 @@
 #pragma optimize("s", on)   // size-optimised unit, as 0x004664FF
 inline void* __cdecl operator new(unsigned int, void* where) { return where; }
 
-void CopyResourceInto_0046649a(void* where, const CResource& other)
+void CopyResourceInto(void* where, const CResource& other)   // Fidelity: scaffolding, not retail; makes the compiler write the function
 {
     new (where) CResource(other);
 }

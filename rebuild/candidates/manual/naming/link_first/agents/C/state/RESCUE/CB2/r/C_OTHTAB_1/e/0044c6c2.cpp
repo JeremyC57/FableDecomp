@@ -55,8 +55,8 @@ public:
  virtual void InitAndCompile();
 };
 namespace {
-// Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the compiler writes the deleting destructor 0x00450BE3 as in Fable.exe.
-void* FirstUse(const CGameDefinitionManager& other){return new CGameDefinitionManager(other);}
+// The first user of the class table. It has no frame pointer, so the compiler writes the deleting destructor 0x00450BE3 as in Fable.exe.
+void* FirstUse(const CGameDefinitionManager& other){return new CGameDefinitionManager(other);}   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
 }
 #pragma optimize("y",off)
 CGameDefinitionManager::CGameDefinitionManager():CDefinitionManager(L"game.bin",ErrorCallback){SetMaximumMemory(0x80000);}

@@ -1,18 +1,20 @@
 diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp
-index d06c532..5faf659 100644
+index d06c532..7b86c9a 100644
 --- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp
 +++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp
-@@ -2,8 +2,8 @@
+@@ -2,9 +2,9 @@
  // NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerStaticMeshesBase.h (declaration line 18, virtual, slot 1;
  //   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
  //   ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
 -//   twin 0x00A5F8B0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z three times and the morph-info ctor ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ). The primitive classes keep HEAD's row-local models
 -//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
+-// CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for a static-mesh type: 8 = static mesh, 10 = morphed static mesh, 12 = static mesh from file; null for any other type or when the allocation fails
 +//   twin 0x00A5F8B0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z three times and the morph-info ctor ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ). The primitive classes are the shared
-+//   engine headers since C_IPRIM_3 (they were row-local models). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
- // CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for a static-mesh type: 8 = static mesh, 10 = morphed static mesh, 12 = static mesh from file; null for any other type or when the allocation fails
++//   engine headers since C_PRIMTAB_3 (they were row-local models). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
++// CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(EEnginePrimitiveType type) -- allocate and construct the internal primitive for a static-mesh type: 8 = static mesh, 10 = morphed static mesh, 12 = static mesh from file; null for any other type or when the allocation fails
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA7820, length 262 bytes (`ret 4`, `this` unused).
  // Callees: operator new @ 0x00BFEA1A, CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase(long type, unsigned long flags)
+ // @ 0x00B8FF00 ((8, 0xa), (0xa, 8), (0xc, 8)), CEngineInternalPrimitiveMorphInfo::CEngineInternalPrimitiveMorphInfo @ 0x00BAA250
 @@ -18,74 +18,24 @@
  // run and cross-jumps the three bodies into one tail; the member objects keep retail's order (zeros, `lea` of Morph, vtable,
  // Morph constructor). Retail sizes: 0xac, 0xe4 (PDB 0xf4: retail containers are narrower), 0xac. The switch lowers to a

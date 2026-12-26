@@ -40,8 +40,8 @@
 // Not retail: two functions that are never called. They make VC7.1 write the constructor and the destructor out of line.
 namespace {
 #pragma inline_depth(0)
-void* ReferenceConstructor(CThingAICreature* other, const CDefPointer<const CVillagerInteractionsDef>& def, long frame) { return new NEntityEvents::CEventVillagerInteraction(other, def, frame); }
-void DestroyOne(NEntityEvents::CEventVillagerInteraction& event) { event.NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction(); }
+void* ReferenceConstructor(CThingAICreature* other, const CDefPointer<const CVillagerInteractionsDef>& def, long frame) { return new NEntityEvents::CEventVillagerInteraction(other, def, frame); }   // Fidelity: scaffolding, not retail; makes the compiler write the function
+void DestroyOne(NEntityEvents::CEventVillagerInteraction& event) { event.NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 #pragma inline_depth(8)
 }
 #pragma optimize("s", on)   // template members take the setting at the end of the file: the deleting destructor 0x004D6931 of CIntelligentPointer<CThingAICreature> has the size form

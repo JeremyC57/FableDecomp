@@ -6,5 +6,5 @@
 #include "engine/CIndexBuffer.h"
 
 namespace {
-void DestroyOne(CIndexBuffer* buffer) { buffer->CIndexBuffer::~CIndexBuffer(); }   // scaffolding, not retail: the expanded destructor names the class table, so this unit writes it and ??_G
+void DestroyOne(CIndexBuffer* buffer) { buffer->CIndexBuffer::~CIndexBuffer(); }   // Fidelity: scaffolding, not retail; the expanded destructor names the class table, so this unit writes it and ??_G
 }

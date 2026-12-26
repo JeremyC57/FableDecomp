@@ -1,2 +1,2 @@
 caller	home	name_bound_now	new_name_of_home	later_kit
-00c2cfc0	00c2cd90	?Dtor_00c2cd90@T@@QAEXXZ	??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ	C_EVENT_LISTS_1
+00c09380	00c088d0	?ReleaseDevice@CSoundSystem@@QAEXXZ	?DeleteAtmosSystem@CSoundSystem@@QAEXXZ	C_BANK_CLASS_1

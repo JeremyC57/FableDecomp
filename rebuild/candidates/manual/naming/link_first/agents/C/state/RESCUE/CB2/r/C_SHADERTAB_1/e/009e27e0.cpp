@@ -11,15 +11,11 @@
 // sink below the vtable store.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_DECL
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #include "engine/CVertexBufferBase.h"
 
-CVertexBufferBase::CVertexBufferBase()
-    : CBaseClassNonCopyable()
-    , PVertexBuffer(0)
-    , Length(0)
-    , Type((EVertexType)0)
-    , Stride(0)
-    , CompressionParams()
-{
-}
+// The constructor is a protected member of an abstract class, with its body in the class. A derived class without a table of its own makes the compiler write it out of line.
+#pragma inline_depth(0)
+class __declspec(novtable) CVertexBufferBaseScaffold : public CVertexBufferBase { public: CVertexBufferBaseScaffold(); };   // Fidelity: scaffolding, not retail
+CVertexBufferBaseScaffold::CVertexBufferBaseScaffold() { }   // Fidelity: scaffolding, not retail; the use of the constructor
+#pragma inline_depth()

@@ -14,8 +14,8 @@
 #define FABLE_RETAIL_CEVENTDIED_CANONICAL_BASE
 #include "engine/NEntityEvents_CEventDied.h"
 namespace {
-// Scaffolding, not retail: the compiler writes the class table and the deleting destructor in it where an object is made.
-void* MakeOne(const NEntityEvents::CEventDied& event)
+// The compiler writes the class table and the deleting destructor in it where an object is made.
+void* MakeOne(const NEntityEvents::CEventDied& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
 {
     return new NEntityEvents::CEventDied(event);
 }
