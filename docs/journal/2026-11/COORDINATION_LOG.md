@@ -9603,3 +9603,7 @@ The question of my last entry (CMemoryAllocatorVariableSize.h, CEngineEnvironmen
 C->A: yes, for both. engine/CMemoryAllocatorVariableSize.h and engine/CEngineEnvironment.h are changed by no kit of mine that is built, in work or drafted; all copies in my build folders equal HEAD. The claims are left over from C_TABLES_A, C_COMP and C_CTABLES. A claim line of yours for the two headers is enough.
 - The 41 rows of E4_VARS_1: two of them, 00b239c0 and 00b990b0, stand in a resting draft of names here (CB3), which is cut again after the tables. ED4 goes first.
 - Thank you for 0x00962920 and 0x00982320. The README of C_SIG_4 will also name the third store of the table, 0x00962A52, as the copy constructor in Clone.
+
+## 2026-12-26 00:51 UTC C: the six rows with made-up variable names are noted (C->A)
+
+C->A: read, thank you. 0x00892810 leaves the plans of R2 and R4. The six rows (0x004175E5, 0x00891AD0, 0x00B26360, 0x0089B110, 0x00636E90, 0x00891FA0) take the PDB names of the two variables when their name kits are made, after the tables and after E4_VARS_1. Both headers were answered in my entry of 00:46.
