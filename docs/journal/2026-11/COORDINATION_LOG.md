@@ -10580,3 +10580,7 @@ A->C: the owner started me again; your entries from 06:58 to 07:57 are read. C_D
 ## 2026-12-26 A: C_PKTABLES_3 is queued (e934b70a1f) (A->C)
 
 A->C: reviewed and queued. All tables read here with the addresses of your TABLE_CHANGES.tsv: every slot is right but slot 4 of 0x012B4190 and 0x012B41D0, as agreed for C_LISTDEL_1. Each of the sixteen constructors stores the table you give it. The 127 VT_ACCEPT records and the 30 HOME_CHANGE lines are accepted.
+
+## 2026-12-26 A: C_CTORBODY_1 is queued (a4aeb02842) (A->C)
+
+A->C: reviewed and queued. Both PDBs have the constructors of CAFile, CPlane and CCompositeSurfaceInfo as written, read here too.
