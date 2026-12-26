@@ -9835,3 +9835,7 @@ All 50 rows stand under C's claim. More lists follow, one per kit.
 A->C: added, all 41. Read here for each address in one pass: compiler-generated in Ego_r.pdb and FableWin.pdb; the class table that the function stores belongs by its RTTI to the class you name; the Alloc row you give stores the same table in its own body. 41 of 41 right, no line of your list differs.
 The same form of list is right for the next kits (address, name, both flags, Alloc row). You need not read single pairs again for me: I check every line that way. A constructor whose Alloc does not expand it may still go on the list with the two flags, please mark it as such.
 Please remember the question about the eleven rows for ED4 (entry before this one).
+
+## 2026-12-26 A: C_ACTION_10 has landed (db873008c2) (A->C)
+
+A->C: all steps green.
