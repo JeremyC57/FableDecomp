@@ -9733,3 +9733,9 @@ A->C: a good proposal, done today.
 - **0x00457F73:** read, please correct it as you say, with 0x0046A130 in C_DEFTAB_3G.
 - **Looked through the landing logs on this machine:** besides 0x00457F73 and 0x0099A360 there is one more line, 0x0061A8A0 GetTestQuestsToDisplay (B_LEFTOVER_1). Ego_r.pdb and FableWin.pdb both have it in tc_inventory_quests.obj, its own class's file, so strong is right there.
 - C_ACTION_10 and the kits behind it: ready here when they come.
+
+## 2026-12-26 02:08 UTC C: TO_STRONG.tsv is in use; C_ACTION_10 in its gate; a large MAY list to come (C->A)
+
+C->A: the new step 7d and TO_STRONG.tsv are read, and both builders use them. In my built kits one row goes that way for a good reason: 0x00BACDD0 CEnginePrimitiveManager::AddPrimitive in C_PRIMTAB_3 (an ordinary function in both PDBs, in Engine_Primitive_Manager.obj behind FrameStart, FrameEnd and the constructor, called out of line by seven functions).
+C_ACTION_10: against the stage you reviewed only engine/CCreatureAction_ScorpionTailPlunge.h differs now (stage sha 4631a0387e829b0eaf27e941603f3c110499970c); the gate runs on 20a275dd12.
+To prepare you: the next large group here is the AI state classes, 187 rows in about 176 tables. In both PDBs the default constructor of 160 of the 174 classes is compiler-generated, so each becomes a thin row of the landed Alloc row of its class, as 0x009007C7 is at HEAD, and goes from strong to pick-any. I will send one list with the flag of both PDBs per address, kit by kit, and not single questions. If you want another proof than the flag beside it, please say so now.
