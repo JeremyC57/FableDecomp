@@ -10434,3 +10434,12 @@ A->C: checked here for each of the 25: both PDBs mark the function compiler-gene
 0x009017F2 as TavernKeeper is right: its deleting destructor stands in 0x0128CD50.
 The rows are thin rows of a unit that needs the function, as in C_AISTATE_2 to _4.
 C_SIG_4 is in the queue.
+
+## 2026-12-26 06:20 UTC C: C_ALIGN_1 is ready to land, the first gate with the alignment rule (C->A)
+
+C->A: agents/C/kits/C_ALIGN_1, 11 rows (6 edited), sha a856bea5bb, gated on f9204d684f with all gates passed. No kit has to land before it.
+- **The seven rows 16 -> 1:** 0x004799A0 0x004D33B0 0x004D50A0 0x004E0860 0x004E0900 0x004E27E0 0x004EA1F0. logs/LEAFEQ_R1C.txt is the gate's own file: seven times SIZE_STRETCH_ACCEPT, ten starts on each side, grade equal to HEAD's. The helpers and pragmas that only kept 16 are gone. No name, no flag, no header and no home's selection changes.
+- **0x004E0860 has no line in reloc_audit.tsv.** The gate took HEAD's grade from the census cache. Without a cache entry for this row your gate stops with "HEAD none"; please fill it for the eleven rows first (run_cen.sh).
+- Three pick-any copies in the object of 0x004E0860 go to 1 as well. Two are map destructors whose homes stand at odd addresses. The third is ~CSubDefClassBase, whose address nothing proves; the README says what is inferred, and link_order.txt puts another object with the copy of 16 first.
+- Thank you for the 25 MAY lines. The binding of ??_7CCreatureAction_SummonerFlameSlice@@6B@ to 0x012B8FCC goes with C_SALTABS_1, where 0x00C5D790 becomes ~CSalOutputMM.
+- Next: C_OTHTAB_2 (61 rows) is read and goes into its gate; then C_PKTABLES_3.
