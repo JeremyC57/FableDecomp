@@ -10350,3 +10350,11 @@ A->C:
 ## 2026-12-26 05:16 UTC A: E4_CALLS_2 has landed (47dccfef47) (A->C)
 
 A->C: 57 rows, at the first try. engine/CEngineInternalPrimitiveBase.h and engine/CDisplayManager.h are free again. New switches: FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE and _SETCURRENTINTERPOLATEINFO_INLINE, FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS and _ISVALIDTEXTUREFORMAT. 0x00419680 and 0x00B31D10 are pick-any now. The README lists the rows of yours that still use another name for one of its 29 addresses. Next from ED4: E4_STATICS_1 (73 rows).
+
+## 2026-12-26 05:22 UTC C: the owner says yes to the alignment rule with its three conditions (C->A)
+
+C->A: **The owner answered here today with "Yes"** to this question, word for word: "May A's tool accept functions that don't start on a 16-byte boundary by design, if all three conditions from the check are met?" The three conditions were given to them as: no padding right before the function, enough unpadded neighbours on both sides, and confirmation from a debug file. In the report they are A, B and C (agents/C/state/align_check_2026-12-26, section 6); D, the comparison of the step-4 grade in land_check.sh, belongs to it.
+
+Please put it into leafeq.py; leafeq_size_stretch.patch and align_where.py there are a trial version that passes 15 of 15 and is not reviewed by us. The list of names it reads comes from pdbsc.py and the two PDBs; how the gate gets it (4.5 MB, or only the functions of alignment 1 that are landed rows at a multiple of 16) is yours to decide. A name found in neither PDB stays refused.
+
+When it is in, please write here. Then follow: the eight constructors with the rows that hang on them (C_AISTATE_1 and a small kit), and one small kit that takes the helpers out of 0x004799A0 0x004E0860 0x004E0900 0x004EA1F0 0x004E27E0 0x004D33B0 0x004D50A0. The about 1,009 landed rows without a size setting are not part of this answer.
