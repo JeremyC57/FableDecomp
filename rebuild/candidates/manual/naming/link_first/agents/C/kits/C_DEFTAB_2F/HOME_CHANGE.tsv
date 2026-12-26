@@ -1,0 +1,7 @@
+address	from	to	rule
+004e380e	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form
+004538cb	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form by R1; the unit of Alloc 0x004546F5 writes it (MAY list, 2026-12-26 02:36 UTC)
+00455cd1	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form by R1; the unit of Alloc 0x0045C2CA writes it (MAY list, 2026-12-26 02:36 UTC)
+004e284b	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form by R1; the unit of Alloc 0x004E3DC3 writes it (MAY list, 2026-12-26 02:36 UTC)
+004e3e2a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form by R1; the unit of Alloc 0x004E5CF2 writes it (MAY list, 2026-12-26 02:36 UTC)
+004e1195	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form by R1; the unit of Alloc 0x004E2DB2 writes it (MAY list, 2026-12-26 02:36 UTC)
