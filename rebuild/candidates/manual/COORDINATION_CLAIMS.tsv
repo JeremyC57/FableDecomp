@@ -5757,3 +5757,4 @@ date	account	item	kind	status	note
 2026-12-26	A	008d0110,00b81d60	naming	claimed	E4_STATICS_1 (editor ED4): users of SThingNullName and StaticParticleSims
 2026-12-26	A	004ce1b0	naming	claimed	E4_STATICS_2 (editor ED4): AttitudeSymbols
 2026-12-26	A	008cffe0	naming	released	ED4 named the wrong address, the user of SThingNullName is 0x008CFF60
+2026-12-26	A	0055bb40	naming	claimed	E4_STATICS_1 (editor ED4): CHoverable::GAlreadyHovered; released by C, log 26 Dec 04:27
