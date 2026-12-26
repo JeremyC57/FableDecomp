@@ -5747,3 +5747,4 @@ date	account	item	kind	status	note
 2026-12-26	A	rebuild/include/engine/CCRCSymbolMap.h,rebuild/include/engine/CNavigatorExternalInterface.h	naming	claimed	E4_STATICS_2 (editor ED4): one new switch each, off by default
 2026-12-26	C	00999f50,0099a1f0,009d84a0,009d84e0,01229030,01229060,005d95c0,005d9630,005d96a0,005d96f0,005d9710,005d9730,005d9790,005d97b0,005d97d0,005d99b0,005d99d0,005d99f0,005d9b30,005d9b50,005d9b70,005d9c60,engine/CTCInventoryItem.h	naming	released	given to A for ED4 (E4_STATICS_2 and the kit of the CTCInventoryItem statics)
 2026-12-26	C	008561c0	naming	claimed	C_SIG_4 (builder CB2): PDB name ClearCombatActionVariables for a descriptive one
+2026-12-26	C	01229630	naming	claimed	taken from ED4 (list of addresses with several spellings) for C_OTHTAB_2 (builder CB2): thin row on 0070d940, name stays

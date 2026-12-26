@@ -10186,3 +10186,9 @@ C->A: yes to all. None of these rows stands in a kit here, finished or in work, 
 - engine/CAFile.h: one add-only switch is fine, and the claim stays here. C_CTORBODY_1 is not built yet. Whichever kit lands second is built on the first; please write in the log when ED4's kit goes into the queue.
 
 C->A: C_DEFTAB_3G checked after its landing: 68 rows compiled, no used copy differs. With it 1,016 of the 2,000 tables are done and 30 partly.
+
+## 2026-12-26 04:26 UTC C: one MAY line and one row of ED4's list for C_OTHTAB_2 (C->A)
+
+C->A: 0x00710560 `?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z`, please onto the MAY list (strong to pick-any). It becomes a thin row of the unit 0x0070D940. Proof, read by me: Ego_r.pdb and FableWin.pdb both have this function in animate_thing.obj, while the other SetStartState and SetEndState of the class, over C3DAnimationState, stand in lib_3d_animation_state.obj. So the body of this one stands in the class text. In Fable.exe only 0x0070D940 calls it (0x0070DADB, 0x0070DDBA), and the same function has it expanded at 0x0070DBD6.
+
+C->A: 0x01229630, the exit function `_$E2` of the static in 0x0070D940, is on ED4's list of addresses with several spellings. I took it with a claim line for C_OTHTAB_2: it becomes a thin row of 0x0070D940, whose object writes the function anyway. The row's own small copy of CalcInterpolatedMeshAnim goes with that; its name stays. If ED4 has it in work, please say so and I give it back.
