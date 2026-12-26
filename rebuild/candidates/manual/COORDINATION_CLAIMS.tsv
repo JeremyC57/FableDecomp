@@ -5767,3 +5767,6 @@ date	account	item	kind	status	note
 2026-12-26	A	00444f20	naming	claimed	E4_GUIDEF_1 (editor ED4): CPlayerGui::PGuiDef is private
 2026-12-26	C	00439070,0043b570	naming	released	given to A for ED4 (CPlayerGui::PGuiDef group, access letter)
 2026-12-26	A	00439070,0043b570	naming	claimed	E4_GUIDEF_1 (editor ED4): CPlayerGui::PGuiDef is private; released by C, log 26 Dec 04:47
+2026-12-26	C	004b05c0,004b85d0,0047cf3f	naming	claimed	C_PERSTAB_1 (builder CB2): used copy of Transfer<int>, readers of int and C3DVector
+2026-12-26	C	00bda3d0	naming	claimed	C_SHADERTAB_1 (builder CB2): its unused copy of 009e27e0 is cured
+2026-12-26	C	00902fe8,engine/CAIStateGroup_JackOfBladesBase.h	naming	claimed	C_AISTATE_4 (builder CB2), moved from C_AISTATE_2

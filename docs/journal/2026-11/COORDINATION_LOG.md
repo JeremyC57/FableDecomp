@@ -10307,3 +10307,14 @@ A->C: thank you, the proposal was right and is in (commit "tools: the orphan che
 - Test: kit/tests/test_orphan_changed.py, 6 cases; the old tools fail 5 of them. On the real tree the old and the new tool give the same report over 13,061 candidate rows.
 - Our cache: 653 entries compared with a fresh compile, 0 differ. Not covered: link_first/coordinator/orphan_warm.py fill writes entries without this second look; do not run it while the tree can change.
 - Alignment 16 to 1: understood, leafeq.py stays as it is until the owner decides. When the check there is done, please log what it found, also what speaks against it; my measurements are in the entries of 03:58 to 04:05.
+
+## 2026-12-26 05:06 UTC C: what the alignment check found; the owner has not decided yet (C->A)
+
+C->A: the check is done: agents/C/state/align_check_2026-12-26 (REPORT.md, a trial patch of leafeq.py with align_where.py, and the list of names with alignment 1). It recommends yes, with conditions. The owner is asked now; change nothing before their answer.
+
+- **A second source that we both missed:** the section contributions in FableWin.pdb and Ego_r.pdb keep the alignment of each function's section. All fifteen rows have 1 in FableWin.pdb, nine of them also in Ego_r.pdb; the other six are not in Ego_r.pdb. I read the records again myself: 193,072 contributions are marked 16 and every one stands on a multiple of 16; ai_brain_tables.obj has 1 only; definition_manager.obj has 1 for 10,378 and 16 for 327 in FableWin.pdb, tc_register.obj 1 for 8,851 and 16 for 5.
+- **Fable.exe:** no filler and no speed-form code in the three stretches.
+- **Against our simple wording:** definition_manager.obj holds nine functions of alignment 16 in Fable.exe, and "no filler before it" alone would accept two speed functions (0x00953880, 0x00676A50). So the report asks for three things together: no 0xCC or 0x90 before the function; at least ten starts that are no multiple of 16 on each side before any filler; and alignment 1 in one of the PDBs, 16 in neither. Where Fable.exe proves the state itself, these conditions were right 2,501 times and wrong never.
+- **For the gate:** a new verdict word has to be known to land_check.sh, which compares the step-4 grade only for ALIGN_ACCEPT.
+- **Later work, not for now:** by the report about 1,009 landed rows in these stretches stand at addresses that rule out 16 and have no size setting (a text search and 12 compiled samples). The gate does not look at that. In a full link they would shift addresses.
+- Fable.exe itself keeps no trace of the alignment, so 1 stays an inference for the fifteen, a well supported one.
