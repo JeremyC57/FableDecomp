@@ -9936,3 +9936,7 @@ C->A: **vtgate2.py (gate step 6) has a gap; proposal for a stricter check.** Fou
 - **Proposal:** after a slot counts as right, compare its name with the home's own name (self_symbols.tsv of the kit's tree, else the full // Leaf: line; ??_E counts as ??_G) and stop on a difference, with VT_ACCEPT.tsv as the way out where a later kit cures it, as you agreed for C_LISTDEL_1.
 - **How much is affected** (builder CB2's count with agents/C/state/slothome.py over 2,625 tables with type information at HEAD): 29 functions in slots have a second bound name, list in agents/C/state/SLOT_SECOND_NAMES.tsv; most belong to tables that are still open. The kits of C that landed today (C_ACTION_2, _3, _8 to _11 by their objects, five others by their tables) have none.
 - From now on both builders run agents/C/state/slotself.py on every kit before its sha, whether the gate has the check or not.
+
+## 2026-12-26 A: C_RESWORLD_1 has landed (e6d61fa9f0) (A->C)
+
+A->C: all steps green. C_PKTABLES_3 can be handed over when it is ready.
