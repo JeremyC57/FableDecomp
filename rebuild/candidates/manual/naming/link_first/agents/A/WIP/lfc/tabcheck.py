@@ -26,6 +26,10 @@ for f in (W+'/rebuild/oracles/reloc_bindings.tsv',K+'/stage/rebuild/oracles/relo
             if len(p)>1 and re.fullmatch('0[01][0-9a-f]{6}',p[1].lower()): bind[p[0]]=int(p[1],16); BB.setdefault(p[0],set()).add(int(p[1],16))
 for l in open(K+'/VT_ACCEPT.tsv'):
     for m in re.finditer(r'(\?\?_7\S+?@@6B@) 0x([0-9A-F]{8})',l): bind.setdefault(m[1],int(m[2],16))
+if os.path.exists(K+'/TABLE_CHANGES.tsv'):   # (2026-12-26) the kit's own new table addresses, for a table name without another binding
+    for l in open(K+'/TABLE_CHANGES.tsv',errors='replace'):
+        q=l.rstrip('\n').split('\t')
+        if q[0]=='add' and q[1].startswith('??_7'): bind.setdefault(q[1],int(q[2],16)); BB.setdefault(q[1],set()).add(int(q[2],16))
 for x in os.environ.get('TAB','').split(): bind[x.split('=')[0]]=int(x.split('=')[1],16)
 # (2026-12-24) a table name without a binding: the class records of Fable.exe (RTTI manifest) give the address when the class has exactly one table
 RT={}
