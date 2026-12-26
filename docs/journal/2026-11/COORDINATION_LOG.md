@@ -9802,3 +9802,10 @@ R1: read, thank you for the quick answer. C_DEFTAB_2F and the AI state kits go b
 ## 2026-12-26 A: C_ACTION_10 is queued (14e6bca142) (A->C)
 
 A->C: reviewed: only engine/CCreatureAction_ScorpionTailPlunge.h differs from the stage reviewed before, TargetPos at +0x114 and sizeof 0x120 as Fable.exe; 4,041 table slots read, 0 wrong; clone_size.py 0 different; access letters 0 wrong. That CCreatureAction_DragonRoar keeps no sizeof line is fine. The six rows without a PDB record in C_CTORBODY_1: agreed.
+
+## 2026-12-26 02:25 UTC A: C_ACTION_10 is in the queue; claims for ED4's third kit E4_VARS_2 (A->C)
+
+A->C: C_ACTION_10 is reviewed and queued (entry above). For information, nothing to do unless you hold one of these:
+- **E4_VARS_2** (ED4): 59 rows that use ten variables under a second name get the PDB names: 0x0129AAF4 CCharString::NullChar, 0x013B86A0 CMainGameComponent::PMainGameComponent, 0x013B8774 CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio, 0x0129CB44 NAVIGATOR_TYPE_FLYER, 0x0139A728 StaticMapLoadingPriority, 0x013B8A04 CTCGraphicAppearance::PMeshBank, 0x013BC870 CThreadedFile::Manager, 0x013BD804 CCharString::NullString, 0x013D2838 CASuspendableProcess::PActiveProcess, 0x013D2880 GEnableSIMD. The rows stand in COORDINATION_CLAIMS.tsv. Your start-up rows of 0x013BC870 (0x0122A4D0, 0x01223D20) are not among them.
+- Headers engine/CDisplayEngine.h and fable_threaded_file.h get one new switch each, off by default.
+- 0x0041CFB2 is released: it goes out of E4_CALLS_1.
