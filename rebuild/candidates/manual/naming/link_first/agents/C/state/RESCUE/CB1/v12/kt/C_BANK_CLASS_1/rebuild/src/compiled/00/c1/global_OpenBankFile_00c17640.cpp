@@ -3,19 +3,17 @@
 // Flags: /EHsc /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C17640, 203 bytes.
 // Identity: libpk has no PDB or RTTI, the name is descriptive. Called by CSoundSystem::LoadBank 0x00C08D40.
-// Unit: the text of the whole load chain, the same in the rows 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 and 0x00C17640: the compiler gives the file-local
-//   functions private conventions that depend on their callers and callees.
+// Unit: the whole load chain, one source file in Fable.exe too: 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 and this function. The five are file-local, and the compiler
+//   gives them private conventions that depend on their callers and callees; their rows include this file.
 // Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z.
 #define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_LIBPK_WORD_MEMBERS
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #include "libpk/CBankProcessor.h"
 #include "libpk/PKCAutoFile.h"
-// Complete genuine deferred-loader context00c16f00. Its original source scope
-// is unavailable; logical four-argument static ABI is proved at the call site.
-// This context body remains unmatched under the parent GS compilation policy.
 #include "libpk/CStreamSoundBank.h"
 #if defined(_MSC_VER)
 // RTM selects scalar allocation for POD arrays unless array operators are declared.
@@ -78,9 +76,6 @@ static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CStreamSoundBa
     delete[] table;
 }
 
-// Genuine complete file-local helper body recovered from both native203B and
-// historicalhand433/766. Ordinary static visibility is tried before any policy.
-// Native private convention consumesESI; audit must verify actual emitted ABI.
 static long HasBankSegments(CSegmentFile* file)
 {
     bool missing = file->OpenSegment(CString("LHAudioBankLookupTable")) < 0
@@ -113,7 +108,6 @@ static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,C
  ReadBankData(file,&data,settings->Chunk,log);
  if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
 }
-// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
 CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
 // PKCAutoDelete.h's checked accessor 0x00C17740 (the landed self row's body, on engine/CString.h): defined in this TU like retail's
 // object, so VC7.1 sees it does not touch Pointer and keeps the owned pointer in edi across the call (0x00C17400 `mov ecx,edi`).

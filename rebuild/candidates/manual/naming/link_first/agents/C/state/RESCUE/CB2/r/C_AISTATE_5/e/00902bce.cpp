@@ -15,6 +15,8 @@
 #define FABLE_SPEED_DELETING_DTOR_ITEM CThing
 #include "rebuild_abi.h"
 #include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+#define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_RTTI_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_OVERRIDES
 #include "engine/CAIStateGroup_CarryCrateAndFollow.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_CarryCrateAndFollow::Alloc()

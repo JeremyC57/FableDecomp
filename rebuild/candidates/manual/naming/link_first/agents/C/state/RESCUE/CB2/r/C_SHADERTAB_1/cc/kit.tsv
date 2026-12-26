@@ -35,6 +35,7 @@
 00b6c5d0	?_M_fill_insert@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXPAVCVertexShader@@IABV3@@Z
 00b6cbd0	?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z
 00b6d6a0	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z
+00b71880	??1CEngineWaterRenderer@@UAE@XZ
 00b73760	??0CEngineWaterRenderer@@QAE@ABVCEngineInit@@@Z
 00b7ee60	??_GCEngineWaterRenderer@@UAEPAXI@Z
 00b870a0	??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ

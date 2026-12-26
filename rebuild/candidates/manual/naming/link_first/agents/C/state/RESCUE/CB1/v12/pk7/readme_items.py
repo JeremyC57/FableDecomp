@@ -28,7 +28,9 @@ Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABL
 
 Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers.
 
-The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_SOUNDMGR_1 and C_PKTABLES_4, which land before it.'''
+The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_SOUNDMGR_1 and C_PKTABLES_4, which land before it.
+
+Headers that another kit of account C changes too, with the order: libpk/PKCAutoDeleteArray.h (after C_BANKREC_1), libpk/CSoundEventManager.h (after C_PKTABLES_4; before C_BANK_CLASS_1), libpk/CSoundSystemOwner.h (before C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1), engine/CString.h (before C_BANK_CLASS_1), libpk/PKCBinaryDataWriterStream.h (before C_BANK_CLASS_1).'''
 FLAGTEXT='''Four rows get the flags /O2 /Oy /W3 /EHsc of the file they stand in. 0x00C08D20, 0x00C09AD0 and 0x00C09AE0 stand in the file of `CSoundSystem::ExtractMetaData` 0x00C09110, which builds the write stream on its stack and destroys it in its unwind code. 0x00C162C0 stands in the file of the destructor 0x00C16130. None of the four has an EH frame of its own.'''
 CALLERS='''OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit, and the functions that a row of this kit calls by a stand-in name. All of these names stood there at HEAD.'''
 OPEN='''- The interface of the write stream (0x012B1AA0) keeps its name with an address here, `CRequest_00c09110`; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1, together with 0x00C172F0, 0x00C17820 and 0x00C31990.

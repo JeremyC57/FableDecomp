@@ -24,7 +24,7 @@ FLAGTEXT='''Each row takes the whole flag set of the file it is a thin row of: 0
 
 - The three deleting destructors stand in slot 0 of the table that the file stores: 0x00C3F090 in 0x012B5BE0, 0x00C3F690 in 0x012B5D40, 0x00C3F7D0 in 0x012B5DE0. The two destructors 0x00C3F680 and 0x00C3F7F0 are called only by them.
 - The two constructors 0x00C3F660 and 0x00C3F7B0 are expanded in 0x00C3F9D0 (see above).'''
-CALLERS='''@@OPENC@@'''
+CALLERS='''No landed row outside the kit calls one of the renamed functions by its old name (callkit.py: 74 renamed homes, 32 call sites).'''
 SELTEXT='''Six homes, 0x00C3F660, 0x00C3F680, 0x00C3F7B0, 0x00C3F7F0, 0x00C3EFA0 and 0x00C3F030, go from strong to pick-any (HOME_CHANGE.tsv). They are the constructors and destructors of CSalMixerLimiter, CSalMixerLimiterMMX and CSalMixerLimiterSSE2, and the kit leaves them to the compiler. The owner's answer for these six, and for no other function: "If the retail game left those sound functions to the compiler, we can do it that way" (2026-12-25, account C's chat); asked for the six addresses by name in account A's session, the owner answered: "Confirm all six" (EXTRA_RULES.md, "Six sound mixer functions by name"). The proof for each:
 
 | function | what it is | proof |
@@ -40,3 +40,6 @@ The type records are those of the GameCODA SDK 2.10, library CODAApiDbg.lib. Eac
 OPEN='''The kernels `ScaleAccumulate16MMX_00c5be20` and `Row00c5d150::ScaleAccumulate16` keep their landed names with an address. 0x00C5ED80, slot 9 of the kernel-streaming output, keeps its stand-in name. The enumerator `C_OUTPUTDEV_BUFFERED_DS` stands for the OpenAL device. Five inline functions of `CSalOpenAL` stand strong in the row of their own address and pick-any in a row of this kit, as at HEAD and unchanged: 0x00C4D910 BufferData in 0x00C57B60, 0x00C57500 DeleteSources in 0x00C579C0, 0x00C4D870 GenBuffers in 0x00C57800, 0x00C57690 SourceQueueBuffers in 0x00C57B60, 0x00C576E0 SourceUnqueueBuffers in 0x00C57C90. The five homes are no rows of this kit; they become inline functions of the shared header in a later one.'''
 SUBJECT='the software mixer and its outputs write whole class tables'
 BODY='The mixer classes, the limiter and the OpenAL, multimedia and empty outputs of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names come from the GameCODA SDK 2.10 where it has them; those of the OpenAL output are descriptive. Seven rows get the flags of the file they stand in.'
+ITEMS.append('''## Two old bindings of 0x012B8FCC
+
+At HEAD rebuild/oracles/reloc_bindings.tsv binds two names to 0x012B8FCC: `??_7CCreatureAction_SummonerFlameSlice@@6B@` (witness 0x00C5D790) and `??_7CLockedHandler_00c5d750@@6B@` (witness 0x00C5D750). Both rows write `??_7CSalOutputMM@@6B@` now, no other row used either name for this address, and TABLE_CHANGES.tsv deletes both lines. The creature action has its own table 0x01264214 (witness 0x006F5B50); that line stays.''')

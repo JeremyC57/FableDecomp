@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupStayNearFoodHall_CAIStateGroupStayNearFoodHall_00900129.cpp b/rebuild/src/compiled/00/90/CAIStateGroupStayNearFoodHall_CAIStateGroupStayNearFoodHall_00900129.cpp
+index 8ba1111..1b81599 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupStayNearFoodHall_CAIStateGroupStayNearFoodHall_00900129.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupStayNearFoodHall_CAIStateGroupStayNearFoodHall_00900129.cpp
+@@ -7,26 +7,8 @@
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+ // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_StayNearFoodHall::PFoodHall +0x20; the members before it
+ //   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+ // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+ //   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThingBuilding;
+-
+-class CAIStateGroup_StayNearFoodHall : public CAIStateGroupBase {      // vtable 0x0128BE88
+-public:
+-    unsigned char _unmodeled14[0x20 - 0x14];       // Ego_r.pdb: GatherPos +0x14
+-    CIntelligentPointer<CThingBuilding> PFoodHall;                     // +0x20
+-    CAIStateGroup_StayNearFoodHall();
+-};
+-
+-CAIStateGroup_StayNearFoodHall::CAIStateGroup_StayNearFoodHall()
+-{
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
++//   CAIStateGroup_StayNearFoodHall::Alloc 0x0090256C writes it, together with the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupStayNearFoodHall_Alloc_0090256c.cpp"

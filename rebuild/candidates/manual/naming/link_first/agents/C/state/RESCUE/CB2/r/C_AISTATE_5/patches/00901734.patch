@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupTavernServer_scalardeletingdestructor_00901734.cpp b/rebuild/src/compiled/00/90/CAIStateGroupTavernServer_scalardeletingdestructor_00901734.cpp
+index bc7f995..ede5f3c 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupTavernServer_scalardeletingdestructor_00901734.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupTavernServer_scalardeletingdestructor_00901734.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x00901750 now binds its PDB spelling ??1CAIStateGroup_TavernServer@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CAIStateGroup_TavernServer_Destruct@@YIXPAX@Z.
+-class CAIStateGroup_TavernServer { public: virtual ~CAIStateGroup_TavernServer(); };
+-void* __fastcall CAIStateGroup_TavernServer_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    reinterpret_cast<CAIStateGroup_TavernServer*>(stateGroup)->CAIStateGroup_TavernServer::~CAIStateGroup_TavernServer();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_TavernServer::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_TavernServer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901734, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CD14 (RTTI .?AVCAIStateGroup_TavernServer@@). Name: the class name of the RTTI.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_TavernServer::Alloc 0x00902BE4, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupTavernServer_Alloc_00902be4.cpp"

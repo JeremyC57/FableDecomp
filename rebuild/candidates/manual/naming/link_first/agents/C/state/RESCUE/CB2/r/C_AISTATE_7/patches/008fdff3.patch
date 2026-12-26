@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp
+index c52b0c3..b495115 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp
+@@ -6,21 +6,23 @@
+ // Identity (namepass 2026-10-26): static init call 0x1220f24 registers this GetName with Alloc 0x902e25 (pushed before it); Alloc 0x902e25 -> ctor 0x902825 stores (last) the vtable of CAIStateGroup_MinionBehaviourSad at this+0; literal "SG_MINION_BEHAVIOUR_SAD"; PDB name set ?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fdff3::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionBehaviourSad
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionBehaviourSad.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPERCEIVETHING
++#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CAIStateGroup_MinionBehaviourSad.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionBehaviourSad::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionBehaviourSad::GetName()
+ {
+-    return CCharString("SG_MINION_BEHAVIOUR_SAD", -1);   // "SG_MINION_BEHAVIOUR_SAD"
++    return CCharString("SG_MINION_BEHAVIOUR_SAD", -1);
+ }

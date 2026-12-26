@@ -1,0 +1,86 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupSmallBirdWander_Update_00913eb0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupSmallBirdWander_Update_00913eb0.cpp
+index 34bacc0..917541f 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupSmallBirdWander_Update_00913eb0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupSmallBirdWander_Update_00913eb0.cpp
+@@ -12,49 +12,45 @@
+ // retail hoists ABOVE the `je` (and repeats after ExecuteFlyingPath) is the early-return form
+ // `if (!ok) { Terminate(); return; }` with the duplicated Terminate tail merged -- the plain
+ // `if (ok) Execute(); Terminate();` schedules the ecx load after the argument push.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_FLYINGTHINGBASE_CTOR
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
+ #include "engine/C3DVector.h"
+-
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+-class CThingAICreature : public CThing { public:
+-};
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingAICreature* Creature;                 // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-    void Terminate();                           // 0x008FCF40
+-};
+-
+-enum EAIActionReturn { EAIActionReturn_Force32 = 0x7fffffff };
+-struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
+-protected:
+-    bool GetRandomFlightPos(const C3DVector& from, float radius, C3DVector& out, bool allowGround) const;   // 0x00912700 ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z (Ego_r: protected const)
+-public:
+-    protected: EAIActionReturn AIAction_RandomFlyToPos(C3DVector const&); public:                                                  // 0x009130D0
+-};
+-
+-struct CAIStateGroup_SmallBirdWander : CAIStateGroup_FlyingThingBase {
+-    virtual void Update();
+-};
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_SmallBirdWander.h"
+ 
+ void CAIStateGroup_SmallBirdWander::Update()
+ {
+     C3DVector target;
+-    CThingAICreature* creature = PBrain->Creature;
+-    if (!GetRandomFlightPos(creature->GetPos(), 15.0f, target, true)) {
++    if (!GetRandomFlightPos(GetCreature().GetPos(), 15.0f, target, true)) {
+         Terminate();
+         return;
+     }
+     AIAction_RandomFlyToPos(target);
+     Terminate();
+-}
+\ No newline at end of file
++}

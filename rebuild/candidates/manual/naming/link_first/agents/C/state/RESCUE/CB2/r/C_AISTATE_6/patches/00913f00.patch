@@ -1,0 +1,81 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_Update_00913f00.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_Update_00913f00.cpp
+index 1636a26..8c0559f 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_Update_00913f00.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_Update_00913f00.cpp
+@@ -13,41 +13,44 @@
+ // Layout: Ego_r CAIStateGroup_BirdFlyToFood (0x34 bytes, no containers): FoodPos C3DVector +0x24, FrameLastFoundFood +0x30.
+ // Shape: the static GetFrame is reached through the PeekWorld() object expression, which is still evaluated (the call stays,
+ //   its result is dropped); the action's EAIActionReturn is ignored.
+-#include "engine/CBaseClass.h"
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_FLYINGTHINGBASE_CTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CWORLD
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
+ #include "engine/C3DVector.h"
+-
+-class CWorld { public:
+-    static long __fastcall GetFrame();                       // 0x0049D870
+-};
+-
+-enum EAIActionReturn { };
+-
+-class CAIStateGroupBase : public CBaseClass { public:        // retail 0x14 bytes
+-    void Terminate();                                        // 0x008FCF40
+-protected:
+-    const CWorld& PeekWorld() const;                         // 0x008FCFA0
+-    unsigned char _body[0x14 - 4];
+-};
+-
+-class CAIStateGroup_FlyingThingBase : public CAIStateGroupBase { public:   // 0x24 bytes
+-    float MinHeightToKeepAboveGround;                        // +0x14
+-    float MinHeightToKeepAboveGroundInFlight;                // +0x18
+-    float MaxHeightAboveGround;                              // +0x1c
+-    float FlightRange;                                       // +0x20
+-protected:
+-    EAIActionReturn AIAction_RandomFlyToPos(const C3DVector& pos);   // 0x009130D0
+-};
+-
+-class CAIStateGroup_BirdFlyToFood : public CAIStateGroup_FlyingThingBase { public:   // vtable 0x0128961C
+-    virtual void Update();
+-    C3DVector     FoodPos;                                   // +0x24
+-    unsigned long FrameLastFoundFood;                        // +0x30
+-};
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CWorld.h"
++#include "engine/CAIStateGroup_BirdFlyToFood.h"
+ 
+ void CAIStateGroup_BirdFlyToFood::Update()
+ {
+     FrameLastFoundFood = PeekWorld().GetFrame();
+     AIAction_RandomFlyToPos(FoodPos);
+     Terminate();
+-}
+\ No newline at end of file
++}

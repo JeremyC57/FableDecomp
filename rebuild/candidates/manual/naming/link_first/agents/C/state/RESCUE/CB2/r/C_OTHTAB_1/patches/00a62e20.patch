@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_CMovableResourceMemoryPool_00a62e20.cpp b/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_CMovableResourceMemoryPool_00a62e20.cpp
+index 9046d8d..49650e5 100644
+--- a/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_CMovableResourceMemoryPool_00a62e20.cpp
++++ b/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_CMovableResourceMemoryPool_00a62e20.cpp
+@@ -9,6 +9,7 @@
+ //   sibling 0x00A148D0 CAsyncLoadingMemoryPool does.
+ #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
++#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_IMPLICIT_DTOR
+ #include "engine/CMovableResourceMemoryPool.h"
+ 
+ CMovableResourceMemoryPool::CMovableResourceMemoryPool()

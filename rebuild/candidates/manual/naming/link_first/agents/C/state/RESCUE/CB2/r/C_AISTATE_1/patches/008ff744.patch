@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp
+index 21f6993..ed8af0f 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp
+@@ -1,28 +1,5 @@
+-// CAIStateGroup_EnemyCreatureBase::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_EnemyCreatureBase, then
+-//   operator delete when bit 0 of flags is set; returns this.
+-// Leaf: ?CAIStateGroup_EnemyCreatureBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// NF471 (T3 nf303 0x008FD288, callee-only respell, ruling r470a): the call at +3 (retail 0x008FF747 -> 0x008FD769) now names the real implicit
+-//   destructor ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ on the shared retail class (engine/CAIStateGroup_EnemyCreatureBase.h, retail branch FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE; Ego_r / FableWin type records flag
+-//   ~CAIStateGroup_EnemyCreatureBase compiler-generated), not the free stand-in (HEAD declared it on a local one-member model; the symbol was already this one, now the object also emits the copy). VC7.1 emits that destructor here as a
+-//   pick-any COMDAT byte- and relocation-equal to retail 0x008FD769 (PTargetThing +0x14, then ~CAIStateGroupBase 0x008FD288).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
+-
+-class CThing; class CWorld; class CThingAICreature; class CThingObject; class CThingCreatureBase; class CCreatureActionBase;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_EnemyCreatureBase.h"
+-void* __fastcall CAIStateGroup_EnemyCreatureBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    static_cast<CAIStateGroup_EnemyCreatureBase*>(stateGroup)->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
++// CAIStateGroup_EnemyCreatureBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF744, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128B8BC (RTTI .?AVCAIStateGroup_EnemyCreatureBase@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_HoverWander::Alloc 0x0090295A, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupHoverWander_Alloc_0090295a.cpp"

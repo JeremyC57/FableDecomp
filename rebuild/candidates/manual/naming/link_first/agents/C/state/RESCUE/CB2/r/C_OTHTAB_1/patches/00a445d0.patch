@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
+index 3885d15..5e398ec 100644
+--- a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
++++ b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
+@@ -1,33 +1,19 @@
+-// CASuspendableProcess::CASuspendableProcess(bool, long, long) -- base CBase(), Running/StopRunning cleared, TerminateUsingExceptions and TimesliceLength from the arguments, own vtable (0x0129D428)
+-// Leaf: ??0CASuspendableProcess@
++// CASuspendableProcess::CASuspendableProcess(bool, long, float) -- base CBase(), Running/StopRunning cleared, TerminateUsingExceptions and TimesliceLength from the arguments, own vtable (0x0129D428)
++// Leaf: ??0CASuspendableProcess@@QAE@_NJM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A445D0, length 48 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0
+ // Label: the manifest says "CCreatureAction_CastBattleCharge" (propagated); the stored vtable 0x0129D428 is
+-// CASuspendableProcess's (rtti-vtables.tsv). Layout and names from engine/CASuspendableProcess.h (sizeof 0x10, agrees
+-// with the bytes) but modelled locally because the header is a flat record and this body needs the polymorphic CBase
+-// base whose constructor is called. The second argument is never read (a `ret 0Ch` with only two stores); the
+-// timeslice (PDB: float) is copied with an integer move, so the parameter and member are modelled as dwords.
++// CASuspendableProcess's (rtti-vtables.tsv). Class, layout and names from engine/CASuspendableProcess.h (sizeof 0x10, agrees
++// with the bytes). The second argument is never read (a `ret 0Ch` with only two stores); the compiler copies the
++// timeslice (a float) with an integer move.
+ // TimeProcessSliceStarted (+0x08) is left uninitialised.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#include "engine/CASuspendableProcess.h"
+ 
+-class CASuspendableProcess : public CBaseClassNonCopyable { public:       // vtable 0x0129D428; sizeof 0x10
+-    unsigned char Running;                  // +0x04 (bool)
+-    unsigned char StopRunning;              // +0x05 (bool)
+-    unsigned char TerminateUsingExceptions; // +0x06 (bool)
+-    long          TimeProcessSliceStarted;  // +0x08 (float in the PDB; untouched here)
+-    long          TimesliceLength;          // +0x0c (float in the PDB; copied as a dword)
+-    CASuspendableProcess(bool terminateUsingExceptions, long unused, long timesliceLength);
+-};
+-
+-CASuspendableProcess::CASuspendableProcess(bool terminateUsingExceptions, long unused, long timesliceLength)
+-    : CBaseClassNonCopyable()
+-    , Running(0)
+-    , StopRunning(0)
+-    , TerminateUsingExceptions(terminateUsingExceptions)
+-    , TimesliceLength(timesliceLength)
++CASuspendableProcess::CASuspendableProcess(bool terminate_using_exceptions, long, float timeslice_length)
++    : Running(false)
++    , StopRunning(false)
++    , TerminateUsingExceptions(terminate_using_exceptions)
++    , TimesliceLength(timeslice_length)
+ {
+-}
+\ No newline at end of file
++}

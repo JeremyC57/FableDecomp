@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSummonerCharge_CAIStateGroupSummonerCharge_00902d2f.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSummonerCharge_CAIStateGroupSummonerCharge_00902d2f.cpp
+index 6ae97eb..66941ac 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSummonerCharge_CAIStateGroupSummonerCharge_00902d2f.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSummonerCharge_CAIStateGroupSummonerCharge_00902d2f.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_SummonerCharge::CAIStateGroup_SummonerCharge() -- default constructor: base, target pointer, null def
++// Leaf: ??0CAIStateGroup_SummonerCharge@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00902D2F, length 40 bytes.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase() @ 0x008FD255, CBaseIntelligentPointer::
+@@ -9,35 +10,6 @@
+ // PDef's inline null store as `and dword ptr [esi+1Ch],0` -- the size-optimised zero store, hence
+ // `#pragma optimize("s", on)`. NextFrameToCharge (+0x20) is left uninitialised.
+ #pragma optimize("s", on)
+-class CThing;
+-
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-template <class T>
+-class CDefPointer { public:
+-    T* Object;                                  // +0x00
+-    CDefPointer() : Object(0) {}
+-};
+-
+-class CSummonerDef;
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    unsigned char _pad[0x10];                   // PBrain, ScriptAIPriority, Name, flags (+0x4..+0x13)
+-    CAIStateGroupBase();                        // 0x008FD255
+-};
+-
+-struct CAIStateGroup_SummonerCharge : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PTarget;        // +0x14
+-    CDefPointer<const CSummonerDef> PDef;       // +0x1c
+-    long NextFrameToCharge;                     // +0x20
+-    virtual void v01();                         // own vtable 0x0128D2DC
+-    CAIStateGroup_SummonerCharge();
+-};
+-
+-CAIStateGroup_SummonerCharge::CAIStateGroup_SummonerCharge()
+-    : CAIStateGroupBase(), PTarget(), PDef()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
++//   CAIStateGroup_SummonerCharge::Alloc 0x00902F17 writes it, together with the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupSummonerCharge_Alloc_00902f17.cpp"

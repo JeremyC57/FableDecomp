@@ -154,7 +154,6 @@ symbol	row	use	verdict
 ??1CPixelShader@@UAE@XZ	00b66e70	defines	ORPHAN
 ??1CPixelShader@@UAE@XZ	00b67920	defines	ORPHAN
 ??1CPixelShader@@UAE@XZ	00b69000	defines	ORPHAN
-??1CPixelShader@@UAE@XZ	00b71880	defines	ORPHAN
 ??1CPixelShader@@UAE@XZ	00b86c00	defines	ORPHAN
 ??1CPixelShader@@UAE@XZ	00b89050	defines	ORPHAN
 ??1CPixelShader@@UAE@XZ	00b891b0	defines	ORPHAN
@@ -217,7 +216,6 @@ symbol	row	use	verdict
 ??1CVertexShader@@UAE@XZ	00b69000	defines	ORPHAN
 ??1CVertexShader@@UAE@XZ	00b6b700	defines	ORPHAN
 ??1CVertexShader@@UAE@XZ	00b6bab0	defines	ORPHAN
-??1CVertexShader@@UAE@XZ	00b71880	defines	ORPHAN
 ??1CVertexShader@@UAE@XZ	00b86c00	defines	ORPHAN
 ??1CVertexShader@@UAE@XZ	00b89050	defines	ORPHAN
 ??1CVertexShader@@UAE@XZ	00b891b0	defines	ORPHAN
@@ -276,14 +274,12 @@ symbol	row	use	verdict
 ??1CVertexShader@@UAE@XZ	00bd8660	defines	ORPHAN
 ??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z	00bd9fd0	defines	ORPHAN
 ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z	00bd9fd0	defines	ORPHAN
-??_GCEngineWaterRenderer@@UAEPAXI@Z	00b71880	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b513b0	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b564e0	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b621a0	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b66e70	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b67920	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b69000	defines	ORPHAN
-??_GCIndexBuffer@@UAEPAXI@Z	00b71880	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00b8da80	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00ba1b00	defines	ORPHAN
 ??_GCIndexBuffer@@UAEPAXI@Z	00babe60	defines	ORPHAN
@@ -326,7 +322,6 @@ symbol	row	use	verdict
 ??_GCMovableResource@@UAEPAXI@Z	00b66e70	defines	ORPHAN
 ??_GCMovableResource@@UAEPAXI@Z	00b67920	defines	ORPHAN
 ??_GCMovableResource@@UAEPAXI@Z	00b69000	defines	ORPHAN
-??_GCMovableResource@@UAEPAXI@Z	00b71880	defines	ORPHAN
 ??_GCMovableResource@@UAEPAXI@Z	00b8da80	defines	ORPHAN
 ??_GCMovableResource@@UAEPAXI@Z	00ba1b00	defines	ORPHAN
 ??_GCMovableResource@@UAEPAXI@Z	00babe60	defines	ORPHAN
@@ -383,7 +378,6 @@ symbol	row	use	verdict
 ??_GCVertexBufferWin32@@UAEPAXI@Z	00b56690	defines	ORPHAN
 ??_GCVertexBufferWin32@@UAEPAXI@Z	00b621a0	defines	ORPHAN
 ??_GCVertexBufferWin32@@UAEPAXI@Z	00b66e70	defines	ORPHAN
-??_GCVertexBufferWin32@@UAEPAXI@Z	00b71880	defines	ORPHAN
 ??_GCVertexBufferWin32@@UAEPAXI@Z	00b8da80	defines	ORPHAN
 ??_GCVertexBufferWin32@@UAEPAXI@Z	00b8ebc0	defines	ORPHAN
 ??_GCVertexBufferWin32@@UAEPAXI@Z	00b8f930	defines	ORPHAN
@@ -410,7 +404,6 @@ symbol	row	use	verdict
 ?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bfaae0	references	ORPHAN
 ?SelectFlareTestVertexBuffer@CEngineOcclusionManager@@AAEXK@Z	00b8df50	references	ORPHAN
 ?SelectFlareTestVertexBuffer@CEngineOcclusionManager@@AAEXK@Z	00b8ebc0	defines	ORPHAN
-?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b71880	references	ORPHAN
 ?SetupVertexBuffer@C3DPrimitive2@@AAE_NW4EVertexType@@KKK@Z	00a914b0	references	ORPHAN
 ?SetupVertexBuffer@C3DPrimitive2@@AAE_NW4EVertexType@@KKK@Z	00a91640	references	ORPHAN
 ?SetupVertexBuffer@C3DPrimitive2@@AAE_NW4EVertexType@@KKK@Z	00a92900	references	ORPHAN

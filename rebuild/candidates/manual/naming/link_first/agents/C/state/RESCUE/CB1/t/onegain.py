@@ -1,10 +1,10 @@
 """onegain.py KIT [BASEKIT...]: addresses that have more names after the kit than before (estimate from HAND.tsv, the self names and reloc_bindings.tsv), base kits applied first: the tracker of the pre-check stops there ("addresses that gain a spelling outside EXPECTED_MOVES"). Wanted: 0."""
 import os,sys,subprocess
 L=os.environ['L']; W=os.environ['W']; g=lambda k,f='HAND.tsv':[l.split('\t') for l in open(L+'/k/%s/%s'%(k,f),encoding='latin-1').read().splitlines()[1:]]
-s=subprocess.run(['git','-C',W,'show','origin/FullDecomp-C:rebuild/oracles/self_symbols.tsv'],capture_output=True).stdout.decode('latin-1'); S={}
+s=subprocess.run(['git','-C',W,'show',os.environ.get('BASEREF','origin/FullDecomp-C')+':rebuild/oracles/self_symbols.tsv'],capture_output=True).stdout.decode('latin-1'); S={}
 for l in s.splitlines():
     q=l.split('\t'); S[q[0]]=q[1] if len(q)>1 else ''
-b=subprocess.run(['git','-C',W,'show','origin/FullDecomp-C:rebuild/oracles/reloc_bindings.tsv'],capture_output=True).stdout.decode('latin-1'); B={}
+b=subprocess.run(['git','-C',W,'show',os.environ.get('BASEREF','origin/FullDecomp-C')+':rebuild/oracles/reloc_bindings.tsv'],capture_output=True).stdout.decode('latin-1'); B={}
 for l in b.splitlines():
     q=l.split('\t')
     if len(q)>1: B.setdefault(q[1],set()).add(q[0])

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp
+index 064aee2..26229b8 100644
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp
+@@ -24,6 +24,7 @@
+ #define FABLE_RETAIL_CENGINEWATERRENDERER
+ #define FABLE_RETAIL_CENGINEWATERRENDERER_DELETECONSTANTBUFFERS_INLINE   // link-first B2 (B_WATERBUF_1): the one header text of the body
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "engine/CEngineWaterRenderer.h"
+ #include "engine/CEngineResourceManager.h"
+ 

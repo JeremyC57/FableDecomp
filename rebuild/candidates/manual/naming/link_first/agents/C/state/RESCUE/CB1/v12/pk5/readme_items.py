@@ -20,7 +20,9 @@ HDRTEXT='''New: libpk/CGridCursorVisitors.h. The base of its visitors, libpk/CRe
 
 Changed, by switches that are off by default: libpk/CItem.h gets FABLE_RETAIL_CITEM_ITEM_CTORS (the constructors declared), FABLE_RETAIL_CITEM_ITEM_DTORS (the destructors declared, for the files of the deleting destructors) and FABLE_RETAIL_CITEM_EMIT_VFTABLE (the constructor that the helpers use). libpk/CGridCursor.h gets FABLE_RETAIL_CGRIDCURSOR_VISITORS. libpk/CEmitterVisitors.h gets FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL and libpk/CAmbientEmitterVisitors.h gets FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL (the destructor declared, for the one file that defines it). engine/CAmbientCube.h gets FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES, libpk/CResourceLists.h FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN and libpk/CAmbientEvent.h FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS (one function declared each, two in the last).
 
-The kit uses headers of C_PKTABLES_1, C_PKLISTS_1, C_PKLISTS_2 and C_PKTABLES_3, which land before it.'''
+The kit uses headers of C_PKTABLES_1, C_PKLISTS_1, C_PKLISTS_2 and C_PKTABLES_3, which land before it.
+
+Headers that another kit of account C changes too, with the order: libpk/CAmbientEvent.h (before C_PKLISTS_3), libpk/CGridCursor.h (before C_PKLISTS_3), libpk/CItem.h (before C_BANK_CLASS_1).'''
 FLAGTEXT='''All of them are thin rows of a file that has the flags /O2 /Oy /W3 /EHsc at HEAD, and they get the flags of that file. None of the rows has an EH frame of its own.
 
 - The five destructors 0x00C2BEE0, 0x00C36730, 0x00C37360, 0x00C37390 and 0x00C373D0 are targets of their file's own unwind code.

@@ -1,0 +1,152 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
+index ba31955..a1874ba 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
+@@ -13,105 +13,51 @@
+ // first: right-to-left) so it rides in esi across the world call (three callee-saved registers).
+ // Layout local (the engine header flattens the base).
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CThing;
+-class CWorld;
+-class CThingAICreature;
+-
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
+-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-};
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (p.GetPItem() != 0) {
+-        if (!p.GetPItem()->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0
+-public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13();
+-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+-    virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-protected:
+-    CWorld& GetWorld() const;    // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
+-public:
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0 (world random seed)
+-};
+-
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CTCVillager;
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x0065A8EE ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z (was ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThing@@PAVCWorld@@_N@Z)
+-class CTCVillage { public:
+-    bool IsTimeToGoToSchool(CThingAICreature*, CWorld const&, bool);   // 0x0065A8EE
+-};
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-
+-struct CAIStateGroupBaseW : CAIStateGroupBase {
+-};
+-
+-struct CAIStateGroup_MinionSitOnSeatBase : CAIStateGroupBaseW {
+-    unsigned char _seat[0x28];                  // +0x14..+0x3b UsesSeat members + POwner
+-    protected: virtual bool IsRunnable(); public:                  // 0x0090F9C0
+-};
+-
+-struct CAIStateGroup_MinionSitAtSchool : CAIStateGroup_MinionSitOnSeatBase {
+-    protected:
+-    virtual bool IsRunnable();
+-    public:
+-    // the creature is a NAMED local taken before the argument pushes (it rides in esi across the world call)
+-    FABLE_FORCEINLINE bool IsTimeForSchool(CTCVillager* villager)
+-    {
+-        CThing* creature = PBrain->PCreature;
+-        return ((CTCVillageMember*)villager)->GetPVillage()->IsTimeToGoToSchool(reinterpret_cast<CThingAICreature*>(creature), *((CWorld*)&PeekWorld()), true);
+-    }
+-};
+ 
+ bool CAIStateGroup_MinionSitAtSchool::IsRunnable()
+ {
+-    CTCVillager* villager;
+-    return PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)
+-        && ((CTCVillageMember*)villager)->GetPVillage() != 0
+-        && IsTimeForSchool(villager)
++    CTCVillageMember* member;
++    return GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member)
++        && member->GetPVillage() != 0
++        && member->GetPVillage()->IsTimeToGoToSchool(&GetCreature(), GetWorld(), true)
+         && CAIStateGroup_MinionSitOnSeatBase::IsRunnable();
+-}
+\ No newline at end of file
++}

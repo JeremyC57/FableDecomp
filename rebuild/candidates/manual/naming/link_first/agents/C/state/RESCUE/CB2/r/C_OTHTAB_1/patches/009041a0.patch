@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp b/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp
+index 010b02a..7d42463 100644
+--- a/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp
++++ b/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.cpp
+@@ -1,5 +1,6 @@
+ // Leaf: ?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+ #define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
+ #define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
+ #define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
+ #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER

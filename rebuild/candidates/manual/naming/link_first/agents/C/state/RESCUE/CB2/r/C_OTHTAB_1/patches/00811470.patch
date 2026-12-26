@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
+index d3321ee..a1cb28f 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventKnockedOut_OnAdd_00811470.cpp
+@@ -182,24 +182,15 @@ class CTCEntityEvents { public:
+     const CThing* GetThing() const { return ParentThing; }
+ };
+ 
+-namespace NEntityEvents {
+-class CEventBase { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void OnAdd(const CTCEntityEvents& events);
+-    long m_frame;                                       // +0x04
+-};
+-class CEventKnockedOut : public CEventBase { public:
+-    CBaseIntelligentPointer m_pKnockedOutBy;            // +0x08
+-    virtual void OnAdd(const CTCEntityEvents& events);
+-};
++#include "engine/NEntityEvents_CEventKnockedOut.h"
+ 
++namespace NEntityEvents {
+ void CEventKnockedOut::OnAdd(const CTCEntityEvents& events)
+ {
+-    if (((CThing*)m_pKnockedOutBy.GetPItem()) == 0)
++    if (((CThing*)KnockedOutBy.GetPItem()) == 0)
+         return;
+     CTCHeroStats* stats;
+-    if (!((CThing*)m_pKnockedOutBy.GetPItem())->GetInterface(&stats, 4))
++    if (!((CThing*)KnockedOutBy.GetPItem())->GetInterface(&stats, 4))
+         return;
+     CDefPointer<const CThingBaseDef> def;
+     CGameDefinitionManager::Get().GetDef(events.GetThing()->GetGlobalDefIndex(), &def);

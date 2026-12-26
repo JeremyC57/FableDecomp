@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_Alloc_00902bce.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_Alloc_00902bce.cpp
+index 5099a43..6bf23eb 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_Alloc_00902bce.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_Alloc_00902bce.cpp
+@@ -9,6 +9,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW
+ #define FABLE_RETAIL_CARRYCRATE_UPDATE_PASS29
+ #define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_IMPLICIT_CTOR   // R1
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_RTTI_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_OVERRIDES
+ #include "engine/CAIStateGroup_CarryCrateAndFollow.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_CarryCrateAndFollow::Alloc()

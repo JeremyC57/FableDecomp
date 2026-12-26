@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupButterflyWander_CAIStateGroupButterflyWander_008ff7e0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupButterflyWander_CAIStateGroupButterflyWander_008ff7e0.cpp
+index b43bfc3..7354d3c 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupButterflyWander_CAIStateGroupButterflyWander_008ff7e0.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupButterflyWander_CAIStateGroupButterflyWander_008ff7e0.cpp
+@@ -1,24 +1,5 @@
+-// CAIStateGroup_ButterflyWander::CAIStateGroup_ButterflyWander() -- base CAIStateGroup_FlyingThingBase() then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FF7E0, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase ; mov dword ptr [esi],offset CAIStateGroup_ButterflyWander::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x009126C0 runs, then the compiler stores this class's vtable (0x0128B918
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-struct CAIStateGroup_FlyingThingBase {
+-    virtual void v00();
+-    CAIStateGroup_FlyingThingBase();                           // 0x009126C0
+-};
+-
+-struct CAIStateGroup_ButterflyWander : CAIStateGroup_FlyingThingBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_ButterflyWander();
+-};
+-
+-CAIStateGroup_ButterflyWander::CAIStateGroup_ButterflyWander()
+-    : CAIStateGroup_FlyingThingBase()
+-{
+-}
+\ No newline at end of file
++// CAIStateGroup_ButterflyWander::CAIStateGroup_ButterflyWander() -- default constructor, compiler-generated: the base constructor, the class table 0x0128B918
++// Leaf: ??0CAIStateGroup_ButterflyWander@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF7E0; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_ButterflyWander::Alloc 0x00902318, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupButterflyWander_Alloc_00902318.cpp"

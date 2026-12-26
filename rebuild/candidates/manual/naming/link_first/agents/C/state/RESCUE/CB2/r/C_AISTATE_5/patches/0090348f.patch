@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp
+index 54b2700..0928728 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_scalardeletingdestructor_0090348f.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("s", on)
+-class CAIStateGroup_EnemyCreatureBase {
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();   // 0x008FD769
+-};
+-extern void __fastcall DestructMember_004406d0(void* member);
+-void* __fastcall CAIStateGroup_WhisperPotionCombat_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    DestructMember_004406d0(static_cast<unsigned char*>(stateGroup) + 28);
+-    ((CAIStateGroup_EnemyCreatureBase*)(stateGroup))->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_WhisperPotionCombat::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090348F, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128D5EC (RTTI .?AVCAIStateGroup_WhisperPotionCombat@@). Name: FableWin.pdb, Ego_r.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_WhisperPotionCombat::Alloc 0x00903479, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupWhisperPotionCombat_Alloc_00903479.cpp"

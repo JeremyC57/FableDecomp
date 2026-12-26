@@ -75,9 +75,9 @@ No flags change.
 
 No landed row outside the kit calls one of the 14 functions.
 
-## Thin rows
+## Checks: what must land first
 
-None.
+C_PKTABLES_3 (stage sha f9fb86da06a2c6470ef5c60b2c3bef6b938920d2) must land before this kit. It brings the bindings of the two tables 0x012B4190 and 0x012B41D0 and the VT_ACCEPT.tsv records that this kit ends. The two kits edit no file together. This kit was built and pre-checked on a tree that holds C_PKTABLES_3 as accepted; its full gate runs after C_PKTABLES_3 has landed.
 
 ## Proof
 

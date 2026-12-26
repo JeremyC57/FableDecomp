@@ -1,0 +1,175 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp b/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
+index d397d8c..90c46ab 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
+@@ -14,103 +14,80 @@
+ // Shape: C2DBoxI {x-5, y-5, x+5, y+5} in the frame, a one-word filter holding the creature, the out thing; the
+ // intelligent-pointer temporary reuses the filter's slot. No engine header for this class; PDeadSpouse is +0x34.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE
++#define FABLE_RETAIL_CTCPERCEIVETHING
++#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_GETCREATUREMODEMANAGER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTROUGH
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTROUGH_EGOD
++#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
++#define FABLE_RETAIL_CTCMAPWHO
++#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DBOXI_COPY
++#define FABLE_RETAIL_C2DBOXI_GETWIDTH
++#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
++#define FABLE_RETAIL_CTHINGDEADCREATURE_STATTYPEFLAGS
+ #include "fable_compiler.h"
+-class CTCBase;
+-class CThing;
+-class CWorld;
+-
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
+ #include "engine/C3DVector.h"
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual bool IsStillValid();                // slot 5  (+0x14)
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void InitStateGroup();              // slot 13 (+0x34)
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-protected:
+-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
+-};
+-
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/C2DExtentsI.h"
++#include "engine/CWorld.h"
++class CTCMapwho;
++#include "engine/CTCMapwho.h"
++#include "engine/NThingMap_CThingMap.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/C2DBoxI.h"
++#include "engine/CThingDeadCreature.h"
++#include "engine/CAIStateGroup_MinionBehaviourSad.h"
+ 
+-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+-template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
+-    FABLE_FORCEINLINE CIntelligentPointer(CThing* const& item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+-
+-class C2DBoxI { public: long MinX, MinY, MaxX, MaxY; };
+-
+-struct CThingCreaturePos : public CThing {
+-};
+-
+-class CThingDeadCreature;
+-class CThingFilter_IsRelatedTo;                 // the filter type of the retail call: one const CThing*
+-struct CThingFilter_IsDeadSpouse {
+-    CThing* PCreature;
+-};
+-
+-class CThingSearchTools { public:
+-    template <class TFilter, class T> bool GetPFirstThingInRoughArea(const C2DBoxI& box, const TFilter& filter, T** ppThing) const;   // 0x0096F260
+-};
+-
+-class CWorld { public:
+-    unsigned char _pad[0x20];
+-    CThingSearchTools* PThingSearchTools;       // +0x20
+-};
+-
+-struct CAIStateGroup_MinionBehaviourSad : CAIStateGroupBase {
+-    unsigned char _pad_0x14[0x20];              // +0x14..+0x33
+-    CIntelligentPointer<const CThing> PDeadSpouse;       // +0x34
+-    private:
+-    bool FoundDeadSpouse();
+-    public:
++class CThingFilter_IsRelatedTo { public:
++    CThingFilter_IsRelatedTo(const CThing& thing) : Thing(thing) { }     // ??0CThingFilter_IsRelatedTo@@QAE@ABVCThing@@@Z (both PDBs), expanded here
++    bool operator()(const CThing& thing) const;                          // 0x006A8880
++private:
++    const CThing& Thing;
+ };
+ 
+ bool CAIStateGroup_MinionBehaviourSad::FoundDeadSpouse()
+ {
+-    CThing* spouse;
+-    bool found;
+-    {
+-        const C3DVector& pos = ((CThingCreaturePos*)PBrain->PCreature)->GetPos();
+-        long x = (long)pos.X;
+-        long y = (long)pos.Y;
+-        C2DBoxI box;
+-        box.MinX = x - 5;
+-        box.MinY = y - 5;
+-        box.MaxX = x + 5;
+-        box.MaxY = y + 5;
+-        CThingFilter_IsDeadSpouse filter;
+-        filter.PCreature = PBrain->PCreature;
+-        CThingSearchTools* tools = GetWorld().PThingSearchTools;
+-        found = tools->GetPFirstThingInRoughArea(box, (const CThingFilter_IsRelatedTo&)filter, (const CThingDeadCreature**)&spouse);
+-    }
+-    if (found) {
+-        PDeadSpouse = spouse;
++    const CThingDeadCreature* spouse;
++    C2DBoxI area(GetCreature().GetPos().ToC2DCoordI(), 5);
++    if (GetWorld().PeekThingSearchTools().GetPFirstThingInRoughArea(area, CThingFilter_IsRelatedTo(GetCreature()), &spouse)) {
++        PSadBecauseOfThing = spouse;
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}

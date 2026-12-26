@@ -49,15 +49,7 @@ NM='\n'.join('- %s `%s` (at HEAD `%s`)'%(X(a),lab.get(a,own[a][1]),own[a][0]) fo
 fl=[l.split('\t')[0] for l in open(L+f'/k/{K}.spec.tsv') if '\t=flags\t' in l]
 n=len(A)+len(J); import subprocess
 sys.path.insert(0,L+'/t'); import sitetext; SITE=sitetext.text(K,sys.argv[2]); SITE='\n## Unwind code: LEAFEQ_SITE.tsv\n\n'+SITE+'\n' if SITE else ''
-t=f'''# {K}: {I['TITLE']}
-
-Account C link-first kit, {n} rows. {len(A)} are edited. {len([a for a in J if a.startswith('01')])} are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
-
-## Why
-
-{I['WHY']}
-
-## The class tables
+TABSEC=f'''## The class tables
 
 Each table was read from Fable.exe, slot by slot; it ends before the first word that is no address of code, or before the next table that code stores. "At HEAD" is the number of slots that the landed rows write.
 
@@ -77,7 +69,24 @@ Slots:
 
 {I.get('OUTTEXT','')}
 
-'''+'\n\n'.join(I['ITEMS'])+f'''
+''' if rows else (I['OUTTEXT']+'\n\n' if I.get('OUTTEXT') else '')   # a kit whose rows write no table gets no table section
+NEWH=os.path.exists(L+f'/k/{K}/newhdr.txt') and len(open(L+f'/k/{K}/newhdr.txt').read().split())>1
+HLOC='\n\nThe new headers stood in a local commit for the build only (`add` lines in FILES.tsv).' if NEWH else ''
+old={}
+for l in open(L+f'/k/{K}.spec.tsv'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>3 and q[1]=='=flags': old.setdefault((q[2],q[3]),[]).append(q[0])
+FLSEC=(f"{len(fl)} rows get new flags in the catalog (CATALOG_EDITS.tsv):\n\n"+'\n'.join('- from `%s` to `%s`: %s'%(a if a!='-' else 'none',b,', '.join(map(X,v))) for (a,b),v in sorted(old.items()))+'\n\n' if fl else '')+I['FLAGTEXT']+('\n\nThe own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.' if fl else '')
+THSEC='\n## Thin rows\n\nThese rows include the file that emits their function, and have no code of their own:\n\n'+TH+'\n' if thin else ''
+t=f'''# {K}: {I['TITLE']}
+
+Account C link-first kit, {n} rows. {len(A)} are edited. {len([a for a in J if a.startswith('01')])} are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+
+## Why
+
+{I['WHY']}
+
+'''+TABSEC+'\n\n'.join(I['ITEMS'])+f'''
 
 ## Names
 
@@ -89,28 +98,16 @@ Renamed functions of the kit:
 
 ## Headers
 
-{I['HDRTEXT']}
-
-The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
+{I['HDRTEXT']}{HLOC}
 
 ## Compiler flags
 
-{len(fl)} rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): {', '.join(map(X,fl))}.
-
-{I['FLAGTEXT']}
-
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+{FLSEC}
 
 ## Callers
 
 {I['CALLERS']}
-
-## Thin rows
-
-These rows include the file that emits their function, and have no code of their own:
-
-{TH}
-{SITE}
+{THSEC}{SITE}
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.

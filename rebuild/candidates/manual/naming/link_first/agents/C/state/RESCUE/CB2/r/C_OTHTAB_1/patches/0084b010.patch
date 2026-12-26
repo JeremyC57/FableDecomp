@@ -1,0 +1,102 @@
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+index 3b849d0..691fd9b 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+@@ -1,66 +1,31 @@
+-// NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b) -- the event base (type 0), this class's vtable, the intelligent pointer at +8 set to the target, the counted data copied at +0x10 (reference added), the three words at +0x14 / +0x18 / +0x1c
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B010, length 87 bytes.
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +8; the CIntelligentPointer vtable 0x0123E7D8 stored between
+-// them). Vtable 0x01274240 = NEntityEvents::CEventExpressionPerformedTo (rtti-vtables.tsv). Shape: the base's type word precedes the vtable, the counted copy is
+-// the inline `test ; mov ; je ; inc [eax+4]`, the three trailing words are loaded together; `ret 14h`.
+-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
+-    virtual void v00();
+-    long m_eventType;                              // +0x04
+-    CEventBase_NEntityEvents() : m_eventType(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                                 // +0x04
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);               // slot 0
+-    virtual void Delete();                         // slot 1
+-    unsigned long IVRefCount;                      // +0x04
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-        }
+-    }
+-};
+-
+-namespace NEntityEvents {
+-class CEventExpressionPerformedTo : public CEventBase_NEntityEvents { public:   // vtable 0x01274240
+-    CIntelligentPointer m_target;                  // +0x08
+-    CIVCountedPointer   m_data;                    // +0x10
+-    long                m_expression;              // +0x14
+-    long                m_a;                       // +0x18
+-    long                m_b;                       // +0x1c
+-    virtual void v00();
+-    CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b);
+-};
+-}
+-
+-NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b)
+-    : CEventBase_NEntityEvents()
+-    , m_target(target)
+-    , m_data(data)
+-    , m_expression(expression)
+-    , m_a(a), m_b(b)
++// NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* performed_by, long duration_in_frames, const CDefPointer<const CExpressionDef>& expression_def, long extra_data1, long extra_data2) -- the event starts at world frame 0 and takes the creature, the counted definition and the three numbers
++// Leaf: ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B010, length 87 bytes. Name: Ego_r.pdb and FableWin.pdb.
++// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 and SetPItem 0x00A01B90 (on +8). Class table 0x01274240.
++// Shape: the inline constructor of CEventBase stores WorldFrame = 0 before the class table, the counted copy is `test ; mov ; je ; inc [eax+4]`,
++// the three trailing words are loaded together; `ret 14h`.
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
++#define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
++#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
++#include "engine/CBaseObject.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
++namespace {
++// The constructor is an inline member of the class; the compiler writes it, the class table and the functions in it where an object is made.
++void* MakeOne(CThingCreatureBase* performed_by, const CDefPointer<const CExpressionDef>& expression_def)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-}
+\ No newline at end of file
++    return new NEntityEvents::CEventExpressionPerformedTo(performed_by, 0, expression_def, 0, 0);
++}
++}

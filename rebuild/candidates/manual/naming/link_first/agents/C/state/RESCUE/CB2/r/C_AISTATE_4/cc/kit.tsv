@@ -38,6 +38,7 @@
 009014b4	??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z
 009018b8	??0CAIStateGroup_Thunder@@QAE@XZ
 009018f3	??_GCAIStateGroup_Thunder@@UAEPAXI@Z
+0090190f	??1CAIStateGroup_Thunder@@UAE@XZ
 00901a89	??0CAIStateGroup_ScreamerPursueTarget@@QAE@XZ
 00901aad	??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z
 00901e85	??0CAIStateGroup_SummonerSummon@@QAE@XZ
@@ -68,10 +69,12 @@
 00903177	??0CAIStateGroup_ScorpionKing@@QAE@XZ
 00903216	??0CAIStateGroup_JackOfBladesStage1@@QAE@XZ
 00903249	??_GCAIStateGroup_JackOfBladesStage1@@UAEPAXI@Z
+00903265	??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ
 00903280	?Alloc@CAIStateGroup_JackOfBladesStage2@@SIPAVCAIStateGroupBase@@XZ
 00903296	??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z
 00903424	?Alloc@CAIStateGroup_ScorpionKing@@SIPAVCAIStateGroupBase@@XZ
 0090343a	??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z
+00903456	??1CAIStateGroup_ScorpionKing@@UAE@XZ
 009034d9	?Alloc@CAIStateGroup_JackOfBladesStage1@@SIPAVCAIStateGroupBase@@XZ
 0091e970	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 0094b730	?IsPubTime@CAIStateGroup_SitInPub@@ABE_NXZ

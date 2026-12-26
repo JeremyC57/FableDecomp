@@ -107,3 +107,13 @@
 00c0e580	=flags	-	/O2 /Oy /W3 /EHsc
 00c0e590	=flags	-	/O2 /Oy /W3 /EHsc
 00c1d8b0	=flags	-	/O2 /Oy /W3 /EHsc
+00c16ce0	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+00c16d90	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+00c16f00	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+00c17400	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+01211dac	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+01211dc1	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+01211de8	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+01211df3	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+01211dfe	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS
+01211e45	=flags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3 /EHsc /GS

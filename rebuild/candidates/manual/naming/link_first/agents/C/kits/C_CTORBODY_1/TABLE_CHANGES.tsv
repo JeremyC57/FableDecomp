@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	??0CAFile@@QAE@XZ	00415c10	00415c10	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00415c10
+add	??0CCompositeSurfaceInfo@@QAE@XZ	00bed440	00bed440	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00bed440
+add	??0CSalSwVoice@@QAE@XZ	00c3f600	00c3f600	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00c3f600
+add	??0CSalOpenAL3DVoice@@QAE@XZ	00c564c0	00c564c0	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00c564c0
+add	??0CSalOpenAL2DVoice@@QAE@XZ	00c56810	00c56810	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00c56810
+add	?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	00c56860	00c56860	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00c56860
+add	?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	00c56cd0	00c56cd0	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00c56cd0
+add	??0CSalVoice@@QAE@XZ	00c596a0	00c596a0	respell_batch C_CTORBODY_1: the PDB spelling, bound by 00c596a0

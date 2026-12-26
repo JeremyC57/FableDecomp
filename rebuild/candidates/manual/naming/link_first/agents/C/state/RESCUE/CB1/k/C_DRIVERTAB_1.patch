@@ -1,3 +1,25 @@
+diff --git a/rebuild/include/libpk/CAudioFormat.h b/rebuild/include/libpk/CAudioFormat.h
+index b8e55f2772..ea43a4232b 100644
+--- a/rebuild/include/libpk/CAudioFormat.h
++++ b/rebuild/include/libpk/CAudioFormat.h
+@@ -11,5 +11,17 @@ struct CAudioFormat {
+     unsigned long GetPCMBufferSize();
+     float GetApproxDurationInSecs();
+ #endif
++#ifdef FABLE_RETAIL_CAUDIOFORMAT_PCM_CTOR
++    // Opt-in (row 0x00C2D920 GetPCMBufferSize, where it is expanded): 16-bit PCM at 44.1 kHz with this number of channels, no data yet
++    CAudioFormat(unsigned short channels)
++    {
++        m_length = 0;
++        m_loopStart = 0;
++        m_loopEnd = 0;
++        m_sampleRate = 44100;
++        m_channels = channels;
++        m_codec = 0;
++    }
++#endif
+ };
+ #endif
 diff --git a/rebuild/src/compiled/00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570.cpp b/rebuild/src/compiled/00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570.cpp
 index fa08a5ed64..45c498b6d8 100644
 --- a/rebuild/src/compiled/00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570.cpp
@@ -326,7 +348,7 @@ index 9059d8874a..f35325e1a0 100644
 +    return m_pSample->m_format.GetPCMBufferSize() + m_pSample->GetStreamBlockPadding() + m_pSample->GetStreamBlockPrefix();
 +}
 diff --git a/rebuild/src/compiled/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920.cpp b/rebuild/src/compiled/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920.cpp
-index 667bb73796..774af2c4da 100644
+index 667bb73796..704c3fd6da 100644
 --- a/rebuild/src/compiled/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920.cpp
 +++ b/rebuild/src/compiled/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920.cpp
 @@ -1,8 +1,9 @@
@@ -343,7 +365,7 @@ index 667bb73796..774af2c4da 100644
  //          both read Channels (+0x0C) and Encoding (+0x0E: 0 = PCM, 1..2 = 36-byte/64-sample ADPCM blocks).
  //          Manifest labels "CTCHeroExperience::AddSuccessfulBlockParry" on both are propagated.
  // Label: the manifest's "CTCInventory::Copy" is propagated; the callers (0x00C1E2B8, 0x00C1E40F, 0x00C2614C)
-@@ -15,25 +16,19 @@
+@@ -15,25 +16,14 @@
  // Shape: Size is read into a local before the first call so it stays in esi; the result is the
  //        `larger ? larger : size` select (`cmp eax,esi ; ja`).
  
@@ -355,6 +377,7 @@ index 667bb73796..774af2c4da 100644
 -    unsigned short Encoding;                      // +0x0E
 -    unsigned long  SampleRate;                    // +0x10
 +#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
++#define FABLE_RETAIL_CAUDIOFORMAT_PCM_CTOR
 +#include "libpk/CAudioFormat.h"
  
 -    CSoundFormat(unsigned short channels)
@@ -362,19 +385,15 @@ index 667bb73796..774af2c4da 100644
 -    unsigned long BytesToSamples(unsigned long bytes);      // 0x00C2D800
 -    unsigned long SamplesToBytes(unsigned long samples);    // 0x00C2D820
 -    unsigned long GetPCMBufferSize();
-+namespace {   // Fidelity: scaffolding, not retail: the shared class has no constructor
-+struct SPcmFormat : CAudioFormat {
-+    SPcmFormat(unsigned short channels) { m_length = 0; m_loopStart = 0; m_loopEnd = 0; m_sampleRate = 44100; m_channels = channels; m_codec = 0; }
- };
-+}
- 
+-};
+-
 -unsigned long CSoundFormat::GetPCMBufferSize()
 +unsigned long CAudioFormat::GetPCMBufferSize()
  {
 -    unsigned long size = Size;
 -    CSoundFormat pcm(Channels);
 +    unsigned long size = m_length;
-+    SPcmFormat pcm(m_channels);
++    CAudioFormat pcm(m_channels);
      unsigned long pcmBytes = pcm.SamplesToBytes(BytesToSamples(size));
      return pcmBytes > size ? pcmBytes : size;
 -}
@@ -474,6 +493,36 @@ index 4f07aa4394..ba650ff2e0 100644
      void* key = record->m_key;
      SWaveEntry* entry = m_pMap->Get(&key);
      entry->m_name = record->m_name;
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp b/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp
+index 88fd628126..2b54bf91e3 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212600 of _unattributed::unattributed_QueryDistance00c1e280_00c1e280 (parent @ 0x00C1E280): VC7.1 emits the
++// EH unwind funclet @ 0x01212600 of CDriver::CalculateNumBytesToHold16BitData (parent @ 0x00C1E280): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp b/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp
+index 0a9145949a..d1e0a4145e 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212612 of CVtable_012b33f0::Read (parent @ 0x00C1E300): VC7.1 emits the
++// EH unwind funclet @ 0x01212612 of CDriver::SyncLoad16BitData (parent @ 0x00C1E300): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp b/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp
+index 53fb01b67e..f999f32214 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212624 of _unattributed::unattributed_GetValue00c1e500_00c1e500 (parent @ 0x00C1E500): VC7.1 emits the
++// EH unwind funclet @ 0x01212624 of CDriver::GetApproxDurationInSecs (parent @ 0x00C1E500): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/tests/00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570_test.cpp b/rebuild/tests/00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570_test.cpp
 index 84dfae18a8..790b289683 100644
 --- a/rebuild/tests/00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570_test.cpp
@@ -807,10 +856,10 @@ index 6de0d941db..e8a2ad1948 100644
 +    return ok ? 0 : 1;
 +}
 diff --git a/rebuild/tests/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920_test.cpp b/rebuild/tests/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920_test.cpp
-index 345687967c..9765269cca 100644
+index 345687967c..79cd879df3 100644
 --- a/rebuild/tests/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920_test.cpp
 +++ b/rebuild/tests/00/c2/CSoundFormat_GetPCMBufferSize_00c2d920_test.cpp
-@@ -1,29 +1,17 @@
+@@ -1,29 +1,18 @@
 +// Behaviour test for 0x00C2D920 CAudioFormat::GetPCMBufferSize: ADPCM data grows to its size as 16-bit PCM, PCM data keeps its size. It runs the row's own code; the two converters
 +// are written after their Fable.exe bodies (0x00C2D800, 0x00C2D820).
  #include <cstdio>
@@ -838,12 +887,13 @@ index 345687967c..9765269cca 100644
 +static unsigned long BlockBytes(const CAudioFormat* f) { if (f->m_codec == 0) return (unsigned long)f->m_channels << 1; if (f->m_codec <= 2) return (unsigned long)f->m_channels * 36; return 0; }
 +unsigned long CAudioFormat::BytesToSamples(unsigned long bytes) { return bytes / BlockBytes(this) * BlockSamples(this); }
 +unsigned long CAudioFormat::SamplesToBytes(unsigned long samples) { return samples / BlockSamples(this) * BlockBytes(this); }
++static CAudioFormat Format(unsigned long length, unsigned short channels, unsigned short codec, unsigned long rate) { CAudioFormat f(channels); f.m_length = length; f.m_codec = codec; f.m_sampleRate = rate; return f; }
  int main()
  {
 -    CSoundFormat adpcm(2); adpcm.Encoding = 1; adpcm.Size = 72 * 10;      // 10 stereo ADPCM blocks of 72 bytes
 -    CSoundFormat pcm(1); pcm.Size = 1000;
-+    CAudioFormat adpcm = { 72 * 10, 0, 0, 2, 1, 22050 };      // 10 stereo ADPCM blocks of 72 bytes
-+    CAudioFormat pcm = { 1000, 0, 0, 1, 0, 44100 };
++    CAudioFormat adpcm = Format(72 * 10, 2, 1, 22050);      // 10 stereo ADPCM blocks of 72 bytes
++    CAudioFormat pcm = Format(1000, 1, 0, 44100);
      // ADPCM: 720 bytes -> 10 blocks * 128 samples = 1280 samples -> 1280 / 2 * 4 = 2560 PCM bytes
      if (adpcm.GetPCMBufferSize() != 2560 || pcm.GetPCMBufferSize() != 1000) { std::printf("00c2d920_TEST FAIL\n"); return 1; }
      std::printf("00c2d920_TEST PASS\n");
@@ -851,30 +901,3 @@ index 345687967c..9765269cca 100644
 -}
 \ No newline at end of file
 +}
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp b/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01212600_01212600.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01212600 of _unattributed::unattributed_QueryDistance00c1e280_00c1e280 (parent @ 0x00C1E280): VC7.1 emits the
-+// EH unwind funclet @ 0x01212600 of CDriver::CalculateNumBytesToHold16BitData (parent @ 0x00C1E280): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp b/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01212612_01212612.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01212612 of CVtable_012b33f0::Read (parent @ 0x00C1E300): VC7.1 emits the
-+// EH unwind funclet @ 0x01212612 of CDriver::SyncLoad16BitData (parent @ 0x00C1E300): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp b/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01212624_01212624.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01212624 of _unattributed::unattributed_GetValue00c1e500_00c1e500 (parent @ 0x00C1E500): VC7.1 emits the
-+// EH unwind funclet @ 0x01212624 of CDriver::GetApproxDurationInSecs (parent @ 0x00C1E500): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).

@@ -15,5 +15,5 @@ for K in sys.argv[1:]:
         a=os.path.basename(f)[:-4]; m=re.search(r'^#include "\.\./src/compiled/\S*_([0-9a-f]{8})\.cpp"',open(f,encoding='latin1').read(),re.M)
         if m:
             n+=1
-            if F.get(a,'')!=F.get(m[1],''): bad+=1; print(K,a,repr(F.get(a,'')),'parent',m[1],repr(F.get(m[1],'')))
+            if (F.get(a,'') or '/O2 /Oy /W3')!=(F.get(m[1],'') or '/O2 /Oy /W3'): bad+=1; print(K,a,repr(F.get(a,'')),'parent',m[1],repr(F.get(m[1],'')))
     print('THINFLAGS',K,'thin rows',n,'other flags',bad)

@@ -197,29 +197,6 @@ index 91b0a6d..21ba3d0 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_BirdStartled::Alloc 0x008FF90E writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/8f/CAIStateGroupBirdStartled_Alloc_008ff90e.cpp"
-diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp
-index 8b15482..b0b4eee 100644
---- a/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp
-+++ b/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp
-@@ -1,12 +1,5 @@
--#pragma optimize("s", on)
--class CAIStateGroupBase {
--public:
--    virtual ~CAIStateGroupBase();   // 0x008FD288
--};
--void* __fastcall CAIStateGroup_WorkBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
--{
--    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
--    if (flags & 1)
--        operator delete(stateGroup);
--    return stateGroup;
--}
-\ No newline at end of file
-+// CAIStateGroup_WorkBase<CAIStateGroupBase>::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
-+// Leaf: ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FDA2E, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01289890 (RTTI .?AV?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@). Name: FableWin.pdb.
-+// Unit (account C, 2026-12-26): the file of CAIStateGroup_HandyMan::Alloc 0x009002EF, whose object writes the class table and with it this function (no code of its own).
-+#include "../src/compiled/00/90/CAIStateGroupHandyMan_Alloc_009002ef.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupThrowLogsOnFire_CAIStateGroupThrowLogsOnFire_008fdaed.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupThrowLogsOnFire_CAIStateGroupThrowLogsOnFire_008fdaed.cpp
 index e0d3e9b..b301584 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupThrowLogsOnFire_CAIStateGroupThrowLogsOnFire_008fdaed.cpp
@@ -391,6 +368,48 @@ index a4c189b..c6b333b 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_HandyMan::Alloc 0x009002EF writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupHandyMan_Alloc_009002ef.cpp"
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fddaa.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fddaa.cpp
+index 29299a7..a984ad7 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fddaa.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fddaa.cpp
+@@ -1,30 +1,6 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_008fddaa@4
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fddaa
+-// Destructor forwarder: destroys the embedded member at +0x14, then tail-jumps
+-// to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x14]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-struct FableDestMember_008fddaa;
+-struct FableDestHost_008fddaa
+-{
+-    char pad[0x14];
+-    FableDestMember_008fddaa* member_at_14;
+-};
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fddaa(FableDestHost_008fddaa* self)
+-{
+-    ((CBaseIntelligentPointer*)((FableDestMember_008fddaa*)&self->member_at_14))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++// CAIStateGroup_TrollBase::~CAIStateGroup_TrollBase() -- compiler-generated: the item pointer at +0x14, then the base class
++// Leaf: ??1CAIStateGroup_TrollBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FDDAA, 19 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: FableWin.pdb.
++// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288 (tail jump).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_EarthTroll::Alloc 0x00902620, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupEarthTroll_Alloc_00902620.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupNymphAttack_CAIStateGroupNymphAttack_008fde9e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupNymphAttack_CAIStateGroupNymphAttack_008fde9e.cpp
 index b952dd8..ce8aca9 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupNymphAttack_CAIStateGroupNymphAttack_008fde9e.cpp
@@ -583,6 +602,38 @@ index 58b7c4f..335f1a7 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_BanditPlayDice::Alloc 0x00901C93 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupBanditPlayDice_Alloc_00901c93.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBanditPlot_CAIStateGroupBanditPlot_008fe7f0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBanditPlot_CAIStateGroupBanditPlot_008fe7f0.cpp
+index b2dfd07..8d1f4df 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBanditPlot_CAIStateGroupBanditPlot_008fe7f0.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBanditPlot_CAIStateGroupBanditPlot_008fe7f0.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_BanditPlot::CAIStateGroup_BanditPlot() -- base CAIStateGroupBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_BanditPlot@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE7F0, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,17 +9,6 @@
+ // constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x0128ADB4
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_BanditPlot : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_BanditPlot();
+-};
+-
+-CAIStateGroup_BanditPlot::CAIStateGroup_BanditPlot()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_BanditPlot::Alloc 0x00901CD3 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupBanditPlot_Alloc_00901cd3.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupOnHeroPush_CAIStateGroupOnHeroPush_008fe8cb.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupOnHeroPush_CAIStateGroupOnHeroPush_008fe8cb.cpp
 index 8484ffb..57b4127 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupOnHeroPush_CAIStateGroupOnHeroPush_008fe8cb.cpp
@@ -615,6 +666,38 @@ index 8484ffb..57b4127 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_OnHeroPush::Alloc 0x00901E05 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupOnHeroPush_Alloc_00901e05.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupAvoidRegionExit_CAIStateGroupAvoidRegionExit_008fe8f0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupAvoidRegionExit_CAIStateGroupAvoidRegionExit_008fe8f0.cpp
+index 649c77e..5f9f930 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupAvoidRegionExit_CAIStateGroupAvoidRegionExit_008fe8f0.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupAvoidRegionExit_CAIStateGroupAvoidRegionExit_008fe8f0.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_AvoidRegionExit::CAIStateGroup_AvoidRegionExit() -- base CAIStateGroupBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_AvoidRegionExit@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE8F0, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,17 +9,6 @@
+ // constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x0128AFC0
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_AvoidRegionExit : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_AvoidRegionExit();
+-};
+-
+-CAIStateGroup_AvoidRegionExit::CAIStateGroup_AvoidRegionExit()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_AvoidRegionExit::Alloc 0x00901E45 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupAvoidRegionExit_Alloc_00901e45.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp
 index e49be38..66444a0 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_CAIStateGroupMinionWander_008feb3d.cpp
@@ -912,6 +995,102 @@ index ea2d4d0..c995ec1 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MinionSitAtHome::Alloc 0x009021F9 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMinionSitAtHome_Alloc_009021f9.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
+index f2db928..3ee22b1 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
+@@ -1,38 +1,28 @@
+ // CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase() -- base CAIStateGroupBase(), own vtable, then the PTargetThing member (+0x14)
+ // Leaf: ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008FF720, 36 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128B8BC (RTTI .?AVCAIStateGroup_EnemyCreatureBase@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0123E7D8 = RTTI .?AV?$CIntelligentPointer@VCThingCreatureBase@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_EnemyCreatureBase::PTargetThing +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_EnemyCreatureBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++#pragma optimize("s",on)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+ class CThingCreatureBase;
+-
+-class CAIStateGroup_EnemyCreatureBase : public CAIStateGroupBase {      // vtable 0x0128B8BC
+-public:
+-    CIntelligentPointer<CThingCreatureBase> PTargetThing;                     // +0x14
+-    CAIStateGroup_EnemyCreatureBase();
+-};
+-
+-inline CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase()
+-{
+-}
++#include "engine/fable_ai_action_enums.h"
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VSLOTS
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_PURE_ISCOMBATSTATEGROUP
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_RTTI_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_OVERRIDES
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_CTOR_INLINE
++#include "engine/CAIStateGroup_EnemyCreatureBase.h"
+ 
+ namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
++class __declspec(novtable) CAIStateGroup_EnemyCreatureBaseScaffold : public CAIStateGroup_EnemyCreatureBase { public: CAIStateGroup_EnemyCreatureBaseScaffold(); };
+ #pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_EnemyCreatureBase(); }
++CAIStateGroup_EnemyCreatureBaseScaffold::CAIStateGroup_EnemyCreatureBaseScaffold() { }
+ #pragma inline_depth()
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp
+index 21f6993..ed8af0f 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_scalardeletingdestructor_008ff744.cpp
+@@ -1,28 +1,5 @@
+-// CAIStateGroup_EnemyCreatureBase::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_EnemyCreatureBase, then
+-//   operator delete when bit 0 of flags is set; returns this.
+-// Leaf: ?CAIStateGroup_EnemyCreatureBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// NF471 (T3 nf303 0x008FD288, callee-only respell, ruling r470a): the call at +3 (retail 0x008FF747 -> 0x008FD769) now names the real implicit
+-//   destructor ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ on the shared retail class (engine/CAIStateGroup_EnemyCreatureBase.h, retail branch FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE; Ego_r / FableWin type records flag
+-//   ~CAIStateGroup_EnemyCreatureBase compiler-generated), not the free stand-in (HEAD declared it on a local one-member model; the symbol was already this one, now the object also emits the copy). VC7.1 emits that destructor here as a
+-//   pick-any COMDAT byte- and relocation-equal to retail 0x008FD769 (PTargetThing +0x14, then ~CAIStateGroupBase 0x008FD288).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
+-
+-class CThing; class CWorld; class CThingAICreature; class CThingObject; class CThingCreatureBase; class CCreatureActionBase;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_EnemyCreatureBase.h"
+-void* __fastcall CAIStateGroup_EnemyCreatureBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    static_cast<CAIStateGroup_EnemyCreatureBase*>(stateGroup)->CAIStateGroup_EnemyCreatureBase::~CAIStateGroup_EnemyCreatureBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
++// CAIStateGroup_EnemyCreatureBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF744, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128B8BC (RTTI .?AVCAIStateGroup_EnemyCreatureBase@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_HoverWander::Alloc 0x0090295A, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupHoverWander_Alloc_0090295a.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWorkAtSchool_CAIStateGroupWorkAtSchool_008ffcc2.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWorkAtSchool_CAIStateGroupWorkAtSchool_008ffcc2.cpp
 index bc167aa..852593f 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupWorkAtSchool_CAIStateGroupWorkAtSchool_008ffcc2.cpp
@@ -1141,6 +1320,265 @@ index fdb45db..be18c1b 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_GameMaster::Alloc 0x009025C7 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupGameMaster_Alloc_009025c7.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
+index b69d8c5..81660c5 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
+@@ -1,38 +1,24 @@
+ // CAIStateGroup_TrollBase::CAIStateGroup_TrollBase() -- base CAIStateGroupBase(), own vtable, then the PEnemy member (+0x14)
+ // Leaf: ??0CAIStateGroup_TrollBase@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0090035D, 36 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128C008 (RTTI .?AVCAIStateGroup_TrollBase@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0123E7D8 = RTTI .?AV?$CIntelligentPointer@VCThingCreatureBase@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_TrollBase@@QAE@XZ.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_TrollBase::PEnemy +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_TrollBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++#pragma optimize("s",on)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThingCreatureBase;
+-
+-class CAIStateGroup_TrollBase : public CAIStateGroupBase {      // vtable 0x0128C008
+-public:
+-    CIntelligentPointer<CThingCreatureBase> PEnemy;                     // +0x14
+-    CAIStateGroup_TrollBase();
+-};
+-
+-inline CAIStateGroup_TrollBase::CAIStateGroup_TrollBase()
+-{
+-}
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUP_TROLLBASE
++#define FABLE_RETAIL_CAISTATEGROUP_TROLLBASE_RTTI_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_TROLLBASE_CTOR_INLINE
++#include "engine/CAIStateGroup_TrollBase.h"
+ 
+ namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
++class __declspec(novtable) CAIStateGroup_TrollBaseScaffold : public CAIStateGroup_TrollBase { public: CAIStateGroup_TrollBaseScaffold(); };
+ #pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_TrollBase(); }
++CAIStateGroup_TrollBaseScaffold::CAIStateGroup_TrollBaseScaffold() { }
+ #pragma inline_depth()
+ }
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_scalardeletingdestructor_00900384.cpp b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_scalardeletingdestructor_00900384.cpp
+index 8ae3dff..8d2ec2a 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_scalardeletingdestructor_00900384.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_scalardeletingdestructor_00900384.cpp
+@@ -1,9 +1,5 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_TrollBase_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_TrollBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_TrollBase_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_TrollBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_TrollBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900384, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C008 (RTTI .?AVCAIStateGroup_TrollBase@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_EarthTroll::Alloc 0x00902620, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupEarthTroll_Alloc_00902620.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp
+index 7cbb085..65bb199 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp
+@@ -3,30 +3,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009003A0, 18 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128C044 (RTTI .?AVCAIStateGroup_EarthTroll@@, base chain CAIStateGroup_TrollBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_EarthTroll@@QAE@XZ.
+ // Callees: CAIStateGroup_TrollBase::CAIStateGroup_TrollBase 0x0090035D (??0CAIStateGroup_TrollBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_TrollBase vtable).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
+ // Shape: a polymorphic class with no members of its own to initialise.
+ // History: generated in a chunk batch ("One of 265 bodies of this shape") over the invented base ??0CAIStateGroupBehaviourBase@N_0090035d@@QAE@XZ;
+ //   re-authored on the RTTI / PDB classes in naming wave 32 (family aisd).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CAIStateGroup_TrollBase : public CAIStateGroupBase {                   // RTTI CAIStateGroup_TrollBase : CAIStateGroupBase
+-public:
+-    CAIStateGroup_TrollBase();                     // 0x0090035D ??0CAIStateGroup_TrollBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-};
+-
+-class CAIStateGroup_EarthTroll : public CAIStateGroup_TrollBase {      // vtable 0x0128C044
+-public:
+-    CAIStateGroup_EarthTroll();
+-};
+-
+-inline CAIStateGroup_EarthTroll::CAIStateGroup_EarthTroll()
+-{
+-}
+-
+-namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_EarthTroll(); }
+-#pragma inline_depth()
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_EarthTroll::Alloc 0x00902620 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupEarthTroll_Alloc_00902620.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_scalardeletingdestructor_009003b6.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_scalardeletingdestructor_009003b6.cpp
+index ad425ea..caf3210 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_scalardeletingdestructor_009003b6.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_scalardeletingdestructor_009003b6.cpp
+@@ -1,9 +1,5 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_EarthTroll_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_EarthTroll_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_EarthTroll_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_EarthTroll::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_EarthTroll@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009003B6, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C044 (RTTI .?AVCAIStateGroup_EarthTroll@@). Name: Ego_d.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_EarthTroll::Alloc 0x00902620, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupEarthTroll_Alloc_00902620.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
+index 824c8d3..a1abc1b 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
+@@ -1,38 +1,27 @@
+ // CAIStateGroup_MazeBase::CAIStateGroup_MazeBase() -- base CAIStateGroupBase(), own vtable, then the PTargetThing member (+0x14)
+ // Leaf: ??0CAIStateGroup_MazeBase@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00900720, 36 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128C1AC (RTTI .?AVCAIStateGroup_MazeBase@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01238C6C = RTTI .?AV?$CIntelligentPointer@VCThing@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_MazeBase@@QAE@XZ.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MazeBase::PTargetThing +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_MazeBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++#pragma optimize("s",on)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_MAZE_TUTORIAL_PASS29
++class CThing;                                                            // PTargetThing's pointee (CIntelligentPointer<CThing>)
+ #include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroup_MazeBase : public CAIStateGroupBase {      // vtable 0x0128C1AC
+-public:
+-    CIntelligentPointer<CThing> PTargetThing;                     // +0x14
+-    CAIStateGroup_MazeBase();
+-};
+-
+-inline CAIStateGroup_MazeBase::CAIStateGroup_MazeBase()
+-{
+-}
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#define FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_CTOR_INLINE
++#include "engine/CAIStateGroup_MazeBase.h"
+ 
+ namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
++class __declspec(novtable) CAIStateGroup_MazeBaseScaffold : public CAIStateGroup_MazeBase { public: CAIStateGroup_MazeBaseScaffold(); };
+ #pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_MazeBase(); }
++CAIStateGroup_MazeBaseScaffold::CAIStateGroup_MazeBaseScaffold() { }
+ #pragma inline_depth()
+ }
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_scalardeletingdestructor_00900744.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_scalardeletingdestructor_00900744.cpp
+index a33f1bd..b8efabf 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_scalardeletingdestructor_00900744.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_scalardeletingdestructor_00900744.cpp
+@@ -1,33 +1,5 @@
+-// CAIStateGroup_MazeBase::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_MazeBase, then
+-//   operator delete when bit 0 of flags is set; returns this.
+-// Leaf: ?CAIStateGroup_MazeBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00900744, 28 bytes: call 0x008FDF0F (~CAIStateGroup_MazeBase) at +3, the flag test, operator delete
+-//   0x00BFE9BC, `ret 4`. Slot 0 of CAIStateGroup_MazeBase's vftable 0x0128C1AC (RTTI); Ego_r ai_brain_tables.obj proc 315, Ego_d
+-//   ??_GCAIStateGroup_MazeBase@@UAEPAXI@Z. The self stays the stand-in until its E1 thin row (PLAN3 E1).
+-// Kit N1_MZB (callee-only respell, the NF471 / r470a shape of the pre-N1_E1C 0x009000F2): the call at +3 now names the real implicit destructor
+-//   ??1CAIStateGroup_MazeBase@@UAE@XZ on the shared header (engine/CAIStateGroup_MazeBase.h, FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL with
+-//   the PASS29 CIntelligentPointer<CThing> member), not the free stand-in CAIStateGroup_MazeBase_Destruct. Both PDBs list
+-//   ~CAIStateGroup_MazeBase in ai_brain_tables.obj (Ego_r proc 33, 27 B; FableWin Debug proc 644) and the class declares no destructor, so it
+-//   is implicit: VC7.1 emits it here as a pick-any COMDAT byte- and relocation-equal to retail 0x008FDF0F (PTargetThing +0x14, then
+-//   ~CAIStateGroupBase 0x008FD288), which is an Option S thin row of this translation unit.
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL
+-#define FABLE_RETAIL_MAZE_TUTORIAL_PASS29
+-class CThing; class CWorld; class CThingAICreature; class CThingObject; class CThingCreatureBase; class CCreatureActionBase;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_MazeBase.h"
+-void* __fastcall CAIStateGroup_MazeBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    static_cast<CAIStateGroup_MazeBase*>(stateGroup)->CAIStateGroup_MazeBase::~CAIStateGroup_MazeBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
++// CAIStateGroup_MazeBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MazeBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900744, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C1AC (RTTI .?AVCAIStateGroup_MazeBase@@). Name: Ego_d.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MazeRangedCombat::Alloc 0x009026E7, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMazeRangedCombat_Alloc_009026e7.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeRangedCombat_CAIStateGroupMazeRangedCombat_00900760.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeRangedCombat_CAIStateGroupMazeRangedCombat_00900760.cpp
+index a39b4c8..d6012bd 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMazeRangedCombat_CAIStateGroupMazeRangedCombat_00900760.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMazeRangedCombat_CAIStateGroupMazeRangedCombat_00900760.cpp
+@@ -11,17 +11,6 @@
+ // bodies of this shape.
+ // Naming kit n08: the base is CAIStateGroup_MazeBase (retail RTTI: this class's direct base; 0x00900720 stores the MazeBase
+ // vftable 0x0128C1AC and is the landed ??0CAIStateGroup_MazeBase@@QAE@XZ). The row named it CAIStateGroupBehaviourBase (0x009009A7).
+-struct CAIStateGroup_MazeBase {
+-    virtual void v00();
+-    CAIStateGroup_MazeBase();                           // 0x00900720
+-};
+-
+-struct CAIStateGroup_MazeRangedCombat : CAIStateGroup_MazeBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_MazeRangedCombat();
+-};
+-
+-CAIStateGroup_MazeRangedCombat::CAIStateGroup_MazeRangedCombat()
+-    : CAIStateGroup_MazeBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MazeRangedCombat::Alloc 0x009026E7 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupMazeRangedCombat_Alloc_009026e7.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeDefensiveMeleeCombat_CAIStateGroupMazeDefensiveMeleeCombat_00900792.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeDefensiveMeleeCombat_CAIStateGroupMazeDefensiveMeleeCombat_00900792.cpp
 index 4ea4795..43b0820 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMazeDefensiveMeleeCombat_CAIStateGroupMazeDefensiveMeleeCombat_00900792.cpp
@@ -1939,6 +2377,64 @@ index b5737a5..0a89ca5 100644
  #include "engine/CAIStateGroup_SellToBuyer.h"
  
  CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_SellToBuyer::Alloc()
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp b/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp
+index 581cd72..fee655a 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp
+@@ -3,30 +3,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009025EE, 18 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128D0A0 (RTTI .?AVCAIStateGroup_RockTroll@@, base chain CAIStateGroup_TrollBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_RockTroll@@QAE@XZ.
+ // Callees: CAIStateGroup_TrollBase::CAIStateGroup_TrollBase 0x0090035D (??0CAIStateGroup_TrollBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_TrollBase vtable).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
+ // Shape: a polymorphic class with no members of its own to initialise.
+ // History: generated in a chunk batch ("One of 265 bodies of this shape") over the invented base ??0CAIStateGroupBehaviourBase@N_0090035d@@QAE@XZ;
+ //   re-authored on the RTTI / PDB classes in naming wave 32 (family aisd).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CAIStateGroup_TrollBase : public CAIStateGroupBase {                   // RTTI CAIStateGroup_TrollBase : CAIStateGroupBase
+-public:
+-    CAIStateGroup_TrollBase();                     // 0x0090035D ??0CAIStateGroup_TrollBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-};
+-
+-class CAIStateGroup_RockTroll : public CAIStateGroup_TrollBase {      // vtable 0x0128D0A0
+-public:
+-    CAIStateGroup_RockTroll();
+-};
+-
+-inline CAIStateGroup_RockTroll::CAIStateGroup_RockTroll()
+-{
+-}
+-
+-namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_RockTroll(); }
+-#pragma inline_depth()
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_RockTroll::Alloc 0x00902DDD writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupRockTroll_Alloc_00902ddd.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_scalardeletingdestructor_00902604.cpp b/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_scalardeletingdestructor_00902604.cpp
+index 1cfc3e9..3d2e09a 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_scalardeletingdestructor_00902604.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_scalardeletingdestructor_00902604.cpp
+@@ -1,9 +1,5 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_RockTroll_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_RockTroll_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_RockTroll_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_RockTroll::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_RockTroll@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00902604, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128D0A0 (RTTI .?AVCAIStateGroup_RockTroll@@). Name: Ego_d.pdb.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_RockTroll::Alloc 0x00902DDD, whose object writes the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupRockTroll_Alloc_00902ddd.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeTeleport_CAIStateGroupMazeTeleport_009026b5.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeTeleport_CAIStateGroupMazeTeleport_009026b5.cpp
 index 426597d..846dd1c 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMazeTeleport_CAIStateGroupMazeTeleport_009026b5.cpp

@@ -1,9 +1,0 @@
-diff --git a/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp b/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp
---- a/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp
-+++ b/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp
-@@ -1,4 +1,4 @@
--// Behaviour test for 0x008561c0: CCombatActionBase::ResetStrikeState: timings, flags and stage reset
-+// Behaviour test for 0x008561c0: CCombatActionBase::ClearCombatActionVariables: timings, flags and stage reset
- // The reconstructed logic runs over a host model of the retail classes and callees.
- #include <cstdio>
- #include <cstring>

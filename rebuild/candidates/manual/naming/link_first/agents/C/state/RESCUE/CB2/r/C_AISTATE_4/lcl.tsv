@@ -1,0 +1,81 @@
+009001f2	CAIStateGroup_SitInPub CAIStateGroup_UsesSeat	-	-	../src/compiled/00/90/CAIStateGroupSitInPub_Alloc_0090259b.cpp
+00900216	-	-	-	engine/CAIStateGroup_SitInPub.h
+0090021b	-	-	-	../src/compiled/00/90/CAIStateGroupSitInPub_Alloc_0090259b.cpp
+00900412	CAIStateGroup_FollowPlayer	-	-	../src/compiled/00/90/CAIStateGroupFollowPlayer_Alloc_00902644.cpp
+0090043a	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupFollowPlayer_Alloc_00902644.cpp
+0090054e	CAIStateGroup_BalverineJumpAtFleeingEnemy	-	-	../src/compiled/00/90/CAIStateGroupBalverineJumpAtFleeingEnemy_Alloc_00902670.cpp
+00900576	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupBalverineJumpAtFleeingEnemy_Alloc_00902670.cpp
+00900647	CAIStateGroupBase CAIStateGroup_JackDragon	-	-	../src/compiled/00/90/CAIStateGroupJackDragon_Alloc_0090269c.cpp
+009006c1	-	-	-	../src/compiled/00/90/CAIStateGroupJackDragon_Alloc_0090269c.cpp
+009008c1	CAIStateGroup_BriarRose	-	-	../src/compiled/00/90/CAIStateGroupBriarRose_Alloc_009027e3.cpp
+009008e9	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupBriarRose_Alloc_009027e3.cpp
+0090090f	CAIStateGroup_BriarRoseWillUse	-	-	../src/compiled/00/90/CAIStateGroupBriarRoseWillUse_Alloc_009027f9.cpp
+00900937	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupBriarRoseWillUse_Alloc_009027f9.cpp
+00900ab7	CAIStateGroup_MinionReactToTrespassing	-	-	../src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_Alloc_009028b7.cpp
+00900adb	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_Alloc_009028b7.cpp
+00900e1e	CAIStateGroup_CreatureRangedCombat2	-	-	../src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_Alloc_00902a32.cpp
+00900e42	CAIStateGroup_CreatureRangedCombat2_Methods	-	-	-
+00900e46	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupCreatureRangedCombat2_Alloc_00902a32.cpp
+00900eec	CAIStateGroupBase CAIStateGroup_RangedCombatUsePreferredFirePoint	-	-	../src/compiled/00/90/CAIStateGroupRangedCombatUsePreferredFirePoint_Alloc_00902a48.cpp
+00900f27	-	-	-	../src/compiled/00/90/CAIStateGroupRangedCombatUsePreferredFirePoint_Alloc_00902a48.cpp
+00900f5e	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	-	-	../src/compiled/00/90/CAIStateGroupCreatureRangedCombatFireAtSpecificTargets_Alloc_00902a5e.cpp
+00900f86	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupCreatureRangedCombatFireAtSpecificTargets_Alloc_00902a5e.cpp
+00900fac	CAIStateGroup_ReactToDeadLeader	-	-	../src/compiled/00/90/CAIStateGroupReactToDeadLeader_Alloc_00902a74.cpp
+00900fd4	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupReactToDeadLeader_Alloc_00902a74.cpp
+0090107a	CAIStateGroup_CreatureIdleUnderground CAIStateGroup_CreatureSeekEnemyUnderground	-	-	../src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_Alloc_00902a8a.cpp
+0090109e	-	-	-	../src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_Alloc_00902a8a.cpp
+00901226	CAIStateGroup_BanditKingCharge	-	-	../src/compiled/00/90/CAIStateGroupBanditKingCharge_Alloc_00902af0.cpp
+0090124e	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupBanditKingCharge_Alloc_00902af0.cpp
+00901274	CAIStateGroup_BanditKingLunge	-	-	../src/compiled/00/90/CAIStateGroupBanditKingLunge_Alloc_00902b06.cpp
+0090129c	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupBanditKingLunge_Alloc_00902b06.cpp
+009012c2	CAIStateGroup_BanditKingThrowWeapons	-	-	../src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_Alloc_00902b1c.cpp
+009012ea	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupBanditKingThrowWeapons_Alloc_00902b1c.cpp
+0090135e	CAIStateGroup_IceTrollPoundGroundAttack	-	-	../src/compiled/00/90/CAIStateGroupIceTrollPoundGroundAttack_Alloc_00902b48.cpp
+00901386	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupIceTrollPoundGroundAttack_Alloc_00902b48.cpp
+009013ac	CAIStateGroup_IceTrollIcicleAssault	-	-	../src/compiled/00/90/CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e.cpp
+009013d4	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e.cpp
+0090148c	CAIStateGroup_MinionFollowThing	-	-	../src/compiled/00/90/CAIStateGroupMinionFollowThing_Alloc_00902bb8.cpp
+009014b4	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionFollowThing_Alloc_00902bb8.cpp
+009018b8	CAIStateGroupBase CAIStateGroup_Thunder	-	-	../src/compiled/00/90/CAIStateGroupThunder_Alloc_00902c3f.cpp
+009018f3	-	-	-	../src/compiled/00/90/CAIStateGroupThunder_Alloc_00902c3f.cpp
+0090190f	CAIStateGroupBase CAggregate_0090190f CMember_00a01c10	-	-	../src/compiled/00/90/CAIStateGroupThunder_Alloc_00902c3f.cpp
+00901a89	CAIStateGroup_ScreamerPursueTarget	-	-	../src/compiled/00/90/CAIStateGroupScreamerPursueTarget_Alloc_00902ced.cpp
+00901aad	-	-	-	../src/compiled/00/90/CAIStateGroupScreamerPursueTarget_Alloc_00902ced.cpp
+00901e85	CAIStateGroup_SummonerSummon	-	-	../src/compiled/00/90/CAIStateGroupSummonerSummon_Alloc_00902d5b.cpp
+00901ead	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupSummonerSummon_Alloc_00902d5b.cpp
+0090259b	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902644	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902670	-	-	-	-
+0090269c	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009027e3	-	-	-	-
+009027f9	-	-	-	engine/CIntelligentPointer_SpeedDeletingDtor.h
+009028b7	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902a32	-	-	-	-
+00902a48	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902a5e	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902a74	-	-	-	-
+00902a8a	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902af0	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902b06	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902b1c	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902b48	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902b5e	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902bb8	-	-	-	-
+00902c3f	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902ced	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902d5b	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902fe8	CAIStateGroupBase CAIStateGroup_JackOfBladesBase CRetailVector	-	CAIStateGroup_JackOfBladesBaseScaffold	engine/C3DVector.h engine/CAIStateGroup_JackOfBladesBase.h rebuild_abi.h
+00903095	CAIStateGroup_JackOfBladesBase CAIStateGroup_JackOfBladesStage2	-	-	../src/compiled/00/90/CAIStateGroupJackOfBladesStage2_Alloc_00903280.cpp
+00903177	CAIStateGroupBase CAIStateGroup_ScorpionKing _STLP_alloc_proxy _Vector_base allocator vector	-	-	../src/compiled/00/90/CAIStateGroupScorpionKing_Alloc_00903424.cpp
+00903216	CAIStateGroupBase CAIStateGroup_JackOfBladesBase CAIStateGroup_JackOfBladesStage1 CAIStateGroup_WorkBase CBaseIntelligentPointer CCharString CIntelligentPointer	-	-	../src/compiled/00/90/CAIStateGroupJackOfBladesStage1_Alloc_009034d9.cpp
+00903249	-	-	-	../src/compiled/00/90/CAIStateGroupJackOfBladesStage1_Alloc_009034d9.cpp
+00903265	CAggregate_00903265 CMember_00903046	-	-	../src/compiled/00/90/CAIStateGroupJackOfBladesStage1_Alloc_009034d9.cpp
+00903280	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00903296	CAIStateGroup_JackOfBladesBase	-	-	../src/compiled/00/90/CAIStateGroupJackOfBladesStage2_Alloc_00903280.cpp
+00903424	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+0090343a	-	-	-	../src/compiled/00/90/CAIStateGroupScorpionKing_Alloc_00903424.cpp
+00903456	CAIStateGroupBase CAggregate_00903456 CMember_004406d0	-	-	../src/compiled/00/90/CAIStateGroupScorpionKing_Alloc_00903424.cpp
+009034d9	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+0091e970	CAIStateGroup_CreatureRangedCombat2_Methods	-	-	-
+0094b730	C0094b730	-	-	engine/CAIStateGroup_SitInPub.h
+00958720	CAIStateGroup_MinionReactToTrespassing_Methods	-	-	-

@@ -1,0 +1,7 @@
+address	field	old	new
+00c1e280	Module	_unattributed	CDriver
+00c1e300	Module	CVtable_012b33f0	CDriver
+00c1e4d0	Module	CAudioOwner_00c1e4d0	CDriver
+00c1e500	Module	_unattributed	CDriver
+00c1e570	Module	CAtmosOwner_00c1e570	CDriver
+00c2d920	Module	CSoundFormat	CAudioFormat

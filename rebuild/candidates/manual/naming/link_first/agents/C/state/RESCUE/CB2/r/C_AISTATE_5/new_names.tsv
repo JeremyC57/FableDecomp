@@ -53,6 +53,13 @@
 00902f49	??1CAIStateGroup_SummonerCharge@@UAE@XZ
 00901750	??1CAIStateGroup_TavernServer@@UAE@XZ
 009017f2	??1CAIStateGroup_TavernKeeper@@UAE@XZ
+00903134	?IsCombatStateGroup@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+00903137	?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ
+0090292b	?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ
+0095aa00	?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ
+0095ab30	?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ
+00966930	?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+009685c0	?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 008fed9b	?Alloc@CAIStateGroup_MinionGuardFollowPlayer@@SIPAVCAIStateGroupBase@@XZ
 00901dc5	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ
 00901fd1	?Alloc@CAIStateGroup_MinionMotherProtectFamily@@SIPAVCAIStateGroupBase@@XZ

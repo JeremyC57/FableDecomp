@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp
+index 0b15a05..54ce864 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp
+@@ -12,54 +12,6 @@
+ //   (both PDBs flag it compiler-generated; owner 0x008FF744 on engine/CAIStateGroup_EnemyCreatureBase.h). This local model's implicit copy was not retail's (the
+ //   19-byte ~CAIStateGroupBase shape: the model gives PTargetThing no destructor), so the destructor is declared here and the object
+ //   references 0x008FD769's ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ; the row's own bytes are unchanged.
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-namespace std {                                         // STLport 4.6 _vector.h (the default ctor zeroes the three pointers)
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    ~vector();
+-};
+-}
+-
+-class CAIStateGroup_EnemyCreatureBase : public CAIStateGroupBase {   // RTTI CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();         // ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ 0x008FD769 (implicit in retail; declared here only)
+-    CAIStateGroup_EnemyCreatureBase();                  // 0x008FF720 ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-    unsigned char _unmodeled14[0x1c - 0x14];            // Ego_r.pdb: PTargetThing +0x14
+-};
+-
+-class CAIStateGroup_WhisperPotionCombat : public CAIStateGroup_EnemyCreatureBase {   // vtable 0x0128D5EC
+-public:
+-    std::vector<CIntelligentPointer<CThing> > TrapThings;   // +0x1C
+-    CAIStateGroup_WhisperPotionCombat();
+-};
+-
+-CAIStateGroup_WhisperPotionCombat::CAIStateGroup_WhisperPotionCombat()
+-{
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
++//   CAIStateGroup_WhisperPotionCombat::Alloc 0x00903479 writes it, together with the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupWhisperPotionCombat_Alloc_00903479.cpp"

@@ -1,0 +1,133 @@
+diff --git a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+index afec49f..0a467ef 100644
+--- a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
++++ b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+@@ -16,103 +16,33 @@
+ //   counted pointer is a NAMED local (a temporary would be built straight into the argument slot); its copy constructor
+ //   builds the by-value argument in the argument area (`sub esp,8 ; mov eax,esp`, add-ref) and the
+ //   temporary's destructor releases it after the call (`dec [esi] ; jne ; mov ecx,[esi+8] ; call [esi+4] ; delete`).
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
+-void __cdecl operator delete(void* block);             // 0x00BFE9BC
+-
++#include "fable_compiler.h"
++#include <stdlib.h>
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#include "engine/CScriptThing.h"
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_MANAGER_FRIEND
++#include "engine/CGameScriptThing.h"
+ class CWorld;
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad00[0x24];
+-    CWorld*       PWorld;                          // +0x24 scoped_ptr<CWorld>
+-    CWorld* GetWorld() const { return PWorld; }
+-};
+-
+-class CGameScriptThing { public:
+-    unsigned char _body[0x48];
+-    CGameScriptThing(CWorld* world);               // 0x008CFF60
+-};
+-void __fastcall DeleteData(CGameScriptThing* object);   // 0x007044B0: the per-type deleter stored in the block
+-
+-struct SCountBlock {                               // the shared count block of a CCountedPointer
+-    long m_references;                             // +0x00
+-    void (__fastcall* m_pfnDestroy)(CGameScriptThing*);   // +0x04
+-    CGameScriptThing* m_pObject;                   // +0x08
+-    SCountBlock(CGameScriptThing* object) : m_references(1), m_pfnDestroy(DeleteData), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer {                           // CCountedPointer<CGameScriptThing>: {Data, Info}
+-    CGameScriptThing* Data;
+-    SCountBlock*      Info;
+-    CCountedPointer(CGameScriptThing* p) : Data(p)
+-    {
+-        if (p)
+-            Info = new SCountBlock(p);
+-        else
+-            Info = 0;
+-    }
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->m_references;
+-    }
+-    ~CCountedPointer()
+-    {
+-        if (Info) {
+-            if (--Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-    }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-struct CCountedPointerWords {                      // {Data, Info}
+-    void* Data;
+-    void* Info;
+-    CCountedPointerWords() : Data(0), Info(0) { }
+-};
+-#include "engine/fable_slot_types.h"
+-class CScriptThing : public CBaseClass { public:                 // vtable 0x01238C8C, 12 bytes
+-    CCountedPointerWords PImp;                     // +0x04
+-    CScriptThing() : CBaseClass(), PImp() { }
+-    void SetImp(CCountedPointer imp);              // 0x007046D0
+-public:
+-#define FABLE_SLOT_FIRST 1
+-#define FABLE_SLOT_LAST 78
+-#include "engine/CScriptThingSlots.h"
+-};
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#include "engine/CMainGameComponent.h"
+ 
+-struct SScriptThingInfoNode {                      // list<CGameScriptThingManager::CScriptThingInfo> node: 0x18 bytes
+-    SScriptThingInfoNode* m_pNext;
+-    SScriptThingInfoNode* m_pPrev;
+-    unsigned char         m_info[0x10];
+-};
+-struct CScriptThingInfoList {                      // retail: the sentinel pointer only
+-    SScriptThingInfoNode* m_pHead;
+-    CScriptThingInfoList()
+-    {
+-        m_pHead = 0;
+-        SScriptThingInfoNode* node = (SScriptThingInfoNode*)malloc(0x18);
+-        node->m_pNext = node;
+-        node->m_pPrev = node;
+-        m_pHead = node;
+-    }
+-};
++#include "engine/CGameScriptThingManager.h"
+ 
+-class CGameScriptThingManager { public:
+-    CScriptThingInfoList ScriptThings;             // +0x00
+-    CScriptThing         NullThing;                // +0x04
+-    CGameScriptThingManager();
+-};
++inline CScriptThing::CScriptThing() { }                                  // 0x006E7B40 (inline here)
++inline CScriptThing::~CScriptThing() { }
+ 
+ CGameScriptThingManager::CGameScriptThingManager()
+ {
+-    CCountedPointer imp(new CGameScriptThing(CMainGameComponent::Get()->GetWorld()));
+-    NullThing.SetImp(imp);
+-}
+\ No newline at end of file
++    CCountedPointer<CScriptThing> imp(new CGameScriptThing(CMainGameComponent::Get()->GetWorld()));
++    NullThing.SetImplementation(imp);
++}

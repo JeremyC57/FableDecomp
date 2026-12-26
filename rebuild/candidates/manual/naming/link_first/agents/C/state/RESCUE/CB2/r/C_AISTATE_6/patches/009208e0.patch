@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnActivate_009208e0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnActivate_009208e0.cpp
+index 4171fef..2a2bd23 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnActivate_009208e0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnActivate_009208e0.cpp
+@@ -51,11 +51,7 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CCombatActionBase.h"
+ #include "engine/CCreatureAction_GoUnderground.h"
+-
+-class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {   // RTTI : CAIStateGroupBase (no shared header)
+-public:
+-    virtual void OnActivate();
+-};
++#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+ 
+ void CAIStateGroup_CreatureIdleUnderground::OnActivate()
+ {

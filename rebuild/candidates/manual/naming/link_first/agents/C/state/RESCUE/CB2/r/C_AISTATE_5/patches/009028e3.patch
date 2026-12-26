@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp
+index 3b59355..6e13889 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp
+@@ -18,7 +18,11 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME_R1_IMPLICIT_CTOR
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME_R1_IMPLICIT_DTOR
++// The deleting destructor of CIntelligentPointer<CThingBuilding> is speed-mode code in Fable.exe (0x0050F3A0), this file is size-mode code.
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThingBuilding
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include <stddef.h>
+ #include "fable_compiler.h"
+ #include "engine/CAIStateGroup_MinionReactToCrime.h"

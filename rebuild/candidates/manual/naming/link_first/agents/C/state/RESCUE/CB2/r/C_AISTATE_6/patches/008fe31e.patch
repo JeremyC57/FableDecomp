@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupCreatureIdleUnderground_GetName_008fe31e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupCreatureIdleUnderground_GetName_008fe31e.cpp
+index 988e114..0729090 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupCreatureIdleUnderground_GetName_008fe31e.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupCreatureIdleUnderground_GetName_008fe31e.cpp
+@@ -6,21 +6,14 @@
+ // Identity (namepass 2026-10-26): static init call 0x1220e84 registers this GetName with Alloc 0x90103a (pushed before it); Alloc 0x90103a stores the vtable of CAIStateGroup_CreatureIdleUnderground into the new object; literal "SG_CREATURE_IDLE_UNDERGROUND"; PDB name set ?GetName@CAIStateGroup_CreatureIdleUnderground@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_CreatureIdleUnderground@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fe31e::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_CreatureIdleUnderground
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_CreatureIdleUnderground.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#include "fable_string.h"
++#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+ 
+-CCharString __fastcall CAIStateGroup_CreatureIdleUnderground::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_CreatureIdleUnderground::GetName()
+ {
+-    return CCharString("SG_CREATURE_IDLE_UNDERGROUND", -1);   // "SG_CREATURE_IDLE_UNDERGROUND"
++    return CCharString("SG_CREATURE_IDLE_UNDERGROUND", -1);
+ }

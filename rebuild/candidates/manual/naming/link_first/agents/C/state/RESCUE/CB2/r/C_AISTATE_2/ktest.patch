@@ -117,6 +117,74 @@ index d4b45ef..0a8b908 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_ServeFoodAtTavern::Alloc 0x00901A49 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupServeFoodAtTavern_Alloc_00901a49.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_CAIStateGroupVillageTaskPickCrops_008ffad0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_CAIStateGroupVillageTaskPickCrops_008ffad0.cpp
+index 7759f12..2504210 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_CAIStateGroupVillageTaskPickCrops_008ffad0.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_CAIStateGroupVillageTaskPickCrops_008ffad0.cpp
+@@ -1,31 +1,9 @@
+ // CAIStateGroup_VillageTaskPickCrops::CAIStateGroup_VillageTaskPickCrops() -- base CAIStateGroupBase(), own vtable, then the PTask member (+0x14)
+ // Leaf: ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008FFAD0, 36 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128BADC (RTTI .?AVCAIStateGroup_VillageTaskPickCrops@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0128B0A0 = RTTI .?AV?$CIntelligentPointer@VCVillageTaskPickCrops@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_VillageTaskPickCrops::PTask +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CVillageTaskPickCrops;
+-
+-class CAIStateGroup_VillageTaskPickCrops : public CAIStateGroupBase {      // vtable 0x0128BADC
+-public:
+-    CIntelligentPointer<CVillageTaskPickCrops> PTask;                     // +0x14
+-    CAIStateGroup_VillageTaskPickCrops();
+-};
+-
+-CAIStateGroup_VillageTaskPickCrops::CAIStateGroup_VillageTaskPickCrops()
+-{
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_VillageTaskPickCrops::Alloc 0x009023F8 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp
+index 6b92a18..b7a1cbe 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_VillageTaskPickCrops_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_VillageTaskPickCrops::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFAF4, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128BADC (RTTI .?AVCAIStateGroup_VillageTaskPickCrops@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-25): the file of CAIStateGroup_VillageTaskPickCrops::Alloc 0x009023F8, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp
 index aae8cc9..139f5e9 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp
@@ -189,6 +257,74 @@ index aae8cc9..139f5e9 100644
 +CAIStateGroup_MinionBehaviourCrowdBaseScaffold::CAIStateGroup_MinionBehaviourCrowdBaseScaffold() { }
 +#pragma inline_depth()
 +}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_CAIStateGroupIceTrollIcicleAttack_00901310.cpp b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_CAIStateGroupIceTrollIcicleAttack_00901310.cpp
+index 14608d8..8895582 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_CAIStateGroupIceTrollIcicleAttack_00901310.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_CAIStateGroupIceTrollIcicleAttack_00901310.cpp
+@@ -1,31 +1,9 @@
+ // CAIStateGroup_IceTrollIcicleAttack::CAIStateGroup_IceTrollIcicleAttack() -- base CAIStateGroupBase(), own vtable, then the PTarget member (+0x14)
+ // Leaf: ??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00901310, 36 bytes, thiscall, `ret`.
+ // Identity: stores own vtable 0x0128CAEC (RTTI .?AVCAIStateGroup_IceTrollIcicleAttack@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01238C6C = RTTI .?AV?$CIntelligentPointer@VCThing@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ.
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_IceTrollIcicleAttack::PTarget +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroup_IceTrollIcicleAttack : public CAIStateGroupBase {      // vtable 0x0128CAEC
+-public:
+-    CIntelligentPointer<CThing> PTarget;                     // +0x14
+-    CAIStateGroup_IceTrollIcicleAttack();
+-};
+-
+-CAIStateGroup_IceTrollIcicleAttack::CAIStateGroup_IceTrollIcicleAttack()
+-{
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_IceTrollIcicleAttack::Alloc 0x00902B32 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
+index 2b2828b..118cc19 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_IceTrollIcicleAttack_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_IceTrollIcicleAttack::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901338, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CAEC (RTTI .?AVCAIStateGroup_IceTrollIcicleAttack@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-25): the file of CAIStateGroup_IceTrollIcicleAttack::Alloc 0x00902B32, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
 index 134c1fd..6f7393a 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
@@ -400,6 +536,18 @@ index 8562757..8ccc61f 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_ServeFoodAtHome::Alloc 0x00902CB8 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupServeFoodAtHome_Alloc_00902cb8.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp
+index baa90f5..70cb76e 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp
+@@ -9,6 +9,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_VillageTaskPickCrops.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_VillageTaskPickCrops::Alloc()
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_CAIStateGroupMinionBehaviourPodiumEmoteNeutral_00902873.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_CAIStateGroupMinionBehaviourPodiumEmoteNeutral_00902873.cpp
 index d2ff4f4..b0f42a7 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_CAIStateGroupMinionBehaviourPodiumEmoteNeutral_00902873.cpp
@@ -432,6 +580,24 @@ index d2ff4f4..b0f42a7 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc 0x00902E3B writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_Alloc_00902e3b.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp
+index 19d0a3f..a2b70e2 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp
+@@ -9,6 +9,13 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_ALLOC_DECLS
++#define FABLE_RETAIL_ICETROLL_ICICLE_RUNNABLE_PASS32   // the tracked pointer with its real type
++class CThing;
++#define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_IMPLICIT_CTOR   // R1
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_IceTrollIcicleAttack.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_IceTrollIcicleAttack::Alloc()
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
 index 62e6387..0da84f1 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
@@ -538,97 +704,6 @@ index 69890dd..cb0f409 100644
  #include "engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h"
  
  CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc()
-diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesBase_CAIStateGroupJackOfBladesBase_00902fe8.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesBase_CAIStateGroupJackOfBladesBase_00902fe8.cpp
-index 82bb5f4..d662010 100644
---- a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesBase_CAIStateGroupJackOfBladesBase_00902fe8.cpp
-+++ b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesBase_CAIStateGroupJackOfBladesBase_00902fe8.cpp
-@@ -1,57 +1,31 @@
--// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
--#pragma optimize("s", on)      // size TU: the shared CIntelligentPointer<CThing> vtable address is hoisted into ebx
--// CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase() -- default constructor.
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00902FE8, length 87 bytes.
--// Callees: CAIStateGroupBase::CAIStateGroupBase @ 0x008FD255 (out of line), CBaseIntelligentPointer::
--// CBaseIntelligentPointer @ 0x00A01B10 three times (inlined CIntelligentPointer constructors: vtable
--// 0x01238C6C for CIntelligentPointer<CThing>, 0x0123E7D8 for CIntelligentPointer<CThingCreatureBase>).
--// Vtable 0x0128D384 = CAIStateGroup_JackOfBladesBase (rtti-vtables.tsv).
--//
--// Shape: base ctor, own vtable store, then the members in declaration order (names from
--// rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h, whose pointer/vector members are opaque byte
--// arrays, so the layout is modelled locally): PSwordEmitter +0x14, PArenaCentre +0x1c, PTargetThing
--// +0x24, then the two 12-byte std::vectors PillarMarkers (+0x34) and Pillars (+0x40) zeroed by their
--// inline constructors -- six consecutive zero stores, which is what fixes the retail vector at 12 bytes
--// (the PDB says 0x10 and puts Pillars at +0x44). The shared CIntelligentPointer<CThing> vtable constant
--// is hoisted into ebx by the compiler (only under optimize("s"): the TU is size-optimised). EnemyKnockDownFrame/SpeechCounter (+0x2c/+0x30) stay uninitialised.
--class CThing;
--class CThingCreatureBase;
--
--class CAIStateGroupBase { public:
--    virtual void v00();
--    CAIStateGroupBase();                        // 0x008FD255
--};
--
-+// CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase() -- the base class, the class table, three tracked pointers and two empty vectors
-+// Leaf: ??0CAIStateGroup_JackOfBladesBase@@QAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00902FE8, 87 bytes, thiscall, `ret`; size-mode code (the class table of CIntelligentPointer<CThing> is kept in ebx).
-+// Identity: stores the class table 0x0128D384 (RTTI .?AVCAIStateGroup_JackOfBladesBase@@, 15 slots); Ego_r.pdb and FableWin.pdb.
-+// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 three times: PSwordEmitter +0x14, PArenaCentre +0x1C
-+//   (class table 0x01238C6C), PTargetThing +0x24 (0x0123E7D8). PillarMarkers +0x34 and Pillars +0x40 are 12-byte vectors (Ego_r.pdb has 16); EnemyKnockDownFrame and SpeechCounter stay unset.
-+// Class (account C, 2026-12-26): on engine/CAIStateGroup_JackOfBladesBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
-+// The deleting destructor of CIntelligentPointer<CThingCreatureBase> is size-mode code in Fable.exe (0x004D6915), the one of CIntelligentPointer<CThing> speed-mode code (0x004A9710).
- #define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
- #include "engine/CIntelligentPointer.h"
-+#define FABLE_RETAIL_CAISTATEGROUPBASE
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE
-+#define FABLE_RETAIL_JACK_SETUPARENA_PASS23
-+#define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE_CTOR_INLINE
-+#include "rebuild_abi.h"
-+#include "engine/C3DVector.h"      // the class header names C3DVector before it declares it
-+#pragma optimize("s", on)
-+#include "engine/CAIStateGroup_JackOfBladesBase.h"
- 
--
--template<class T> struct CRetailVector {        // retail std::vector<T>: first/last/end, 12 bytes
--    T* first;
--    T* last;
--    T* end_of_storage;
--    CRetailVector() : first(0), last(0), end_of_storage(0) { }
--};
--
--struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
--    unsigned char _base[0x10];                  // +0x04 CAIStateGroupBase members (PBrain, priority, name, flags)
--    CIntelligentPointer<CThing> PSwordEmitter;  // +0x14
--    CIntelligentPointer<CThing> PArenaCentre;   // +0x1c
--    CIntelligentPointer<CThingCreatureBase> PTargetThing;    // +0x24
--    long EnemyKnockDownFrame;                   // +0x2c (uninitialised here)
--    long SpeechCounter;                         // +0x30 (uninitialised here)
--    CRetailVector<CIntelligentPointer<CThing> > PillarMarkers;   // +0x34
--    CRetailVector<CIntelligentPointer<CThing> > Pillars;         // +0x40 (PDB: +0x44)
--    virtual void v00();
--    CAIStateGroup_JackOfBladesBase();
--};
--
--CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase()
--    : CAIStateGroupBase()
--    , PSwordEmitter()
--    , PArenaCentre()
--    , PTargetThing()
--    , PillarMarkers()
--    , Pillars()
--{
--}
-\ No newline at end of file
-+namespace {
-+// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
-+class __declspec(novtable) CAIStateGroup_JackOfBladesBaseScaffold : public CAIStateGroup_JackOfBladesBase { public: CAIStateGroup_JackOfBladesBaseScaffold(); };
-+#pragma inline_depth(0)
-+CAIStateGroup_JackOfBladesBaseScaffold::CAIStateGroup_JackOfBladesBaseScaffold() { }
-+#pragma inline_depth()
-+}
-+#pragma optimize("", on)
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_CAIStateGroupJackOfBladesStage3_009030b9.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_CAIStateGroupJackOfBladesStage3_009030b9.cpp
 index 552c73b..2e6330b 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_CAIStateGroupJackOfBladesStage3_009030b9.cpp
@@ -683,6 +758,295 @@ index 412a996..1d16e4e 100644
  #define FABLE_RETAIL_C3DVECTOR
  #define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE
  #define FABLE_RETAIL_JACK_SETUPARENA_PASS23
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
+index 00a1211..0ca3442 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
+@@ -1,16 +1,6 @@
+ // CAIStateGroup_IceTrollIcicleAttack::Update() -- with a live target: mark the target's stealth component in danger, rise up if knocked down, face the target, then post the icicle attack through a brain output for two free frames, wait out any running action and boast; terminate at the end or on any failure
+-// NF86 (round 7, q11115): the local CCountBlock / CCountedPointer stand-in is replaced by the shared engine/CCountedPointer.h (Reset declared
+-//   only: FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL), so the call at 0x00668D90 binds the explicit instantiation NF83 landed there,
+-//   ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z (was ?Reset@CCountedPointer@@QAEXPAX@Z); the local Clone() returns CCreatureActionBase* (its PDB type).
+ // Leaf: ?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
+-// Name fix (NF96 part 2, q11460): the local CTCStealth declared SetAsInDanger (CThing* source, long status) and bound a stand-in spelling of 0x00747B80;
+-//   now the Ego_r.pdb + FableWin.pdb ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z (engine/CTCStealth.h signature;
+-//   the reference and the enum push the same words).
+-// NF84 (round 7, q11050 binder): the local CThingCreatureBase model's IsFreeToPerformAction respelt in place to the Ego_r.pdb /
+-//   FableWin.pdb form ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z (const, by const reference; the
+-//   landed self row 0x00662210 defines it), as NF83 did in 0x00662210 itself; the call passes the action by reference.
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
++// Flags: /d2inlT160
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009621F0, length 733 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10,
+ // CVectorMap::LowerBound @ 0x0040F020, CTCStealth::SetAsInDanger @ 0x00747B80, CTCCreatureModeManager::HasMode @ 0x0073A8A0,
+@@ -21,152 +11,96 @@
+ // CAIBrain::SetOutput @ 0x0088B8F0 / SuspendSuspendableProcess (virtual slot 2), operator delete @ 0x00BFE9BC, AIAction_DoNothing
+ // @ 0x0097E200, CCharString ctor @ 0x0099EBF0 / dtor @ 0x0099EAE0, CCreatureAction_PlayCombatAnimation ctor @ 0x008B7FF0,
+ // AIAction_CombatPerformActionAndWait @ 0x0097DA40, Terminate @ 0x008FCF40.
+-// Shape: the component tests are `bool has = HasTC()` locals (shr/and stored to a frame byte); the stealth lookup is a
+-// direct GetTC into a named pointer; the boast result is compared against 1 and both arms terminate (the compare folds
+-// away, the result copy in edi stays).
++// Shape: both component lookups are GetTC into a named pointer (its flag stands in a frame byte); the boast result is
++// compared against 1 and both arms terminate (the compare folds away, the result copy in edi stays).
+ // Layout: Ego_r.pdb CAIStateGroup_IceTrollIcicleAttack PTarget +0x14.
+-// NF175 (2026-11-20, q4968): AIAction_LookAtThing 0x0097D6F0 respelled in place on the row-local CAIStateGroupBase from the stand-in
+-//   ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z to the PDB
+-//   ?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z (Ego_r.pdb
+-//   0x008484A0, protected); PTarget and the by-value argument are the shared CIntelligentPointer<CThing> / <const CThing> (converting
+-//   constructor inline), the enums engine/EAIAction.h (the empty local EAIActionReturn dropped).
+-class CThing;
+-class CThingCreatureBase;
+-class CTCBase;
+-#define FABLE_RETAIL_CTHING
++// Class (account C, 2026-12-26): every class comes from its shared header; the class table 0x012960C4 of CCreatureAction_IceTrollIcicleAttack has retail's 81 slots. The calls bind the
++//   PDB names of their targets through those headers.
++// Inline-budget: /d2inlT160 -- retail expands the constructor of CCreatureAction_IceTrollIcicleAttack here (class table store at 0x0096238A). With the whole classes of the
++//   shared headers the compiler's default threshold leaves it a call (measured: 82, 95, 110 and 130 leave it, 160 and 200 expand it); no keyword is needed.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_MOREACCESS
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing { public:
+-    bool IsFreeToPerformAction(const CCreatureActionBase& action) const;   // 0x00662210
+-    bool IsPerformingAnyAction() const;               // 0x006622A0
+-};
+-namespace NStealth {   // Ego_d.pdb LF_ENUM NStealth::EDangerStatus (the enumerators of engine/CTCStealth.h FABLE_RETAIL_NSTEALTH_EDANGERSTATUS)
+-enum EDangerStatus { DANGER_STATUS_NULL=0, DANGER_STATUS_INVESTIGATING=1, DANGER_STATUS_CHASING=2, DANGER_STATUS_COMBAT=3, DANGER_STATUS_RANGED_COMBAT=4 };
+-}
+-class CTCStealth { public:                             // interface 0x36
+-    void SetAsInDanger(const CThing& source, NStealth::EDangerStatus status);   // 0x00747B80
+-};
+-class CTCCreatureModeManager { public:                 // interface 0x31
+-    // Naming (NF439 gen, 2026-11-25): callee 0x0073A8A0 binds its PDB spelling ?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z (T1 target; was ?HasMode@CTCCreatureModeManager@@QAE_NJ@Z).
+-    bool IsModeActive(unsigned long mode) const;
+-};
+-class CBaseObject;
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
++#define FABLE_RETAIL_CTHINGAICREATURE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_INLINE
+-#include "engine/CIntelligentPointer.h"
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (((CThing*)p.GetPItem()) != 0) {
+-        if (!((CThing*)p.GetPItem())->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+-#include "engine/CCountedPointer.h"                // NF86: CCountedPointer<T> {Data, Info}; Reset(T*) out of line (0x00668D90)
+-class CCreatureActionBase;
+-class CBrainOutput { public:                           // 0x48 bytes
+-    unsigned long Flags;                        // +0x00 (8: perform action)
+-    unsigned char _pad04[0x20 - 0x04];
+-    CCountedPointer<CCreatureActionBase> PAction; // +0x20
+-    unsigned char _pad28[0x40 - 0x28];
+-    CBaseIntelligentPointer PTarget;            // +0x40
+-    CBrainOutput();                             // 0x00835620
+-};
+-class CCreatureActionBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10();
+-    virtual CCreatureActionBase* Clone() const;                // slot 11 (+0x2c)
+-    unsigned char _body[0xa4];
+-};
+-class CCombatActionBase : public CCreatureActionBase { public:
+-    unsigned char _combat[0x6c];
+-    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+-};
+-class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:   // vtable 0x012960C4
+-    virtual void v00();
+-    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase& owner, CThing& target)
+-        : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
+-};
+-class CCreatureAction_RiseUp : public CCombatActionBase { public:
+-    long m_riseState;
+-    CCreatureAction_RiseUp(CThingCreatureBase& creature);   // 0x008BD880
+-};
+-class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:
+-    long m_loop;                                // retail sizeof 0x118 (frame)
+-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase& creature, const CCharString& animation, bool loop);   // 0x008B7FF0
+-};
+-inline void SetPerformAction(CBrainOutput& output, CCombatActionBase* action)
+-{
+-    output.Flags |= 8;
+-    output.PAction.Reset(action->Clone());
+-}
+-class CAIBrain { public:
+-    virtual void v00(); virtual void v01();
+-    virtual bool SuspendSuspendableProcess();                       // slot 2 (+0x08) 0x00A44840 ?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ (Ego_r.pdb + FableWin.pdb, inherited; was the stand-in Yield; name-fix 2026-11-12)
+-    unsigned char _pad04[0x18 - 0x04];
+-    CThingCreatureBase* PCreature;              // +0x18
+-    void SetOutput(const CBrainOutput& output);   // 0x0088B8F0 ?SetOutput@CAIBrain@@QAEXABVCBrainOutput@@@Z (Ego_r.pdb + FableWin.pdb; was the stand-in SetOutput; name-fix 2026-11-12)
+-};
+-#include "engine/EAIAction.h"
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    unsigned char _pad08[0x0c];
+-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
+-protected:
+-    bool IsStopping() const;                          // 0x008FD010 (Ego_r.pdb protected const)
+-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
+-    protected: EAIActionReturn AIAction_CombatPerformActionAndWait(const CCombatActionBase& action, bool wait); public:   // 0x0097DA40 (NF315: the PDB signature, Ego_r + FableWin)
+-    protected: EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long flags, float turnSpeed); // 0x0097D6F0
+-    EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
+-    void Terminate();                           // 0x008FCF40
+-};
+-struct CAIStateGroup_IceTrollIcicleAttack : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PTarget;        // +0x14
+-    protected:
+-    virtual void Update();
+-    public:
+-};
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
++#define FABLE_RETAIL_CTCSTEALTH
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
++#define FABLE_RETAIL_CAIBRAIN
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAIBRAIN_SETOUTPUT
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
++#define FABLE_RETAIL_CAISTATEGROUPBASE_COMBATPERFORMACTION
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
++#define FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_VIRTUAL_MODEL
++#define FABLE_RETAIL_ICETROLL_ICICLE_RUNNABLE_PASS32
++#define FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_CONSTRUCTORS
++#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATION
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/CThingAICreature.h"
++#include "engine/ThingAlive.h"
++#include "engine/CTCStealth.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/NCreatureMode.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCombatActionBase.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
++#include "engine/CCountedPointer.h"
++#include "engine/CCreatureAction_IceTrollIcicleAttack.h"
++#include "engine/CCreatureAction_RiseUp.h"
++#include "engine/CCreatureAction_PlayCombatAnimation.h"
++#include "engine/CAIStateGroup_IceTrollIcicleAttack.h"
++#include "engine/campfire_types.h"
++#include "engine/CAIBrain.h"
+ 
+ void CAIStateGroup_IceTrollIcicleAttack::Update()
+ {
+-    if (IS_THING_ALIVE(PTarget)) {
+-        CThing* target = ((CThing*)PTarget.GetPItem());
+-        bool has = target->HasTC(TCI_STEALTH);
+-        if (has) {
+-            CTCStealth* stealth = ((CTCStealth*)&target->GetTC(TCI_STEALTH));
+-            stealth->SetAsInDanger(*GetCreature(), NStealth::DANGER_STATUS_COMBAT);
+-        }
++    if ((PTarget.Get() != 0 && !PTarget.Get()->IsDead())) {
++        CTCStealth* stealth;
++        if (PTarget.Get()->GetTC(TCI_STEALTH, &stealth))
++            stealth->SetAsInDanger(GetCreature(), NStealth::DANGER_STATUS_COMBAT);
+         CTCCreatureModeManager* modes;
+-        if (GetCreature()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes) && modes->IsModeActive((unsigned long)0x1e)) {
+-            long result = AIAction_PerformActionAndWait(CCreatureAction_RiseUp(*GetCreature()), false);
+-            if (result == 1) {
++        if (GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &modes) && modes->IsModeActive(NCreatureMode::MODE_UNDERGROUND)) {
++            EAIActionReturn ret = AIAction_PerformActionAndWait(CCreatureAction_RiseUp(GetCreature()), false);
++            if (ret == AI_ACTION_TERMINATE_PROCESS) {
+                 Terminate();
+                 return;
+             }
+         }
+-        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PTarget, 1, 0.01f) == AI_ACTION_FINISHED && IS_THING_ALIVE(PTarget) && !IsStopping()) {
++        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PTarget, 1, 0.01f) == AI_ACTION_FINISHED && (PTarget.Get() != 0 && !PTarget.Get()->IsDead()) && !IsStopping()) {
+             long remaining = 2;
+             do {
+-                CThingCreatureBase* creature = GetCreature();
+-                CCreatureAction_IceTrollIcicleAttack action(*creature, *((CThing*)PTarget.GetPItem()));
+-                if (GetCreature()->IsFreeToPerformAction(action)) {
++                CCreatureAction_IceTrollIcicleAttack action(GetCreature(), *PTarget.Get());
++                if (GetCreature().IsFreeToPerformAction(action)) {
+                     CBrainOutput output;
+-                    SetPerformAction(output, &action);
++                    output.SetAsPerformAction(action);
+                     PBrain->SetOutput(output);
+                     --remaining;
+                 }
+@@ -176,19 +110,18 @@ void CAIStateGroup_IceTrollIcicleAttack::Update()
+                     return;
+                 }
+             } while (remaining > 0);
+-            while (GetCreature()->IsPerformingAnyAction()) {
+-                if (AIAction_DoNothing() == 1) {
++            while (GetCreature().IsPerformingAnyAction()) {
++                if (AIAction_DoNothing() == AI_ACTION_TERMINATE_PROCESS) {
+                     Terminate();
+                     return;
+                 }
+             }
+-            long result = AIAction_CombatPerformActionAndWait(
+-                CCreatureAction_PlayCombatAnimation(*GetCreature(), "ICICLE_BOAST", true), false);
+-            if (result == 1) {
++            EAIActionReturn ret = AIAction_CombatPerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), "ICICLE_BOAST", true), false);
++            if (ret == AI_ACTION_TERMINATE_PROCESS) {
+                 Terminate();
+                 return;
+             }
+         }
+     }
+     Terminate();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h b/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h
+index c3eb0a0..e92b4bb 100644
+--- a/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h
++++ b/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h
+@@ -42,8 +42,10 @@ public:
+     // default constructor 0x00901310 ??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901310), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_IceTrollIcicleAttack();                                 // 0x00901310
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_IceTrollIcicleAttack) == 0x1c);
 diff --git a/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h b/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h
 index 6657859..aa9d255 100644
 --- a/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h
@@ -761,6 +1125,42 @@ index 87ff124..d0f40ba 100644
      static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
  #endif
  };
+diff --git a/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h b/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h
+index 90877cf..c742be2 100644
+--- a/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h
++++ b/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h
+@@ -29,6 +29,10 @@ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskPickCrops)==0x1c);
+ #include "engine/CAIStateGroupBase.h"
+ class CThingAICreature;
+ class CWorld;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR
++class CVillageTaskPickCrops;
++#include "engine/CIntelligentPointer.h"
++#endif
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ class CCharString; class CAIStateGroupBase;
+@@ -44,14 +48,20 @@ public:
+     virtual void Update();                                                // slot 12 0x00940310 ?Update@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ
+     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x00940110 ?InitStateGroup@CAIStateGroup_VillageTaskPickCrops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR
++    CIntelligentPointer<CVillageTaskPickCrops> PTask;
++#else
+     unsigned char PTask[0x8];                                // +0x14 CIntelligentPointer<CVillageTaskPickCrops>
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x009023F8 CAIStateGroup_VillageTaskPickCrops::Alloc, which tail-jumps to it): the out-of-line
+     // default constructor 0x008FFAD0 ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFAD0), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_VillageTaskPickCrops();                                 // 0x008FFAD0
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CAIStateGroup_VillageTaskPickCrops) == 0x1c);
 diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
 new file mode 100644
 index 0000000..ef88941

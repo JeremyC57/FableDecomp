@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
+index 0560c60..ba9bd05 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
+@@ -12,29 +12,14 @@
+ //   CIntelligentPointer<CThing> 0x01238C6C (one slot: its deleting destructor).
+ // Shape: the agent951 G038 model (0x0084B080): CEventBase's inline constructor stores WorldFrame = 0 (its vptr store is dead);
+ //   each member's inline (T*) constructor runs the out-of-line base constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the event classes have no engine headers and the intelligent-pointer chain needs its real vtables.
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
++class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#include "engine/NEntityEvents_CEventShownItem.h"
+ namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventShownItem : public CEventBase {   // Ego_r.pdb 24 bytes
+-public:
+-    CEventShownItem(CThing& thingShowingItem, CThing& itemShown);
+-    CIntelligentPointer<CThing> ThingShowingItem;                  // +0x08
+-    CIntelligentPointer<CThing> ItemShown;                  // +0x10
+-};
+-
+ CEventShownItem::CEventShownItem(CThing& thingShowingItem, CThing& itemShown)
+     : ThingShowingItem(&thingShowingItem), ItemShown(&itemShown)
+ {

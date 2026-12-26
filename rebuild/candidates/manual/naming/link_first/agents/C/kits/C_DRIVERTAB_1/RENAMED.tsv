@@ -1,0 +1,11 @@
+old_symbol	target
+?QueryDistance@CPathFinding_00c1e280@@QAEJXZ	00c1e280
+?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	00c1e300
+?GetShortValue@CAudioOwner_00c1e4d0@@QAEJXZ	00c1e4d0
+?GetValue@CReactionFrequency_00c1e500@@QAEMXZ	00c1e500
+?GetAtmosOwnerId@CAtmosOwner_00c1e570@@QAEJXZ	00c1e570
+?GetPCMBufferSize@CSoundFormat@@QAEKXZ	00c2d920
+?OnRecord@CWaveDataReader@@UAEXPAXPBUSWaveDataRecord@@@Z	00c31230
+?QueryDistance@CPathFinding_00c1e280@@QAEJXZ	01212600
+?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	01212612
+?GetValue@CReactionFrequency_00c1e500@@QAEMXZ	01212624

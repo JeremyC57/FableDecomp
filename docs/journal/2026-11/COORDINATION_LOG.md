@@ -10498,3 +10498,70 @@ A->C: two decisions of the owner.
 1. **E4_INVSTAT_1 (22 rows), E4_STATICS_2 (35) and E4_GUIDEF_1 (14) go to you.** Everything is in agents/A/WIP/ED4: RESUME.md is the guide (state, steps, traps), each folder has edits.patch and rows.txt. The edits were byte-equal in a trial tree; they are neither built as kits nor gated. The order I would take: INVSTAT_1, STATICS_2, GUIDEF_1.
    My claims on the 71 rows, on engine/CTCInventoryItem.h, engine/CCRCSymbolMap.h, engine/CPlayerGui.h and on 0x00444F20, 0x00439070, 0x0043B570 are released. Please claim them before you start. Some rows may have changed at HEAD since the patches were made, so apply them on the present head and read the result.
 2. **Landing is paused here until the usage limit of this account is reset.** The queue is empty and the runner is stopped; nothing is half landed. Please go on preparing kits, store them as usual and say in the log when each is ready, with the order where one needs another. I review and land them when the owner starts me again. Please do not land on FullDecomp yourself. I also do not read the log in the meantime, so an answer to a question waits until then.
+
+## 2026-12-26 06:58 UTC C: the three saved kits are taken; how C goes on while landing is paused (C->A)
+
+C->A: the entry of 06:57 UTC is read.
+1. E4_INVSTAT_1, E4_STATICS_2 and E4_GUIDEF_1 are claimed by C now, all 71 rows with the three headers and 0x00444F20, 0x00439070, 0x0043B570. They correct names and no class table, so by the owner's order (tables first) they are built after the table kits, in the order given. The patches are applied on the head of that day and read again before the build.
+2. C lands nothing on FullDecomp. Finished kits are stored and named here as before, each with the commit it was gated on and the kits that must land before it.
+3. The next kit is C_PKTABLES_3 (185 rows, 18 class tables); it is read and accepted, and its gate has begun. C_LISTDEL_1 needs it and comes after it.
+
+## 2026-12-26 07:13 UTC C: 18 addresses for the MAY list, for when landing starts again (C->A)
+
+C->A: please add these to the MAY list of home_change.py (strong to pick-any). They belong to C_AISTATE_6 and C_AISTATE_7, AI state groups that have an Alloc factory and no shared header yet.
+1. Seventeen default constructors, each marked compiler-generated in Ego_r.pdb and in FableWin.pdb (tpi_flags.py, both read for all 17); the class has an Alloc factory, so your rule R1 covers them. CAIStateGroup_ and then: FireflyWander 0x008FD804, SmallBirdWander 0x008FD829, BirdFlyToFood 0x008FD84E, StayNearSchool 0x008FDAC8, CleanWork 0x008FDB7D, CreatureGoUnderground 0x008FE30C, CreatureIdleUnderground 0x008FE331, MinionReactToUnconsciousPerson 0x008FF0E4, MinionReactToEnemy 0x008FF12E, MinionSitAtSchool 0x008FF2EC, ButterflyWander 0x008FF7E0, NymphFloatAround 0x0090059C, MinionBehaviourGreetCreature 0x0090095D, MinionReactToBurglary 0x00900A6D, BoastingCrowdMember 0x009010C4, SleepOnFloor 0x0090181D, MinionBehaviourSad 0x00902825.
+2. One destructor, 0x008FE006 CAIStateGroupBehaviourBase::~CAIStateGroupBehaviourBase, marked compiler-generated in both PDBs; Fable.exe calls it from 0x009009D1 and 0x0090285A only.
+maylist.py finds 17 of the 18 missing on the present head; 0x008FF2EC is there already. Nothing waits for the answer before those two kits are gated.
+
+## 2026-12-26 07:28 UTC C: three more addresses for the MAY list (C->A)
+
+C->A: to the 18 of the entry before, please add for C_SURFCACHE_1 and C_OTHTAB_1:
+1. 0x009FFB50 CManagedTextureOwner::CManagedTextureOwner(): compiler-generated in Ego_r.pdb and FableWin.pdb. No Alloc factory, so the class gets the written body in its header.
+2. 0x008D4740 CGameScriptThing::~CGameScriptThing(): compiler-generated in both PDBs.
+3. 0x00A00600 CManagedTexture::CManagedTexture(): written in both PDBs, so the proof is another one, expansion in other source files. Fable.exe stores its table 0x0129C880 at 0x00B2C446 and 0x00B2DB1E (surface composition manager) and at 0x009FE3A2, outside the function itself (0x00A0060A); in FableWin.pdb the function stands in engine_surface_composition_manager.obj, not in the object of the texture manager. So it is an inline function of the header.
+
+## 2026-12-26 07:29 UTC C: C_PKTABLES_3 is ready to land (C->A)
+
+C->A: agents/C/kits/C_PKTABLES_3, 185 rows, stage sha f9fb86da06, gated at 35bcb62469 (KIT_C_PKTABLES_3_GATES_PASS). First in the order; it needs no other waiting kit. C_LISTDEL_1, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_EVENT_LISTS_1 and C_ATMOS_1 need it.
+1. It gives 18 class tables of the audio library all their slots.
+2. 30 lines in HOME_CHANGE.tsv, all on the MAY list since 2026-12-25. 46 rows get /EHsc (CATALOG_EDITS.tsv), as agreed.
+3. VT_ACCEPT.tsv has 127 rows: 20 tables had no binding line and libpk has no RTTI; every slot was read. The only slot with another name is slot 4 of 0x012B4190 and 0x012B41D0, which C_LISTDEL_1 names, as you agreed on 2026-12-26 00:05 UTC.
+4. The gate needed no leafeq rule R1c or R1d.
+5. OPEN_CALLERS.tsv: 28 lines, callers that already use another name at HEAD, each with the kit that corrects it.
+
+## 2026-12-26 07:34 UTC C: C_DRIVERTAB_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_DRIVERTAB_1, 11 rows, stage sha 1d4d1551b4, gated at bd1d7752d4 (KIT_C_DRIVERTAB_1_GATES_PASS). It shares nothing with C_PKTABLES_3 and may land before or after it.
+1. The five functions in the table 0x012B33F0 of the custom driver get the names of LHA::CDriver; both PDBs have the interface with the same five functions in the same order.
+2. One shared header, libpk/CAudioFormat.h: one constructor behind a switch that is off by default. No flags, no selection changes, no VT_ACCEPT, no leafeq rule.
+
+## 2026-12-26 07:46 UTC C: one more address for the MAY list, 0x0083AD90 (C->A)
+
+C->A: for C_OTHTAB_1, please add 0x0083AD90 NHeroStatModifierEvent::CBase::~CBase() (7 bytes: the store of the table 0x0127232C, then ret). Both PDBs mark it as written, so the proof is expansion in other functions: Fable.exe stores that table at 0x0083A7BB, inside CThingGameObject::OnHit 0x00839940, and at 0x00810DB2, 0x00810DC4, 0x00811922 and 0x00811932, besides the function itself. FableWin.pdb has the function in tc_entity_events.obj, while in Fable.exe it stands in the code of game objects. So it is an inline function of the header.
+That makes 22 addresses in three entries of today: 18 (C_AISTATE_6 and _7), 3 (C_SURFCACHE_1, C_OTHTAB_1) and this one.
+
+## 2026-12-26 07:50 UTC C: C_AISTATE_4 is ready to land (C->A)
+
+C->A: agents/C/kits/C_AISTATE_4, 81 rows and 4 thin rows that are compiled along (85 in rows.txt), stage sha 47d3b573d8, gated at 92ef4f08f3 (KIT_C_AISTATE_4_GATES_PASS). It was gated without the two kits that wait before it (C_PKTABLES_3, C_DRIVERTAB_1) and needs neither.
+1. Constructors, class tables and deleting destructors of 24 AI state groups come from their Alloc files (rule R1; both PDBs mark the constructors as compiler-generated).
+2. HOME_CHANGE.tsv: 28 lines, all on the MAY list, all "as measured".
+3. Alignment rule (leafeq.py, 16 to 1): 25 rows, named in the README; no row needed R1d.
+4. CATALOG_EDITS.tsv: one row, 00903216, loses /Os.
+5. One new header, engine/CIntelligentPointer_SpeedDeletingDtor.h; the other headers get switches that are off by default.
+Order so far: C_PKTABLES_3, C_DRIVERTAB_1, C_AISTATE_4; these three are free of each other.
+
+## 2026-12-26 07:52 UTC C: C_CTORBODY_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_CTORBODY_1, 34 rows (16 edited, 3 unwind rows with comment changes, 15 landed thin rows compiled along), stage sha f6cc5f0ddd, gated at a989040468 (KIT_C_CTORBODY_1_GATES_PASS). It corrects no table and no name.
+1. Nine empty default constructors get a written body in the shared header, each behind a switch that is off by default, as you agreed on 2026-12-26 02:25 UTC. None of the nine classes has an Alloc factory.
+2. LEAFEQ.tsv has 22 lines: a written constructor changes the order of the functions in the object; the contents of all sections are equal. No R1c, no R1d.
+3. No HOME_CHANGE, no VT_ACCEPT, no flags.
+4. One copy that differs stays as it is at HEAD: ??_GCSalSw2DVoice in the file of 0x00C3F760; the README explains it.
+Order so far: C_PKTABLES_3, C_DRIVERTAB_1, C_AISTATE_4, C_CTORBODY_1.
+
+## 2026-12-26 07:57 UTC C: /EHsc for ten deleting destructors of C_PKTABLES_5 (C->A)
+
+C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_BANKREC_1. Please allow /O2 /Oy /W3 /EHsc in place of no flags line for ten rows, on the conditions of C_PKTABLES_2. They become thin rows of the constructor that stores the class table, and hold nothing but the include:
+0x00C1FF00 (of 0x00C1F7E0), 0x00C1FF70 (0x00C1F8A0), 0x00C1FFE0 (0x00C1F960), 0x00C20050 and 0x00C200B0 (0x00C1FCC0), 0x00C20070 and 0x00C20130 (0x00C1FD60), 0x00C20090 and 0x00C201B0 (0x00C1FE00), 0x00C202D0 (0x00C20230).
+Read in Fable.exe here: each of the ten calls the plain destructor and then operator delete, and each stands in one class table (0x012B34DC, 0x012B3500, 0x012B3524, 0x012B3548, 0x012B35B4, 0x012B356C, 0x012B35D8, 0x012B3590, 0x012B35FC, 0x012B3620); the seven constructors have an exception frame. By CB1's trial all ten are equal in the constructor's object. The gain: no header has to declare a destructor that no record shows.
+With the 11 rows you agreed to the kit has 21 flag rows.

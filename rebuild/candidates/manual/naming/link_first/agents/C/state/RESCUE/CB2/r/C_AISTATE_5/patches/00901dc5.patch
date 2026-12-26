@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp
+index 0c2c01d..ee663f7 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp
+@@ -6,7 +6,7 @@
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ; push 0x30 = sizeof(CAIStateGroup_SkillPractice) (Ego_r.pdb 48 bytes, no own
+ //   members); vftable 0x0128AF1C (RTTI .?AVCAIStateGroup_SkillPractice@@, 15 slots).
+ // R1 (owner, 2026-12-06): Ego_r + FableWin mark CAIStateGroup_SkillPractice's default ctor compiler-generated (R1_CTOR_FLAGS.tsv), so the class declares none and
+-//   `new CAIStateGroup_SkillPractice` inlines the implicit one, as retail does; its base CAIStateGroup_ApprenticeHero declares its out-of-line ctor 0x008FE862 (header line).
++//   `new CAIStateGroup_SkillPractice` inlines the implicit one, as retail does; its base CAIStateGroup_ApprenticeHero does the same, and this object writes its constructor 0x008FE862 out of line.
+ // Layout: no engine header models CAIStateGroup_SkillPractice, so it is declared here (the no-header form of the landed CAIStateGroup_KidPlayHopscotch::Alloc 0x0090243A) on its
+ //   RTTI direct base CAIStateGroup_ApprenticeHero (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroup_ApprenticeHero.h (the landed ApprenticeHero::Alloc 0x00901D93's preamble).
+ //   Declared: Alloc and the class's own virtual overrides, each in its Ego_r.pdb + FableWin.pdb spelling (protected `MAE`): IsRunnable slot 11 0x0092B360, Update slot 12
+@@ -15,6 +15,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO
++#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_IMPLICIT_CTOR   // R1: the base
+ #include <stddef.h>
+ #include "fable_compiler.h"
+ #include "engine/CAIStateGroup_ApprenticeHero.h"

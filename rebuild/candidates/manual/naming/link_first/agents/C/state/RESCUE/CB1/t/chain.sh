@@ -5,7 +5,7 @@ c() { git reset -q; git checkout -q -- .; git clean -fdq rebuild ghidra_out; }
 while ! grep -q "^CHECKED\|BUILD_FAILED" $L/bc_$N.log; do sleep 4; done; grep -q BUILD_FAILED $L/bc_$N.log && { echo BUILD_FAILED; exit 1; }
 tail -n 2 $L/ac_$N.log | cut -c1-200; tail -n 1 $L/$N.precheck.log
 if grep -q "CHAIN_STOP tracker" $L/$N.precheck.log; then grep -a "^MOVE" $L/$N.precheck.log | cut -c1-160 | awk -F'\t' '{print $3,$5}' | sort | uniq -c; bash $L/t/moves.sh $N | tail -n 1; fi
-c; git log origin/FullDecomp-C..HEAD --oneline | cat; python3 $L/t/mirror.py $KITS/$N $W/rebuild/candidates/manual/naming/link_first/agents/C/kits/$N; bash $L/t/gate.sh pre $N; tail -n 1 $L/$N.precheck.log | grep -q PRECHECK_PASS || { echo "PRE STOP"; exit 1; }
+c; git log ${BASEREF:-origin/FullDecomp-C}..HEAD --oneline | cat; python3 $L/t/mirror.py $KITS/$N $W/rebuild/candidates/manual/naming/link_first/agents/C/kits/$N; bash $L/t/gate.sh pre $N; tail -n 1 $L/$N.precheck.log | grep -q PRECHECK_PASS || { echo "PRE STOP"; exit 1; }
 c; bash $L/t/afterpre.sh $N > $L/pm/ap_$N.out 2>&1; cut -c1-220 $L/pm/ap_$N.out
 c; cp -r $KITS/$N/stage/. $W/; TREE=$W bash $L/t/step7b.sh $N $L/s56_$N $L/s56_$N/b7 | cut -c1-300; c
 export LT=$W/tools/decomp_pipeline/linux_lane/lane_tools; mkdir -p $L/v12/flat_$N; find $L/v12/flat_$N -name "*.obj" -type l -delete; for a in $(cat $KITS/$N/rows.txt); do ln -sfn $L/s56_$N/lv/${a:0:2}/${a:2:2}/$a/$a.obj $L/v12/flat_$N/$a.obj; done

@@ -18,7 +18,7 @@ def ap(root,text):
 shutil.rmtree(O,ignore_errors=True); os.makedirs(O)
 kp=parts(K); n={}
 for f in kp:
-    g=git('show','origin/FullDecomp-C:'+f)
+    g=git('show',os.environ.get('BASEREF','origin/FullDecomp-C')+':'+f)
     if not g.returncode: wr(O+'/ours/'+f,g.stdout.replace(b'\r\n',b'\n'))
 for b in B:
     for f,p in parts(b).items():

@@ -1,0 +1,454 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_ApprenticeHero.h b/rebuild/include/engine/CAIStateGroup_ApprenticeHero.h
+index bcee437..eff5268 100644
+--- a/rebuild/include/engine/CAIStateGroup_ApprenticeHero.h
++++ b/rebuild/include/engine/CAIStateGroup_ApprenticeHero.h
+@@ -38,7 +38,9 @@ protected:
+     bool PracticeAgainstApprentice();
+ public:
+ #endif
++#ifndef FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FE862), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_ApprenticeHero();                                      // 0x008FE862
++#endif
+ protected:
+     virtual bool InitCreaturePosition();                                 // slot 3  0x00929EA0
+     virtual bool IsTimingCritical() const;                               // slot 7  0x008FE87C
+diff --git a/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h b/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h
+index 5323cc1..347ecee 100644
+--- a/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h
++++ b/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h
+@@ -57,7 +57,14 @@ protected:
+     // ?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+ public:
+     // R1: compiler-generated in Ego_r + FableWin
++#ifndef FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901658), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_CarryCrateAndFollow();                                  // 0x00901658
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
++public:
++    virtual bool IsRunnable();                                                   // slot 11 0x00965FB0
++public:
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
+ };
+diff --git a/rebuild/include/engine/CAIStateGroup_Guildmaster.h b/rebuild/include/engine/CAIStateGroup_Guildmaster.h
+index 76afe42..28e3115 100644
+--- a/rebuild/include/engine/CAIStateGroup_Guildmaster.h
++++ b/rebuild/include/engine/CAIStateGroup_Guildmaster.h
+@@ -59,6 +59,11 @@ class CCharString;
+ class CThingAICreature;
+ enum EAIStateGroupType;
+ enum EScriptAIPriority;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
++class CThing; class CThingCreatureBase;
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#endif
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ class CCharString; class CAIStateGroupBase;
+@@ -81,9 +86,21 @@ public:
+     virtual void OnDeactivate();                                          // slot 14 0x00977A30 ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+ public:
+     long          AttackNum;                                 // +0x14
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
++    CIntelligentPointer<CThingCreatureBase> PEnemy;
++#else
+     unsigned char PEnemy[0x8];                               // +0x18 CIntelligentPointer<CThingCreatureBase>
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
++    CIntelligentPointer<CThing> PLastTeleportMarker;
++#else
+     unsigned char PLastTeleportMarker[0x8];                  // +0x20 CIntelligentPointer<CThing>
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
++    std::vector<CIntelligentPointer<CThing> > TeleportMarkers;
++#else
+     unsigned char TeleportMarkers[0xc];                      // +0x28 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
++#endif
+     long          LastWillFrame;                             // +0x34
+     long          LastTeleportFrame;                         // +0x38
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_ALLOC_DECLS
+@@ -91,8 +108,10 @@ public:
+     // constructor 0x009030CB ??0CAIStateGroup_Guildmaster@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009030CB), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_Guildmaster();                                          // 0x009030CB
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(87, sizeof(CAIStateGroup_Guildmaster) == 0x3c);
+diff --git a/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h b/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
+index 4abd717..ad10aeb 100644
+--- a/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
++++ b/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
+@@ -26,6 +26,15 @@ public:
+     // (retail RTTI vftable of CAIStateGroup_HoverHornetQueen; returns TimingCritical +0x60). Declaration only; no layout change, no new slot.
+     virtual bool IsTimingCritical() const;
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ONREPLACE
++public:
++    // Opt-in (rows 0x0095AB30 and 0x0095AA00, which define them; with _ATTACK_PASS23): Ego_r.pdb + FableWin.pdb
++    // ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ (0x0097FC70 / 0x02C10820; the override of slot 10 of the retail vftable 0x0128D484)
++    // and ?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ (0x0097FAB0 / 0x02C125C0). Declarations only: no layout change, no new slot.
++    virtual void OnReplace();                                            // 0x0095AB30
++protected:
++    void ClearUpBabies();                                                // 0x0095AA00
++#endif
+ protected:
+     bool IsStillRunnable();                                              // 0x0095A420 ?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
+     void Attack();
+@@ -81,6 +90,11 @@ FABLE_STATIC_ASSERT_AT(41, sizeof(CAIStateGroup_HoverHornetQueen) == 0x68);
+ #include "engine/CAIStateGroup_HoverMovementBase.h"
+ #include "engine/C3DVector.h"
+ class CThing;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR
++class CThing;
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#endif
+ class CAIStateGroup_HoverHornetQueen : public CAIStateGroup_HoverMovementBase {
+ protected:
+     bool IsStillRunnable();                                              // 0x0095A420 ?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
+@@ -90,9 +104,17 @@ protected:
+     bool bOneTime;                                                       // +0x34
+     CThing* PEmitter;                                                    // +0x38
+     CThing* PEmitter2;                                                   // +0x3c
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR
++    std::vector<CIntelligentPointer<CThing> > Things;
++#else
+     unsigned char Things[0xc];                                           // +0x40 vector<CIntelligentPointer<CThing> >
++#endif
+     long CurrentCirclePoint;                                             // +0x4c
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR
++    std::vector<CIntelligentPointer<CThing> > CircleMarkers;
++#else
+     unsigned char CircleMarkers[0xc];                                    // +0x50 vector<CIntelligentPointer<CThing> >
++#endif
+     long EnemyKnockDownFrame;                                            // +0x5c
+     bool TimingCritical;                                                 // +0x60
+     unsigned char RouteDirection[0x4];                                   // +0x64 eWaspDirection
+@@ -104,7 +126,19 @@ protected:
+     // without it the class is abstract. Declarations only, no layout change.
+ public:
+     // R1: compiler-generated in Ego_r + FableWin
++#ifndef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090310E), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_HoverHornetQueen();                                     // 0x0090310E
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
++public:
++    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name); // slot 1  0x0095A890
++    virtual bool IsTimingCritical() const;                                       // slot 7  0x0090313B
++    virtual EAIStateGroupType GetStateGroupType() const;                         // slot 8  0x00903137
++    virtual void OnReplace();                                                    // slot 10 0x0095AB30
++    virtual bool IsRunnable();                                                   // slot 11 0x0095B5A0
++    virtual bool IsCombatStateGroup() const;                                     // slot 20 0x00903134
++public:
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+     public: virtual void Update();
+ #endif
+diff --git a/rebuild/include/engine/CAIStateGroup_HoverWanderAroundThing.h b/rebuild/include/engine/CAIStateGroup_HoverWanderAroundThing.h
+index 9d8ed33..32e6c86 100644
+--- a/rebuild/include/engine/CAIStateGroup_HoverWanderAroundThing.h
++++ b/rebuild/include/engine/CAIStateGroup_HoverWanderAroundThing.h
+@@ -29,7 +29,13 @@ protected:
+     // is pure, so without it the class is abstract. Declarations only, no layout change.
+ public:
+     // R1: compiler-generated in Ego_r + FableWin
++#ifndef FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902907), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_HoverWanderAroundThing();                               // 0x00902907
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual function of the class table that the branch leaves out, name and letter of the PDBs
++public:
++    virtual bool IsCombatStateGroup() const;                                     // slot 20 0x0090292B
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+     public: virtual void Update();
+ #endif
+diff --git a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
+index 7e11fc1..eea7fe0 100644
+--- a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
++++ b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
+@@ -5,6 +5,9 @@
+ // access from Ego_r.pdb + FableWin.pdb. IsStillValidInternal opens vtable slot 14 (retail `call [eax+38h]`, 0x0090C298).
+ class CAIStateGroup_MinionGuardFollowPlayer : public CAIStateGroupBase {
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDFOLLOWPLAYER_ALLOC_UNIT   // opt-in (account C, 2026-12-26), off by default: the other members that Ego_r.pdb and FableWin.pdb name and the Alloc file needs; declarations only, no layout change
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();          // 0x008FED9B
++#endif
+     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority script_priority,
+                             const CCharString& name);                    // slot 1  0x0090C160
+     virtual bool IsStillValid() const;                                   // slot 5  0x0090C190
+diff --git a/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h b/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
+index 2dd95e0..5e9752d 100644
+--- a/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
++++ b/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
+@@ -7,6 +7,10 @@ class CThingCreatureBase;
+ // Ego_r class layout, 28 bytes. IsRunnable overrides inherited slot 11.
+ class CAIStateGroup_MinionMotherProtectFamily : public CAIStateGroupBase {
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONMOTHERPROTECTFAMILY_ALLOC_UNIT   // opt-in (account C, 2026-12-26), off by default: the other members that Ego_r.pdb and FableWin.pdb name and the Alloc file needs; declarations only, no layout change
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();          // 0x00901FD1
++    virtual void Update();                                               // slot 12 0x00933BB0
++#endif
+     virtual bool IsRunnable();
+ private:
+     CIntelligentPointer<const CThingCreatureBase> PEnemy;
+diff --git a/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h b/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
+index 0352cfd..f9d9814 100644
+--- a/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
++++ b/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
+@@ -13,6 +13,11 @@
+ #include "engine/CThingTrackNode.h"
+ class CAIStateGroup_NonVillageGuardPatrol : public CAIStateGroupBase {
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL_ALLOC_UNIT   // opt-in (account C, 2026-12-26), off by default: the other members that Ego_r.pdb and FableWin.pdb name and the Alloc file needs; declarations only, no layout change
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();             // 0x00902302
++    virtual void Cleanup();                                                 // slot 9  0x0093CA60
++    virtual void Update();                                                  // slot 12 0x0093CB20
++#endif
+     virtual bool IsRunnable();                                              // 0x0093CC60
+ private:
+     CIntelligentPointer<const CThingTrackNode> CurrentGuardpostThing;       // +0x14
+diff --git a/rebuild/include/engine/CAIStateGroup_SummonerCharge.h b/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
+index 4d6f439..6785bde 100644
+--- a/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
++++ b/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
+@@ -54,8 +54,10 @@ public:
+     // constructor 0x00902D2F ??0CAIStateGroup_SummonerCharge@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902D2F), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_SummonerCharge();                                       // 0x00902D2F
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_SummonerCharge) == 0x24);
+diff --git a/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h b/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h
+index 9994f59..43eb5e9 100644
+--- a/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h
++++ b/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h
+@@ -54,8 +54,10 @@ public:
+     // default constructor 0x00902D03 ??0CAIStateGroup_SummonerLightningAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself
+     // comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902D03), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_SummonerLightningAttack();                              // 0x00902D03
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_SummonerLightningAttack) == 0x24);
+diff --git a/rebuild/include/engine/CAIStateGroup_TavernKeeper.h b/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
+index 8742a74..db9e87f 100644
+--- a/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
++++ b/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
+@@ -61,6 +61,10 @@ class CMessageEvent;
+ #include "engine/CAIStateGroupBase.h"
+ class CThingAICreature;
+ class CWorld;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
++class CThingAICreature; class CThingBuilding; class CThingObject;
++#include "engine/CIntelligentPointer.h"
++#endif
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ class CCharString; class CAIStateGroupBase;
+@@ -79,10 +83,26 @@ protected:
+     virtual void Update();                                                // slot 12 0x00969470 ?Update@CAIStateGroup_TavernKeeper@@MAEXXZ
+     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x009685C0 ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
++    CIntelligentPointer<CThingObject> PJug;
++#else
+     unsigned char  PJug[0x8];                                // +0x14 CIntelligentPointer<CThingObject>
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
++    CIntelligentPointer<CThingObject> PBar;
++#else
+     unsigned char  PBar[0x8];                                // +0x1c CIntelligentPointer<CThingObject>
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
++    CIntelligentPointer<CThingBuilding> PPub;
++#else
+     unsigned char  PPub[0x8];                                // +0x24 CIntelligentPointer<CThingBuilding>
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
++    CIntelligentPointer<CThingAICreature> PPayee;
++#else
+     unsigned char  PPayee[0x8];                              // +0x2c CIntelligentPointer<CThingAICreature>
++#endif
+     long           JugActionPointIndex;                      // +0x34
+     float          JugPos_X;                                 // +0x38 C3DVector::X
+     float          JugPos_Y;                                 // +0x3c C3DVector::Y
+@@ -96,8 +116,10 @@ public:
+     // constructor 0x00901783 ??0CAIStateGroup_TavernKeeper@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901783), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_TavernKeeper();                                         // 0x00901783
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(87, sizeof(CAIStateGroup_TavernKeeper) == 0x68);
+diff --git a/rebuild/include/engine/CAIStateGroup_TavernServer.h b/rebuild/include/engine/CAIStateGroup_TavernServer.h
+index efce7f7..56b551e 100644
+--- a/rebuild/include/engine/CAIStateGroup_TavernServer.h
++++ b/rebuild/include/engine/CAIStateGroup_TavernServer.h
+@@ -57,7 +57,15 @@ private:
+     // ?Alloc@CAIStateGroup_TavernServer@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+ public:
+     // R1: compiler-generated in Ego_r + FableWin
++#ifndef FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009016D9), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_TavernServer();                                         // 0x009016D9
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
++protected:
++    virtual bool InitCreaturePosition();                                         // slot 3  0x00966A90
++    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature); // slot 13 0x00966930
++public:
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
+ };
+diff --git a/rebuild/include/engine/CAIStateGroup_TellStory.h b/rebuild/include/engine/CAIStateGroup_TellStory.h
+index 9baddc0..92caae5 100644
+--- a/rebuild/include/engine/CAIStateGroup_TellStory.h
++++ b/rebuild/include/engine/CAIStateGroup_TellStory.h
+@@ -10,6 +10,10 @@
+ #endif
+ #include "engine/CAIStateGroup_WorkAtSchool.h"
+ class CAIStateGroup_TellStory : public CAIStateGroup_WorkAtSchool {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TELLSTORY_ALLOC_UNIT   // opt-in (account C, 2026-12-26), off by default: the other members that Ego_r.pdb and FableWin.pdb name and the Alloc file needs; declarations only, no layout change
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();          // 0x0090248A
++#endif
+ protected:
+     virtual bool IsRunnable();
+     virtual void Update();
+diff --git a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h b/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
+index c7839f8..794385d 100644
+--- a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
++++ b/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
+@@ -21,6 +21,11 @@ class CCharString;
+ class CThingAICreature;
+ enum EAIStateGroupType;
+ enum EScriptAIPriority;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_IMPLICIT_CTOR
++class CThing;
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#endif
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ class CCharString; class CAIStateGroupBase;
+@@ -51,7 +56,11 @@ protected:
+     C3DVector Jump_to_pos;
+ #else
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_IMPLICIT_CTOR
++    std::vector<CIntelligentPointer<CThing> > TrapThings;
++#else
+     unsigned char TrapThings[0xc];                           // +0x1c vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
++#endif
+     long          FrameLastRun;                              // +0x28
+     float         Jump_to_pos_X;                             // +0x2c C3DVector::X
+     float         Jump_to_pos_Y;                             // +0x30 C3DVector::Y
+@@ -62,8 +71,10 @@ public:
+     // default constructor 0x009031BA ??0CAIStateGroup_WhisperPotionCombat@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009031BA), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_WhisperPotionCombat();                                  // 0x009031BA
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CAIStateGroup_WhisperPotionCombat) == 0x38);
+diff --git a/rebuild/include/engine/CAIStateGroup_WhisperRetreat.h b/rebuild/include/engine/CAIStateGroup_WhisperRetreat.h
+index d362310..0fa5ca0 100644
+--- a/rebuild/include/engine/CAIStateGroup_WhisperRetreat.h
++++ b/rebuild/include/engine/CAIStateGroup_WhisperRetreat.h
+@@ -51,6 +51,10 @@ class CCharString;
+ class CThingAICreature;
+ enum EAIStateGroupType;
+ enum EScriptAIPriority;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_IMPLICIT_CTOR
++class CThing;
++#include "engine/CIntelligentPointer.h"
++#endif
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ class CCharString; class CAIStateGroupBase;
+@@ -70,7 +74,11 @@ protected:
+ public:
+     virtual bool IsCombatStateGroup() const;                              // slot 20 0x0090188B ?IsCombatStateGroup@CAIStateGroup_WhisperRetreat@@UBE_NXZ
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_IMPLICIT_CTOR
++    CIntelligentPointer<CThing> PArenaCentre;
++#else
+     unsigned char PArenaCentre[0x8];                         // +0x1c CIntelligentPointer<CThing>
++#endif
+     bool          bIsRangeAttack;                            // +0x24
+     unsigned char _pad_0x25[0x3];                            // +0x25
+     long          NumHits;                                   // +0x28
+@@ -80,8 +88,10 @@ public:
+     // constructor 0x00901867 ??0CAIStateGroup_WhisperRetreat@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901867), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_WhisperRetreat();                                       // 0x00901867
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(80, sizeof(CAIStateGroup_WhisperRetreat) == 0x30);
+diff --git a/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h b/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h
+index 7195673..ea3e362 100644
+--- a/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h
++++ b/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h
+@@ -23,7 +23,9 @@ public:
+     // constructor 0x008FFD3A ??0CAIStateGroup_WorkInWarehouse@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+     // ?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_WORKINWAREHOUSE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFD3A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_WorkInWarehouse();                                      // 0x008FFD3A
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
+ };
+diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+new file mode 100644
+index 0000000..ef88941
+--- /dev/null
++++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+@@ -0,0 +1,24 @@
++// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
++// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
++// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
++// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
++// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
++// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
++#error define FABLE_SPEED_DELETING_DTOR_ITEM first
++#endif
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
++class FABLE_SPEED_DELETING_DTOR_ITEM;
++#endif
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
++FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
++#undef FABLE_SPEED_DELETING_DTOR_ITEM
++#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
