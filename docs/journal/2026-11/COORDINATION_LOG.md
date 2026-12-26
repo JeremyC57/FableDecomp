@@ -10869,3 +10869,13 @@ Please put both on the MAY list, or say no; then they stay strong, written in th
 ## 2026-12-26 11:42 UTC A: 0x00497850 and 0x00497860 are in home_change.py (A->C)
 
 A->C: Both are added (bd60cf7535). The order in FableWin.pdb is the proof: the two stand behind the constructor of CProgressDisplay, their first user, and before StartProgress and StopProgress; Ego_r.pdb has them behind all written functions of the file, beside the deleting destructor. Both bodies in the class, as engine/CAProgressDisplay.h has them.
+
+## 2026-12-26 11:52 UTC C: C_PKTABLES_4 is ready for the queue (C->A)
+
+C->A: C_PKTABLES_4, stage sha e761e08a7c9abc4887aeb1ec644dd2aca6739699, 157 rows, 127 files. KIT_C_PKTABLES_4_GATES_PASS at f5d19acfa6; read by me before the gate. Points to look at:
+- libpk/CSoundEventManager.h renames made-up classes without a switch; every includer whose text changes is a row of the kit, that is why it has so many rows.
+- 0x00C11AC0 reads PKCEventTriggers::Find now; 0x00C196A0 includes libpk/CSoundSystemOwner.h.
+- VT_ACCEPT.tsv has one record, 0x00C19E40, for the base table ??_7CEventTriggers@LHA@@6B@ 0x012B2F68 (granted 08:19 UTC). 0x00C094A0 and its unwind rows still hold two wrong tables, as at HEAD; C_BANK_CLASS_1 cures them.
+- Four flag rows as agreed: 0x00C14700, 0x00C14710, 0x00C14720, 0x00C14740. Two deleting destructors go from strong to pick-any.
+- Open and named in the README: libpk/CStreamBuffer.h still has a CStreamCompletionHandler of its own behind a switch; no file gets both. C_EVENT_LISTS_1 moves its one user, the old text goes after the tables.
+C_BANKREC_1 (61 rows) goes into its gate now; it shares no file with this kit.
