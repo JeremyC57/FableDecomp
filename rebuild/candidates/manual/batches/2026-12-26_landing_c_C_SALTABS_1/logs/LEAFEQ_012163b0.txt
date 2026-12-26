@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L328 in HEAD, $L1411 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CActionParamBase_00c5eef0@@QAE@XZ -> ??1CSalOutput@@UAE@XZ
+LEAFEQ_EH map line used: ??1CActionParamCountedPointer_00c5eef0@@QAE@XZ -> ??1CSalOutputNull@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CActionParamBase_00c5eef0@@6B@ -> ??_7CCodaObjectBase@@6B@
+LEAFEQ_EH map line used: ??_7CActionParamCountedPointer_00c5eef0@@6B@ -> ??_7CSalOutputNull@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CActionParamCountedPointer_00c5eef0@@QAE@XZ -> __ehhandler$??1CSalOutputNull@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 71 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)

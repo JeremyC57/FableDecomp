@@ -1,0 +1,26 @@
+# leaf ??0CSalMixerLimiterMMX@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CSalCpuInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?HasMMX@CSalCpuInfo@@SA_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?HasSSE2@CSalCpuInfo@@SA_NXZ
+EQ	EQ	00c3efa0	a,a2,b,c	pickany	95	95	y	y	??0CSalMixerLimiter@@QAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	012151a0	c	pickany	95	8	y	y	??0CSalMixerLimiter@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2065
+EQ	EQ	01215188	a2	static	10	-	n	y	__ehhandler$??0CSalMixerLimiter@@QAE@XZ
+EQ	EQ	00c3f030	a2,b,c	pickany	92	92	n	y	??1CSalMixerLimiter@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2079
+EQ	EQ	012151a8	a2	static	10	-	n	y	__ehhandler$??1CSalMixerLimiter@@UAE@XZ
+EQ	EQ	00c3f090	b,c	pickany	30	30	n	y	??_GCSalMixerLimiter@@UAEPAXI@Z
+EQ	EQ	00c3f680	a2,b,c	pickany	5	5	n	y	??1CSalMixerLimiterMMX@@UAE@XZ
+EQ	EQ	00c3f690	b,c	pickany	30	30	n	y	??_GCSalMixerLimiterMMX@@UAEPAXI@Z
+EQ	EQ	00c3f7b0	b,c	pickany	18	18	n	n	??0CSalMixerLimiterSSE2@@QAE@XZ
+EQ	EQ	00c3f7d0	b,c	pickany	30	30	n	n	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+EQ	EQ	00c3f7f0	a2,b,c	pickany	5	5	n	n	??1CSalMixerLimiterSSE2@@UAE@XZ
+EQ	EQ	00c3f9d0	b,c	strong	848	848	n	n	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2170
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2171
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2172
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2173
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2174
+EQ	EQ	012152c6	a2	static	10	-	n	n	__ehhandler$?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z

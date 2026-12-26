@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00c3efa0   RELOCATION_MATCH PASS   CSalMixerLimiter
+00c3f7d0   WARN STANDIN_LEAF ??_GCSalMixerLimiterSSE2@@UAEPAXI@Z (catalog CSalMixerLimiterSSE2::scalar_deleting_destructor; names another function)
+00c3f7d0   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c59250   WARN STANDIN_LEAF ??_GCSalMixer@@UAEPAXI@Z (catalog CSalMixer::scalar_deleting_destructor; names another function)
+00c59250   RELOCATION_MATCH PASS   scalar_deleting_destructor
+00c3f090   WARN STANDIN_LEAF ??_GCSalMixerLimiter@@UAEPAXI@Z (catalog CSalMixerLimiter::scalar_deleting_destructor; names another function)
+00c3f090   RELOCATION_MATCH PASS   scalar_deleting_destructor
+01216310   RELOCATION_MATCH PASS   Unwind@01216310
+
+WINS: 5
+  00c3efa0 RELOCATION_MATCH CSalMixerLimiter::??0CSalMixerLimiter@@QAE@XZ
+  00c3f7d0 RELOCATION_MATCH CSalMixerLimiterSSE2::??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+  00c59250 RELOCATION_MATCH CSalMixer::??_GCSalMixer@@UAEPAXI@Z
+  00c3f090 RELOCATION_MATCH CSalMixerLimiter::??_GCSalMixerLimiter@@UAEPAXI@Z
+  01216310 RELOCATION_MATCH _global::Unwind@01216310
+addr       parity           behav  name
+00c3f000   RELOCATION_MATCH PASS   Reset
+00c57ef0   RELOCATION_MATCH PASS   ~CSalMixer
+00c5d790   RELOCATION_MATCH PASS   ~CSalOutputMM
+01215180   RELOCATION_MATCH PASS   Unwind@01215180
+01216318   RELOCATION_MATCH PASS   Unwind@01216318
+
+WINS: 5
+  00c3f000 RELOCATION_MATCH CSalMixerLimiter::?Reset@CSalMixerLimiter@@UAEXXZ
+  00c57ef0 RELOCATION_MATCH CSalMixer::??1CSalMixer@@UAE@XZ
+  00c5d790 RELOCATION_MATCH CSalOutputMM::??1CSalOutputMM@@UAE@XZ
+  01215180 RELOCATION_MATCH _global::Unwind@01215180
+  01216318 RELOCATION_MATCH _global::??1CCreatureAction_SummonerFlameSlice@@QAE@XZ
+addr       parity           behav  name
+00c3f030   RELOCATION_MATCH PASS   ~CSalMixerLimiter
+00c591c0   RELOCATION_MATCH PASS   GetFrame
+00c5da40   WARN STANDIN_LEAF ??_GCSalOutputMM@@UAEPAXI@Z (catalog CSalOutputMM::scalar_deleting_destructor; names another function)
+00c5da40   RELOCATION_MATCH PASS   scalar_deleting_destructor
+012151a0   RELOCATION_MATCH PASS   Unwind@012151a0
+
+WINS: 4
+  00c3f030 RELOCATION_MATCH CSalMixerLimiter::??1CSalMixerLimiter@@UAE@XZ
+  00c591c0 RELOCATION_MATCH CSalMixerLimiter::?GetFrame@CSalMixerLimiter@@UAEXPAFI@Z
+  00c5da40 RELOCATION_MATCH CSalOutputMM::??_GCSalOutputMM@@UAEPAXI@Z
+  012151a0 RELOCATION_MATCH _global::Unwind@012151a0

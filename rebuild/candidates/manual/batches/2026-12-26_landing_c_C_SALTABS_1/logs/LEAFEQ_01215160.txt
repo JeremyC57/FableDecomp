@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L421 in HEAD, $L1702 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CGroupB_00c3ee10@@QAE@XZ -> ??0CSalOutputOpenALReverb@@QAE@XZ
+LEAFEQ_EH map line used: ??0CVtable_012b8ed4@@QAE@XZ -> ??0CSalOutputOpenAL@@QAE@XZ
+LEAFEQ_EH map line used: ??3CGroupB_00c3ee10@@SAXPAX@Z -> ??3CCodaObjectBase@@SAXPAX@Z
+LEAFEQ_EH map line used: ??3CVtable_012b8ed4@@SAXPAX@Z -> ??3CCodaObjectBase@@SAXPAX@Z
+LEAFEQ_EH map line used: ?Allocate_00c3ee10@@YAPAXI@Z -> _CodaMalloc
+LEAFEQ_EH map line used: ?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z -> ?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+LEAFEQ_EH map line used: __ehhandler$?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z -> __ehhandler$?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 394 bytes, 2 tied and 0 named sections, 76 bytes, 19 relocations, 7 map lines used)

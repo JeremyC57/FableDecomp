@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L432 in HEAD, $L770 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CLimitedMixBuffer@@UAE@XZ -> ??1CSalMixerLimiter@@UAE@XZ
+LEAFEQ_EH map line used: ??1CLimiter@@UAE@XZ -> ??1CSalLimiter@@UAE@XZ
+LEAFEQ_EH map line used: ??1CMixBuffer@@UAE@XZ -> ??1CSalMixer@@UAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CLimitedMixBuffer@@UAE@XZ -> __ehhandler$??1CSalMixerLimiter@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 7 in HEAD, 7 in new
+LEAFEQ PASS (--eh: leaf 92 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)

@@ -1,0 +1,3 @@
+??_7CCriticalSectionObject_012b8fc8@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CLockedHandler_00c5d750@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
