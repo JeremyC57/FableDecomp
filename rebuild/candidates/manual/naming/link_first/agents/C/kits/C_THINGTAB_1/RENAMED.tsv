@@ -1,0 +1,7 @@
+old_symbol	target
+?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	005299a0
+?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	00529ab0
+?ModifyHealth@CThingMarker@@QAEXHH@Z	00529c20
+?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	00529c30
+?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z	00529ca0
+?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z	0082d1d0

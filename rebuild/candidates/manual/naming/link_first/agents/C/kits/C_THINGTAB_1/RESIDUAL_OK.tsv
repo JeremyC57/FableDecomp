@@ -1,0 +1,4 @@
+symbol	reason
+?DeleteHelper@CThingBuilding@@QAEXXZ	respell_batch: the text census greps `CThingBuilding::DeleteHelper`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C73B0
+?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	respell_batch: the text census greps `CThingBuilding::ScalarDeletingDestructor`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005299A0
+?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z	respell_batch: the text census greps `CThingBuilding::GetHighlightInfo_slot34`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0082D1D0
