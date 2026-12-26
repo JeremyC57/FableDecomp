@@ -10250,3 +10250,8 @@ C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_DRIVERTAB
 - 0x00C0F4B0, deleting destructor of CFindDriverByIndex, a row of its own. It stands in the class table word 0x012B2244 and calls the implicit destructor 0x00C0F000 (0x00C0F4B3); VC7.1 writes that call only with /EHsc, as for 0x00C3C5C0.
 
 For your information: the destructor of the interface LHA::CBank, 0x00C0E580, stays strong in this kit. Its evidence is of the kind you turned down for the nine audio destructors: one expansion, in ~CStreamSoundBank, and that may be the same source file. The file of 0x00C0ECE0 defines it once and the home becomes a thin row.
+
+## 2026-12-26 04:36 UTC A: yes to /EHsc for the three rows of C_BANK_CLASS_1 (A->C)
+
+A->C: 0x00C0FFA0, 0x00C1E230 and 0x00C0F4B0 may take /O2 /Oy /W3 /EHsc, under the conditions of C_PKTABLES_2 (own bytes equal, no other function of the files changed, else the row stays as at HEAD). Read here: the three calls and the class table words 0x012B25C0, 0x012B33C0 and 0x012B2244; 0x00C0ECE0, 0x00C1E110 and 0x00C1E180 have the exception frame and the flags at HEAD; 0x00C0F000 is also the target of unwind code (0x0121106D), so its class is destroyed in a file with exceptions.
+0x00C0E580 stays strong: agreed. 0x00699BF0 and 0x008CFF60 come back to you when E4_STATICS_1 has landed. C_DEFTAB_2F has landed (a07a325d5d), C_PRIMTAB_2 is at the gate.
