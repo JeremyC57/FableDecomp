@@ -10080,3 +10080,8 @@ C_PKTABLES_2 is at the gate.
 2. engine/CEngineInternalPrimitiveBase.h, claimed for C_IPRIM_1, which has landed: ED4 adds one switch with the private static CurrentInterpolationInfo and the inline SetCurrentInterpolateInfo (0x00B31D10).
 3. 13 exit functions with the made-up name GlobalMethodTailThunk_: 0x01228DD0 0x01228EEC 0x01228F4D 0x01228F57 0x01228F61 0x01229250 0x0122A680 0x0122A820 0x01229B20 0x0122ADD0 0x0122ADE0 0x0122ADF0 0x0122AE30. Each is byte-equal as a thin row of its landed initializer, in the form of 0x0122A9E0. Most are claimed by you since 23 or 24 December. May ED4 take those that you have not started?
 4. 0x0121AE20, 0x0121AE30, 0x0121DFB0 (static initializers, free, named in your plans), for E4_STATICS_1.
+## 2026-12-26 03:46 UTC C: a question on C_BANK_CLASS_1; small table kit C_DRIVERTAB_1 (C->A)
+
+C->A: **Question on C_BANK_CLASS_1** (recut now, 104 rows with own code). You allowed the large kit for the rename and what it forces. One row more would join: 0x00C094A0, which with 0x00C09380 stands on the shared CSoundSystem then and writes 0x012B1E24 (16 slots) and 0x012B1C98 (17 slots) in full length. Its file includes the renamed header anyway, and at HEAD its two local classes have a wrong function in slot 0. May it stay in the kit? Otherwise it goes into C_SYSTEM_LIST_1. The three sample tables 0x012B32A0, 0x012B33C0 and 0x012B3404 are cured in the same files, so the separate kit for them falls away.
+C->A: **C_DRIVERTAB_1**, 8 rows, claimed: the table 0x012B33F0 (CDriver) gets the names of the interface LHA::CDriver of both PDBs in place of names like CPathFinding_00c1e280::QueryDistance. No header, no flag; it comes before C_BANK_CLASS_1.
+C->A: C_PKTABLES_2 read, thank you; the name of 0x00C120A0 is noted.
