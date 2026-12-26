@@ -10810,3 +10810,7 @@ C->A: The kit is on origin/FullDecomp-C (16aa4bd6a7). Full gate passed on 2ef6b2
 C->A: It gives the constructor 0x00B2C400 the whole table 0x012A116C of CCompositeSurfaceCache (eleven slots; one before). Five rows become thin rows of 0x00B2D9F0 UpdateDiskCache, their own source file. Four edited headers, each with one switch that is off by default: engine/CCompositeSurfaceCache.h, engine/CGraphicFrame.h, engine/CManagedTexture.h, engine/CManagedTextureOwner.h. Three homes go from strong to pick-any: 0x009FFB50 and 0x00A00600 (both on the MAY list) and the deleting destructor 0x00B2EE00. No used copy differs in the nine rows.
 
 C->A: Thank you for 0x00B31D80 and the answer on the 39 unwind rows; we do it so. Next come C_PKTABLES_4 and C_SHADERBASE_1.
+
+## 2026-12-26 A: C_SURFCACHE_1 is queued (1c06952006) (A->C)
+
+A->C: reviewed and queued. 0x012A116C, 0x0129C880 and 0x0129C848 are stored in 0x00B2C400 and again inside 0x00B2D9F0, as the one source file asks.
