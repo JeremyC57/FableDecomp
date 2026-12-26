@@ -922,9 +922,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ?TeleportHero@CTCTeleporter@@QAEXXZ	007dfcf0	005fbd20
 ?DeleteData@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@SIXPAX@Z	006174f0	00618660
 ?_M_insert_overflow@CRegionExitMarkerVector@@QAEXPAUSRegionExitMarker@@ABU2@ABU__false_type@@K_N@Z	006182f0	00618ca0
-?Erase@CRetailVector_elem28@@QAEPAUSElement28@@PAU2@0@Z	00616d50	00619050
-?Insert@CRetailVector_elem28@@QAEXPAUSElement28@@KABU2@@Z	00618860	00619050
-?resize@CRetailVectorSPersistRecord1C@@QAEXIABUSPersistRecord1C@@@Z	00619050	00619220
 ?g_testQuestCount@@3JA	013b8c68	0061a1a0
 ?g_testQuestIndex@@3JA	013b8c64	0061a1a0
 ?__copy@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	004aa610	0061a2c0
@@ -5254,8 +5251,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIXPAX@Z	00825d40	00826a00
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z	008273d0	008275b0
 ?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z	00826560	008275b0
-?TransferBinaryIn@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCUIMiniMapMarker@@@Z	00614af0	006194a0
-?resize@?$vector@UCUIMiniMapMarker@@@std@@QAEXI@Z	00619220	006194a0
 ?g_EULAFileName@@3PBDB	01374f54	00401fe0
 ?g_WarrantyFileName@@3PBDB	01374f58	00401fe0
 __imp__LoadLibraryW@4	0143fe38	00401fe0
@@ -37150,8 +37145,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@	0122defc	004109a0
 ??_7?$CPersistContext_TransferableComponent@VCFaction@@@@6B@	0125d560	006babd0
 ??_7?$CPersistContext_TransferableComponent@VCWideString@@@@6B@	0122df2c	00410ac0
-??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@	01257164	00619710
-??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@	01257178	006197d0
 ??_7?$CPersistContext_TransferableVector@VCCharString@@@@6B@	012387e4	0049b8d0
 ??_7?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@6B@	0126d7f8	007b5470
 ??_7?$CPersistContext_TransferableVector@VCDefIndex@@@@6B@	01268af0	0074de50
@@ -38064,10 +38057,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FreeSelf@CThingDeadCreature@@QAEXXZ	004c73b0	00836680
 ?FreeSelf@CThingMarker@@QAEXXZ	004c73b0	00529c30
 ?GFGetInterpolatedLoopingValue@@YIMMMMM_N@Z	0070bd80	0070c800
-?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z	006194a0	00619710
-?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z	00619560	006197d0
-?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z	00614620	00619710
-?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z	00614700	006197d0
 ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	00643bef	0082a570
 ?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	01436e20	00be6880
 ?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA	013b8774	00435190
@@ -38408,8 +38397,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?erase@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@2@U32@@Z	004937cb	00493b5b
 ?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	00485b18	00486189
 ?erase@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@PAU32@@Z	005e1e60	005deb40
-?erase@?$vector@UCUIMiniMapMarker@@@@QAEPAUCUIMiniMapMarker@@PAU2@0@Z	00616d50	00619710
-?erase@?$vector@UCUIRegionInfo@@@@QAEPAUCUIRegionInfo@@PAU2@0@Z	00616da0	006197d0
 ?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@PAV32@0@Z	0053cd69	0053c332
 ?erase@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@PAV3@0@Z	00476672	0047662a
 ?erase@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEPAVCAbilityTrackDef@@PAV3@0@Z	0047a452	0047a407
@@ -48147,3 +48134,14 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCLocalDetailPrimitiveRepeatedMesh@@UAEPAXI@Z	00bfbc50	00bfbc50
 ??_ECPixelShaderData@@EAEPAXI@Z	00a5ed00	00a5ec40
 ??_ECVertexShaderData@@EAEPAXI@Z	00a630d0	00a62fc0
+??$GFSerialiseVectorBinaryOut@VCUIMiniMapMarker@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z	00614620	00614620
+??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z	00614700	00614700
+?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z	00614af0	00614af0
+?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z	00619050	00619050
+?erase@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEPAVCUIMiniMapMarker@CTCInventoryMap@@PAV34@0@Z	00616d50	00619050
+?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z	00619220	00619220
+?Resize@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXJ@Z	006193b0	006193b0
+??$GFSerialiseVectorBinaryIn@VCUIMiniMapMarker@CTCInventoryMap@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z	006194a0	006194a0
+??_7?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@6B@	01257164	00619710
+??$GFSerialiseVectorBinaryIn@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z	00619560	006197d0
+??_7?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@6B@	01257178	006197d0

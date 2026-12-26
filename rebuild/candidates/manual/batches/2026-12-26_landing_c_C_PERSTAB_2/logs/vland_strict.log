@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00619050   RELOCATION_MATCH PASS   resize
+
+WINS: 1
+  00619050 RELOCATION_MATCH CRetailVector_elem28::?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z
+addr       parity           behav  name
+00619220   RELOCATION_MATCH PASS   resize
+
+WINS: 1
+  00619220 RELOCATION_MATCH CRetailVector<SPersistRecord1C>::?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z

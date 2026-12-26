@@ -1,0 +1,26 @@
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13818 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: 36844 landed candidate objects
+orphan check: preprocessor cache 39231 hits, 76 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36810 hits (2463 of them thin rows read from their unit), 34 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@UCUIMiniMapMarker@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@UCUIMiniMapMarker@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@UCUIMiniMapMarker@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIMiniMapMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@UCUIRegionInfo@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIRegionInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailVector_elem28@@QAEPAUSElement28@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailVector_elem28@@QAEXPAUSElement28@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CPersistContext_TransferableVector@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCUIMiniMapMarker@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIMiniMapMarker@CTCInventoryMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@UCUIMiniMapMarker@@@@QAEPAUCUIMiniMapMarker@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@UCUIRegionInfo@@@@QAEPAUCUIRegionInfo@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@UCUIMiniMapMarker@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVectorSPersistRecord1C@@QAEXIABUSPersistRecord1C@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVector_elem28@@QAEXKABUSElement28@@@Z: 0 landed objects define or reference it, 0 not cleared
