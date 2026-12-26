@@ -1,0 +1,27 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13821 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 29659 landed candidate objects
+orphan check: preprocessor cache 29155 hits, 2444 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29659 hits (1940 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CVertexBufferBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexShader@@QAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexShaderConstructorView@@QAE@PBUCShaderBytecodeArray@@PBUD3DVertexElement@@PBX2@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexShaderData@@QAE@PAX0JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CPixelShader@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVertexShader@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVertexShaderConstructorView@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_ECPixelShaderData@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECVertexShaderData@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPixelShaderData@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVertexShaderData@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLandscapeMemoryManager_scalar_deleting_destructor@@YIPAXPAVCEngineLandscapeMemoryManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineWaterRenderer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CShaderRenderManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00bdaf60@CMulti_00bdaf60@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineWaterRenderer@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CShaderRenderManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z: 0 landed objects define or reference it, 0 not cleared

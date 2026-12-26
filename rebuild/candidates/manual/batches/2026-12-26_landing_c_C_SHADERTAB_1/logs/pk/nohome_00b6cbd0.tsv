@@ -1,0 +1,8 @@
+??1CShaderBase@@UAE@XZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?Release@CVertexShaderData@@AAEXXZ
+?begin@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEPAVCVertexShader@@XZ
+?end@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEPAVCVertexShader@@XZ
+?insert@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXPAVCVertexShader@@IABV3@@Z
+?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXIABVCVertexShader@@@Z
+?size@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QBEIXZ

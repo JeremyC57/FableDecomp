@@ -1,0 +1,24 @@
+009e2e30.obj : error LNK2005: "public: __thiscall CVertexBufferBase::CVertexBufferBase(void)" (??0CVertexBufferBase@@QAE@XZ) already defined in 009e27e0.obj
+009e3560.obj : error LNK2005: "public: __thiscall CVertexBufferBase::CVertexBufferBase(void)" (??0CVertexBufferBase@@QAE@XZ) already defined in 009e27e0.obj
+009e3560.obj : error LNK2005: "public: __thiscall CFontManager::CFontManager(class CCharString const &,class CCharString const &)" (??0CFontManager@@QAE@ABVCCharString@@0@Z) already defined in 009e2e30.obj
+00a62fb0.obj : error LNK2005: "public: __thiscall CVertexShader::CVertexShader(void)" (??0CVertexShader@@QAE@XZ) already defined in 009c1ae0.obj
+00ac2070.obj : error LNK2005: "public: __thiscall CIndexBuffer::CIndexBuffer(void)" (??0CIndexBuffer@@QAE@XZ) already defined in 00ac1ec0.obj
+00b38590.obj : error LNK2005: "public: __thiscall CVertexShader::~CVertexShader(void)" (??1CVertexShader@@QAE@XZ) already defined in 009be1e0.obj
+00b56690.obj : error LNK2005: "public: __thiscall CEngineWeatherRenderer::CEngineWeatherRenderer(void)" (??0CEngineWeatherRenderer@@QAE@XZ) already defined in 00b52250.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CShaderBase::~CShaderBase(void)" (??1CShaderBase@@UAE@XZ) already defined in 0098a9a0.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CVertexShader::~CVertexShader(void)" (??1CVertexShader@@UAE@XZ) already defined in 009c2fd0.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CPixelShader::~CPixelShader(void)" (??1CPixelShader@@UAE@XZ) already defined in 0098a9a0.obj
+00b8ebc0.obj : error LNK2005: "private: void __thiscall CEngineOcclusionManager::SelectFlareTestVertexBuffer(unsigned long)" (?SelectFlareTestVertexBuffer@CEngineOcclusionManager@@AAEXK@Z) already defined in 00b8dcd0.obj
+00b8f930.obj : error LNK2005: "public: __thiscall CEngineOcclusionManager::CEngineOcclusionManager(void)" (??0CEngineOcclusionManager@@QAE@XZ) already defined in 00b8d780.obj
+00bac970.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00babb50.obj
+00bb1df0.obj : error LNK2005: "public: __thiscall CParticleSimulationRenderData::CParticleSimulationRenderData(void)" (??0CParticleSimulationRenderData@@QAE@XZ) already defined in 00bb1db0.obj
+00bb63a0.obj : error LNK2005: "public: __thiscall CVertexBufferBase::CVertexBufferBase(void)" (??0CVertexBufferBase@@QAE@XZ) already defined in 009e27e0.obj
+00bb6520.obj : error LNK2005: "public: __thiscall CVertexBufferBase::CVertexBufferBase(void)" (??0CVertexBufferBase@@QAE@XZ) already defined in 009e27e0.obj
+00bb6520.obj : error LNK2005: "public: __thiscall CParticleSimulationRenderData::CParticleSimulationRenderData(void)" (??0CParticleSimulationRenderData@@QAE@XZ) already defined in 00bb1db0.obj
+00bb6520.obj : error LNK2005: "public: __thiscall CEngineParticleSimulationRenderData::CEngineParticleSimulationRenderData(void)" (??0CEngineParticleSimulationRenderData@@QAE@XZ) already defined in 00bb63a0.obj
+00bb9980.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bb6e00.obj
+00bbbba0.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bba480.obj
+00bbbbc0.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bba480.obj
+00bc2260.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerParticleSpriteGroup::CEnginePrimitiveManagerParticleSpriteGroup(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerParticleSpriteGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bc14e0.obj
+00bc9a00.obj : error LNK2005: "public: __thiscall CVertexShader::~CVertexShader(void)" (??1CVertexShader@@QAE@XZ) already defined in 009be1e0.obj
+00bf3250.obj : error LNK2005: "public: __thiscall CVertexBufferBase::CVertexBufferBase(void)" (??0CVertexBufferBase@@QAE@XZ) already defined in 009e27e0.obj

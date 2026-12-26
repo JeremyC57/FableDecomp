@@ -1,0 +1,7 @@
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z

@@ -24,6 +24,7 @@
 #define FABLE_RETAIL_CENGINEWATERRENDERER
 #define FABLE_RETAIL_CENGINEWATERRENDERER_DELETECONSTANTBUFFERS_INLINE   // link-first B2 (B_WATERBUF_1): the one header text of the body
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "engine/CEngineWaterRenderer.h"
 #include "engine/CEngineResourceManager.h"
 

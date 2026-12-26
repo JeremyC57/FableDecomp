@@ -1,0 +1,5 @@
+# leaf ??_GCIndexBuffer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	009d5110	b,c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00b564e0	b,c	pickany	22	22	n	n	??1CIndexBuffer@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	26	-	n	n	?DestroyOne@?A0x4b8d4dd9@@YAXPAVCIndexBuffer@@@Z

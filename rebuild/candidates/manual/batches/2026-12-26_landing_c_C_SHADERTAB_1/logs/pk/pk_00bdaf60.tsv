@@ -1,0 +1,26 @@
+# leaf ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@UAE@XZ
+EQ	EQ	009d5140	b,c	pickany	31	31	n	y	??_GCFailedAllocationHandler@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	009d5110	b,c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCTexture@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCTexture@@@std@@@std@@QAEXPAU?$_List_node@PAVCTexture@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCVertexBufferWin32@@@std@@@std@@QAEXPAU?$_List_node@PAVCVertexBufferWin32@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCIndexBuffer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCIndexBuffer@@@std@@@std@@QAEXPAU?$_List_node@PAVCIndexBuffer@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTexture@@@std@@U12@V?$allocator@U?$_List_node@PAVCTexture@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCVertexBufferWin32@@@std@@U12@V?$allocator@U?$_List_node@PAVCVertexBufferWin32@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCIndexBuffer@@@std@@U12@V?$allocator@U?$_List_node@PAVCIndexBuffer@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCTexture@@V?$allocator@PAVCTexture@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCIndexBuffer@@V?$allocator@PAVCIndexBuffer@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$_List_base@PAVCTexture@@V?$allocator@PAVCTexture@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$_List_base@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$_List_base@PAVCIndexBuffer@@V?$allocator@PAVCIndexBuffer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCTexture@@V?$allocator@PAVCTexture@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCIndexBuffer@@V?$allocator@PAVCIndexBuffer@@@std@@@std@@QAE@XZ
+EQ	EQ	00bd9ed0	a,b,c	strong	245	245	y	y	??1CEngineLandscapeMemoryManager@@UAE@XZ
+EQ	EQ	00bdaec0	b,c	pickany	8	8	n	y	??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z

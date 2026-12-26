@@ -1,0 +1,9 @@
+selection	2	2	same
+size	95	95	same
+value	0	0	same
+bytes	9c41d619a832f69e691b87eb709cdc4628b04bc9	9c41d619a832f69e691b87eb709cdc4628b04bc9	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+50	type 6	??_7CVertexBufferWin32@@6B@
+  reloc	+55	type 20	?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+IDENTICAL

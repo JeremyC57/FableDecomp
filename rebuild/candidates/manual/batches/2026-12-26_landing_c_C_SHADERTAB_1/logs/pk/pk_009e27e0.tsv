@@ -1,0 +1,5 @@
+# leaf ??0CVertexBufferBase@@IAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CVertexCompressionParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexBufferBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	12	-	n	n	??0CVertexBufferBaseScaffold@@QAE@XZ
+EQ	EQ	009e2b20	b,c	pickany	30	30	n	y	??_GCVertexBufferBase@@UAEPAXI@Z

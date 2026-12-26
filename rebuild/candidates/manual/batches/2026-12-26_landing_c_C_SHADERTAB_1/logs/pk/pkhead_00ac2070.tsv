@@ -1,0 +1,5 @@
+# leaf ??_GCIndexBuffer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NEQ	NEQ	00ac1ec0	b,c	pickany	9	17	n	n	??0CIndexBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne_00ac2070@@YAPAXXZ

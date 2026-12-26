@@ -1,0 +1,7 @@
+00bfaae0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00bfaae0.obj ??_7CLocalDetailPrimitiveRepeatedMesh@@6B@ retail 012a82ac slots 10 OK notes 0
+  0 OK 00bfbc50 ??_ECLocalDetailPrimitiveRepeatedMesh@@UAEPAXI@Z ??_G bytes EQ (38)
+00bfaae0.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

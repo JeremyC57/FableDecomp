@@ -1,0 +1,16 @@
+??0?$CArray@PAVCVertexBufferWin32@@@@QAE@XZ
+??0?$CCountedPointer@VCFontDataBank@@@@QAE@XZ
+??0?$CCountedPointer@VCStreamingFontDataBank@@@@QAE@XZ
+??0?$CCountedPointer@VCSymbolMap@@@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CVertexCompressionParams@@QAE@XZ
+??1?$CCountedPointer@VCFontDataBank@@@@QAE@XZ
+??1?$CCountedPointer@VCSymbolMap@@@@QAE@XZ
+??1CVertexBufferBase@@UAE@XZ
+??A?$CArray@PAVCVertexBufferWin32@@@@QAEAAPAVCVertexBufferWin32@@J@Z
+??C?$CCountedPointer@VCFontDataBank@@@@QBEPAVCFontDataBank@@XZ
+??C?$CCountedPointer@VCStreamingFontDataBank@@@@QBEPAVCStreamingFontDataBank@@XZ
+??D?$CCountedPointer@VCSymbolMap@@@@QBEAAVCSymbolMap@@XZ
+?IsEmpty@CCharString@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCStreamingFontDataBank@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCSymbolMap@@@@QAEXXZ

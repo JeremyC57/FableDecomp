@@ -21,47 +21,13 @@
 // virtual deleting destructor, then CShaderBase's vtable) and the name's destructor.
 void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
 
-class CCharString { public:
-    void* PStringData;
-    ~CCharString();                                  // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPIXELSHADER_COPYCTOR
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CPixelShader.h"
 #include "engine/CArray.h"
-
-struct CRefCount {
-    long m_count;
-    void AddRef() { ++m_count; }
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CShaderDataRoot {                             // polymorphic root of the shared shader data
-    virtual ~CShaderDataRoot();
-    void* m_pDevice;                                 // +0x04
-};
-struct CShaderData : CShaderDataRoot, CRefCount {    // count at +8
-    void Release()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            delete this;
-    }
-};
-
-class CShaderBase { public:                                 // vtable 0x0129A030
-    virtual ~CShaderBase() { }
-};
-class CPixelShader : public CShaderBase { public:                  // vtable 0x0129A054, 8 bytes
-    CShaderData* Data;                               // +0x04
-    CPixelShader(const CPixelShader& other) : Data(other.Data)
-    {
-        if (Data)
-            Data->AddRef();
-    }
-    virtual ~CPixelShader()
-    {
-        if (Data)
-            Data->Release();
-    }
-};
 
 class CShaderBankEntry {                            // the bank's per-shader data
 public:

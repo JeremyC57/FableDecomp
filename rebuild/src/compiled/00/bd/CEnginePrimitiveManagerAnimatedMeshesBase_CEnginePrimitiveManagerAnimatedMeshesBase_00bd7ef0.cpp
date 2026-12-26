@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerAnimatedMeshesBase::~CEnginePrimitiveManagerAnimatedMeshesBase() -- compiler-generated destructor: the palette-skin vertex shaders (the spotlight CVertexShader[4], the 2D and outline singles, the colour-buffer shadow tables, the two shadow-buffer-render singles and the depth-buffer/static tables) released in reverse declaration order, then the CEnginePrimitiveManagerOcclusionBase destructor (tail jump)
-// Leaf: ??1CEnginePrimitiveManagerAnimatedMeshesBase
+// Leaf: ??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD7EF0, length 1323 bytes (tail `jmp` to the base destructor).
 // Callees: ~CEnginePrimitiveManagerOcclusionBase @ 0x00B38590 (landed); the shared shader data's virtual deleting destructor
 //   (slot 0, flag 1). Vtables: 0x0129B3D0 CVertexShader, 0x0129A030 CShaderBase.
@@ -8,43 +8,13 @@
 //   ~CEnginePrimitiveManagerParticleDecalGroup 0x00BB99A0 (twin: ~CEnginePrimitiveManagerStaticMeshesBase 0x00BA8C70).
 // Shape: no user destructor (no own vtable store); each CVertexShader[4] is the eh-vector destructor loop (`mov edi,4`,
 //   pointer walked down by 8); the base destructor is tail-jumped.
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_compiler.h"
-struct CPixelShaderData {
-    virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
-    void* m_pShader;                               // +0x04
-    long  m_refCount;                              // +0x08
-};
-struct CVertexShaderData {
-    virtual ~CVertexShaderData();                  // slot 0
-    unsigned char _pad04[0xc];
-    long  m_refCount;                              // +0x10
-};
-
-class CShaderBase { public:                               // vtable 0x0129A030
-    virtual ~CShaderBase() { }
-};
-class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
-    CPixelShaderData* Data;                        // +0x04
-    FABLE_FORCEINLINE virtual ~CPixelShader()
-    {
-        CPixelShaderData* data = Data;
-        if (data) {
-            if (--data->m_refCount == 0)
-                delete data;
-        }
-    }
-};
-class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
-    CVertexShaderData* Data;                       // +0x04
-    FABLE_FORCEINLINE virtual ~CVertexShader()
-    {
-        CVertexShaderData* data = Data;
-        if (data) {
-            if (--data->m_refCount == 0)
-                delete data;
-        }
-    }
-};
+#include "fable_compiler.h"
+#include "engine/CShaderBase.h"
+#include "engine/CVertexShader.h"
 
 struct CEnginePrimitiveManagerOcclusionBase {      // 0x20 bytes (landed 0x00B38590)
     virtual ~CEnginePrimitiveManagerOcclusionBase();   // 0x00B38590

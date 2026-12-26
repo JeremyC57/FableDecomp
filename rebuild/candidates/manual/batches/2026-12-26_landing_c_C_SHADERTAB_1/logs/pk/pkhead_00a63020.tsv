@@ -1,0 +1,8 @@
+# leaf ??0CVertexShaderConstructorView@@QAE@PBUCShaderBytecodeArray@@PBUD3DVertexElement@@PBX2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?DataOrSelf@CShaderBytecodeArray@@QBEPBKXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0CVertexShaderData@@QAE@PAUD3DVertexDeclaration@@PAUD3DVertexShader@@PBUD3DVertexElement@@@Z
+NEQ	NEQ	00a630d0	t	pickany	30	64	n	y	??_GCVertexShaderData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	b,c	pickany	31	31	n	n	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCVertexShaderConstructorView@@UAEPAXI@Z

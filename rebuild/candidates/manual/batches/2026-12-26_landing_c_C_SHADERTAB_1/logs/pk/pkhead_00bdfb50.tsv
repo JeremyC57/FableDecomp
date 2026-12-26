@@ -1,0 +1,14 @@
+# leaf ??0CLocalDetailPrimitiveMesh@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NEQ	NEQ	009d5110	b,c	pickany	30	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLocalDetailPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+EQ	EQ	0041be50	b,c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NEQ	NEQ	0041c500	b,c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CLocalDetailPrimitiveBase@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z
+NEQ	NEQ	00bdf720	b,c	pickany	30	31	n	n	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
+NEQ	NEQ	00bdfd60	b,c	pickany	30	30	n	y	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z

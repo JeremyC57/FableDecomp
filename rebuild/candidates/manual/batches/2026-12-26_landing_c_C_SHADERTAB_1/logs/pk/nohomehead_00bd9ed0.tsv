@@ -1,0 +1,17 @@
+??$_Destroy@PAVCIndexBuffer@@@std@@YAXPAPAVCIndexBuffer@@@Z
+??$_Destroy@PAVCTexture@@@std@@YAXPAPAVCTexture@@@Z
+??$_Destroy@PAVCVertexBufferWin32@@@std@@YAXPAPAVCVertexBufferWin32@@@Z
+??1?$_List_base@PAVCIndexBuffer@@V?$allocator@PAVCIndexBuffer@@@std@@@std@@QAE@XZ
+??1?$_List_base@PAVCTexture@@V?$allocator@PAVCTexture@@@std@@@std@@QAE@XZ
+??1?$_List_base@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+??1?$list@PAVCIndexBuffer@@V?$allocator@PAVCIndexBuffer@@@std@@@std@@QAE@XZ
+??1?$list@PAVCTexture@@V?$allocator@PAVCTexture@@@std@@@std@@QAE@XZ
+??1?$list@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+??1CFailedAllocationHandler@@UAE@XZ
+??1CMovableResource@@UAE@XZ
+?clear@?$_List_base@PAVCIndexBuffer@@V?$allocator@PAVCIndexBuffer@@@std@@@std@@QAEXXZ
+?clear@?$_List_base@PAVCTexture@@V?$allocator@PAVCTexture@@@std@@@std@@QAEXXZ
+?clear@?$_List_base@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCIndexBuffer@@@std@@@std@@QAEXPAU?$_List_node@PAVCIndexBuffer@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@PAVCTexture@@@std@@@std@@QAEXPAU?$_List_node@PAVCTexture@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@PAVCVertexBufferWin32@@@std@@@std@@QAEXPAU?$_List_node@PAVCVertexBufferWin32@@@2@I@Z

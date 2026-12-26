@@ -1,0 +1,9 @@
+SELECTION_CHANGE 00987e20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CPixelShader@@UAE@XZ
+SELECTION_CHANGE 0098de90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCShaderRenderManager@@UAEPAXI@Z
+SELECTION_CHANGE 009be1e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CVertexShader@@UAE@XZ
+SELECTION_CHANGE 009e27e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CVertexBufferBase@@IAE@XZ
+SELECTION_CHANGE 00b7ee60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineWaterRenderer@@UAEPAXI@Z
+SELECTION_CHANGE 00bb1db0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CParticleSimulationRenderData@@QAE@XZ
+SELECTION_CHANGE 00bdaf60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
+SELECTION_CHANGE 00bdfd60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z
+SELECTION_CHANGE summary: 86 rows measured, 78 unchanged, 8 changed, 0 not measured

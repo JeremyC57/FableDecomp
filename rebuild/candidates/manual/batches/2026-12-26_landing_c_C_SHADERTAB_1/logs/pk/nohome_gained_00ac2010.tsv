@@ -1,0 +1,5 @@
+??0CMovableResource@@QAE@XZ
+??1CMovableResource@@UAE@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ

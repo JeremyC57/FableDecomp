@@ -1,0 +1,6 @@
+# leaf ??_GCPixelShader@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	b,c	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@QAE@XZ
+NEQ	NEQ	00a5ec00	b	pickany	9	16	n	n	??0CPixelShader@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?CreatePixelShader@@YAPAVCPixelShader@@XZ

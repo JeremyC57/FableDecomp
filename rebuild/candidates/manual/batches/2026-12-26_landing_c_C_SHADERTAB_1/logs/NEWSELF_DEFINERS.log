@@ -1,0 +1,52 @@
+orphan check: 48 symbols to census (--symbols)
+orphan check: 34529 landed candidate objects
+orphan check: preprocessor cache 36488 hits, 60 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34521 hits (2019 of them thin rows read from their unit), 8 compiled ($S/orphan_cache)
+  ??$uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerParticleSpriteGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CEngineWaterRenderer@@QAE@ABVCEngineInit@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CIndexBuffer@@QAE@XZ: 13 landed objects define or reference it, 13 not cleared
+  ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@MMJJJJJJJPBVCSubPatchTreeLODLockElement@@1JJJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CLocalDetailPrimitiveMesh@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CLocalDetailPrimitiveRepeatedMesh@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CParticleSimulationRenderData@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CPixelShader@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexBufferBase@@IAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??0CVertexBufferWin32@@QAE@W4EVertexType@@JJKW4EVertexBufferPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexBufferWin32@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexShader@@QAE@XZ: 49 landed objects define or reference it, 49 not cleared
+  ??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineLandscapeMemoryManager@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEnginePrimitiveManagerLines@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ: 16 landed objects define or reference it, 16 not cleared
+  ??1CEngineWaterRenderer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPixelShader@@UAE@XZ: 53 landed objects define or reference it, 53 not cleared
+  ??1CRenderManager2D@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CShaderBase@@UAE@XZ: 78 landed objects define or reference it, 78 not cleared
+  ??1CVertexShader@@UAE@XZ: 69 landed objects define or reference it, 69 not cleared
+  ??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineParticleSimulationRenderData@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineWaterRenderer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCIndexBuffer@@UAEPAXI@Z: 14 landed objects define or reference it, 14 not cleared
+  ??_GCLandscapeBackgroundPatch@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCLocalDetailPrimitiveRepeatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMovableResource@@UAEPAXI@Z: 69 landed objects define or reference it, 69 not cleared
+  ??_GCPixelShaderData@@EAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCShaderRenderManager@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCVertexBufferWin32@@UAEPAXI@Z: 11 landed objects define or reference it, 11 not cleared
+  ??_GCVertexShaderData@@EAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AllocateVertexBuffer@CEngineLandscapeMemoryManager@@QAEPAVCVertexBufferWin32@@PAVCMovableResource@@W4EVertexType@@JJK@Z: 6 landed objects define or reference it, 6 not cleared
+  ?CreatePixelShader@CShaderRenderManager@@AAE?AVCPixelShader@@ABV?$CArray@K@@ABV?$CArray@VCCharString@@@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SelectFlareTestVertexBuffer@CEngineOcclusionManager@@AAEXK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupVertexBuffer@C3DPrimitive2@@AAE_NW4EVertexType@@KKK@Z: 4 landed objects define or reference it, 4 not cleared
+  ?_M_fill_insert@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXPAVCVertexShader@@IABV3@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z: 12 landed objects define or reference it, 12 not cleared

@@ -48,6 +48,12 @@ private:
 };
 class CLocalDetailPrimitiveBase : public CMovableResource {
 public:
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEBASE_TABLE
+    // Opt-in: the constructor (retail expands it in the constructors of the three primitives) and the overrides of the slots 1 and 2 of CMovableResource.
+    CLocalDetailPrimitiveBase(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map) : Next(0), Type(type), Map(map) { }
+    virtual void RelocateData(long, void*, void*, long);                 // slot 1  0x00BDF700
+    virtual bool CanRelocateData(long) const;                            // slot 2  0x00BF9A80
+#endif
     virtual void RenderUpdate(const CEngineCamera&,bool,unsigned long,const CLocalDetailObjectCollectionType*,float);
     virtual void AddObjectsToPrimitiveRenderer() = 0;
     virtual bool NeedsRenderUpdate();
@@ -64,6 +70,17 @@ protected:
 };
 class CLocalDetailPrimitiveMeshZSpriteBatch : public CLocalDetailPrimitiveBase {
 public:
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_TABLE
+    // Opt-in: the other functions of the class table 0x012A82D8 (names: Ego_r.pdb and FableWin.pdb). Declarations only.
+    CLocalDetailPrimitiveMeshZSpriteBatch(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map);   // 0x00BFAC70
+    virtual ~CLocalDetailPrimitiveMeshZSpriteBatch();                    // slot 0  0x00BFBD80
+    virtual void RelocateData(long, void*, void*, long);                 // slot 1  0x00BFA8A0
+    virtual void AddObjectsToPrimitiveRenderer();                        // slot 5  0x00BFACC0
+    virtual bool NeedsRenderUpdate();                                    // slot 6  0x00BFBBA0
+    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const;                 // slot 9  0x00BFBBB0
+    static void __fastcall operator delete(void* block, CMovableResource* owner);
+    static void __fastcall operator delete(void* block) { operator delete(block, (CMovableResource*)0); }   // both names: FableWin.pdb; expanded in 0x00BFBD80
+#endif
     virtual void RenderUpdate(const CEngineCamera&,bool,unsigned long,const CLocalDetailObjectCollectionType*,float);
 #ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_LOAD
     // Opt-in (row 0x00BFB210): Ego_r.pdb / FableWin.pdb ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z, the override of slot 8.

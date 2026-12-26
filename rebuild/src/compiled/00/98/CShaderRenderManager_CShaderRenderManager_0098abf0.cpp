@@ -1,5 +1,5 @@
 // CShaderRenderManager::~CShaderRenderManager() -- uninitialise, then destroy the members in reverse: bone matrices, pixel-shader constant table and names, the shader resource managers, the current pixel shader (releasing its data), the light attenuation / global arrays, the light pool, the null constant layout and the constant-layout list, then the CBaseClassNonCopyable base
-// Leaf: ??1CShaderRenderManager
+// Leaf: ??1CShaderRenderManager@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0098ABF0, 246 bytes, `ret`. Called from the deleting destructor 0x0098DE90 (CShaderRenderManager
@@ -14,11 +14,14 @@
 // Layout: Ego_r.pdb CShaderRenderManager (0x410) with 12-byte retail CArrays and a 0x14C-byte CVertexShaderConstantLayout:
 //   VertexShaderConstantLayouts +0x0C, NullConstantLayout +0x18, LightPool +0x178, LightGlobals +0x194, LightAttenuations
 //   +0x1A0, CurrentPixelShader +0x1E0 (Data +0x1E4), ResourceManagers +0x3A8, PSConstNames +0x3B4, PSConstTable +0x3CC,
-//   BoneMatrices +0x3DC. engine/CSimpleMemoryPool.h models the vptr as a plain pointer, so the pool is modelled locally as a
+//   BoneMatrices +0x3DC. The pixel shader is that of engine/CPixelShader.h; the pool stays a local
 //   CBaseClassNonCopyable with an inline destructor.
 // Shape: POD arrays free their storage only; the resource-manager array destroys its range with an allocator temporary (top
 //   byte of the `push ecx` word); the pixel shader's inline destructor releases its data through a local copy (`dec [ecx+8] ;
 //   jne ; push 1 ; call [vtable]`) between its own and the CShaderBase vtable stores.
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+#define FABLE_RETAIL_CPIXELSHADER_CTOR_INLINE
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 
 class CBaseClassNonCopyable {
@@ -76,29 +79,8 @@ public:
     ~CSimpleMemoryPool() { ClearMemoryBlocks(); }
 };
 
-class CPixelShaderData {
-public:
-    virtual ~CPixelShaderData();
-    long _04;
-    long RefCount;                                      // +0x08
-};
-class CShaderBase {                                     // vtable 0x0129A030
-public:
-    virtual ~CShaderBase() {}
-};
-class CPixelShader : public CShaderBase {               // 8 bytes, vtable 0x0129A054
-public:
-    CPixelShaderData* Data;                             // +0x04
-    ~CPixelShader()
-    {
-        CPixelShaderData* data = Data;
-        if (data) {
-            if (--data->RefCount == 0)
-                delete data;
-        }
-    }
-};
-
+#include "fable_compiler.h"
+#include "engine/CPixelShader.h"
 class CIndexedArray_CCharString {                       // CIndexedArray<CCharString>, 0x18 bytes in retail
 public:
     ~CIndexedArray_CCharString();                       // 0x0098D9F0

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	49	49	same
+value	0	0	same
+bytes	faf5f77bddfdadfa98ce296dce7f2092c6f5168d	faf5f77bddfdadfa98ce296dce7f2092c6f5168d	same
+relocs	1	1	same
+  reloc	+16	type 6	??_7CVertexShader@@6B@
+IDENTICAL

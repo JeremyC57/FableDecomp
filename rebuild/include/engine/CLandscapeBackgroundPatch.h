@@ -108,6 +108,12 @@ public:
     // Opt-in (row 0x00BE6090): the destructor and the overrides of the retail vftable 0x012A803C, PDB spellings (Ego_r.pdb + FableWin.pdb; IsPatch
     // FableWin.pdb, private there). Use with the two sub-node base opt-ins (IsPatch, slots 5 to 8) and not with the RTTI_DECLS opt-in above.
 public:
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_CTOR
+    // Opt-in: FableWin.pdb 0x02CDB8A0 ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@@Z. Declaration only.
+    CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent);     // 0x00BE5FA0
+    // Ego_r.pdb ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@MMJJJJJJJPBVCSubPatchTreeLODLockElement@@1JJJ@Z; retail 0x00BE5E70
+    CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent, float minZ, float maxZ, long mapX, long mapY, long width, long height, long lodBand, long textureWidthNeeded, long textureHeightNeeded, const CSubPatchTreeLODLockElement* uvLockTreeU, const CSubPatchTreeLODLockElement* uvLockTreeV, long lockedGridSpacingX, long lockedGridSpacingY, long waterOnly);
+#endif
     virtual ~CLandscapeBackgroundPatch();                                // slot 0 through 0x00BE8E60; body 0x00BE6090
     virtual void RelocateData(long, void*, void*, long);                 // slot 1 0x00BE65A0
     virtual bool CanRelocateData(long) const;                            // slot 2 0x00BE5E50

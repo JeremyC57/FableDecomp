@@ -47,11 +47,11 @@ struct CRenderManagerCore {
 struct CRenderManager2D : CRenderManagerCore {
     unsigned char _body[0x3ea0];
     CRenderManager2D(CDisplayManager* displayManager, const CWideString& fontPath, unsigned long b);   // 0x009D9A30
+    virtual ~CRenderManager2D();                       // 0x009C2FD0, declared only: this function does not use it
 };
 class CRenderManager : public CRenderManager2D { public:             // vtable 0x0129B400
     CRenderManager(CDisplayManager* displayManager, const CWideString& fontPath, unsigned long b)
         : CRenderManager2D(displayManager, fontPath, b) {}
-    virtual ~CRenderManager();
 };
 template <class T> struct CAutoPtr {
     T* m_p;

@@ -9,6 +9,7 @@
 //   CVertexBufferBase models and the stand-in class CVertexBufferWin32_Retail (leaf ??0CVertexBufferWin32_Retail@@QAE@JJJKJ@Z, binding
 //   ?Initialise@CVertexBufferWin32_Retail@@QAE_NJJJKJ@Z and ??_7CVertexBufferWin32_Retail@@6B@); now the header's inline constructor (opt-in
 //   FABLE_RETAIL_CVERTEXBUFFERWIN32_CTOR_INITIALISE), emitted here as its pick-any COMDAT (the nf86 pattern).
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32_CTOR_INITIALISE
 #include "engine/EVertexType.h"

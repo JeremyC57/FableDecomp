@@ -198,11 +198,11 @@ CSurface::~CSurface()
     Uninitialise();
 }
 
-CShaderBase::~CShaderBase()
+inline CShaderBase::~CShaderBase()
 {
 }
 
-CVertexShader::~CVertexShader()
+inline CVertexShader::~CVertexShader()
 {
     CVertexShaderData* data = Data;
     if (data == 0)
@@ -211,7 +211,7 @@ CVertexShader::~CVertexShader()
         delete data;
 }
 
-CPixelShader::~CPixelShader()
+inline CPixelShader::~CPixelShader()
 {
     CPixelShaderData* data = Data;
     if (data == 0)

@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(CVertexShader* pos, const CVertexShader& x, const __false_type&, size_type fill_len, bool atend) -- STLport growth of a vertex-shader handle vector: move into a size + max(size, n) block with x inserted fill_len times at pos
-// Leaf: ?_M_insert_overflow@?$vector@VCVertexShader@@
+// Leaf: ?_M_insert_overflow@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B6C120, 252 bytes, thiscall `ret 14h`.
 // Identity: the 8-byte element stores vtable 0x0129B3D0 = CVertexShader (RTTI .?AVCVertexShader@@, base CShaderBase)
 //   in the inline fill_len == 1 copy and add-refs CVertexShaderData::ReferenceCount (+0x10); its helpers are the landed
@@ -10,36 +10,17 @@
 //   the element's virtual destructor (slot 0, `push 0`), free 0x00BFEA14.
 // Shape: this chunk's CActiveSoundInfo row 0x00AACDA0 (the landed 0x007B6EF0 recipe) with CVertexShader's user copy
 //   constructor (vtable store, Data, `if (Data) ++Data->ReferenceCount`) inline for the fill_len == 1 copy.
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
 
 inline void* operator new(unsigned int, void* p) { return p; }
 
-class CVertexShaderData {                                 // Ego_r.pdb, 20 bytes
-public:
-    virtual ~CVertexShaderData();
-    struct IDirect3DVertexDeclaration9* VertexDeclaration; // +0x04
-    struct IDirect3DVertexShader9*      VertexShader;      // +0x08
-    struct _D3DVERTEXELEMENT9*          FormatDecl;        // +0x0C
-    unsigned long                       ReferenceCount;    // +0x10
-};
-
-class CShaderBase {
-public:
-    virtual ~CShaderBase();
-};
-
-class CVertexShader : public CShaderBase {                // vtable 0x0129B3D0, 8 bytes
-public:
-    CVertexShaderData* Data;                               // +0x04
-    CVertexShader(const CVertexShader& other) : Data(other.Data)
-    {
-        if (Data)
-            ++Data->ReferenceCount;
-    }
-    virtual ~CVertexShader();
-};
-
+#include "fable_compiler.h"
+#include "engine/CVertexShader.h"
 namespace std {
 
 struct __false_type { __false_type() { } };

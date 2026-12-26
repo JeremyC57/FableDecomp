@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp: 1 declarations added to the local model of CRenderManager2D, which has a shared header

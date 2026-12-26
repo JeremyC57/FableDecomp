@@ -1,0 +1,5 @@
+# leaf ??_GCFailedAllocationHandler@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFailedAllocationHandler@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnyHandler@?A0x41bd2643@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x41bd2643@@YAPAXXZ

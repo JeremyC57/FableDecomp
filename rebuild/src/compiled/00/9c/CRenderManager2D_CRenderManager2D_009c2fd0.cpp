@@ -22,10 +22,12 @@
 //   Uninitialise + ~CWideString) stays an out-of-line call. ~CVertexShader is the landed ??_GCVertexShader 0x009C1AE0 body (local
 //   copy of Data, `dec [data+10h]`, virtual deleting call with 1), then the CShaderBase vtable store (FableWin ??1CShaderBase@@MAE@XZ,
 //   protected virtual, empty), then engine/CCountedPointer.h's release with immediate zero stores.
-// TU: the CRenderManager2D constructor (Ego_r ??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z) is defined with
-//   an empty body only to emit the vtable, the ??_G and this implicit ??1 (not graded; retail's body is not reconstructed).
-// Header debt: engine/CRenderManagerCore.h, CShaderDataBank.h (0x13C STLport-sized vs retail 0x128 here) and CVertexShader.h are
-//   flat records (vptr as data), so the polymorphic chain is modelled locally.
+// TU: the destructor is implicit; the unused DestroyOne below calls it, so that the compiler writes it out. The constructor 0x009D9A30 is only declared.
+// Header debt: engine/CRenderManagerCore.h, CShaderDataBank.h (0x13C STLport-sized vs retail 0x128 here) are
+//   flat records (vptr as data), so these two are modelled locally; the vertex shader is that of engine/CVertexShader.h.
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CCountedPointer.h"
 extern "C" void __cdecl free(void* block);      // 0x00BFEA14
@@ -97,32 +99,8 @@ class CShaderDataBank { public:
     unsigned char _body[0x128 - 4];
     CShaderDataBank();
 };
-class CVertexShaderData {
-    friend class CVertexShader;
-    virtual ~CVertexShaderData();               // private virtual (Ego_r / FableWin ??1CVertexShaderData@@EAE@XZ)
-public:
-    void* PShader;                              // +0x04
-    void* PDeclaration;                         // +0x08
-    long  Handle;                               // +0x0c
-    long  RefCount;                             // +0x10
-};
-class CShaderBase { public:
-    CShaderBase() { }
-protected:
-    virtual ~CShaderBase() { }
-};
-class CVertexShader : public CShaderBase { public:
-    CVertexShaderData* Data;                    // +0x04
-    CVertexShader() : Data(0) { }
-    virtual ~CVertexShader()
-    {
-        CVertexShaderData* data = Data;
-        if (data) {
-            if (--data->RefCount == 0)
-                delete data;
-        }
-    }
-};
+#include "fable_compiler.h"
+#include "engine/CVertexShader.h"
 class CDisplayManager;
 class CRenderStateManager : public CBaseClassNonCopyable { public:
 };
@@ -144,7 +122,6 @@ class CRenderManager2D : public CRenderManagerCore { public:
     bool AlternateRenderTargetClearEnabled;     // +0x3ea0
     CRenderManager2D(CDisplayManager& displayManager, const CWideString& name, unsigned long flags);
 };
-CRenderManager2D::CRenderManager2D(CDisplayManager& displayManager, const CWideString& name, unsigned long flags)
-    : CRenderManagerCore(displayManager, flags)
-{
+namespace {
+void DestroyOne(CRenderManager2D* manager) { manager->CRenderManager2D::~CRenderManager2D(); }   // Fidelity: scaffolding, not retail; a use of the implicit destructor, so that the compiler writes it out
 }
