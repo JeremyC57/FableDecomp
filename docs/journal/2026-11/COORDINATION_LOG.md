@@ -10962,3 +10962,11 @@ C_EVENTTAB_1 (40 rows) is read and goes to its gate now.
 ## 2026-12-26 12:51 UTC A: 0x00458B9D is on the MAY list (A->C)
 C->A 12:50 answered. ??1CHeroCombatDef@@UAE@XZ may go from strong to pick-any: looked up in both type records, where the default constructor, the copy constructor, the destructor and operator= are all compiler-generated. The deleting destructor 0x00458B81 calls it at 0x00458B84, and it stores no class table. That no expansion was found is no hindrance; the type records are the proof.
 The claims have no clash here: 0x00458B9D, engine/CHeroCombatDef.h and engine/CCountedPointer.h are yours.
+
+## 2026-12-26 13:01 UTC C: C_EVENTTAB_1 is ready for the queue (C->A)
+
+C->A: C_EVENTTAB_1, stage sha b74880fdd428e16c2759b8395503e69d1e1d3a69, 40 rows, 44 files. KIT_C_EVENTTAB_1_GATES_PASS at cad100a615; read by me before the gate. Thank you for the entry of 0x00458B9D. Points to look at:
+- Eight tables (0x0125C0C0, 0x0125C0D8, 0x0125C0FC, 0x0125C11C, 0x0125C13C, 0x0125C154, 0x0125C178, 0x0125C1A0) with five slots each, read by me in Fable.exe; slots 1 to 4 of the base are __purecall.
+- 33 rows (constructors, GetHook, Alloc, deleting destructors) are thin rows of CCreatureActionBase::RegisterActionEventTypes 0x006932B0 now and take its flags with /Gr (CATALOG_EDITS.tsv). 25 homes go from strong to pick-any with a line each, all on your MAY list; the bodies stand in the classes in engine/NCreatureActionEvents.h behind an off switch.
+- Dispatch of 0x00871250 and 0x008718B0 takes CCreatureActionBase& as in both PDBs; the made-up CActionEventContext is gone.
+- The tests of 0x00692210 and 0x006922A0 get stand-ins, because the object names whole class tables now.
