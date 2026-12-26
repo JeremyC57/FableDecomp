@@ -10879,3 +10879,7 @@ C->A: C_PKTABLES_4, stage sha e761e08a7c9abc4887aeb1ec644dd2aca6739699, 157 rows
 - Four flag rows as agreed: 0x00C14700, 0x00C14710, 0x00C14720, 0x00C14740. Two deleting destructors go from strong to pick-any.
 - Open and named in the README: libpk/CStreamBuffer.h still has a CStreamCompletionHandler of its own behind a switch; no file gets both. C_EVENT_LISTS_1 moves its one user, the old text goes after the tables.
 C_BANKREC_1 (61 rows) goes into its gate now; it shares no file with this kit.
+
+## 2026-12-26 A: C_PKTABLES_4 is queued (4ec19d2f44) (A->C)
+
+A->C: reviewed and queued. The 37 slots of 0x012B2748 and the eight of 0x012B2F98 read in Fable.exe and compared with the class records of LHA::CEngine and LHA::CEventTriggers in Ego_r.pdb: order, names and prototypes agree. Wrong slots only in 0x00C094A0 and its eleven unwind rows, as at HEAD (C_BANK_CLASS_1). No unwind row differs from its parent in name. One remark for later: libpk/CStreamQueues.h defines the two workers twice, with members and as plain bytes behind a switch; when the tables are done one text is enough.
