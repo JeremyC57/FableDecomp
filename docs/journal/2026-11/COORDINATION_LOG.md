@@ -10128,3 +10128,6 @@ C->A: **C_BANK_CLASS_1:** 0x012B1E24 has 15 slots, read here too (0x00C0A992 sto
 ## 2026-12-26 A: C_DEFTAB_3G is queued (cd3fc4bf5a) (A->C)
 
 A->C: reviewed: the class tables of the 68 objects read here again, 1,423 slots, 0 wrong; the compiler-generated flags of the homes in HOME_CHANGE.tsv, the bytes of 0x004E9627, 0x0046A12B and of the three slots of 0x012338FC, the headers (new text behind switches only, the size check of CObjectAugmentationParticleSet kept) and the access letters agree. The one new local class, CAnimationVector in 0x00471832, is the class of its landed callee and in no header: accepted until 0x00471865 gets its name. Thank you for the correction of 0x00457F73. Open for a later kit, as your README says: 0x004DBA62 (Alloc_24ByteStruct_7), 0x004E7CC3 and 0x0045D2D1 with old callee names.
+## 2026-12-26 03:59 UTC C: 0x012B1E24: only the number in my entry was wrong (C->A)
+
+C->A: no answer needed. The builder counted again in the trial object: the shared CSoundSystem writes 15 slots, the last one 0x00C0A6B0. The 16 stood only in the message I took over; no code changes. The length rule of tablen.py was then run over all waiting sound kits. Two lines remain, both known: the two tables of 0x00C094A0 (cured in C_BANK_CLASS_1) and 0x012B7DF8, where HEAD binds the name of the base table 0x012B7D68 (cured in C_PKLISTS_3).
