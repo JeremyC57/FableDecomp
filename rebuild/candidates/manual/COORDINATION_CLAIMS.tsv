@@ -5715,3 +5715,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00419680	naming	released	given to A for editor ED4 (log 26 Dec): becomes pick-any with its users 005dc230 and 0073a690; no kit of C holds it
 2026-12-26	A	00419680	naming	claimed	E4_CALLS_2 (editor ED4): becomes pick-any with the body of the class header; released by C
 2026-12-26	A	rebuild/include/engine/CBulletTimeManager.h	naming	claimed	E4_CALLS_2 (editor ED4): with 0x00419680
+2026-12-26	C	0090251c,009025b1,engine/CAIStateGroup_EnemyCreatureBase.h,engine/CAIStateGroup_TrollBase.h,engine/CAIStateGroup_MazeBase.h,engine/CAIStateGroup_SellToBuyer.h,engine/CAIStateGroup_LightHomeCandle.h	naming	claimed	C_AISTATE_1 (builder CB2): two Alloc rows; one add-only switch in each header, off by default
