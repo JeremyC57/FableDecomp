@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
+index abcb40d..668f3f5 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
+@@ -8,34 +8,20 @@
+ //   CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<const CThing> vtable 0x01237F1C, inline).
+ // Shape (family M181, representative 0x0065ED08): base, vptr, then the members in declaration order. Size TU (`push [esp+0Ch]`).
+ #pragma optimize("s", on)
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                            // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item);                         // out of line
+-    virtual ~CIntelligentPointer();
+-};
+-class CThing;
+-class CVillageTask : public CBaseObject {
+-public:
+-    virtual ~CVillageTask();
+-};
+-class CVillageTaskTorch : public CVillageTask {
+-public:
+-    CVillageTaskTorch(CThing& thing);
+-    virtual ~CVillageTaskTorch();
+-    CIntelligentPointer<CThing> Torch;                     // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/CThing.h"
++#include "engine/CVillageTaskTorch.h"
++
+ CVillageTaskTorch::CVillageTaskTorch(CThing& thing)
+     : Torch(&thing)
+ {
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)

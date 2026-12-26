@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp
+index 1716ead..07eef4f 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp
+@@ -1,11 +1,13 @@
+-// Leaf: ?CVillageTaskPickCrops_IsTaskAvailable@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskPickCrops::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EF86, 14 bytes, slot 4 of the class table 0x0125A928.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[0x10]; char sub[4]; };
+-bool __fastcall CVillageTaskPickCrops_IsTaskAvailable(S* task)
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
++#include "engine/CVillageTaskPickCrops.h"
++
++bool CVillageTaskPickCrops::IsTaskAvailable() const
+ {
+-    return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task) + 0x10))->GetPItem())) == 0;
+-}
+\ No newline at end of file
++    return CreatureAssignedToTask.GetPItem() == 0;
++}

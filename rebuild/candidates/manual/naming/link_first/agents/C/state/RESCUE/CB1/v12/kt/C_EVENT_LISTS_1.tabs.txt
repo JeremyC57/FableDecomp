@@ -96,7 +96,7 @@ GATE2 BAD
   END next table 012b283c starts here, stored by the instruction at 00c14d96
 GATE2 OK
 ## 00c15100 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c15100 obj
 00c15100.obj ??_7CAtmosUpdateVisitor@@6B@ retail 012b283c slots 2 OK notes 0
@@ -131,7 +131,7 @@ GATE2 BAD
   END next table 012b283c starts here, stored by the instruction at 00c14d96
 GATE2 OK
 ## 00c15150 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c15150 obj
 00c15150.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
@@ -149,7 +149,7 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c15170 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c15170 obj
 ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
@@ -351,7 +351,7 @@ GATE2 OK
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c15440 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c15440 obj
 00c15440.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
@@ -925,7 +925,7 @@ GATE2 BAD
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c2cd40 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2cd40 obj
 00c2cd40.obj ??_7CAtmosChannelUpdateVisitor@@6B@ retail 012b4664 slots 2 OK notes 0

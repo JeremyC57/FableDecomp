@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc690.cpp b/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc690.cpp
-index 8a0cd46..66daee0 100644
+index 8a0cd46..1ff6760 100644
 --- a/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc690.cpp
 +++ b/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc690.cpp
 @@ -13,54 +13,62 @@
@@ -63,7 +63,7 @@ index 8a0cd46..66daee0 100644
 -    CResourceList LoadingQueue;                                          // +0x40
 -};
 +// Fable.exe expands it here; out of line it is 0x009FBEC0.
-+inline CResource::CResource()
++CResource::CResource()                                    // 0x009FBEC0
 +    : ResourceList(0), PrevResource(0), NextResource(0), ResourceSize(0), LastUsedFrame(0)
 +{
 +}

@@ -1,2 +1,7 @@
-GO C_SURFCACHE_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_AISTATE_6 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_AISTATE_7 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
 GO C_ANIMTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_EVENTTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_ACTION_12 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_LANDTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_VTASKTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3

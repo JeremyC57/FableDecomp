@@ -1,0 +1,1643 @@
+diff --git a/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp b/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
+index b77f45b..535624f 100644
+--- a/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
++++ b/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ??_GCShaderBase@@UAEPAXI@Z
++// Leaf: ??_GCShaderBase@@MAEPAXI@Z
+ // CShaderBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00987D10, oracle length 31 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -10,6 +10,7 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #include "engine/CShaderBase.h"
+ 
+ // Scaffolding, not retail: CShaderBase is abstract, so the unit destroys it through a derived class of its own. The implicit ??_G of that
+diff --git a/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp b/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
+index 197b7c4..ed6ed8b 100644
+--- a/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
++++ b/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
+@@ -7,6 +7,7 @@
+ // Shape: own vtable store first (scheduled after the member load), the data pointer read ONCE into
+ // a local (ecx) for the null test, the `dec [ecx+8] ; jne` and the virtual delete (a `--m_pData->...`
+ // form re-reads the member), no clearing store, then the base's inline destructor stores its vtable.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_compiler.h"
+diff --git a/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp b/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
+index 294b7f9..17f6b5c 100644
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
+@@ -18,6 +18,7 @@
+ // a named CPixelShader copied out (no NRVO) and destroyed through the inline release (DecRef / GetRefCount / delete
+ // this, the landed SetQuestInfoText ReleaseTemporary idiom). The same-TU noinline growth-insert stand-in is what lets
+ // VC7.1 home push_back's empty tag over the live CCharString in the dead `code` slot (declared-only: frame 0x1C).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CPIXELSHADER_COPYCTOR
+ #define FABLE_RETAIL_CPIXELSHADER_CREATE_CTOR
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp b/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp
+index fd2d523..8e49a38 100644
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp
+@@ -19,6 +19,7 @@
+ // Shape: POD arrays free their storage only; the resource-manager array destroys its range with an allocator temporary (top
+ //   byte of the `push ecx` word); the pixel shader's inline destructor releases its data through a local copy (`dec [ecx+8] ;
+ //   jne ; push 1 ; call [vtable]`) between its own and the CShaderBase vtable stores.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CPIXELSHADER_CTOR_INLINE
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp b/rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp
+index c124875..e5a19b6 100644
+--- a/rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp
++++ b/rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp
+@@ -10,6 +10,7 @@
+ // null test, `dec dword ptr [ecx+8] ; jne`, the plain `delete` without a second null test, then the
+ // CShaderBase vtable store and the `test byte ptr [esp+8],1` free. engine/CVertexShader.h gives the
+ // 8-byte {vptr, Data} layout; it is a flat record so the polymorphic model is local.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_compiler.h"
+diff --git a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
+index de4ad0b..f593a65 100644
+--- a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
++++ b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
+@@ -8,6 +8,7 @@
+ // local for the null test, `dec [ecx+10h] ; jne`, the virtual delete, then the base's inline
+ // destructor stores its vtable. The vertex-shader data keeps its count at +0x10 (declaration and
+ // two more words before it).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp b/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
+index 6065b4f..23a573f 100644
+--- a/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
++++ b/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
+@@ -10,6 +10,7 @@
+ // null test, `dec dword ptr [ecx+10h] ; jne`, the plain `delete` without a second null test, then the
+ // CShaderBase vtable store and the `test byte ptr [esp+8],1` free. engine/CVertexShader.h gives the
+ // 8-byte {vptr, Data} layout; it is a flat record so the polymorphic model is local.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/9c/CRenderManager2D_CRenderManager2D_009c2fd0.cpp b/rebuild/src/compiled/00/9c/CRenderManager2D_CRenderManager2D_009c2fd0.cpp
+index 4999e5c..26c63ba 100644
+--- a/rebuild/src/compiled/00/9c/CRenderManager2D_CRenderManager2D_009c2fd0.cpp
++++ b/rebuild/src/compiled/00/9c/CRenderManager2D_CRenderManager2D_009c2fd0.cpp
+@@ -25,6 +25,7 @@
+ // TU: the destructor is implicit; the unused DestroyOne below calls it, so that the compiler writes it out. The constructor 0x009D9A30 is only declared.
+ // Header debt: engine/CRenderManagerCore.h, CShaderDataBank.h (0x13C STLport-sized vs retail 0x128 here) are
+ //   flat records (vptr as data), so these two are modelled locally; the vertex shader is that of engine/CVertexShader.h.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/9d/CRenderManager2D_CRenderManager2D_009d9a30.cpp b/rebuild/src/compiled/00/9d/CRenderManager2D_CRenderManager2D_009d9a30.cpp
+index aac398f..cf2201a 100644
+--- a/rebuild/src/compiled/00/9d/CRenderManager2D_CRenderManager2D_009d9a30.cpp
++++ b/rebuild/src/compiled/00/9d/CRenderManager2D_CRenderManager2D_009d9a30.cpp
+@@ -19,6 +19,8 @@
+ // argument push); the bank name is a named CCharString (it lands in the dead display-argument slot); the resource calls
+ // go through the counted pointer's inline operator-> and the shader name is an implicitly converted literal (an
+ // explicit CCharString(...) loads Data into ecx at the call instead of edi before the pushes).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #ifndef _MSC_VER
+ #define __fastcall
+ #endif
+diff --git a/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp b/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp
+index 15285da..eebb8d6 100644
+--- a/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp
++++ b/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp
+@@ -15,6 +15,7 @@
+ // Retail layout: ShaderBank +0x04, Shaders +0x08 (12-byte vector of CShaderBase*; mutable cache), VertexShaderDeclaration
+ //   +0x34 (Ego_r.pdb +0x40: the vertex-input block's containers are smaller); CShaderBankEntry ShaderCode +0x08,
+ //   VSConstantLayout +0x20 (PDB +0x28).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+diff --git a/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d620.cpp b/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d620.cpp
+index 80e6409..e3bc755 100644
+--- a/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d620.cpp
++++ b/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d620.cpp
+@@ -21,6 +21,7 @@
+ // virtual deleting destructor, then CShaderBase's vtable) and the name's destructor.
+ void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
+ 
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CPIXELSHADER_COPYCTOR
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d720.cpp b/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d720.cpp
+index a393253..ce39c06 100644
+--- a/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d720.cpp
++++ b/rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d720.cpp
+@@ -9,6 +9,8 @@
+ //   CBankFile::FindIndexBySymbol 0x009CCDC0 (FABLE_RETAIL_CBANKFILE_FINDINDEX) and the header's const GetPixelShader(unsigned long)
+ //   (?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@K@Z, Ego_r.pdb / FableWin.pdb).
+ // Retail: Fable.exe @ 0x00A5D720, 37 bytes.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CSHADERDATABANK_CTOR
+diff --git a/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ec00.cpp b/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ec00.cpp
+index 6b1d907..b8fc9be 100644
+--- a/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ec00.cpp
++++ b/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ec00.cpp
+@@ -4,6 +4,10 @@
+ // Retail bytes:  mov eax, ecx ; mov dword ptr [eax], 0x129a054 ; mov dword ptr [eax + 4], 0 ; ret
+ // Identity: engine/CPixelShader.h (??0CPixelShader@@QAE@XZ 0x00A5EC00, Data +0x04); 24 landed owners (0x00B99D90, 0x00B9ECE0,
+ //   0x00BC34D0, 0x00B69000, 0x00B73760, ...) call it as ??0CPixelShader@@QAE@XZ; the vtable 0x0129A054 is CPixelShader's.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA       // the copy of the deleting destructor equals 0x0098C3D0
+ #include "engine/CPixelShader.h"
+ 
+ CPixelShader::CPixelShader()
+diff --git a/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp b/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp
+index 9a1a60c..2e825d9 100644
+--- a/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp
++++ b/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp
+@@ -12,6 +12,7 @@
+ // slots, and the null arm stores the zeroed eax. No EH frame (the module is built without /EHsc).
+ // PDB: CPixelShader = vptr, Data +4; CPixelShaderData is 0x14 bytes (vptr, PixelShader,
+ // ReferenceCount, ConstCount, ConstIndices).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CPIXELSHADER_CREATE_CTOR
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+diff --git a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp
+index 4b3bdca..5d2e176 100644
+--- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp
++++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp
+@@ -7,6 +7,7 @@
+ //   ??1CVertexShader@@UAE@XZ in FableWin.pdb). Was catalogued CBaseIntelligentPointer::CBaseIntelligentPointer (a
+ //   generated tiny-body label shared with 0x0099A380).
+ // Shape: `mov eax,ecx ; mov [eax],vtable ; mov [eax+4],0 ; ret` -- the member initialiser after the vptr store.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
+index 76c3f5d..30cba72 100644
+--- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
++++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
+@@ -7,6 +7,7 @@
+ // CreateVertexDeclaration (slot 86), operator new 0x00BFEA1A, CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
+ // Unit: both PDBs have the constructor of CVertexShaderData 0x00A62FC0 in the same object file (lib_vertex_shader.obj), directly in front, so both stand here.
+ // The name and the constant layout reach only the constructor of CVertexShaderData, which does not use them.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADERDATA
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
+index 39e0c05..2afcb78 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
+@@ -35,6 +35,8 @@
+ //   manager in a frame slot (a literal `- 5` lets c2 share x*4+y in a register instead); (4) one page variable per table
+ //   (opaque_page / alpha_page): with a single reassigned `page` its IL weight 4 puts it ahead of the CCharString temporary in c2's
+ //   frame packer and the slots at [esp+14h] / [esp+1Ch] swap partners; (5) `<<= 1` loop steps (`shl`, where `*= 2` gives `add`).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+@@ -51,7 +53,6 @@
+ #undef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_DEF_CLASS_BASE                  // the polymorphic retail CResource
+ #define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+-#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CEngineSurfaceCompositionManager.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CDisplayManager.h"
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+index 08c505e..e140657 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+@@ -177,33 +177,15 @@ template <class _Tp, class _Alloc = allocator<_Tp> >
+ class vector : protected _Vector_base<_Tp, _Alloc> {
+ };
+ }
+-// Shader models as the landed 0x00BABE60 (RTTI: CVertexShader 0x0129B3D0 : CShaderBase 0x0129A030, 8 bytes).
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    void*         VertexDeclaration;               // +0x04
+-    void*         VertexShader;                    // +0x08
+-    const void*   FormatDecl;                      // +0x0c
+-    long          ReferenceCount;                  // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CShaderBase { public:                        // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+-    CVertexShader();                               // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CVertexShaderData* Data;                       // +0x04
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ // Resource bank models as the landed ~CResourceBank 0x009FC690 (CResourceList / CFailedAllocationHandler local models).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CResource.h"
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
+index d296c79..a9a4846 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
+@@ -9,6 +9,7 @@
+ //   each temporary's Info in edi across the call, 0x00B3411E); GetMeshBank twice (one load, CSE). FITTED: none.
+ //   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), NEngineInternal::GPPrimitiveTypeInfo
+ //   0x01436E84 and g_pEngineDef_01436e20 0x01436E20 (landed bindings; no PDB name found).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ec0.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ec0.cpp
+index af6619b..7c032d5 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ec0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ec0.cpp
+@@ -14,6 +14,8 @@
+ // Shape: retail stores no CEnginePrimitiveRendererSharedData vtable first: the destructor is the implicit one (a user `~X() { }`
+ //   adds the 6-byte vtable store, 1351 v 1345). It is emitted out of line, as retail, by defining the PDB constructor
+ //   ??0CEnginePrimitiveRendererSharedData@@QAE@XZ in the TU (GOTCHAS chunk 710 lever); only the destructor is graded.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #include "engine/CBaseClassNonCopyable.h"
+ 
+ #include "engine/CPixelShader.h"                 // hand-back header (CPixelShaderData / CShaderBase / CPixelShader)
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp
+index cbabf11..0869fc9 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp
+@@ -5,6 +5,7 @@
+ // flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase. Shape: members are destroyed in reverse
+ // order (the counted pointer first: `dec [eax] ; cmp [eax],0 ; jne ; call [eax+4] ; delete`, both words cleared), then the vertex shader's inlined destructor;
+ // no vtable store of this class's own (abstract: `__declspec(novtable)`).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp
+index 7476ae0..ba91404 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp
+@@ -19,57 +19,23 @@
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include <stddef.h>
+ #include "engine/CBaseClassNonCopyable.h"            // CBaseClass() 0x0099A2D0 / ~CBaseClass 0x0099A2E0, ~CBaseClassNonCopyable 0x0099A300
+-// Layout: engine/CVertexShader.h, engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CMovableResource.h flatten the base
+-//   chains (no CShaderBase / CMovableResource / CVertexBufferBase bases, no inline destructors), so the shader and buffer members are
++// Layout: engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CMovableResource.h flatten the base
++//   chains (no CMovableResource / CVertexBufferBase bases, no inline destructors), so the buffer members are
+ //   restated here with their RTTI chains and the inline destructors retail expands (the landed 0x00BBA480 / 0x00B52250 models).
+ // Types that the virtual functions below name (declarations only)
+ class CCharString;
+ class CEngineComponentLoadNewSceneParams;
+ class CEngineComponentParams;
+ class CEngineComponentRenderParams;
+-class CVertexShaderData { public:                          // Ego_r.pdb, 0x14: ReferenceCount +0x10
+-    virtual ~CVertexShaderData();                          // slot 0 (private in Ego_r: ??1CVertexShaderData@@EAE@XZ)
+-    void*       VertexDeclaration;                         // IDirect3DVertexDeclaration9*
+-    void*       VertexShader;                              // IDirect3DVertexShader9*
+-    const void* FormatDecl;                                // _D3DVERTEXELEMENT9*
+-    unsigned long ReferenceCount;                          // +0x10
+-    unsigned long RemoveReference() { return --ReferenceCount; }
+-};
+-class CPixelShaderData { public:                           // Ego_r.pdb, 0x14: ReferenceCount +0x08
+-    virtual ~CPixelShaderData();                           // slot 0 (private in Ego_r: ??1CPixelShaderData@@EAE@XZ)
+-    void*         PixelShader;                             // IDirect3DPixelShader9*
+-    unsigned long ReferenceCount;                          // +0x08
+-    unsigned long ConstCount;
+-    long*         ConstIndices;
+-    unsigned long RemoveReference() { return --ReferenceCount; }
+-};
+-class CShaderBase { public:                                // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CVertexShader : public CShaderBase { public:         // vtable 0x0129B3D0, 8 bytes
+-    CVertexShader();                                       // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CVertexShaderData* Data;                               // +0x04
+-};
+-class CPixelShader : public CShaderBase { public:          // vtable 0x0129A054, 8 bytes
+-    CPixelShader();                                        // 0x00A5EC00
+-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CPixelShaderData* Data;                                // +0x04
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ struct IDirect3DVertexBuffer9;
+ struct IDirect3DIndexBuffer9;
+ class CVertexCompressionParams { public:
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+index 9b9618e..7155e91 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+@@ -14,6 +14,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp
+index 4a9a3f1..88e7628 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp
+@@ -32,66 +32,15 @@ class CCharString;
+ class CEngineComponentLoadNewSceneParams;
+ class CEngineComponentParams;
+ class CEngineComponentRenderParams;
+-class CPixelShaderData {
+-    friend class CPixelShader;
+-    virtual ~CPixelShaderData();                            // private virtual (??1CPixelShaderData@@EAE@XZ)
+-public:
+-    IDirect3DPixelShader9* PixelShader;                     // +0x04
+-    unsigned long          ReferenceCount;                  // +0x08
+-    unsigned long          ConstCount;                      // +0x0C
+-    long*                  ConstIndices;                    // +0x10
+-};
+-class CVertexShaderData {
+-    friend class CVertexShader;
+-    virtual ~CVertexShaderData();                           // private virtual (??1CVertexShaderData@@EAE@XZ)
+-public:
+-    IDirect3DVertexDeclaration9* VertexDeclaration;         // +0x04
+-    IDirect3DVertexShader9*      VertexShader;              // +0x08
+-    _D3DVERTEXELEMENT9*          FormatDecl;                // +0x0C
+-    unsigned long                ReferenceCount;            // +0x10
+-};
+-class CShaderBase { public:                                 // vtable 0x0129A030
+-    CShaderBase() { }
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-protected:
+-
+-};
+-class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
+-    CPixelShaderData* Data;                                 // +0x04
+-    CPixelShader() : Data(0) { }
+-    virtual ~CPixelShader()
+-    {
+-        CPixelShaderData* data = Data;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-        }
+-    }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
+-class CVertexShader : public CShaderBase { public:          // vtable 0x0129B3D0
+-    CVertexShaderData* Data;                                // +0x04
+-    CVertexShader() : Data(0) { }
+-    virtual ~CVertexShader()
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-        }
+-    }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ class CSurface { public:                                    // vtable 0x0122F84C, 0x10 bytes
+     virtual ~CSurface() { Uninitialise(); }
+     void Uninitialise();                                    // 0x009F2E20
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp
+index 3354184..53558b0 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp
+@@ -25,6 +25,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp
+index 119fb97..480c718 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp
+@@ -12,8 +12,7 @@
+ //   TextureOnlyPixelShader +0x40, TextureDiffusePixelShader +0x48 (the rest of the 0x22c record is trivially destructible).
+ // Body: `if (DynamicTexturePageHandle >= 0) FreeMemoryPage(...)` as the landed InitialiseTextures 0x00B5BF10 writes it, on the
+ //   engine resource manager's scratch-texture manager (+0x3190).
+-// Layout: engine/CEngineComponent.h and engine/CVertexShader.h are flattened pack(1) records (void* vptr slot, no virtual
+-//   functions), so CEngineComponent and the shader classes are restated locally with their RTTI bases (NOTES.md "Header debt").
++// Layout: CEngineComponent and the shader classes are the shared ones.
+ // Callees: CGPUScratchBufferTextureManager::FreeMemoryPage(long) 0x00F37030 (Ego_r ?FreeMemoryPage@CGPUScratchBufferTextureManager
+ //   @@QAEXJ@Z), the shader dtors inline (virtual deleting dtor of the shader data, flag 1), ~CEngineComponent 0x00B59730.
+ // Shader models as the landed 0x00BABB50 / 0x00BAD040 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 : CShaderBase
+@@ -23,52 +22,20 @@
+ class CCharString;
+ class CEngineComponentRenderParams;
+ class CEngineVideoOptionsDef;
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    void*         VertexDeclaration;               // +0x04
+-    void*         VertexShader;                    // +0x08
+-    const void*   FormatDecl;                      // +0x0c
+-    long          ReferenceCount;                  // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0
+-    void*         PixelShader;                     // +0x04
+-    long          ReferenceCount;                  // +0x08
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CShaderBase { public:                        // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+-    CVertexShader();                               // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CVertexShaderData* Data;                       // +0x04
+-};
+-class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+-    CPixelShader();                                // 0x00A5EC00
+-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CPixelShaderData* Data;                        // +0x04
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+ // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
+ // (engine/CEngineResourceManager.h GetGPUScratchBufferTextureManager(), engine/CGPUScratchBufferTextureManager.h, Ego_r.pdb member
+ // spellings); were the address-named CEngineGlobal_01436e98 / g_pEngine_01436e98 and local scratch-manager stand-ins.
+-#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_FREEMEMORYPAGE
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDTEXTUREUSE
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp
+index dea7955..c95dcc7 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp
+@@ -21,6 +21,7 @@
+ //   (InitFlags +0x60). InitialiseTextures 0x00B5BF10 now binds the private PDB spelling, and the last call 0x00B5BBC0 is Ego_r.pdb
+ //   0x00A0DD80 / FableWin.pdb 0x02D1C070 ?SetDefaultParams@CEngineScreenEffectRadialBlurRenderer@@QAEXXZ (its body stores the
+ //   CurrentParameters defaults; was the unproven ResetParameters).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+ #define FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp
+index af8c635..033570d 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp
+@@ -7,8 +7,8 @@
+ // Vtables: 0x012A27CC CEngineScreenEffectGlowRenderer, 0x0129A054 CPixelShader, 0x0129B3D0 CVertexShader, 0x0129A030 CShaderBase.
+ // Layout: engine/CEngineScreenEffectGlowRenderer.h (DynamicTexturePageHandle +0x30; VertexShaderCopy/Blur/ApplyGlow +0x34/+0x3c/+0x44,
+ // PixelShaderGlow/GlowNeg/Blur/ApplyGlow +0x4c..+0x64, VertexShaderShowDebug +0x6c, PixelShaderShowDebug +0x74) -- modelled locally
+-// because the members need their real shader classes for the destructor chain. The shader classes follow the landed
+-// CPixelShader `??_G` 0x0098C3D0 (data counts at +8 for pixel shaders, +0x10 for vertex shaders).
++// because the members need their real shader classes for the destructor chain. The shader classes are the shared ones
++// (data counts at +8 for pixel shaders, +0x10 for vertex shaders).
+ // Shape: own vtable store, the inline page free (`test ; jl`), then each member destructor inlined in reverse order: its own
+ // vtable store, the null-tested `dec [data+N] ; jne ; call [vt]` release, the CShaderBase vtable store; the base destructor
+ // is tail-called. The destructor is non-virtual in the model so the TU emits no `??_G` (the vtable comes from v00).
+@@ -30,58 +30,15 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }
+ class CCharString;
+ class CEngineComponentRenderParams;
+ class CEngineVideoOptionsDef;
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
+-    void* m_pShader;                               // +0x04
+-    long  m_refCount;                              // +0x08
+-};
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    unsigned char _pad04[0xc];
+-    long  m_refCount;                              // +0x10
+-};
+-
+-class CShaderBase { public:                               // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
+-    CPixelShaderData* Data;                        // +0x04
+-    
+-    FABLE_FORCEINLINE virtual ~CPixelShader()
+-    {
+-        CPixelShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ 
+-};
+-class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
+-    CVertexShaderData* Data;                       // +0x04
+-    
+-    FABLE_FORCEINLINE virtual ~CVertexShader()
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
+ 
+ // NF44 (round 6): CEngineComponent is the shared engine/CEngineComponent.h class (pulled in by CEngineResourceManager.h); was a local model.
+ 
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp
+index 56b1a2a..e58ebac 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp
+@@ -18,6 +18,7 @@
+ // Shape: one statement per vertex field, quad by quad (positions, then UVs; the first quad has no UVs), the 16 diffuse colours as one
+ //   `for (i < 4)` loop over the four full-screen quads (VC7.1 unrolls it; the -1 register is the CCharString length too), the
+ //   thresholds and intensities as chained assignments (retail stores B, G, R).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+ #define FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CaptureBackBuffer_00b5fab0.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CaptureBackBuffer_00b5fab0.cpp
+index e8bf928..da48e4b 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CaptureBackBuffer_00b5fab0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CaptureBackBuffer_00b5fab0.cpp
+@@ -34,6 +34,8 @@
+ //   diagnostic units to spare). Retail bytes that need them: the loop-top inline SetAlphaBlendEnable(false) at 0x00B60665
+ //   mov edi,[eax+0x2814] (CurrentBookmarkMask -> edi) / 0x00B6066B mov edx,[ecx+8] (state BookmarkMask -> edx) / test edi,edx; without
+ //   bookmark_mask / dirty the two registers come out swapped (edx / edi).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER_SETRENDERSTATE_DESIRED
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER_SETRENDERSTATE_BOOKMARK
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER_ADDSTATE_DIRTY
+diff --git a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp
+index e75fe1b..ee04fe1 100644
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp
+@@ -37,52 +37,14 @@ public:
+     unsigned char KeepAlive;                                     // +0x09
+ };
+ 
+-class CShaderBase {                                              // vtable 0x0129A030
+-public:
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CVertexShaderData {
+-public:
+-    virtual ~CVertexShaderData();
+-    void* VertexDeclaration;
+-    void* VertexShader;
+-    const void* FormatDecl;
+-    long ReferenceCount;                                         // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CPixelShaderData {
+-public:
+-    virtual ~CPixelShaderData();
+-    void* PixelShader;
+-    long ReferenceCount;                                         // +0x08
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CVertexShader : public CShaderBase {                       // vtable 0x0129B3D0, 8 bytes
+-public:
+-    CVertexShaderData* Data;
+-    CVertexShader();                                             // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
+-class CPixelShader : public CShaderBase {                        // vtable 0x0129A054, 8 bytes
+-public:
+-    CPixelShaderData* Data;
+-    CPixelShader();                                              // 0x00A5EC00
+-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ 
+ class CMovableResource {                                         // vtable 0x0129B860
+ public:
+diff --git a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp
+index d22d378..6bb3624 100644
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp
+@@ -25,6 +25,7 @@
+ //   there at 0x00B2637B); L"Data\\Misc\\star_chart.tga" 0x012A29A4, L"Data\\Misc\\stars.dat" 0x012A297C.
+ // Layout: shared headers only -- engine/CEngineInit.h (retail has no DebugString, InitFlags +0x60) and engine/CEnvironmentDef.h
+ //   (FABLE_RETAIL_CENVIRONMENTDEF_PARENT: CloudSpeedMultiplier +0x118 .. CloudHeightOffset +0x128).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+diff --git a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp
+index fee21c8..fd0450e 100644
+--- a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp
+@@ -17,6 +17,8 @@
+ //   the GPU update queue (~CBaseClassNonCopyable 0x0099A300, +0x0C).
+ // Header: FABLE_RETAIL_CENGINELANDSCAPERENDERER / CENGINEWORLDMAP / CENGINEMAP and the new CLandscapeGPUUpdateQueue /
+ //   CEngineLandscapeMeshBuilder headers (hand-back hdr/), plus the shader / tesselator headers of 0x00B71880.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS   // HP13 (2026-11-29): the override list (slots 1 3 4 9 11 named; slot 4 Render respelled by HP12)
+ #define FABLE_RETAIL_CENGINEWORLDMAP
+diff --git a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b69000.cpp b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b69000.cpp
+index 35d02cb..150aa87 100644
+--- a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b69000.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b69000.cpp
+@@ -10,6 +10,8 @@
+ //   with an implicit const char* -> CCharString conversion (the name temporary built before the resource load, 0x00B6933E); the two
+ //   ps_1_4 tests as separate ifs (0x00B6A098 / 0x00B6ACEA); CalcForegroundFadeFactors' body in the TU (no `mov ecx,esi` before
+ //   BuildThemes, 0x00B69339). FITTED: none. Descriptive: the loop locals i / z.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS   // HP13 (2026-11-29): the override list (slots 1 3 4 9 11 named; slot 4 Render respelled by HP12)
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_CTOR
+diff --git a/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6b700.cpp b/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6b700.cpp
+index e71bc23..1cb2d90 100644
+--- a/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6b700.cpp
++++ b/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6b700.cpp
+@@ -1,6 +1,7 @@
+ // std::__uninitialized_fill_n(CVertexShader*, ..) -- STLport 4.6, explicit instantiation of the shared template
+ // Leaf: ??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6B700, 49 bytes, `__fastcall` (first ecx, n edx, &x and the
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
+diff --git a/rebuild/src/compiled/00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp b/rebuild/src/compiled/00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp
+index 52cfa9b..ce70992 100644
+--- a/rebuild/src/compiled/00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp
++++ b/rebuild/src/compiled/00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp
+@@ -1,6 +1,7 @@
+ // std::__uninitialized_copy(CVertexShader*, ..) -- STLport 4.6, explicit instantiation of the shared template
+ // Leaf: ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6BAB0, length 53 bytes, `ret 8`.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
+diff --git a/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp b/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp
+index 43d8db4..c8404f8 100644
+--- a/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp
++++ b/rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp
+@@ -12,6 +12,7 @@
+ // Shape: STLport 4.6 `return __uninitialized_fill_n(__first, __n, __x, _IS_POD_ITER(__first, _Tp));` with the loop
+ //   `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);` inline (unsigned count: `test edx,edx ; jbe`); VC7.1
+ //   keeps the inner helper out of line unless it is __forceinline (it then emits a 23-byte forwarder).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
+diff --git a/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp b/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
+index 8c5385b..91764b1 100644
+--- a/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
++++ b/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
+@@ -10,6 +10,7 @@
+ //   the element's virtual destructor (slot 0, `push 0`), free 0x00BFEA14.
+ // Shape: this chunk's CActiveSoundInfo row 0x00AACDA0 (the landed 0x007B6EF0 recipe) with CVertexShader's user copy
+ //   constructor (vtable store, Data, `if (Data) ++Data->ReferenceCount`) inline for the fill_len == 1 copy.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
+diff --git a/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp b/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp
+index 867a83c..e6ee508 100644
+--- a/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp
++++ b/rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp
+@@ -15,6 +15,7 @@
+ //   operator= must be the inline FableWin.pdb Release/AddReference body (as in the landed fill 0x00B6B540): with the
+ //   same-TU helpers fully visible the destructor's own-vtable store becomes dead and Release() keeps Data in ecx for the
+ //   in-memory `dec [ecx+10h]` (a declared-only operator= leaves the store and splits the decrement).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
+diff --git a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
+index afdb3ad..d065f93 100644
+--- a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineLandscapeRenderer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineLandscapeRenderer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineLandscapeRenderer::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
++// Leaf: ??_GCEngineLandscapeRenderer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6CAB0, slot 0 of the class table 0x012A2B54.
++// Thin row: the file of the destructor 0x00B67920 writes the class table and with it this function.
++#include "../src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp"
+diff --git a/rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp b/rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp
+index e63d455..3a50880 100644
+--- a/rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp
++++ b/rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp
+@@ -11,6 +11,7 @@
+ //   erase(begin() + n, end()); else insert(end(), n - size(), x); }` with insert the inline _M_fill_insert forwarder;
+ //   the temporary's address comes back in eax from its constructor (pushed as &x), and its inline ~CVertexShader runs
+ //   on both paths (the own-vtable store, then the reference drop with the virtual delete at zero).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "engine/CShaderBase.h"
+diff --git a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp
+index 26229b8..f79ebb7 100644
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp
+@@ -21,6 +21,7 @@
+ // Resource manager: FABLE_RETAIL_CENGINERESOURCEMANAGER (hand-back hdr/engine/CEngineResourceManager.h): the flattened Ego_r header
+ //   places GPUScratchBufferTextureManager at +0x33C0; retail reads it at +0x3190 (here and in the landed 0x00B23F60 / 0x00B6D630),
+ //   because retail CShaderDataBank is 0x14 bytes shorter (28 banks before it).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINEWATERRENDERER
+ #define FABLE_RETAIL_CENGINEWATERRENDERER_DELETECONSTANTBUFFERS_INLINE   // link-first B2 (B_WATERBUF_1): the one header text of the body
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+diff --git a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b73760.cpp b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b73760.cpp
+index d304197..34f9283 100644
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b73760.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b73760.cpp
+@@ -9,6 +9,7 @@
+ // Member construction is the implicit one of the shared retail class (engine/CEngineWaterRenderer.h, declaration order; the two tesselators'
+ //   ctors and CVertexShader's copy ctor inline through new overlay opt-ins, see hdr/README.md). Statement order and bank numbers follow the
+ //   retail call sequence 0x00B73AFA..0x00B751DE; EnvMapOverlay* shaders are not looked up in retail. No flags, no fitted spelling.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_compiler.h"
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+index 99f7c8d..d2e9136 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+@@ -24,6 +24,7 @@
+ //   CRenderStateCaptureBlock.h, CSurface.h; the local CSurface / CRenderTarget / CEngineInit / CTVertexColTex1 / CRenderStateCaptureBlock /
+ //   class models are gone. InitialiseTextures now binds the private ?InitialiseTextures@CEngineScreenEffectDisplacementRenderer@@AAE_NXZ
+ //   (q10423; was QAE).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER   // the class's own virtual functions (vftable 0x012A3A94)
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+index 975d216..3609c08 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+@@ -18,10 +18,6 @@
+ #include "engine/CSurface.h"
+ #undef CSurface
+ 
+-#define CVertexShader CVertexShader_PDB
+-#include "engine/CVertexShader.h"
+-#undef CVertexShader
+-
+ #include "engine/CRenderStateManager.h"
+ #include "fable_render_capture.h"
+ 
+@@ -33,15 +29,15 @@ class CEngineComponentLoadNewSceneParams;
+ class CEngineComponentParams;
+ class CEngineComponentRenderParams;
+ class CEngineVideoOptionsDef;
+-class CShaderBase { public:
+-    virtual ~CShaderBase();
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ 
+ class CEngineComponent { public:
+     virtual ~CEngineComponent();
+@@ -78,39 +74,9 @@ class CRenderTarget : public CBaseClass { public:
+     CSurface ZBufferSurface;
+ };
+ 
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData(); // RTTI vtable 0x0129DA50 slot0 -> deleting dtor 0x00A630D0
+-    void* VertexDeclaration;
+-    void* VertexShader;
+-    void* FormatDecl;
+-    unsigned int ReferenceCount;
+-};
+-
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData(); // RTTI vtable 0x0129D58C slot0 -> deleting dtor 0x00A5ED00
+-    void* PixelShader;
+-    unsigned int ReferenceCount;
+-    unsigned int ConstCount;
+-    int* ConstIndices;
+-};
+ 
+-class CVertexShader : public CShaderBase { public:
+-    CVertexShaderData* Data;
+-    virtual ~CVertexShader();
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
+ 
+-class CPixelShader : public CShaderBase { public:
+-    CPixelShaderData* Data;
+-    virtual ~CPixelShader();
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+ 
+-};
+ 
+ struct CRenderStateCaptureBlockRetail {
+     bool Open;
+@@ -198,28 +164,6 @@ CSurface::~CSurface()
+     Uninitialise();
+ }
+ 
+-inline CShaderBase::~CShaderBase()
+-{
+-}
+-
+-inline CVertexShader::~CVertexShader()
+-{
+-    CVertexShaderData* data = Data;
+-    if (data == 0)
+-        return;
+-    if (--data->ReferenceCount == 0)
+-        delete data;
+-}
+-
+-inline CPixelShader::~CPixelShader()
+-{
+-    CPixelShaderData* data = Data;
+-    if (data == 0)
+-        return;
+-    if (--data->ReferenceCount == 0)
+-        delete data;
+-}
+-
+ CEngineScreenEffectDisplacementRenderer::~CEngineScreenEffectDisplacementRenderer()
+ {
+     const fable_i32 page = DynamicTexturePageHandle;
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b891b0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b891b0.cpp
+index ae2bb3e..e2d14b2 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b891b0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b891b0.cpp
+@@ -28,6 +28,8 @@
+ //   the two blur pointers after the third; the pixel-shader pair as an if / else on InitFlags & 0x40 (the second assignment of the
+ //   SIMPLE arm cross-jumps into the else arm's tail at 0x00B896E2); the override colour through CRGBColour::Initialise (R, G, B, A
+ //   byte stores straight into the member; assigning a CRGBColour temporary builds it on the frame and copies a dword).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW
+ #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS
+ #define FABLE_RETAIL_CENGINECOMPONENT
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp
+index 1fdeaae..383db51 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp
+@@ -15,6 +15,7 @@
+ //   (`if (Open) { Open = false; Restore(); }`), each shader (own vtable, null-tested `dec ; jne ; call [vt]` release,
+ //   CShaderBase vtable), then the render target's implicit destructor (no vtable store): ZBufferSurface then
+ //   RenderToSurface (own vtable + Uninitialise), then ~CBaseClass; the base destructor is tail-called.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+diff --git a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
+index 9890d48..63fed89 100644
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
+@@ -22,6 +22,7 @@
+ //   enumerator for bank 1 has no recovered name (cast literal).
+ // Classes: all from the shared headers. ~CEngineBillboardGenerator (0x00B8C7C0) and ~CEnginePrimitiveRenderUtil are compiler-made in both PDBs, so no
+ //   destructor is declared. This object holds the class's tables 0x012A3BF4 / 0x012A3BFC and with them 0x00B8C7A0, 0x00B8C790 and 0x00B8C7C0.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
+index 68962d7..0aa8bee 100644
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
+@@ -14,6 +14,7 @@
+ //   own counted loop; the body then memsets the slot array to 0xFF (`or eax,-1 ; rep stosd` through the kept edi); the shader
+ //   lookups follow the landed 2D sprite constructor 0x00BAD040 (implicit CCharString temporaries, inline shader destructors) and
+ //   every resource is read through an INLINE accessor (a direct member read loads the global early / into another register).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #include <string.h>
+ // NF46 (round 7): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp
+index ec769ed..01ee39d 100644
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp
+@@ -13,7 +13,7 @@
+ //   PrevFrameFlareTests +0x24030, HandleMapper +0x2403c, PrevFrameHandleMapper +0x24048, FlareVertexBuffers +0x24054,
+ //   VertexShaderFlareTest +0x24060, UnitBoxVB +0x24068 (0x34), UnitBoxIB +0x2409c (0x14), OcclusionBoxVShader +0x240b0,
+ //   OcclusionBoxPixelShader +0x240b8. engine/CEngineOcclusionManager.h carries the PDB offsets, so the class is modelled locally.
+-// Shape: the user destructor body is an inline shader Release() (null-tested release, then `Data = 0`); member destructors
++// Shape: the user destructor body is the inline CVertexShader::Uninitialise() (null-tested release, then `Data = 0`); member destructors
+ //   follow inline in reverse order; the map's destroy takes an empty allocator temporary in the top byte of the `push ecx`
+ //   slot; POD arrays only free their storage; the base destructor is called (the frame word blocks the tail jump).
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+@@ -32,67 +32,16 @@ public:
+     public:
+ };
+ 
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
+-    void* m_pShader;                               // +0x04
+-    long  m_refCount;                              // +0x08
+-};
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    unsigned char _pad04[0xc];
+-    long  m_refCount;                              // +0x10
+-};
+-
+-class CShaderBase { public:                               // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
+-    CPixelShaderData* Data;                        // +0x04
+-    
+-    FABLE_FORCEINLINE virtual ~CPixelShader()
+-    {
+-        CPixelShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_UNINITIALISE
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ 
+-};
+-class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
+-    CVertexShaderData* Data;                       // +0x04
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-        Data = 0;
+-    }
+-    
+-    FABLE_FORCEINLINE virtual ~CVertexShader()
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-};
+ 
+ class CVertexBufferWin32 : public CBaseClassNonCopyable { public:   // vtable 0x0129BA20, 0x34 bytes
+     unsigned char _body[0x30];
+@@ -192,5 +141,5 @@ class CEngineOcclusionManager : public CEngineComponent { public:   // vtable 0x
+ 
+ CEngineOcclusionManager::~CEngineOcclusionManager()
+ {
+-    VertexShaderFlareTest.Release();
++    VertexShaderFlareTest.Uninitialise();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b90270.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b90270.cpp
+index a5057fe..1049936 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b90270.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b90270.cpp
+@@ -1,5 +1,6 @@
+ // CEnginePrimitiveManagerOcclusionBase::CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>&) -- initialize the occlusion manager, shader, unit-box counted pointer and silhouette threshold; retail 00B90270, 274 bytes. Native RTTI COL/CHD for VT 012A3E14 proves the zero-offset chain OcclusionBase -> CEnginePrimitiveManager -> CEnginePrimitiveRenderUtil -> CBaseClassNonCopyable -> CBaseClass. PDB names the constructor and fields VertexShader +0x0c, UnitBox +0x14, SilhouetteTreshold +0x1c. The donor CEngineResourceManager header is retained under an alias; retail reads its shader resource at +0x29c8, while the donor layout differs. CMeshDataBank's donor MeshInfoBuffer is +0x404, but retail helper 00A24280 reads the native array at +0x380; the helper call view below records only that observed ABI. 00A5D5F0 returns CVertexShader by hidden result; 009CCDC0 is CBankFile::FindIndexBySymbol (confirmed exact-address source and PDB identity); 00A25E70 is C3DMeshInfo::GetMesh (PDB signature). The two CCharString values are retail literals.
+ // Leaf: ??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CMESHDATABANK_TEXTUREBANK
+ #define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp
+index 0d23e45..340f18e 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp
+@@ -21,20 +21,16 @@
+ // Shader models as the landed 0x00BABB50 / 0x00BAD040 / 0x00BABE60 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 :
+ // CShaderBase 0x0129A030, 8 bytes each). The shader data objects are intrusively counted (ReferenceCount +0x10 / +0x08) with a
+ // virtual deleting dtor.
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    void*         VertexDeclaration;               // +0x04
+-    void*         VertexShader;                    // +0x08
+-    const void*   FormatDecl;                      // +0x0c
+-    long          ReferenceCount;                  // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0
+-    void*         PixelShader;                     // +0x04
+-    long          ReferenceCount;                  // +0x08
+-    long RemoveReference() { return --ReferenceCount; }
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ class C3DVector;
+ class CCharString;
+ class CEngineInternalPrimitiveBase;
+@@ -47,36 +43,6 @@ enum ERenderPassType;
+ enum ERendered;
+ enum ESubPrimitiveType;
+ namespace NEngineShadowRenderer { class CShadowSceneContext; }
+-class CShaderBase { public:                        // vtable 0x0129A030
+-    // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;                                                  // slot 1  0x00987CF0
+-private:
+-    virtual unsigned long CountReferences() = 0;                                               // slot 2
+-};
+-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+-    CVertexShader();                               // 0x00A62FB0
+-public:
+-    // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();                                                   // slot 2  0x009BE210
+-public:
+-    
+-    CVertexShaderData* Data;                       // +0x04
+-};
+-class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+-    CPixelShader();                                // 0x00A5EC00
+-public:
+-    // 0x00A5EC00
+-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();                                                   // slot 2  0x00987EE0
+-public:
+-    
+-    CPixelShaderData* Data;                        // +0x04
+-};
+ class CMemoryAllocator {
+ public:
+     static void __fastcall DeallocateAligned(void* p);  // 0x009F2B20
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+index 9a9a54c..08b05bb 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+@@ -12,6 +12,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00b9ece0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00b9ece0.cpp
+index 81b0dce..642a492 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00b9ece0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00b9ece0.cpp
+@@ -8,6 +8,8 @@
+ // Callees: 0x00BEBC30 CEnginePrimitiveManagerMeshBase ctor, 0x00A62FB0 CVertexShader ctor, 0x00A5EC00 CPixelShader ctor,
+ //   0x0099EBF0 CCharString(const char*,long), 0x0099EAE0 ~CCharString, 0x00A5D5F0 CShaderResource::GetVertexShader,
+ //   0x00A5D720 CShaderResource::GetPixelShader, 0x009BEE00 CDisplayManager::GetPixelShaderVersion.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00ba8c70.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00ba8c70.cpp
+index 2450e5d..9cbd90e 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00ba8c70.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00ba8c70.cpp
+@@ -8,6 +8,7 @@
+ //   shaders of engine/CVertexShader.h and engine/CPixelShader.h.
+ // Shape: no user destructor (no own vtable store); each CVertexShader[4] is the eh-vector destructor loop (`mov ebx,4`,
+ //   pointer walked down by 8); the base destructor is tail-jumped.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
+index 3217f43..9cc375e 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
+@@ -31,6 +31,7 @@
+ //   overlay opt-in _ALLOCATEDEPTHBUFFERSURFACE; Ego_r.pdb spellings AllocteMemoryPage (sic) / AllocateTexture / AllocateDepthBufferSurface taking
+ //   C2DExtentsI / CPixelFormat by reference, ESurfaceMultisampleType); the local CPixelFormat / C2DCoordI / _D3DFORMAT moved to
+ //   engine/CPixelFormat.h (FABLE_RETAIL_CPIXELFORMAT: the 8,8,8,8 format is the header's no -1 store constructor), C2DExtentsI.h, Direct3D9Types.h.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL   // the copy of the base constructor in this object equals its home 0x009E27E0
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
+index 36ef64d..da54eec 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
+@@ -14,7 +14,7 @@
+ //   BillboardTexture +0x8c, BillboardTextureHandle +0xa4, ZBufferTextureHandle +0xa8, DynamicTexturePageHandle +0xac, ... 0xc4.
+ // Inline member dtors: Ego_r has no ??1 for CIndexBuffer / CVertexBufferWin32 / CMovableResource / the shaders, so each is an
+ //   inline user dtor (vtable store + Uninitialise; CMovableResource's own store; CVertexBufferBase implicit = no store).
+-// Layout: engine/CMovableResource.h, engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CVertexShader.h are
++// Layout: engine/CMovableResource.h, engine/CIndexBuffer.h and engine/CVertexBufferWin32.h are
+ //   flattened pack(1) records (void* vptr slot, byte-array bases, no virtual functions or methods), so the polymorphic classes
+ //   with their RTTI bases and inline dtors are restated locally (NOTES.md "Header debt").
+ // Callees: CGPUScratchBufferTextureManager::FreeMemoryPage(long) 0x00F37030, free 0x00BFEA14, CIndexBuffer::Uninitialise
+@@ -39,47 +39,14 @@ enum ERenderPassType;
+ enum ERendered;
+ enum ESubPrimitiveType;
+ namespace NEngineShadowRenderer { class CShadowSceneContext; }
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    void*         VertexDeclaration;               // +0x04
+-    void*         VertexShader;                    // +0x08
+-    const void*   FormatDecl;                      // +0x0c
+-    long          ReferenceCount;                  // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0
+-    void*         PixelShader;                     // +0x04
+-    long          ReferenceCount;                  // +0x08
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CShaderBase { public:                        // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+-    CVertexShader();                               // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CVertexShaderData* Data;                       // +0x04
+-};
+-class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+-    CPixelShader();                                // 0x00A5EC00
+-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CPixelShaderData* Data;                        // +0x04
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ void operator delete(void* p);                          // 0x00BFE9BC
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp
+index 4f18979..17e811e 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp
+@@ -24,6 +24,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp
+index a0d4266..19e2ab2 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp
+@@ -10,6 +10,7 @@
+ // for vertex shaders; `delete` on the known-non-null object needs no second test) and the inline CShaderBase destructor
+ // stores the base vtable (kept in edi). The manager is `__declspec(novtable)` (no vtable store of its own) over the
+ // out-of-line CBase destructor.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+diff --git a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
+index f91758b..82998a2 100644
+--- a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
+@@ -6,6 +6,7 @@
+ // CSimpleMemoryPool ctor 0x00A5C570, vector<CVertexShader>::resize 0x00B6CBD0, CCharString ctor 0x0099EBF0 / dtor 0x0099EAE0,
+ // CShaderResource::GetVertexShader 0x00A5D5F0, CDisplayManager::GetPixelShaderVersion 0x009BEE00.
+ // Leaf: ??0CEngineClothRenderer@@QAE@XZ
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE   // slot 1 of the class table of CVertexShader is CShaderBase::GetDebugName 0x00987CF0
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp
+index d33d019..4458e80 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp
+@@ -15,6 +15,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp
+index 71d674f..32e0de0 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp
+@@ -10,6 +10,7 @@
+ //   sibling ~CEnginePrimitiveManagerParticleSpriteGroup 0x00BC2280.
+ // Shape: no user destructor (no own vtable store); members destroyed in reverse order through their inline destructors;
+ //   each CVertexShader[3] is the eh-vector destructor loop (`mov ebx,3`, pointer walked down by 8); the root dtor is tail-jumped.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp
+index 08b0688..3f636db 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp
+@@ -13,6 +13,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL   // the copy of the base constructor in this object equals its home 0x009E27E0
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+index 0dab9d7..4215abe 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+@@ -18,6 +18,7 @@
+ // Name fix (NF189, 2026-11-20, q4566): the row-local CVertexShaderArray / _Vector_base / allocator stand-ins are replaced by the
+ // shared STLport vector<CVertexShader> (stlport/fable_containers.h); its one-argument resize 0x00B6CBD0 is declared only
+ // (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL), as the stand-in's was.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc14e0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc14e0.cpp
+index e9207ec..c75297f 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc14e0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc14e0.cpp
+@@ -21,6 +21,7 @@
+ // Headers: hand-back FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITEGROUP / CENGINERESOURCEMANAGER / CARRAY / CVERTEXSHADER /
+ //   CVERTEXBUFFERWIN32 branches and the new CEnginePrimitiveManager / CEnginePrimitiveRenderUtil / CShaderResource / CPixelShader /
+ //   CVertexCompressionParams headers.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITEGROUP
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp
+index 94cf51b..7c973ef 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp
+@@ -15,6 +15,7 @@
+ //   destructors (CIndexBuffer own vtable + release + CMovableResource vtable; the vertex buffer's uninitialise + out-of-line
+ //   base; each shader's null-tested `dec ; jne ; call [vt]` release; each CArray's virtual element destructor loop with
+ //   `last` in ebx, then `free(start)` behind a null test), and the root destructor is tail-jumped.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CVERTEXSHADER
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp
+index 0acf1c9..91cfd82 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp
+@@ -15,6 +15,7 @@
+ // Name fix (NF189, 2026-11-20, q4566): the row-local CVertexShaderArray / _Vector_base / allocator stand-ins are replaced by the
+ // shared STLport vector<CVertexShader> (stlport/fable_containers.h); its one-argument resize 0x00B6CBD0 is declared only
+ // (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL), as the stand-in's was.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp
+index 65adbac..a0169e2 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp
+@@ -19,6 +19,7 @@
+ // Name fix (NF189, 2026-11-20, q4566): the row-local CVertexShaderArray / _Vector_base / allocator stand-ins are replaced by the
+ // shared STLport vector<CVertexShader> (stlport/fable_containers.h); its one-argument resize 0x00B6CBD0 is declared only
+ // (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL), as the stand-in's was.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc5420.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc5420.cpp
+index 041106f..a6e33cd 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc5420.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc5420.cpp
+@@ -2,6 +2,7 @@
+ // Leaf: ??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
+ // Naming wave 25 (c692 queue): CIndexBuffer::Uninitialise 0x00AC1EE0 / CVertexBufferWin32::Uninitialise 0x00A63200 (Ego_r.pdb) on the PDB
+ //   classes are the shared ones: engine/CEnginePrimitiveManagerParticleLineGroup.h with its typed members; the destructor is the implicit one.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp
+index 480941d..3d2535a 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp
+@@ -13,6 +13,7 @@
+ //   engine/CEnginePrimitiveRenderUtil.h (opt-in FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR, which leaves its destructor implicit) over
+ //   CBaseClassNonCopyable. So this unit emits ??1CEnginePrimitiveManagerText (EQ at 0x00BC7B20) and ??_GCEnginePrimitiveManagerText (EQ at 0x00BC7B00),
+ //   which call ~CBaseClassNonCopyable 0x0099A300 as retail does; both become Option S thin rows of this unit in the follow-on kit N1_E1EN. The constructor's bytes are unchanged.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc7e90.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc7e90.cpp
+index ec49d40..ed8dc17 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc7e90.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc7e90.cpp
+@@ -7,6 +7,7 @@
+ // (FableWin.pdb inline GetVShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader const by value,
+ // Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in, a CVertexShader model and an explicit
+ // hidden-result call.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE                // slot 1 of the shader tables is CShaderBase::GetDebugName 0x00987CF0
+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the destructors of the bases are implicit and store no class table
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc9a00.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc9a00.cpp
+index 2915b5d..0d84b00 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc9a00.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc9a00.cpp
+@@ -5,6 +5,7 @@
+ // 0x0129A030 = CShaderBase (rtti-vtables.tsv). Shape: no vtable store of this class's own (`__declspec(novtable)`: the manager base is abstract), the member
+ // destructor is inlined (`mov ecx,[esi+10h] ; test ; mov [esi+0Ch],CVertexShader ; je ; dec [ecx+10h] ; jne ; call [eax]`), then the base destructor.
+ // The chunk label "vector deleting destructor" is wrong: there is no flag test; this is the plain destructor.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+index 6b33ced..486c183 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+@@ -1,5 +1,6 @@
+ // CEnginePrimitiveManagerSpriteTrails::CEnginePrimitiveManagerSpriteTrails(CArray<CEngineScene*>&) -- initializes scene, shader and vertex-buffer pool; retail 00BCA770, 271 bytes. RTTI COL/CHD for VT 012A6A10 proves the zero-offset chain SpriteTrails -> Manager -> RenderUtil -> NonCopyable -> BaseClass; PDB signatures and retail constructor bodies establish each base constructor/dtor. The Manager vtable 012A53E8 has 13 real slots and the derived table overrides slots 0,1,2,5,7. Donor CEngine/CVertexShader/CShaderDataBank headers are included under aliases; retail engine resource is at +0x2A28, unlike donor engine extent. Pool vptrs 012A69DC/012A69EC are documented ABI views with three untyped native entries, not invented methods. Calls: 00BACDB0 manager ctor, 00A62FB0 shader ctor, 00BF2880 CEngineTreeFilerBase ctor, 00BF3180 tree Initialise(3), 00BACD80 enable hook, 0099EBF0/0099EAE0 CCharString ctor/dtor, 00A5D5F0 by-value GetVertexShader(const CCharString&). Strings are retail literals.
+ // Leaf: ??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #include "fable_compiler.h"
+ // NF46 (round 7): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+ //   ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) on engine/CEngineResourceManager.h (retail branch); the shader resource
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
+index 0ceae95..1f00a98 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
+@@ -6,6 +6,7 @@
+ //   of the class itself, only those of its members and bases; the implicit form matches; the name is the PDB's.
+ // Callees: CEngineTreeFilerBase::~CEngineTreeFilerBase @ 0x00BF3160, the shader data's virtual deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable
+ //   @ 0x0099A300 (a tail jump). Class tables 0x012A69DC = CEngineDynamic3DResourceManager<...>, 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
+index c5ee95e..ab1144a 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
+@@ -1,5 +1,6 @@
+ // CEnginePrimitiveManagerWeaponTrails::CEnginePrimitiveManagerWeaponTrails(CArray<CEngineScene*>&) -- initializes scene, shader and vertex-buffer pool; retail 00BCC5F0, 271 bytes. RTTI COL/CHD for VT 012A6AEC proves the zero-offset chain WeaponTrails -> Manager -> RenderUtil -> NonCopyable -> BaseClass; PDB signatures and retail constructor bodies establish each base constructor/dtor. The Manager vtable 012A53E8 has 13 real slots and the derived table overrides slots 0,1,2,5,7. The global at 01436E98 is CEngineResourceManager: its donor header is included under an alias, while the native shader-resource access at +0x2A28 is represented by a bounded ABI projection because donor field offsets differ. Pool vptrs 012A69DC/012A69EC are documented ABI views with three untyped native entries, not invented methods. Calls: 00BACDB0 manager ctor, 00A62FB0 shader ctor, 00BF2880 CEngineTreeFilerBase ctor, 00BF3180 tree Initialise(3), 00BACD80 enable hook, 0099EBF0/0099EAE0 CCharString ctor/dtor, 00A5D5F0 by-value GetVertexShader(const CCharString&). Strings are retail literals.
+ // Leaf: ??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #include "fable_compiler.h"
+ // NF46 (round 7): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+ //   ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) on engine/CEngineResourceManager.h (retail branch, sizeof 0x31E0); the shader
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
+index a7baa0a..9d75a43 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp
+@@ -6,6 +6,7 @@
+ //   of the class itself, only those of its members and bases; the implicit form matches; the name is the PDB's.
+ // Callees: CEngineTreeFilerBase::~CEngineTreeFilerBase @ 0x00BF3160, the shader data's virtual deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable
+ //   @ 0x0099A300 (a tail jump). Class tables 0x012A69DC = CEngineDynamic3DResourceManager<...>, 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerLines_00bce070.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerLines_00bce070.cpp
+index ee69198..84e629f 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerLines_00bce070.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerLines_00bce070.cpp
+@@ -9,6 +9,7 @@
+ // (FableWin.pdb inline GetVShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader const by value,
+ // Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in, a CVertexShader model and an explicit
+ // hidden-result call.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERFLARESPRITES
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS_CTOR
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
+index 4cff1e1..10b28c6 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
+@@ -7,6 +7,7 @@
+ // Shape: this destructor is the class's own (it stores 0x012A6C18); those of CEnginePrimitiveManagerSprites, CEnginePrimitiveManager
+ // and CEnginePrimitiveRenderUtil are implicit and store nothing. Members go in reverse order: the shader (its vtable, the release of
+ // its data, CShaderBase's vtable), then the STLport map (clear() when the count is not zero, the null-tested free of the header).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERFLARESPRITES
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS
+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the bases' destructors are implicit and store no vftable
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bcff10.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bcff10.cpp
+index ff82f3f..a6af6d9 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bcff10.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bcff10.cpp
+@@ -16,6 +16,8 @@
+ //   (FABLE_RETAIL_CDISPLAYMANAGER_PIXELSHADERVERSION).
+ // Leaf: ??0CEnginePrimitiveManagerAnimatedMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+ // Flags: none
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+diff --git a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp
+index 6018c31..f265cb0 100644
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp
+@@ -8,6 +8,7 @@
+ //   ~CEnginePrimitiveManagerParticleDecalGroup 0x00BB99A0 (twin: ~CEnginePrimitiveManagerStaticMeshesBase 0x00BA8C70).
+ // Shape: no user destructor (no own vtable store); each CVertexShader[4] is the eh-vector destructor loop (`mov edi,4`,
+ //   pointer walked down by 8); the base destructor is tail-jumped.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

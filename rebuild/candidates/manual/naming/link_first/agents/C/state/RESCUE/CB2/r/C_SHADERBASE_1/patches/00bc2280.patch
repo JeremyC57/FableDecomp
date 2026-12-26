@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp
+index 94cf51b..7c973ef 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp
+@@ -15,6 +15,7 @@
+ //   destructors (CIndexBuffer own vtable + release + CMovableResource vtable; the vertex buffer's uninitialise + out-of-line
+ //   base; each shader's null-tested `dec ; jne ; call [vt]` release; each CArray's virtual element destructor loop with
+ //   `last` in ebx, then `free(start)` behind a null test), and the root destructor is tail-jumped.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+ #define FABLE_RETAIL_CVERTEXSHADER

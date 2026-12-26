@@ -24,7 +24,7 @@ for x in l[1:]:
     zz=[z for a in hits for z in open(K+'/stage/'+src(a) if os.path.exists(K+'/stage/'+src(a)) else src(a),errors='replace').read().split('\n') if q[2] in z or (cm:=re.match(r'\?\?[01](\w+)@',q[2])) and re.search(r'\b%s::~?%s\b'%(cm[1],cm[1]),z)]
     if not zz: keep.append(x); print('NO TEXT HIT FOUND',x[:200]); continue
     com=all(z.lstrip().startswith('//') or '//' in z.split(q[2])[0] and q[2] in z for z in zz)
-    ln=q[2]+'\tby hand: the text hit is '+(('a comment that names the old spelling' if any(q[2] in z for z in zz) else 'a comment that names a function of a class with the same name') if com else 'another instance of the same template')+'; the compiled object of %s does not hold this spelling\n'%' '.join('0x'+a.upper() for a in hits)
+    ln=q[2]+'\tby hand: the text hit is '+(('a comment that names the old spelling' if any(q[2] in z for z in zz) else 'a comment that names a function of a class with the same name') if com else 'another instance of the same template' if '?$' in q[2] else 'a function of the same class and name with other arguments')+'; the compiled object of %s does not hold this spelling\n'%' '.join('0x'+a.upper() for a in hits)
     f=K+'/RESIDUAL_OK.tsv'
     if not os.path.exists(f) or ln not in open(f).read(): open(f,'a').write(ln)
     print('answered',q[2][:90],hits)

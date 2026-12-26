@@ -14,6 +14,7 @@
 // Shape: retail stores no CEnginePrimitiveRendererSharedData vtable first: the destructor is the implicit one (a user `~X() { }`
 //   adds the 6-byte vtable store, 1351 v 1345). It is emitted out of line, as retail, by defining the PDB constructor
 //   ??0CEnginePrimitiveRendererSharedData@@QAE@XZ in the TU (GOTCHAS chunk 710 lever); only the destructor is graded.
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #include "engine/CBaseClassNonCopyable.h"
 

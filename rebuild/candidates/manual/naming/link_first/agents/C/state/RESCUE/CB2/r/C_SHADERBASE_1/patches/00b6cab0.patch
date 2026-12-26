@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
+index afdb3ad..d065f93 100644
+--- a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineLandscapeRenderer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineLandscapeRenderer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineLandscapeRenderer::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
++// Leaf: ??_GCEngineLandscapeRenderer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6CAB0, slot 0 of the class table 0x012A2B54.
++// Thin row: the file of the destructor 0x00B67920 writes the class table and with it this function.
++#include "../src/compiled/00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp"

@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp b/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp
+index de89574..ad154cc 100644
+--- a/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp
++++ b/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp
+@@ -1,21 +1,19 @@
+ // CShaderConstantRange::CShaderConstantRange() -- construct an empty shader-constant range (offset 0, count 0)
+ // Leaf: ??0CShaderConstantRange@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00987D50, length 26 bytes (+ int3 padding).
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (root of the engine's polymorphic classes, vtable 0x01231710).
+-// Label correction: the manifest calls this "CTargetPoint::CTargetPoint" (propagated over the byte-identical
+-// shape); the vtable it stores, 0x0129A04C, is CShaderConstantRange's (rtti-vtables.tsv).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00987D50, length 26 bytes (+ int3 padding). Class table 0x0129A04C (one slot). Name: Ego_r.pdb and FableWin.pdb.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0.
+ // Layout (Ego_r.pdb CShaderConstantRange, 12 bytes): vptr +0, Offset +4, Count +8.
+ // Shape: base call, both members cleared from one zero register (plain initialisers scheduled before the
+ // derived vtable store), then the vtable store.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#include "engine/CShaderConstantRange.h"
+ 
+-class CShaderConstantRange : public CBaseClass { public:                  // vtable 0x0129A04C
+-    long          Offset;                                   // +0x04
+-    unsigned long Count;                                    // +0x08
+-    CShaderConstantRange();
+-};
+-
+-CShaderConstantRange::CShaderConstantRange()
+-    : Offset(0), Count(0)
++#pragma inline_depth(0)
++namespace {
++void* ReferenceConstructor()   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes it out of line
+ {
+-}
+\ No newline at end of file
++    return new CShaderConstantRange();
++}
++}
++#pragma inline_depth()

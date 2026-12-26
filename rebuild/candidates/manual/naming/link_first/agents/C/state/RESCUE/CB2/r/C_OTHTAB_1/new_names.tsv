@@ -98,3 +98,4 @@
 008d4690	?GetScriptCounter@CGameScriptThing@@UAEJXZ
 008f5bf0	?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
 008f5c20	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+0069e790	??_GCGameCameraManager@@UAEPAXI@Z

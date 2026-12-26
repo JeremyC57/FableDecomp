@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp b/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
+index a4bc2e5..7fe4afc 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
+@@ -1,17 +1,5 @@
+-// Leaf: ?CVillageTaskBase_scalar_deleting_destructor@@YIPAXPAVCVillageTaskBase@@HI@Z
+-#pragma optimize("s", on)
+-class CVillageTaskBase
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CVillageTaskBase_vftable;
+-extern void __fastcall CVillageTaskBase_Destruct(void* task);
+-void operator delete(void*);
+-void* __fastcall CVillageTaskBase_scalar_deleting_destructor(CVillageTaskBase* task, int, unsigned int flags)
+-{
+-    task->vftable = (void*)&g_CVillageTaskBase_vftable;
+-    CVillageTaskBase_Destruct(task);
+-    if (flags & 1)
+-        operator delete(task);
+-    return task;
+-}
+\ No newline at end of file
++// CVillageTaskBase::`scalar deleting destructor'(unsigned int) -- the destructor in place, then the memory
++// Leaf: ??_GCVillageTaskBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006582DF, slot 0 of the class table 0x0125A830.
++// Thin row: the file of the CVillageTaskCarryCrate constructor 0x0065EF94 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065ef94.cpp"

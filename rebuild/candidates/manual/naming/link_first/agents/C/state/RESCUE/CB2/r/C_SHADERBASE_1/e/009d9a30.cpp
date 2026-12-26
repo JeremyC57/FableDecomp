@@ -19,6 +19,7 @@
 // argument push); the bank name is a named CCharString (it lands in the dead display-argument slot); the resource calls
 // go through the counted pointer's inline operator-> and the shader name is an implicitly converted literal (an
 // explicit CCharString(...) loads Data into ecx at the call instead of edi before the pushes).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #ifndef _MSC_VER
 #define __fastcall

@@ -1,0 +1,2693 @@
+diff --git a/rebuild/include/libpk/CResourceRegistry.h b/rebuild/include/libpk/CResourceRegistry.h
+index cae0cd1c97..997b89941c 100644
+--- a/rebuild/include/libpk/CResourceRegistry.h
++++ b/rebuild/include/libpk/CResourceRegistry.h
+@@ -20,6 +20,9 @@ public:
+     bool HasEntry(unsigned long handle);                                // 0x00C2A320
+     void ReleaseByKey(unsigned long handle);                            // 0x00C2A6D0
+     void ReleaseOwnerEntries(void* owner);                              // 0x00C2A640
++#ifdef FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
++    void ReleaseEntry(CResourceWorld* entry);                           // opt-in (row 0x00C2A5C0)
++#endif
+     PKCDeferredBank* m_pSystem;                                         // +0x00
+     bool m_bDirty;                                                      // +0x04 look at every map again
+     CGridCursorList m_cursors;                                          // +0x08
+diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
+--- a/rebuild/include/libpk/CSoundSystemOwner.h
++++ b/rebuild/include/libpk/CSoundSystemOwner.h
+@@ -128,7 +128,7 @@
+     void FrameUpdate();
+     void WaitForSprite();
+     void ProcessAll();
+-    void ReleaseDevice();
++    void DeleteAtmosSystem();                                        // 0x00C088D0 (descriptive, libpk has no PDB)
+     void Update();
+ #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
+     void TimerUpdate();                                              // 0x00C092D0 (descriptive, libpk has no PDB)
+diff --git a/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp b/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp
+index 532e2c181e..bcaaad9e95 100644
+--- a/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp
++++ b/rebuild/src/compiled/00/c0/unattributed_Process00c08940_00c08940.cpp
+@@ -6,6 +6,7 @@
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; push edi ; mov edi,ecx ; push offset g_lock ; lea ecx,[esp+0Ch] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[edi+64h] ; test ecx,ecx ; mov esi,[event] ; mov dword ptr [esp+18h],0 ; je skip ; push esi ; call COptional::Handle ; skip: mov ecx,[edi+38h] ; push esi ; call CHandler::Handle ; push esi ; lea ecx,[edi+3Ch] ; call CItemDispatcher::ReleaseBank ; mov ecx,[esi+4] ; test ecx,ecx ; je del ; mov eax,[ecx] ; call [eax+0Ch] ; mov dword ptr [esi+4],0 ; del: mov edx,[esi] ; push 1 ; mov ecx,esi ; call [edx+18h] ; lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~PKCProtectionInstance ; ...
+ // The item processor called by the drain loop landed at 0x00C08A00. The manifest label is
+ // propagated; the class is named by address.
++#include "libpk/CSoundAtmos.h"      // the atmosphere system at +0x64 (kit C_ATMOS_1, 2026-12-23; was COptionalHandler_00c08940, a model of this row)
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
+ #include "libpk/PKCProtectionInstance.h"
+@@ -26,22 +27,20 @@ struct CEvent_00c08940 {
+     CPayload_00c08940* m_pPayload;         // +4
+ };
+ 
+-struct COptionalHandler_00c08940 { void Handle(CEvent_00c08940* event); };   // 0x00C14AD0
+-
+ struct CEventQueue_00c08940 {
+     unsigned char _pad[0x38];
+     CSoundEventManager* m_pEventManager;   // +0x38
+     CItemDispatcher m_items;               // +0x3c
+     unsigned char _pad5c[8];
+-    COptionalHandler_00c08940* m_pOptional;   // +0x64
++    PKCDeferredBank* m_pAtmosSystem;       // +0x64
+     void Process(CEvent_00c08940* event);
+ };
+ 
+ void CEventQueue_00c08940::Process(CEvent_00c08940* event)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    if (m_pOptional)
+-        m_pOptional->Handle(event);
++    if (m_pAtmosSystem)
++        m_pAtmosSystem->DeleteBankChannels(reinterpret_cast<LHA::CBank*>(event));
+     m_pEventManager->ReleaseBank((CStreamSoundBank*)event);
+     m_items.ReleaseBank((CStreamSoundBank*)event);     // 0x00C104F0
+     if (event->m_pPayload) {
+diff --git a/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp b/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp
+index c6d9237a59..bf6b79cb7a 100644
+--- a/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp
++++ b/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp
+@@ -1,31 +1,20 @@
+-// CInputManagerDX_00c088d0::ReleaseDevice() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the device at +0x64 is released through its virtual slot 17 with 1 and cleared when present
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C088D0, oracle length 103 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+64h] ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; je skip ; mov eax,[ecx] ; push 1 ; call [eax+44h] ; mov dword ptr [esi+64h],0 ; skip: lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
+-// The scoped-lock shape of `2026-10-14_linux_i1117`. The manifest label (a destructor name) is
+-// propagated garbage for this body; the class is named by address.
++// CSoundSystem::DeleteAtmosSystem() -- under the library's lock, deletes the atmosphere system when there is one
++// Leaf: ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C088D0, 103 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Its two users call it on the sound system: the destructor 0x00C09380 (call 0x00C093EB) and PKCDeferredBank::DeleteMe 0x00C14C30 on its member +0x04. The object at +0x64 is what LHA::CSystem::GetAtmosSystem returns; slot 17 is its destructor.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ.
++#include "libpk/CSoundAtmos.h"
++#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
++#include "libpk/CSoundSystem.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct IInputDevice_00c088d0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+-    virtual void Release(long flags);      // slot 17
+-};
+-
+-struct CInputManagerDX_00c088d0 {
+-    unsigned char _pad[0x64];
+-    IInputDevice_00c088d0* m_pDevice;      // +0x64
+-    void ReleaseDevice();
+-};
+-
+-void CInputManagerDX_00c088d0::ReleaseDevice()
++void CSoundSystem::DeleteAtmosSystem()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    if (m_pDevice) {
+-        m_pDevice->Release(1);
+-        m_pDevice = 0;
++    if (Atmos) {
++        delete Atmos;
++        Atmos = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820.cpp b/rebuild/src/compiled/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820.cpp
+index 2f80b72a70..ee0ea61fe4 100644
+--- a/rebuild/src/compiled/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820.cpp
++++ b/rebuild/src/compiled/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820.cpp
+@@ -1,21 +1,14 @@
++// PKCDeferredBank::SetMapBlendTime(float) -- under the library's lock, how long the map system blends
+ // Leaf: ?SetMapBlendTime@PKCDeferredBank@@UAEXM@Z
+-// Retail 0x00C14820. one-source:LHA::CAtmosSystem::SetMapBlendTime, FableWin TPI 70afa and Ego_r 62bce, slot 7. Slot 7 at 012b29f8 matches the LHA::CAtmosSystem declaration. Sets the registry blend time at +0xc8. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14820, 49 bytes.
++// Identity: slot 7 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern unsigned char g_AtmosProfileSection_0143bb14[1];   // 0x0143BB14
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-struct CMapRegistryState {
+-    unsigned char _pad[0xc8];
+-    float MapBlendTime;                                      // +0xc8
+-};
+-
+-struct PKCDeferredBank {
+-    unsigned char       _pad[4];
+-    CMapRegistryState*    m_pAtmos;                  // +0x08
+-    virtual void SetMapBlendTime(float mode);
+-};
+-
+-void PKCDeferredBank::SetMapBlendTime(float mode)
++void PKCDeferredBank::SetMapBlendTime(float time)
+ {
+-    PKCProtectionInstance lock((PKCCriticalSection*)g_AtmosProfileSection_0143bb14);
+-    m_pAtmos->MapBlendTime = mode;
+-}
+\ No newline at end of file
++    PKCProtectionInstance lock(&g_lock_0143bb14);
++    m_pResources->m_blendTime = time;
++}
+diff --git a/rebuild/src/compiled/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930.cpp b/rebuild/src/compiled/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930.cpp
+index 8ed6dbef8c..013df921d0 100644
+--- a/rebuild/src/compiled/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930.cpp
++++ b/rebuild/src/compiled/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930.cpp
+@@ -1,21 +1,14 @@
++// PKCDeferredBank::SetMapSFXRangeOverrides(bool) -- under the library's lock, whether the ranges of map sound effects may be overridden
+ // Leaf: ?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z
+-// Retail 0x00C14930. one-source:LHA::CAtmosSystem::SetMapSFXRangeOverrides, FableWin TPI 70afa and Ego_r 62bce, slot 3. Slot 3 at 012b29f8 matches the LHA::CAtmosSystem declaration. Updates the range override flag at registry +0xce, following the mute and freeze flags. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14930, 49 bytes.
++// Identity: slot 3 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern unsigned char g_AtmosProfileSection_0143bb14[1];   // 0x0143BB14
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-struct CMapRegistryState {
+-    unsigned char _pad[0xce];
+-    bool MapSFXRangeOverrides;                                      // +0xce
+-};
+-
+-struct PKCDeferredBank {
+-    unsigned char       _pad[4];
+-    CMapRegistryState*    m_pAtmos;                  // +0x08
+-    virtual void SetMapSFXRangeOverrides(bool mode);
+-};
+-
+-void PKCDeferredBank::SetMapSFXRangeOverrides(bool mode)
++void PKCDeferredBank::SetMapSFXRangeOverrides(bool overrides)
+ {
+-    PKCProtectionInstance lock((PKCCriticalSection*)g_AtmosProfileSection_0143bb14);
+-    m_pAtmos->MapSFXRangeOverrides = mode;
+-}
+\ No newline at end of file
++    PKCProtectionInstance lock(&g_lock_0143bb14);
++    m_pResources->m_bSFXRangeOverrides = overrides;
++}
+diff --git a/rebuild/src/compiled/00/c1/CCombatActionBase_Clone_00c14c40.cpp b/rebuild/src/compiled/00/c1/CCombatActionBase_Clone_00c14c40.cpp
+index 686ebc383b..704b610fdf 100644
+--- a/rebuild/src/compiled/00/c1/CCombatActionBase_Clone_00c14c40.cpp
++++ b/rebuild/src/compiled/00/c1/CCombatActionBase_Clone_00c14c40.cpp
+@@ -1,16 +1,12 @@
+-// CCombatActionBase::Clone() -- EH-framed `new CCombatActionBase(*this)` (0x44 bytes through the global operator new @ 0x00BFEA1A, copy constructor @ 0x00C2CBD0); null when the allocation fails
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14C40, oracle length 93 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; push 44h ; mov esi,ecx ; call operator new ; add esp,4 ; mov [esp+4],eax ; test eax,eax ; mov dword ptr [esp+10h],0 ; je null ; push esi ; mov ecx,eax ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; pop esi ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret ; null: mov ecx,[esp+8] ; xor eax,eax ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// The block is kept in the frame because the copy constructor may throw (EH state 0; the funclet
+-// frees it through operator delete); the null path has its own epilogue. The class comes from the
+-// manifest label; the copy constructor is out of line.
+-namespace N_00c2cbd0 { struct CCombatActionBase {
+-    unsigned char _body[0x44];
+-    CCombatActionBase(const CCombatActionBase& other);   // 0x00C2CBD0
+-    CCombatActionBase* Clone();
+-}; } using N_00c2cbd0::CCombatActionBase;
++// PKCDeferredBank::NewAtmos() -- a new atmosphere of this system, without channels; the atmosphere adds itself to the list
++// Leaf: ?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14C40, 93 bytes.
++// Identity: slot 14 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?Clone@CCombatActionBase@N_00c2cbd0@@QAEPAU12@XZ.
++#include "libpk/CSoundAtmos.h"
+ 
+-CCombatActionBase* CCombatActionBase::Clone()
++LHA::CAtmos* PKCDeferredBank::NewAtmos()
+ {
+-    return new CCombatActionBase(*this);
+-}
+\ No newline at end of file
++    return new CSoundAtmos(this);
++}
+diff --git a/rebuild/src/compiled/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp b/rebuild/src/compiled/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp
+index 13ef288532..7cbe170478 100644
+--- a/rebuild/src/compiled/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp
++++ b/rebuild/src/compiled/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp
+@@ -1,44 +1,12 @@
+-// CEntryOwner_00c14ad0::ReleaseTarget(void* target) -- removes every entry the registry at +0x40 still finds for the target from its own list (the entry's +4 owner), re-querying after each removal
+-// Leaf: ReleaseTarget
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14AD0, 67 bytes (+ int3 padding), __fastcall `ret 4`.
+-// Identity: a libpk manager; its owner calls it right before the sound-event manager's ReleaseTarget (0x00C12140) with
+-//   the same target (0x00C0897E: `mov ecx,[edi+64h] ; test ecx,ecx ; je ; push esi ; call`). The registry at +0x40
+-//   is polymorphic: slot 17 (+0x44) finds an entry by the address of a key word -- the interface the landed
+-//   0x00C12140 uses at +0x284. Callee: the entry list's Remove @ 0x00C2C8F0 (lock-guarded).
+-// Shape: the finder is an inline helper taking the key BY VALUE (`FindEntry(target)`): each inlined call copies the
+-//   key into a fresh frame word whose address goes to slot 17 -- the first into the dead argument slot, the second into
+-//   the `push ecx` word, re-stored from edi every pass; the registry address stays in esi.
+-// Label correction: the catalog's `CTCHero_ProcessAllCombatBlockParryEvents` is propagated; descriptive names.
+-struct CEntry_00c14ad0;
+-
+-struct CEntryList_00c14ad0 {
+-    void Remove(CEntry_00c14ad0* entry);                       // 0x00C2C8F0
+-};
+-
+-struct CEntry_00c14ad0 {
+-    long m_0;
+-    CEntryList_00c14ad0* m_pList;                              // +0x04
+-};
+-
+-class CRegistry_00c14ad0 {                                     // +0x40: slot 17 finds an entry by key
+-public:
+-    virtual void Slot00(); virtual void Slot04(); virtual void Slot08(); virtual void Slot0C();
+-    virtual void Slot10(); virtual void Slot14(); virtual void Slot18(); virtual void Slot1C();
+-    virtual void Slot20(); virtual void Slot24(); virtual void Slot28(); virtual void Slot2C();
+-    virtual void Slot30(); virtual void Slot34(); virtual void Slot38(); virtual void Slot3C();
+-    virtual void Slot40();
+-    virtual CEntry_00c14ad0* Find(void* const* key);           // slot 17 (+0x44)
+-    CEntry_00c14ad0* FindEntry(void* key) { return Find(&key); }
+-};
+-
+-struct CEntryOwner_00c14ad0 {
+-    unsigned char _pad[0x40];
+-    CRegistry_00c14ad0 m_registry;                             // +0x40
+-    void ReleaseTarget(void* target);
+-};
+-
+-void CEntryOwner_00c14ad0::ReleaseTarget(void* target)
++// PKCDeferredBank::DeleteBankChannels(LHA::CBank*) -- as long as the system still has a channel that plays a group of the bank, tells the channel's atmosphere to delete it
++// Leaf: ?DeleteBankChannels@PKCDeferredBank@@QAEXPAVCBank@LHA@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14AD0, 67 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. The list at +0x40 (table 0x012B28D8) is keyed by the first word of a channel's driver group, the bank (comparators 0x00C155F0 and 0x00C15640; CDriverGroup's constructor 0x00C1E6D0). The only caller, 0x00C08940, passes the bank it is about to delete.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ReleaseTarget@CEntryOwner_00c14ad0@@QAEXPAX@Z.
++#include "libpk/CSoundAtmos.h"
++
++void PKCDeferredBank::DeleteBankChannels(LHA::CBank* bank)
+ {
+-    for (CEntry_00c14ad0* entry = m_registry.FindEntry(target); entry; entry = m_registry.FindEntry(target))
+-        entry->m_pList->Remove(entry);
+-}
+\ No newline at end of file
++    for (CSoundAtmosChannel* channel = m_channels.FindBankChannel(bank); channel; channel = m_channels.FindBankChannel(bank))
++        channel->m_pAtmos->DeleteChannel(channel);
++}
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10.cpp
+index 8831c96f6d..81f0c47a92 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10.cpp
+@@ -1,9 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c14f90(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c14f90();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCDeferredBank::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C14F90 and frees the object when bit 0 of the flags is set
++// Leaf: ??_GPKCDeferredBank@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15A10, 30 bytes.
++// Identity: slot 17 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?VecDel@T@@QAEPAXI@Z.
++// Option S thin row (no home change): the unit of 0x00C14E40 emits this function.
++#include "../src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20.cpp b/rebuild/src/compiled/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20.cpp
+index c631fda15a..f64b8e51dd 100644
+--- a/rebuild/src/compiled/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20.cpp
++++ b/rebuild/src/compiled/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20.cpp
+@@ -1,22 +1,14 @@
++// PKCDeferredBank::UpdateMaps() -- under the library's lock, marks the map system as changed, so that its next update looks at every map again
+ // Leaf: ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+-// Retail 0x00C14B20. one-source:LHA::CAtmosSystem::UpdateMaps, FableWin TPI 70afa and Ego_r 62bce, slot 0. Slot 0 at 012b29f8 matches the LHA::CAtmosSystem declaration. Marks the registry at +8 dirty through its +4 byte. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14B20, 41 bytes.
++// Identity: slot 0 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;         // 0x0143BB14
+-
+-
+-struct CMapRegistryState {
+-    unsigned char _pad[4];
+-    bool          Dirty;                          // +0x04
+-};
+-
+-struct PKCDeferredBank {
+-    unsigned char          _pad[4];
+-    CMapRegistryState*  m_pHolder;              // +0x08
+-    virtual void UpdateMaps();
+-};
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ void PKCDeferredBank::UpdateMaps()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    m_pHolder->Dirty = true;
+-}
+\ No newline at end of file
++    m_pResources->m_bDirty = true;
++}
+diff --git a/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860.cpp b/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860.cpp
+index faebf627f3..555b89e174 100644
+--- a/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860.cpp
++++ b/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860.cpp
+@@ -1,14 +1,13 @@
++// PKCDeferredBank::SetSFXDampingDistance(float) -- under the library's lock, the distance from which sound effects are damped
+ // Leaf: ?SetSFXDampingDistance@PKCDeferredBank@@UAEXM@Z
+-// Retail 0x00C14860. one-source:LHA::CAtmosSystem::SetSFXDampingDistance, FableWin TPI 70afa and Ego_r 62bce, slot 8. Slot 8 at 012b29f8 matches the LHA::CAtmosSystem declaration. Stores the distance at +0x9c, the first damping field. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14860, 46 bytes.
++// Identity: slot 8 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+-struct PKCDeferredBank {
+-    virtual void SetSFXDampingDistance(float value);           // slot 8
+-    unsigned char _body[0x98];                      // +0x04 .. (not touched here)
+-    float SFXDampingDistance;                                  // +0x9C
+-};
+-void PKCDeferredBank::SetSFXDampingDistance(float value)
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
++
++void PKCDeferredBank::SetSFXDampingDistance(float distance)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    SFXDampingDistance = value;
+-}
+\ No newline at end of file
++    m_sfxDampingDistance = distance;
++}
+diff --git a/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890.cpp b/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890.cpp
+index 73143de3b3..864c9e95f4 100644
+--- a/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890.cpp
++++ b/rebuild/src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890.cpp
+@@ -1,14 +1,13 @@
++// PKCDeferredBank::SetSFXDampingWeight(float) -- under the library's lock, how much sound effects are damped
+ // Leaf: ?SetSFXDampingWeight@PKCDeferredBank@@UAEXM@Z
+-// Retail 0x00C14890. one-source:LHA::CAtmosSystem::SetSFXDampingWeight, FableWin TPI 70afa and Ego_r 62bce, slot 9. Slot 9 at 012b29f8 matches the LHA::CAtmosSystem declaration. Stores the weight at +0xa0, directly after the distance. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14890, 46 bytes.
++// Identity: slot 9 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+-struct PKCDeferredBank {
+-    virtual void SetSFXDampingWeight(float value);           // slot 9
+-    unsigned char _body[0x9C];                      // +0x04 .. (not touched here)
+-    float SFXDampingWeight;                                  // +0xA0
+-};
+-void PKCDeferredBank::SetSFXDampingWeight(float value)
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
++
++void PKCDeferredBank::SetSFXDampingWeight(float weight)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    SFXDampingWeight = value;
+-}
+\ No newline at end of file
++    m_sfxDampingWeight = weight;
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp b/rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp
+index 7e60575833..1c527b156d 100644
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp
+@@ -1,39 +1,13 @@
+-// PKCDeferredBank::DeleteAtmos(LHA::CAtmos*) -- drop the entries of an atmos from both registries, then delete it
++// PKCDeferredBank::DeleteAtmos(LHA::CAtmos*) -- takes everything of an atmosphere out of the map system and out of what is playing, then deletes it
+ // Leaf: ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14A50.
+-// Name: descriptive: the argument is deleted through slot 7, which is ~CAtmos in the LHA::CAtmos type record of both PDBs (slot 0 there is DeleteMe, the caller 0x00C2C750); PKCDeferredBank
+-//   implements LHA::CAtmosSystem. HEAD had the stand-in DeleteData(CData_00c14a50*).
+-
+-namespace LHA {
+-class CAtmos {
+-public:
+-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
+-    virtual ~CAtmos();                                         // slot 7 (+0x1c)
+-};
+-}
+-
+-class CResourceRegistry {
+-public:
+-    void ReleaseOwnerEntries(void* owner);                     // 0x00C2A640
+-};
+-
+-class CInstanceRegistry {
+-public:
+-    void DestroyOwnerInstances(void* owner);                   // 0x00C2BC10
+-};
+-
+-class PKCDeferredBank { public:
+-    void* m_vtable;                                            // +0x00 (0x012B29F8)
+-    long m_4;
+-    CResourceRegistry*   m_pRegistryA;                         // +0x08
+-    CInstanceRegistry*   m_pRegistryB;                         // +0x0c
+-    void DeleteAtmos(LHA::CAtmos* atmos);
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14A50, 44 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by CSoundAtmos::DeleteMe 0x00C2C750 and by the destructor 0x00C14F90; it deletes its argument through slot 7, ~CAtmos in the type record of LHA::CAtmos.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ 
+ void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos)
+ {
+-    m_pRegistryA->ReleaseOwnerEntries(atmos);
+-    m_pRegistryB->DestroyOwnerInstances(atmos);
++    m_pResources->ReleaseOwnerEntries(atmos);
++    m_pInstances->DestroyOwnerInstances(atmos);
+     delete atmos;
+ }
+diff --git a/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp b/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp
+index 95d6de418f..cf38884a7c 100644
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp
+@@ -1,82 +1,17 @@
+-// PKCDeferredBank::PKCDeferredBank(CThing* parent, const CDiceGameSetup* setup, long seed) -- (labelled Initialize: it is the constructor) builds the component: parent link, two inline-buffered rule holders, the seeded pair, three short quads, then allocates the game state (0xd4 bytes, from the setup's first word) and the 0x64-byte controller
+-// Leaf: ??0PKCDeferredBank@@
+-// Vendor naming wave V1 (one address, one name): 0x00C2C6B0 ??0CFlagOverride@@QAE@XZ (was ??0CDiceQuad@@QAE@XZ)
+-// Class (naming wave 13, owner decision 2026-11-01): PKCDeferredBank, the libpk deferred-bank object whose third vtable is
+-//   0x012B29F8 (built by 0x00C14E40, destroyed by 0x00C14F90); descriptive, libpk has no RTTI and no class strings.
++// PKCDeferredBank::PKCDeferredBank(CSoundSystem* system, const LHA::CInitialiseAtmosOptions& options, int limit) -- the atmosphere system with its two registries
++// Leaf: ??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14E40, 336 bytes (`ret 0Ch`, EH frame).
+-// Callees: CDiceRuleSet ctor(long) @ 0x00C194F0, CDiceSeedPair ctor(long, long) @ 0x00C2D0C0, CDiceQuad ctor @ 0x00C2C6B0,
+-// operator new @ 0x00BFEA1A, CDiceGameState ctor(PKCDeferredBank*, long) @ 0x00C2A8C0, CDiceController ctor(PKCDeferredBank*) @ 0x00C2BD90.
+-// Vtables: PKCDeferredBank 0x012B29F8, the two holders 0x012B29B0 / 0x012B28D8, the rule set 0x012B2F0C, the quad 0x012B4630.
+-// Layout: retail, local (the Ego_r.pdb CTCDiceGame is 24 bytes, so the earlier CTCDiceGame attribution of this vptr-0x012B29F8 class was
+-// unverified; names are descriptive): parent +0x04, game state +0x08, controller +0x0c,
+-// holders +0x10 / +0x40 (vptr, buffer pointer, 0x28-byte rule set), seed pair +0x70, quads +0x78/+0x84/+0x90, +0x9c/+0xa0 zero.
+-// Shape: the base is an empty polymorphic shell (EH state 0, its vptr store dead) and the parent is the derived class's first
+-// member: a base that owns the parent hoists the argument load above the `this` spill. Each holder is a polymorphic base taking
+-// the inline storage's address plus the storage member (EH states 1/3 partial, 2/4 complete); the seed pair has a trivial dtor.
+-class CThing;
+-struct CDiceGameSetup { long Value; };
+-struct CDiceRuleSet {                                       // 0x28 bytes
+-    CDiceRuleSet(long n);                                   // 0x00C194F0
+-    virtual ~CDiceRuleSet();
+-    unsigned char _pad04[0x24];
+-};
+-struct CDiceRuleHolderBase {
+-    CDiceRuleHolderBase(CDiceRuleSet* rules) : Rules(rules) { }
+-    virtual ~CDiceRuleHolderBase() { }
+-    CDiceRuleSet* Rules;
+-};
+-struct CDiceRuleHolderA : CDiceRuleHolderBase {
+-    CDiceRuleHolderA() : CDiceRuleHolderBase(&Storage), Storage(0) { }
+-    virtual ~CDiceRuleHolderA() { }
+-    CDiceRuleSet Storage;
+-};
+-struct CDiceRuleHolderB : CDiceRuleHolderBase {
+-    CDiceRuleHolderB() : CDiceRuleHolderBase(&Storage), Storage(0) { }
+-    virtual ~CDiceRuleHolderB() { }
+-    CDiceRuleSet Storage;
+-};
+-struct CDiceSeedPair {
+-    CDiceSeedPair(long a, long b);                          // 0x00C2D0C0
+-    long A, B;
+-};
+-struct CFlagOverride {
+-    CFlagOverride();                                            // 0x00C2C6B0
+-    virtual ~CFlagOverride();
+-    short V[4];
+-};
+-class PKCDeferredBank;
+-struct CDiceGameState {
+-    CDiceGameState(PKCDeferredBank* game, long value);          // 0x00C2A8C0
+-    unsigned char _pad[0xd4];
+-};
+-struct CDiceController {
+-    CDiceController(PKCDeferredBank* game);                     // 0x00C2BD90
+-    unsigned char _pad[0x64];
+-};
+-struct CTCBaseShell {
+-    CTCBaseShell() { }
+-    virtual ~CTCBaseShell() { }
+-};
+-class PKCDeferredBank : public CTCBaseShell { public:
+-    CThing* ParentThing;
+-    PKCDeferredBank(CThing* parent, const CDiceGameSetup* setup, long seed);
+-    virtual ~PKCDeferredBank();
+-    CDiceGameState*  State;                                 // +0x08
+-    CDiceController* Controller;                            // +0x0c
+-    CDiceRuleHolderA HolderA;                               // +0x10
+-    CDiceRuleHolderB HolderB;                               // +0x40
+-    CDiceSeedPair    Seed;                                  // +0x70
+-    CFlagOverride        QuadA;                                 // +0x78
+-    CFlagOverride        QuadB;                                 // +0x84
+-    CFlagOverride        QuadC;                                 // +0x90
+-    long             Field9C;                               // +0x9c
+-    long             FieldA0;                               // +0xa0
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14E40, 323 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B29F8 (LHA::CAtmosSystem, slot for slot). Class: libpk/CSoundAtmos.h.
++// Naming (kit R1_LIST_OWNERS, 2026-12-24): the self was ??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z.
++#include "engine/LHA_CSystem.h"
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ 
+-PKCDeferredBank::PKCDeferredBank(CThing* parent, const CDiceGameSetup* setup, long seed)
+-    : ParentThing(parent), State(0), Controller(0), Seed(0, seed), Field9C(0), FieldA0(0)
++
++PKCDeferredBank::PKCDeferredBank(CSoundSystem* system, const LHA::CInitialiseAtmosOptions& options, int limit)
++    : m_pSoundSystem(system), m_pResources(0), m_pInstances(0), m_atmospheres(0), m_channels(0), m_limits(0, limit), m_sfxDampingDistance(0.0f), m_sfxDampingWeight(0.0f)
+ {
+-    State = new CDiceGameState(this, setup->Value);
+-    Controller = new CDiceController(this);
+-}
+\ No newline at end of file
++    m_pResources = new CResourceRegistry(this, options.GameMap);
++    m_pInstances = new CInstanceRegistry(this);
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14f90.cpp b/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14f90.cpp
+index 68f5c390a0..1a904e93d0 100644
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14f90.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14f90.cpp
+@@ -1,84 +1,20 @@
+-// PKCDeferredBank::~PKCDeferredBank() -- destructor of the libpk deferred-bank object (vtable 0x012B29F8): delete every data object holder A yields, delete the controller and the game state (clearing the pointers), then the members die in reverse order
+-// Name: 0x00C14A50 is PKCDeferredBank::DeleteAtmos(LHA::CAtmos*): it deletes its argument through slot 7, ~CAtmos in the LHA::CAtmos type record.
++// PKCDeferredBank::~PKCDeferredBank() -- deletes the atmospheres and both registries
+ // Leaf: ??1PKCDeferredBank@@UAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14F90, 248 bytes (+ int3 padding), plain `ret`; called only by its scalar
+-//   deleting destructor 0x00C15A10. Identity: the destructor stores 0x012B29F8 first, the vtable of PKCDeferredBank (landed
+-//   ctor 0x00C14E40, naming wave 13; libpk has no RTTI/PDB, names descriptive as that ctor's model). The manifest label
+-//   "CTCDiceGame::~CTCDiceGame" is propagated.
+-// Callees: holder A's virtual slot 11 (+0x2c, next data object), PKCDeferredBank::DeleteAtmos 0x00C14A50 (landed), the
+-//   controller / game-state destructors 0x00C2BE10 / 0x00C2A9B0 with operator delete 0x00BFE9BC, the holders' storage
+-//   destructor PKCTRRedblackTree::~PKCTRRedblackTree 0x00C19250 (bound spelling; the ctor model calls the class CDiceRuleSet).
+-// Layout (the landed ctor): base shell (vtable 0x012B27E0), parent +0x04, game state +0x08, controller +0x0c, holder A +0x10
+-//   (vtable 0x012B29B0, base 0x012B1AB0, storage +8), holder B +0x40 (0x012B28D8, same base), seed pair +0x70, three quads
+-//   +0x78 / +0x84 / +0x90 (base vtable 0x012B2828: the derived quad's dtor store is dead).
+-// Shape: /EHsc destructor (the member destructors are the unwind states); `while (data = HolderA.Next()) DeleteAtmos(data)`;
+-//   each owned pointer deleted then cleared; members die in reverse order with their own vtable resets.
+-class CThing;
+-namespace LHA { class CAtmos; }                              // the argument of DeleteAtmos
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-class CDiceRuleHolderBase {                                  // vtable 0x012B1AB0
+-public:
+-    virtual ~CDiceRuleHolderBase() { }
+-    PKCTRRedblackTree* Rules;                                // +0x04
+-};
+-class CDiceRuleHolderA : public CDiceRuleHolderBase {        // vtable 0x012B29B0
+-public:
+-    virtual ~CDiceRuleHolderA() { }
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+-    virtual LHA::CAtmos* Next();                          // slot 11 (+0x2c)
+-    PKCTRRedblackTree Storage;                               // +0x08
+-};
+-class CDiceRuleHolderB : public CDiceRuleHolderBase {        // vtable 0x012B28D8
+-public:
+-    virtual ~CDiceRuleHolderB() { }
+-    PKCTRRedblackTree Storage;                               // +0x08
+-};
+-class CDiceSeedPair { public: long A, B; };
+-class CDiceQuadBase {                                        // vtable 0x012B2828
+-public:
+-    virtual ~CDiceQuadBase() { }
+-};
+-class CDiceQuad : public CDiceQuadBase {                     // vtable 0x012B4630
+-public:
+-    virtual ~CDiceQuad() { }
+-    short V[4];
+-};
+-class CDiceGameState { public: ~CDiceGameState(); };         // 0x00C2A9B0
+-class CDiceController { public: ~CDiceController(); };       // 0x00C2BE10
+-class CTCBaseShell {                                         // vtable 0x012B27E0
+-public:
+-    virtual ~CTCBaseShell() { }
+-};
+-class PKCDeferredBank : public CTCBaseShell {                // vtable 0x012B29F8
+-public:
+-    virtual ~PKCDeferredBank();
+-    void DeleteAtmos(LHA::CAtmos* data);                   // 0x00C14A50
+-    CThing*          ParentThing;                            // +0x04
+-    CDiceGameState*  State;                                  // +0x08
+-    CDiceController* Controller;                             // +0x0c
+-    CDiceRuleHolderA HolderA;                                // +0x10
+-    CDiceRuleHolderB HolderB;                                // +0x40
+-    CDiceSeedPair    Seed;                                   // +0x70
+-    CDiceQuad        QuadA;                                  // +0x78
+-    CDiceQuad        QuadB;                                  // +0x84
+-    CDiceQuad        QuadC;                                  // +0x90
+-    long             Field9C;                                // +0x9c
+-    long             FieldA0;                                // +0xa0
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14F90, 248 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Table 0x012B29F8. Class: libpk/CSoundAtmos.h.
++#define FABLE_RETAIL_FLAG_OVERRIDE_DESTRUCTOR_INLINE
++void __cdecl operator delete(void* block) throw();                      // MSVCR71 import thunk 0x00BFE9BC
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ 
+ PKCDeferredBank::~PKCDeferredBank()
+ {
+-    LHA::CAtmos* data;
+-    while ((data = HolderA.Next()) != 0)
+-        DeleteAtmos(data);
+-    delete Controller;
+-    Controller = 0;
+-    delete State;
+-    State = 0;
+-}
+\ No newline at end of file
++    CSoundAtmos* atmos;
++    while ((atmos = m_atmospheres.GetFirst()) != 0)
++        DeleteAtmos(atmos);
++    delete m_pInstances;
++    m_pInstances = 0;
++    delete m_pResources;
++    m_pResources = 0;
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCC_00c14b50.cpp b/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCC_00c14b50.cpp
+index b21202ca4c..1c251395a6 100644
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCC_00c14b50.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCC_00c14b50.cpp
+@@ -1,48 +1,19 @@
+-// PKCDeferredBank::SetOptionCC(bool value) -- under the global profile lock, store a boolean option into the shared settings record and mark the record dirty when the value changes
+-// Grade: RELOCATION_MATCH -- early return out of the guarded scope keeps retail's /EHsc frame (was DIFFER 66v109 with a
+-//   nested if)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14B50, 108 bytes (+4 int3), __fastcall, ret 4; vtable 0x012B29F8 slot 1 (no RTTI).
++// PKCDeferredBank::MuteMaps(bool) -- under the library's lock, mutes the maps or lets them sound again; a change marks the map system as changed
++// Leaf: ?MuteMaps@PKCDeferredBank@@UAEX_N@Z
+ // Flags: /EHsc
+-// Leaf: SetOptionCC
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy). Spellings unified: 0143bb14: ?g_settingsLock@@3UPKCCriticalSection@@A -> ?g_settingsLock@@3VPKCCriticalSection@@A; 00c0ffc0: ??0PKCProtectionInstance@@QAE@PAUPKCCriticalSection@@@Z -> ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+-// The catalog label (CBankFileAsyncData::OnFileReadCompletion) is propagated: the row is reached only through
+-// slot 1 of the unnamed vtable at 0x012B29F8 (its twin, slot 2, sets the neighbouring byte); the class is named
+-// by its vtable.
+-// Class (naming wave 13, owner decision 2026-11-01): PKCDeferredBank, the libpk deferred-bank object whose third vtable is
+-//   0x012B29F8 (built by 0x00C14E40, destroyed by 0x00C14F90); descriptive, libpk has no RTTI and no class strings.
+-// Callees: PKCProtectionInstance::PKCProtectionInstance 0x00C0FFC0 (on the global lock object @ 0x0143BB14) and ~PKCProtectionInstance 0x00C0FFE0
+-// (GOTCHAS 23f: an 8-byte guard -- critical section and entry tick; trace string .\PKCProtectionInstance.cpp).
+-// Layout (by use): the shared settings record pointer at +8; the record keeps a dirty flag at +4 and this
+-// option byte at +cc.
+-// Shape: early return out of the guarded scope -- the second exit keeps the /EHsc frame (fs:[0] chain, one state -1
+-// store hoisted above the branch and a single destructor call); the compare loads the record byte
+-// before the argument, the record pointer is re-read for each store, and the lock dies on both paths.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14B50, 109 bytes.
++// Identity: slot 1 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?SetOptionCC@PKCDeferredBank@@UAEX_N@Z.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_settingsLock;          // 0x0143BB14
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct SSettingsRecord {
+-    unsigned long m_00;
+-    bool m_dirty;                                  // +0x04
+-    unsigned char _pad_0x05[0xc7];
+-    bool m_optionCC;                               // +0xCC
+-    bool m_optionCD;                               // +0xCD
+-};
+-
+-class PKCDeferredBank {
+-public:
+-    virtual void v00();
+-    virtual void SetOptionCC(bool value);          // slot 1
+-    virtual void SetOptionCD(bool value);          // slot 2
+-    unsigned long m_04;                            // +0x04
+-    SSettingsRecord* m_pSettings;                  // +0x08
+-};
+-
+-void PKCDeferredBank::SetOptionCC(bool value)
++void PKCDeferredBank::MuteMaps(bool mute)
+ {
+-    PKCProtectionInstance lock(&g_settingsLock);
+-    if (m_pSettings->m_optionCC == value)
++    PKCProtectionInstance lock(&g_lock_0143bb14);
++    if (m_pResources->m_bMuted == mute)
+         return;
+-    m_pSettings->m_optionCC = value;
+-    m_pSettings->m_dirty = true;
+-}
+\ No newline at end of file
++    m_pResources->m_bMuted = mute;
++    m_pResources->m_bDirty = true;
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCD_00c14bc0.cpp b/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCD_00c14bc0.cpp
+index c26ed75491..fa64360b50 100644
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCD_00c14bc0.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_SetOptionCD_00c14bc0.cpp
+@@ -1,48 +1,19 @@
+-// PKCDeferredBank::SetOptionCD(bool value) -- under the global profile lock, store a boolean option into the shared settings record and mark the record dirty when the value changes
+-// Grade: RELOCATION_MATCH -- early return out of the guarded scope keeps retail's /EHsc frame (was DIFFER 66v109 with a
+-//   nested if)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14BC0, 108 bytes (+4 int3), __fastcall, ret 4; vtable 0x012B29F8 slot 2 (no RTTI).
++// PKCDeferredBank::FreezeMaps(bool) -- under the library's lock, freezes the maps or lets them go on; a change marks the map system as changed
++// Leaf: ?FreezeMaps@PKCDeferredBank@@UAEX_N@Z
+ // Flags: /EHsc
+-// Leaf: SetOptionCD
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy). Spellings unified: 0143bb14: ?g_settingsLock@@3UPKCCriticalSection@@A -> ?g_settingsLock@@3VPKCCriticalSection@@A; 00c0ffc0: ??0PKCProtectionInstance@@QAE@PAUPKCCriticalSection@@@Z -> ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+-// The catalog label (CBankFileAsyncData::OnFileReadCompletion) is propagated: the row is reached only through
+-// slot 2 of the unnamed vtable at 0x012B29F8 (its twin, slot 1, sets the neighbouring byte); the class is named
+-// by its vtable.
+-// Class (naming wave 13, owner decision 2026-11-01): PKCDeferredBank, the libpk deferred-bank object whose third vtable is
+-//   0x012B29F8 (built by 0x00C14E40, destroyed by 0x00C14F90); descriptive, libpk has no RTTI and no class strings.
+-// Callees: PKCProtectionInstance::PKCProtectionInstance 0x00C0FFC0 (on the global lock object @ 0x0143BB14) and ~PKCProtectionInstance 0x00C0FFE0
+-// (GOTCHAS 23f: an 8-byte guard -- critical section and entry tick; trace string .\PKCProtectionInstance.cpp).
+-// Layout (by use): the shared settings record pointer at +8; the record keeps a dirty flag at +4 and this
+-// option byte at +cd.
+-// Shape: early return out of the guarded scope -- the second exit keeps the /EHsc frame (fs:[0] chain, one state -1
+-// store hoisted above the branch and a single destructor call); the compare loads the record byte
+-// before the argument, the record pointer is re-read for each store, and the lock dies on both paths.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14BC0, 109 bytes.
++// Identity: slot 2 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?SetOptionCD@PKCDeferredBank@@UAEX_N@Z.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_settingsLock;          // 0x0143BB14
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct SSettingsRecord {
+-    unsigned long m_00;
+-    bool m_dirty;                                  // +0x04
+-    unsigned char _pad_0x05[0xc7];
+-    bool m_optionCC;                               // +0xCC
+-    bool m_optionCD;                               // +0xCD
+-};
+-
+-class PKCDeferredBank {
+-public:
+-    virtual void v00();
+-    virtual void SetOptionCC(bool value);          // slot 1
+-    virtual void SetOptionCD(bool value);          // slot 2
+-    unsigned long m_04;                            // +0x04
+-    SSettingsRecord* m_pSettings;                  // +0x08
+-};
+-
+-void PKCDeferredBank::SetOptionCD(bool value)
++void PKCDeferredBank::FreezeMaps(bool freeze)
+ {
+-    PKCProtectionInstance lock(&g_settingsLock);
+-    if (m_pSettings->m_optionCD == value)
++    PKCProtectionInstance lock(&g_lock_0143bb14);
++    if (m_pResources->m_bFrozen == freeze)
+         return;
+-    m_pSettings->m_optionCD = value;
+-    m_pSettings->m_dirty = true;
+-}
+\ No newline at end of file
++    m_pResources->m_bFrozen = freeze;
++    m_pResources->m_bDirty = true;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c147f0_00c147f0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c147f0_00c147f0.cpp
+index 7c65f9e6cc..7744a26640 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c147f0_00c147f0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c147f0_00c147f0.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetMemberAddress_00c147f0@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c147f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x78. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x78];
+-    Sub field;
+-    Sub* GetMemberAddress_00c147f0();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c147f0() { return &this->field; }
+\ No newline at end of file
++// PKCDeferredBank::GetGeneralMixerConfiguration() -- the fader settings for everything the atmospheres play
++// Leaf: ?GetGeneralMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C147F0, 4 bytes.
++// Identity: slot 11 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?GetMemberAddress_00c147f0@T@@QAEPAUSub@@XZ.
++#include "libpk/CSoundAtmos.h"
++
++LHA::CMixerConfiguration* PKCDeferredBank::GetGeneralMixerConfiguration()
++{
++    return &m_generalMixer;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c14800_00c14800.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c14800_00c14800.cpp
+index a5de96e078..33b096ef10 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c14800_00c14800.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c14800_00c14800.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetMemberAddress_00c14800@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c14800 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x84. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x84];
+-    Sub field;
+-    Sub* GetMemberAddress_00c14800();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c14800() { return &this->field; }
+\ No newline at end of file
++// PKCDeferredBank::GetAmbientMixerConfiguration() -- the fader settings for ambient sounds
++// Leaf: ?GetAmbientMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14800, 7 bytes.
++// Identity: slot 12 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?GetMemberAddress_00c14800@T@@QAEPAUSub@@XZ.
++#include "libpk/CSoundAtmos.h"
++
++LHA::CMixerConfiguration* PKCDeferredBank::GetAmbientMixerConfiguration()
++{
++    return &m_ambientMixer;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c14810_00c14810.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c14810_00c14810.cpp
+index 159b6cdbb1..c509e9c6fd 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c14810_00c14810.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c14810_00c14810.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetMemberAddress_00c14810@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c14810 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x90. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x90];
+-    Sub field;
+-    Sub* GetMemberAddress_00c14810();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c14810() { return &this->field; }
+\ No newline at end of file
++// PKCDeferredBank::GetSFXMixerConfiguration() -- the fader settings for sound effects
++// Leaf: ?GetSFXMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14810, 7 bytes.
++// Identity: slot 13 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?GetMemberAddress_00c14810@T@@QAEPAUSub@@XZ.
++#include "libpk/CSoundAtmos.h"
++
++LHA::CMixerConfiguration* PKCDeferredBank::GetSFXMixerConfiguration()
++{
++    return &m_sfxMixer;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp
+index c54895fe1a..909b17e38e 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp
+@@ -1,17 +1,13 @@
+-// Leaf: ?ForwardToMember_00c14c30@T@@QAEXXZ
+-// Name: ForwardToMember_00c14c30 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00c088d0(); };
+-struct T {
+-    char pad[0x4];
+-    Sub* sub;
+-    void ForwardToMember_00c14c30();
+-};
+-#pragma pack(pop)
+-void T::ForwardToMember_00c14c30() { this->sub->Run_00c088d0(); }
+\ No newline at end of file
++// PKCDeferredBank::DeleteMe() -- the sound system deletes its atmosphere system, this object
++// Leaf: ?DeleteMe@PKCDeferredBank@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14C30, 8 bytes.
++// Identity: slot 10 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ForwardToMember_00c14c30@T@@QAEXXZ.
++#include "libpk/CSoundAtmos.h"
++#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
++#include "libpk/CSoundSystem.h"
++
++void PKCDeferredBank::DeleteMe()
++{
++    m_pSoundSystem->DeleteAtmosSystem();
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Add00c149e0_00c149e0.cpp b/rebuild/src/compiled/00/c1/unattributed_Add00c149e0_00c149e0.cpp
+index 868af98975..f809cadc2a 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Add00c149e0_00c149e0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Add00c149e0_00c149e0.cpp
+@@ -1,22 +1,15 @@
++// PKCDeferredBank::RemoveMapHandle(unsigned int) -- under the library's lock, takes the entry with this handle out of the map system
+ // Leaf: ?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z
+-// Flags: /O2 /Oy /W3 /EHsc
+-// Retail 0x00C149E0. one-source:LHA::CAtmosSystem::RemoveMapHandle, FableWin TPI 70afa and Ego_r 62bce, slot 6. Slot 6 at 012b29f8. Passes the handle to 00c2a6d0 on the registry at +8 to release the entry. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C149E0, 97 bytes.
++// Identity: slot 6 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;
+-
+-// The bound registry helper takes one opaque word. The public interface names the handle.
+-struct CTarget_00c149e0 {
+-    void Add(void*);
+-};
+-
+-struct PKCDeferredBank {
+-    virtual void RemoveMapHandle(unsigned int handle);
+-    unsigned char _pad[4];
+-    CTarget_00c149e0* Registry;  // +8
+-};
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ void PKCDeferredBank::RemoveMapHandle(unsigned int handle)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    Registry->Add(reinterpret_cast<void*>(handle));
++    m_pResources->ReleaseByKey(handle);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_HasContainmentVolume00c14970_00c14970.cpp b/rebuild/src/compiled/00/c1/unattributed_HasContainmentVolume00c14970_00c14970.cpp
+index a85ef11a54..5b41e9285c 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_HasContainmentVolume00c14970_00c14970.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_HasContainmentVolume00c14970_00c14970.cpp
+@@ -1,22 +1,15 @@
++// PKCDeferredBank::IsMapHandleActive(unsigned int) -- under the library's lock, whether the map system still has an entry with this handle
+ // Leaf: ?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z
+-// Flags: /O2 /Oy /W3 /EHsc
+-// Retail 0x00C14970. one-source:LHA::CAtmosSystem::IsMapHandleActive, FableWin TPI 70afa and Ego_r 62bce, slot 5. Slot 5 at 012b29f8. Passes the handle to 00c2a320 on the map registry at +8 and returns its boolean result. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14970, 103 bytes.
++// Identity: slot 5 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;
+-
+-// The bound registry helper takes one opaque word. The public interface names the handle.
+-struct CTarget_00c14970 {
+-    bool Has(void*);
+-};
+-
+-struct PKCDeferredBank {
+-    virtual bool IsMapHandleActive(unsigned int handle);
+-    unsigned char _pad[4];
+-    CTarget_00c14970* Registry;  // +8
+-};
++extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ bool PKCDeferredBank::IsMapHandleActive(unsigned int handle)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return Registry->Has(reinterpret_cast<void*>(handle));
++    return m_pResources->HasEntry(handle);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Query00c14ca0_00c14ca0.cpp b/rebuild/src/compiled/00/c1/unattributed_Query00c14ca0_00c14ca0.cpp
+index 345c4b5d81..2607de3a9a 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Query00c14ca0_00c14ca0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Query00c14ca0_00c14ca0.cpp
+@@ -1,37 +1,14 @@
++// PKCDeferredBank::GetAtmosCount() -- under the library's lock, how many atmospheres there are
+ // Leaf: ?GetAtmosCount@PKCDeferredBank@@UAEIXZ
+-// Flags: /O2 /Oy /W3 /EHsc
+-// Retail 0x00C14CA0. one-source:LHA::CAtmosSystem::GetAtmosCount, FableWin TPI 70afa and Ego_r 62bce, slot 15. Slot 15 at 012b29f8 matches the LHA::CAtmosSystem declaration. Reads the list at +0x10 through count slot 15. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14CA0, 95 bytes.
++// Identity: slot 15 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CAtmosList {             // polymorphic member at +0x10
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void v09();
+-    virtual void v10();
+-    virtual void v11();
+-    virtual void v12();
+-    virtual void v13();
+-    virtual void v14();
+-    virtual unsigned int GetCount();                  // slot 15
+-};
+-
+-struct PKCDeferredBank {
+-    unsigned char _pad[0x0c];
+-    CAtmosList m_target;         // +0x10
+-    virtual unsigned int GetAtmosCount();
+-};
+-
+ unsigned int PKCDeferredBank::GetAtmosCount()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return m_target.GetCount();
+-}
+\ No newline at end of file
++    return m_atmospheres.GetCount();
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Query00c14d00_00c14d00.cpp b/rebuild/src/compiled/00/c1/unattributed_Query00c14d00_00c14d00.cpp
+index 0062a241b7..9861ce8eba 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Query00c14d00_00c14d00.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Query00c14d00_00c14d00.cpp
+@@ -1,36 +1,14 @@
++// PKCDeferredBank::GetAtmos(unsigned int) -- under the library's lock, one atmosphere by its place in the list
+ // Leaf: ?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z
+-// Flags: /O2 /Oy /W3 /EHsc
+-// Retail 0x00C14D00. one-source:LHA::CAtmosSystem::GetAtmos, FableWin TPI 70afa and Ego_r 62bce, slot 16. Slot 16 at 012b29f8 matches the LHA::CAtmosSystem declaration. Calls the indexed retrieval slot 13 of the same list at +0x10. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
+-namespace LHA { class CAtmos; }
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14D00, 102 bytes.
++// Identity: slot 16 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++#include "libpk/CSoundAtmos.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CAtmosList {             // polymorphic member at +0x10
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void v09();
+-    virtual void v10();
+-    virtual void v11();
+-    virtual void v12();
+-    virtual LHA::CAtmos* GetItemByIndex(unsigned int value);       // slot 13
+-};
+-
+-struct PKCDeferredBank {
+-    unsigned char _pad[0x0c];
+-    CAtmosList m_target;         // +0x10
+-    virtual LHA::CAtmos* GetAtmos(unsigned int value);
+-};
+-
+-LHA::CAtmos* PKCDeferredBank::GetAtmos(unsigned int value)
++LHA::CAtmos* PKCDeferredBank::GetAtmos(unsigned int index)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return m_target.GetItemByIndex(value);
+-}
+\ No newline at end of file
++    return m_atmospheres.GetItemByIndex(index);
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Transfer00c148c0_00c148c0.cpp b/rebuild/src/compiled/00/c1/unattributed_Transfer00c148c0_00c148c0.cpp
+index 1e33031534..1566dd38ab 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Transfer00c148c0_00c148c0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Transfer00c148c0_00c148c0.cpp
+@@ -1,25 +1,16 @@
+-// CPersistContext_00c148c0::Transfer(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the object at +8 receives both arguments out of line (@ 0x00C2A300)
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C148C0, oracle length 102 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[b] ; mov ecx,[a] ; push eax ; push ecx ; mov ecx,[esi+8] ; mov dword ptr [esp+1Ch],0 ; call CTarget::Transfer ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 8
+-// The scoped-lock shape with two forwarded arguments. The manifest label is propagated; the
+-// class is named by address.
++// PKCDeferredBank::SetMapHandleGain(unsigned int, float) -- under the library's lock, the gain of one map entry
++// Leaf: ?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C148C0, 102 bytes.
++// Identity: slot 4 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?Transfer@CPersistContext_00c148c0@@QAEXPAX0@Z.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-
+-struct CTarget_00c148c0 {
+-    void Transfer(void* a, void* b);       // 0x00C2A300
+-};
+-
+-struct CPersistContext_00c148c0 {
+-    unsigned char _pad[8];
+-    CTarget_00c148c0* m_pTarget;           // +8
+-    void Transfer(void* a, void* b);
+-};
+-
+-void CPersistContext_00c148c0::Transfer(void* a, void* b)
++void PKCDeferredBank::SetMapHandleGain(unsigned int handle, float gain)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    m_pTarget->Transfer(a, b);
+-}
+\ No newline at end of file
++    m_pResources->SetEntryValue(handle, gain);
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp
+index 95f03bfc93..eba384287f 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// CResourceEntry's deleting destructor
++// Leaf: ??_GCResourceWorld@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AA70, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C36590.
++// Naming (kit R1_LIST_OWNERS, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#include "libpk/CResourceLists.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36590(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
++void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++// Fidelity: scaffolding, not retail: a delete makes this object emit the deleting destructor. File-local; never called.
++void Delete(CResourceWorld* object)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c36590(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    delete object;
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
+index 2c684dd252..ccf866510f 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// CGridCursor's deleting destructor
++// Leaf: ??_GCGridCursor@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AA90, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C37130.
++// Naming (kit R1_LIST_OWNERS, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#include "libpk/CGridCursor.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37130(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
++void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++// Fidelity: scaffolding, not retail: a delete makes this object emit the deleting destructor. File-local; never called.
++void Delete(CGridCursor* object)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c37130(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    delete object;
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0.cpp
+index b009bc868e..9c735b7819 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0.cpp
+@@ -1,15 +1,17 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c2bea0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor; no reference found by gtable.py; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c37da0(); void* ScalarDeletingDestructor_00c2bea0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2bea0(unsigned flags) {
+-    this->Dtor_00c37da0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CSoundEmitter's deleting destructor
++// Leaf: ??_GCSoundEmitter@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2BEA0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C37DA0.
++// Naming (kit R1_LIST_OWNERS, 2026-12-24): the self was ?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z.
++#define FABLE_RETAIL_CSOUNDEMITTER_LIFETIME
++#include "libpk/CSoundEmitter.h"
++
++void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
++
++namespace {
++// Fidelity: scaffolding, not retail: a delete makes this object emit the deleting destructor. File-local; never called.
++void Delete(CSoundEmitter* object)
++{
++    delete object;
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CResourceRegistry_HasEntry_00c2a320.cpp b/rebuild/src/compiled/00/c2/CResourceRegistry_HasEntry_00c2a320.cpp
+index 34dc2a779a..84934262da 100644
+--- a/rebuild/src/compiled/00/c2/CResourceRegistry_HasEntry_00c2a320.cpp
++++ b/rebuild/src/compiled/00/c2/CResourceRegistry_HasEntry_00c2a320.cpp
+@@ -1,37 +1,12 @@
+-// CResourceRegistry::HasEntry(unsigned long key) -- true when the entry list (+0x68) holds the key
+-// Leaf: HasEntry
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A320, length 32 bytes (23 + int3 padding), `ret 4`.
+-// Caller: the owner's locked query @ 0x00C14970 (`mov bl,al`: a bool result). Callee: the entry list's virtual Find (slot 17).
+-// Layout: the registry of the landed ReleaseByKey @ 0x00C2A6D0 (same TU): an embedded polymorphic keyed list at +0x68
+-//   (entries by key) and a second one at +0x98 (entries by owner), both searched through virtual slot 17 (+0x44,
+-//   Find(const key&) -> entry or null). No PDB covers libpk: the names are descriptive.
+-// Shape: the pointer-to-bool conversion is `neg eax ; sbb eax,eax ; neg eax`.
+-struct CResourceEntry {                      // a registry entry (owner word +0x00)
+-    unsigned char _pad_0x000[0x160];
+-    long          m_value;                  // +0x160
+-};
++// CResourceRegistry::HasEntry(unsigned long) -- true when the list by handle holds an entry with this handle
++// Leaf: ?HasEntry@CResourceRegistry@@QAE_NK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2A320, 23 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Only caller: PKCDeferredBank::IsMapHandleActive 0x00C14970, which returns a bool. The list is asked through its slot 17.
++// Shape: the conversion of the pointer to bool is `neg eax ; sbb eax,eax ; neg eax`.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ 
+-struct CRegistryMap {                       // libpk keyed list (polymorphic)
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16();
+-    virtual CResourceEntry* Find(const unsigned long& key);   // slot 17 (+0x44)
+-};
+-
+-struct CResourceRegistry {
+-    unsigned char _pad_0x00[0x68];
+-    CRegistryMap  m_entries;                // +0x68 entries by key
+-    unsigned char _pad_0x6c[0x2c];
+-    CRegistryMap  m_byOwner;                // +0x98 entries by owner
+-    void ReleaseEntry(CResourceEntry* entry);                  // 0x00C2A5C0
+-    void SetEntryValue(unsigned long key, long value);
+-    bool HasEntry(unsigned long key);
+-    void ReleaseOwnerEntries(void* owner);
+-};
+-
+-bool CResourceRegistry::HasEntry(unsigned long key)
++bool CResourceRegistry::HasEntry(unsigned long handle)
+ {
+-    return m_entries.Find(key) != 0;
+-}
+\ No newline at end of file
++    return m_byHandle.FindByKey(handle) != 0;
++}
+diff --git a/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseByKey_00c2a6d0.cpp b/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseByKey_00c2a6d0.cpp
+index bc4662cf19..63ba7dc27e 100644
+--- a/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseByKey_00c2a6d0.cpp
++++ b/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseByKey_00c2a6d0.cpp
+@@ -2,31 +2,19 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A6D0, length 33 bytes (48 with padding). Catalog label
+ // "CTCGraphicAppearanceMultipleStaticMeshes::OnCreate" is propagated and wrong: this is third-party library code in the
+ // 0x00C0xxxx..0x00C3xxxx block (operator delete @ 0x00BFE9BC), reached only from 0x00C14A19 under a scoped lock.
+-// Callees: the embedded map's virtual Find(const unsigned long* key) (slot 17, +0x44) and ReleaseEntry(void* entry)
+-// @ 0x00C2A5C0 (manifest "CTCParticleAttacher::HandleMessage", propagated: it destroys + deletes the entry and its owner
+-// node once the owner's count reaches zero).
++// Callees: the embedded map's virtual FindByKey(const unsigned long& key) (slot 17, +0x44) and ReleaseEntry(CResourceWorld* entry)
++// @ 0x00C2A5C0 (it destroys and deletes the entry, and its owner once the owner's count reaches zero).
+ // Layout: an embedded polymorphic map at +0x68 (a second one at +0x98 is used by the sibling @ 0x00C2A640).
+ // Leaf: ReleaseByKey
+ // Shape: the key's address is the incoming stack slot itself (`lea edx,[esp+8]`): the argument is passed by pointer.
+-struct CRegistryMap {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16();
+-    virtual void* Find(const unsigned long* key);       // slot 17 (+0x44)
+-};
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#define FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
++#include "libpk/CResourceRegistry.h"
+ 
+-struct CResourceRegistry {
+-    unsigned char _pad_0x00[0x68];
+-    CRegistryMap  m_entries;                            // +0x68
+-    void ReleaseEntry(void* entry);                     // 0x00C2A5C0
+-    void ReleaseByKey(unsigned long key);
+-};
+-
+-void CResourceRegistry::ReleaseByKey(unsigned long key)
++void CResourceRegistry::ReleaseByKey(unsigned long handle)
+ {
+-    void* entry = m_entries.Find(&key);
++    CResourceWorld* entry = m_byHandle.FindByKey(handle);
+     if (entry)
+         ReleaseEntry(entry);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseEntry_00c2a5c0.cpp b/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseEntry_00c2a5c0.cpp
+index 5f260b3720..b9334af6cf 100644
+--- a/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseEntry_00c2a5c0.cpp
++++ b/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseEntry_00c2a5c0.cpp
+@@ -1,5 +1,5 @@
+ // CResourceRegistry::ReleaseEntry(CResourceEntry* entry) -- destroys an entry, then destroys its owning resource map when the map's entry list reports itself empty
+-// Leaf: ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z
++// Leaf: ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A5C0, length 58 bytes. `this` is never read (`ret 4`).
+ // Naming (sweep1, 2026-10-25): was landed as CTCParticleAttacher::HandleMessage (a propagated manifest label);
+ //   descriptive (no PDB covers libpk). FINDINGS chunk 436: both callers are CResourceRegistry members -- the landed
+@@ -10,38 +10,19 @@
+ // slot 15 (+0x3c, long).
+ // Shape: the owner (the entry's first word) is read into edi before the entry dies; each `delete` is written out as the
+ // destructor call plus operator delete (no null test, `add esp,4` after each).
+-void __cdecl operator delete(void* block);          // 0x00BFE9BC
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#define FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
++#include "libpk/CResourceRegistry.h"
++void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
+ 
+-struct CEntryList {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+-    virtual long IsInUse();                         // slot 15 (+0x3c)
+-};
+-
+-struct CResourceMap {
+-    unsigned char _pad00[0x10];
+-    CEntryList    m_entries;                        // +0x10
+-    ~CResourceMap();                                // 0x00C37130
+-};
+-
+-struct CResourceEntry {
+-    CResourceMap* m_pOwner;                         // +0x00
+-    ~CResourceEntry();                              // 0x00C36590
+-};
+-
+-class CResourceRegistry {
+-public:
+-    void ReleaseEntry(CResourceEntry* entry);
+-};
+-
+-void CResourceRegistry::ReleaseEntry(CResourceEntry* entry)
++void CResourceRegistry::ReleaseEntry(CResourceWorld* entry)
+ {
+-    CResourceMap* owner = entry->m_pOwner;
+-    entry->~CResourceEntry();
++    CGridCursor* owner = entry->m_pCursor;
++    entry->~CResourceWorld();
+     operator delete(entry);
+-    if (owner->m_entries.IsInUse() == 0) {
+-        owner->~CResourceMap();
++    if (owner->Items.GetCount() == 0) {
++        owner->~CGridCursor();
+         operator delete(owner);
+     }
+ }
+diff --git a/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseOwnerEntries_00c2a640.cpp b/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseOwnerEntries_00c2a640.cpp
+index 7733336b40..2c4f4aad23 100644
+--- a/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseOwnerEntries_00c2a640.cpp
++++ b/rebuild/src/compiled/00/c2/CResourceRegistry_ReleaseOwnerEntries_00c2a640.cpp
+@@ -1,43 +1,23 @@
+-// CResourceRegistry::ReleaseOwnerEntries(void* owner) -- release every entry the owner list (+0x98) yields for the owner (ReleaseEntry each, until Find comes back empty)
++// CResourceRegistry::ReleaseOwnerEntries(void* owner) -- release every entry the owner list (+0x98) yields for the owner (ReleaseEntry each, until FindByKey comes back empty)
+ // Leaf: ReleaseOwnerEntries
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A640, length 80 bytes (73 + int3 padding), `ret 4`.
+ // Caller: the libpk owner's DeleteData @ 0x00C14A50 (call 0x00C14A5C, on the registry at +0x08 before the data object is
+-//   deleted). Callees: the owner list's virtual Find (slot 17), ReleaseEntry @ 0x00C2A5C0 (landed as
+-//   "CTCParticleAttacher::HandleMessage": it deletes the entry and its owning map once that map is empty).
++//   deleted). Callees: the owner list's virtual FindByKey (slot 17), ReleaseEntry @ 0x00C2A5C0 (it
++//   deletes the entry and its owning map once that map is empty).
+ // Layout: the registry of the landed ReleaseByKey @ 0x00C2A6D0 (same TU): an embedded polymorphic keyed list at +0x68
+ //   (entries by key) and a second one at +0x98 (entries by owner), both searched through virtual slot 17 (+0x44,
+-//   Find(const key&) -> entry or null). No PDB covers libpk: the names are descriptive.
+-// Shape: the owner is converted to the list's key type (a `const unsigned long&` parameter) in a temporary that lives in the dead argument slot and is
+-//   rebuilt for every Find (`mov [esp+14h],ebx` before each call); the loop is a rotated while on the Find result with
++//   FindByKey(const key&) -> entry or null). No PDB covers libpk: the names are descriptive (libpk/CResourceRegistry.h).
++// Shape: the owner is converted to the list's key type (a `void* const&` parameter) in a temporary that lives in the dead argument slot and is
++//   rebuilt for every FindByKey (`mov [esp+14h],ebx` before each call); the loop is a rotated while on the result with
+ //   the list pointer in esi and `this` in edi.
+-struct CResourceEntry {                      // a registry entry (owner word +0x00)
+-    unsigned char _pad_0x000[0x160];
+-    long          m_value;                  // +0x160
+-};
+-
+-struct CRegistryMap {                       // libpk keyed list (polymorphic)
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16();
+-    virtual CResourceEntry* Find(const unsigned long& key);   // slot 17 (+0x44)
+-};
+-
+-struct CResourceRegistry {
+-    unsigned char _pad_0x00[0x68];
+-    CRegistryMap  m_entries;                // +0x68 entries by key
+-    unsigned char _pad_0x6c[0x2c];
+-    CRegistryMap  m_byOwner;                // +0x98 entries by owner
+-    void ReleaseEntry(CResourceEntry* entry);                  // 0x00C2A5C0
+-    void SetEntryValue(unsigned long key, long value);
+-    bool HasEntry(unsigned long key);
+-    void ReleaseOwnerEntries(void* owner);
+-};
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#define FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
++#include "libpk/CResourceRegistry.h"
+ 
+ void CResourceRegistry::ReleaseOwnerEntries(void* owner)
+ {
+-    CResourceEntry* entry;
+-    while ((entry = m_byOwner.Find((unsigned long)owner)) != 0)
++    CResourceWorld* entry;
++    while ((entry = m_byOwner.FindByKey((void*)(unsigned long)owner)) != 0)
+         ReleaseEntry(entry);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CResourceRegistry_SetEntryValue_00c2a300.cpp b/rebuild/src/compiled/00/c2/CResourceRegistry_SetEntryValue_00c2a300.cpp
+index 9ac2b40a01..3caf8d34b5 100644
+--- a/rebuild/src/compiled/00/c2/CResourceRegistry_SetEntryValue_00c2a300.cpp
++++ b/rebuild/src/compiled/00/c2/CResourceRegistry_SetEntryValue_00c2a300.cpp
+@@ -1,40 +1,14 @@
+-// CResourceRegistry::SetEntryValue(unsigned long key, long value) -- look the key up in the entry list (+0x68) and, when an entry is found, store the value in its +0x160 word
+-// Leaf: SetEntryValue
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A300, length 32 bytes (31 + int3 padding), `ret 8`.
+-// Caller: the owner's locked forwarder @ 0x00C148C0 (landed "CPersistContext_00c148c0::Transfer": `m_pTarget->...(a, b)` under
+-//   the module lock). Callee: the entry list's virtual Find (slot 17).
+-// Layout: the registry of the landed ReleaseByKey @ 0x00C2A6D0 (same TU): an embedded polymorphic keyed list at +0x68
+-//   (entries by key) and a second one at +0x98 (entries by owner), both searched through virtual slot 17 (+0x44,
+-//   Find(const key&) -> entry or null). No PDB covers libpk: the names are descriptive.
+-// Shape: the key's address is its own incoming stack slot (`lea edx,[esp+4]`), the value read only on the found path.
+-struct CResourceEntry {                      // a registry entry (owner word +0x00)
+-    unsigned char _pad_0x000[0x160];
+-    long          m_value;                  // +0x160
+-};
++// CResourceRegistry::SetEntryValue(unsigned long, float) -- the gain of the entry with this handle, when there is one
++// Leaf: ?SetEntryValue@CResourceRegistry@@QAEXKM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2A300, 31 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Only caller: PKCDeferredBank::SetMapHandleGain 0x00C148C0, which passes the float of LHA::CAtmosSystem::SetMapHandleGain(uint, float). The list is asked through its slot 17.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?SetEntryValue@CResourceRegistry@@QAEXKJ@Z.
++#include "libpk/CSoundAtmos.h"
++#include "libpk/CResourceRegistry.h"
+ 
+-struct CRegistryMap {                       // libpk keyed list (polymorphic)
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16();
+-    virtual CResourceEntry* Find(const unsigned long& key);   // slot 17 (+0x44)
+-};
+-
+-struct CResourceRegistry {
+-    unsigned char _pad_0x00[0x68];
+-    CRegistryMap  m_entries;                // +0x68 entries by key
+-    unsigned char _pad_0x6c[0x2c];
+-    CRegistryMap  m_byOwner;                // +0x98 entries by owner
+-    void ReleaseEntry(CResourceEntry* entry);                  // 0x00C2A5C0
+-    void SetEntryValue(unsigned long key, long value);
+-    bool HasEntry(unsigned long key);
+-    void ReleaseOwnerEntries(void* owner);
+-};
+-
+-void CResourceRegistry::SetEntryValue(unsigned long key, long value)
++void CResourceRegistry::SetEntryValue(unsigned long handle, float gain)
+ {
+-    CResourceEntry* entry = m_entries.Find(key);
++    CResourceWorld* entry = m_byHandle.FindByKey(handle);
+     if (entry)
+-        entry->m_value = value;
+-}
+\ No newline at end of file
++        entry->m_gain = gain;
++}
+diff --git a/rebuild/src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp b/rebuild/src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp
+index 5f76e7a8dd..4f9e12c333 100644
+--- a/rebuild/src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp
++++ b/rebuild/src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp
+@@ -1,16 +1,17 @@
+-// CConstraintRepeat_00c38470::CConstraintRepeat_00c38470(CProgram_00c38470* program, void* target, float value) -- EH-framed constructor: stores the program and target, clears the interpolated value's angle flag, builds the +0x40 slot, resets the value, then registers with the program's update registry (+8) and its owner's constraint registry (+0x40), both virtual slot 9
+-// Name: the base is LHA::CChannel (Ego_r / FableWin type record), whose destructor 0x00C383A0 the clean-up code calls.
+-// Leaf: ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+-// Vendor naming wave V1 (one address, one name): 0x00C0B510 ?SetImmediate@CRampedParam@@QAEXM@Z (was ?Reset@CInterpolatedFloat@@QAEXM@Z); 0x00C2C6B0 ??0CFlagOverride@@QAE@XZ (was ??0CConstraintSlot_00c38470@@QAE@XZ)
++// CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos*, CDriverGroup*, float) -- a channel that plays a group of drivers with a gain; adds itself to its atmosphere's list (+8) and to the system's (+0x40)
++// Leaf: ??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+ // Flags: /EHsc
+-// Label: manifest "Matrix_Rotation::Constructor" is propagated; the vtable 0x012B53B0 and the unwind map (state 0 -> base dtor 0x00C383A0, state 1 -> +0x40 slot dtor 0x00C147D0) tie it to the landed destructor 0x00C38470 (same class model). Sole caller 0x00C2C895 allocates 0x4c bytes.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38570, 137 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B53B0, the implementation of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb). CSoundAtmos::NewChannel 0x00C2C7E0 makes it.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z.
++// The unit also emits the deleting destructor 0x00C38680, an Option S thin row of it (no home change: it is compiler-generated).
+ #define FABLE_RETAIL_FLAG_OVERRIDE_DESTRUCTOR_DECLARED
+-#include "libpk/CConstraintRepeat_00c38470.h"
++#include "libpk/CSoundAtmos.h"
+ 
+-CConstraintRepeat_00c38470::CConstraintRepeat_00c38470(CProgram_00c38470* program, void* target, float value)
+-    : m_pProgram(program), m_pTarget(target)
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain)
++    : m_pAtmos(atmos), m_pGroup(group)
+ {
+-    m_value.SetImmediate(value);
+-    m_pProgram->m_updates.Add(this);
+-    m_pProgram->m_pOwner->m_constraints.Add(this);
+-}
+\ No newline at end of file
++    m_gain.SetImmediate(gain);
++    m_pAtmos->m_channels.Add(this);
++    m_pAtmos->m_pSystem->m_channels.Add(this);
++}
+diff --git a/rebuild/src/compiled/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp b/rebuild/src/compiled/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp
+index c7dd7150f7..39382d9469 100644
+--- a/rebuild/src/compiled/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp
++++ b/rebuild/src/compiled/00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp
+@@ -1,15 +1,15 @@
+-// CConstraintRepeat_00c38470::SetGain(float gain, float time) -- under the library's lock, ramp the channel's value to the gain over the given time
+-// Leaf: ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z
++// CSoundAtmosChannel::SetGain(float, float) -- under the library's lock, lets the gain move to a new value within a time
++// Leaf: ?SetGain@CSoundAtmosChannel@@UAEXMM@Z
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38600, 104 bytes, EH-framed for the scoped lock.
+-// Name: descriptive: slot 1 of the class table 0x012B53B0; the slot is SetGain(float, float) in the LHA::CChannel type records of Ego_r.pdb and FableWin.pdb. The class carries the address of its destructor.
+-// Callee: CRampedParam::SetTarget(float target, float rate, float time) 0x00C0B570 on the member at +0x0C.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38600, 104 bytes.
++// Identity: slot 1 of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B53B0; the class name CSoundAtmosChannel is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z.
++#include "libpk/CSoundAtmos.h"
+ #include "libpk/PKCProtectionInstance.h"
+-#include "libpk/CConstraintRepeat_00c38470.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-void CConstraintRepeat_00c38470::SetGain(float gain, float time)
++void CSoundAtmosChannel::SetGain(float gain, float time)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    m_value.SetTarget(gain, 0.0f, time);
++    m_gain.SetTarget(gain, 0.0f, time);
+ }
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp
+index e5c494e10b..dbd3dba6f5 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c38470(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c38470(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CSoundAtmosChannel::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C38470 and frees the object when bit 0 of the flags is set
++// Leaf: ??_GCSoundAtmosChannel@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38680, 30 bytes.
++// Identity: slot 3 of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B53B0; the class name CSoundAtmosChannel is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row (no home change): the unit of 0x00C38570 emits this function.
++#include "../src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c38400_00c38400.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c38400_00c38400.cpp
+index 45638c097d..6d2d8c06f1 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c38400_00c38400.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c38400_00c38400.cpp
+@@ -1,10 +1,11 @@
+-// CConstraintRepeat_00c38470::GetMixerConfiguration() -- the address of the flag override at +0x40
+-// Leaf: ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38400.
+-// Name: descriptive: slot 2 of the class table 0x012B53B0; the slot is GetMixerConfiguration in the LHA::CChannel type records of Ego_r.pdb and FableWin.pdb. The class carries the address of its destructor.
+-#include "libpk/CConstraintRepeat_00c38470.h"
++// CSoundAtmosChannel::GetMixerConfiguration() -- the mixer settings at +0x40
++// Leaf: ?GetMixerConfiguration@CSoundAtmosChannel@@UAEPAVCMixerConfiguration@LHA@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38400, 4 bytes.
++// Identity: slot 2 of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B53B0; the class name CSoundAtmosChannel is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ.
++#include "libpk/CSoundAtmos.h"
+ 
+-void* CConstraintRepeat_00c38470::GetMixerConfiguration()
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration()
+ {
+-    return &m_slot;
++    return &m_mixer;
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CConstraintRepeat00c38470_00c38470.cpp b/rebuild/src/compiled/00/c3/unattributed_CConstraintRepeat00c38470_00c38470.cpp
+index ff825e2a36..67ec89f6ec 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CConstraintRepeat00c38470_00c38470.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CConstraintRepeat00c38470_00c38470.cpp
+@@ -1,46 +1,13 @@
+-// CConstraintRepeat_00c38470::~CConstraintRepeat_00c38470() -- EH-framed destructor: own vtable (0x012B53B0), unregisters from two registries of the owner's owner (virtual slot 8 of the member at +0x40 of the object at +4 of the object at +4, then slot 8 of the member at +8 of the object at +4), then the polymorphic member at +0x40 and the base restore their vtables (0x012B2828, 0x012B53A0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C38470, oracle length 100 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov eax,[esi+4] ; mov eax,[eax+4] ; mov edx,[eax+40h] ; lea ecx,[eax+40h] ; push esi ; mov dword ptr [esp+14h],1 ; call [edx+20h] ; mov eax,[esi+4] ; lea ecx,[eax+8] ; mov eax,[ecx] ; push esi ; call [eax+20h] ; mov ecx,[esp+8] ; mov dword ptr [esi+40h],offset member vtable ; mov dword ptr [esi],offset base vtable ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// EH state 1 covers the body (two tracked objects: the polymorphic member at +0x40 and the base,
+-// both with inline empty destructors that only restore their vtables). The manifest label is a
+-// propagated unwind-handler name; the classes are named by address, the registries descriptive.
+-struct CConstraintRepeat_00c38470;
+-struct CRegistry_00c38470 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void Remove(CConstraintRepeat_00c38470* constraint);   // slot 8
+-};
+-
+-struct CProgramOwner_00c38470 {
+-    unsigned char _pad[0x40];
+-    CRegistry_00c38470 m_constraints;      // +0x40
+-};
+-
+-struct CProgram_00c38470 {
+-    unsigned char _pad[4];
+-    CProgramOwner_00c38470* m_pOwner;      // +4
+-    CRegistry_00c38470 m_updates;          // +8
+-};
+-
+-struct CConstraintBase_00c38470 {          // vtable 0x012B53A0
+-    virtual void v00();
+-    ~CConstraintBase_00c38470() { }
+-};
+-
+-struct CConstraintSlot_00c38470 {          // +0x40: vtable 0x012B2828
+-    virtual void v00();
+-    ~CConstraintSlot_00c38470() { }
+-};
+-
+-struct CConstraintRepeat_00c38470 : CConstraintBase_00c38470 {   // vtable 0x012B53B0
+-    CProgram_00c38470* m_pProgram;         // +4
+-    unsigned char _pad[0x38];
+-    CConstraintSlot_00c38470 m_slot;       // +0x40
+-    ~CConstraintRepeat_00c38470();
+-};
+-
+-CConstraintRepeat_00c38470::~CConstraintRepeat_00c38470()
++// CSoundAtmosChannel::~CSoundAtmosChannel() -- takes the channel out of the system's list (+0x40) and out of its atmosphere's list (+8)
++// Leaf: ??1CSoundAtmosChannel@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38470, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C38680, slot 3 of the table 0x012B53B0.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ??1CConstraintRepeat_00c38470@@QAE@XZ.
++#include "libpk/CSoundAtmos.h"
++
++CSoundAtmosChannel::~CSoundAtmosChannel()
+ {
+-    m_pProgram->m_pOwner->m_constraints.Remove(this);
+-    m_pProgram->m_updates.Remove(this);
+-}
+\ No newline at end of file
++    m_pAtmos->m_pSystem->m_channels.Remove(this);
++    m_pAtmos->m_channels.Remove(this);
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_Register00c38410_00c38410.cpp b/rebuild/src/compiled/00/c3/unattributed_Register00c38410_00c38410.cpp
+index c73e2d67e4..f8843b07e7 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_Register00c38410_00c38410.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_Register00c38410_00c38410.cpp
+@@ -1,18 +1,15 @@
+-// CConstraintRepeat_00c38470::DeleteMe() -- under the library's lock, ask the program to remove and delete this channel
+-// Leaf: ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
++// CSoundAtmosChannel::DeleteMe() -- under the library's lock, the atmosphere deletes this channel
++// Leaf: ?DeleteMe@CSoundAtmosChannel@@UAEXXZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38410, 91 bytes, EH-framed for the scoped lock.
+-// Name: descriptive: slot 0 of the class table 0x012B53B0; the slot is DeleteMe in the LHA::CChannel type records of Ego_r.pdb and FableWin.pdb. The class carries the address of its destructor.
+-// Callee: 0x00C2C8F0 takes the channel out of the program owner's two lists and deletes it through slot 3. Its landed name is a stand-in and is used as it is.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38410, 91 bytes.
++// Identity: slot 0 of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B53B0; the class name CSoundAtmosChannel is descriptive.
++// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ.
++#include "libpk/CSoundAtmos.h"
+ #include "libpk/PKCProtectionInstance.h"
+-#include "libpk/CConstraintRepeat_00c38470.h"
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+-struct CEvent_00c2c8f0;
+-struct CCombat_00c2c8f0 { void HandleBlockParryEvent(CEvent_00c2c8f0* event); };   // 0x00C2C8F0
+-
+-void CConstraintRepeat_00c38470::DeleteMe()
++void CSoundAtmosChannel::DeleteMe()
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    reinterpret_cast<CCombat_00c2c8f0*>(m_pProgram)->HandleBlockParryEvent(reinterpret_cast<CEvent_00c2c8f0*>(this));
++    m_pAtmos->DeleteChannel(this);
+ }
+diff --git a/rebuild/tests/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0_test.cpp b/rebuild/tests/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0_test.cpp
+index 6ba9504dc6..94cb1d482a 100644
+--- a/rebuild/tests/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0_test.cpp
++++ b/rebuild/tests/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0_test.cpp
+@@ -1,11 +1,107 @@
++// Behaviour test for 0x00C088D0: the system at +0x64 is deleted through its slot 17 and the pointer cleared, under the lock; without one nothing happens. It runs the row's own code.
+ #include <cstdio>
+-static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
+-static long g_r = 0; struct D { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void k() {} virtual void l() {} virtual void m() {} virtual void n() {} virtual void o() {} virtual void p() {} virtual void q() {} virtual void R(long k) { g_r = k; } }; struct X { unsigned char p[0x64]; D* d; void F() { L l(&g_g); if (d) { d->R(1); d = 0; } } };
+-static bool Check() { D d; X x; x.d = &d; x.F(); x.F(); return g_r == 1 && x.d == 0 && g_l == 0; }
+-
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
++PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++struct SSystem : public LHA::CAtmosSystem {
++    virtual void UpdateMaps() { }  virtual void MuteMaps(bool) { }  virtual void FreezeMaps(bool) { }  virtual void SetMapSFXRangeOverrides(bool) { }  virtual void SetMapHandleGain(unsigned int, float) { }  virtual bool IsMapHandleActive(unsigned int) { return false; }
++    virtual void RemoveMapHandle(unsigned int) { }  virtual void SetMapBlendTime(float) { }  virtual void SetSFXDampingDistance(float) { }  virtual void SetSFXDampingWeight(float) { }  virtual void DeleteMe() { }
++    virtual LHA::CMixerConfiguration* GetGeneralMixerConfiguration() { return 0; }  virtual LHA::CMixerConfiguration* GetAmbientMixerConfiguration() { return 0; }  virtual LHA::CMixerConfiguration* GetSFXMixerConfiguration() { return 0; }
++    virtual LHA::CAtmos* NewAtmos() { return 0; }  virtual unsigned int GetAtmosCount() { return 0; }  virtual LHA::CAtmos* GetAtmos(unsigned int) { return 0; }  virtual ~SSystem() { Log("~system"); }
++};
++static int Check()
++{
++    CSoundSystem* sound = static_cast<CSoundSystem*>(std::calloc(1, sizeof(CSoundSystem))); sound->DeleteAtmosSystem(); if (!Said("( ) ") || g_nFreed) return 1;
++    LHA::CAtmosSystem* system = new SSystem; reinterpret_cast<LHA::CAtmosSystem**>(sound)[0x64 / 4] = system; sound->DeleteAtmosSystem();
++    if (!Said("( ~system ) ") || g_nFreed != 1 || g_freed != system || sound->Atmos != 0) return 2;
++    return 0;
++}
+ int main()
+ {
+-    if (!Check()) { std::printf("00c088d0_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c088d0 FAIL step %d\n", step); return 1; }
+     std::printf("00c088d0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820_test.cpp b/rebuild/tests/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820_test.cpp
+index dcbedd29d7..665a07a946 100644
+--- a/rebuild/tests/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820_test.cpp
++++ b/rebuild/tests/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820_test.cpp
+@@ -1,7 +1,105 @@
++// Behaviour test for 0x00C14820: the time goes to +0xc8 of the map system, and nothing else changes. It runs the row's own code.
+ #include <cstdio>
+-static int g_locks = 0, g_unlocks = 0;
+-struct CProfileLock { void* m_pSection; long m_entryTick; CProfileLock(void* s) : m_pSection(s) { ++g_locks; } ~CProfileLock() { ++g_unlocks; } };
+-static unsigned char g_section[1];
+-struct SAtmosRecord { unsigned char _pad[0xc8]; long m_atmosMode; };
+-struct CAtmosOwner { unsigned char _pad[8]; SAtmosRecord* m_pAtmos; void SetAtmosEditingMode(long mode) { CProfileLock lock(g_section); m_pAtmos->m_atmosMode = mode; } };
+-int main() { SAtmosRecord r; r.m_atmosMode = 0; CAtmosOwner o; o.m_pAtmos = &r; o.SetAtmosEditingMode(5); if (r.m_atmosMode != 5 || g_locks != 1 || g_unlocks != 1) { std::printf("00c14820_TEST FAIL\n"); return 1; } std::printf("00c14820_TEST PASS\n"); return 0; }
+\ No newline at end of file
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CAtmosOwner00c14820_SetAtmosEditingMode_00c14820.cpp"
++#include "libpk/CResourceRegistry.h"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
++PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static CResourceWorld g_entry; static int g_nFound = 0;
++void CResourceRegistry::ReleaseByKey(unsigned long handle) { Log("release"); g_a[0] = this; g_n[0] = (long)handle; }  void CResourceRegistry::ReleaseOwnerEntries(void* owner) { Log("maps"); g_a[0] = this; g_a[1] = owner; }
++bool CResourceRegistry::HasEntry(unsigned long handle) { Log("has"); g_a[0] = this; g_n[0] = (long)handle; return handle == 7; }  void CInstanceRegistry::DestroyOwnerInstances(void* owner) { Log("playing"); g_a[2] = this; g_a[3] = owner; }
++void CResourceRegistry::SetEntryValue(unsigned long handle, float gain) { Log("gain"); g_a[0] = this; g_n[0] = (long)handle; g_f[0] = gain; }
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CResourceRegistry* maps = static_cast<CResourceRegistry*>(std::malloc(sizeof(CResourceRegistry))); std::memset(maps, 0x55, sizeof(CResourceRegistry)); system->m_pResources = maps; system->m_pInstances = static_cast<CInstanceRegistry*>(std::malloc(4)); static unsigned char before[sizeof(CResourceRegistry)]; std::memcpy(before, maps, sizeof(before)); g_log[0] = 0;
++    float time = 2.5f; std::memcpy(before + 0xc8, &time, 4); system->PKCDeferredBank::SetMapBlendTime(time); if (!Said("( ) ") || !(std::memcmp(before, maps, sizeof(before)) == 0)) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c14820 FAIL step %d\n", step); return 1; }
++    std::printf("00c14820_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930_test.cpp b/rebuild/tests/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930_test.cpp
+index cebec2b507..321e045af7 100644
+--- a/rebuild/tests/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930_test.cpp
++++ b/rebuild/tests/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930_test.cpp
+@@ -1,7 +1,106 @@
++// Behaviour test for 0x00C14930: the flag at +0xce of the map system takes the value, and nothing else changes. It runs the row's own code.
+ #include <cstdio>
+-static int g_locks = 0, g_unlocks = 0;
+-struct CProfileLock { void* m_pSection; long m_entryTick; CProfileLock(void* s) : m_pSection(s) { ++g_locks; } ~CProfileLock() { ++g_unlocks; } };
+-static unsigned char g_section[1];
+-struct SAtmosRecord { unsigned char _pad[0xce]; unsigned char m_atmosFlag; };
+-struct CAtmosOwner { unsigned char _pad[8]; SAtmosRecord* m_pAtmos; void SetAtmosEditingMode(unsigned char mode) { CProfileLock lock(g_section); m_pAtmos->m_atmosFlag = mode; } };
+-int main() { SAtmosRecord r; r.m_atmosFlag = 0; CAtmosOwner o; o.m_pAtmos = &r; o.SetAtmosEditingMode(7); if (r.m_atmosFlag != 7 || g_locks != 1 || g_unlocks != 1) { std::printf("00c14930_TEST FAIL\n"); return 1; } std::printf("00c14930_TEST PASS\n"); return 0; }
+\ No newline at end of file
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CAtmosOwner00c14930_SetAtmosEditingMode_00c14930.cpp"
++#include "libpk/CResourceRegistry.h"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
++PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static CResourceWorld g_entry; static int g_nFound = 0;
++void CResourceRegistry::ReleaseByKey(unsigned long handle) { Log("release"); g_a[0] = this; g_n[0] = (long)handle; }  void CResourceRegistry::ReleaseOwnerEntries(void* owner) { Log("maps"); g_a[0] = this; g_a[1] = owner; }
++bool CResourceRegistry::HasEntry(unsigned long handle) { Log("has"); g_a[0] = this; g_n[0] = (long)handle; return handle == 7; }  void CInstanceRegistry::DestroyOwnerInstances(void* owner) { Log("playing"); g_a[2] = this; g_a[3] = owner; }
++void CResourceRegistry::SetEntryValue(unsigned long handle, float gain) { Log("gain"); g_a[0] = this; g_n[0] = (long)handle; g_f[0] = gain; }
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CResourceRegistry* maps = static_cast<CResourceRegistry*>(std::malloc(sizeof(CResourceRegistry))); std::memset(maps, 0x55, sizeof(CResourceRegistry)); system->m_pResources = maps; system->m_pInstances = static_cast<CInstanceRegistry*>(std::malloc(4)); static unsigned char before[sizeof(CResourceRegistry)]; std::memcpy(before, maps, sizeof(before)); g_log[0] = 0;
++    before[0xce] = 1; system->PKCDeferredBank::SetMapSFXRangeOverrides(true); if (!Said("( ) ") || !(std::memcmp(before, maps, sizeof(before)) == 0)) return 1;
++    before[0xce] = 0; system->PKCDeferredBank::SetMapSFXRangeOverrides(false); if (!Said("( ) ") || !(std::memcmp(before, maps, sizeof(before)) == 0)) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c14930 FAIL step %d\n", step); return 1; }
++    std::printf("00c14930_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CCombatActionBase_Clone_00c14c40_test.cpp b/rebuild/tests/00/c1/CCombatActionBase_Clone_00c14c40_test.cpp
+index b9367a308e..1829fa5d32 100644
+--- a/rebuild/tests/00/c1/CCombatActionBase_Clone_00c14c40_test.cpp
++++ b/rebuild/tests/00/c1/CCombatActionBase_Clone_00c14c40_test.cpp
+@@ -1,10 +1,103 @@
++// Behaviour test for 0x00C14C40: a new atmosphere of 0x44 bytes that knows this system. It runs the row's own code.
+ #include <cstdio>
+-static int g_c = 0; struct X { unsigned char b[0x44]; X() {} X(const X&) { ++g_c; } X* C() { return new X(*this); } };
+-static bool Check() { X x; X* y = x.C(); bool ok = y && g_c == 1; delete y; return ok; }
+-
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CCombatActionBase_Clone_00c14c40.cpp"
++#include "libpk/CResourceRegistry.h"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static CResourceWorld g_entry; static int g_nFound = 0;
++void CResourceRegistry::ReleaseByKey(unsigned long handle) { Log("release"); g_a[0] = this; g_n[0] = (long)handle; }  void CResourceRegistry::ReleaseOwnerEntries(void* owner) { Log("maps"); g_a[0] = this; g_a[1] = owner; }
++bool CResourceRegistry::HasEntry(unsigned long handle) { Log("has"); g_a[0] = this; g_n[0] = (long)handle; return handle == 7; }  void CInstanceRegistry::DestroyOwnerInstances(void* owner) { Log("playing"); g_a[2] = this; g_a[3] = owner; }
++void CResourceRegistry::SetEntryValue(unsigned long handle, float gain) { Log("gain"); g_a[0] = this; g_n[0] = (long)handle; g_f[0] = gain; }
++static unsigned int g_size = 0; void* __cdecl operator new(unsigned int size) { g_size = size; return std::calloc(1, size); }
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CResourceRegistry* maps = static_cast<CResourceRegistry*>(std::malloc(sizeof(CResourceRegistry))); std::memset(maps, 0x55, sizeof(CResourceRegistry)); system->m_pResources = maps; system->m_pInstances = static_cast<CInstanceRegistry*>(std::malloc(4)); static unsigned char before[sizeof(CResourceRegistry)]; std::memcpy(before, maps, sizeof(before)); g_log[0] = 0;
++    LHA::CAtmos* atmos = system->PKCDeferredBank::NewAtmos(); if (!atmos || static_cast<CSoundAtmos*>(atmos)->m_pSystem != system || !Said("flags ") || g_size != 0x44) return 1;
++    LHA::CAtmos* other = system->PKCDeferredBank::NewAtmos(); if (!other || other == atmos) return 2;
++    return 0;
++}
+ int main()
+ {
+-    if (!Check()) { std::printf("00c14c40_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c14c40 FAIL step %d\n", step); return 1; }
+     std::printf("00c14c40_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0_test.cpp b/rebuild/tests/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0_test.cpp
+index e97e4553ec..d13648a001 100644
+--- a/rebuild/tests/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0_test.cpp
++++ b/rebuild/tests/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0_test.cpp
+@@ -1,54 +1,99 @@
+-// Behaviour test for 00c14ad0: ReleaseTarget -- repeatedly finds an entry registered for the target and removes it from its own list, until the registry finds none
++// Behaviour test for 0x00C14AD0: every channel of the bank is deleted by its own atmosphere; the channels of another bank stay. It runs the row's own code.
+ #include <cstdio>
+-
+-struct CEntry;
+-struct CEntryList {
+-    int m_removed;
+-    void Remove(CEntry* entry);
+-};
+-struct CEntry {
+-    void* m_target;
+-    CEntryList* m_pList;
+-    bool m_linked;
+-};
+-void CEntryList::Remove(CEntry* entry) { entry->m_linked = false; ++m_removed; }
+-
+-class CRegistry {
+-public:
+-    CEntry* m_entries;
+-    int m_count;
+-    int m_queries;
+-    virtual CEntry* Find(void* const* key)
+-    {
+-        ++m_queries;
+-        for (int i = 0; i < m_count; ++i)
+-            if (m_entries[i].m_linked && m_entries[i].m_target == *key) return &m_entries[i];
+-        return 0;
+-    }
+-    CEntry* FindEntry(void* key) { return Find(&key); }
+-};
+-
+-struct CEntryOwner {
+-    CRegistry m_registry;
+-    void ReleaseTarget(void* target)
+-    {
+-        for (CEntry* entry = m_registry.FindEntry(target); entry; entry = m_registry.FindEntry(target))
+-            entry->m_pList->Remove(entry);
+-    }
+-};
+-
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CSoundAtmos* atmos = new CSoundAtmos(system); CSoundAtmos* second = new CSoundAtmos(system); static int bankA, bankB; static void* groupA[2] = { &bankA }; static void* groupB[2] = { &bankB };
++    CSoundAtmosChannel* one = new CSoundAtmosChannel(atmos, reinterpret_cast<CDriverGroup*>(groupA), 1.0f); CSoundAtmosChannel* two = new CSoundAtmosChannel(atmos, reinterpret_cast<CDriverGroup*>(groupB), 1.0f); CSoundAtmosChannel* three = new CSoundAtmosChannel(second, reinterpret_cast<CDriverGroup*>(groupA), 1.0f);
++    system->m_channels.Add(one); system->m_channels.Add(two); system->m_channels.Add(three); g_log[0] = 0;
++    system->DeleteBankChannels(reinterpret_cast<LHA::CBank*>(&bankA)); if (!Said("Find DeleteChannel Find DeleteChannel Find ") || g_a[0] != second || g_a[1] != three || system->m_channels.GetCount() != 1 || system->m_channels.GetFirst() != two) return 1;
++    system->DeleteBankChannels(reinterpret_cast<LHA::CBank*>(&bankA)); if (!Said("Find ") || system->m_channels.GetCount() != 1) return 2;
++    return 0;
++}
+ int main()
+ {
+-    int t1, t2;
+-    CEntryList la = { 0 }, lb = { 0 };
+-    CEntry entries[5] = { { &t1, &la, true }, { &t2, &la, true }, { &t1, &lb, true }, { &t1, &la, true }, { &t2, &lb, true } };
+-    CEntryOwner owner;
+-    owner.m_registry.m_entries = entries; owner.m_registry.m_count = 5; owner.m_registry.m_queries = 0;
+-    owner.ReleaseTarget(&t1);
+-    if (la.m_removed != 2 || lb.m_removed != 1 || owner.m_registry.m_queries != 4) { std::printf("00c14ad0_TEST FAIL\n"); return 1; }
+-    if (entries[0].m_linked || !entries[1].m_linked || entries[2].m_linked || entries[3].m_linked || !entries[4].m_linked) { std::printf("00c14ad0_TEST FAIL\n"); return 1; }
+-    owner.ReleaseTarget(&t1);              // nothing left: one query, no removals
+-    if (la.m_removed != 2 || owner.m_registry.m_queries != 5) { std::printf("00c14ad0_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c14ad0 FAIL step %d\n", step); return 1; }
+     std::printf("00c14ad0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20_test.cpp b/rebuild/tests/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20_test.cpp
+index 35e7b4a41b..251b55c06b 100644
+--- a/rebuild/tests/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20_test.cpp
++++ b/rebuild/tests/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20_test.cpp
+@@ -1,24 +1,105 @@
++// Behaviour test for 0x00C14B20: UpdateMaps sets the flag at +4 of the map system, under the lock, and nothing else. It runs the row's own code.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-// behaviour test for 0x00C14B20: exercises the same logic through a copy of the model (compiled separately from the source)
+-struct CGlobalLockTarget { int m_depth; };
+-static CGlobalLockTarget g_lock = { 0 }; static int g_depthWhenSet = -1; static int g_locks = 0;
+-struct CScopedLock { CGlobalLockTarget* m_pTarget; long m_state; CScopedLock(CGlobalLockTarget* t) : m_pTarget(t), m_state(1) { ++t->m_depth; ++g_locks; } ~CScopedLock() { --m_pTarget->m_depth; } };
+-struct CMapRegistryState { long _pad; bool m_flag; };
+-struct PKCDeferredBank {
+-    CMapRegistryState* m_pHolder;
+-    void UpdateMaps() { CScopedLock lock(&g_lock); m_pHolder->m_flag = true; g_depthWhenSet = g_lock.m_depth; }
+-};
+-static bool Run()
++#include <new>
++#include "../src/compiled/00/c1/CLockedFlagOwner00c14b20_SetFlag_00c14b20.cpp"
++#include "libpk/CResourceRegistry.h"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
++PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    CMapRegistryState holder; holder.m_flag = false; PKCDeferredBank o; o.m_pHolder = &holder;
+-    o.UpdateMaps();
+-    return holder.m_flag && g_locks == 1 && g_depthWhenSet == 1 && g_lock.m_depth == 0;
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static CResourceWorld g_entry; static int g_nFound = 0;
++void CResourceRegistry::ReleaseByKey(unsigned long handle) { Log("release"); g_a[0] = this; g_n[0] = (long)handle; }  void CResourceRegistry::ReleaseOwnerEntries(void* owner) { Log("maps"); g_a[0] = this; g_a[1] = owner; }
++bool CResourceRegistry::HasEntry(unsigned long handle) { Log("has"); g_a[0] = this; g_n[0] = (long)handle; return handle == 7; }  void CInstanceRegistry::DestroyOwnerInstances(void* owner) { Log("playing"); g_a[2] = this; g_a[3] = owner; }
++void CResourceRegistry::SetEntryValue(unsigned long handle, float gain) { Log("gain"); g_a[0] = this; g_n[0] = (long)handle; g_f[0] = gain; }
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CResourceRegistry* maps = static_cast<CResourceRegistry*>(std::malloc(sizeof(CResourceRegistry))); std::memset(maps, 0x55, sizeof(CResourceRegistry)); system->m_pResources = maps; system->m_pInstances = static_cast<CInstanceRegistry*>(std::malloc(4)); static unsigned char before[sizeof(CResourceRegistry)]; std::memcpy(before, maps, sizeof(before)); g_log[0] = 0;
++    maps->m_bDirty = false; before[4] = 1; system->PKCDeferredBank::UpdateMaps(); if (!Said("( ) ") || !(std::memcmp(before, maps, sizeof(before)) == 0)) return 1;
++    return 0;
+ }
+ int main()
+ {
+-    if (!Run()) { std::printf("00c14b20_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c14b20 FAIL step %d\n", step); return 1; }
+     std::printf("00c14b20_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860_test.cpp b/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860_test.cpp
+index f519ff3acf..faa46218bb 100644
+--- a/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860_test.cpp
++++ b/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860_test.cpp
+@@ -1,17 +1,106 @@
+-// behaviour test for 0x00C14860 PKCDeferredBank::SetSFXDampingDistance (model; the guard counts enter/leave)
++// Behaviour test for 0x00C14860: the value goes to +0x9c of the system, under the lock, and nothing else changes. It runs the row's own code.
+ #include <cstdio>
+-static int g_depth = 0, g_seen = -1;
+-struct Guard { Guard() { ++g_depth; } ~Guard() { --g_depth; } };
+-struct Obj {
+-    long Member;
+-    void Set(long value) { Guard lock; Member = value; g_seen = g_depth; }
+-};
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMember9C_00c14860.cpp"
++#include "libpk/CResourceRegistry.h"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
++PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++static void* GroupOf(CSoundAtmosChannel* channel) { return channel->m_pGroup; }     // only a channel has a group
++static void* GroupOf(void*) { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
++{
++    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (GroupOf(this->GetItemByIndex(i)) && *reinterpret_cast<V*>(GroupOf(this->GetItemByIndex(i))) == bank) return this->GetItemByIndex(i);
++    return 0;
++}
++static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
++{
++    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
++    return system;
++}
++static CResourceWorld g_entry; static int g_nFound = 0;
++void CResourceRegistry::ReleaseByKey(unsigned long handle) { Log("release"); g_a[0] = this; g_n[0] = (long)handle; }  void CResourceRegistry::ReleaseOwnerEntries(void* owner) { Log("maps"); g_a[0] = this; g_a[1] = owner; }
++bool CResourceRegistry::HasEntry(unsigned long handle) { Log("has"); g_a[0] = this; g_n[0] = (long)handle; return handle == 7; }  void CInstanceRegistry::DestroyOwnerInstances(void* owner) { Log("playing"); g_a[2] = this; g_a[3] = owner; }
++void CResourceRegistry::SetEntryValue(unsigned long handle, float gain) { Log("gain"); g_a[0] = this; g_n[0] = (long)handle; g_f[0] = gain; }
++static int Check()
++{
++    PKCDeferredBank* system = NewSystem(); CResourceRegistry* maps = static_cast<CResourceRegistry*>(std::malloc(sizeof(CResourceRegistry))); std::memset(maps, 0x55, sizeof(CResourceRegistry)); system->m_pResources = maps; system->m_pInstances = static_cast<CInstanceRegistry*>(std::malloc(4)); static unsigned char before[sizeof(CResourceRegistry)]; std::memcpy(before, maps, sizeof(before)); g_log[0] = 0;
++    static unsigned char mine[sizeof(PKCDeferredBank)]; float value = 2.5f; std::memcpy(mine, system, sizeof(mine)); std::memcpy(mine + 0x9c, &value, 4);
++    system->PKCDeferredBank::SetSFXDampingDistance(value); if (!Said("( ) ") || std::memcmp(mine, system, sizeof(mine)) != 0) return 1;
++    return 0;
++}
+ int main()
+ {
+-    Obj o; o.Member = 0;
+-    o.Set((long)7);
+-    int ok = o.Member == (long)7 && g_seen == 1 && g_depth == 0;
+-    if (!ok) { std::printf("00c14860_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c14860 FAIL step %d\n", step); return 1; }
+     std::printf("00c14860_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890_test.cpp b/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890_test.cpp
+index 26d9c9a106..31d8402675 100644
+--- a/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890_test.cpp
++++ b/rebuild/tests/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890_test.cpp
+@@ -1,17 +1,106 @@
+-// behaviour test for 0x00C14890 PKCDeferredBank::SetSFXDampingWeight (model; the guard counts enter/leave)
++// Behaviour test for 0x00C14890: the value goes to +0xa0 of the system, under the lock, and nothing else changes. It runs the row's own code.
+ #include <cstdio>
+-static int g_depth = 0, g_seen = -1;
+-struct Guard { Guard() { ++g_depth; } ~Guard() { --g_depth; } };
+-struct Obj {
+-    long Member;
+-    void Set(long value) { Guard lock; Member = value; g_seen = g_depth; }
+-};
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CUnprovenPKInterface012B29F8_SetMemberA0_00c14890.cpp"
++#include "libpk/CResourceRegistry.h"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); g_log[0] = 0; return same; }
++static const void* g_a[8]; static float g_f[6]; static long g_n[4]; static int g_nLocks = 0;
++PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
++PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++void CRampedParam::SetImmediate(float value) { Log("SetImmediate"); g_a[0] = this; m_value = value; }
++void CRampedParam::SetTarget(float target, float rate, float time) { Log("SetTarget"); g_a[0] = this; g_f[0] = target; g_f[1] = rate; g_f[2] = time; }
++CFlagOverride::CFlagOverride() { Log("flags"); m_pitchMask = m_pitchValue = m_gainMask = m_gainValue = 0x5a5a; }
++void CFlagOverride::SetGainFaderSend(unsigned int, bool) { }
++void CFlagOverride::SetPitchFaderSend(unsigned int, bool) { }
++void PKCDeferredBank::DeleteAtmos(LHA::CAtmos* atmos) { Log("DeleteAtmos"); g_a[0] = this; g_a[1] = atmos; }
++CSoundAtmos::CSoundAtmos(PKCDeferredBank* system) : m_pSystem(system), m_channels(0) { }
++CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }
++void CSoundAtmos::DeleteMe() { }
++LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank&, unsigned int, float) { return 0; }
++int CSoundAtmos::Play(unsigned int, float, const LHA::CVector&, bool, bool) { return 0; }
++unsigned int CSoundAtmos::GetChannelCount() { return 0; }
++LHA::CChannel* CSoundAtmos::GetChannel(unsigned int) { return 0; }
++LHA::CMixerConfiguration* CSoundAtmos::GetMixerConfiguration() { return 0; }
++int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }
++void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }
++CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }
++CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }
++void CSoundAtmosChannel::DeleteMe() { }
++void CSoundAtmosChannel::SetGain(float, float) { }
++LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }

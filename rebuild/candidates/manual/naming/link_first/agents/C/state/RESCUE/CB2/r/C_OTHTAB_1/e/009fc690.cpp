@@ -37,7 +37,7 @@ void* CopyResource(const CResource& resource)   // Fidelity: scaffolding, not re
 #pragma optimize("", on)
 
 // Fable.exe expands it here; out of line it is 0x009FBEC0.
-inline CResource::CResource()
+CResource::CResource()                                    // 0x009FBEC0
     : ResourceList(0), PrevResource(0), NextResource(0), ResourceSize(0), LastUsedFrame(0)
 {
 }

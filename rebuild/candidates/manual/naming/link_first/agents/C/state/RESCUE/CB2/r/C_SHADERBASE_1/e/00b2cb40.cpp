@@ -35,6 +35,7 @@
 //   manager in a frame slot (a literal `- 5` lets c2 share x*4+y in a register instead); (4) one page variable per table
 //   (opaque_page / alpha_page): with a single reassigned `page` its IL weight 4 puts it ahead of the CCharString temporary in c2's
 //   frame packer and the slots at [esp+14h] / [esp+1Ch] swap partners; (5) `<<= 1` loop steps (`shl`, where `*= 2` gives `add`).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
 #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
@@ -52,7 +53,6 @@
 #undef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_DEF_CLASS_BASE                  // the polymorphic retail CResource
 #define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
-#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #include "engine/CEngineSurfaceCompositionManager.h"
 #include "engine/CEngineResourceManager.h"
 #include "engine/CDisplayManager.h"

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp b/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp
+index 9a1a60c..2e825d9 100644
+--- a/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp
++++ b/rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp
+@@ -12,6 +12,7 @@
+ // slots, and the null arm stores the zeroed eax. No EH frame (the module is built without /EHsc).
+ // PDB: CPixelShader = vptr, Data +4; CPixelShaderData is 0x14 bytes (vptr, PixelShader,
+ // ReferenceCount, ConstCount, ConstIndices).
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CPIXELSHADER_CREATE_CTOR
+ #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA

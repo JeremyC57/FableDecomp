@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp
+index 22aa54b..b65d210 100644
+--- a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp
+@@ -8,29 +8,10 @@
+ //   from the vtable it stores first).
+ // Callees: free 0x00BFEA14, CBaseClassNonCopyable::~CBaseClassNonCopyable() 0x0099A300 (catalog-bound ??1CBaseClassNonCopyable@@MAE@XZ, PDB-confirmed).
+ // Layout: CEngineLayerRenderer (Ego_r.pdb, no STL member before) Layer +0x04, Flags +0x08, SceneFilterFlags +0x0C, Components (CArray<CEngineComponent*>) +0x10.
+-//   Local model: the generated engine headers for these classes carry a data-member vptr (and Dinkumware vector sizes).
+-#include <stddef.h>
+-extern "C" void __cdecl free(void* block);                      // 0x00BFEA14
+-#include "engine/CArray.h"
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                                    // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                           // 0x0099A300
+-};
+-class CEngineComponent;
+-enum EEngineRenderLayer { EEngineRenderLayer_Force32 = 0x7fffffff };
+-enum ERenderRenderLayerFlags { ERenderRenderLayerFlags_Force32 = 0x7fffffff };
+-class CEngineLayerRenderer : public CBaseClassNonCopyable {                              // RTTI: CEngineLayerRenderer <- CBaseClassNonCopyable <- CBaseClass
+-public:
+-    virtual ~CEngineLayerRenderer();
+-    EEngineRenderLayer      Layer;                              // +0x04
+-    ERenderRenderLayerFlags Flags;                              // +0x08
+-    unsigned long           SceneFilterFlags;                   // +0x0C
+-    CArray<CEngineComponent*> Components;                       // +0x10
+-};
++#include "engine/CEngineLayerRenderer.h"
+ 
++#pragma auto_inline(off)   // the deleting destructor 0x00B29760 calls this function (0x00B29763), it is not expanded there
+ CEngineLayerRenderer::~CEngineLayerRenderer()
+ {
+-}
+\ No newline at end of file
++}
++#pragma auto_inline(on)

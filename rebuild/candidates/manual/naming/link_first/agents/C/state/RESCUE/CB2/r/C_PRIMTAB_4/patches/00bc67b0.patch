@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
+index d6cf800..34be542 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
+@@ -1,14 +1,5 @@
+-class CEnginePrimitiveGroupManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveGroupManager_dtor(CEnginePrimitiveGroupManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveGroupManager_scalar_deleting_destructor(CEnginePrimitiveGroupManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveGroupManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CEnginePrimitiveGroupManager::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A66AC: run the destructor of the base 0x00B38590, then free the object when flag bit 0 is set
++// Leaf: ??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC67B0.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BC61F0, included below with no code of its own (Option S).
++#include "../src/compiled/00/bc/CEnginePrimitiveGroupManager_CEnginePrimitiveGroupManager_00bc61f0.cpp"

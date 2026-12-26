@@ -28,6 +28,7 @@
 //   the two blur pointers after the third; the pixel-shader pair as an if / else on InitFlags & 0x40 (the second assignment of the
 //   SIMPLE arm cross-jumps into the else arm's tail at 0x00B896E2); the override colour through CRGBColour::Initialise (R, G, B, A
 //   byte stores straight into the member; assigning a CRGBColour temporary builds it on the frame and copies a dword).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW
 #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS

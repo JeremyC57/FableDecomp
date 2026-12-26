@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab5fc0.cpp b/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab5fc0.cpp
-index aa7605a..ac89e88 100644
+index aa7605a..aa946fb 100644
 --- a/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab5fc0.cpp
 +++ b/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab5fc0.cpp
-@@ -5,52 +5,68 @@
+@@ -5,52 +5,64 @@
  // Identity: Ego_r.pdb ??1CKeyboardDX@@UAE@XZ; members from +0x3414, sizeof 0x3614 (retail).
  // Callees: IDirectInputDevice8W::Unacquire (slot 8) and Release (slot 2), ~CKeyboard (FABLE_RETAIL_CKEYBOARD).
  // Shape: `DKeyboard->Unacquire(); DKeyboard->Release();`.
@@ -10,17 +10,15 @@ index aa7605a..ac89e88 100644
 -#include "engine/CBaseClass.h"
 -#include "engine/CInputEvent.h"
 -class CMaintainedEvent : public CBaseClass {                 // RTTI CMaintainedEvent : CBaseClass (0x38 bytes)
+-public:
+-    CInputEvent Event;                                       // +0x04
+-};
+-#define FABLE_RETAIL_CKEYBOARD
+-#include "engine/CKeyboard.h"
 +// Unit: the constructor 0x00AB64E0 stands here too, because Fable.exe has this destructor expanded in the deleting destructor 0x00AB6A50 of the class table 0x0129EA60.
 +#include <string.h>
 +#include "engine/CKeyboardDX.h"
-+#include "engine/CInputManager.h"
-+class CInputManagerDX : public CInputManager {
- public:
--    CInputEvent Event;                                       // +0x04
-+    IDirectInput8W* DInput;                                  // +0x80
- };
--#define FABLE_RETAIL_CKEYBOARD
--#include "engine/CKeyboard.h"
++#include "engine/CInputManagerDX.h"
 +extern "C" const _GUID GUID_SysKeyboard;                     // 0x012ACA94
 +extern "C" const DIDATAFORMAT c_dfDIKeyboard;                // 0x012AE004
  
@@ -61,7 +59,7 @@ index aa7605a..ac89e88 100644
 +    : CKeyboard(manager, exclusive), InputManagerDX(manager)
 +{
 +    memset(KeyStates, 0, sizeof(KeyStates));
-+    if (manager.DInput->CreateDevice(GUID_SysKeyboard, &DKeyboard, 0) == 0
++    if (manager.GetDInput()->CreateDevice(GUID_SysKeyboard, &DKeyboard, 0) == 0
 +        && SetExclusiveMode(exclusive)
 +        && DKeyboard->SetDataFormat(&c_dfDIKeyboard) == 0) {
 +        DIPROPDWORD prop;

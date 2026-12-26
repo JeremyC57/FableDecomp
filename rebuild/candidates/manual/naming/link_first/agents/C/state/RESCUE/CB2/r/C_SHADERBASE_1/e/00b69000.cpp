@@ -10,6 +10,7 @@
 //   with an implicit const char* -> CCharString conversion (the name temporary built before the resource load, 0x00B6933E); the two
 //   ps_1_4 tests as separate ifs (0x00B6A098 / 0x00B6ACEA); CalcForegroundFadeFactors' body in the TU (no `mov ecx,esi` before
 //   BuildThemes, 0x00B69339). FITTED: none. Descriptive: the loop locals i / z.
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
 #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS   // HP13 (2026-11-29): the override list (slots 1 3 4 9 11 named; slot 4 Render respelled by HP12)

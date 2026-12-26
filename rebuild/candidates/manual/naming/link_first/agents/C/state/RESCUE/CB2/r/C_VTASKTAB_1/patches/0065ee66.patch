@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+index d6fb8d5..82c041b 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+@@ -4,36 +4,32 @@
+ // NF543 (2026-11-30; item 2, NF542 screen: a text definer of the new self, see the compiled census): the self ??0CVillageTaskPatrol@@QAE@PAVCThingTrackNode@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+ //   ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z (`const CThingTrackNode&`; its address to the unchanged PatrolStart converting ctor callee; R489-3: never null-tested); engine/CVillageTaskPatrol.h
+ //   declares it so. Old spelling bound by this row only (tracker rec).
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Callees: CVillageTask::CVillageTask @ 0x0099A380, CIntelligentPointer<CThingTrackNode const>::CIntelligentPointer(CThingTrackNode*)
+ // @ 0x0065E0F8, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10. Vtables: CVillageTaskPatrol 0x0125A900, CIntelligentPointer 0x01237F1C.
+ // Shape: base call, derived vtable, PatrolStart's out-of-line converting constructor, CreatureAssignedToTask's inline default
+ // constructor (edi = &member, vtable stored after the base call), then `TaskLocked = false`. Member names from CVillageTaskPatrol.h.
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CThing;
+-class CThingTrackNode;
+-
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+-#include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
+-};
+-struct CVillageTask {
+-    virtual void v00();
+-    void* m_pVillage;                       // +0x04
+-    CVillageTask();                         // 0x0099A380
+-};
+-class CVillageTaskPatrol : public CVillageTask { public:
+-    CIntelligentPointer<const CThingTrackNode> PatrolStart; // +0x08 (ctor 0x0065E0F8 out of line)
+-    CIntelligentPointerConstThing CreatureAssignedToTask;   // +0x10
+-    bool                          TaskLocked;               // +0x18
+-    virtual void v00();
+-    CVillageTaskPatrol(const CThingTrackNode& patrolStart);
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CVILLAGETASKPATROL
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CThingTrackNode.h"
++#include "engine/CVillageTaskPatrol.h"
++
+ CVillageTaskPatrol::CVillageTaskPatrol(const CThingTrackNode& patrolStart)
+     : PatrolStart(&patrolStart), TaskLocked(false)
+ {
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)

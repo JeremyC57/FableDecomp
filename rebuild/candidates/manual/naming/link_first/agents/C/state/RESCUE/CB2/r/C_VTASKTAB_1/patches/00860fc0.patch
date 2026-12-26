@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp
+index d606fa1..95fb631 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp
+@@ -1,8 +1,13 @@
+-// Leaf: ?CVillageTaskSecuritySweep_IsTaskAvailable@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskSecuritySweep::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860FC0, 14 bytes, slot 4 of the class table 0x0125A868.
++// Retail bytes:  add ecx,8 ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[8]; char sub[4]; };
+-bool __fastcall CVillageTaskSecuritySweep_IsTaskAvailable(S* task){ return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task)+8))->GetPItem())) == 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#include "engine/CVillageTaskSecuritySweep.h"
++
++bool CVillageTaskSecuritySweep::IsTaskAvailable() const
++{
++    return CreatureAssignedToTask.GetPItem() == 0;
++}

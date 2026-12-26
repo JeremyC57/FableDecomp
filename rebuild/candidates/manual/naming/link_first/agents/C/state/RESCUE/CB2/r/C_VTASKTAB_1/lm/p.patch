@@ -1,0 +1,1201 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp b/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
+index a4bc2e5..7fe4afc 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
+@@ -1,17 +1,5 @@
+-// Leaf: ?CVillageTaskBase_scalar_deleting_destructor@@YIPAXPAVCVillageTaskBase@@HI@Z
+-#pragma optimize("s", on)
+-class CVillageTaskBase
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CVillageTaskBase_vftable;
+-extern void __fastcall CVillageTaskBase_Destruct(void* task);
+-void operator delete(void*);
+-void* __fastcall CVillageTaskBase_scalar_deleting_destructor(CVillageTaskBase* task, int, unsigned int flags)
+-{
+-    task->vftable = (void*)&g_CVillageTaskBase_vftable;
+-    CVillageTaskBase_Destruct(task);
+-    if (flags & 1)
+-        operator delete(task);
+-    return task;
+-}
+\ No newline at end of file
++// CVillageTaskBase::`scalar deleting destructor'(unsigned int) -- the destructor in place, then the memory
++// Leaf: ??_GCVillageTaskBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006582DF, slot 0 of the class table 0x0125A830.
++// Thin row: the file of the CVillageTaskCarryCrate constructor 0x0065EF94 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065ef94.cpp"
+diff --git a/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp b/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp
+index 725ffb0..e3ca40c 100644
+--- a/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp
++++ b/rebuild/src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp
+@@ -26,9 +26,14 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCVILLAGE
+ #define FABLE_RETAIL_CVILLAGETASKHORN
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_STLP_FIND_IF_INPUT
+ #include "engine/CThing.h"
++#pragma optimize("s", on)   // the constructor 0x0065EDBA and the destructor functions of the task are size code
++#include "engine/CVillageTaskHorn.h"
++#pragma optimize("", on)
+ #include "engine/CVillageDef.h"
+ #include "engine/CTCVillage.h"
+ #include "engine/CGameTimeManager.h"
+@@ -56,3 +61,4 @@ void CTCVillage::UpdateHornTasks()
+   HornTasksAdded=false;
+  }
+ }
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code with no frame (0x0048A4F0)
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp b/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp
+index 8530a6e..2d590ef 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp
+@@ -1,49 +1,24 @@
+-// 0065dce8 CVillageTaskSecuritySweep::CVillageTaskSecuritySweep
+-// Flags: /Os
++// CVillageTaskSecuritySweep::CVillageTaskSecuritySweep(const C3DVector&, float, const C3DVector&, float) -- no creature assigned, the place and the direction of the sweep, valid
+ // Leaf: ??0CVillageTaskSecuritySweep@@QAE@ABVC3DVector@@M0M@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-#include "fable_compiler.h"
+-#define CVillageTaskSecuritySweep Pass9SecurityTaskStorage
+-#include "engine/CVillageTaskSecuritySweep.h"
+-#undef CVillageTaskSecuritySweep
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-#pragma pack(push,1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-class CThing;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-enum EVillageTaskType{};
+-class CVillageTaskBase:public CBaseObject{public:
+- FABLE_FORCEINLINE CVillageTaskBase():CBaseObject(){}virtual~CVillageTaskBase();
+- virtual EVillageTaskType GetTaskType()const=0;
+- virtual bool IsValid()const=0;
+- virtual bool IsTaskAvailable()const=0;
+- virtual bool IsThingInvolvedWithTask(const CThing&)const=0;
+- virtual void RemoveThingFromTask(const CThing&,bool&)=0;
+- virtual bool IsCreatureAssignedToTask(const CThing&)const=0;
+- virtual void AssignCreatureToTask(const CThing&)=0;
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065DCE8, 98 bytes, `ret 10h`. Class table 0x0125A868 (nine slots).
++// Callees: CBaseObject::CBaseObject 0x0099A380, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10; the table of
++//   CIntelligentPointer<const CThing> is 0x01237F1C.
++// The object also holds the implicit destructor in the deleting destructor 0x0065DD4A.
++#pragma optimize("s", on)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-// Layout: header and donor agree on52bytes; genuine task/object ancestry8,
+-// intelligentpointer8 at8, packedvectors16/32, floats28/44, flag48.
+-class CVillageTaskSecuritySweep:public CVillageTaskBase{public:
+- CIntelligentPointer<const CThing>CreatureAssignedToTask;
+- C3DVector PositionToGoTo;float RadiusAroundThePositionToStay;
+- C3DVector PositionToLookTowards;float AngleToLookTowards;bool HasBecomeInvalid;
+- virtual~CVillageTaskSecuritySweep();
+- virtual EVillageTaskType GetTaskType()const;
+- virtual bool IsValid()const;
+- virtual bool IsTaskAvailable()const;
+- virtual bool IsThingInvolvedWithTask(const CThing&)const;
+- virtual void RemoveThingFromTask(const CThing&,bool&);
+- virtual bool IsCreatureAssignedToTask(const CThing&)const;
+- virtual void AssignCreatureToTask(const CThing&);
+- CVillageTaskSecuritySweep(const C3DVector&,float,const C3DVector&,float);
+-};
+-CVillageTaskSecuritySweep::CVillageTaskSecuritySweep(const C3DVector&position,float radius,const C3DVector&lookTowards,float angle):CVillageTaskBase(),CreatureAssignedToTask(),PositionToGoTo(position),RadiusAroundThePositionToStay(radius),PositionToLookTowards(lookTowards),AngleToLookTowards(angle),HasBecomeInvalid(false){}
+\ No newline at end of file
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/CThing.h"
++#include "engine/CVillageTaskSecuritySweep.h"
++
++CVillageTaskSecuritySweep::CVillageTaskSecuritySweep(const C3DVector& position, float radius, const C3DVector& look_towards, float angle)
++    : PositionToGoTo(position), RadiusAroundThePositionToStay(radius), PositionToLookTowards(look_towards), AngleToLookTowards(angle),
++      HasBecomeInvalid(false)
++{
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp b/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp
+index 956ff8a..431d2ce 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp
+@@ -1,47 +1,6 @@
+-// CVillageTaskSecuritySweep::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CVillageTaskSecuritySweep inlined (the member's destructor, then the base chain down to the first user-written destructor), and operator delete when bit 0 of flags is set; returns this
++// CVillageTaskSecuritySweep::`scalar deleting destructor'(unsigned int) -- the implicit destructor in place, then the memory
+ // Leaf: ??_GCVillageTaskSecuritySweep@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065DD4A, 44 bytes, thiscall, `ret 4`; reached only through vtable slot 0.
+-// Identity (proven): CVillageTaskSecuritySweep::`scalar deleting destructor'; evidence: vtable 0x0125A868 slot 0 (RTTI .?AVCVillageTaskSecuritySweep@@ : CVillageTaskBase : CBaseObject : CBaseClass)
+-// Label: the manifest's "`vector_deleting_destructor'" is propagated across byte-identical bodies (family J065: five deleting destructors of five unrelated classes).
+-// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (CreatureAssignedToTask, +0x08: the implicit ~CIntelligentPointer<const CThing>), CBaseObject::~CBaseObject 0x0099A430 (after the inline user-written ~CVillageTaskBase stores 0x0125A830), operator delete 0x00BFE9BC.
+-// Layout: Ego_r.pdb CVillageTaskSecuritySweep members at their PDB offsets.
+-// Shape: no vtable store for CVillageTaskSecuritySweep itself -- VC7.1 resets the vptr only in user-written destructors (agent952's finding, 0x006DF8C0); the stored
+-//   vtable 0x0125A830 belongs to the first user-written (inline) base destructor. The deleting destructor is emitted with the vtable, i.e. in a TU
+-//   that constructs the class: MakeOne is that construction (a modelling device); the qualified explicit destructor calls make VC7.1 define the
+-//   implicit destructors before it generates the deleting destructor, so the chain inlines.
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CThing;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CVillageTaskBase : public CBaseObject {            // Ego_r.pdb 8 bytes, vtable 0x0125A830
+-public:
+-    CVillageTaskBase();
+-    virtual ~CVillageTaskBase() { }                      // user-written, inline: stores 0x0125A830, then ~CBaseObject
+-};
+-#include "engine/C3DVector.h"
+-class CVillageTaskSecuritySweep : public CVillageTaskBase {   // vtable 0x0125A868, Ego_r.pdb 52 bytes
+-public:
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x08
+-    C3DVector PositionToGoTo;                            // +0x10
+-    float     RadiusAroundThePositionToStay;             // +0x1C
+-    C3DVector PositionToLookTowards;                     // +0x20
+-    float     AngleToLookTowards;                        // +0x2C
+-    bool      HasBecomeInvalid;                          // +0x30
+-};
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CVillageTaskSecuritySweep;
+-}
+-}
+-void KillOne(CVillageTaskSecuritySweep* p) { p->~CVillageTaskSecuritySweep(); }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065DD4A, 44 bytes, slot 0 of the class table 0x0125A868.
++// Both PDBs mark the destructor as compiler-generated; Fable.exe has it expanded here.
++// Thin row: the file of the constructor 0x0065DCE8 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
+index abcb40d..668f3f5 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp
+@@ -8,34 +8,20 @@
+ //   CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<const CThing> vtable 0x01237F1C, inline).
+ // Shape (family M181, representative 0x0065ED08): base, vptr, then the members in declaration order. Size TU (`push [esp+0Ch]`).
+ #pragma optimize("s", on)
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                            // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item);                         // out of line
+-    virtual ~CIntelligentPointer();
+-};
+-class CThing;
+-class CVillageTask : public CBaseObject {
+-public:
+-    virtual ~CVillageTask();
+-};
+-class CVillageTaskTorch : public CVillageTask {
+-public:
+-    CVillageTaskTorch(CThing& thing);
+-    virtual ~CVillageTaskTorch();
+-    CIntelligentPointer<CThing> Torch;                     // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/CThing.h"
++#include "engine/CVillageTaskTorch.h"
++
+ CVillageTaskTorch::CVillageTaskTorch(CThing& thing)
+     : Torch(&thing)
+ {
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp
+index 717d8e4..bdb39dc 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_scalardeletingdestructor_0065ed3d.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskTorch::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskTorch::~CVillageTaskTorch (0x0065ED59), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskTorch::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskTorch@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065ED3D, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskTorch_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskTorch@@UAE@XZ 0x0065ED59, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskTorch@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskTorch {
+-public:
+-    CVillageTaskTorch() { }
+-    virtual ~CVillageTaskTorch();                                  // 0x0065ED59
+-};
+-
+-CVillageTaskTorch* Create_CVillageTaskTorch()
+-{
+-    return new CVillageTaskTorch;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065ED3D, slot 0 of the class table 0x0125A8AC.
++// Thin row: the file of the constructor 0x0065ED08 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp
+index 02c7ad2..533d3b5 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp
+@@ -1,39 +1,6 @@
+-// CVillageTaskTorch::~CVillageTaskTorch() -- the compiler-generated destructor of CVillageTaskTorch: the member at +0x10 then the member at +0x08 (reverse declaration order), then the inline CVillageTaskBase::~CVillageTaskBase() (its vptr store) and a tail jump to CBaseObject::~CBaseObject()
++// CVillageTaskTorch::~CVillageTaskTorch() -- the implicit destructor: the two pointer members, then ~CVillageTaskBase in place and ~CBaseObject
+ // Leaf: ??1CVillageTaskTorch@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065ED59, 33 bytes, thiscall, tail `jmp`.
+-// Identity: CVillageTaskTorch -- proven; evidence: its only caller is the scalar deleting destructor 0x0065ED3D in slot 0 of vtable 0x0125A8AC
+-//   (RTTI .?AVCVillageTaskTorch@@ : CVillageTaskBase, CBaseObject, CBaseClass); FableWin.pdb names ??1CVillageTaskTorch@@UAE@XZ; members per Ego_r.pdb CVillageTaskTorch (Torch +0x08, CreatureAssignedToTask +0x10).
+-// Label: the manifest's "~CAIStateGroup_HoverHornetQueen" is propagated across byte-identical bodies (no CAIStateGroup_HoverHornetQueen is involved
+-//   except at 0x00903383).
+-// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (twice: each CIntelligentPointer member's implicit destructor is its base's, called directly), CBaseObject::~CBaseObject @ 0x0099A430 (tail jmp).
+-// Shape: no vptr store of CVillageTaskTorch's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
+-//   the members' destructors run in reverse order, then CVillageTaskBase's inline user-written destructor stores vtable 0x0125A830
+-//   (RTTI .?AVCVillageTaskBase@@) and the call to CBaseObject::~CBaseObject() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
+-//   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+-//   deleting destructor and this destructor are emitted.
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CVillageTaskBase : public CBaseObject {            // 8 bytes, vtable 0x0125A830
+-public:
+-    virtual ~CVillageTaskBase() { }
+-};
+-class CThing;
+-class CThingObject;
+-class CVillageTaskTorch : public CVillageTaskBase {
+-public:
+-    CIntelligentPointer<CThing> Torch;                  // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne() { return new CVillageTaskTorch; }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065ED59; the deleting destructor 0x0065ED3D calls it.
++// Both PDBs mark the destructor as compiler-generated.
++// Thin row: the file of the constructor 0x0065ED08 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed08.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
+index 43b107e..38ffc2c 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsAnyCreatureAssignedToTask_0065ed8e.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?CVillageTaskTorch_IsAnyCreatureAssignedToTask@@YI_NPAVCVillageTaskTorch@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#include "engine/CVillageTaskTorch.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskTorch::IsAnyCreatureAssignedToTask() const -- a creature is assigned to the task
++// Leaf: ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065ED8E, 15 bytes, slot 9 of the class table 0x0125A8AC.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; neg eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-bool __fastcall CVillageTaskTorch_IsAnyCreatureAssignedToTask(CVillageTaskTorch* task){ return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task)+0x10))->GetPItem())) != 0; }
+-// Stand-in (owner rule 2026-11-05): CVillageTaskTorch_IsAnyCreatureAssignedToTask for CVillageTaskTorch::IsAnyCreatureAssignedToTask; RTTI vtable slot ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ + PDB name set (egor/fablewin).
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#include "engine/CVillageTaskTorch.h"
++
++bool CVillageTaskTorch::IsAnyCreatureAssignedToTask() const
++{
++    return CreatureAssignedToTask.GetPItem() != 0;
++}
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp
+index 288fd03..99be2a2 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_IsTaskAvailable_0065edac.cpp
+@@ -1,24 +1,14 @@
+-// CVillageTaskTorch::IsTaskAvailable()
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EDAC, oracle length 14 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem ; neg eax ; sbb eax,eax ; inc eax ; ret
+-// engine/CVillageTaskTorch.h (PDB): +0x10 CIntelligentPointer<CThing const> CreatureAssignedToTask.
+-// The task is available while no creature is assigned (the intelligent pointer resolves to null).
+-// The int-width `neg ; sbb ; inc` is the plain `return p == 0;` form (bool via a full register).
+-#include "engine/CVillageTaskTorch.h"
+-
+-class CBaseObject;
++// CVillageTaskTorch::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EDAC, 14 bytes, slot 4 of the class table 0x0125A8AC.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CVillageTaskTorch_Methods : CVillageTaskTorch {
+-    bool IsTaskAvailable();
+-};
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#include "engine/CVillageTaskTorch.h"
+ 
+-bool CVillageTaskTorch_Methods::IsTaskAvailable()
++bool CVillageTaskTorch::IsTaskAvailable() const
+ {
+-    return reinterpret_cast<CBaseIntelligentPointer*>(&this->CreatureAssignedToTask[0])->GetPItem() == 0;
+-}
+\ No newline at end of file
++    return CreatureAssignedToTask.GetPItem() == 0;
++}
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba.cpp b/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba.cpp
+index 6477e03..8270eaa 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba.cpp
+@@ -7,35 +7,6 @@
+ // Callees: CBaseObject::CBaseObject() 0x0099A380, CIntelligentPointer<CThing>(CThing*) 0x004A96F0, CBaseIntelligentPointer::
+ //   CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<const CThing> vtable 0x01237F1C, inline).
+ // Shape (family M181, representative 0x0065ED08): base, vptr, then the members in declaration order. Size TU (`push [esp+0Ch]`).
+-#pragma optimize("s", on)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                            // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item);                         // out of line
+-    virtual ~CIntelligentPointer();
+-};
+-class CThing;
+-class CVillageTask : public CBaseObject {
+-public:
+-    virtual ~CVillageTask();
+-};
+-class CVillageTaskHorn : public CVillageTask {
+-public:
+-    CVillageTaskHorn(CThing& thing);
+-    virtual ~CVillageTaskHorn();
+-    CIntelligentPointer<CThing> PHorn;                     // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
+-CVillageTaskHorn::CVillageTaskHorn(CThing& thing)
+-    : PHorn(&thing)
+-{
+-}
+\ No newline at end of file
++// The class has its functions in village_tasks.obj; this one stands in tc_village.obj in Ego_r.pdb and FableWin.pdb, so its body is in the class.
++// Thin row: the file of its first user, CTCVillage::UpdateHornTasks 0x0065BE6C, makes the function.
++#include "../src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp b/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp
+index b9f24d6..4ed524d 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskHorn::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskHorn::~CVillageTaskHorn (0x0065EE0C), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskHorn::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskHorn@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EDF0, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskHorn_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskHorn@@UAE@XZ 0x0065EE0C, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskHorn@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskHorn {
+-public:
+-    CVillageTaskHorn() { }
+-    virtual ~CVillageTaskHorn();                                  // 0x0065EE0C
+-};
+-
+-CVillageTaskHorn* Create_CVillageTaskHorn()
+-{
+-    return new CVillageTaskHorn;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EDF0, slot 0 of the class table 0x0125A8D8.
++// Thin row: the file of CTCVillage::UpdateHornTasks 0x0065BE6C, which creates the tasks, writes the class table and with it this function.
++#include "../src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp b/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp
+index 72d4ba1..111bae9 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp
+@@ -1,39 +1,6 @@
+-// CVillageTaskHorn::~CVillageTaskHorn() -- the compiler-generated destructor of CVillageTaskHorn: the member at +0x10 then the member at +0x08 (reverse declaration order), then the inline CVillageTaskBase::~CVillageTaskBase() (its vptr store) and a tail jump to CBaseObject::~CBaseObject()
++// CVillageTaskHorn::~CVillageTaskHorn() -- the implicit destructor: the two pointer members, then ~CVillageTaskBase in place and ~CBaseObject
+ // Leaf: ??1CVillageTaskHorn@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EE0C, 33 bytes, thiscall, tail `jmp`.
+-// Identity: CVillageTaskHorn -- proven; evidence: its only caller is the scalar deleting destructor 0x0065EDF0 in slot 0 of vtable 0x0125A8D8
+-//   (RTTI .?AVCVillageTaskHorn@@ : CVillageTaskBase, CBaseObject, CBaseClass); FableWin.pdb names ??1CVillageTaskHorn@@UAE@XZ; members per Ego_r.pdb CVillageTaskHorn (PHorn +0x08, CreatureAssignedToTask +0x10).
+-// Label: the manifest's "~CAIStateGroup_HoverHornetQueen" is propagated across byte-identical bodies (no CAIStateGroup_HoverHornetQueen is involved
+-//   except at 0x00903383).
+-// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (twice: each CIntelligentPointer member's implicit destructor is its base's, called directly), CBaseObject::~CBaseObject @ 0x0099A430 (tail jmp).
+-// Shape: no vptr store of CVillageTaskHorn's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
+-//   the members' destructors run in reverse order, then CVillageTaskBase's inline user-written destructor stores vtable 0x0125A830
+-//   (RTTI .?AVCVillageTaskBase@@) and the call to CBaseObject::~CBaseObject() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
+-//   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+-//   deleting destructor and this destructor are emitted.
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CVillageTaskBase : public CBaseObject {            // 8 bytes, vtable 0x0125A830
+-public:
+-    virtual ~CVillageTaskBase() { }
+-};
+-class CThing;
+-class CThingObject;
+-class CVillageTaskHorn : public CVillageTaskBase {
+-public:
+-    CIntelligentPointer<CThing> PHorn;                  // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne() { return new CVillageTaskHorn; }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EE0C; the deleting destructor 0x0065EDF0 calls it.
++// Both PDBs mark the destructor as compiler-generated.
++// Thin row: the file of CTCVillage::UpdateHornTasks 0x0065BE6C, which creates the tasks, writes the class table and with it this function.
++#include "../src/compiled/00/65/CTCVillage_UpdateHornTasks_0065be6c.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+index d6fb8d5..82c041b 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+@@ -4,36 +4,32 @@
+ // NF543 (2026-11-30; item 2, NF542 screen: a text definer of the new self, see the compiled census): the self ??0CVillageTaskPatrol@@QAE@PAVCThingTrackNode@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+ //   ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z (`const CThingTrackNode&`; its address to the unchanged PatrolStart converting ctor callee; R489-3: never null-tested); engine/CVillageTaskPatrol.h
+ //   declares it so. Old spelling bound by this row only (tracker rec).
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Callees: CVillageTask::CVillageTask @ 0x0099A380, CIntelligentPointer<CThingTrackNode const>::CIntelligentPointer(CThingTrackNode*)
+ // @ 0x0065E0F8, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10. Vtables: CVillageTaskPatrol 0x0125A900, CIntelligentPointer 0x01237F1C.
+ // Shape: base call, derived vtable, PatrolStart's out-of-line converting constructor, CreatureAssignedToTask's inline default
+ // constructor (edi = &member, vtable stored after the base call), then `TaskLocked = false`. Member names from CVillageTaskPatrol.h.
+ #pragma optimize("s", on)
+-class CBaseObject;
+-class CThing;
+-class CThingTrackNode;
+-
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+-#include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
+-};
+-struct CVillageTask {
+-    virtual void v00();
+-    void* m_pVillage;                       // +0x04
+-    CVillageTask();                         // 0x0099A380
+-};
+-class CVillageTaskPatrol : public CVillageTask { public:
+-    CIntelligentPointer<const CThingTrackNode> PatrolStart; // +0x08 (ctor 0x0065E0F8 out of line)
+-    CIntelligentPointerConstThing CreatureAssignedToTask;   // +0x10
+-    bool                          TaskLocked;               // +0x18
+-    virtual void v00();
+-    CVillageTaskPatrol(const CThingTrackNode& patrolStart);
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CVILLAGETASKPATROL
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CThingTrackNode.h"
++#include "engine/CVillageTaskPatrol.h"
++
+ CVillageTaskPatrol::CVillageTaskPatrol(const CThingTrackNode& patrolStart)
+     : PatrolStart(&patrolStart), TaskLocked(false)
+ {
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPatrol_scalardeletingdestructor_0065eea0.cpp b/rebuild/src/compiled/00/65/CVillageTaskPatrol_scalardeletingdestructor_0065eea0.cpp
+index a6a53f6..6147f99 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_scalardeletingdestructor_0065eea0.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_scalardeletingdestructor_0065eea0.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskPatrol::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskPatrol::~CVillageTaskPatrol (0x0065EEBC), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskPatrol::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskPatrol@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EEA0, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskPatrol_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskPatrol@@UAE@XZ 0x0065EEBC, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskPatrol@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskPatrol {
+-public:
+-    CVillageTaskPatrol() { }
+-    virtual ~CVillageTaskPatrol();                                  // 0x0065EEBC
+-};
+-
+-CVillageTaskPatrol* Create_CVillageTaskPatrol()
+-{
+-    return new CVillageTaskPatrol;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EEA0, slot 0 of the class table 0x0125A900.
++// Thin row: the file of the constructor 0x0065EE66 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp
+index 842aa35..cf836c8 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp
+@@ -1,40 +1,6 @@
+-// CVillageTaskPatrol::~CVillageTaskPatrol() -- the compiler-generated destructor of CVillageTaskPatrol: the member at +0x10 then the member at +0x08 (reverse declaration order), then the inline CVillageTaskBase::~CVillageTaskBase() (its vptr store) and a tail jump to CBaseObject::~CBaseObject()
++// CVillageTaskPatrol::~CVillageTaskPatrol() -- the implicit destructor: the two pointer members, then ~CVillageTaskBase in place and ~CBaseObject
+ // Leaf: ??1CVillageTaskPatrol@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EEBC, 33 bytes, thiscall, tail `jmp`.
+-// Identity: CVillageTaskPatrol -- proven; evidence: its only caller is the scalar deleting destructor 0x0065EEA0 in slot 0 of vtable 0x0125A900
+-//   (RTTI .?AVCVillageTaskPatrol@@ : CVillageTaskBase, CBaseObject, CBaseClass); FableWin.pdb names ??1CVillageTaskPatrol@@UAE@XZ; members per Ego_r.pdb CVillageTaskPatrol (PatrolStart +0x08, CreatureAssignedToTask +0x10, TaskLocked +0x18).
+-// Label: the manifest's "~CAIStateGroup_HoverHornetQueen" is propagated across byte-identical bodies (no CAIStateGroup_HoverHornetQueen is involved
+-//   except at 0x00903383).
+-// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (twice: each CIntelligentPointer member's implicit destructor is its base's, called directly), CBaseObject::~CBaseObject @ 0x0099A430 (tail jmp).
+-// Shape: no vptr store of CVillageTaskPatrol's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
+-//   the members' destructors run in reverse order, then CVillageTaskBase's inline user-written destructor stores vtable 0x0125A830
+-//   (RTTI .?AVCVillageTaskBase@@) and the call to CBaseObject::~CBaseObject() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
+-//   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+-//   deleting destructor and this destructor are emitted.
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CVillageTaskBase : public CBaseObject {            // 8 bytes, vtable 0x0125A830
+-public:
+-    virtual ~CVillageTaskBase() { }
+-};
+-class CThing;
+-class CThingTrackNode;
+-class CVillageTaskPatrol : public CVillageTaskBase {
+-public:
+-    CIntelligentPointer<const CThingTrackNode> PatrolStart;   // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-    bool TaskLocked;                                     // +0x18
+-};
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne() { return new CVillageTaskPatrol; }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EEBC; the deleting destructor 0x0065EEA0 calls it.
++// Both PDBs mark the destructor as compiler-generated.
++// Thin row: the file of the constructor 0x0065EE66 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPatrol_IsTaskAvailable_0065eef1.cpp b/rebuild/src/compiled/00/65/CVillageTaskPatrol_IsTaskAvailable_0065eef1.cpp
+index 8b8ad30..6154bc3 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_IsTaskAvailable_0065eef1.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_IsTaskAvailable_0065eef1.cpp
+@@ -1,11 +1,13 @@
+-// Leaf: ?CVillageTaskPatrol_IsTaskAvailable@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskPatrol::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EEF1, 14 bytes, slot 4 of the class table 0x0125A900.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[0x10]; char sub[4]; };
+-bool __fastcall CVillageTaskPatrol_IsTaskAvailable(S* task)
++#define FABLE_RETAIL_CVILLAGETASKPATROL
++#include "engine/CVillageTaskPatrol.h"
++
++bool CVillageTaskPatrol::IsTaskAvailable() const
+ {
+-    return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task) + 0x10))->GetPItem())) == 0;
+-}
+\ No newline at end of file
++    return CreatureAssignedToTask.GetPItem() == 0;
++}
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp
+index a396c79..6bdef7c 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp
+@@ -8,35 +8,28 @@
+ //   CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<const CThing> vtable 0x01237F1C, inline).
+ // Shape (family M181, representative 0x0065ED08): base, vptr, then the members in declaration order. Size TU (`push [esp+0Ch]`).
+ #pragma optimize("s", on)
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                            // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item);                         // out of line
+-    virtual ~CIntelligentPointer();
+-};
+-class CThing;
+-class CThingObject;
+-class CVillageTask : public CBaseObject {
+-public:
+-    virtual ~CVillageTask();
+-};
+-class CVillageTaskPickCrops : public CVillageTask {
+-public:
+-    CVillageTaskPickCrops(CThingObject& thing);
+-    virtual ~CVillageTaskPickCrops();
+-    CIntelligentPointer<CThingObject> Crop;                     // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGOBJECT
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
++#define FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS
++#define FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33   // CVillageTaskBase: the constructor and the destructor in the class
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CThingObject.h"
++#include "engine/CVillageTaskPickCrops.h"
++
+ CVillageTaskPickCrops::CVillageTaskPickCrops(CThingObject& thing)
+     : Crop(&thing)
+ {
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)   // the deleting destructor of CIntelligentPointer<const CThing> is speed code (0x0048A4F0)
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp
+index 1132e66..7474a81 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskPickCrops::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskPickCrops::~CVillageTaskPickCrops (0x0065EF51), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskPickCrops::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskPickCrops@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EF35, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskPickCrops_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskPickCrops@@UAE@XZ 0x0065EF51, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskPickCrops@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskPickCrops {
+-public:
+-    CVillageTaskPickCrops() { }
+-    virtual ~CVillageTaskPickCrops();                                  // 0x0065EF51
+-};
+-
+-CVillageTaskPickCrops* Create_CVillageTaskPickCrops()
+-{
+-    return new CVillageTaskPickCrops;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EF35, slot 0 of the class table 0x0125A928.
++// Thin row: the file of the constructor 0x0065EEFF writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp
+index 4fe5ea0..0739791 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp
+@@ -1,39 +1,6 @@
+-// CVillageTaskPickCrops::~CVillageTaskPickCrops() -- the compiler-generated destructor of CVillageTaskPickCrops: the member at +0x10 then the member at +0x08 (reverse declaration order), then the inline CVillageTaskBase::~CVillageTaskBase() (its vptr store) and a tail jump to CBaseObject::~CBaseObject()
++// CVillageTaskPickCrops::~CVillageTaskPickCrops() -- the implicit destructor: the two pointer members, then ~CVillageTaskBase in place and ~CBaseObject
+ // Leaf: ??1CVillageTaskPickCrops@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EF51, 33 bytes, thiscall, tail `jmp`.
+-// Identity: CVillageTaskPickCrops -- proven; evidence: its only caller is the scalar deleting destructor 0x0065EF35 in slot 0 of vtable 0x0125A928
+-//   (RTTI .?AVCVillageTaskPickCrops@@ : CVillageTaskBase, CBaseObject, CBaseClass); FableWin.pdb names ??1CVillageTaskPickCrops@@UAE@XZ; members per Ego_r.pdb CVillageTaskPickCrops (Crop +0x08, CreatureAssignedToTask +0x10).
+-// Label: the manifest's "~CAIStateGroup_HoverHornetQueen" is propagated across byte-identical bodies (no CAIStateGroup_HoverHornetQueen is involved
+-//   except at 0x00903383).
+-// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (twice: each CIntelligentPointer member's implicit destructor is its base's, called directly), CBaseObject::~CBaseObject @ 0x0099A430 (tail jmp).
+-// Shape: no vptr store of CVillageTaskPickCrops's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
+-//   the members' destructors run in reverse order, then CVillageTaskBase's inline user-written destructor stores vtable 0x0125A830
+-//   (RTTI .?AVCVillageTaskBase@@) and the call to CBaseObject::~CBaseObject() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
+-//   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+-//   deleting destructor and this destructor are emitted.
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CVillageTaskBase : public CBaseObject {            // 8 bytes, vtable 0x0125A830
+-public:
+-    virtual ~CVillageTaskBase() { }
+-};
+-class CThing;
+-class CThingObject;
+-class CVillageTaskPickCrops : public CVillageTaskBase {
+-public:
+-    CIntelligentPointer<CThingObject> Crop;             // +0x08
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+-};
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne() { return new CVillageTaskPickCrops; }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EF51; the deleting destructor 0x0065EF35 calls it.
++// Both PDBs mark the destructor as compiler-generated.
++// Thin row: the file of the constructor 0x0065EEFF writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp
+index 1716ead..07eef4f 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp
+@@ -1,11 +1,13 @@
+-// Leaf: ?CVillageTaskPickCrops_IsTaskAvailable@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskPickCrops::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EF86, 14 bytes, slot 4 of the class table 0x0125A928.
++// Retail bytes:  add ecx,10h ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[0x10]; char sub[4]; };
+-bool __fastcall CVillageTaskPickCrops_IsTaskAvailable(S* task)
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
++#include "engine/CVillageTaskPickCrops.h"
++
++bool CVillageTaskPickCrops::IsTaskAvailable() const
+ {
+-    return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task) + 0x10))->GetPItem())) == 0;
+-}
+\ No newline at end of file
++    return CreatureAssignedToTask.GetPItem() == 0;
++}
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_scalardeletingdestructor_0065efd8.cpp b/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_scalardeletingdestructor_0065efd8.cpp
+index 6d0018e..1dea741 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_scalardeletingdestructor_0065efd8.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_scalardeletingdestructor_0065efd8.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskCarryCrate::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskCarryCrate::~CVillageTaskCarryCrate (0x0065EFF4), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskCarryCrate::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskCarryCrate@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EFD8, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskCarryCrate_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskCarryCrate@@UAE@XZ 0x0065EFF4, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskCarryCrate@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskCarryCrate {
+-public:
+-    CVillageTaskCarryCrate() { }
+-    virtual ~CVillageTaskCarryCrate();                                  // 0x0065EFF4
+-};
+-
+-CVillageTaskCarryCrate* Create_CVillageTaskCarryCrate()
+-{
+-    return new CVillageTaskCarryCrate;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EFD8, slot 0 of the class table 0x0125A950.
++// Thin row: the file of the constructor 0x0065EF94 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065ef94.cpp"
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp b/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp
+index db5e531..4dd3cd3 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp
+@@ -1,41 +1,6 @@
+-// CVillageTaskCarryCrate::~CVillageTaskCarryCrate() -- the compiler-generated destructor of CVillageTaskCarryCrate: the member at +0x10 then the member at +0x08 (reverse declaration order), then the inline CVillageTaskBase::~CVillageTaskBase() (its vptr store) and a tail jump to CBaseObject::~CBaseObject()
++// CVillageTaskCarryCrate::~CVillageTaskCarryCrate() -- the implicit destructor: the two pointer members, then ~CVillageTaskBase in place and ~CBaseObject
+ // Leaf: ??1CVillageTaskCarryCrate@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EFF4, 33 bytes, thiscall, tail `jmp`.
+-// Identity: CVillageTaskCarryCrate -- proven; evidence: its only caller is the scalar deleting destructor 0x0065EFD8 in slot 0 of vtable 0x0125A950
+-//   (RTTI .?AVCVillageTaskCarryCrate@@ : CVillageTaskBase, CBaseObject, CBaseClass); FableWin.pdb names ??1CVillageTaskCarryCrate@@UAE@XZ; members per Ego_r.pdb CVillageTaskCarryCrate (CreatureAssignedToTask +0x08, PCrateStack +0x10, Pickup +0x18, Priority +0x1C).
+-// Label: the manifest's "~CAIStateGroup_HoverHornetQueen" is propagated across byte-identical bodies (no CAIStateGroup_HoverHornetQueen is involved
+-//   except at 0x00903383).
+-// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (twice: each CIntelligentPointer member's implicit destructor is its base's, called directly), CBaseObject::~CBaseObject @ 0x0099A430 (tail jmp).
+-// Shape: no vptr store of CVillageTaskCarryCrate's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
+-//   the members' destructors run in reverse order, then CVillageTaskBase's inline user-written destructor stores vtable 0x0125A830
+-//   (RTTI .?AVCVillageTaskBase@@) and the call to CBaseObject::~CBaseObject() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
+-//   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
+-//   deleting destructor and this destructor are emitted.
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CVillageTaskBase : public CBaseObject {            // 8 bytes, vtable 0x0125A830
+-public:
+-    virtual ~CVillageTaskBase() { }
+-};
+-class CThing;
+-class CThingObject;
+-class CVillageTaskCarryCrate : public CVillageTaskBase {
+-public:
+-    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x08
+-    CIntelligentPointer<CThing> PCrateStack;            // +0x10
+-    bool Pickup;                                         // +0x18
+-    long Priority;                                       // +0x1c
+-};
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne() { return new CVillageTaskCarryCrate; }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EFF4; the deleting destructor 0x0065EFD8 calls it.
++// Both PDBs mark the destructor as compiler-generated.
++// Thin row: the file of the constructor 0x0065EF94 writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065ef94.cpp"
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp b/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
+index 18b9146..48f92cc 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
+@@ -1,39 +1,18 @@
+-// CVillageTaskTorch::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860560, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+-// +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+-// One of 27 bodies of this shape.
+-class CBaseObject;
++// CVillageTaskTorch::AssignCreatureToTask(const CThing&) -- the creature becomes the one assigned to the task
++// Leaf: ?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860560, 71 bytes, `ret 4`, slot 8 of the class table 0x0125A8AC.
++// The assignment goes through a temporary CIntelligentPointer<const CThing> (table 0x01237F1C): constructor 0x00A01B10, SetPItem 0x00A01B90,
++//   GetPItem 0x00A01B50, SetPItem on the member at +0x10, destructor 0x00A01C10.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKTORCH
++#define FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CThing.h"
++#include "engine/CVillageTaskTorch.h"
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-class CVillageTaskTorch { public:
+-    unsigned char _pad[0x10];
+-    CBaseIntelligentPointer m_target;      // +0x10
+-    void AssignCreatureToTask(CBaseObject* thing);
+-};
+-
+-void CVillageTaskTorch::AssignCreatureToTask(CBaseObject* thing)
++void CVillageTaskTorch::AssignCreatureToTask(const CThing& creature)
+ {
+-    CIntelligentPointer pointer;
+-    pointer.SetPItem(thing);
+-    m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++    CreatureAssignedToTask = &creature;
++}
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp b/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp
+index 6a098a3..be5d4c2 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp
+@@ -1,39 +1,17 @@
+-// CVillageTaskHorn::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860750, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+-// +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+-// One of 27 bodies of this shape.
+-class CBaseObject;
++// CVillageTaskHorn::AssignCreatureToTask(const CThing&) -- the creature becomes the one assigned to the task
++// Leaf: ?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860750, 71 bytes, `ret 4`, slot 8 of the class table 0x0125A8D8.
++// The assignment goes through a temporary CIntelligentPointer<const CThing> (table 0x01237F1C): constructor 0x00A01B10, SetPItem 0x00A01B90,
++//   GetPItem 0x00A01B50, SetPItem on the member at +0x10, destructor 0x00A01C10.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKHORN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CThing.h"
++#include "engine/CVillageTaskHorn.h"
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-class CVillageTaskHorn { public:
+-    unsigned char _pad[0x10];
+-    CBaseIntelligentPointer m_target;      // +0x10
+-    void AssignCreatureToTask(CBaseObject* thing);
+-};
+-
+-void CVillageTaskHorn::AssignCreatureToTask(CBaseObject* thing)
++void CVillageTaskHorn::AssignCreatureToTask(const CThing& creature)
+ {
+-    CIntelligentPointer pointer;
+-    pointer.SetPItem(thing);
+-    m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++    CreatureAssignedToTask = &creature;
++}
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp b/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp
+index a4224f2..595a080 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp
+@@ -1,39 +1,17 @@
+-// CVillageTaskPickCrops::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860C00, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+-// +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+-// One of 27 bodies of this shape.
+-class CBaseObject;
++// CVillageTaskPickCrops::AssignCreatureToTask(const CThing&) -- the creature becomes the one assigned to the task
++// Leaf: ?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860C00, 71 bytes, `ret 4`, slot 8 of the class table 0x0125A928.
++// The assignment goes through a temporary CIntelligentPointer<const CThing> (table 0x01237F1C): constructor 0x00A01B10, SetPItem 0x00A01B90,
++//   GetPItem 0x00A01B50, SetPItem on the member at +0x10, destructor 0x00A01C10.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CThing.h"
++#include "engine/CVillageTaskPickCrops.h"
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-class CVillageTaskPickCrops { public:
+-    unsigned char _pad[0x10];
+-    CBaseIntelligentPointer m_target;      // +0x10
+-    void AssignCreatureToTask(CBaseObject* thing);
+-};
+-
+-void CVillageTaskPickCrops::AssignCreatureToTask(CBaseObject* thing)
++void CVillageTaskPickCrops::AssignCreatureToTask(const CThing& creature)
+ {
+-    CIntelligentPointer pointer;
+-    pointer.SetPItem(thing);
+-    m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++    CreatureAssignedToTask = &creature;
++}
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp
+index c471519..8f1cb05 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp
+@@ -1,39 +1,17 @@
+-// CVillageTaskSecuritySweep::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x8
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860E20, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x8] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+-// +0x8, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+-// One of 27 bodies of this shape.
+-class CBaseObject;
++// CVillageTaskSecuritySweep::AssignCreatureToTask(const CThing&) -- the creature becomes the one assigned to the task
++// Leaf: ?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860E20, 71 bytes, `ret 4`, slot 8 of the class table 0x0125A868.
++// The assignment goes through a temporary CIntelligentPointer<const CThing> (table 0x01237F1C): constructor 0x00A01B10, SetPItem 0x00A01B90,
++//   GetPItem 0x00A01B50, SetPItem on the member at +0x8, destructor 0x00A01C10.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CThing.h"
++#include "engine/CVillageTaskSecuritySweep.h"
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-class CVillageTaskSecuritySweep { public:
+-    unsigned char _pad[0x8];
+-    CBaseIntelligentPointer m_target;      // +0x8
+-    void AssignCreatureToTask(CBaseObject* thing);
+-};
+-
+-void CVillageTaskSecuritySweep::AssignCreatureToTask(CBaseObject* thing)
++void CVillageTaskSecuritySweep::AssignCreatureToTask(const CThing& creature)
+ {
+-    CIntelligentPointer pointer;
+-    pointer.SetPItem(thing);
+-    m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++    CreatureAssignedToTask = &creature;
++}
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp
+index d606fa1..95fb631 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_IsTaskAvailable_00860fc0.cpp
+@@ -1,8 +1,13 @@
+-// Leaf: ?CVillageTaskSecuritySweep_IsTaskAvailable@@YI_NPAUS@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CVillageTaskSecuritySweep::IsTaskAvailable() const -- the task is available while no creature is assigned to it
++// Leaf: ?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00860FC0, 14 bytes, slot 4 of the class table 0x0125A868.
++// Retail bytes:  add ecx,8 ; call CBaseIntelligentPointer::GetPItem 0x00A01B50 ; neg eax ; sbb eax,eax ; inc eax ; ret
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct S { char pad[8]; char sub[4]; };
+-bool __fastcall CVillageTaskSecuritySweep_IsTaskAvailable(S* task){ return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task)+8))->GetPItem())) == 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#include "engine/CVillageTaskSecuritySweep.h"
++
++bool CVillageTaskSecuritySweep::IsTaskAvailable() const
++{
++    return CreatureAssignedToTask.GetPItem() == 0;
++}

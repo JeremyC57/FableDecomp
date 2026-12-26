@@ -2,7 +2,7 @@
 import os,sys,re
 L=os.environ['L']; K=sys.argv[1]; P={}; T=set(open(L+'/v12/%s.lst'%K).read().split())
 import glob
-H=sorted(glob.glob(L+'/v12/kt/%s/rebuild/src/compiled/*/*/*_012*.cpp'%K))
+H=sorted(glob.glob(L+'/v12/kt/head_*/rebuild/src/compiled/*/*/*_012*.cpp'))
 f=L+'/k/%s/kitfiles/VT_GONE.tsv'%K; G=[l.rstrip('\n').split('\t') for l in open(f)]; D={(q[0],q[1]):q for q in G[1:]}
 need=[]
 for l in open(L+'/pm/pt_%s.out'%K,errors='replace'):
@@ -10,7 +10,7 @@ for l in open(L+'/pm/pt_%s.out'%K,errors='replace'):
     if m: need.append(m.groups())
 par={}
 for a in {x for x,_ in need}:
-    s=[h for h in glob.glob(L+'/v12/kt/%s/rebuild/src/compiled/%s/%s/*_%s.cpp'%(K,a[:2],a[2:4],a))][0]
+    s=[h for h in glob.glob(L+'/v12/kt/head_*/rebuild/src/compiled/%s/%s/*_%s.cpp'%(a[:2],a[2:4],a))][0]
     m=re.search(r'#include "[^"]*_([0-9a-f]{8})\.cpp"',open(s,encoding='latin-1').read()); par[a]=m and m[1]
 out=[]; no=[]
 for a,t in need:

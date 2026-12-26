@@ -255,24 +255,6 @@ namespace LHA { class CEventPlayOptions; }
 struct CDriver;
 namespace LHA { class CET; }
 #include "libpk/PKCEventTriggers.h"   // PKCEventTriggers::Find 0x00C196A0, CNamedEntry, CSoundDriverList
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 struct CSoundSystem {
     unsigned char Unrecovered00[0x68];
     PKCEventTriggers* EventMap;                   // +0x68

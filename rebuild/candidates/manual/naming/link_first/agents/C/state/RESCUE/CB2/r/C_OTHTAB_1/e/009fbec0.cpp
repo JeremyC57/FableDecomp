@@ -7,21 +7,5 @@
 // and its own vtable store is dead (dropped). Members are the PDB ones (engine/CResource.h; the unnamed +4 word is the
 // counted-pointee reference count).
 // Shape: the base's count store precedes the derived vtable store; the five derived initialisers share one zero register.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
-#include "engine/CResource.h"
-
-#pragma optimize("s", on)
-namespace {
-// The class table of CResource and its deleting destructor 0x004664FF come from a unit that is built for size.
-void* CopyResource(const CResource& resource)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
-{
-    return new CResource(resource);
-}
-}
-#pragma optimize("", on)
-
-CResource::CResource()
-    : ResourceList(0), PrevResource(0), NextResource(0), ResourceSize(0), LastUsedFrame(0)
-{
-}
+// The function is number 1 of lib_resource_bank.obj in both PDBs; the file of the destructor 0x009FC690 holds that unit.
+#include "../src/compiled/00/9f/CResourceBank_CResourceBank_009fc690.cpp"

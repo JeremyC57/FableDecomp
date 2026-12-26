@@ -16,3 +16,4 @@ Flags of C_BANKREC_1 (3), C_PKTABLES_4 (4), C_PKTABLES_7 (4) agreed by A 22:22 U
 ## From main, 2026-12-26 06:40 (for C_SALTABS_1)
 A found: rebuild/oracles/reloc_bindings.tsv line 31531 binds ??_7CCreatureAction_SummonerFlameSlice@@6B@ to 012b8fcc, witness 00c5d790. The right table of that class is 0x01264214 (landed with C_SIG_4). Line 3773 binds ??_7CLockedHandler_00c5d750@@6B@ to the same address.
 Your C_SALTABS_1 has 00c5d790 already: when the row takes its audio class name, both old binding lines must go or be named in the README for A; no other row may still use them (grep the two names over rebuild/src). Also the comment "Name: the member at +0x1C ..." and the line with CCreatureAction_SummonerFlameSlice go.
+- rescue.py skips folders whose names start with b, and pm/ except bk_*: keep current drafts under v12/ (not b*) or pm/bk_*; anything else is not in the backup.

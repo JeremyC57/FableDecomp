@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
+index 76c3f5d..30cba72 100644
+--- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
++++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
+@@ -7,6 +7,7 @@
+ // CreateVertexDeclaration (slot 86), operator new 0x00BFEA1A, CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
+ // Unit: both PDBs have the constructor of CVertexShaderData 0x00A62FC0 in the same object file (lib_vertex_shader.obj), directly in front, so both stand here.
+ // The name and the constant layout reach only the constructor of CVertexShaderData, which does not use them.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADERDATA

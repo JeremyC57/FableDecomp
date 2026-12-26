@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp
+index 1132e66..7474a81 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_scalardeletingdestructor_0065ef35.cpp
+@@ -1,21 +1,5 @@
+-// CVillageTaskPickCrops::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: run CVillageTaskPickCrops::~CVillageTaskPickCrops (0x0065EF51), and on bit 0 free
+-//   the object through the global operator delete (MSVCR71 0x00BFE9BC); returns this
++// CVillageTaskPickCrops::`scalar deleting destructor'(unsigned int) -- written by the compiler beside the class table
+ // Leaf: ??_GCVillageTaskPickCrops@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EF35, 28 bytes, thiscall `ret 4` (vtable slot 0).
+-// Fix (sweep 3): the landed source modelled this as a free __fastcall function calling an invented extern
+-//   `CVillageTaskPickCrops_Destruct` and an `OperatorDelete`; the callee is the landed (proven) destructor ??1CVillageTaskPickCrops@@UAE@XZ 0x0065EF51, its only
+-//   caller is this function (FINDINGS line 631 "_Destruct callees", agent951 G030), and Ego_r/FableWin hold
+-//   ??_GCVillageTaskPickCrops@@UAEPAXI@Z. The class is modelled only as far as the compiler needs to generate it: a virtual destructor
+-//   defined out of line (the landed row) and an inline constructor, whose use below emits the vtable and with it ??_G.
+-#pragma optimize("s", on)
+-
+-class CVillageTaskPickCrops {
+-public:
+-    CVillageTaskPickCrops() { }
+-    virtual ~CVillageTaskPickCrops();                                  // 0x0065EF51
+-};
+-
+-CVillageTaskPickCrops* Create_CVillageTaskPickCrops()
+-{
+-    return new CVillageTaskPickCrops;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EF35, slot 0 of the class table 0x0125A928.
++// Thin row: the file of the constructor 0x0065EEFF writes the class table and with it this function.
++#include "../src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp"

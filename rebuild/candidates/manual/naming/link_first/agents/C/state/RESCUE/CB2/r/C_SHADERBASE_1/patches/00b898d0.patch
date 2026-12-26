@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp
+index 1fdeaae..383db51 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp
+@@ -15,6 +15,7 @@
+ //   (`if (Open) { Open = false; Restore(); }`), each shader (own vtable, null-tested `dec ; jne ; call [vt]` release,
+ //   CShaderBase vtable), then the render target's implicit destructor (no vtable store): ZBufferSurface then
+ //   RenderToSurface (own vtable + Uninitialise), then ~CBaseClass; the base destructor is tail-called.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+ #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY

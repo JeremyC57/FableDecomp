@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/52/CThingHolySite_scalardeletingdestructor_00529ab0.cpp b/rebuild/src/compiled/00/52/CThingHolySite_scalardeletingdestructor_00529ab0.cpp
+index 0d482f1..b031c54 100644
+--- a/rebuild/src/compiled/00/52/CThingHolySite_scalardeletingdestructor_00529ab0.cpp
++++ b/rebuild/src/compiled/00/52/CThingHolySite_scalardeletingdestructor_00529ab0.cpp
+@@ -1,17 +1,5 @@
+-// CThingHolySite::`vector deleting destructor' @ 0x00529ab0
+-// Pattern: call scalar dtor (this in ecx), then if (flags&1) operator delete(this),
+-// return this. Modeled as a free __fastcall so it always has external linkage.
+-
+-class CThingHolySite;
+-
+-void __fastcall dtor_scalar_529ad0(CThingHolySite* site);  // 0x529ad0
+-void __fastcall op_delete_4c73b0(CThingHolySite* site);    // 0x4c73b0
+-
+-void* __fastcall CThingHolySite_scalar_deleting_destructor(
+-    CThingHolySite* site, int /*edx*/, unsigned int flags)
+-{
+-    dtor_scalar_529ad0(site);
+-    if (flags & 1)
+-        op_delete_4c73b0(site);
+-    return site;
+-}
+\ No newline at end of file
++// CThingHolySite::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCThingHolySite@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00529AB0.
++// Thin row: the compiler writes it beside the class table; the file of 0x0052AC90 does.
++#include "../src/compiled/00/52/CThingHolySite_Alloc_0052ac90.cpp"

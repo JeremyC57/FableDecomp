@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/83/CThingMarker_Create_0083d460.cpp b/rebuild/src/compiled/00/83/CThingMarker_Create_0083d460.cpp
+index 9934501..3445eb6 100644
+--- a/rebuild/src/compiled/00/83/CThingMarker_Create_0083d460.cpp
++++ b/rebuild/src/compiled/00/83/CThingMarker_Create_0083d460.cpp
+@@ -17,6 +17,23 @@
+ // Shape: the shared `Create` of the thing classes (CThingSwitch 0x0083C5D0, CThingHolySite 0x0083BBF0): a null result set to the
+ //   thing only when the activation succeeds, returned once. VC7.1 splits that return three ways: the thing (`mov eax,esi`,
+ //   0x0083D534), zero after a failed activation (`xor eax,eax`) and the zero register edi on the early failures (`mov eax,edi`).
++#define FABLE_RETAIL_CCLASS_CTOR
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
++#define FABLE_RETAIL_CTHINGMARKER
++#define FABLE_RETAIL_CTHINGMARKER_VSLOTS
++#define FABLE_RETAIL_CTHINGMARKER_WORLDUPDATE
++#define FABLE_RETAIL_CTHINGMARKER_DRAWISDRAWABLE
++#define FABLE_RETAIL_CTHINGMARKER_OVERRIDES
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CTHING_STATEACCESS

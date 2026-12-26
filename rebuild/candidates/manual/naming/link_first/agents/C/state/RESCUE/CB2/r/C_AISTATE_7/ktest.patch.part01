@@ -1,0 +1,3101 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_GetName_008fd4d4.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_GetName_008fd4d4.cpp
+index bfebadb..c89cbed 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_GetName_008fd4d4.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_GetName_008fd4d4.cpp
+@@ -6,21 +6,15 @@
+ // Identity (namepass 2026-10-26): static init call 0x121fb9c registers this GetName with Alloc 0x9020f6 (pushed before it); Alloc 0x9020f6 -> ctor 0x8ff0e4 stores (last) the vtable of CAIStateGroup_MinionReactToUnconsciousPerson at this+0; literal "SG_MINION_REACT_TO_UNCONSCIOUS_PERSON"; PDB name set ?GetName@CAIStateGroup_MinionReactToUnconsciousPerson@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fd4d4::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionReactToUnconsciousPerson
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionReactToUnconsciousPerson.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_MinionReactToUnconsciousPerson.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionReactToUnconsciousPerson::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionReactToUnconsciousPerson::GetName()
+ {
+-    return CCharString("SG_MINION_REACT_TO_UNCONSCIOUS_PERSON", -1);   // "SG_MINION_REACT_TO_UNCONSCIOUS_PERSON"
++    return CCharString("SG_MINION_REACT_TO_UNCONSCIOUS_PERSON", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_GetName_008fd4e7.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_GetName_008fd4e7.cpp
+index 8773497..68c4155 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_GetName_008fd4e7.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_GetName_008fd4e7.cpp
+@@ -6,21 +6,15 @@
+ // Identity (namepass 2026-10-26): static init call 0x121fb4c registers this GetName with Alloc 0x90210c (pushed before it); Alloc 0x90210c -> ctor 0x8ff12e stores (last) the vtable of CAIStateGroup_MinionReactToEnemy at this+0; literal "SG_MINION_REACT_TO_ENEMY"; PDB name set ?GetName@CAIStateGroup_MinionReactToEnemy@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fd4e7::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionReactToEnemy
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionReactToEnemy.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_MinionReactToEnemy.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionReactToEnemy::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionReactToEnemy::GetName()
+ {
+-    return CCharString("SG_MINION_REACT_TO_ENEMY", -1);   // "SG_MINION_REACT_TO_ENEMY"
++    return CCharString("SG_MINION_REACT_TO_ENEMY", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp
+index ced4db1..6fc8721 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp
+@@ -6,21 +6,18 @@
+ // Identity (namepass 2026-10-26): static init call 0x121fc8c registers this GetName with Alloc 0x9021a4 (pushed before it); Alloc 0x9021a4 stores the vtable of CAIStateGroup_MinionSitAtSchool into the new object; literal "SG_MINION_SIT_AT_SCHOOL"; PDB name set ?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fd5a8::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionSitAtSchool
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionSitAtSchool.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionSitAtSchool::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionSitAtSchool::GetName()
+ {
+-    return CCharString("SG_MINION_SIT_AT_SCHOOL", -1);   // "SG_MINION_SIT_AT_SCHOOL"
++    return CCharString("SG_MINION_SIT_AT_SCHOOL", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp
+index 8b15482..b97cbaa 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWorkBaseCAIStateGroupBase_scalardeletingdestructor_008fda2e.cpp
+@@ -1,12 +1,7 @@
+-#pragma optimize("s", on)
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_WorkBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_WorkBase<CAIStateGroupBase>::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01289890
++// Leaf: ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
++// Retail: Fable.exe @ 0x008FDA2E, 28 bytes.
++// Naming (account C, 2026-12-26): the class is the template of engine/CAIStateGroup_WorkBase.h; FableWin.pdb has the name (constructor 0x02B1249F, deleting destructor 0x02B124ED), Ego_r.pdb the template's
++//   other members. Was a stand-in function.
++// Unit (account C, 2026-12-26): thin row of 0x008FFE18 CAIStateGroup_StayNearSchool::Alloc, whose object writes the template's constructor, table and deleting destructor.
++#include "../src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_GetName_008fdab5.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_GetName_008fdab5.cpp
+index 585bfc1..ce1d2da 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_GetName_008fdab5.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_GetName_008fdab5.cpp
+@@ -6,21 +6,14 @@
+ // Identity (namepass 2026-10-26): static init call 0x122045c registers this GetName with Alloc 0x8ffe18 (pushed before it); Alloc 0x8ffe18 stores the vtable of CAIStateGroup_StayNearSchool into the new object; literal "SG_STAY_NEAR_SCHOOL"; PDB name set ?GetName@CAIStateGroup_StayNearSchool@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fdab5::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_StayNearSchool
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_StayNearSchool.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#include "fable_string.h"
++#include "engine/CAIStateGroup_StayNearSchool.h"
+ 
+-CCharString __fastcall CAIStateGroup_StayNearSchool::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_StayNearSchool::GetName()
+ {
+-    return CCharString("SG_STAY_NEAR_SCHOOL", -1);   // "SG_STAY_NEAR_SCHOOL"
++    return CCharString("SG_STAY_NEAR_SCHOOL", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_CAIStateGroupStayNearSchool_008fdac8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_CAIStateGroupStayNearSchool_008fdac8.cpp
+index 7e2d3d4..01be6d2 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_CAIStateGroupStayNearSchool_008fdac8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_CAIStateGroupStayNearSchool_008fdac8.cpp
+@@ -1,24 +1,5 @@
+-// CAIStateGroup_StayNearSchool::CAIStateGroup_StayNearSchool() -- base CAIStateGroupBase() then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FDAC8, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CAIStateGroupBase::CAIStateGroupBase ; mov dword ptr [esi],offset CAIStateGroup_StayNearSchool::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x01289970
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_StayNearSchool : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_StayNearSchool();
+-};
+-
+-CAIStateGroup_StayNearSchool::CAIStateGroup_StayNearSchool()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// CAIStateGroup_StayNearSchool::CAIStateGroup_StayNearSchool() -- default constructor, compiler-generated: the base constructor, the class table 0x01289970
++// Leaf: ??0CAIStateGroup_StayNearSchool@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FDAC8; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_StayNearSchool::Alloc 0x008FFE18, whose object writes this function (no code of its own).
++#include "../src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourGreetCreature_GetName_008fdfe0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourGreetCreature_GetName_008fdfe0.cpp
+index 9c6997b..68ea7b7 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourGreetCreature_GetName_008fdfe0.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourGreetCreature_GetName_008fdfe0.cpp
+@@ -6,21 +6,15 @@
+ // Identity (namepass 2026-10-26): static init call 0x1220efc registers this GetName with Alloc 0x90280f (pushed before it); Alloc 0x90280f -> ctor 0x90095d stores (last) the vtable of CAIStateGroup_MinionBehaviourGreetCreature at this+0; literal "SG_MINION_BEHAVIOUR_GREET_CREATURE"; PDB name set ?GetName@CAIStateGroup_MinionBehaviourGreetCreature@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fdfe0::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionBehaviourGreetCreature
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionBehaviourGreetCreature.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_MinionBehaviourGreetCreature.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionBehaviourGreetCreature::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionBehaviourGreetCreature::GetName()
+ {
+-    return CCharString("SG_MINION_BEHAVIOUR_GREET_CREATURE", -1);   // "SG_MINION_BEHAVIOUR_GREET_CREATURE"
++    return CCharString("SG_MINION_BEHAVIOUR_GREET_CREATURE", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp
+index c52b0c3..b495115 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionBehaviourSad_GetName_008fdff3.cpp
+@@ -6,21 +6,23 @@
+ // Identity (namepass 2026-10-26): static init call 0x1220f24 registers this GetName with Alloc 0x902e25 (pushed before it); Alloc 0x902e25 -> ctor 0x902825 stores (last) the vtable of CAIStateGroup_MinionBehaviourSad at this+0; literal "SG_MINION_BEHAVIOUR_SAD"; PDB name set ?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fdff3::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionBehaviourSad
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionBehaviourSad.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPERCEIVETHING
++#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CAIStateGroup_MinionBehaviourSad.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionBehaviourSad::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionBehaviourSad::GetName()
+ {
+-    return CCharString("SG_MINION_BEHAVIOUR_SAD", -1);   // "SG_MINION_BEHAVIOUR_SAD"
++    return CCharString("SG_MINION_BEHAVIOUR_SAD", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp
+index 9837ef1..d2e48b7 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp
+@@ -1,30 +1,6 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_008fe006@4
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fe006
+-// Destructor forwarder: destroys the embedded member at +0x14, then tail-jumps
+-// to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x14]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-struct FableDestMember_008fe006;
+-struct FableDestHost_008fe006
+-{
+-    char pad[0x14];
+-    FableDestMember_008fe006* member_at_14;
+-};
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fe006(FableDestHost_008fe006* self)
+-{
+-    ((CBaseIntelligentPointer*)((FableDestMember_008fe006*)&self->member_at_14))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++// CAIStateGroupBehaviourBase::~CAIStateGroupBehaviourBase() -- destroys the pointer member at +0x14 (call 0x00A01C10), then jumps to ~CAIStateGroupBase 0x008FD288
++// Leaf: ??1CAIStateGroupBehaviourBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE006, 19 bytes. Callers: the deleting destructors 0x009009CE (CAIStateGroupBehaviourBase) and 0x0090284D (CAIStateGroup_MinionBehaviourSad).
++// Identity: Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated, so the class declares none.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToBurglary_GetName_008fe036.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToBurglary_GetName_008fe036.cpp
+index ff1bf94..a314e38 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToBurglary_GetName_008fe036.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToBurglary_GetName_008fe036.cpp
+@@ -6,21 +6,15 @@
+ // Identity (namepass 2026-10-26): static init call 0x1220f9c registers this GetName with Alloc 0x9028a1 (pushed before it); Alloc 0x9028a1 -> ctor 0x900a6d stores (last) the vtable of CAIStateGroup_MinionReactToBurglary at this+0; literal "SG_MINION_REACT_TO_BURGLARY"; PDB name set ?GetName@CAIStateGroup_MinionReactToBurglary@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fe036::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionReactToBurglary
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionReactToBurglary.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_MinionReactToBurglary.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionReactToBurglary::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionReactToBurglary::GetName()
+ {
+-    return CCharString("SG_MINION_REACT_TO_BURGLARY", -1);   // "SG_MINION_REACT_TO_BURGLARY"
++    return CCharString("SG_MINION_REACT_TO_BURGLARY", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBoastingCrowdMember_GetName_008fe35b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBoastingCrowdMember_GetName_008fe35b.cpp
+index 1a75ffd..808be4b 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBoastingCrowdMember_GetName_008fe35b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBoastingCrowdMember_GetName_008fe35b.cpp
+@@ -6,21 +6,15 @@
+ // Identity (namepass 2026-10-26): static init call 0x12210dc registers this GetName with Alloc 0x902aa0 (pushed before it); Alloc 0x902aa0 -> ctor 0x9010c4 stores (last) the vtable of CAIStateGroup_BoastingCrowdMember at this+0; literal "SG_BOASTING_CROWD_MEMBER"; PDB name set ?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fe35b::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_BoastingCrowdMember
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_BoastingCrowdMember.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_BoastingCrowdMember.h"
+ 
+-CCharString __fastcall CAIStateGroup_BoastingCrowdMember::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_BoastingCrowdMember::GetName()
+ {
+-    return CCharString("SG_BOASTING_CROWD_MEMBER", -1);   // "SG_BOASTING_CROWD_MEMBER"
++    return CCharString("SG_BOASTING_CROWD_MEMBER", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupSleepOnFloor_GetName_008fe534.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupSleepOnFloor_GetName_008fe534.cpp
+index e8bb1d0..e52108c 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupSleepOnFloor_GetName_008fe534.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupSleepOnFloor_GetName_008fe534.cpp
+@@ -6,21 +6,15 @@
+ // Identity (namepass 2026-10-26): static init call 0x1221334 registers this GetName with Alloc 0x902c13 (pushed before it); Alloc 0x902c13 -> ctor 0x90181d stores (last) the vtable of CAIStateGroup_SleepOnFloor at this+0; literal "SG_SLEEP_ON_FLOOR"; PDB name set ?GetName@CAIStateGroup_SleepOnFloor@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fe534::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_SleepOnFloor
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_SleepOnFloor.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_SleepOnFloor.h"
+ 
+-CCharString __fastcall CAIStateGroup_SleepOnFloor::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_SleepOnFloor::GetName()
+ {
+-    return CCharString("SG_SLEEP_ON_FLOOR", -1);   // "SG_SLEEP_ON_FLOOR"
++    return CCharString("SG_SLEEP_ON_FLOOR", -1);
+ }
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_CAIStateGroupMinionReactToUnconsciousPerson_008ff0e4.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_CAIStateGroupMinionReactToUnconsciousPerson_008ff0e4.cpp
+index 261bea2..6a61e09 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_CAIStateGroupMinionReactToUnconsciousPerson_008ff0e4.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_CAIStateGroupMinionReactToUnconsciousPerson_008ff0e4.cpp
+@@ -1,31 +1,5 @@
+-// CAIStateGroup_MinionReactToUnconsciousPerson::CAIStateGroup_MinionReactToUnconsciousPerson() -- base CAIStateGroupBase(), own vtable, then the PUnconsciousPerson member (+0x14)
++// CAIStateGroup_MinionReactToUnconsciousPerson::CAIStateGroup_MinionReactToUnconsciousPerson() -- default constructor, compiler-generated: the base constructor, the class table 0x0128B4C4, the pointer members
+ // Leaf: ??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF0E4, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128B4C4 (RTTI .?AVCAIStateGroup_MinionReactToUnconsciousPerson@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0123E7D8 = RTTI .?AV?$CIntelligentPointer@VCThingCreatureBase@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionReactToUnconsciousPerson::PUnconsciousPerson +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThingCreatureBase;
+-
+-class CAIStateGroup_MinionReactToUnconsciousPerson : public CAIStateGroupBase {      // vtable 0x0128B4C4
+-public:
+-    CIntelligentPointer<CThingCreatureBase> PUnconsciousPerson;                     // +0x14
+-    CAIStateGroup_MinionReactToUnconsciousPerson();
+-};
+-
+-CAIStateGroup_MinionReactToUnconsciousPerson::CAIStateGroup_MinionReactToUnconsciousPerson()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF0E4; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToUnconsciousPerson::Alloc 0x009020F6, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_scalardeletingdestructor_008ff108.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_scalardeletingdestructor_008ff108.cpp
+index e0649c6..5274a32 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_scalardeletingdestructor_008ff108.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToUnconsciousPerson_scalardeletingdestructor_008ff108.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionReactToUnconsciousPerson_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionReactToUnconsciousPerson::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF108; slot 0 of the class table 0x0128B4C4 (RTTI .?AVCAIStateGroup_MinionReactToUnconsciousPerson@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToUnconsciousPerson::Alloc 0x009020F6, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_CAIStateGroupMinionReactToEnemy_008ff12e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_CAIStateGroupMinionReactToEnemy_008ff12e.cpp
+index 153da42..bcc6d25 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_CAIStateGroupMinionReactToEnemy_008ff12e.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_CAIStateGroupMinionReactToEnemy_008ff12e.cpp
+@@ -1,31 +1,5 @@
+-// CAIStateGroup_MinionReactToEnemy::CAIStateGroup_MinionReactToEnemy() -- base CAIStateGroupBase(), own vtable, then the PEnemy member (+0x14)
++// CAIStateGroup_MinionReactToEnemy::CAIStateGroup_MinionReactToEnemy() -- default constructor, compiler-generated: the base constructor, the class table 0x0128B500, the pointer members
+ // Leaf: ??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF12E, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128B500 (RTTI .?AVCAIStateGroup_MinionReactToEnemy@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0123E7D8 = RTTI .?AV?$CIntelligentPointer@VCThingCreatureBase@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionReactToEnemy::PEnemy +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThingCreatureBase;
+-
+-class CAIStateGroup_MinionReactToEnemy : public CAIStateGroupBase {      // vtable 0x0128B500
+-public:
+-    CIntelligentPointer<CThingCreatureBase> PEnemy;                     // +0x14
+-    CAIStateGroup_MinionReactToEnemy();
+-};
+-
+-CAIStateGroup_MinionReactToEnemy::CAIStateGroup_MinionReactToEnemy()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF12E; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToEnemy::Alloc 0x0090210C, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToEnemy_Alloc_0090210c.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_scalardeletingdestructor_008ff152.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_scalardeletingdestructor_008ff152.cpp
+index 990437c..1a46a2d 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_scalardeletingdestructor_008ff152.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToEnemy_scalardeletingdestructor_008ff152.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionReactToEnemy_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionReactToEnemy::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF152; slot 0 of the class table 0x0128B500 (RTTI .?AVCAIStateGroup_MinionReactToEnemy@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToEnemy::Alloc 0x0090210C, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToEnemy_Alloc_0090210c.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp
+index 567c1b5..021cfb6 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp
+@@ -1,46 +1,5 @@
+-// CAIStateGroup_MinionSitAtSchool::CAIStateGroup_MinionSitAtSchool() -- base CAIStateGroup_MinionSitOnSeatBase(), then this class's own vtable
++// CAIStateGroup_MinionSitAtSchool::CAIStateGroup_MinionSitAtSchool() -- default constructor, compiler-generated: the base constructor, the class table 0x0128B674
+ // Leaf: ??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF2EC, 18 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128B674 (RTTI .?AVCAIStateGroup_MinionSitAtSchool@@, base chain CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ.
+-// Callees: CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase 0x008FF247 (??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_MinionSitOnSeatBase vtable).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
+-// Shape: a polymorphic class with no members of its own to initialise.
+-// History: generated in a chunk batch ("One of 265 bodies of this shape") over the invented base ??0CAIStateGroupBehaviourBase@N_008ff247@@QAE@XZ;
+-//   re-authored on the RTTI / PDB classes in naming wave 32 (family aisd).
+-// NF471 (T3 nf303 0x008FD288, the r469a declaration-only form): retail's ~CAIStateGroup_UsesSeat is the implicit one, kept once at 0x008FD544
+-//   (both PDBs flag it compiler-generated; owner 0x008FF22B on engine/CAIStateGroup_UsesSeat.h). This local model's implicit copy was not retail's (the
+-//   19-byte ~CAIStateGroupBase shape: the model gives PSeat no destructor), so the destructor is declared here and the object
+-//   references 0x008FD544's ??1CAIStateGroup_UsesSeat@@UAE@XZ; the row's own bytes are unchanged.
+-// NF472 (0x008FD56A self respell, the r469a declaration-only form): retail's ~CAIStateGroup_MinionSitOnSeatBase is the implicit one, kept once at
+-//   0x008FD56A (both PDBs flag it compiler-generated; owner 0x008FF271 on engine/CAIStateGroup_MinionSitOnSeatBase.h). This local model's implicit copy was
+-//   not retail's (a lone jmp ~CAIStateGroup_UsesSeat: the model gives POwner +0x34 no destructor), so the destructor is declared here and the object
+-//   references 0x008FD56A's ??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ; the row's own bytes are unchanged.
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CAIStateGroup_UsesSeat : public CAIStateGroupBase {                   // RTTI CAIStateGroup_UsesSeat : CAIStateGroupBase
+-public:                                 // ctor FableWin.pdb only (??0CAIStateGroup_UsesSeat@@IAE@XZ): inlined into this row, which calls the base ctor directly
+-    virtual ~CAIStateGroup_UsesSeat();                  // ??1CAIStateGroup_UsesSeat@@UAE@XZ 0x008FD544 (implicit in retail; declared here only)
+-};
+-
+-class CAIStateGroup_MinionSitOnSeatBase : public CAIStateGroup_UsesSeat {                   // RTTI CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat
+-public:
+-    CAIStateGroup_MinionSitOnSeatBase();                     // 0x008FF247 ??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-    virtual ~CAIStateGroup_MinionSitOnSeatBase();           // ??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ 0x008FD56A (implicit in retail; declared here only)
+-};
+-
+-class CAIStateGroup_MinionSitAtSchool : public CAIStateGroup_MinionSitOnSeatBase {      // vtable 0x0128B674
+-public:
+-    CAIStateGroup_MinionSitAtSchool();
+-};
+-
+-inline CAIStateGroup_MinionSitAtSchool::CAIStateGroup_MinionSitAtSchool()
+-{
+-}
+-
+-namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_MinionSitAtSchool(); }
+-#pragma inline_depth()
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF2EC; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionSitAtSchool::Alloc 0x009021A4, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_scalardeletingdestructor_008ff2fe.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_scalardeletingdestructor_008ff2fe.cpp
+index a9f50c1..cfd3f5d 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_scalardeletingdestructor_008ff2fe.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_scalardeletingdestructor_008ff2fe.cpp
+@@ -1,27 +1,5 @@
+-// CAIStateGroup_MinionSitAtSchool::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_MinionSitAtSchool (inlined: no members of its own, so it is the base ~CAIStateGroup_MinionSitOnSeatBase), then operator delete
+-//   when bit 0 of flags is set; returns this.
+-// Leaf: ?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// NF472 (0x008FD56A self respell, callee-only here): the call at +3 (retail 0x008FF301 -> 0x008FD56A, vftable 0x0128B674 slot 0) now names the real implicit
+-//   destructor ??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ on the shared retail class (engine/CAIStateGroup_MinionSitOnSeatBase.h, FableWin.pdb name;
+-//   Ego_r / FableWin type records flag it compiler-generated), not the free stand-in CAIStateGroup_MinionSitAtSchool_Destruct. VC7.1 emits that destructor here as a
+-//   pick-any COMDAT byte- and relocation-equal to retail 0x008FD56A (POwner +0x34, then ~CAIStateGroup_UsesSeat 0x008FD544).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE
+-class CThing; class CWorld; class CThingAICreature;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_MinionSitOnSeatBase.h"
+-void* __fastcall CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    static_cast<CAIStateGroup_MinionSitOnSeatBase*>(stateGroup)->CAIStateGroup_MinionSitOnSeatBase::~CAIStateGroup_MinionSitOnSeatBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
++// CAIStateGroup_MinionSitAtSchool::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF2FE; slot 0 of the class table 0x0128B674 (RTTI .?AVCAIStateGroup_MinionSitAtSchool@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionSitAtSchool::Alloc 0x009021A4, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp"
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp
+index 20ee961..e2978d5 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp
+@@ -4,28 +4,12 @@
+ // Retail: Fable.exe @ 0x008FFE18, 36 bytes (/Os: push esi ; push 0x14 ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je ; mov ecx,esi ;
+ //   call CAIStateGroupBase::CAIStateGroupBase ; mov dword ptr [esi],vftable ; mov eax,esi ; pop esi ; ret ; xor eax,eax ; pop esi ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ; push 0x14 = sizeof(CAIStateGroup_StayNearSchool) (Ego_r.pdb 20 bytes); vftable 0x1289970 (RTTI .?AVCAIStateGroup_StayNearSchool@@ : CAIStateGroupBase).
+-// R1 (owner, 2026-12-06): Ego_r + FableWin mark CAIStateGroup_StayNearSchool's default ctor compiler-generated (R1_CTOR_FLAGS.tsv), so the class declares none and
+-//   `new CAIStateGroup_StayNearSchool` inlines the implicit one, as retail does.
+-// Layout: no engine header models CAIStateGroup_StayNearSchool, so it is declared here (the no-header form of the landed b14 rows) on engine/CAIStateGroupBase.h
+-//   (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch + _MEMBERS, sizeof 0x14); no own members (Ego_r.pdb sizeof = the base's).
+-//   Virtuals: the slots where retail vftable 0x1289970 differs from the base's 0x01288C60, each with the base slot's signature and the
+-//   access of the spelling bound at that slot. Nothing else is declared.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_StayNearSchool.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x008FDAC8, the class table 0x01289970 and slot 0.
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma pack(push, 1)
+-class CAIStateGroup_StayNearSchool : public CAIStateGroupBase {
+-public:
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // 0x008FFE18 Ego_r.pdb + FableWin.pdb
+-    virtual bool IsRunnable();                                          // slot 11 0x009167F0 Ego_r.pdb + FableWin.pdb, the landed row 0x009167F0 ?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ
+-    virtual void Update();                                              // slot 12 0x00916910 Ego_r.pdb + FableWin.pdb, the landed row 0x00916910 ?Update@CAIStateGroup_StayNearSchool@@UAEXXZ
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_StayNearSchool) == 0x14);
++#include "engine/CAIStateGroup_StayNearSchool.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_StayNearSchool::Alloc()
+ {
+     return new CAIStateGroup_StayNearSchool;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_ScalarDeletingDestructor_008ffe3c.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_ScalarDeletingDestructor_008ffe3c.cpp
+index afc8d2a..a554c69 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_ScalarDeletingDestructor_008ffe3c.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_ScalarDeletingDestructor_008ffe3c.cpp
+@@ -1,13 +1,5 @@
+-// CAIStateGroup_StayNearSchool::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of CAIStateGroup_StayNearSchool's vftable 0x01289970
++// CAIStateGroup_StayNearSchool::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
+ // Leaf: ??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FFE3C, 28 bytes.
+-// Identity: retail RTTI places 0x008FFE3C in slot 0 of CAIStateGroup_StayNearSchool's vftable 0x01289970 (rebuild/manifest/rtti-vtables.tsv). The body is scalar
+-//   (`test byte ptr [esp+4],1`), so the kind is ??_G (GOTCHAS NF424). PDB spellings: `??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z` in Ego_d (egod_carved_names.tsv); `??_ECAIStateGroup_StayNearSchool@@UAEPAXI@Z` (the vftable-slot alias) in FableWin.
+-// Unit: Ego_r and FableWin both list CAIStateGroup_StayNearSchool::`scalar deleting destructor' in one object, ai_brain_tables.obj, the object that also holds 0x008FFE18's own
+-//   function ?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ.
+-// Option S thin row (owner ruling 2026-11-24; the rtti_conflict / RTTI deleting-destructor route, EXTRA_RULES 2026-12-15, K02): the landed
+-//   unit 0x008FFE18 stores CAIStateGroup_StayNearSchool's vftable and emits this destructor as a pick-any COMDAT whose bytes and relocations equal retail's here;
+-//   it is included below with no code of its own, and compiled with that unit's catalog flags.
+-// Naming kit N1_E1C (PLAN3 E1): was ?CAIStateGroup_StayNearSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z, a stand-in model of the deleting destructor
+-//   (its Leaf line read `(none)`); the row-local model is gone with it.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFE3C; slot 0 of the class table 0x01289970 (RTTI .?AVCAIStateGroup_StayNearSchool@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_StayNearSchool::Alloc 0x008FFE18, whose object writes this function (no code of its own).
+ #include "../src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_CAIStateGroupMinionBehaviourGreetCreature_0090095d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_CAIStateGroupMinionBehaviourGreetCreature_0090095d.cpp
+index e60aacb..1c4ba67 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_CAIStateGroupMinionBehaviourGreetCreature_0090095d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_CAIStateGroupMinionBehaviourGreetCreature_0090095d.cpp
+@@ -1,31 +1,5 @@
+-// CAIStateGroup_MinionBehaviourGreetCreature::CAIStateGroup_MinionBehaviourGreetCreature() -- base CAIStateGroupBase(), own vtable, then the PTarget member (+0x14)
++// CAIStateGroup_MinionBehaviourGreetCreature::CAIStateGroup_MinionBehaviourGreetCreature() -- default constructor, compiler-generated: the base constructor, the class table 0x0128C404, the pointer members
+ // Leaf: ??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0090095D, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128C404 (RTTI .?AVCAIStateGroup_MinionBehaviourGreetCreature@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01237F1C = RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionBehaviourGreetCreature::PTarget +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroup_MinionBehaviourGreetCreature : public CAIStateGroupBase {      // vtable 0x0128C404
+-public:
+-    CIntelligentPointer<const CThing> PTarget;                     // +0x14
+-    CAIStateGroup_MinionBehaviourGreetCreature();
+-};
+-
+-CAIStateGroup_MinionBehaviourGreetCreature::CAIStateGroup_MinionBehaviourGreetCreature()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090095D; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourGreetCreature::Alloc 0x0090280F, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_scalardeletingdestructor_00900981.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_scalardeletingdestructor_00900981.cpp
+index f5d0a82..7e01579 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_scalardeletingdestructor_00900981.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_scalardeletingdestructor_00900981.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionBehaviourGreetCreature_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionBehaviourGreetCreature::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900981; slot 0 of the class table 0x0128C404 (RTTI .?AVCAIStateGroup_MinionBehaviourGreetCreature@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourGreetCreature::Alloc 0x0090280F, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp
+index b50e9ba..7868132 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp
+@@ -1,31 +1,6 @@
+-// CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase() -- base CAIStateGroupBase(), own vtable, then the PTargetThing member (+0x14)
++// CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase() -- the base constructor 0x008FD255, the class table 0x0128C444, the pointer member at +0x14 (0x00A01B10, class table 0x01237F1C)
+ // Leaf: ??0CAIStateGroupBehaviourBase@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009009A7, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128C444 (RTTI .?AVCAIStateGroupBehaviourBase@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01237F1C = RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroupBehaviourBase@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroupBehaviourBase::PTargetThing +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroupBehaviourBase : public CAIStateGroupBase {      // vtable 0x0128C444
+-public:
+-    CIntelligentPointer<const CThing> PTargetThing;                     // +0x14
+-    CAIStateGroupBehaviourBase();
+-};
+-
+-CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009009A7, 36 bytes, thiscall, `ret`. One caller: the constructor of CAIStateGroup_MinionBehaviourSad 0x00902825.
++// Identity: RTTI .?AVCAIStateGroupBehaviourBase@@ of the class table; Ego_r.pdb and FableWin.pdb mark the constructor as compiler-generated. The class has no Alloc factory: its empty body is written in the class.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_scalardeletingdestructor_009009ce.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_scalardeletingdestructor_009009ce.cpp
+index 7b5b4f5..194bf51 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_scalardeletingdestructor_009009ce.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_scalardeletingdestructor_009009ce.cpp
+@@ -1,9 +1,5 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CAIStateGroupBehaviourBase_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroupBehaviourBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroupBehaviourBase_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroupBehaviourBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009009CE, 28 bytes; slot 0 of the class table 0x0128C444 (RTTI .?AVCAIStateGroupBehaviourBase@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_CAIStateGroupMinionReactToBurglary_00900a6d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_CAIStateGroupMinionReactToBurglary_00900a6d.cpp
+index 7781829..4704732 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_CAIStateGroupMinionReactToBurglary_00900a6d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_CAIStateGroupMinionReactToBurglary_00900a6d.cpp
+@@ -1,31 +1,5 @@
+-// CAIStateGroup_MinionReactToBurglary::CAIStateGroup_MinionReactToBurglary() -- base CAIStateGroupBase(), own vtable, then the PBurglar member (+0x14)
++// CAIStateGroup_MinionReactToBurglary::CAIStateGroup_MinionReactToBurglary() -- default constructor, compiler-generated: the base constructor, the class table 0x0128C4E0, the pointer members
+ // Leaf: ??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00900A6D, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128C4E0 (RTTI .?AVCAIStateGroup_MinionReactToBurglary@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01237F1C = RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionReactToBurglary::PBurglar +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroup_MinionReactToBurglary : public CAIStateGroupBase {      // vtable 0x0128C4E0
+-public:
+-    CIntelligentPointer<const CThing> PBurglar;                     // +0x14
+-    CAIStateGroup_MinionReactToBurglary();
+-};
+-
+-CAIStateGroup_MinionReactToBurglary::CAIStateGroup_MinionReactToBurglary()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900A6D; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToBurglary::Alloc 0x009028A1, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToBurglary_Alloc_009028a1.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_scalardeletingdestructor_00900a91.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_scalardeletingdestructor_00900a91.cpp
+index dc1c485..c6cfea0 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_scalardeletingdestructor_00900a91.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_scalardeletingdestructor_00900a91.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionReactToBurglary_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionReactToBurglary::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900A91; slot 0 of the class table 0x0128C4E0 (RTTI .?AVCAIStateGroup_MinionReactToBurglary@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToBurglary::Alloc 0x009028A1, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToBurglary_Alloc_009028a1.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_CAIStateGroupBoastingCrowdMember_009010c4.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_CAIStateGroupBoastingCrowdMember_009010c4.cpp
+index a38da33..86b83c3 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_CAIStateGroupBoastingCrowdMember_009010c4.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_CAIStateGroupBoastingCrowdMember_009010c4.cpp
+@@ -1,31 +1,5 @@
+-// CAIStateGroup_BoastingCrowdMember::CAIStateGroup_BoastingCrowdMember() -- base CAIStateGroupBase(), own vtable, then the PCrowdThing member (+0x14)
++// CAIStateGroup_BoastingCrowdMember::CAIStateGroup_BoastingCrowdMember() -- default constructor, compiler-generated: the base constructor, the class table 0x0128C948, the pointer members
+ // Leaf: ??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009010C4, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128C948 (RTTI .?AVCAIStateGroup_BoastingCrowdMember@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01238C6C = RTTI .?AV?$CIntelligentPointer@VCThing@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_BoastingCrowdMember::PCrowdThing +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroup_BoastingCrowdMember : public CAIStateGroupBase {      // vtable 0x0128C948
+-public:
+-    CIntelligentPointer<CThing> PCrowdThing;                     // +0x14
+-    CAIStateGroup_BoastingCrowdMember();
+-};
+-
+-CAIStateGroup_BoastingCrowdMember::CAIStateGroup_BoastingCrowdMember()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009010C4; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_BoastingCrowdMember::Alloc 0x00902AA0, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupBoastingCrowdMember_Alloc_00902aa0.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_scalardeletingdestructor_009010e8.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_scalardeletingdestructor_009010e8.cpp
+index e08ccce..287ad00 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_scalardeletingdestructor_009010e8.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_scalardeletingdestructor_009010e8.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_BoastingCrowdMember_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_BoastingCrowdMember::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009010E8; slot 0 of the class table 0x0128C948 (RTTI .?AVCAIStateGroup_BoastingCrowdMember@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_BoastingCrowdMember::Alloc 0x00902AA0, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupBoastingCrowdMember_Alloc_00902aa0.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_CAIStateGroupSleepOnFloor_0090181d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_CAIStateGroupSleepOnFloor_0090181d.cpp
+index c1e6146..a1df31a 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_CAIStateGroupSleepOnFloor_0090181d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_CAIStateGroupSleepOnFloor_0090181d.cpp
+@@ -1,31 +1,5 @@
+-// CAIStateGroup_SleepOnFloor::CAIStateGroup_SleepOnFloor() -- base CAIStateGroupBase(), own vtable, then the PSleepPoint member (+0x14)
++// CAIStateGroup_SleepOnFloor::CAIStateGroup_SleepOnFloor() -- default constructor, compiler-generated: the base constructor, the class table 0x0128CD8C, the pointer members
+ // Leaf: ??0CAIStateGroup_SleepOnFloor@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0090181D, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128CD8C (RTTI .?AVCAIStateGroup_SleepOnFloor@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01238C6C = RTTI .?AV?$CIntelligentPointer@VCThing@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_SleepOnFloor@@QAE@XZ.
+-// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_SleepOnFloor::PSleepPoint +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {      // vtable 0x0128CD8C
+-public:
+-    CIntelligentPointer<CThing> PSleepPoint;                     // +0x14
+-    CAIStateGroup_SleepOnFloor();
+-};
+-
+-CAIStateGroup_SleepOnFloor::CAIStateGroup_SleepOnFloor()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090181D; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_SleepOnFloor::Alloc 0x00902C13, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupSleepOnFloor_Alloc_00902c13.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp
+index c00cecb..f09cacf 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_scalardeletingdestructor_00901841.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_SleepOnFloor::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901841; slot 0 of the class table 0x0128CD8C (RTTI .?AVCAIStateGroup_SleepOnFloor@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_SleepOnFloor::Alloc 0x00902C13, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupSleepOnFloor_Alloc_00902c13.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6.cpp
+index 860b80e..254ba24 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6.cpp
+@@ -1,33 +1,19 @@
+ // CAIStateGroup_MinionReactToUnconsciousPerson::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionReactToUnconsciousPerson (operator new 0x00BFEA1A, 0x1C bytes), then a tail jump to the out-of-line default constructor 0x008FF0E4 when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ
++// The deleting destructor of CIntelligentPointer<CThingCreatureBase> is size-mode code in Fable.exe (0x004D6915); the switch must stand before the pragma.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#include "engine/CIntelligentPointer.h"
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x009020F6, 22 bytes (/Os: push 0x1c ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ; push 0x1c = sizeof(CAIStateGroup_MinionReactToUnconsciousPerson) (Ego_r.pdb 28 bytes);
+ //   ctor ??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x008FF0E4 (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_MinionReactToUnconsciousPerson, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBase.h (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch, sizeof 0x14); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionReactToUnconsciousPerson.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x008FF0E4, the class table 0x0128B4C4 and slot 0.
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_MinionReactToUnconsciousPerson : public CAIStateGroupBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_MinionReactToUnconsciousPerson();                   // 0x008FF0E4
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x009020F6
+-public:
+-    virtual void Update();                                    // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ
+-public:
+-    unsigned char PUnconsciousPerson[0x8];                  // +0x14 CIntelligentPointer<CThingCreatureBase>
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToUnconsciousPerson) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToUnconsciousPerson, PUnconsciousPerson) == 0x14);
++#include "engine/CAIStateGroup_MinionReactToUnconsciousPerson.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionReactToUnconsciousPerson::Alloc()
+ {
+     return new CAIStateGroup_MinionReactToUnconsciousPerson;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToEnemy_Alloc_0090210c.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToEnemy_Alloc_0090210c.cpp
+index 24c1161..a567b5f 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToEnemy_Alloc_0090210c.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToEnemy_Alloc_0090210c.cpp
+@@ -1,33 +1,19 @@
+ // CAIStateGroup_MinionReactToEnemy::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionReactToEnemy (operator new 0x00BFEA1A, 0x1C bytes), then a tail jump to the out-of-line default constructor 0x008FF12E when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ
++// The deleting destructor of CIntelligentPointer<CThingCreatureBase> is size-mode code in Fable.exe (0x004D6915); the switch must stand before the pragma.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#include "engine/CIntelligentPointer.h"
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x0090210C, 22 bytes (/Os: push 0x1c ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ; push 0x1c = sizeof(CAIStateGroup_MinionReactToEnemy) (Ego_r.pdb 28 bytes);
+ //   ctor ??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x008FF12E (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_MinionReactToEnemy, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBase.h (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch, sizeof 0x14); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionReactToEnemy.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x008FF12E, the class table 0x0128B500 and slot 0.
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_MinionReactToEnemy : public CAIStateGroupBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_MinionReactToEnemy();                               // 0x008FF12E
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x0090210C
+-public:
+-    virtual void Update();                                    // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ
+-public:
+-    unsigned char PEnemy[0x8];                              // +0x14 CIntelligentPointer<CThingCreatureBase>
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToEnemy) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToEnemy, PEnemy) == 0x14);
++#include "engine/CAIStateGroup_MinionReactToEnemy.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionReactToEnemy::Alloc()
+ {
+     return new CAIStateGroup_MinionReactToEnemy;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp
+index 88869c4..8c355f1 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp
+@@ -4,34 +4,16 @@
+ // Retail: Fable.exe @ 0x009021A4, 36 bytes (/Os: push esi ; push 0x3c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je ; mov ecx,esi ;
+ //   call CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase ; mov dword ptr [esi],vftable ; mov eax,esi ; pop esi ; ret ; xor eax,eax ; pop esi ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ; push 0x3c = sizeof(CAIStateGroup_MinionSitAtSchool) (Ego_r.pdb); vftable 0x0128B674 (RTTI .?AVCAIStateGroup_MinionSitAtSchool@@).
+-// R1 (owner, 2026-12-06): Ego_r + FableWin mark CAIStateGroup_MinionSitAtSchool's default ctor compiler-generated (R1_CTOR_FLAGS.tsv), so the class declares none and
+-//   `new CAIStateGroup_MinionSitAtSchool` inlines the implicit one, as retail does. Layout: no engine header models CAIStateGroup_MinionSitAtSchool, so it is declared here on engine/CAIStateGroup_MinionSitOnSeatBase.h (its base CAIStateGroup_MinionSitOnSeatBase; Ego_r.pdb sizeof 0x3c = the base's, no own members); virtuals: one per retail vftable slot bound to a CAIStateGroup_MinionSitAtSchool spelling, with that spelling's access.
+-//   Base chain: CAIStateGroup_MinionSitOnSeatBase on CAIStateGroup_UsesSeat (user-declared protected ctor 0x008FF1F8, Ego_r + FableWin). The base's
+-//     ctor is compiler-generated in Ego_r + FableWin; its VIRTUAL_MODEL branch (retail slot order 14-18, with UsesSeat's _VIRTUALS_PASS27 slot 14)
+-//     gets a real CIntelligentPointer<CThing> POwner (+0x34) from _REAL_POWNER, so cl keeps that ctor out of line as retail does (0x008FF247).
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionSitAtSchool.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x008FF2EC, the class table 0x0128B674 and slot 0.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroup_MinionSitOnSeatBase.h"
+-class CAIStateGroup_MinionSitAtSchool : public CAIStateGroup_MinionSitOnSeatBase {
+-public:
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // 0x009021A4 Ego_r.pdb + FableWin.pdb
+-protected:
+-    virtual bool InitCreaturePosition();                                // slot 3 0x0090FC50 ?InitCreaturePosition@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ, the landed row
+-    virtual bool IsRunnable();                                          // slot 11 0x0090FD20 ?IsRunnable@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ, the landed row
+-    virtual void Update();                                              // slot 12 0x0090FDB0 ?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ, the landed row
+-    virtual bool IsStateGroupStillValid() const;                        // slot 14 0x0090FCD0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtSchool@@MBE_NXZ, the landed row
+-    virtual class NCreatureMode::CModeSitBase * AllocChairSittingMode() const;// slot 15 0x0090F7D0 ?AllocChairSittingMode@CAIStateGroup_MinionSitAtSchool@@MBEPAVCModeSitBase@NCreatureMode@@XZ, the landed row
+-    virtual bool GetPOwnerObject(class CThing **);                      // slot 16 0x0090F7A0 ?GetPOwnerObject@CAIStateGroup_MinionSitAtSchool@@MAE_NPAPAVCThing@@@Z, the landed row
+-};
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionSitAtSchool) == 0x3c);
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionSitAtSchool::Alloc()
+ {
+     return new CAIStateGroup_MinionSitAtSchool;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f.cpp
+index 0f7356f..fb4e934 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f.cpp
+@@ -1,33 +1,23 @@
+ // CAIStateGroup_MinionBehaviourGreetCreature::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionBehaviourGreetCreature (operator new 0x00BFEA1A, 0x1C bytes), then a tail jump to the out-of-line default constructor 0x0090095D when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x0090280F, 22 bytes (/Os: push 0x1c ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ; push 0x1c = sizeof(CAIStateGroup_MinionBehaviourGreetCreature) (Ego_r.pdb 28 bytes);
+ //   ctor ??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x0090095D (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_MinionBehaviourGreetCreature, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBase.h (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch, sizeof 0x14); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionBehaviourGreetCreature.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x0090095D, the class table 0x0128C404 and slot 0.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_MinionBehaviourGreetCreature : public CAIStateGroupBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_MinionBehaviourGreetCreature();                     // 0x0090095D
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x0090280F
+-public:
+-    virtual void Update();                                    // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ
+-public:
+-    unsigned char PTarget[0x8];                             // +0x14 CIntelligentPointer<CThing const>
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionBehaviourGreetCreature) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionBehaviourGreetCreature, PTarget) == 0x14);
++// The deleting destructor of CIntelligentPointer<const CThing> is speed-mode code in Fable.exe (0x0048A4F0), this file is size-mode code.
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
++#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#include "engine/CAIStateGroup_MinionBehaviourGreetCreature.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionBehaviourGreetCreature::Alloc()
+ {
+     return new CAIStateGroup_MinionBehaviourGreetCreature;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_CAIStateGroupMinionBehaviourSad_00902825.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_CAIStateGroupMinionBehaviourSad_00902825.cpp
+index c4b6930..81b1788 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_CAIStateGroupMinionBehaviourSad_00902825.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_CAIStateGroupMinionBehaviourSad_00902825.cpp
+@@ -1,37 +1,5 @@
+-// CAIStateGroup_MinionBehaviourSad::CAIStateGroup_MinionBehaviourSad() -- base CAIStateGroupBehaviourBase(), own vtable, then the PSadBecauseOfThing member (+0x34)
++// CAIStateGroup_MinionBehaviourSad::CAIStateGroup_MinionBehaviourSad() -- default constructor, compiler-generated: the base constructor, the class table 0x0128D11C, the pointer members
+ // Leaf: ??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00902825, 36 bytes, thiscall, `ret`.
+-// Identity: stores own vtable 0x0128D11C (RTTI .?AVCAIStateGroup_MinionBehaviourSad@@, base CAIStateGroupBehaviourBase : CAIStateGroupBase : CBaseClass); member vtable 0x01237F1C = RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@; Ego_r.pdb / FableWin.pdb
+-//   ??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ.
+-// Callees: CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase 0x009009A7 (??0CAIStateGroupBehaviourBase@@QAE@XZ), CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionBehaviourSad::PSadBecauseOfThing +0x34; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+-// History: generated in a chunk batch for a repeated body shape over the CBase_009009a7 / CMemberBase_00a01b10 stand-ins; re-authored on the
+-//   PDB classes in naming wave 32 (family aisg).
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-class CAIStateGroupBehaviourBase : public CAIStateGroupBase {                    // RTTI CAIStateGroupBehaviourBase : CAIStateGroupBase
+-public:
+-    CAIStateGroupBehaviourBase();                         // ??0CAIStateGroupBehaviourBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-    unsigned char _unmodeled14[0x34 - 0x14];       // Ego_r.pdb: PTargetThing +0x14, PTCPerception +0x1c, PTCOpinion +0x20, PTCCreatureMode +0x24, TriggerTime +0x28, RandomWaitTime +0x2c, ThisSpeechDuration +0x30
+-};
+-
+-class CAIStateGroup_MinionBehaviourSad : public CAIStateGroupBehaviourBase {      // vtable 0x0128D11C
+-public:
+-    CIntelligentPointer<const CThing> PSadBecauseOfThing;                     // +0x34
+-    CAIStateGroup_MinionBehaviourSad();
+-};
+-
+-CAIStateGroup_MinionBehaviourSad::CAIStateGroup_MinionBehaviourSad()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00902825; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_GetLeafConfrontationSpeech_00902849.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_GetLeafConfrontationSpeech_00902849.cpp
+index a1695f0..5ca9fe6 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_GetLeafConfrontationSpeech_00902849.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_GetLeafConfrontationSpeech_00902849.cpp
+@@ -1,5 +1,41 @@
+ #pragma optimize("s",on)
+-int __fastcall CAIStateGroup_MinionBehaviourSad_GetLeafConfrontationSpeech()
++// Leaf: ?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE
++#define FABLE_RETAIL_CTCPERCEIVETHING
++#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_GETCREATUREMODEMANAGER
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_MinionBehaviourSad.h"
++
++EReactionSpeechType CAIStateGroup_MinionBehaviourSad::GetLeafConfrontationSpeech() const
+ {
+-    return 42;
+-}
+\ No newline at end of file
++    return (EReactionSpeechType)42;
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_scalardeletingdestructor_0090284d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_scalardeletingdestructor_0090284d.cpp
+index fd4f18c..9f7fca8 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_scalardeletingdestructor_0090284d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_scalardeletingdestructor_0090284d.cpp
+@@ -1,15 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-extern void __fastcall CAIStateGroup_MinionBehaviourSad_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_MinionBehaviourSad_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 52))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    CAIStateGroup_MinionBehaviourSad_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionBehaviourSad::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090284D; slot 0 of the class table 0x0128D11C (RTTI .?AVCAIStateGroup_MinionBehaviourSad@@).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_Alloc_009028a1.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_Alloc_009028a1.cpp
+index 1b57472..424efdb 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_Alloc_009028a1.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToBurglary_Alloc_009028a1.cpp
+@@ -1,33 +1,23 @@
+ // CAIStateGroup_MinionReactToBurglary::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionReactToBurglary (operator new 0x00BFEA1A, 0x1C bytes), then a tail jump to the out-of-line default constructor 0x00900A6D when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x009028A1, 22 bytes (/Os: push 0x1c ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ; push 0x1c = sizeof(CAIStateGroup_MinionReactToBurglary) (Ego_r.pdb 28 bytes);
+ //   ctor ??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x00900A6D (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_MinionReactToBurglary, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBase.h (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch, sizeof 0x14); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionReactToBurglary.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x00900A6D, the class table 0x0128C4E0 and slot 0.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_MinionReactToBurglary : public CAIStateGroupBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_MinionReactToBurglary();                            // 0x00900A6D
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x009028A1
+-public:
+-    virtual void Update();                                    // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ
+-public:
+-    unsigned char PBurglar[0x8];                            // +0x14 CIntelligentPointer<CThing const>
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToBurglary) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToBurglary, PBurglar) == 0x14);
++// The deleting destructor of CIntelligentPointer<const CThing> is speed-mode code in Fable.exe (0x0048A4F0), this file is size-mode code.
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
++#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#include "engine/CAIStateGroup_MinionReactToBurglary.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionReactToBurglary::Alloc()
+ {
+     return new CAIStateGroup_MinionReactToBurglary;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_Alloc_00902aa0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_Alloc_00902aa0.cpp
+index a6d097f..637ed59 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_Alloc_00902aa0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBoastingCrowdMember_Alloc_00902aa0.cpp
+@@ -1,33 +1,21 @@
+ // CAIStateGroup_BoastingCrowdMember::Alloc() -- the AI state-group factory: new CAIStateGroup_BoastingCrowdMember (operator new 0x00BFEA1A, 0x1C bytes), then a tail jump to the out-of-line default constructor 0x009010C4 when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x00902AA0, 22 bytes (/Os: push 0x1c ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ; push 0x1c = sizeof(CAIStateGroup_BoastingCrowdMember) (Ego_r.pdb 28 bytes);
+ //   ctor ??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x009010C4 (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_BoastingCrowdMember, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBase.h (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch, sizeof 0x14); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_BoastingCrowdMember.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x009010C4, the class table 0x0128C948 and slot 0.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_BoastingCrowdMember : public CAIStateGroupBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_BoastingCrowdMember();                              // 0x009010C4
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x00902AA0
+-protected:
+-    virtual void Update();                                 // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+-public:
+-    unsigned char PCrowdThing[0x8];                         // +0x14 CIntelligentPointer<CThing>
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_BoastingCrowdMember) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_BoastingCrowdMember, PCrowdThing) == 0x14);
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#include "engine/CAIStateGroup_BoastingCrowdMember.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_BoastingCrowdMember::Alloc()
+ {
+     return new CAIStateGroup_BoastingCrowdMember;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_Alloc_00902c13.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_Alloc_00902c13.cpp
+index 20332cb..7c00334 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_Alloc_00902c13.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSleepOnFloor_Alloc_00902c13.cpp
+@@ -1,35 +1,21 @@
+ // CAIStateGroup_SleepOnFloor::Alloc() -- the AI state-group factory: new CAIStateGroup_SleepOnFloor (operator new 0x00BFEA1A, 0x20 bytes), then a tail jump to the out-of-line default constructor 0x0090181D when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x00902C13, 22 bytes (/Os: push 0x20 ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ; push 0x20 = sizeof(CAIStateGroup_SleepOnFloor) (Ego_r.pdb 32 bytes);
+ //   ctor ??0CAIStateGroup_SleepOnFloor@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x0090181D (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_SleepOnFloor, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBase.h (its polymorphic FABLE_RETAIL_CAISTATEGROUPBASE branch, sizeof 0x14); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
++// Class (account C, 2026-12-26): engine/CAIStateGroup_SleepOnFloor.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x0090181D, the class table 0x0128CD8C and slot 0.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#include <stddef.h>
+-#include "fable_compiler.h"
+-#include "engine/CAIStateGroupBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_SleepOnFloor();                                     // 0x0090181D
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x00902C13
+-public:
+-    virtual void Update();                                    // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
+-public:
+-    unsigned char PSleepPoint[0x8];                         // +0x14 CIntelligentPointer<CThing>
+-    bool Asleep;                                            // +0x1c
+-    unsigned char _pad_0x1d[0x3];                           // +0x1d
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SleepOnFloor) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SleepOnFloor, PSleepPoint) == 0x14);
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#include "engine/CAIStateGroup_SleepOnFloor.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_SleepOnFloor::Alloc()
+ {
+     return new CAIStateGroup_SleepOnFloor;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp
+index 12ff2b4..c898ada 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp
+@@ -1,51 +1,33 @@
+ // CAIStateGroup_MinionBehaviourSad::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionBehaviourSad (operator new 0x00BFEA1A, 0x44 bytes), then a tail jump to the out-of-line default constructor 0x00902825 when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ
++#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x00902E25, 22 bytes (/Os: push 0x44 ; call operator new ; test ; pop ; je ; mov ecx,eax ; jmp ctor ; xor eax,eax ; ret).
+ // Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ; push 0x44 = sizeof(CAIStateGroup_MinionBehaviourSad) (Ego_r.pdb 68 bytes);
+ //   ctor ??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x00902825 (its // Leaf: is that spelling). R1_CTOR_FLAGS: compiler-generated (both).
+-// Layout: no engine header models CAIStateGroup_MinionBehaviourSad, so it is declared here (the no-header form of the landed CThunderBattleDef::Alloc 0x004E4624) on its RTTI
+-//   direct base CAIStateGroupBehaviourBase (ghidra_out/rtti_bases.tsv), from engine/CAIStateGroupBehaviourBase.h (its retail FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE branch, sizeof 0x34; preamble after the landed base row 0x009578A0); own members from Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) at the retail offsets, under pack(1), opaque `unsigned char X[N]` where the type is a class (real type in the comment).
+-//   Declared: the out-of-line ctor, Alloc, and the pure-virtual overrides (PDB access). Nothing else is defined.
+-#define FABLE_RETAIL_CCHARSTRING
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionBehaviourSad.h. Rule R1: both PDBs mark the default constructor as compiler-generated, the class declares none, and this object writes the constructor 0x00902825, the class table 0x0128D11C and slot 0.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE
++#define FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_WRITTEN_CTOR
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCPERCEIVETHING
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+-#include <stddef.h>
+-#include "fable_compiler.h"
++// The deleting destructor of CIntelligentPointer<const CThing> is speed-mode code in Fable.exe (0x0048A4F0), this file is size-mode code.
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
++#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CThing.h"
+-#include "engine/CAIStateGroupBehaviourBase.h"
+-#pragma optimize("s",on)
+-#pragma pack(push, 1)
+-class CAIStateGroup_MinionBehaviourSad : public CAIStateGroupBehaviourBase {
+-public:
+-    // R1: compiler-generated in Ego_r + FableWin
+-    CAIStateGroup_MinionBehaviourSad();                               // 0x00902825
+-    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                 // 0x00902E25
+-public:
+-    virtual void Update();                                    // Ego_r.pdb + FableWin.pdb ?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+-public:
+-    virtual EReactionSpeechType GetLeafConfrontationSpeech() const;// FableWin.pdb ?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ
+-public:
+-    virtual bool IsRunnableLeaf();                            // Ego_r.pdb + FableWin.pdb ?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ
+-public:
+-    unsigned char PSadBecauseOfThing[0x8];                  // +0x34 CIntelligentPointer<CThing const>
+-    bool Mourning;                                          // +0x3c
+-    bool WasMourning;                                       // +0x3d
+-    unsigned char _pad_0x3e[0x2];                           // +0x3e
+-    float NextSpeakTime;                                    // +0x40
+-};
+-#pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionBehaviourSad) == 0x44);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionBehaviourSad, PSadBecauseOfThing) == 0x34);
++#include "engine/CAIStateGroup_MinionBehaviourSad.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionBehaviourSad::Alloc()
+ {
+     return new CAIStateGroup_MinionBehaviourSad;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_GetPOwnerObject_0090f7a0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_GetPOwnerObject_0090f7a0.cpp
+index 16a19bc..60c2579 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_GetPOwnerObject_0090f7a0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_GetPOwnerObject_0090f7a0.cpp
+@@ -3,51 +3,52 @@
+ // Identity: proven; own RTTI 0128B674 slot16 and exact protected virtual PDB bool(CThing**) API; PBrain+4->Creature+24->WorkBuilding+0x170; actual inherited CBaseIntelligentPointer::GetPItem00A01B50.
+ // Visible callee: original landed00A01B50 body with private const ClearData and mutable private PData, unchanged actual object/refcount semantics.
+ // Layout: shared CAIBrain/CThingAICreature headers included unchanged; typed tracked-pointer projection over named opaque building field. Shared state-group headers flatten CBaseClass polymorphism and omit protected virtual API, so local actual CAIStateGroupBase/UsesSeat/MinionSitOnSeatBase chain models only inherited PBrain+4. Building primary CThing base is+0 from RTTI, no building fields or size used.
+-#define CAIBrain CAIBrain_HeaderFields
+-#include "engine/CAIBrain.h"
+-#undef CAIBrain
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CThingAICreature.h"
+-// Original inline accessor: FableWin name set GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ; inherited header Creature+0x18. Layout alias restores the omitted method without editing header data.
+-class CAIBrain:public CAIBrain_HeaderFields{public:CThingAICreature& GetCreature()const{return *Creature;}};
+-class CThing;class CThingBuilding;
+-class CBaseObject;
+-class CBaseObjectPointer {                             // Ego_r.pdb, 8 bytes
+-public:
+-    CBaseObject*  object;                              // +0x00 the observed object, 0 once it died
+-    unsigned long refcount;                            // +0x04 intelligent pointers sharing this record
+-};
+-class CBaseIntelligentPointer {                        // vtable 0x0129C95C
+-public:
+-    virtual ~CBaseIntelligentPointer();                // 0x00A01C10
+-    CBaseObject* GetPItem() const;                     // 0x00A01B50
+-private:
+-    friend struct TestTracking;
+-    void ClearData() const                             // 0x00A01B20 (private const in Ego_r), inlined here
+-    {
+-        if (PData != 0) {
+-            PData->refcount--;
+-            if (PData->refcount == 0 && PData->object == 0)
+-                delete PData;
+-            PData = 0;
+-        }
+-    }
+-    mutable CBaseObjectPointer* PData;                 // +0x04
+-};
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-#pragma auto_inline(off)
+-CBaseObject* CBaseIntelligentPointer::GetPItem() const
++inline CThingBuilding* CThingAICreature::GetWorkBuilding() const { return WorkBuilding.Get(); }
++
++bool CAIStateGroup_MinionSitAtSchool::GetPOwnerObject(CThing** out)
+ {
+-    if (PData != 0) {
+-        if (PData->object != 0)
+-            return PData->object;
+-        ClearData();
++    CThing* owner = GetCreature().GetWorkBuilding();
++    if (owner != 0) {
++        *out = owner;
++        return true;
+     }
+-    return 0;
++    return false;
+ }
+-
+-#pragma auto_inline(on)
+-template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{public:T* GetPItem()const{return (T*)CBaseIntelligentPointer::GetPItem();}};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CAIStateGroupBase:public CBaseClass{public:CAIBrain* PBrain;};class CAIStateGroup_UsesSeat:public CAIStateGroupBase{};class CAIStateGroup_MinionSitOnSeatBase:public CAIStateGroup_UsesSeat{};
+-class CAIStateGroup_MinionSitAtSchool:public CAIStateGroup_MinionSitOnSeatBase{protected:virtual bool GetPOwnerObject(CThing**);};
+-bool CAIStateGroup_MinionSitAtSchool::GetPOwnerObject(CThing** out){CThing* owner=(CThing*)((CIntelligentPointer<CThingBuilding>&)PBrain->GetCreature().WorkBuilding).GetPItem();if(owner){*out=owner;return true;}return false;}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp
+index 31e9ce5..982bd47 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp
+@@ -17,52 +17,41 @@
+ // bitset<274> +0x20, Components CVectorMap +0x44, Dead bit 0 of +0x91 (Ego_r +0xA1 minus 0x10: bitset, CVectorMap, list).
+ // Getter identities (Ego_r.pdb donor order = retail order 0x008FCF40..0x008FD010): Terminate 0x008FCF40, PeekWorld
+ // 0x008FCFA0, GetWorld 0x008FCFC0, GetPWorldSeed 0x008FCFD0, PeekThingSearchTools 0x008FD000, IsStopping 0x008FD010.
+-#include "engine/CAIBrain.h"                           // Creature +0x18
+-class CCharStringData;
+-#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#include "engine/CThing.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
+-#include "engine/CCountedPointer.h"
+-
+-class CThingPhysical : public CThing { };
+-class CThingGameObject : public CThingPhysical { };
+-class CThingCreatureBase : public CThingGameObject {
+-public:
+-    bool IsPerformingAnyAction() const;                 // 0x006622A0
+-};
+-class CThingAICreature : public CThingCreatureBase { };
+-class CThingObject : public CThingGameObject { };
+-class CThingBuilding;
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-#include "engine/CWorld.h"                            // PThingCombatManager_ptr +0x4C, PMessageEventManager_Data +0x60
+-class CThingSearchTools;
+-class CWorld;
+-class CAIStateGroupBase : public CBaseClass {
+-public:
+-    CAIBrain*     PBrain;                               // +0x04
+-    long          ScriptAIPriority;                     // +0x08
+-    CCharString   Name;                                 // +0x0C
+-    bool          Terminated;                           // +0x10
+-    unsigned char Priority;                             // +0x11
+-    bool          Enabled;                              // +0x12
+-    void Terminate();                                   // 0x008FCF40
+-protected:
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0
+-    CWorld& GetWorld() const;    // 0x008FCFC0
+-public:
+-    protected:
+-    unsigned long* GetPWorldSeed() const;               // 0x008FCFD0
+-    public:
+-    const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000
+-    bool IsStopping() const;                            // 0x008FD010
+-};
+-long __fastcall GFROR13(unsigned long value);           // 0x00497890 (Ego_r.pdb ?GFROR13@@YIJK@Z)
+-// GFRandom (Ego_r.pdb ?GFRandom@@YIKKPAK@Z), inlined here: one LCG step of the seed, rotated, modulo the range.
++long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ inline unsigned long GFRandom(unsigned long range, unsigned long* seed)
+ {
+     *seed = *seed * 0x24A1 + 0x24DF;
+@@ -70,25 +59,14 @@ inline unsigned long GFRandom(unsigned long range, unsigned long* seed)
+     return *seed % range;
+ }
+ namespace NCreatureMode {
+-class CModeSitBase {
+-public:
++class CModeSitBase { public:
+     virtual ~CModeSitBase();
+ };
+-class CModeSitChairStudious : public CModeSitBase {     // 0x48 bytes
+-public:
++class CModeSitChairStudious : public CModeSitBase { public:     // 0x48 bytes
+     CModeSitChairStudious(CThing& thing);               // 0x00910830
+     unsigned char _pad04[0x48 - 0x04];
+ };
+ }
+-class CAIStateGroup_UsesSeat : public CAIStateGroupBase {
+-protected:
+-    virtual NCreatureMode::CModeSitBase* AllocChairSittingMode() const;   // 0x00938280
+-};
+-class CAIStateGroup_MinionSitOnSeatBase : public CAIStateGroup_UsesSeat { };
+-class CAIStateGroup_MinionSitAtSchool : public CAIStateGroup_MinionSitOnSeatBase {
+-protected:
+-    virtual NCreatureMode::CModeSitBase* AllocChairSittingMode() const;
+-};
+ 
+ NCreatureMode::CModeSitBase* CAIStateGroup_MinionSitAtSchool::AllocChairSittingMode() const
+ {
+@@ -96,11 +74,11 @@ NCreatureMode::CModeSitBase* CAIStateGroup_MinionSitAtSchool::AllocChairSittingM
+     NCreatureMode::CModeSitBase* mode = 0;
+     switch (choice) {
+     case 0:
+-        mode = new NCreatureMode::CModeSitChairStudious(*PBrain->Creature);
++        mode = new NCreatureMode::CModeSitChairStudious(GetCreature());
+         break;
+     case 1:
+         mode = CAIStateGroup_UsesSeat::AllocChairSittingMode();
+         break;
+     }
+     return mode;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_InitCreaturePosition_0090fc50.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_InitCreaturePosition_0090fc50.cpp
+index e165de6..df3dd49 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_InitCreaturePosition_0090fc50.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_InitCreaturePosition_0090fc50.cpp
+@@ -13,98 +13,55 @@
+ // pointer-returning FindTC result straight into ecx; the creature is the argument of an inline helper for the home
+ // lookup and the call (esi). Layout local (the engine header flattens the base).
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CThing;
+-class CWorld;
+-class CThingAICreature;
+-
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
+-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_SCHOOLSTORYTIME
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+-{
+-    if (p.Get() != 0) {
+-        if (!p.Get()->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13();
+-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+-    virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-    CWorld* GetPWorld();                        // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0 (world random seed)
+-};
+-
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-// Name fix (agentNF26, 2026-11-12): CTCVillage::IsSchoolTime 0x00658A35 is ?IsSchoolTime@CTCVillage@@QBE_NXZ (Ego_r.pdb + FableWin.pdb; body
+-//   IsTimeBetween over CVillageDef SchoolStartTimes +0x54 / SchoolDuration +0x60); was IsSchoolTime non-const.
+-struct CTCVillager;
+-class CTCVillage { public:
+-    bool IsSchoolTime() const;                  // 0x00658A35
+-};
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-
+-class CThingBuilding;
+-struct CThingCreatureHome {
+-    unsigned char _pad[0x170];
+-    CIntelligentPointer<CThing> PHome;              // +0x170 CIntelligentPointer<CThingBuilding>
+-};
+-
+-struct CAIStateGroup_MinionSitAtSchool : CAIStateGroupBase {
+-protected: virtual bool InitCreaturePosition(); public:   // Ego_r.pdb 0x00934B00 + FableWin.pdb: protected virtual (MAE)
+-};
+-
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00666EF0 ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z (was ?AutoPlaceNearBuilding@CThingCreatureHome@@QAE_NPAVCThingBuilding@@M@Z)
+-class CThingCreatureBase { public: bool AutoPlaceNearBuilding(CThingBuilding const*, float); };
+-FABLE_FORCEINLINE bool PlaceNearHome(CThingCreatureHome* creature)
+-{
+-    return reinterpret_cast<CThingCreatureBase*>(creature)->AutoPlaceNearBuilding((CThingBuilding*)creature->PHome.Get(), 5.0f);
+-}
++inline CThingBuilding* CThingAICreature::GetWorkBuilding() const { return WorkBuilding.Get(); }
+ 
+ bool CAIStateGroup_MinionSitAtSchool::InitCreaturePosition()
+ {
+-    if (PBrain->PCreature->HasTC(TCI_VILLAGE_MEMBER)) {
+-        return ((CTCVillageMember*)(((CTCVillager*)&PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER))))->GetPVillage()->IsSchoolTime()
+-            && PlaceNearHome((CThingCreatureHome*)PBrain->PCreature);
++    if (GetCreature().HasTC(TCI_VILLAGE_MEMBER)) {
++        return static_cast<CTCVillageMember&>(GetCreature().GetTC(TCI_VILLAGE_MEMBER)).GetPVillage()->IsSchoolTime()
++            && GetCreature().AutoPlaceNearBuilding(GetCreature().GetWorkBuilding(), 5.0f);
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsStateGroupStillValid_0090fcd0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsStateGroupStillValid_0090fcd0.cpp
+index 99fb220..b2771b3 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsStateGroupStillValid_0090fcd0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsStateGroupStillValid_0090fcd0.cpp
+@@ -9,114 +9,44 @@
+ // component's pointer member at +4).
+ // Shape: `GetInterface(...) && IS_THING_ALIVE(pSchool)` -- the `&&` of two bools returns through
+ // a full register (`mov eax,1` / `xor eax,eax`) with both misses sharing the false tail. Frame: one `push ecx`.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
+ #include "fable_compiler.h"
+-class CTCVillage;
+-class CTCVillageMember {
+-public:
+-    CTCVillage* GetPVillage() const;   // 0x007EE540
+-};
+-class CTCBase;
+-class CThing;
+-
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
+ #include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with LowerBound @ 0x0040F020 -- the shape of the landed
+-// GetInterface_0x.. bodies, inlined into the AI bodies through GetTC<T>().
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad9[0x3d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;    // 0x004C73D0 (`[this+60h]+0Ch`)
+-    bool HasTC(long interfaceType) const
+-    {
+-        return (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CThing* item);                // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-};
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (p.GetPItem() != 0) {
+-        if (!(p.GetPItem()->m_flags91 & 1))
+-            return true;
+-    }
+-    return false;
+-}
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CWorld;
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0 (PBrain->+0x1c->+0x24)
+-public:
+-    unsigned long* GetPWorldSeed() const;       // 0x008FCFD0 (world random seed)
+-    void Terminate();                           // 0x008FCF40 (Terminated = true)
+-    bool IsStopping();                          // 0x008FD010
+-    long AIAction_DoNothing();                  // 0x0097E200 (EAIActionReturn)
+-};
+-
+-struct CTCSchool;                               // interface type 0x23 component
+-
+-// Out-of-line IS_THING_ALIVE<...> @ 0x007EE540: __fastcall, the component pointer itself in ecx (retail loads the
+-// map entry's component straight into ecx), a full-register result (`test eax,eax`).
+-
+-struct CAIStateGroup_MinionSitAtSchool : CAIStateGroupBase {
+-    protected:
+-    virtual bool IsStateGroupStillValid() const;
+-    public:
+-};
+ 
+ bool CAIStateGroup_MinionSitAtSchool::IsStateGroupStillValid() const
+ {
+-    CTCSchool* pSchool;
+-    return PBrain->PCreature->GetInterface(&pSchool, 0x23) && ((long)(((CTCVillageMember*)(pSchool))->GetPVillage()));
+-}
+\ No newline at end of file
++    const CTCVillageMember* member;
++    return GetCreature().PeekTC(TCI_VILLAGE_MEMBER, &member) && member->GetPVillage();
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
+index ba31955..a1874ba 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
+@@ -13,105 +13,51 @@
+ // first: right-to-left) so it rides in esi across the world call (three callee-saved registers).
+ // Layout local (the engine header flattens the base).
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CThing;
+-class CWorld;
+-class CThingAICreature;
+-
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
+-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-};
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (p.GetPItem() != 0) {
+-        if (!p.GetPItem()->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0
+-public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13();
+-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+-    virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-protected:
+-    CWorld& GetWorld() const;    // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
+-public:
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0 (world random seed)
+-};
+-
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CTCVillager;
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x0065A8EE ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z (was ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThing@@PAVCWorld@@_N@Z)
+-class CTCVillage { public:
+-    bool IsTimeToGoToSchool(CThingAICreature*, CWorld const&, bool);   // 0x0065A8EE
+-};
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-
+-struct CAIStateGroupBaseW : CAIStateGroupBase {
+-};
+-
+-struct CAIStateGroup_MinionSitOnSeatBase : CAIStateGroupBaseW {
+-    unsigned char _seat[0x28];                  // +0x14..+0x3b UsesSeat members + POwner
+-    protected: virtual bool IsRunnable(); public:                  // 0x0090F9C0
+-};
+-
+-struct CAIStateGroup_MinionSitAtSchool : CAIStateGroup_MinionSitOnSeatBase {
+-    protected:
+-    virtual bool IsRunnable();
+-    public:
+-    // the creature is a NAMED local taken before the argument pushes (it rides in esi across the world call)
+-    FABLE_FORCEINLINE bool IsTimeForSchool(CTCVillager* villager)
+-    {
+-        CThing* creature = PBrain->PCreature;
+-        return ((CTCVillageMember*)villager)->GetPVillage()->IsTimeToGoToSchool(reinterpret_cast<CThingAICreature*>(creature), *((CWorld*)&PeekWorld()), true);
+-    }
+-};
+ 
+ bool CAIStateGroup_MinionSitAtSchool::IsRunnable()
+ {
+-    CTCVillager* villager;
+-    return PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)
+-        && ((CTCVillageMember*)villager)->GetPVillage() != 0
+-        && IsTimeForSchool(villager)
++    CTCVillageMember* member;
++    return GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member)
++        && member->GetPVillage() != 0
++        && member->GetPVillage()->IsTimeToGoToSchool(&GetCreature(), GetWorld(), true)
+         && CAIStateGroup_MinionSitOnSeatBase::IsRunnable();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Update_0090fdb0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Update_0090fdb0.cpp
+index 617081c..8fa90ad 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Update_0090fdb0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_Update_0090fdb0.cpp
+@@ -22,159 +22,99 @@
+ // Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+ //   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+ //   creature goes by reference as the PDB declares (R489-3).
+-#include "fable_compiler.h"
+-class CTCBase;
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() { }
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+-    FABLE_FORCEINLINE C3DVector operator-(const C3DVector& other) const { return C3DVector(X - other.X, Y - other.Y, Z - other.Z); }
+-    FABLE_FORCEINLINE float GetMagnitude() const;
+-};
+-extern "C" double __cdecl sqrt(double);
+-#pragma intrinsic(sqrt)
+-FABLE_FORCEINLINE float C3DVector::GetMagnitude() const { return (float)sqrt(X * X + Y * Y + Z * Z); }
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-#include "engine/EMovementType.h"                  // MoveToSeat's PDB parameter type
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThingCreatureBase : public CThing { public: };
+-class CTCVillage { public:
+-    unsigned char _pad[0xbc];
+-    bool LessonOn;                              // +0xBC
+-    bool GetSchoolTimes(float&a0, float&a1) const;   // 0x00658ACB
+-};
+-class CTCVillageMember { public:
+-    CTCVillage* GetPVillage() const;                    // 0x007EE540
+-};
+-struct CTimeOfDay {
+-    unsigned char _pad[0x08];
+-    float Now;                                  // +0x08
+-    unsigned char _pad0c[4];
+-    float StaggerStep;                          // +0x10
+-};
+-class CWorld { public:
+-    unsigned char _pad[0x1c];
+-    CTimeOfDay* PTimeOfDay;                     // +0x1c
+-    static long __fastcall GetFrame();                // 0x0049D870
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
++#define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
++#define FABLE_RETAIL_CWORLD
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCreatureAction_PlayAnimation.h"
++#include "engine/CThingObject.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CGameTimeManager.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
++#include "engine/GFRandom.h"
+ 
+-class CCreatureActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0xa4];
+-    virtual ~CCreatureActionBase();                     // 0x00693EF0
+-};
+-class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
+-    unsigned char _anim[0x0c];                  // +0xa8..+0xb3
+-    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
+-        const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
+-};
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingCreatureBase* PCreature;              // +0x18
+-};
+-enum EAIActionReturn { };
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    unsigned char _pad08[0x0c];
+-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0
+-public:
+-    protected:
+-    unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
+-    public:
+-    void Terminate();                           protected: // 0x008FCF40
+-    EAIActionReturn AIAction_DoNothing(); public:                  protected: // 0x0097E200
+-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
+-    FABLE_FORCEINLINE unsigned long RandomFrames(unsigned long seconds)   // random frame count below seconds * fps
+-    {
+-        long fps = CMainGameComponent::GetConstantFPS();
+-        unsigned long* seed = GetPWorldSeed();
+-        unsigned long range = fps * seconds;
+-        *seed = *seed * 0x24A1U + 0x24DFU;
+-        *seed = GFROR13(*seed);
+-        return range ? *seed % range : 0;
+-    }
+-};
+-struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PSeat;              // +0x14
+-    protected: bool MoveToSeat(EMovementType movementType); public:   // 0x009385F0 (Ego_r + FableWin: protected, EMovementType)
+-    // Name fix (NF239, 2026-11-22, CODEXP27 L88): SitInSeat is protected in Ego_r + FableWin (?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ,
+-    //   the self row 0x00938380's leaf); was public (QAE).
+-protected:
+-    bool SitInSeat();                           // 0x00938380
+-public:
+-    protected: bool GetUpFromSeat(); public:    // 0x00938A10
+-};
+-struct CAIStateGroup_MinionSitAtSchool : CAIStateGroup_UsesSeat {
+-    protected:
+-    virtual void Update();
+-    public:
+-};
++inline float CGameTimeManager::GetVillageTime() const { return Time; }       // ?GetVillageTime@CGameTimeManager@@QBEMXZ (FableWin.pdb), expanded here
++inline float CGameTimeManager::GetDaySpeed() const { return TimeStep; }      // ?GetDaySpeed@CGameTimeManager@@QBEMXZ (FableWin.pdb), expanded here
+ 
+ void CAIStateGroup_MinionSitAtSchool::Update()
+ {
+     CTCVillageMember* member;
+-    GetCreature()->GetTC(TCI_VILLAGE_MEMBER, &member);
++    GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member);
+     float startTime;
+     float endTime;
+-    member->GetPVillage()->GetSchoolTimes(*(&startTime), *(&endTime));
+-    float now = PeekWorld().PTimeOfDay->Now;
+-    unsigned long* seed = GetPWorldSeed();
+-    *seed = *seed * 0x24A1U + 0x24DFU;
+-    *seed = GFROR13(*seed);
+-    unsigned long stagger = *seed & 3;
+-    endTime = (float)stagger * PeekWorld().PTimeOfDay->StaggerStep + endTime;
++    member->GetPVillage()->GetSchoolTimes(startTime, endTime);
++    float now = PeekWorld().PeekGameTimeManager().GetVillageTime();
++    unsigned long stagger = GFRandom(4, GetPWorldSeed());
++    endTime = (float)stagger * PeekWorld().PeekGameTimeManager().GetDaySpeed() + endTime;
+     if (endTime > 1.0f)
+         endTime = endTime - 1.0f;
+     EMovementType movement = AI_MOVEMENT_RUNNING;
+     CThing* seat = PSeat.Get();
+     if (seat && !seat->IsDead()) {
+-        const CThing* creature = GetCreature();
++        const CThing* creature = &GetCreature();
+         const CThing* item = PSeat.Get();
+         if ((item->GetPos() - creature->GetPos()).GetMagnitude() < 10.0f)
+             movement = AI_MOVEMENT_WALKING;
+     }
+     if (MoveToSeat(movement) && SitInSeat()) {
+-        long nextHand = CWorld::GetFrame() + RandomFrames(40);
++        long nextHand = CWorld::GetFrame() + GFRandom(CMainGameComponent::GetConstantFPS() * 40, GetPWorldSeed());
+         while (AIAction_DoNothing() == 4) {
+-            float time = PeekWorld().PTimeOfDay->Now;
++            float time = PeekWorld().PeekGameTimeManager().GetVillageTime();
+             bool over;
+             if (endTime > now)
+                 over = time > endTime || time < now;
+             else
+                 over = time > endTime && time < now;
+-            if (over && RandomFrames(5) == 0)
++            if (over && GFRandom(CMainGameComponent::GetConstantFPS() * 5, GetPWorldSeed()) == 0)
+                 break;
+-            if (CWorld::GetFrame() > nextHand && member->GetPVillage()->LessonOn) {
+-                AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), "ST_SEATED_CHAIR_RAISE_HAND", CSoundPair(),
++            if (CWorld::GetFrame() > nextHand && member->GetPVillage()->IsTeacherTeaching()) {
++                AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_SEATED_CHAIR_RAISE_HAND", CSoundPair(),
+                     false, true, false, 0, 0), false);
+-                nextHand = CWorld::GetFrame() + RandomFrames(40);
++                nextHand = CWorld::GetFrame() + GFRandom(CMainGameComponent::GetConstantFPS() * 40, GetPWorldSeed());
+             }
+         }
+         GetUpFromSeat();
+     }
+     Terminate();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_IsRunnable_009167f0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_IsRunnable_009167f0.cpp
+index fcf8d06..0f429ae 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_IsRunnable_009167f0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_IsRunnable_009167f0.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_StayNearSchool::IsRunnable() -- a villager kid with a school, during school hours, stays near the
++// Leaf: ?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
+ // school when the school building's material is a school (def flag bit 2) and the kid is NOT already within 20
+ // units (XY) of it.
+@@ -11,260 +12,72 @@
+ // Shape: the landed CAIStateGroup_Clean / LightHomeCandle CDefPointer model (force-inlined release); the range test
+ // is an inline bool helper (`mov eax,1 / xor eax,eax`) negated into bl (`sete bl`) that rides across the release.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
++#define FABLE_RETAIL_CTHINGBUILDING_PEEKSIMDEF
++#define FABLE_RETAIL_CSIMBUILDINGDEF
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+ #include "fable_compiler.h"
+-class CTCBase;
+-class CWorld;
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CDefPointer.h"
++#include "engine/CSimBuildingDef.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CAIStateGroup_StayNearSchool.h"
+ 
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
+-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class C3DVector;
+-class CThing { public:
+-    const C3DVector& GetPos() const;            // 0x004C73D0 ?GetPos@CThing@@QBEABVC3DVector@@XZ (Ego_r.pdb)
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad9[0xc];
+-    void* m_pSub60;                             // +0x60 (typed per use below)
+-    unsigned char _pad2[0x91 - 0x64];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    unsigned char m_flags92;                    // +0x92
+-    unsigned long HasTC(long interfaceType) const
+-    {
+-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+-    }
+-    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
+-    {
+-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
+-    FABLE_FORCEINLINE const CInterfaceMap::value_type* FindEntry(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::value_type* it = map->LowerBound(type);
+-        const CInterfaceMap::value_type* sel;
+-        if (it == map->end()) sel = map->end();
+-        else if (it->first <= interfaceType) sel = it;
+-        else sel = map->end();
+-        return sel;
+-    }
+-    // the bitset::test form: the test's bool is materialised (`shr ; and dl,1 ; mov [esp+x],dl`) and returned
+-    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
+-    {
+-        bool has = TestTC(interfaceType);
+-        if (has) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-        return has;
+-    }
+-    // the ternary form (landed 0x00954690): the end/hit choice is ONE ternary, so the component lands straight in
+-    // the register of its use (ecx for a call on it); the miss path reads the never-written slot
+-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    // the KidCleanup form (landed 0x00915190): `if (mask) *pp = Lookup();` with an entry-value lookup
+-    FABLE_FORCEINLINE CTCBase* LookupValue(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        const CInterfaceMap::value_type* p = m_interfaces.LowerBound(type);
+-        if (p == m_interfaces.end()) p = m_interfaces.end();
+-        else if (p->first > interfaceType) p = m_interfaces.end();
+-        return p->second;
+-    }
+-    template<class T> FABLE_FORCEINLINE void GetInterfaceK(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
+-            *ppOut = (T*)LookupValue(interfaceType);
+-    }
+-    // GetInterface<T>() returning the component: hit = the entry's component, miss = the never-written local
+-    template<class T> FABLE_FORCEINLINE T* PeekInterface(long interfaceType)
+-    {
+-        T* component;
+-        if (HasTC(interfaceType))
+-            component = (T*)FindEntry(interfaceType)->second;
+-        return component;
+-    }
+-    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
+-    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-    }
+-};
+-
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    void SetPItem(CThing* item);                // 0x00A01B90
+-};
+-
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(((CThing*)other.GetPItem())); return *this; }
+-};
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
++inline CThingBuilding* CThingAICreature::GetWorkBuilding() const { return WorkBuilding.Get(); }
++FABLE_FORCEINLINE bool IsNearSchool(const CThing& school, const CThing& kid)   // Fidelity: scaffolding, not retail; within 20 units on the ground
+ {
+-    if (((CThing*)p.GetPItem()) != 0) {
+-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
+-            return true;
+-    }
+-    return false;
++    const C3DVector& schoolPos = school.GetPos();
++    const C3DVector& kidPos = kid.GetPos();
++    float x = kidPos.X - schoolPos.X;
++    float y = kidPos.Y - schoolPos.Y;
++    return x * x + y * y < 400.0f;
+ }
+ 
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13();
+-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+-    virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0
+-    // the landed GetRandomObject random step: seed = ror13(seed*0x24A1 + 0x24DF), r = seed % range
+-    unsigned long Random(unsigned long range)
+-    {
+-        unsigned long* seed = GetPWorldSeed();
+-        unsigned long next = *seed * 0x24A1U + 0x24DFU;
+-        *seed = next;
+-        unsigned long rotated = GFROR13(next);
+-        *seed = rotated;
+-        return rotated % range;
+-    }
+-};
+-
+-// vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
+-#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+-#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
+-extern "C" double __cdecl sqrt(double);
+-#pragma intrinsic(sqrt)
+-class C3DVector { public: float x, y, z; };
+-class C2DVector { public:
+-    float x, y;
+-    float GetLengthSquared() const { return x * x + y * y; }
+-};
+-struct CRefCounted {                            // reference count base at +4 of a def
+-    long Count;
+-    void DecRef() { --Count; }
+-    long GetRefCount() const { return Count; }
+-};
+-class CMaterialDef { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1 (+0x04)
+-    CRefCounted Ref;                            // +0x04
+-    unsigned char _pad08[0x3c - 0x08];
+-    unsigned long Flags;                        // +0x3c (bit 2: a school building)
+-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
+-};
+-template <class T>
+-class CDefPointer { public:
+-    T* Object;
+-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) Object->ReleaseTemporary(); }
+-    T* operator->() const { return Object; }
+-};
+-class CThingBuilding : public CThing { public:
+-    CDefPointer<CMaterialDef> PeekPMaterial();  // 0x0082D2D0
+-};
+-struct CThingPos : CThing {
+-};
+-struct CTCVillager;
+-class CTCVillage;
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-struct CThingSchoolKid : CThing {
+-    unsigned char _pad94[0x170 - 0x94];
+-    CBaseIntelligentPointer PSchool;            // +0x170 CIntelligentPointer<CThingBuilding>
+-};
+-// the kid is within 20 units (XY) of the school: the delta kept on the FPU, squared length against 400
+-FABLE_FORCEINLINE bool IsNearSchool(CThingBuilding* school, CThingPos* kid)
+-{
+-    const C3DVector& schoolPos = school->GetPos();
+-    const C3DVector& kidPos = kid->GetPos();
+-    C2DVector delta;
+-    delta.x = kidPos.x - schoolPos.x;
+-    delta.y = kidPos.y - schoolPos.y;
+-    return delta.GetLengthSquared() < 400.0f;
+-}
+-struct CAIStateGroup_StayNearSchool : CAIStateGroupBase {
+-    CThingSchoolKid* GetCreature() const { return (CThingSchoolKid*)PBrain->PCreature; }
+-    bool IsInSchoolHours();                     // 0x00916790
+-    bool IsRunnable();
+-    virtual void Update();
+-};
+ bool CAIStateGroup_StayNearSchool::IsRunnable()
+ {
+-    CThingBuilding* school = (CThingBuilding*)GetCreature()->PSchool.GetPItem();
+-    if (school && GetCreature()->HasTC(0x23)) {
+-        CTCVillager* villager = (CTCVillager*)GetCreature()->FindEntry(0x23)->second;
+-        if (((CTCVillageMember*)villager)->GetPVillage() && IsInSchoolHours()) {
+-            CDefPointer<CMaterialDef> material = school->PeekPMaterial();
+-            if (material.Object) {
+-                if (material->Flags & 4) {
+-                    bool stay = !IsNearSchool(school, (CThingPos*)PBrain->PCreature);
++    CThingBuilding* school = GetCreature().GetWorkBuilding();
++    if (school && GetCreature().HasTC(TCI_VILLAGE_MEMBER)) {
++        CTCVillageMember& member = static_cast<CTCVillageMember&>(GetCreature().GetTC(TCI_VILLAGE_MEMBER));
++        if (member.GetPVillage() && IsInSchoolHours()) {
++            CDefPointer<const CSimBuildingDef> def = school->PeekPSimDefinition();
++            if (def.Get()) {
++                if (def->Property & 4) {
++                    bool stay = !IsNearSchool(*school, GetCreature());
+                     return stay;
+                 }
+             }
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
+index d63b774..2844914 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_StayNearSchool::Update() -- during school hours, keep walking back to within 15 units of the (alive)
++// Leaf: ?Update@CAIStateGroup_StayNearSchool@@UAEXXZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // school while the kid's village school is open; terminate when any of that stops holding.
+@@ -11,275 +12,67 @@
+ // Shape: `do { if (!valid) { Terminate(); return; } r = Move(...); } while (r == 4);` (the exits tail-merge with the
+ // outer Terminate); the move target is a named pointer read before the argument pushes.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CWorld;
+-
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
+-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class C3DVector;
+-class CThing { public:
+-    const C3DVector& GetPos() const;            // 0x004C73D0 ?GetPos@CThing@@QBEABVC3DVector@@XZ (Ego_r.pdb)
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad9[0xc];
+-    void* m_pSub60;                             // +0x60 (typed per use below)
+-    unsigned char _pad2[0x91 - 0x64];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    unsigned char m_flags92;                    // +0x92
+-    unsigned long HasTC(long interfaceType) const
+-    {
+-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+-    }
+-    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
+-    {
+-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
+-    FABLE_FORCEINLINE CInterfaceMap::value_type* FindEntry(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::value_type* it = map->LowerBound(type);
+-        CInterfaceMap::value_type* sel;
+-        if (it == map->end()) sel = map->end();
+-        else if (it->first <= interfaceType) sel = it;
+-        else sel = map->end();
+-        return sel;
+-    }
+-    // the bitset::test form: the test's bool is materialised (`shr ; and dl,1 ; mov [esp+x],dl`) and returned
+-    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
+-    {
+-        bool has = TestTC(interfaceType);
+-        if (has) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-        return has;
+-    }
+-    // the ternary form (landed 0x00954690): the end/hit choice is ONE ternary, so the component lands straight in
+-    // the register of its use (ecx for a call on it); the miss path reads the never-written slot
+-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    // the KidCleanup form (landed 0x00915190): `if (mask) *pp = Lookup();` with an entry-value lookup
+-    FABLE_FORCEINLINE CTCBase* LookupValue(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        CInterfaceMap::value_type* p = m_interfaces.LowerBound(type);
+-        if (p == m_interfaces.end()) p = m_interfaces.end();
+-        else if (p->first > interfaceType) p = m_interfaces.end();
+-        return p->second;
+-    }
+-    template<class T> FABLE_FORCEINLINE void GetInterfaceK(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
+-            *ppOut = (T*)LookupValue(interfaceType);
+-    }
+-    // GetInterface<T>() returning the component: hit = the entry's component, miss = the never-written local
+-    template<class T> FABLE_FORCEINLINE T* PeekInterface(long interfaceType)
+-    {
+-        T* component;
+-        if (HasTC(interfaceType))
+-            component = (T*)FindEntry(interfaceType)->second;
+-        return component;
+-    }
+-    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
+-    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-    }
+-};
+-
+-class CBaseObject;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_SCHOOLSTORYTIME
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
+-
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (((CThing*)p.GetPItem()) != 0) {
+-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
+-            return true;
+-    }
+-    return false;
+-}
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13();
+-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+-    virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0
+-    // the landed GetRandomObject random step: seed = ror13(seed*0x24A1 + 0x24DF), r = seed % range
+-    unsigned long Random(unsigned long range)
+-    {
+-        unsigned long* seed = GetPWorldSeed();
+-        unsigned long next = *seed * 0x24A1U + 0x24DFU;
+-        *seed = next;
+-        unsigned long rotated = GFROR13(next);
+-        *seed = rotated;
+-        return rotated % range;
+-    }
+-public:
+-    void Terminate();   // 0x008FCF40
+-};
+-
+-// vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
+-#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+-#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
+-extern "C" double __cdecl sqrt(double);
+-#pragma intrinsic(sqrt)
+-class C3DVector { public: float x, y, z; };
+-class C2DVector { public:
+-    float x, y;
+-    float GetLengthSquared() const { return x * x + y * y; }
+-};
+-struct CRefCounted {                            // reference count base at +4 of a def
+-    long Count;
+-    void DecRef() { --Count; }
+-    long GetRefCount() const { return Count; }
+-};
+-class CMaterialDef { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1 (+0x04)
+-    CRefCounted Ref;                            // +0x04
+-    unsigned char _pad08[0x3c - 0x08];
+-    unsigned long Flags;                        // +0x3c (bit 2: a school building)
+-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
+-};
+-template <class T>
+-class CDefPointer { public:
+-    T* Object;
+-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) Object->ReleaseTemporary(); }
+-    T* operator->() const { return Object; }
+-};
+-class CThingBuilding : public CThing { public:
+-    CDefPointer<CMaterialDef> PeekPMaterial();  // 0x0082D2D0
+-};
+-struct CThingPos : CThing {
+-};
+-// Name fix (agentNF26, 2026-11-12): CTCVillage::IsSchoolTime 0x00658A35 is ?IsSchoolTime@CTCVillage@@QBE_NXZ (Ego_r.pdb + FableWin.pdb; body
+-//   IsTimeBetween over CVillageDef SchoolStartTimes +0x54 / SchoolDuration +0x60); was IsCookTime on a CTCVillageS stand-in; now the shared
+-//   engine/CTCVillage.h (flattened view, SCHOOLSTORYTIME opt-in).
+-struct CTCVillager;
+-#define FABLE_RETAIL_CTCVILLAGE_SCHOOLSTORYTIME      // hdr overlay (agentNF26): flattened engine/CTCVillage.h declares IsSchoolTime const
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CTCVillageMember.h"
+ #include "engine/CTCVillage.h"
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-struct CThingSchoolKid : CThing {
+-    unsigned char _pad94[0x170 - 0x94];
+-    CBaseIntelligentPointer PSchool;            // +0x170 CIntelligentPointer<CThingBuilding>
+-};
+-// the kid is within 20 units (XY) of the school: the delta kept on the FPU, squared length against 400
+-FABLE_FORCEINLINE bool IsNearSchool(CThingBuilding* school, CThingPos* kid)
+-{
+-    const C3DVector& schoolPos = school->GetPos();

@@ -1,14 +1,14 @@
 diff --git a/rebuild/include/engine/CAnimComponentCombatComboChain.h b/rebuild/include/engine/CAnimComponentCombatComboChain.h
-index de9a5e6..521d697 100644
+index de9a5e6..a06ce2f 100644
 --- a/rebuild/include/engine/CAnimComponentCombatComboChain.h
 +++ b/rebuild/include/engine/CAnimComponentCombatComboChain.h
 @@ -14,6 +14,10 @@
  #pragma pack(push, 1)
  class CAnimComponentCombatComboChain : public CAnimComponentBase {
  public:
-+#ifdef FABLE_RETAIL_CANIMCOMPONENTCOMBATCOMBOCHAIN_CTOR_DECL
-+    // Opt-in (row 0x005DF6B0): the default constructor, FableWin.pdb 0x01F9F410 ??0CAnimComponentCombatComboChain@@QAE@XZ, defined out of line in the row. Declaration only.
-+    CAnimComponentCombatComboChain();   // 0x005DF6B0
++#ifdef FABLE_RETAIL_CANIMCOMPONENTCOMBATCOMBOCHAIN_CTOR_BODY
++    // Opt-in (row 0x005DF6D0): the default constructor, written in the PDBs (FableWin.pdb 0x01F9F410), with its body in the class: 0x005DF6B0.
++    CAnimComponentCombatComboChain() { }
 +#endif
      virtual EAnimComponent GetType() const;
      virtual bool Initialise(CPersistContext& context, const CCharString& token);
@@ -40,16 +40,16 @@ index de9a5e6..521d697 100644
  #endif // FABLE_RETAIL_ANIMCOMPONENT
  #endif // FABLE_ENGINE_CANIMCOMPONENTCOMBATCOMBOCHAIN_H
 diff --git a/rebuild/include/engine/CAnimComponentStrikeResponseAnim.h b/rebuild/include/engine/CAnimComponentStrikeResponseAnim.h
-index 54bbfd6..23cba91 100644
+index 54bbfd6..4c12351 100644
 --- a/rebuild/include/engine/CAnimComponentStrikeResponseAnim.h
 +++ b/rebuild/include/engine/CAnimComponentStrikeResponseAnim.h
 @@ -14,6 +14,10 @@
  #pragma pack(push, 1)
  class CAnimComponentStrikeResponseAnim : public CAnimComponentBase {
  public:
-+#ifdef FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_DECL
-+    // Opt-in (row 0x005DF900): the default constructor, FableWin.pdb 0x01FA0160 ??0CAnimComponentStrikeResponseAnim@@QAE@XZ, defined out of line in the row. Declaration only.
-+    CAnimComponentStrikeResponseAnim();   // 0x005DF900
++#ifdef FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_BODY
++    // Opt-in (row 0x005DF930): the default constructor, written in the PDBs (FableWin.pdb 0x01FA0160), with its body in the class: 0x005DF900.
++    CAnimComponentStrikeResponseAnim() { }
 +#endif
      virtual EAnimComponent GetType() const;
      virtual bool Initialise(CPersistContext& context, const CCharString& token);

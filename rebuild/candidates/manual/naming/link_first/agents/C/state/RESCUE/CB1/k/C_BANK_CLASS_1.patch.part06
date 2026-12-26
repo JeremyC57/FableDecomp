@@ -1,0 +1,402 @@
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01211E45 of ReadMetadataBank (parent @ 0x00C17400): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local owner of the CBankData (0x00C17910).
+ // Parent evidence: retail FuncInfo 0x0136B258 lists 0x01211E45 in its unwind map; its __ehhandler thunk
+ // 0x01211E4D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C17400.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211E45, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211E57 of _global::LoadBankFile (parent @ 0x00C174A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211E57 of LoadBankByFormat (parent @ 0x00C174A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211e62_01211e62.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211E62 of _global::LoadBankFile (parent @ 0x00C174A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211E62 of LoadBankByFormat (parent @ 0x00C174A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211e6d_01211e6d.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211E6D of _global::LoadBankFile (parent @ 0x00C174A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211E6D of LoadBankByFormat (parent @ 0x00C174A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x16 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211e82_01211e82.cpp
+@@ -1,7 +1,7 @@
+ // EH funclet @ 0x01211E82 of OpenBankFile (parent @ 0x00C17640): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
+-// Leaf: ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the local CLoadLog (0x00C30940).
++// Leaf: ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+ // Flags: /EHsc /GS
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 21-byte `$L` block. Proof
+ //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211E82, +21) under a relocation mask, the block
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012125d0_012125d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012125D0 of _unattributed::unattributed_CUIComponent00c1e110ctor_00c1e110 (parent @ 0x00C1E110): VC7.1 emits the
++// EH unwind funclet @ 0x012125D0 of CBufferedSample::CBufferedSample (parent @ 0x00C1E110): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp b/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012125e2_012125e2.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012125E2 of _unattributed::unattributed_CUIComponent00c1e180_00c1e180 (parent @ 0x00C1E180): VC7.1 emits the
++// EH unwind funclet @ 0x012125E2 of CBufferedSample::~CBufferedSample (parent @ 0x00C1E180): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp b/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212640_01212640.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212640 of CSeaQuadElement::CSeaQuadElement_CSeaQuadElement_00c1e6d0 (parent @ 0x00C1E6D0): VC7.1 emits the
++// EH unwind funclet @ 0x01212640 of CDriverGroup::CDriverGroup (parent @ 0x00C1E6D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121264b_0121264b.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121264B of CSeaQuadElement::CSeaQuadElement_CSeaQuadElement_00c1e6d0 (parent @ 0x00C1E6D0): VC7.1 emits the
++// EH unwind funclet @ 0x0121264B of CDriverGroup::CDriverGroup (parent @ 0x00C1E6D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp b/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212660_01212660.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212660 of _unattributed::unattributed_CEngineScreenEffectOutlineGlow00c1e850dtor_00c1e850 (parent @ 0x00C1E850): VC7.1 emits the
++// EH unwind funclet @ 0x01212660 of CDriverGroup::~CDriverGroup (parent @ 0x00C1E850): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121266b_0121266b.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121266B of _unattributed::unattributed_CEngineScreenEffectOutlineGlow00c1e850dtor_00c1e850 (parent @ 0x00C1E850): VC7.1 emits the
++// EH unwind funclet @ 0x0121266B of CDriverGroup::~CDriverGroup (parent @ 0x00C1E850): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01213BF0 of CBankProcessor::CBankProcessor (parent @ 0x00C2E0C0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the driver map at +0x0C (0x00C3AC40).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213BF0, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp b/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214030_01214030.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214030 of _global::HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
++// EH unwind funclet @ 0x01214030 of HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 25 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp b/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214049_01214049.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214049 of _global::HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
++// EH unwind funclet @ 0x01214049 of HasWaveBankSegments (parent @ 0x00C30E90): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 25 bytes at +0x19 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp b/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121406c_0121406c.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121406C of _global::ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
++// EH unwind funclet @ 0x0121406C of ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp b/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214077_01214077.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214077 of _global::ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
++// EH unwind funclet @ 0x01214077 of ReadBankData (parent @ 0x00C30F60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp b/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214170_01214170.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01214170 of PKCAutoFile::GetChecked (parent @ 0x00C31DB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
+ // Parent evidence: retail FuncInfo 0x0136DF10 lists 0x01214170 in its unwind map; its __ehhandler thunk
+ // 0x01214178 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C31DB0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214170, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214e60_01214e60.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01214E60 of CAudioBankTableReader::Load (parent @ 0x00C3BB50): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
+ // Parent evidence: retail FuncInfo 0x0136EFF4 lists 0x01214E60 in its unwind map; its __ehhandler thunk
+ // 0x01214E6B (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C3BB50.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214E60, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214e75_01214e75.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01214E75 of CAudioBankTableReader::LoadCriteria (parent @ 0x00C3BCB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
+ // Parent evidence: retail FuncInfo 0x0136F018 lists 0x01214E75 in its unwind map; its __ehhandler thunk
+ // 0x01214E7D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C3BCB0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214E75, oracle length 8 bytes.
+diff --git a/rebuild/include/libpk/PKCBinaryDataWriterStream.h b/rebuild/include/libpk/PKCBinaryDataWriterStream.h
+--- a/rebuild/include/libpk/PKCBinaryDataWriterStream.h
++++ b/rebuild/include/libpk/PKCBinaryDataWriterStream.h
+@@ -2,12 +2,12 @@
+ #define FABLE_LIBPK_PKCBINARYDATAWRITERSTREAM_H
+ // The write stream over the public LHA::CBinaryDataWriter that CSoundSystem::ExtractMetaData 0x00C09110 builds, and its interface. Class tables, two slots
+ // each: 0x012B1B40 (0x00C088B0, 0x00C09AE0) and the interface's 0x012B1AA0 (pure, 0x00C09860). Descriptive names: libpk has no PDB and no RTTI. The interface
+-// keeps the name under which 0x00C09110, 0x00C172F0 and 0x00C17260 are landed.
+-struct CRequest_00c09110 {
++// is the writer that PKSerialiseCParser keeps (0x00C31990) and ValidateWriter 0x00C31A70 returns.
++class PKSerialiseCWriter { public:
+     virtual bool Write(void* data, unsigned int size) = 0;   // slot 0
+-    virtual ~CRequest_00c09110() {}                          // slot 1
++    virtual ~PKSerialiseCWriter() {}                          // slot 1
+ };
+-struct PKCBinaryDataWriterStream : CRequest_00c09110 {
++struct PKCBinaryDataWriterStream : PKSerialiseCWriter {
+     PKCBinaryDataWriterStream(void* writer);                 // 0x00C08D20
+     virtual bool Write(void* data, unsigned int size);       // slot 0; 0x00C088B0
+     LHA::CBinaryDataWriter* m_pWriter;                       // +0x04
+diff --git a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
+--- a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
++++ b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
+@@ -8,14 +8,15 @@
+ static bool observe;
+ static unsigned stage;
+ static unsigned destroyed;
+-inline CLockPair_00c10100::CLockPair_00c10100() {}
+-inline CLockPair_00c10100::~CLockPair_00c10100() {}
+-inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
++inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
++inline CItemDispatcher::~CItemDispatcher() {}
++inline PKCTRMorphable::PKCTRMorphable(long) {}
++inline PKCTRMorphable::~PKCTRMorphable() {}
++inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
+ inline CSoundSystem::~CSoundSystem() { ++destroyed; }
+ inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
+ inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
+ inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
+-inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
+ inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
+ inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
+ inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
+@@ -44,10 +45,31 @@
+ inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
+ inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
+ inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
+-inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
++template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
++template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
++inline int PKCTRMorphable::IsArray() { abort(); return 0; }
++inline int PKCTRMorphable::IsTree() { abort(); return 0; }
++inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
++inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
++inline void PKCTRMorphable::Reserve(long) { abort(); }
++inline void PKCTRMorphable::Add(void*,void*) { abort(); }
++inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
++inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
++inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
++inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
++inline long PKCTRMorphable::GetCount() { abort(); return 0; }
++inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
++inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
++inline void PKCTRMorphable::ForEach(void*) { abort(); }
+ template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
+ template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
+ template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
+diff --git a/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp b/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp
+--- a/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp
++++ b/rebuild/tests/00/c0/unattributed_AddActionOnInactive00c08c50_00c08c50_test.cpp
+@@ -8,14 +8,15 @@
+ static bool observe;
+ static unsigned stage;
+ static unsigned destroyed;
+-inline CLockPair_00c10100::CLockPair_00c10100() {}
+-inline CLockPair_00c10100::~CLockPair_00c10100() {}
+-inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
++inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
++inline CItemDispatcher::~CItemDispatcher() {}
++inline PKCTRMorphable::PKCTRMorphable(long) {}
++inline PKCTRMorphable::~PKCTRMorphable() {}
++inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
+ inline CSoundSystem::~CSoundSystem() { ++destroyed; }
+ inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
+ inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
+ inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
+-inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
+ inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
+ inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
+ inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
+@@ -44,10 +45,31 @@
+ inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
+ inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
+ inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
+-inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
++template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
++template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
++inline int PKCTRMorphable::IsArray() { abort(); return 0; }
++inline int PKCTRMorphable::IsTree() { abort(); return 0; }
++inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
++inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
++inline void PKCTRMorphable::Reserve(long) { abort(); }
++inline void PKCTRMorphable::Add(void*,void*) { abort(); }
++inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
++inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
++inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
++inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
++inline long PKCTRMorphable::GetCount() { abort(); return 0; }
++inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
++inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
++inline void PKCTRMorphable::ForEach(void*) { abort(); }
+ template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
+ template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
+ template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
+diff --git a/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp b/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp
+--- a/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp
++++ b/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp
+@@ -8,14 +8,15 @@
+ static bool observe;
+ static unsigned stage;
+ static unsigned destroyed;
+-inline CLockPair_00c10100::CLockPair_00c10100() {}
+-inline CLockPair_00c10100::~CLockPair_00c10100() {}
+-inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
++inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
++inline CItemDispatcher::~CItemDispatcher() {}
++inline PKCTRMorphable::PKCTRMorphable(long) {}
++inline PKCTRMorphable::~PKCTRMorphable() {}
++inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
+ inline CSoundSystem::~CSoundSystem() { ++destroyed; }
+ inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
+ inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
+ inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
+-inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
+ inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
+ inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
+ inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
+@@ -44,10 +45,31 @@
+ inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
+ inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
+ inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
+-inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+-inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
++template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
++template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
++template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
++template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
++inline int PKCTRMorphable::IsArray() { abort(); return 0; }
++inline int PKCTRMorphable::IsTree() { abort(); return 0; }
++inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
++inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
++inline void PKCTRMorphable::Reserve(long) { abort(); }
++inline void PKCTRMorphable::Add(void*,void*) { abort(); }
++inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
++inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
++inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
++inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
++inline long PKCTRMorphable::GetCount() { abort(); return 0; }
++inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
++inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
++inline void PKCTRMorphable::ForEach(void*) { abort(); }
+ template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
+ template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
+ template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
+diff --git a/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp b/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
+--- a/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
+@@ -133,7 +133,7 @@
+ unsigned long CEventTriggerRef::GetDriverCount(){assert(this==LastTrigger&&m_pRegistry==Registry&&m_pTrigger==reinterpret_cast<CItem*>(&TriggerTokens[Current])&&Phase==4);++DriverCountCalls;Phase=5;return 3+Current;}
+ long CEventTriggerRef::InsertDriver(unsigned long position,void*driver){assert(this==LastTrigger&&Phase==5&&position==3+Current&&driver==&DriverTokens[Current]);++InsertCalls;Phase=6;return 0;}
+ void*CIndexMap_00c3abd0::Get(unsigned long n){assert(this==&Processor->m_drivers&&n==DriverRecords[Current].m_number&&Phase==0);++MapCalls;return Kind()==0?0:&DriverTokens[Current];}
+-CBankProcessor::CBankProcessor(CBankData*d,void*manager,CLoadLog*log):m_pData(d),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_bSampleNameTriggers(false),m_bNamedTriggers(false){}
++CBankProcessor::CBankProcessor(CBankData*d,CStreamSoundBank*manager,CLoadLog*log):m_pData(d),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_bSampleNameTriggers(false),m_bNamedTriggers(false){}
+ CBankProcessor::~CBankProcessor(){}
+ CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){}CLoadLog::~CLoadLog(){}
+ CIndexMap_00c3abd0::CIndexMap_00c3abd0():PKCTRList<SIndexNode_00c3abd0>(&Tree),Tree(0){}

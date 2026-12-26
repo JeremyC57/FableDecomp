@@ -1,0 +1,5 @@
+symbol	row	use	verdict
+?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ	00b69000	references	ORPHAN
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b67920	references	ORPHAN
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b69000	references	ORPHAN
+?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z	00b69000	references	ORPHAN

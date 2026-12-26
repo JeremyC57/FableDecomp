@@ -1,0 +1,3128 @@
+diff --git a/rebuild/src/compiled/00/48/unattributed_AssignTarget00487b80_00487b80.cpp b/rebuild/src/compiled/00/48/unattributed_AssignTarget00487b80_00487b80.cpp
+index 609740c..b5d0431 100644
+--- a/rebuild/src/compiled/00/48/unattributed_AssignTarget00487b80_00487b80.cpp
++++ b/rebuild/src/compiled/00/48/unattributed_AssignTarget00487b80_00487b80.cpp
+@@ -1,30 +1,20 @@
+-// CClass_00487b80::AssignTarget_00487b80(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x34
++// CClass_00487b80::AssignTarget_00487b80(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThingPlayerCreature> into the member pointer at +0x34
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00487B80, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x34] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01231C4C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThingPlayerCreature>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x34] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThingPlayerCreature> (8 bytes: vtable 0x01231C4C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x34, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThingPlayerCreature;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_00487b80 {
+     unsigned char _pad[0x34];
+@@ -34,7 +24,7 @@ struct CClass_00487b80 {
+ 
+ void CClass_00487b80::AssignTarget_00487b80(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingPlayerCreature> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4a/CTCHero_SetTeleportParticle_004ab270.cpp b/rebuild/src/compiled/00/4a/CTCHero_SetTeleportParticle_004ab270.cpp
+index 7d3be12..06342eb 100644
+--- a/rebuild/src/compiled/00/4a/CTCHero_SetTeleportParticle_004ab270.cpp
++++ b/rebuild/src/compiled/00/4a/CTCHero_SetTeleportParticle_004ab270.cpp
+@@ -1,30 +1,20 @@
+-// CClass_004ab270::AssignTarget_004ab270(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x30
++// CClass_004ab270::AssignTarget_004ab270(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x30
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB270, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x30] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x30] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x30, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 17 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_004ab270 {
+     unsigned char _pad[0x30];
+@@ -34,7 +24,7 @@ struct CClass_004ab270 {
+ 
+ void CClass_004ab270::AssignTarget_004ab270(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4c/CTCAssassinRush_SetThingCollisionPtr_004cbfb0.cpp b/rebuild/src/compiled/00/4c/CTCAssassinRush_SetThingCollisionPtr_004cbfb0.cpp
+index 9ac55b7..98f4432 100644
+--- a/rebuild/src/compiled/00/4c/CTCAssassinRush_SetThingCollisionPtr_004cbfb0.cpp
++++ b/rebuild/src/compiled/00/4c/CTCAssassinRush_SetThingCollisionPtr_004cbfb0.cpp
+@@ -1,32 +1,27 @@
+-// CTCAssassinRush::SetThingCollisionPtr(CThing* thing) -- unless the trail delay has started, CollidedThing is pointed at the thing (through a converting CIntelligentPointer temporary)
++// CTCAssassinRush::SetThingCollisionPtr(CThing* thing) -- unless the trail delay has started, CollidedThing is pointed at the thing (through a converting CIntelligentPointer<CThing> temporary)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004CBFB0, length 78 bytes.
+ // Leaf: SetThingCollisionPtr
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, SetPItem @ 0x00A01B90 (twice), GetPItem @ 0x00A01B50,
+-// ~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01238C6C = CIntelligentPointer (rtti-vtables.tsv). Ego_r.pdb:
++// ~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01238C6C = CIntelligentPointer<CThing> (rtti-vtables.tsv). Ego_r.pdb:
+ // `?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z`; StartTrailDelay +0x2c, PositionStartedFrom +0x2d (unaligned
+ // C3DVector), CollidedThing +0x39 (unaligned CIntelligentPointer<CThing>) -- the retail body uses the PDB offsets.
+ // Shape: `CollidedThing = thing;` -- the converting constructor builds the 8-byte frame temporary (base constructor, its
+ // vtable, SetPItem(thing)), the inline operator= copies it (`SetPItem(other.GetPItem())`), and the temporary's destructor
+-// is the base destructor (CIntelligentPointer declares none). `#pragma pack(1)` reproduces the unaligned members.
++// is the base destructor (CIntelligentPointer<CThing> declares none). `#pragma pack(1)` reproduces the unaligned members.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ class CThing;
+ class CBaseObject;
+ 
++#include "engine/CThing.h"
+ #pragma pack(push, 1)
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                      // +0x04
+-    CBaseIntelligentPointer();                 // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                // 0x00A01C10
+-    CBaseObject* GetPItem() const;             // 0x00A01B50
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)thing); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -43,7 +38,7 @@ class CTCAssassinRush { public:                       // CTCBase is flattened he
+     long                TrailDelay;            // +0x28
+     bool                StartTrailDelay;       // +0x2c
+     C3DVector           PositionStartedFrom;   // +0x2d
+-    CIntelligentPointer CollidedThing;         // +0x39
++    CIntelligentPointer<CThing> CollidedThing;         // +0x39
+     void SetThingCollisionPtr(CThing* thing);
+ };
+ #pragma pack(pop)
+diff --git a/rebuild/src/compiled/00/5e/CTCCreatedEntity_SetPCreator_005ed440.cpp b/rebuild/src/compiled/00/5e/CTCCreatedEntity_SetPCreator_005ed440.cpp
+index 6bee8d7..044daef 100644
+--- a/rebuild/src/compiled/00/5e/CTCCreatedEntity_SetPCreator_005ed440.cpp
++++ b/rebuild/src/compiled/00/5e/CTCCreatedEntity_SetPCreator_005ed440.cpp
+@@ -1,30 +1,20 @@
+-// CClass_005ed440::AssignTarget_005ed440(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xc
++// CClass_005ed440::AssignTarget_005ed440(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0xc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005ED440, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThing> (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 17 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_005ed440 {
+     unsigned char _pad[0xc];
+@@ -34,7 +24,7 @@ struct CClass_005ed440 {
+ 
+ void CClass_005ed440::AssignTarget_005ed440(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
+index 3f51189..be9d945 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
+@@ -5,25 +5,16 @@
+ //          ~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x0123E7D8: CIntelligentPointer<CThingCreatureBase> (the
+ //          inlined derived constructor's store).
+ // Layout: PLastAttackedByCreature at retail +0xf4, WFLastAttackedByCreature at +0xfc (PDB +0x110/+0x118).
+-// Shape: the landed SetPTarget family (0x007A7150): an 8-byte stack CIntelligentPointer built by the inline
++// Shape: the landed SetPTarget family (0x007A7150): an 8-byte stack CIntelligentPointer<CThingCreatureBase> built by the inline
+ //   default constructor, pointed at the argument, read back into the member pointer and destroyed. The frame
+ //   store comes first (no GetWorld call here: the static getter is called directly).
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CBaseObject;
+ class CThingCreatureBase;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;
+-    CBaseIntelligentPointer();                      // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+-    CBaseObject* GetPItem() const;                        // 0x00A01B50
+-    void SetPItem(CBaseObject* item);               // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CWorld { public:
+     static long __fastcall GetFrame();                    // 0x0049D870
+@@ -39,7 +30,7 @@ class CThingCreatureBase { public:
+ void CThingCreatureBase::SetAttackedByCreature(CThingCreatureBase* attacker)
+ {
+     WFLastAttackedByCreature = CWorld::GetFrame();
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)attacker);
+     PLastAttackedByCreature.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/66/unattributed_AssignTarget00669230_00669230.cpp b/rebuild/src/compiled/00/66/unattributed_AssignTarget00669230_00669230.cpp
+index 88f9f54..9a3987e 100644
+--- a/rebuild/src/compiled/00/66/unattributed_AssignTarget00669230_00669230.cpp
++++ b/rebuild/src/compiled/00/66/unattributed_AssignTarget00669230_00669230.cpp
+@@ -1,31 +1,21 @@
+-// CClass_00669230::AssignTarget_00669230(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xd8
++// CClass_00669230::AssignTarget_00669230(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThingCreatureBase> into the member pointer at +0xd8
+ // Leaf: AssignTarget_00669230
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00669230, oracle length 74 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xd8] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x0125AAEC from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThingCreatureBase>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xd8] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThingCreatureBase> (8 bytes: vtable 0x0125AAEC from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xd8, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 13 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_00669230 {
+     unsigned char _pad[0xd8];
+@@ -35,7 +25,7 @@ struct CClass_00669230 {
+ 
+ void CClass_00669230::AssignTarget_00669230(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThingCreatureBase> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/68/unattributed_AssignTarget006873d0_006873d0.cpp b/rebuild/src/compiled/00/68/unattributed_AssignTarget006873d0_006873d0.cpp
+index 9b8fb23..fcf10f6 100644
+--- a/rebuild/src/compiled/00/68/unattributed_AssignTarget006873d0_006873d0.cpp
++++ b/rebuild/src/compiled/00/68/unattributed_AssignTarget006873d0_006873d0.cpp
+@@ -1,30 +1,20 @@
+-// CClass_006873d0::AssignTarget_006873d0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x48
++// CClass_006873d0::AssignTarget_006873d0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x48
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006873D0, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x48] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x48] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x48, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_006873d0 {
+     unsigned char _pad[0x48];
+@@ -34,7 +24,7 @@ struct CClass_006873d0 {
+ 
+ void CClass_006873d0::AssignTarget_006873d0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/68/unattributed_AssignTarget00687420_00687420.cpp b/rebuild/src/compiled/00/68/unattributed_AssignTarget00687420_00687420.cpp
+index 5c17aaa..2d41f9b 100644
+--- a/rebuild/src/compiled/00/68/unattributed_AssignTarget00687420_00687420.cpp
++++ b/rebuild/src/compiled/00/68/unattributed_AssignTarget00687420_00687420.cpp
+@@ -1,30 +1,20 @@
+-// CClass_00687420::AssignTarget_00687420(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x50
++// CClass_00687420::AssignTarget_00687420(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x50
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00687420, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x50] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x50] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x50, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 17 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_00687420 {
+     unsigned char _pad[0x50];
+@@ -34,7 +24,7 @@ struct CClass_00687420 {
+ 
+ void CClass_00687420::AssignTarget_00687420(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp b/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
+index 72cec2b..4c626e7 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
+@@ -11,9 +11,9 @@
+ //   CProcessedInput::SetAsPerformedEvent @ 0x00A0D390; DeactivateZTarget @ 0x00688BA0; the targeting interface's slot 33 (+0x84).
+ // Layout: Ego_r.pdb CInputProcessZTarget (0x40): CInputProcessGameBase (PGamePlayerInterface +0x24), PCreature +0x28,
+ //   PHeroCombatDef +0x30, DeactivateHoldTimer +0x34, PTarget +0x38. CThing interface bits +0x20 / map +0x44 (interface 8) as the
+-//   landed CTCWound ctor 0x00757680; CIntelligentPointer as the landed 0x008C99C0 (temporary vtable 0x01237F1C).
++//   landed CTCWound ctor 0x00757680; CIntelligentPointer<const CThing> as the landed 0x008C99C0 (temporary vtable 0x01237F1C).
+ // Shape: IS_THING_ALIVE inlined (three GetPItem calls), the GetInterface out-parameter idiom; the target assignment goes through
+-//   a scoped stack CIntelligentPointer (destroyed before the timer store and SetAsPerformedEvent).
++//   a scoped stack CIntelligentPointer<const CThing> (destroyed before the timer store and SetAsPerformedEvent).
+ #include "fable_compiler.h"
+ class CInputEvent;
+ class CProcessedInput {
+@@ -53,19 +53,9 @@ struct CTCHeroTargeting {                          // interface 8 (descriptive)
+                                                    //   engine/CTCTargetingBase.h; NF28: was the descriptive GetTargetThing)
+ };
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                               // +4
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                   // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-bool __fastcall operator!=(const CBaseIntelligentPointer& pointer, const CThing* thing);   // 0x00689270
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++template <class T> bool __fastcall operator!=(const CIntelligentPointer<T>& pointer, const CBaseObject* object);   // 0x00689270
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -100,7 +90,7 @@ public:
+     CBaseIntelligentPointer PCreature;             // +0x28
+     void*                   PHeroCombatDef;        // +0x30
+     long                    DeactivateHoldTimer;   // +0x34
+-    CBaseIntelligentPointer PTarget;               // +0x38
++    CIntelligentPointer<const CThing> PTarget;     // +0x38
+     private:
+     void DeactivateZTarget(CProcessedInput& processed);
+     public:
+@@ -118,7 +108,7 @@ void CInputProcessZTarget::ProcessInput(const CInputEvent& event, CProcessedInpu
+         if (IS_THING_ALIVE(PCreature) && ((CThing*)PCreature.GetPItem())->GetInterface(&targeting, 8))
+             target = targeting->GetPTargetedThing();
+         {
+-            CIntelligentPointer pointer;
++            CIntelligentPointer<const CThing> pointer;
+             pointer.SetPItem((CBaseObject*)target);
+             PTarget.SetPItem((CBaseObject*)(((CThing*)pointer.GetPItem())));
+         }
+@@ -128,7 +118,7 @@ void CInputProcessZTarget::ProcessInput(const CInputEvent& event, CProcessedInpu
+     if (IsEventButtonReleased(event) && IsEventGameAction((EGameAction)(0x4a), event)) {
+         CTCHeroTargeting* targeting;
+         if (IS_THING_ALIVE(PCreature) && ((CThing*)PCreature.GetPItem())->GetInterface(&targeting, 8)) {
+-            if (!(PTarget != targeting->GetPTargetedThing()) && DeactivateHoldTimer != -1) {
++            if (!(PTarget != (const CBaseObject*)targeting->GetPTargetedThing()) && DeactivateHoldTimer != -1) {
+                 DeactivateHoldTimer = -1;
+                 DeactivateZTarget(processed);
+             }
+diff --git a/rebuild/src/compiled/00/6a/CVectorMapThings_Add_006a3da0.cpp b/rebuild/src/compiled/00/6a/CVectorMapThings_Add_006a3da0.cpp
+index b5069c0..c735ef8 100644
+--- a/rebuild/src/compiled/00/6a/CVectorMapThings_Add_006a3da0.cpp
++++ b/rebuild/src/compiled/00/6a/CVectorMapThings_Add_006a3da0.cpp
+@@ -1,58 +1,27 @@
+-// CVectorMap_Things::Add(const unsigned long&, const CIntelligentPointer&) -- CVectorMap<unsigned long, CIntelligentPointer<CThing>>: appends a {key, thing} pair to the vector at +0 and marks the map dirty (+0xd)
+-// Leaf: Add
++// CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > >::Insert(const long&, const CIntelligentPointer<CThing>&) -- appends a {key, thing} pair to the vector at +0 and sets Dirty
++// Leaf: ?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3DA0, length 84 bytes (+12 int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+ // ~CBaseIntelligentPointer @ 0x00A01C10, the record vector's push_back @ 0x006A3CD0 (it copy-constructs the 12-byte record
+-// {key, CIntelligentPointer} in place: key word, base constructor, vtable 0x01238C6C, SetPItem(other.GetPItem())).
++// {key, CIntelligentPointer<CThing>} in place: key word, base constructor, vtable 0x01238C6C, SetPItem(other.GetPItem())).
+ // Label: the manifest "CTCScriptedControl::ClearLocked" is propagated (no direct call sites). Its neighbours are the sort
+-// helpers of a {unsigned long, T} key-pair vector (make_heap / sift-down 0x006A3B90..0x006A3E00, CKeyPairCompareLess), and
+-// the shape is the CVectorMap<K,V,CKeyPairCompareLess<K,V>>::Add family of 0x006FCF40: vector {first, last, end} at +0,
++// helpers of a {long, T} key-pair vector (make_heap / sift-down 0x006A3B90..0x006A3E00, CKeyPairCompareLess), and
++// the shape is the CVectorMap<K,V,CKeyPairCompareLess<K,V>>::Insert family of 0x006FCF40: vector {first, last, end} at +0,
+ // the empty Compare at +0xc, Dirty at +0xd.
+ // Shape: the 12-byte stack record is a pair built by an inline constructor: the key word is stored first, then the
+-// CIntelligentPointer copy constructor (base ctor, the source's GetPItem, the vtable store scheduled after that call,
++// CIntelligentPointer<CThing> copy constructor (base ctor, the source's GetPItem, the vtable store scheduled after that call,
+ // SetPItem); the record is passed by address to push_back and destroyed before the flag store (inner scope).
++class CThing;
+ class CBaseObject;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++namespace std {
++template <> void vector<pair<long, CIntelligentPointer<CThing> > >::push_back(const pair<long, CIntelligentPointer<CThing> >& value);   // 0x006A3CD0, called here, not expanded
++}
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#include "engine/CVectorMap.h"
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;         // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-};
+-
+-struct SKeyedThing {
+-    unsigned long       m_key;             // +0
+-    CIntelligentPointer m_thing;           // +4
+-    SKeyedThing(const unsigned long& key, const CIntelligentPointer& thing) : m_key(key), m_thing(thing) { }
+-};
+-
+-struct CKeyedThingVector {
+-    SKeyedThing* m_pFirst;
+-    SKeyedThing* m_pLast;
+-    SKeyedThing* m_pEnd;
+-    void PushBack(const SKeyedThing& record);   // 0x006A3CD0
+-};
+-
+-struct CVectorMap_Things {
+-    CKeyedThingVector m_records;           // +0
+-    unsigned char     Compare;             // +0xc (empty CKeyPairCompareLess)
+-    bool              Dirty;               // +0xd
+-    void Add(const unsigned long& key, const CIntelligentPointer& thing);
+-};
+-
+-void CVectorMap_Things::Add(const unsigned long& key, const CIntelligentPointer& thing)
+-{
+-    {
+-        SKeyedThing record(key, thing);
+-        m_records.PushBack(record);
+-    }
+-    Dirty = true;
+-}
+\ No newline at end of file
++template void CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > >::Insert(const long& key, const CIntelligentPointer<CThing>& value);
+diff --git a/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp b/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
+index c8fb07a..1fcfc59 100644
+--- a/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
+@@ -2,31 +2,33 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006E8B60, 103 bytes (112 with padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, ::SetPItem 0x00A01B90,
+-//          ::GetPItem 0x00A01B50, ::~CBaseIntelligentPointer 0x00A01C10; CIntelligentPointer vtable 0x0123E7D8.
++//          ::GetPItem 0x00A01B50, ::~CBaseIntelligentPointer 0x00A01C10; CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8.
+ //
+ // Shape: PDB CCombatRing (RotationAngle +0, DeltaRotation +4, Index +8, RingThickness +0xc, Prongs +0x10:
+ // retail 12-byte vector of 28-byte CDefendingCombatantInfo::CProng, POccupier at +0x14). Each prong gets
+-// `POccupier = CIntelligentPointer(0)`: a frame temporary built inline (base constructor, vtable,
++// `POccupier = CIntelligentPointer<CThingCreatureBase>(0)`: a frame temporary built inline (base constructor, vtable,
+ // SetPItem(0)), assigned through the inline operator= (`SetPItem(other.GetPItem())`) and destroyed
+ // through the base destructor, as the landed CThingGameObject::OnCreate 0x00838A40 and
+ // CTCShopKeeper::EmptyCustomerList 0x00798E10 (VC7.1 aligns that frame itself: `and esp,-8`). The end
+ // pointer is re-read every iteration (the calls may change it).
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CDEFPOINTER
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;         // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -34,7 +36,7 @@ struct CProng {                            // CDefendingCombatantInfo::CProng (2
+     bool Blocked;                          // +0x00
+     C3DVector Prong;                       // +0x04
+     long ProngBlockageTimer;               // +0x10
+-    CIntelligentPointer POccupier;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> POccupier;         // +0x14
+ };
+ 
+ struct CCombatRing {
+@@ -52,5 +54,5 @@ void CCombatRing::Reset()
+ {
+     RingThickness = 0.0f;
+     for (CProng* prong = Prongs_first; prong != Prongs_last; ++prong)
+-        prong->POccupier = CIntelligentPointer(0);
++        prong->POccupier = CIntelligentPointer<CThingCreatureBase>(0);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp b/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
+index f3cc8e6..e9df5bb 100644
+--- a/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
++++ b/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
+@@ -7,22 +7,14 @@
+ // Layout: Ego_r.pdb CProng (0x1c): Blocked +0, Prong +1, ProngBlockageTimer +0x10, POccupier +0x14.
+ // Shape: the occupier release is the landed SetPTarget temporary-pointer shape (0x007A7150) with a null item; the
+ // occupier's dead bit is tested through a second GetPItem.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "fable_compiler.h"
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CThingCreatureBase { public:                                 // only the dead bit is read here
+     unsigned char _pad00[0x91];
+@@ -45,7 +37,7 @@ struct CProng {
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         POccupier.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp b/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+index c7dd29a..0e62fd0 100644
+--- a/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
++++ b/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+@@ -6,22 +6,14 @@
+ // Shape: two copies of the landed SetPTarget temporary-pointer shape (0x007A7150): a null item, then the attacker.
+ // Shape: the helper names the temporary's GetPItem() CALL result (`occupier = pointer.GetPItem(); POccupier.SetPItem(occupier);`),
+ //   which keeps `add esi,14h` (this of SetPItem) after the GetPItem call as retail; the inline expression form hoists it.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "fable_compiler.h"
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CThingCreatureBase { public:                                 // only the dead bit is read here
+     unsigned char _pad00[0x91];
+@@ -39,7 +31,7 @@ struct CProng {
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         CBaseObject* occupier = pointer.GetPItem();
+         POccupier.SetPItem(occupier);
+diff --git a/rebuild/src/compiled/00/71/CTCScriptedControl_SetLocked_00712c20.cpp b/rebuild/src/compiled/00/71/CTCScriptedControl_SetLocked_00712c20.cpp
+index 9f689e3..ec5d39a 100644
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_SetLocked_00712c20.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_SetLocked_00712c20.cpp
+@@ -1,27 +1,17 @@
+-// CTCScriptedControl::SetLocked(CBaseObject*, long) -- locks the scripted control onto a thing: the thing goes through a temporary CIntelligentPointer into the controller pointer at +0xc, then the locked flag (+0x18) is set and the lock argument (+0x1c) stored
++// CTCScriptedControl::SetLocked(CBaseObject*, long) -- locks the scripted control onto a thing: the thing goes through a temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing> into the controller pointer at +0xc, then the locked flag (+0x18) is set and the lock argument (+0x1c) stored
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712C20, length 82 bytes (+14 int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer copy 0x0126552C.
++// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer<CScriptGameResourceObjectScriptedThing> copy 0x0126552C.
+ // Caller: CScriptGameResourceObjectScriptedThing @ 0x009039D0. CTCScriptedControl::IsActive (0x004C70F0) reads the same
+-// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer" family (0x0084B1C0); the second
++// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing>" family (0x0084B1C0); the second
+ // argument is read only after the temporary's destructor (`mov ecx,[esp+14h]`), the two stores follow the source order;
+ // they sit after the destructor only because the temporary lives in an inner scope.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CScriptGameResourceObjectScriptedThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CTCScriptedControl { public:
+     unsigned char _pad[0xc];
+@@ -36,7 +26,7 @@ class CTCScriptedControl { public:
+ void CTCScriptedControl::SetLocked(CBaseObject* thing, long lockType)
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> pointer;
+         pointer.SetPItem(thing);
+         m_pController.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp b/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
+index 2c4f56d..1328ccc 100644
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
+@@ -1,27 +1,17 @@
+-// CTCScriptedControl::ClearLocked() -- unlocks the scripted control: a temporary CIntelligentPointer set to null is copied into the controller pointer at +0xc and the locked flag (+0x18) is cleared
++// CTCScriptedControl::ClearLocked() -- unlocks the scripted control: a temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing> set to null is copied into the controller pointer at +0xc and the locked flag (+0x18) is cleared
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712C80, length 70 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer copy 0x0126552C.
++// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer<CScriptGameResourceObjectScriptedThing> copy 0x0126552C.
+ // Caller: ~CScriptGameResourceObjectScriptedThing @ 0x00903AC0. CTCScriptedControl::IsActive (0x004C70F0) reads the same
+-// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer" family (0x0084B1C0);
++// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing>" family (0x0084B1C0);
+ // SetPItem(0) pushes the literal; the flag store sits after the temporary's destructor only when the temporary lives in an
+ // inner scope (at function scope VC7.1 schedules the store before the destructor call); a plain `ret` (no arguments).
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CScriptGameResourceObjectScriptedThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CTCScriptedControl { public:
+     unsigned char _pad[0xc];
+@@ -36,7 +26,7 @@ class CTCScriptedControl { public:
+ void CTCScriptedControl::ClearLocked()
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> pointer;
+         pointer.SetPItem(0);
+         m_pController.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp b/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
+index 8ce05c4..bbd58f2 100644
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
+@@ -16,18 +16,10 @@
+ // the 4-byte sentinel pointer) +0x14, Locked +0x18 (PDB +0x20 with the 12-byte debug list). CActionBase: Activated +0x08.
+ // Shape: GetCurrentAction() = `empty() ? 0 : front().Data` inline; the handle reset is `p = CIntelligentPointer(0)`.
+ class CThing;
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-    CBaseObject* m_pItem;                           // +4
+-    CBaseIntelligentPointer();                      // 0x00A01B10
+-    CBaseObject* GetPItem() const;                  // 0x00A01B50
+-    void SetPItem(CBaseObject* item);               // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // CIntelligentPointer<CScriptGameResourceObjectScriptedThing>, vtable 0x0126552C
+-    CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++class CScriptGameResourceObjectScriptedThing;
+ #include "engine/CCountedPointer.h"
+ template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
+     static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
+@@ -71,7 +63,8 @@ class CTCScriptedControl { public:
+     CThing*             ParentThing;                // +0x04 (CTCBase)
+     bool                ToBeRemoved;                // +0x08
+     bool                IsInGlobalUpdateTCs;        // +0x09
+-    CIntelligentPointer PScriptHandleImp;           // +0x0c
++    unsigned char       _pad0a[2];
++    CIntelligentPointer<CScriptGameResourceObjectScriptedThing> PScriptHandleImp;           // +0x0c
+     std::list<CCountedPointer<CActionBase> > PActionList;   // +0x14
+     bool                Locked;                     // +0x18
+     CActionBase* GetCurrentAction() { if (PActionList.empty()) return 0; return PActionList.front().Data; }
+@@ -85,6 +78,10 @@ void CTCScriptedControl::InterruptControl()
+         action->Exit();
+     PActionList.clear();
+     CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().OnEntityInterrupted(*ParentThing);
+-    PScriptHandleImp = CIntelligentPointer(0);
++    {
++        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> none;
++        none.SetPItem(0);
++        PScriptHandleImp = none;
++    }
+     Locked = false;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp
+index 45a978b..08aa3ca 100644
+--- a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp
++++ b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp
+@@ -4,6 +4,7 @@
+ #define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON
+ // Retail script-resource actor functions.
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGAICREATURE
+diff --git a/rebuild/src/compiled/00/72/unattributed_AssignTarget0072a4a0_0072a4a0.cpp b/rebuild/src/compiled/00/72/unattributed_AssignTarget0072a4a0_0072a4a0.cpp
+index 4e642e5..ad4cb84 100644
+--- a/rebuild/src/compiled/00/72/unattributed_AssignTarget0072a4a0_0072a4a0.cpp
++++ b/rebuild/src/compiled/00/72/unattributed_AssignTarget0072a4a0_0072a4a0.cpp
+@@ -1,30 +1,20 @@
+-// CClass_0072a4a0::AssignTarget_0072a4a0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x4
++// CClass_0072a4a0::AssignTarget_0072a4a0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x4
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072A4A0, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x4] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x4] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x4, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 17 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_0072a4a0 {
+     unsigned char _pad[0x4];
+@@ -34,7 +24,7 @@ struct CClass_0072a4a0 {
+ 
+ void CClass_0072a4a0::AssignTarget_0072a4a0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp b/rebuild/src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp
+index 7e6e221..3487c81 100644
+--- a/rebuild/src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp
++++ b/rebuild/src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp
+@@ -6,83 +6,34 @@
+ //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007446B0, 124 bytes. Callees: CBaseIntelligentPointer ctor 0x00A01B10 / SetPItem 0x00A01B90 / GetPItem 0x00A01B50 / dtor 0x00A01C10.
+ // Shape: `PerceivedThing = CIntelligentPointer(thing);` -- the temporary is built in the frame (vtable 0x01237F1C stored after the argument push), its inline operator= is SetPItem(other.GetPItem()), then its destructor.
+-// Model (local; engine/CTCPerceiveThing.h flattens the CIntelligentPointer member to a byte array): PerceivedThing +0x0c
+-//   (CIntelligentPointer<CThing const>), FramesSinceDirectlyPerceivedThing +0x1c, the flag bytes +0x2c..+0x33.
+ //   (&CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get()) @ 0x013B8790: CPlayerGui::AddPerceivingThing @ 0x004378F0 / RemovePerceivingThing @ 0x00437900 are
+ //   `mov ecx,[ecx+1B8h] ; jmp` forwarders to CDrawPerceivers (0x0064A2DB AddPerceivingThing / 0x0064639C); the catalog's
+ //   "_Cons_val<...>" labels on them are propagated.
+-// The add-or-remove tail is the inline UpdateDrawPerceivers(): the perceiving thing is drawn while its target exists.
+ // Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
+ //   keeps the member's address (this of SetPItem) after the temporary's GetPItem call as retail; the inline form hoists it.
+-class CThing;
+-class CBaseObject;
+-struct CBaseIntelligentPointer {                // 8 bytes: vptr + the pointed-to item
+-    CBaseObject* m_pItem;                       // +4 (after the vptr)
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing const>, vtable 0x01237F1C
+-    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
+-};
+-#include "engine/CCountedPointer.h"
+-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
+-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
+-public:
+-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
+-};
+-class CPlayerGui { public:                             // the global (&CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get()) @ 0x013B8790
+-    void AddPerceivingThing(CThing& thing);       // 0x004378F0 (forwards to CDrawPerceivers @ +0x1b8; catalog "_Cons_val<...>") [NF35: CThing&, Ego_r + FableWin QAEXAAVCThing@@@Z]
+-    void RemovePerceivingThing(CThing& thing);  // 0x00437900 (forwards to CDrawPerceivers @ +0x1b8; catalog "_Cons_val<...>")
+-};
+-class CDefPointeeBase;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_PERCEIVERS
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-class CTCPerceiveThing { public:
+-    void*     __vftable;                        // +0x00 (CTCBase)
+-    CThing*   ParentThing;                      // +0x04
+-    bool      ToBeRemoved;                      // +0x08
+-    bool      IsInGlobalUpdateTCs;              // +0x09
+-    CIntelligentPointer PerceivedThing;         // +0x0c
+-    float     DistanceFromPerceivedThingSquared;// +0x14
+-    float     AwarenessTimer;                   // +0x18
+-    long      FramesSinceDirectlyPerceivedThing;// +0x1c
+-    C3DVector LastPerceivedPos;                 // +0x20
+-    bool      Perceiving;                       // +0x2c
+-    bool      LineOfSight;                      // +0x2d
+-    bool      ExtendedLineOfSight;              // +0x2e
+-    bool      IgnoreFOVLineOfSight;             // +0x2f
+-    bool      DirectAwareness;                  // +0x30
+-    bool      Smelt;                            // +0x31
+-    bool      Heard;                            // +0x32
+-    bool      SearchingForThingToPerceive;      // +0x33
+-    CDefPointeeBase* PDef;                      // +0x34 CDefPointer<CPerceivedThingDef const>::Object
+-    long      UpdateOffset;                     // +0x38
+-    float     SoundRadius;                      // +0x3c
+-    float     SightRadius;                      // +0x40
+-    float     ExtendedSightRadius;              // +0x44
+-    float     SmellRadius;                      // +0x48
+-    float     GiveUpChaseRadius;                // +0x4c
+-    bool      PerceptionCombat;                 // +0x50
+-    long      FrameHitByPerceivedThing;         // +0x54
+-    void UpdateDrawPerceivers()
+-    {
+-        if (PerceivedThing.GetPItem())
+-            CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().AddPerceivingThing(*ParentThing);
+-        else
+-            CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().RemovePerceivingThing(*ParentThing);
+-    }
+-    void SetPerceivedThing(const CThing* thing);
+-    void SetThingLineOfSight(bool lineOfSight);
+-    void SetThingExtendedLineOfSight(bool lineOfSight);
+-};
++#include "engine/CThing.h"
++#include "engine/CTCPerceiveThing.h"
++#include "engine/CPlayerGui.h"
+ 
+ void CTCPerceiveThing::SetPerceivedThing(const CThing* thing)
+ {
+-    {
+-        CIntelligentPointer newThing(thing);
+-        PerceivedThing = newThing;
+-    }
+-    UpdateDrawPerceivers();
+-}
+\ No newline at end of file
++    PerceivedThing = CIntelligentPointer<const CThing>(thing);
++    if (PerceivedThing.GetPItem())
++        CPlayerGui::Get().AddPerceivingThing(GetParentThing());
++    else
++        CPlayerGui::Get().RemovePerceivingThing(GetParentThing());
++}
+diff --git a/rebuild/src/compiled/00/74/CTCGeneratedCreature_SetGenerator_0074d0d0.cpp b/rebuild/src/compiled/00/74/CTCGeneratedCreature_SetGenerator_0074d0d0.cpp
+index e599a79..d6c7eaf 100644
+--- a/rebuild/src/compiled/00/74/CTCGeneratedCreature_SetGenerator_0074d0d0.cpp
++++ b/rebuild/src/compiled/00/74/CTCGeneratedCreature_SetGenerator_0074d0d0.cpp
+@@ -1,30 +1,20 @@
+-// CClass_0074d0d0::AssignTarget_0074d0d0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xc
++// CClass_0074d0d0::AssignTarget_0074d0d0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0xc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074D0D0, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThing> (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_0074d0d0 {
+     unsigned char _pad[0xc];
+@@ -34,7 +24,7 @@ struct CClass_0074d0d0 {
+ 
+ void CClass_0074d0d0::AssignTarget_0074d0d0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/75/CTCDiscovery_SetDiscovered_007509d0.cpp b/rebuild/src/compiled/00/75/CTCDiscovery_SetDiscovered_007509d0.cpp
+index 3db09ac..2f3bd9a 100644
+--- a/rebuild/src/compiled/00/75/CTCDiscovery_SetDiscovered_007509d0.cpp
++++ b/rebuild/src/compiled/00/75/CTCDiscovery_SetDiscovered_007509d0.cpp
+@@ -3,40 +3,35 @@
+ // Leaf: ?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007509D0, length 90 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::SetPItem @ 0x00A01B90 (x2),
+-// ::GetPItem @ 0x00A01B50, ::~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01237F1C = CIntelligentPointer.
++// ::GetPItem @ 0x00A01B50, ::~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01237F1C = CIntelligentPointer<const CThing>.
+ // PDB CTCDiscovery (0x18 bytes): Discovered +0x0c, Discoverer (CIntelligentPointer<const CThing>) +0x0d
+ // (really unaligned: `lea ecx,[esi+0Dh]`; modelled under pack(1)).
+ // Shape: `ret 8`; the discoverer is cleared only when it is non-null and the flag is false (`jne ; test edi,edi ;
+ // je ; xor edi,edi`: the explicit `&& discoverer != 0` test is kept); the flag store is scheduled after the
+-// temporary's `lea`; the pointer goes through an inline CIntelligentPointer(item) temporary and the inline
++// temporary's `lea`; the pointer goes through an inline CIntelligentPointer<const CThing>(item) temporary and the inline
+ // operator= (SetPItem(other.GetPItem())), the temporary dies through the out-of-line base destructor.
+-// Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
++// Shape: the CIntelligentPointer<const CThing> operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
+ //   keeps the member's address (this of SetPItem) after the source's GetPItem call and colours the registers as retail; the
+ //   inline `SetPItem(other.GetPItem())` form evaluates the inlined member's `this` first.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ class CBaseObject;
+ class CThing;
+ 
++#include "engine/CThing.h"
+ #pragma pack(push, 1)
+-struct CBaseIntelligentPointer {                            // sizeof 8: vptr + PData
+-    virtual void v00();
+-    void* PData;                                            // +0x04 CBaseObjectPointer*
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                          // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer(CBaseObject* item = 0) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
+-};
+ 
+ class CTCDiscovery { public:
+     virtual void v00();
+     unsigned char       _base[0x8];                         // CTCBase: ParentThing +4, flags +8/+9
+     bool                Discovered;                         // +0x0c
+-    CIntelligentPointer Discoverer;                         // +0x0d CIntelligentPointer<const CThing>
++    CIntelligentPointer<const CThing> Discoverer;                         // +0x0d CIntelligentPointer<const CThing>
+     void SetDiscovered(bool discovered, const CThing* discoverer);
+ };
+ #pragma pack(pop)
+@@ -46,5 +41,5 @@ void CTCDiscovery::SetDiscovered(bool discovered, const CThing* discoverer)
+     if (!discovered && discoverer != 0)
+         discoverer = 0;
+     Discovered = discovered;
+-    Discoverer = CIntelligentPointer((CBaseObject*)discoverer);
++    Discoverer = CIntelligentPointer<const CThing>((const CThing*)((CBaseObject*)discoverer));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp b/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
+index fbe60d8..291ad49 100644
+--- a/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
+@@ -2,36 +2,29 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00773DC0, length 74 bytes (+6 int3 padding).
+ // Callees: CTCShop::RemoveShopper(CThingCreatureBase*) @ 0x00772120, CBaseIntelligentPointer::CBaseIntelligentPointer
+ // @ 0x00A01B10, SetPItem @ 0x00A01B90, ~CBaseIntelligentPointer @ 0x00A01C10, the shopper container's push_back
+-// (const CIntelligentPointer&) @ 0x0074DA40; the temporary's vtable is the CIntelligentPointer copy 0x0123E7D8.
+-// Shape: the shopper argument is cached in edi for both uses; the temporary is a named stack CIntelligentPointer.
++// (const CIntelligentPointer<CThingCreatureBase>&) @ 0x0074DA40; the temporary's vtable is the CIntelligentPointer<CThingCreatureBase> copy 0x0123E7D8.
++// Shape: the shopper argument is cached in edi for both uses; the temporary is a named stack CIntelligentPointer<CThingCreatureBase>.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CBaseObject;
+ class CThing;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;         // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+ 
+ class CThingCreatureBase;
+ 
+-struct CShopperList {
+-    void PushBack(const CIntelligentPointer& shopper);   // 0x0074DA40
+-};
++#include "stlport/fable_containers.h"
++namespace std {
++template <> void vector<CIntelligentPointer<CThingCreatureBase> >::push_back(const CIntelligentPointer<CThingCreatureBase>& shopper);   // 0x0074DA40, called here, not expanded
++}
+ 
+ class CTCShop { public:
+     unsigned char _pad[0x18];
+-    CShopperList  m_shoppers;                // +0x18
++    std::vector<CIntelligentPointer<CThingCreatureBase> > m_shoppers;   // +0x18
+     void RemoveShopper(CThingCreatureBase* shopper);     // 0x00772120
+     void AddShopper(CThingCreatureBase* shopper);
+ };
+@@ -39,7 +32,7 @@ class CTCShop { public:
+ void CTCShop::AddShopper(CThingCreatureBase* shopper)
+ {
+     RemoveShopper(shopper);
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)shopper);
+-    m_shoppers.PushBack(pointer);
++    m_shoppers.push_back(pointer);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp b/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
+index 33f71e0..5bfb58d 100644
+--- a/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
++++ b/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
+@@ -8,23 +8,19 @@
+ // left alone, then the three bools at +0x14..+0x16 cleared from one `xor al,al`. The manifest label
+ // "CAIStateGroup_OpinionReactionRoot ctor" is propagated from a byte-identical shell (that class is a state group
+ // with a 0x14-byte base); the owner is a plain aggregate used by the creature-action module, named descriptively.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CThing;
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
+-};
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CTargetAndThing_0078e700 {
+-    CIntelligentPointerCreature PTargetCreature;   // +0x00
++    CIntelligentPointer<CThingCreatureBase> PTargetCreature;   // +0x00
+     long m_value;                               // +0x08 (not initialised here)
+-    CIntelligentPointerThing PThing;            // +0x0c
++    CIntelligentPointer<CThing> PThing;            // +0x0c
+     bool m_flag14;                              // +0x14
+     bool m_flag15;                              // +0x15
+     bool m_flag16;                              // +0x16
+diff --git a/rebuild/src/compiled/00/78/CTCDivineWrath_SetPTarget_0078e820.cpp b/rebuild/src/compiled/00/78/CTCDivineWrath_SetPTarget_0078e820.cpp
+index 1220054..92ac880 100644
+--- a/rebuild/src/compiled/00/78/CTCDivineWrath_SetPTarget_0078e820.cpp
++++ b/rebuild/src/compiled/00/78/CTCDivineWrath_SetPTarget_0078e820.cpp
+@@ -19,74 +19,41 @@
+ // CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
+ // FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
+ // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
+-#include "fable_compiler.h"
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CPlayer { public:
+-    unsigned char _pad00[0x20a];
+-    bool ZTargeting;                                    // +0x20a
+-};
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                     // +0x20 interface-present bitset
+-    CInterfaceMap m_interfaces;                         // +0x44
+-    unsigned char _pad54[0x18];
+-    unsigned long ThingTypeFlags;                       // +0x6c
+-    unsigned char _pad70[0x91 - 0x70];
+-    unsigned char Flags91;                              // +0x91 bit 0 Dead
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTCSelect(long interfaceType) const
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::value_type* it = map->LowerBound(type);
+-        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+-    }
+-public:
+-    const CPlayer& PeekPlayer() const;   // 0x004C7A10
+-};
+-struct CTCTargetSource {                                // the interface-8 component
+-#define V(n) virtual void v##n();
+-    V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+-    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32)
+-#undef V
+-    virtual CThing* GetPTargetedThing() const;                   // slot 33 (+0x84) ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ (Ego_r.pdb; NF28: was GetTargetThing)
+-};
+-#pragma pack(push, 1)
+-class CBaseObject;
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHING_PEEKPLAYER
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+-#include "engine/CIntelligentPointer.h"
+-class CThingCreatureBase;
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+-#pragma pack(pop)
+-class CTCDivineWrath { public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    unsigned char _pad08[0x6d - 0x08];
+-    CIntelligentPointerCreature PTarget;                // +0x6d (PDB +0x71)
+-    bool IsZTargetting;                                 // +0x75 (PDB +0x79)
+-    private:
+-    void SetPTarget();
+-    public:
+-};
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCTargetingBase.h"
++#include "engine/CPlayer.h"
++#include "engine/CTCDivineWrath.h"
+ 
+ void CTCDivineWrath::SetPTarget()
+ {
+-    PTarget = CIntelligentPointerCreature(0);
++    {
++        CIntelligentPointer<CThingCreatureBase> none;
++        none.Set(0);
++        PTarget = none;
++    }
+     IsZTargetting = false;
+-    if (ParentThing->HasTC(8)) {
+-        const CThing* target = ((CTCTargetSource*)ParentThing->GetTCSelect(8))->GetPTargetedThing();
+-        if (target && !(target->Flags91 & 1) && (target->ThingTypeFlags & 8) && (ParentThing->ThingTypeFlags & 0x20)) {
+-            PTarget = (CThingCreatureBase*)target;
+-            IsZTargetting = ParentThing->PeekPlayer().ZTargeting;
++    const CTCTargetingBase* targeting;
++    if (GetParentThing().PeekTC(TCI_TARGETING, &targeting)) {
++        CThing* target = targeting->GetPTargetedThing();
++        if (target && !target->IsDead() && (target->GetTypeFlags() & 8) && (GetParentThing().GetTypeFlags() & 0x20)) {
++            PTarget = static_cast<CThingCreatureBase*>(target);
++            IsZTargetting = GetParentThing().PeekPlayer().IsZTargeting();
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/79/CTargetAndThing00792430_CTargetAndThing00792430_00792430.cpp b/rebuild/src/compiled/00/79/CTargetAndThing00792430_CTargetAndThing00792430_00792430.cpp
+index 6a35da5..1299b4c 100644
+--- a/rebuild/src/compiled/00/79/CTargetAndThing00792430_CTargetAndThing00792430_00792430.cpp
++++ b/rebuild/src/compiled/00/79/CTargetAndThing00792430_CTargetAndThing00792430_00792430.cpp
+@@ -8,23 +8,19 @@
+ // left alone, then the three bools at +0x14..+0x16 cleared from one `xor al,al`. The manifest label
+ // "CAIStateGroup_OpinionReactionRoot ctor" is propagated from a byte-identical shell (that class is a state group
+ // with a 0x14-byte base); the owner is a plain aggregate used by the creature-action module, named descriptively.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CThing;
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
+-};
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CTargetAndThing_00792430 {
+-    CIntelligentPointerCreature PTargetCreature;   // +0x00
++    CIntelligentPointer<CThingCreatureBase> PTargetCreature;   // +0x00
+     long m_value;                               // +0x08 (not initialised here)
+-    CIntelligentPointerThing PThing;            // +0x0c
++    CIntelligentPointer<CThing> PThing;            // +0x0c
+     bool m_flag14;                              // +0x14
+     bool m_flag15;                              // +0x15
+     bool m_flag16;                              // +0x16
+diff --git a/rebuild/src/compiled/00/79/CTargetAndThing00793c00_CTargetAndThing00793c00_00793c00.cpp b/rebuild/src/compiled/00/79/CTargetAndThing00793c00_CTargetAndThing00793c00_00793c00.cpp
+index 0f9bc8a..b3530b7 100644
+--- a/rebuild/src/compiled/00/79/CTargetAndThing00793c00_CTargetAndThing00793c00_00793c00.cpp
++++ b/rebuild/src/compiled/00/79/CTargetAndThing00793c00_CTargetAndThing00793c00_00793c00.cpp
+@@ -8,23 +8,19 @@
+ // left alone, then the three bools at +0x14..+0x16 cleared from one `xor al,al`. The manifest label
+ // "CAIStateGroup_OpinionReactionRoot ctor" is propagated from a byte-identical shell (that class is a state group
+ // with a 0x14-byte base); the owner is a plain aggregate used by the creature-action module, named descriptively.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CThing;
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
+-};
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CTargetAndThing_00793c00 {
+-    CIntelligentPointerCreature PTargetCreature;   // +0x00
++    CIntelligentPointer<CThingCreatureBase> PTargetCreature;   // +0x00
+     long m_value;                               // +0x08 (not initialised here)
+-    CIntelligentPointerThing PThing;            // +0x0c
++    CIntelligentPointer<CThing> PThing;            // +0x0c
+     bool m_flag14;                              // +0x14
+     bool m_flag15;                              // +0x15
+     bool m_flag16;                              // +0x16
+diff --git a/rebuild/src/compiled/00/79/CTCUnholyPower_SetPTarget_00793d20.cpp b/rebuild/src/compiled/00/79/CTCUnholyPower_SetPTarget_00793d20.cpp
+index 09100e6..21f6f71 100644
+--- a/rebuild/src/compiled/00/79/CTCUnholyPower_SetPTarget_00793d20.cpp
++++ b/rebuild/src/compiled/00/79/CTCUnholyPower_SetPTarget_00793d20.cpp
+@@ -18,114 +18,43 @@
+ // CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
+ // FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
+ // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CThing;
+-class CBaseObject;
+-
+-#pragma pack(push, 1)
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSOUNDPLAYER
++#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHING_PEEKPLAYER
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+-#include "engine/CIntelligentPointer.h"
+-class CThingCreatureBase;
+-
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerConstThing() { SetPItem(0); }
+-    FABLE_FORCEINLINE CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other)
+-    {
+-        CThing* item = ((CThing*)other.GetPItem());
+-        SetPItem((CBaseObject*)item);
+-        return *this;
+-    }
+-    FABLE_FORCEINLINE CIntelligentPointerConstThing& operator=(const CIntelligentPointer<CThingCreatureBase>& other)
+-    {
+-        CThing* item = ((CThing*)other.GetPItem());
+-        SetPItem((CBaseObject*)item);
+-        return *this;
+-    }
+-};
+-#pragma pack(pop)
+-
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:                              // CVectorMap<ETCInterfaceType, CTCBase*> {first, last}
+-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
+-    SEntry* first;
+-    SEntry* last;
+-    const SEntry* LowerBound(const ETCInterfaceType& type) const;     // 0x004365B0
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CPlayer { public:
+-    unsigned char _pad00[0x20a];
+-    bool ZTargeting;                                // +0x20A
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                     // +0x44
+-    unsigned char _pad4c[0x6c - 0x4c];
+-    unsigned long ThingTypeFlags;                   // +0x6C (bit 3 creature, bit 5 player creature)
+-    unsigned char _pad70[0x91 - 0x70];
+-    unsigned char m_flags91;                        // +0x91 bit 0: dead
+-
+-    FABLE_FORCEINLINE bool HasTC(long type) const
+-    {
+-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
+-            return true;
+-        return false;
+-    }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long type) const
+-    {
+-        ETCInterfaceType key = (ETCInterfaceType)(type);
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::SEntry* it = map->LowerBound(key);
+-        CInterfaceMap::SEntry* end = map->last;
+-        return (it == end || type < it->first ? end : it)->second;
+-    }
+-public:
+-    const CPlayer& PeekPlayer() const;   // 0x004C7A10
+-};
+-
+-struct CTCTargeting {                               // interface type 8 component
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+-    virtual void v30(); virtual void v31(); virtual void v32();
+-    virtual CThing* GetZTarget();                   // slot 33 (+0x84)
+-};
+-
+-class CTCUnholyPower { public:
+-    virtual void v00();
+-    CThing* ParentThing;                            // +0x04
+-    unsigned char _pad08[0x6d - 0x08];
+-    CIntelligentPointerConstThing PTarget;          // +0x6D CIntelligentPointer<CThingCreatureBase>
+-    bool IsZTargetting;                             // +0x75
+-    private:
+-    void SetPTarget();
+-    public:
+-};
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCTargetingBase.h"
++#include "engine/CPlayer.h"
++#include "engine/CTCUnholyPower.h"
+ 
+ void CTCUnholyPower::SetPTarget()
+ {
+-    PTarget = CIntelligentPointerConstThing();
++    {
++        CIntelligentPointer<CThingCreatureBase> none;
++        none.Set(0);
++        PTarget = none;
++    }
+     IsZTargetting = false;
+-    if (ParentThing->HasTC(8)) {
+-        CThing* target = ((CTCTargeting*)ParentThing->GetTC(8))->GetZTarget();
+-        if (target && !(target->m_flags91 & 1) && (target->ThingTypeFlags & 8)
+-            && (ParentThing->ThingTypeFlags & 0x20)) {
+-            {
+-                CIntelligentPointer<CThingCreatureBase> newTarget((CThingCreatureBase*)target);
+-                PTarget = newTarget;
+-            }
+-            IsZTargetting = ParentThing->PeekPlayer().ZTargeting;
++    const CTCTargetingBase* targeting;
++    if (GetParentThing().PeekTC(TCI_TARGETING, &targeting)) {
++        CThing* target = targeting->GetPTargetedThing();
++        if (target && !target->IsDead() && (target->GetTypeFlags() & 8) && (GetParentThing().GetTypeFlags() & 0x20)) {
++            PTarget = static_cast<CThingCreatureBase*>(target);
++            IsZTargetting = GetParentThing().PeekPlayer().IsZTargeting();
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/79/CTargetAndThing00797890_CTargetAndThing00797890_00797890.cpp b/rebuild/src/compiled/00/79/CTargetAndThing00797890_CTargetAndThing00797890_00797890.cpp
+index df0c16e..3bf7e8f 100644
+--- a/rebuild/src/compiled/00/79/CTargetAndThing00797890_CTargetAndThing00797890_00797890.cpp
++++ b/rebuild/src/compiled/00/79/CTargetAndThing00797890_CTargetAndThing00797890_00797890.cpp
+@@ -8,23 +8,19 @@
+ // left alone, then the three bools at +0x14..+0x16 cleared from one `xor al,al`. The manifest label
+ // "CAIStateGroup_OpinionReactionRoot ctor" is propagated from a byte-identical shell (that class is a state group
+ // with a 0x14-byte base); the owner is a plain aggregate used by the creature-action module, named descriptively.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CThing;
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
+-};
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CTargetAndThing_00797890 {
+-    CIntelligentPointerCreature PTargetCreature;   // +0x00
++    CIntelligentPointer<CThingCreatureBase> PTargetCreature;   // +0x00
+     long m_value;                               // +0x08 (not initialised here)
+-    CIntelligentPointerThing PThing;            // +0x0c
++    CIntelligentPointer<CThing> PThing;            // +0x0c
+     bool m_flag14;                              // +0x14
+     bool m_flag15;                              // +0x15
+     bool m_flag16;                              // +0x16
+diff --git a/rebuild/src/compiled/00/79/CTCShopKeeper_EmptyCustomerList_00798e10.cpp b/rebuild/src/compiled/00/79/CTCShopKeeper_EmptyCustomerList_00798e10.cpp
+index 7a20ffa..c1f18f8 100644
+--- a/rebuild/src/compiled/00/79/CTCShopKeeper_EmptyCustomerList_00798e10.cpp
++++ b/rebuild/src/compiled/00/79/CTCShopKeeper_EmptyCustomerList_00798e10.cpp
+@@ -1,29 +1,21 @@
+-// CTCShopKeeper::EmptyCustomerList() -- clears the three recent-customer slots (vector of CIntelligentPointer at +0x1c) by copying a null temporary into each
++// CTCShopKeeper::EmptyCustomerList() -- clears the three recent-customer slots (vector of CIntelligentPointer<CThingCreatureBase> at +0x1c) by copying a null temporary into each
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00798E10, length 89 bytes (+7 int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is the CIntelligentPointer copy 0x0123E7D8.
++// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is the CIntelligentPointer<CThingCreatureBase> copy 0x0123E7D8.
+ // Shape: one temporary per iteration (constructed, SetPItem(0), copied into the slot, destroyed); the slot index is
+ // strength-reduced to a byte offset. The slots are a retail std::vector (first at +0x1c); `slot.SetPItem(tmp.GetPItem())`
+ // keeps the vector's first pointer loaded before the GetPItem call and forms the element address after it. VC7.1 aligns
+ // this frame (`and esp,-8`) by itself.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CBaseObject;
+ class CThing;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;         // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+ 
+ // Retail std::vector (12 bytes: first/last/end) with an iterator OBJECT: `*(begin() + n)` is not folded into a plain
+ // `first[n]`, which gives retail's `mov eax,[first] ; lea ecx,[off+eax]` element address.
+@@ -41,14 +33,14 @@ template<class T> struct CRetailVector {
+ 
+ class CTCShopKeeper { public:
+     unsigned char        _pad[0x1c];
+-    CRetailVector<CIntelligentPointer> m_recentCustomers;   // +0x1c: vector of three slots (first/last/end)
++    CRetailVector<CIntelligentPointer<CThingCreatureBase> > m_recentCustomers;   // +0x1c: vector of three slots (first/last/end)
+     void EmptyCustomerList();
+ };
+ 
+ void CTCShopKeeper::EmptyCustomerList()
+ {
+     for (long i = 0; i < 3; ++i) {
+-        CIntelligentPointer empty;
++        CIntelligentPointer<CThingCreatureBase> empty;
+         empty.SetPItem(0);
+         m_recentCustomers[i].SetPItem(empty.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/79/unattributed_AssignTarget0079f910_0079f910.cpp b/rebuild/src/compiled/00/79/unattributed_AssignTarget0079f910_0079f910.cpp
+index f8e4a40..93b594f 100644
+--- a/rebuild/src/compiled/00/79/unattributed_AssignTarget0079f910_0079f910.cpp
++++ b/rebuild/src/compiled/00/79/unattributed_AssignTarget0079f910_0079f910.cpp
+@@ -1,30 +1,20 @@
+-// CClass_0079f910::AssignTarget_0079f910(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x88
++// CClass_0079f910::AssignTarget_0079f910(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x88
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079F910, oracle length 74 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x88] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x88] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x88, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 13 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_0079f910 {
+     unsigned char _pad[0x88];
+@@ -34,7 +24,7 @@ struct CClass_0079f910 {
+ 
+ void CClass_0079f910::AssignTarget_0079f910(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp b/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
+index 91aac51..5e8374d 100644
+--- a/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
++++ b/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
+@@ -1,5 +1,5 @@
+ // CTCWillLightning::CLightningBeam::Deactivate(CIntelligentPointer<CThingCreatureBase>) -- stop an active beam (states 1/2/3): freeze its destination at the current end point and deactivate every child beam; a beam with children (unless already in state 2) waits for them (state 6 from 1, else 4); otherwise it starts deactivating (state 5) and plays the def's hit sound criteria on a live target, or at the end point through the live caster when the beam is not temporary
+-// Leaf: Deactivate
++// Leaf: ?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount, Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+@@ -9,120 +9,72 @@
+ //   (GDefStringTable 0x013CA828); CTCSoundPlayer::PlayAttachedCriteria 0x0066BD00 / PlayUnattachedCriteria 0x0066BDF0
+ //   (FableWin.pdb signatures); ~CCharString 0x0099EAE0; operator delete 0x00BFE9BC.
+ // Layout: Ego_r.pdb CTCWillLightning::CLightningBeam up to the child list (+0x4c); the retail STLport list is 4 bytes (PDB 12),
+-//   so the later members sit 8 lower (m_bTemporary +0x50, PDef +0x74); the def's +0x11c CDefString is the sound name
+-//   (descriptive field name). Model shared with the landed CTCWillLightning::Deactivate 0x007A0310 and
+ //   CLightningBeam::IsTargetValid 0x0079FD90.
+ // Shape: the list size() is the counting loop (`size() != 0`); the interface lookup uses the one-ternary entry pick.
+-#include "engine/C3DVector.h"
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
++#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_FRAMEUPDATE
++#define FABLE_RETAIL_STLP_LIST_ERASE_NOINLINE
++#define FABLE_RETAIL_CTCSOUNDPLAYER
++#define FABLE_RETAIL_CTCSOUNDPLAYER_PLAYUNATTACHEDCRITERIA
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_ACTIVATE_PASS26
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThing.h"
+-class CDefString { public: long Index; };
+-class CDefStringTable { public:
+-    CCharString GetString(long index) const;           // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)              // 0x013CA828
+-class CTCBase;
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCSoundPlayer { public:
+-    unsigned long PlayAttachedCriteria(const CCharString& name, bool a, bool b, bool c, long d);   // 0x0066BD00
+-    unsigned long PlayUnattachedCriteria(const CCharString& name, const C3DVector& pos, bool a, bool b);   // 0x0066BDF0
+-};
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/ThingAlive.h"
+ #include "engine/CCountedPointer.h"
+-void operator delete(void* p);                   // 0x00BFE9BC
+-template <class T> struct CRetailList {          // STLport list: the sentinel node pointer only (4 bytes; PDB 12)
+-    struct Node { Node* Next; Node* Prev; T Value; };
+-    Node* Head;
+-    Node* begin() const { return Head->Next; }
+-    Node* end() const { return Head; }
+-    unsigned long size() const { unsigned long n = 0; for (Node* it = Head->Next; it != Head; it = it->Next) ++n; return n; }
+-};
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* m_pItem;                               // +4
+-    CBaseIntelligentPointer();                   // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                    // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-};
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (((CThing*)p.GetPItem()) != 0) {
+-        if (!((CThing*)p.GetPItem())->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
+-class CSpecialAbilitiesLightningSpellDef { public:
+-    unsigned char _pad[0x11c];
+-    CDefString    HitSound;                      // +0x11c (descriptive name)
+-};
+-struct CLightningBeam {
+-    long                    m_lsState;           // +0x00 ELightningState
+-    CBaseIntelligentPointer m_tpParticleHandle;  // +0x04
+-    CBaseIntelligentPointer m_tcpHome;           // +0x0c
+-    CBaseIntelligentPointer m_tcpTarget;         // +0x14
+-    C3DVector               m_vStartPos;         // +0x1c
+-    C3DVector               m_vEndPos;           // +0x28
+-    C3DVector               m_vDestination;      // +0x34
+-    float                   m_fDamagePerHit;     // +0x40
+-    float                   m_fTime;             // +0x44
+-    float                   m_fTimeBase;         // +0x48
+-    CRetailList<CCountedPointer<CLightningBeam> > m_lChildren;   // +0x4c
+-    bool                    m_bTemporary;        // +0x50
+-    bool                    m_bMainBeam;         // +0x51
+-    bool                    m_bRightHand;        // +0x52
+-    float                   m_fActivationTime;   // +0x54
+-    float                   m_fDeActivationTime; // +0x58
+-    float                   m_fLife;             // +0x5c
+-    float                   m_fDecapitationTime; // +0x60
+-    float                   m_fDecapitationClock;   // +0x64
+-    float                   m_fDelay;            // +0x68
+-    long                    m_OnhitEveryFrame;   // +0x6c
+-    long                    m_nFrameCount;       // +0x70
+-    CSpecialAbilitiesLightningSpellDef* PDef;    // +0x74 CDefPointer
+-    void Deactivate(CIntelligentPointer player);
+-};
++#include "engine/CTCSoundPlayer.h"
++#include "engine/CTCWillLightning.h"
++#include "engine/CSpecialAbilitiesLightningSpellDef.h"
+ 
+-void CLightningBeam::Deactivate(CIntelligentPointer player)
++void CTCWillLightning::CLightningBeam::Deactivate(CIntelligentPointer<CThingCreatureBase> player)
+ {
+-    if (m_lsState == 3 || m_lsState == 2 || m_lsState == 1) {
++    if (m_lsState == ACTIVE || m_lsState == ACTIVATING || m_lsState == DELAYING) {
+         m_vDestination = m_vEndPos;
+-        for (CRetailList<CCountedPointer<CLightningBeam> >::Node* it = m_lChildren.begin(); it != m_lChildren.end(); it = it->Next) {
+-            CCountedPointer<CLightningBeam> child = it->Value;
++        for (std::list<CCountedPointer<CLightningBeam> >::iterator it = m_lChildren.begin(); it != m_lChildren.end(); ++it) {
++            CCountedPointer<CLightningBeam> child = *it;
+             child->Deactivate(player);
+         }
+-        if (m_lsState != 2 && m_lChildren.size() != 0) {
+-            if (m_lsState == 1) {
+-                m_fTimeBase = m_fTime;
+-                m_lsState = 6;
+-            } else {
+-                m_fTimeBase = m_fTime;
+-                m_lsState = 4;
+-            }
++        if (m_lsState != ACTIVATING && m_lChildren.size() != 0) {
++            if (m_lsState == DELAYING)
++                ChangeState(DEAD);
++            else
++                ChangeState(DEACTIVATINGCHILDREN);
+             return;
+         }
+-        m_fTimeBase = m_fTime;
+-        m_lsState = 5;
++        ChangeState(DEACTIVATING);
+         if (IS_THING_ALIVE(m_tcpTarget)) {
+             CTCSoundPlayer* sound;
+-            if (((CThing*)m_tcpTarget.GetPItem())->GetTC(TCI_SOUND_PLAYER, &sound)) {
+-                CCharString name = GDefStringTable.GetString(PDef->HitSound.Index);
+-                sound->PlayAttachedCriteria(name, true, false, false, -1);
+-            }
++            if (m_tcpTarget->GetTC(&sound))
++                sound->PlayAttachedCriteria(PDef->EndAttackeeSound, true, false, false, -1);
+         } else if (IS_THING_ALIVE(player) && !m_bTemporary) {
+             CTCSoundPlayer* sound;
+-            if (((CThing*)player.GetPItem())->GetTC(TCI_SOUND_PLAYER, &sound)) {
+-                CCharString name = GDefStringTable.GetString(PDef->HitSound.Index);
+-                sound->PlayUnattachedCriteria(name, m_vEndPos, false, false);
+-            }
++            if (player->GetTC(&sound))
++                sound->PlayUnattachedCriteria(PDef->EndAttackeeSound, m_vEndPos, false, false);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
+index 8b68c73..ca2f48a 100644
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
+@@ -11,6 +11,7 @@
+ //        pointer is copy-built in the argument area (base ctor, vptr, SetPItem(other.GetPItem())).
+ // Layout: retail CTCWillLightning (vtable 0x0126C724): m_fTime +0x60, m_fTimeBase +0x64, m_lbBeams +0x68 (STLport list,
+ //         4 bytes), m_lsState +0x6C, m_cbpPlayer +0x70 (PDB +0x64/+0x68/+0x6C/+0x78/+0x7C).
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "engine/CCountedPointer.h"
+ void operator delete(void* p);                   // 0x00BFE9BC
+ template <class T> struct CRetailList {          // STLport list: the sentinel node pointer only (4 bytes; PDB 12)
+@@ -21,28 +22,22 @@ template <class T> struct CRetailList {          // STLport list: the sentinel n
+ };
+ class CThing;
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* m_pItem;                               // +4
+-    CBaseIntelligentPointer();                   // 0x00A01B10
+-    CBaseObject* GetPItem() const;                    // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-};
+-struct CLightningBeam {
+-    long m_lsState;                              // +0x00 ELightningState
+-    void Deactivate(CIntelligentPointer player); // 0x0079FE90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ class CTCWillLightning { public:
++    class CLightningBeam { public:
++        long m_lsState;                          // +0x00 ELightningState
++        void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90
++    };
+     void* __vftable;                             // +0x00
+     unsigned char _pad_0x04[0x60 - 0x04];
+     float m_fTime;                               // +0x60
+     float m_fTimeBase;                           // +0x64
+     CRetailList<CCountedPointer<CLightningBeam> > m_lbBeams;     // +0x68
+     long m_lsState;                              // +0x6c ELightningState
+-    CIntelligentPointer m_cbpPlayer;             // +0x70
++    CIntelligentPointer<CThingCreatureBase> m_cbpPlayer;             // +0x70
+     private:
+     void Deactivate();
+     public:
+diff --git a/rebuild/src/compiled/00/7a/CTCWillEnflame_SetPTarget_007a4350.cpp b/rebuild/src/compiled/00/7a/CTCWillEnflame_SetPTarget_007a4350.cpp
+index b9a2a21..9e6a01b 100644
+--- a/rebuild/src/compiled/00/7a/CTCWillEnflame_SetPTarget_007a4350.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillEnflame_SetPTarget_007a4350.cpp
+@@ -1,29 +1,19 @@
+-// CTCWillEnflame::SetPTarget(CThing* target, bool isZTargetting) -- point PTarget at the target through a temporary CIntelligentPointer, then record IsZTargetting
++// CTCWillEnflame::SetPTarget(CThing* target, bool isZTargetting) -- point PTarget at the target through a temporary CIntelligentPointer<CThing>, then record IsZTargetting
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A4350, length 78 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, SetPItem @ 0x00A01B90 (on
+ // the temporary, then on PTarget), GetPItem @ 0x00A01B50, ~CBaseIntelligentPointer @ 0x00A01C10.
+-// Vtable 0x01238C6C = CIntelligentPointer (rtti-vtables.tsv): the inlined derived constructor's store.
++// Vtable 0x01238C6C = CIntelligentPointer<CThing> (rtti-vtables.tsv): the inlined derived constructor's store.
+ // Identity: Ego_r.pdb CTCWillEnflame (byte packed): IsZTargetting +0x20 (a bool), PTarget +0x21 (CIntelligentPointer<CThing>, unaligned); no other class has an intelligent pointer at +0x21. Caller 0x008BA2BA. The manifest label "CTCAssassinRush::SetPTarget" is propagated.
+-// Shape: the landed AssignTarget family (0x007C76D0): an 8-byte stack CIntelligentPointer built by
++// Shape: the landed AssignTarget family (0x007C76D0): an 8-byte stack CIntelligentPointer<CThing> built by
+ // the inline default constructor, pointed at the argument, read back into the member pointer and
+ // destroyed; the byte argument is stored after the temporary's destructor, so the temporary lives in
+ // an inner scope and the flag assignment follows it.
+ class CThing;
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ #pragma pack(push, 1)
+ class CTCWillEnflame { public:
+@@ -37,7 +27,7 @@ class CTCWillEnflame { public:
+ void CTCWillEnflame::SetPTarget(CThing* target, bool isZTargetting)
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThing> pointer;
+         pointer.SetPItem((CBaseObject*)target);
+         PTarget.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/7a/CTCBattleCharge_SetPTarget_007a7150.cpp b/rebuild/src/compiled/00/7a/CTCBattleCharge_SetPTarget_007a7150.cpp
+index 3932f76..426c000 100644
+--- a/rebuild/src/compiled/00/7a/CTCBattleCharge_SetPTarget_007a7150.cpp
++++ b/rebuild/src/compiled/00/7a/CTCBattleCharge_SetPTarget_007a7150.cpp
+@@ -1,29 +1,19 @@
+-// CTCBattleCharge::SetPTarget(CThing* target, bool isZTargetting) -- point PTarget at the target through a temporary CIntelligentPointer, then record IsZTargetting
++// CTCBattleCharge::SetPTarget(CThing* target, bool isZTargetting) -- point PTarget at the target through a temporary CIntelligentPointer<CThing>, then record IsZTargetting
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A7150, length 81 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, SetPItem @ 0x00A01B90 (on
+ // the temporary, then on PTarget), GetPItem @ 0x00A01B50, ~CBaseIntelligentPointer @ 0x00A01C10.
+-// Vtable 0x01238C6C = CIntelligentPointer (rtti-vtables.tsv): the inlined derived constructor's store.
++// Vtable 0x01238C6C = CIntelligentPointer<CThing> (rtti-vtables.tsv): the inlined derived constructor's store.
+ // Identity: Ego_r.pdb CTCBattleCharge: PTarget +0xc, IsZTargetting PDB +0x8c = retail +0x88 (one STL container 4 bytes narrower in retail). Called from 0x008CD620. The manifest label "CTCAssassinRush::SetPTarget" is propagated.
+-// Shape: the landed AssignTarget family (0x007C76D0): an 8-byte stack CIntelligentPointer built by
++// Shape: the landed AssignTarget family (0x007C76D0): an 8-byte stack CIntelligentPointer<CThing> built by
+ // the inline default constructor, pointed at the argument, read back into the member pointer and
+ // destroyed; the byte argument is stored after the temporary's destructor, so the temporary lives in
+ // an inner scope and the flag assignment follows it.
+ class CThing;
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CTCBattleCharge { public:
+     unsigned char           _pad00[0x0c];                   // vptr, CTCBase
+@@ -36,7 +26,7 @@ class CTCBattleCharge { public:
+ void CTCBattleCharge::SetPTarget(CThing* target, bool isZTargetting)
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThing> pointer;
+         pointer.SetPItem((CBaseObject*)target);
+         PTarget.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/7a/CTCAssassinRush_SetPTarget_007a9ab0.cpp b/rebuild/src/compiled/00/7a/CTCAssassinRush_SetPTarget_007a9ab0.cpp
+index 68d254b..81208ec 100644
+--- a/rebuild/src/compiled/00/7a/CTCAssassinRush_SetPTarget_007a9ab0.cpp
++++ b/rebuild/src/compiled/00/7a/CTCAssassinRush_SetPTarget_007a9ab0.cpp
+@@ -1,29 +1,19 @@
+-// CTCAssassinRush::SetPTarget(CThing* target, bool isZTargetting) -- point PTarget at the target through a temporary CIntelligentPointer, then record IsZTargetting
++// CTCAssassinRush::SetPTarget(CThing* target, bool isZTargetting) -- point PTarget at the target through a temporary CIntelligentPointer<CThing>, then record IsZTargetting
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A9AB0, length 81 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, SetPItem @ 0x00A01B90 (on
+ // the temporary, then on PTarget), GetPItem @ 0x00A01B50, ~CBaseIntelligentPointer @ 0x00A01C10.
+-// Vtable 0x01238C6C = CIntelligentPointer (rtti-vtables.tsv): the inlined derived constructor's store.
++// Vtable 0x01238C6C = CIntelligentPointer<CThing> (rtti-vtables.tsv): the inlined derived constructor's store.
+ // Identity: Ego_r.pdb CTCAssassinRush: PTarget +0xc, IsZTargetting PDB +0xa1 = retail +0x9d (ItemAlphaList is a 12-byte vector in retail). Called from 0x008CD4DC.
+-// Shape: the landed AssignTarget family (0x007C76D0): an 8-byte stack CIntelligentPointer built by
++// Shape: the landed AssignTarget family (0x007C76D0): an 8-byte stack CIntelligentPointer<CThing> built by
+ // the inline default constructor, pointed at the argument, read back into the member pointer and
+ // destroyed; the byte argument is stored after the temporary's destructor, so the temporary lives in
+ // an inner scope and the flag assignment follows it.
+ class CThing;
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ #pragma pack(push, 1)
+ class CTCAssassinRush { public:
+@@ -38,7 +28,7 @@ class CTCAssassinRush { public:
+ void CTCAssassinRush::SetPTarget(CThing* target, bool isZTargetting)
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThing> pointer;
+         pointer.SetPItem((CBaseObject*)target);
+         PTarget.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp b/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
+index 60ed9f5..6b59bb4 100644
+--- a/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
++++ b/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
+@@ -5,33 +5,34 @@
+ // The catalog label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated: `this` reads +0x28, past the 0x20-byte
+ // CVillageTaskCarryCrate; the callers are CAIStateGroup_ServeFood::Update (0x009236C0, three calls) and
+ // CAIStateGroup_EatAtTable::OnReplace (0x0096CFC0), e.g. `SetOccupant(seat, 0)` -- a table's seat list, so the class is descriptive.
+-// Shape: the temporary CIntelligentPointer (vtable 0x0125A858) is built first; the vector's start pointer is loaded into esi
++// Shape: the temporary CIntelligentPointer<CThingObject> (vtable 0x0125A858) is built first; the vector's start pointer is loaded into esi
+ // BEFORE GetPItem and the index scaled AFTER it (`lea ecx,[esi+ecx*8]`): STLport `operator[]` as `*(begin() + n)` with an
+ // inline begin() (a raw pointer member folds the address before the call).
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
++#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGOBJECT
+ class CThing;
+ 
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                        // +0x04
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/CThingObject.h"
++class CThingObject;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() {}
+-    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ struct COccupantVector {                            // STLport vector<CIntelligentPointer<CThing> >
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    CIntelligentPointer* begin() { return _M_start; }
+-    CIntelligentPointer& operator[](long n) { return *(begin() + n); }
++    CIntelligentPointer<CThingObject>* _M_start;
++    CIntelligentPointer<CThingObject>* _M_finish;
++    CIntelligentPointer<CThingObject>* _M_end_of_storage;
++    CIntelligentPointer<CThingObject>* begin() { return _M_start; }
++    CIntelligentPointer<CThingObject>& operator[](long n) { return *(begin() + n); }
+ };
+ struct CSeatTable_007b85f0 {
+     unsigned char        _pad00[0x28];
+@@ -40,5 +41,5 @@ struct CSeatTable_007b85f0 {
+ };
+ void CSeatTable_007b85f0::SetOccupant(long seat, CThing* occupant)
+ {
+-    m_occupants[seat] = CIntelligentPointer(occupant);
++    m_occupants[seat] = CIntelligentPointer<CThingObject>((CThingObject*)occupant);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
+index 9108fc3..b6ae6f9 100644
+--- a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
++++ b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
+@@ -24,37 +24,15 @@ class CTCPhysicsBase { public:
+ };
+ #include "engine/CThing.h"
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    const CThing* PItem;                        // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-typedef CIntelligentPointerConstThing CPtr;
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-CPtr* __fastcall find(CPtr* first, CPtr* last, const CPtr& value, const random_access_iterator_tag& tag);   // 0x007379D0
+-CPtr* __fastcall remove_copy(CPtr* first, CPtr* last, CPtr* result, const CPtr& value);                  // 0x00737AD0
+-inline CPtr* remove(CPtr* first, CPtr* last, const CPtr& value)
+-{
+-    first = find(first, last, value, random_access_iterator_tag());
+-    if (first == last)
+-        return first;
+-    CPtr* next = first;
+-    return remove_copy(++next, last, first, value);
+-}
+-struct CPtrVector {                             // STLport vector<CIntelligentPointer<const CThing> > (12 bytes)
+-    CPtr* _M_start;
+-    CPtr* _M_finish;
+-    CPtr* _M_end_of_storage;
+-    CPtr* begin() { return _M_start; }
+-    CPtr* end() { return _M_finish; }
+-    CPtr* erase(CPtr* first, CPtr* last);       // 0x00738D70
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#include "engine/CIntelligentPointer.h"
++class CThing;
++typedef CIntelligentPointer<const CThing> CPtr;
++#include "stlport/fable_containers.h"
++#include "stlport/targeting_algorithms.h"
+ class CThingShotDef { public:                          // descriptive
+     unsigned char _pad00[0x98];
+     long NumSubShots;                           // +0x98
+@@ -93,7 +71,7 @@ protected:
+ struct CTCShotDefinitionBase : public CTCBase {
+     CThing* ParentThing;                        // +0x04 (CTCBase)
+     unsigned char _pad08[0x14 - 0x08];
+-    CPtrVector HitThingsList;                   // +0x14
++    std::vector<CPtr> HitThingsList;            // +0x14
+     unsigned char _pad20[0x38 - 0x20];
+     CThingShotDef* PShotDef;                    // +0x38 (CDefPointer<CThingShotDef const>)
+     unsigned char _pad3c[0x4c - 0x3c];
+@@ -115,7 +93,7 @@ void CTCShotDefinitionBase::Update()
+     UpdateMovement();
+     UpdateFacingDirection();
+     {
+-        HitThingsList.erase(remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
++        HitThingsList.erase(std::remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
+     }
+     {
+         bool collided;
+diff --git a/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp b/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
+index bc3dd2c..065d2c8 100644
+--- a/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
+@@ -10,6 +10,7 @@
+ //   CBaseClass ctor 0x0099A2D0, push_back 0x0076B120, SetEmitterUpdateParameters 0x006E11A0, ~CParticleUpdateParameters 0x006E2500.
+ // Layout: as the landed UpdateEffects 0x007C2480 (same TU); PShotDef +0x38 (CThingShotDef AttachedContinuousEffect +0x48,
+ //   UseEndTimeLineOnContinousEffect +0x50, PDB minus 4); CThing appearance +0x64; SHOT_CREATION_DUMMY (was g_CCharString_013bacb4) = "SHOT_CREATION_DUMMY".
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CARRAY_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+ #define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_CTOR_FORCEINLINE
+@@ -130,10 +131,12 @@ class CThingShotDef { public:
+     long          AttachedContinuousSound;              // +0x4c
+     bool          UseEndTimeLineOnContinousEffect;      // +0x50
+ };
+-class CThing {
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CThing : public CBaseObject {
+ public:
+     const C3DVector& GetPos() const;               // 0x004C73D0
+-    unsigned char   _pad00[0x20];
++    unsigned char _pad00[0x20 - 0x08];
+     unsigned long   m_presentBits[9];                   // +0x20
+     unsigned char   _pad44[0x5c - 0x44];
+     void*           PTCDriver;                          // +0x5c
+@@ -144,11 +147,7 @@ public:
+     FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+ };
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-};
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -178,7 +177,7 @@ void CTCShotDefinitionBase::InitAttachedEffects()
+     if (!effect || (effect->m_flags91 & 1))
+         return;
+     {
+-        CIntelligentPointerThing effectPointer(effect);
++        CIntelligentPointer<CThing> effectPointer(effect);
+         PEffect.SetPItem((CBaseObject*)(((CThing*)effectPointer.GetPItem())));
+     }
+     CTCDParticleEmitter* emitter;
+diff --git a/rebuild/src/compiled/00/7c/CTCTurncoat_SetTurncoatOriginator_007c76d0.cpp b/rebuild/src/compiled/00/7c/CTCTurncoat_SetTurncoatOriginator_007c76d0.cpp
+index fa51210..7d7b18d 100644
+--- a/rebuild/src/compiled/00/7c/CTCTurncoat_SetTurncoatOriginator_007c76d0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCTurncoat_SetTurncoatOriginator_007c76d0.cpp
+@@ -1,30 +1,20 @@
+-// CClass_007c76d0::AssignTarget_007c76d0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x24
++// CClass_007c76d0::AssignTarget_007c76d0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x24
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C76D0, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x24] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x24] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x24, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_007c76d0 {
+     unsigned char _pad[0x24];
+@@ -34,7 +24,7 @@ struct CClass_007c76d0 {
+ 
+ void CClass_007c76d0::AssignTarget_007c76d0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_SetThingStuckIn_007e3490.cpp b/rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_SetThingStuckIn_007e3490.cpp
+index e1f6755..3fdede5 100644
+--- a/rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_SetThingStuckIn_007e3490.cpp
++++ b/rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_SetThingStuckIn_007e3490.cpp
+@@ -1,41 +1,36 @@
+ // CTCDeadShotInThingTracker::SetThingStuckIn(const CThing& thing) -- point PThingStuckIn at the thing (through an intelligent-pointer temporary) and set HasThingStuckIn
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E3490, length 75 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::SetPItem @ 0x00A01B90 (x2),
+-// ::GetPItem @ 0x00A01B50, ::~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01237F1C = CIntelligentPointer.
++// ::GetPItem @ 0x00A01B50, ::~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01237F1C = CIntelligentPointer<const CThing>.
+ // PDB CTCDeadShotInThingTracker (0x18 bytes): PThingStuckIn (CIntelligentPointer<const CThing>) +0x0c,
+ // HasThingStuckIn +0x14. Signature from egor_signatures.tsv (`?SetThingStuckIn@CTCDeadShotInThingTracker@@QAEXABVCThing@@@Z`).
+-// Shape: an 8-byte stack temporary built by the inline CIntelligentPointer(item) constructor (base ctor, its
++// Shape: an 8-byte stack temporary built by the inline CIntelligentPointer<const CThing>(item) constructor (base ctor, its
+ // vtable, SetPItem(item)), assigned through the inline operator= (SetPItem(other.GetPItem())), destroyed
+ // through the out-of-line base destructor (the derived destructor is implicit: no vtable store); the
+ // flag store comes after the temporary dies (statement order).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ class CBaseObject;
+ class CThing;                                              // a CBaseObject (single inheritance, same address)
+ 
+-struct CBaseIntelligentPointer {                            // sizeof 8: vptr + PData
+-    virtual void v00();
+-    void* PData;                                            // +0x04 CBaseObjectPointer*
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                          // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer(const CThing* item = 0) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+ 
+ class CTCDeadShotInThingTracker { public:
+     virtual void v00();
+     unsigned char       _base[0x8];                         // CTCBase: ParentThing +4, flags +8/+9
+-    CIntelligentPointer PThingStuckIn;                      // +0x0c CIntelligentPointer<const CThing>
++    CIntelligentPointer<const CThing> PThingStuckIn;                      // +0x0c CIntelligentPointer<const CThing>
+     bool                HasThingStuckIn;                    // +0x14
+     void SetThingStuckIn(const CThing& thing);
+ };
+ 
+ void CTCDeadShotInThingTracker::SetThingStuckIn(const CThing& thing)
+ {
+-    PThingStuckIn = CIntelligentPointer(&thing);
++    PThingStuckIn = CIntelligentPointer<const CThing>(&thing);
+     HasThingStuckIn = true;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp
+index 1a9b4b3..405a782 100644
+--- a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp
++++ b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp
+@@ -5,23 +5,14 @@
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x4), CThing::Kill(bool) @ 0x004C9B80, CBaseIntelligentPointer ctor
+ // @ 0x00A01B10 / SetPItem @ 0x00A01B90 (x2) / dtor @ 0x00A01C10; CIntelligentPointer<CThing> vtable 0x01238C6C.
+ // Layout: PDB CTCKrakenTentacle (0x50) matches retail here: PObstruction +0x18, QueuedStrikeTick +0x2C.
+-// Shape: IS_THING_ALIVE inlined around Kill(true) only; the clear through a default-constructed stack CIntelligentPointer
++// Shape: IS_THING_ALIVE inlined around Kill(true) only; the clear through a default-constructed stack CIntelligentPointer<CThing>
+ // (landed 0x008C99C0 form) and the tick reset are unconditional; the temporary sits in its own `{}` block so the tick store
+ // follows its destructor call (at function scope VC7.1 hoists the store above the dtor).
+ #include "engine/CThing.h"
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                        // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -50,7 +41,7 @@ void CTCKrakenTentacle::RemoveObstruction()
+     if (IS_THING_ALIVE(PObstruction))
+         ((CThing*)PObstruction.GetPItem())->Kill(true);
+     {
+-        CIntelligentPointer none;
++        CIntelligentPointer<CThing> none;
+         none.SetPItem(0);
+         PObstruction.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+     }
+diff --git a/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b10_007f3b10.cpp b/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b10_007f3b10.cpp
+index d5be692..b4f7e9f 100644
+--- a/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b10_007f3b10.cpp
++++ b/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b10_007f3b10.cpp
+@@ -1,29 +1,20 @@
+-// CClass_007f3b10::AssignTarget_007f3b10(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xc
++// CClass_007f3b10::AssignTarget_007f3b10(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0xc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F3B10, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_007f3b10 {
+     unsigned char _pad[0xc];
+@@ -33,7 +24,7 @@ struct CClass_007f3b10 {
+ 
+ void CClass_007f3b10::AssignTarget_007f3b10(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b60_007f3b60.cpp b/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b60_007f3b60.cpp
+index a7ed457..5e84a23 100644
+--- a/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b60_007f3b60.cpp
++++ b/rebuild/src/compiled/00/7f/unattributed_AssignTarget007f3b60_007f3b60.cpp
+@@ -1,29 +1,20 @@
+-// CClass_007f3b60::AssignTarget_007f3b60(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x14
++// CClass_007f3b60::AssignTarget_007f3b60(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x14
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F3B60, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x14] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x14] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x14, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_007f3b60 {
+     unsigned char _pad[0x14];
+@@ -33,7 +24,7 @@ struct CClass_007f3b60 {
+ 
+ void CClass_007f3b60::AssignTarget_007f3b60(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/CTCTargetingBase_SetPScriptOverrideInterestingThing_007f5890.cpp b/rebuild/src/compiled/00/7f/CTCTargetingBase_SetPScriptOverrideInterestingThing_007f5890.cpp
+index 5efba67..d94afda 100644
+--- a/rebuild/src/compiled/00/7f/CTCTargetingBase_SetPScriptOverrideInterestingThing_007f5890.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingBase_SetPScriptOverrideInterestingThing_007f5890.cpp
+@@ -2,38 +2,32 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F5890, length 80 bytes (ret 4).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, CBaseIntelligentPointer::SetPItem(CBaseObject*)
+ // @ 0x00A01B90 (twice), CBaseIntelligentPointer::GetPItem() const @ 0x00A01B50, ~CBaseIntelligentPointer @ 0x00A01C10.
+-// Vtable 0x01238C6C = CIntelligentPointer (the temporary's own vtable, stored after the base constructor).
++// Vtable 0x01238C6C = CIntelligentPointer<CThing> (the temporary's own vtable, stored after the base constructor).
+ // Ego_r.pdb CTCTargetingBase: ParentThing +0x04 (CTCBase), PScriptOverrideInterestingThing +0x15 (byte-packed).
+ // Shape: the landed SetTargetedThing 0x004DDAB4 pattern (`CIntelligentPointer<const CThing> pointer(thing);
+ // member.SetPItem(pointer.GetPItem());`) but in a speed TU, so the pointer's converting constructor is INLINE here
+ // (base constructor, vtable store, SetPItem) in the `sub esp,8` frame; it has no destructor of its own, so the base
+ // destructor is called directly. The early-out compares the parent with the argument (`cmp eax,edi ; je`).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ class CThing;
+ class CBaseObject;
+ 
++#include "engine/CThing.h"
+ #pragma pack(push, 1)
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                    // +0x04
+-    CBaseIntelligentPointer();               // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();              // 0x00A01C10
+-    CBaseObject* GetPItem() const;           // 0x00A01B50
+-    void SetPItem(CBaseObject* item);        // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(CThing* thing) { SetPItem((CBaseObject*)thing); }
+-};
+ 
+ class CTCTargetingBase { public:
+     void*         __vftable;                 // +0x00
+     CThing*       ParentThing;               // +0x04
+     unsigned char _pad_0x08[4];              // CTCBase flags
+     bool          ScriptOverrideIgnoreEverything;            // +0x0c
+-    CIntelligentPointer PNearestInterestingThing;            // +0x0d
+-    CIntelligentPointer PScriptOverrideInterestingThing;     // +0x15
++    CIntelligentPointer<CThing> PNearestInterestingThing;            // +0x0d
++    CIntelligentPointer<CThing> PScriptOverrideInterestingThing;     // +0x15
+     void SetPScriptOverrideInterestingThing(CThing* thing);
+ };
+ #pragma pack(pop)
+@@ -41,7 +35,7 @@ class CTCTargetingBase { public:
+ void CTCTargetingBase::SetPScriptOverrideInterestingThing(CThing* thing)
+ {
+     if (ParentThing != thing) {
+-        CIntelligentPointer pointer(thing);
++        CIntelligentPointer<CThing> pointer(thing);
+         PScriptOverrideInterestingThing.SetPItem(pointer.GetPItem());
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp b/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
+index 0d1ed50..f8edeac 100644
+--- a/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
+@@ -21,17 +21,9 @@ class C2DVector { public:
+ #include "engine/CThing.h"
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
+-    CIntelligentPointerConstThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other)
+-    {
+-        SetPItem((CBaseObject*)(((CThing*)other.GetPItem())));
+-        return *this;
+-    }
+-};
++class CThing;
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -47,14 +39,14 @@ struct CTCCreatureItemLevitationNymph {
+     C2DVector NymphHoverXYDirectionFromTarget;  // +0x18
+     float NymphHoverHeightOffset;               // +0x20
+     float NymphHoverXYMagnitude;                // +0x24
+-    CIntelligentPointerConstThing PTarget;      // +0x28
++    CIntelligentPointer<const CThing> PTarget;      // +0x28
+     void SetTarget(CThing* target, float xyMagnitude, float heightOffset);
+     void UpdateLevitationTarget();              // vtable 0x012415F4 slot 31
+ };
+ 
+ void CTCCreatureItemLevitationNymph::SetTarget(CThing* target, float xyMagnitude, float heightOffset)
+ {
+-    PTarget = CIntelligentPointerConstThing(target);
++    PTarget = CIntelligentPointer<const CThing>(target);
+     CThing* parent = ParentThing;
+     NymphHoverHeightOffset = heightOffset;
+     NymphHoverXYMagnitude = xyMagnitude;
+diff --git a/rebuild/src/compiled/00/7f/unattributed_AssignTarget007fcd00_007fcd00.cpp b/rebuild/src/compiled/00/7f/unattributed_AssignTarget007fcd00_007fcd00.cpp
+index 418019c..84441d0 100644
+--- a/rebuild/src/compiled/00/7f/unattributed_AssignTarget007fcd00_007fcd00.cpp
++++ b/rebuild/src/compiled/00/7f/unattributed_AssignTarget007fcd00_007fcd00.cpp
+@@ -1,29 +1,20 @@
+-// CClass_007fcd00::AssignTarget_007fcd00(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
++// CClass_007fcd00::AssignTarget_007fcd00(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x10
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FCD00, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_007fcd00 {
+     unsigned char _pad[0x10];
+@@ -33,7 +24,7 @@ struct CClass_007fcd00 {
+ 
+ void CClass_007fcd00::AssignTarget_007fcd00(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp b/rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp
+index 3906f11..268b0a2 100644
+--- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp
++++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp
+@@ -1,4 +1,4 @@
+-// CTCTargetingPlayer::ClearPTargetLockedThing() -- drops the player's lock-on: a temporary CIntelligentPointer set to null is copied into the locked-thing pointer (retail +0xe4) and the locked-onto-enemy flag (retail +0xf4) is cleared
++// CTCTargetingPlayer::ClearPTargetLockedThing() -- drops the player's lock-on: a temporary CIntelligentPointer<CThing> set to null is copied into the locked-thing pointer (retail +0xe4) and the locked-onto-enemy flag (retail +0xf4) is cleared
+ // Leaf: ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
+ // NF539 (2026-11-30; item 5): the registered descriptive self ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ respelled to Ego_r.pdb /
+ //   FableWin.pdb ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ. Second source: the member it clears, retail +0xe4, is Ego_r
+@@ -6,29 +6,20 @@
+ //   retail), with LockedOntoEnemy; Ego_r tc_targeting_player.obj #16, 76 B = retail 76 B. Caller 0x00635840 respelled with it.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00802650, length 76 bytes (+4 int3 padding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is the CIntelligentPointer copy 0x01238C6C.
++// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is the CIntelligentPointer<CThing> copy 0x01238C6C.
+ // Label: the manifest "CTCScriptedControl::ClearLocked" is propagated (same body shape, other offsets). The only caller is
+ // CPlayer::UninitModeZTarget (0x006359A5), which looks up thing component 8 of the player creature, and the neighbours
+ // 0x00802420..0x00802610 are CTCTargetingPlayer methods. engine/CTCTargetingPlayer.h (PDB) puts PTargetLockedThing at +0xec
+ // and LockedOntoEnemy at +0xfc; retail touches +0xe4 / +0xf4, i.e. the retail layout sits 8 bytes lower here (the usual
+ // PDB-vs-retail container width drift), so the class is modelled locally.
+-// Shape: the "temporary CIntelligentPointer" family (0x0084B1C0) with the temporary in an inner scope so the flag store
++// Shape: the "temporary CIntelligentPointer<CThing>" family (0x0084B1C0) with the temporary in an inner scope so the flag store
+ // follows its destructor.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CTCTargetingPlayer { public:
+     unsigned char _pad[0xe4];
+@@ -41,7 +32,7 @@ class CTCTargetingPlayer { public:
+ void CTCTargetingPlayer::ClearPTargetLockedThing()
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThing> pointer;
+         pointer.SetPItem(0);
+         PTargetLockedThing.SetPItem(pointer.GetPItem());
+     }
+diff --git a/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp b/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
+index 607e6e9..2aa845b 100644
+--- a/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
++++ b/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
+@@ -17,17 +17,15 @@
+ #include "fable_compiler.h"
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+-};
++class CThing;
+ struct CDoNotUseBinaryPredicate { };
+-void __fastcall __adjust_heap(CIntelligentPointerThing* first, long holeIndex, long len,
+-                              CIntelligentPointerThing value, CDoNotUseBinaryPredicate comp);   // 0x00807520
+-void __fastcall __pop_heap(CIntelligentPointerThing* first, CIntelligentPointerThing* last, CIntelligentPointerThing* result,
+-                           CIntelligentPointerThing value, CDoNotUseBinaryPredicate comp, long*)
++void __fastcall __adjust_heap(CIntelligentPointer<CThing>* first, long holeIndex, long len,
++                              CIntelligentPointer<CThing> value, CDoNotUseBinaryPredicate comp);   // 0x00807520
++void __fastcall __pop_heap(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing>* result,
++                           CIntelligentPointer<CThing> value, CDoNotUseBinaryPredicate comp, long*)
+ {
+     *result = *first;
+     __adjust_heap(first, 0, long(last - first), value, comp);
+diff --git a/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_00812890.cpp b/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_00812890.cpp
+index d6078cf..bb97f33 100644
+--- a/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_00812890.cpp
++++ b/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_00812890.cpp
+@@ -1,34 +1,38 @@
+-// CGroupMemberData::CGroupMemberData(const CThingAICreature*, bool isActive, unsigned long joinedFrame, unsigned long deactivatedFrame) -- constructor: CIntelligentPointer PMember at +0 built from the pointer, then IsActive +8, JoinedFrame +0xc, DeactivatedFrame +0x10
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "stlport/fable_containers.h"
++// CGroupMemberData::CGroupMemberData(const CThingAICreature*, bool isActive, unsigned long joinedFrame, unsigned long deactivatedFrame) -- constructor: CIntelligentPointer<const CThingAICreature> PMember at +0 built from the pointer, then IsActive +8, JoinedFrame +0xc, DeactivatedFrame +0x10
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00812890, length 53 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
+ // The manifest label (CActiveDialogueInfo) is propagated; the layout written (intelligent pointer
+ // at +0, bool at +8, two ulongs at +0xc/+0x10, 0x14 bytes, ret 0x10) is the PDB's CGroupMemberData
+ // {PMember, IsActive, JoinedFrame, DeactivatedFrame}. The vtable stored at +0 (0x01264BAC) is
+-// CIntelligentPointer's own, so the pointer is a MEMBER at +0 and the class itself is not
+-// polymorphic. CIntelligentPointer(p) is the inlined family-44 shape: base ctor, vtable, SetPItem(p).
++// CIntelligentPointer<const CThingAICreature>'s own, so the pointer is a MEMBER at +0 and the class itself is not
++// polymorphic. CIntelligentPointer<const CThingAICreature>(p) is the inlined family-44 shape: base ctor, vtable, SetPItem(p).
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* PItem;                                          // +0x04 (the pointer is 8 bytes)
+-    CBaseIntelligentPointer();                                   // 0x00A01B10
+-    void SetPItem(CBaseObject* item);                            // 0x00A01B90
+-};
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingAICreature.h"
++class CThingAICreature;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {           // vtable 0x01264BAC
+-    virtual void v00();
+-    CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+ 
+ class CGroupMemberData { public:
+-    CIntelligentPointer PMember;                                 // +0x00 CIntelligentPointer<const CThingAICreature>
++    CIntelligentPointer<const CThingAICreature> PMember;                                 // +0x00 CIntelligentPointer<const CThingAICreature>
+     bool                IsActive;                                // +0x08
+     unsigned long       JoinedFrame;                             // +0x0c
+     unsigned long       DeactivatedFrame;                        // +0x10
+-    CGroupMemberData(CBaseObject* member, bool isActive, unsigned long joinedFrame, unsigned long deactivatedFrame);
++    CGroupMemberData(const CThingAICreature* member, bool isActive, unsigned long joinedFrame, unsigned long deactivatedFrame);
+ };
+ 
+-CGroupMemberData::CGroupMemberData(CBaseObject* member, bool isActive, unsigned long joinedFrame, unsigned long deactivatedFrame)
++CGroupMemberData::CGroupMemberData(const CThingAICreature* member, bool isActive, unsigned long joinedFrame, unsigned long deactivatedFrame)
+     : PMember(member)
+     , IsActive(isActive)
+     , JoinedFrame(joinedFrame)
+diff --git a/rebuild/src/compiled/00/84/unattributed_AssignTarget0084b1c0_0084b1c0.cpp b/rebuild/src/compiled/00/84/unattributed_AssignTarget0084b1c0_0084b1c0.cpp
+index 286864e..c85064e 100644
+--- a/rebuild/src/compiled/00/84/unattributed_AssignTarget0084b1c0_0084b1c0.cpp
++++ b/rebuild/src/compiled/00/84/unattributed_AssignTarget0084b1c0_0084b1c0.cpp
+@@ -1,29 +1,20 @@
+-// CClass_0084b1c0::AssignTarget_0084b1c0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xa8
++// CClass_0084b1c0::AssignTarget_0084b1c0(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0xa8
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B1C0, oracle length 74 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xa8] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xa8] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xa8, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 13 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_0084b1c0 {
+     unsigned char _pad[0xa8];
+@@ -33,7 +24,7 @@ struct CClass_0084b1c0 {
+ 
+ void CClass_0084b1c0::AssignTarget_0084b1c0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/85/CTCFlourishTarget_SetAttacker_0085ab00.cpp b/rebuild/src/compiled/00/85/CTCFlourishTarget_SetAttacker_0085ab00.cpp
+index 3cec5b6..3f39a1f 100644
+--- a/rebuild/src/compiled/00/85/CTCFlourishTarget_SetAttacker_0085ab00.cpp
++++ b/rebuild/src/compiled/00/85/CTCFlourishTarget_SetAttacker_0085ab00.cpp
+@@ -1,29 +1,20 @@
+-// CClass_0085ab00::AssignTarget_0085ab00(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xc
++// CClass_0085ab00::AssignTarget_0085ab00(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0xc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085AB00, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThing> (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ struct CClass_0085ab00 {
+     unsigned char _pad[0xc];
+@@ -33,7 +24,7 @@ struct CClass_0085ab00 {
+ 
+ void CClass_0085ab00::AssignTarget_0085ab00(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp b/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
+index 18b9146..4e3280d 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
+@@ -1,29 +1,20 @@
+-// CVillageTaskTorch::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
++// CVillageTaskTorch::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0x10
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00860560, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThing> (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CVillageTaskTorch { public:
+     unsigned char _pad[0x10];
+@@ -33,7 +24,7 @@ class CVillageTaskTorch { public:
+ 
+ void CVillageTaskTorch::AssignCreatureToTask(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp b/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp
+index 6a098a3..3574f46 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskHorn_AssignCreatureToTask_00860750.cpp
+@@ -1,29 +1,20 @@
+-// CVillageTaskHorn::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
++// CVillageTaskHorn::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0x10
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00860750, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThing> (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CVillageTaskHorn { public:
+     unsigned char _pad[0x10];
+@@ -33,7 +24,7 @@ class CVillageTaskHorn { public:
+ 
+ void CVillageTaskHorn::AssignCreatureToTask(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskPatrol_AssignCreatureToTask_00860a00.cpp b/rebuild/src/compiled/00/86/CVillageTaskPatrol_AssignCreatureToTask_00860a00.cpp
+index 5608168..10cee8c 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskPatrol_AssignCreatureToTask_00860a00.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskPatrol_AssignCreatureToTask_00860a00.cpp
+@@ -2,38 +2,32 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00860A00, length 75 bytes (+ int3 padding).
+ // Leaf: AssignCreatureToTask
+ // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10, SetPItem @ 0x00A01B90 (twice), GetPItem @ 0x00A01B50, dtor @ 0x00A01C10.
+-// Shape: `TaskLocked = false` first (stored before the temporary is built), then `member = CIntelligentPointer(&creature)`:
+-// the temporary is built in the 8-byte frame (base ctor, then the argument push, the CIntelligentPointer vtable 0x01237F1C,
++// Shape: `TaskLocked = false` first (stored before the temporary is built), then `member = CIntelligentPointer<const CThing>(&creature)`:
++// the temporary is built in the 8-byte frame (base ctor, then the argument push, the CIntelligentPointer<const CThing> vtable 0x01237F1C,
+ // SetPItem), the inline operator= forwards GetPItem() to the member's SetPItem, and the temporary's base destructor runs
+ // (the compiler-generated derived destructor stores no vtable). Member names from CVillageTaskPatrol.h.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ class CThing;
+ 
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                        // +0x04
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() {}
+-    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ class CVillageTaskPatrol { public:
+     virtual void v00();
+     void*               m_pVillage;                 // +0x04
+-    CIntelligentPointer PatrolStart;                // +0x08
+-    CIntelligentPointer CreatureAssignedToTask;     // +0x10
++    CIntelligentPointer<const CThing> PatrolStart;                // +0x08
++    CIntelligentPointer<const CThing> CreatureAssignedToTask;     // +0x10
+     bool                TaskLocked;                 // +0x18
+     virtual void AssignCreatureToTask(const CThing& creature);
+ };
+ void CVillageTaskPatrol::AssignCreatureToTask(const CThing& creature)
+ {
+     TaskLocked = false;
+-    CreatureAssignedToTask = CIntelligentPointer(const_cast<CThing*>(&creature));
++    CreatureAssignedToTask = CIntelligentPointer<const CThing>(const_cast<CThing*>(&creature));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp b/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp
+index a4224f2..183110a 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp
+@@ -1,29 +1,20 @@
+-// CVillageTaskPickCrops::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x10
++// CVillageTaskPickCrops::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0x10
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00860C00, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
++// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<const CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x10] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
++// A stack CIntelligentPointer<const CThing> (8 bytes: vtable 0x01237F1C from rtti-vtables.tsv + item; constructed by the
+ // inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0x10, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 27 bodies of this shape.
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CVillageTaskPickCrops { public:
+     unsigned char _pad[0x10];
+@@ -33,7 +24,7 @@ class CVillageTaskPickCrops { public:
+ 
+ void CVillageTaskPickCrops::AssignCreatureToTask(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp
+index c471519..2d89ae8 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_AssignCreatureToTask_00860e20.cpp
+@@ -1,29 +1,20 @@
+-// CVillageTaskSecuritySweep::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x8
++// CVillageTaskSecuritySweep::AssignCreatureToTask(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<const CThing> into the member pointer at +0x8
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00860E20, oracle length 71 bytes.

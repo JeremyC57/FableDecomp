@@ -1,0 +1,69 @@
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
+index 36ef64d..da54eec 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
+@@ -14,7 +14,7 @@
+ //   BillboardTexture +0x8c, BillboardTextureHandle +0xa4, ZBufferTextureHandle +0xa8, DynamicTexturePageHandle +0xac, ... 0xc4.
+ // Inline member dtors: Ego_r has no ??1 for CIndexBuffer / CVertexBufferWin32 / CMovableResource / the shaders, so each is an
+ //   inline user dtor (vtable store + Uninitialise; CMovableResource's own store; CVertexBufferBase implicit = no store).
+-// Layout: engine/CMovableResource.h, engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CVertexShader.h are
++// Layout: engine/CMovableResource.h, engine/CIndexBuffer.h and engine/CVertexBufferWin32.h are
+ //   flattened pack(1) records (void* vptr slot, byte-array bases, no virtual functions or methods), so the polymorphic classes
+ //   with their RTTI bases and inline dtors are restated locally (NOTES.md "Header debt").
+ // Callees: CGPUScratchBufferTextureManager::FreeMemoryPage(long) 0x00F37030, free 0x00BFEA14, CIndexBuffer::Uninitialise
+@@ -39,47 +39,14 @@ enum ERenderPassType;
+ enum ERendered;
+ enum ESubPrimitiveType;
+ namespace NEngineShadowRenderer { class CShadowSceneContext; }
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    void*         VertexDeclaration;               // +0x04
+-    void*         VertexShader;                    // +0x08
+-    const void*   FormatDecl;                      // +0x0c
+-    long          ReferenceCount;                  // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0
+-    void*         PixelShader;                     // +0x04
+-    long          ReferenceCount;                  // +0x08
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CShaderBase { public:                        // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-protected:
+-    virtual CCharString GetDebugName() const;
+-private:
+-    virtual unsigned long CountReferences() = 0;
+-public:
+-
+-};
+-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+-    CVertexShader();                               // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CVertexShaderData* Data;                       // +0x04
+-};
+-class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+-    CPixelShader();                                // 0x00A5EC00
+-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-private:
+-    virtual unsigned long CountReferences();
+-public:
+-
+-    CPixelShaderData* Data;                        // +0x04
+-};
++// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
++#define FABLE_RETAIL_CSHADERBASE_PROTECTED
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#include "engine/CVertexShader.h"
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
++#include "engine/CPixelShader.h"
+ void operator delete(void* p);                          // 0x00BFE9BC
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"

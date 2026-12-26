@@ -8,11 +8,7 @@
 // Unit: the constructor 0x00AB64E0 stands here too, because Fable.exe has this destructor expanded in the deleting destructor 0x00AB6A50 of the class table 0x0129EA60.
 #include <string.h>
 #include "engine/CKeyboardDX.h"
-#include "engine/CInputManager.h"
-class CInputManagerDX : public CInputManager {
-public:
-    IDirectInput8W* DInput;                                  // +0x80
-};
+#include "engine/CInputManagerDX.h"
 extern "C" const _GUID GUID_SysKeyboard;                     // 0x012ACA94
 extern "C" const DIDATAFORMAT c_dfDIKeyboard;                // 0x012AE004
 
@@ -20,7 +16,7 @@ CKeyboardDX::CKeyboardDX(CInputManagerDX& manager, bool exclusive)
     : CKeyboard(manager, exclusive), InputManagerDX(manager)
 {
     memset(KeyStates, 0, sizeof(KeyStates));
-    if (manager.DInput->CreateDevice(GUID_SysKeyboard, &DKeyboard, 0) == 0
+    if (manager.GetDInput()->CreateDevice(GUID_SysKeyboard, &DKeyboard, 0) == 0
         && SetExclusiveMode(exclusive)
         && DKeyboard->SetDataFormat(&c_dfDIKeyboard) == 0) {
         DIPROPDWORD prop;

@@ -4,6 +4,7 @@
 //   0x00B36C00 only includes it.
 // Class table 0x012A12F4 (CEngineSceneEnumeratorResetVisibilityRatio, 2 slots). The enumerator's destructor is made by the compiler: only ~CBaseClassNonCopyable runs.
 #define FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO
+#define FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_BODY
 #define FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE
 #include "engine/CEngineSceneEnumeratorResetVisibilityRatio.h"
 #include "engine/CEngineScene.h"

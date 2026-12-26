@@ -1,6 +1,6 @@
 # C_PKTABLES_4: the sound event manager, its event triggers and its stream queues write whole class tables
 
-Account C link-first kit, 109 rows. 52 are edited. 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 145 rows. 51 have an edited source. 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 0x00C133D0 keeps its source and calls a renamed function through a shared header. 4 rows (0x00C19F00 0x00C19F10 0x00C19F20 0x00C19F40) are thin rows of the edited file of 0x00C19D90. The other 36 are in the kit only because they include libpk/CSoundEventManager.h, whose text changes for them (see Headers); their code stays the same.
 
 ## Why
 
@@ -122,9 +122,12 @@ New: libpk/PKCEventTriggers.h (the class; `CNamedEntry` and `CSoundDriverList` m
 
 Changed, by switches that are off by default: libpk/CSoundEventManager.h gets FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE (the 37 slots) and FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES (the names of the slots 20, 21 and 27 to 31), libpk/CSoundEventSet.h uses the first of the two for the constructor with whole numbers, libpk/CPooledResource.h gets FABLE_RETAIL_CPOOLEDRESOURCE_TABLE (slots 9 to 11), libpk/CSoundEventGroup.h FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS, libpk/DinkumwareVector.h FABLE_RETAIL_DINKUMWARE_VECTOR_INSERT and libpk/PKCThread.h FABLE_RETAIL_PKCTHREAD_JOIN.
 
-Changed without a switch: libpk/CSoundEventManager.h names the two queues and the event triggers by their classes; these are pointers to declared classes, and every row that includes the header is in the check of the includers.
+Changed without a switch: libpk/CSoundEventManager.h names the two queues and the event triggers by their classes. HEAD has `CVtable_012b4030` and `CVtable_012b401c` there, names with an address, and the kit retires both; after it no landed source or header has them except in the comment lines that say what the name was. The tests of 0x00C14700, 0x00C14710, 0x00C26A30 and 0x00C26E90 are unchanged and still have the old names in a comment or in their local model. The types stand only in pointers to declared classes, so no code changes. The text after the preprocessor does change, and therefore these 36 landed rows are in the kit, each compiled and proved equal to its object at HEAD:
 
-libpk/CObjectMap.h has no user after the kit. The class it declares is now the one of libpk/PKCEventTriggers.h. The header stays until it is decided whether it goes.
+- 23 rows of the sound system, of the sound events and of their helpers, sources unchanged: 0x00C089F0 0x00C08B70 0x00C08B80 0x00C08C50 0x00C09110 0x00C091A0 0x00C09270 0x00C092D0 0x00C09860 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C12D50 0x00C13310 0x00C15C70 0x00C1C110 0x00C29EC0 0x00C29F70 0x00C34410 (0x00C09860 is a thin row of 0x00C09110)
+- 13 unwind rows of them: 0x01210A5A 0x01210A62 0x01210A77 0x01210A7F 0x01210B1C 0x01210B24 0x01210B36 0x01210B5A 0x01210B6C 0x01211793 0x012117E6 0x01211C18 0x01212460. Two of these, 0x01210B6C and 0x01211C18, get the comment line `// Flags:` with the flags that the catalog has for them at HEAD; nothing else in them changes.
+
+libpk/CObjectMap.h has no user after the kit. At HEAD ten files include it: libpk/CSoundEventManager.h and the rows 0x00C11AC0, 0x00C196A0, 0x00C199A0, 0x00C19AD0, 0x00C19B70, 0x00C19C10, 0x00C19CB0, 0x00C19D20 and 0x00C19D90. All ten are in the kit, and none uses `CObjectMap` any more. The class it declares is now the one of libpk/PKCEventTriggers.h. (Two rows of the threaded file manager, 0x0098EBC0 and 0x0098F1E0, have a local class of the same name for another object, a map of file objects; the kit does not touch them.) The header stays until it is decided whether it goes.
 
 The kit needs no kit that waits: the shared headers it uses are landed (C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2).
 
@@ -146,7 +149,7 @@ The own function of each of these rows is byte-equal to Fable.exe with the flags
 
 ## Callers
 
-OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit. All of these names stood there at HEAD.
+No landed caller outside the kit binds the old name of a function that the kit renames; OPEN_CALLERS.tsv is empty.
 
 ## Thin rows
 
@@ -158,31 +161,32 @@ These rows include the file that emits their function, and have no code of their
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** 48 objects of the kit hold class tables. 35 agree with Fable.exe in every slot and every length (vtgate2.py). 0x00C19E40 agrees too and passes with its line in VT_ACCEPT.tsv, since it binds a new table. The other 12 are 0x00C094A0 and its 11 unwind rows: their two wrong tables 0x012B1E24 and 0x012B1C98 are unchanged from HEAD (see open work). Slot 0 of each other table was read apart (slot0.py, slotself.py); slotself.py names two slots with another function, slot 0 of these two tables, as at HEAD. Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 12 rows use copies that differ from the home of the name they bear: 0x00C094A0 and the 11 unwind rows of its file (0x01210BAE to 0x01210C13), each through the two wrong tables named under open work; it is the state of HEAD. No other row has one, and 0 unused copies differ.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 2 homes, 0x00C14720, 0x00C14740, go from strong to pick-any. Both are deleting destructors, which VC7.1 always makes pick-any. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 145 rows have a test and pass it with the text of the kit (kit_tests.log). Of the 106 rows with a staged source, the tests of 104 are host models: they check the behaviour of a model and do not link the object of the row. The tests of 0x00C26550 and 0x00C266E0 link it. The bytes of every row are proved by the comparison with Fable.exe, not by its test.
+- **Rows that include the headers or a changed source (--headers).** hdreq.py, the comparison of gate step 4b: 867 landed rows include one of the 6 changed headers. In 51 of them the text after the preprocessor changes, and all 51 are in the kit; outside the kit it changes in none.
+- **Local models.** local_models.py: 106 sources, 2 new models, `CRequestWorker` in 0x00C26CD0 and `CStreamRequestWorker` in 0x00C27130 (see open work). No row lays a new local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 90 addresses that got a name: 47 end as agree_descriptive, 38 end as agree_std, 5 end as agree_unverified.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): 0 names with another signature in the PDBs.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 145 rows proved.
 
 **Open work.** - The class table 0x012B1AA0 keeps its name with an address here; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1.
 - An entry that `PKCEventTriggers::Find` returns has two landed names: `CNamedEntry` with `CSoundDriverList` here, `CItem` with `CItemTable` in libpk/CItem.h. The second pair is the one held to be right, because the entries are built by the constructors of these classes; that is naming work for a later kit.
-- 0x00C094A0 (the constructor of the sound system) and the unwind rows of its file keep local models of two classes whose tables are wrong at HEAD too: 0x012B1E24 (1 slot of 15, slot 0 is `CSoundSystem::Process` 0x00C09270, not a deleting destructor) and 0x012B1C98 (1 slot of 17, slot 0 is the list's `IsEqual` 0x00C0A220). The kit only changes the types of two members in this row. C_BANK_CLASS_1 cures both, the first with the shared class of libpk/CSoundSystemOwner.h; until then both have a line in VT_ACCEPT.tsv, and the two tables do not count as finished.
+- 0x00C094A0 (the constructor of the sound system) and the unwind rows of its file keep local models of two classes whose tables are wrong at HEAD too: 0x012B1E24 (1 slot of 15, slot 0 is `CSoundSystem::Process` 0x00C09270, not a deleting destructor) and 0x012B1C98 (1 slot of 17, slot 0 is the list's `IsEqual` 0x00C0A220). The kit only changes the types of two members in this row. C_BANK_CLASS_1 cures both, the first with the shared class of libpk/CSoundSystemOwner.h; until then both stay in these rows exactly as they are at HEAD (gate step 6 reads "HEAD debt, unchanged" for the 12 rows), and the two tables do not count as finished.
+- Six landed callers of 0x00C13620 outside the kit keep other names for it: 0x00C11CB0 0x00C12140 0x00C12270 0x00C12300 0x00C12720 0x00C12880. The kit does not rename that function. They correct no class table and wait for a names kit.
 - `CRequestWorker` and `CStreamRequestWorker` have no shared header. 0x00C26CD0 and 0x00C27130 keep a class of their own for them, and so do the landed constructors 0x00C26C10 and 0x00C27070. Here the rows only take the name of the class. The four rows go together into a later names kit, which gives the two classes a shared header.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the sound event manager, its event triggers and its stream queues write whole class tables, 109 rows
-- Body: 109 rows, 52 of them edited. The sound event manager, the event triggers, the pooled resource and the two stream queues of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the manager and of the event triggers have the names of LHA::CEngine and LHA::CEventTriggers from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the sound event manager, its event triggers and its stream queues write whole class tables, 145 rows
+- Body: 145 rows, 51 of them with an edited source. The sound event manager, the event triggers, the pooled resource and the two stream queues of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the manager and of the event triggers have the names of LHA::CEngine and LHA::CEventTriggers from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

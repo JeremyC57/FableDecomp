@@ -212,6 +212,7 @@ These rows include the file that emits their function, and have no code of their
 **Open work.** - The interface of the write stream (0x012B1AA0) keeps its name with an address here, `CRequest_00c09110`; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1, together with 0x00C172F0, 0x00C17820 and 0x00C31990.
 - 0x00C48430 and 0x00C48560, two functions of `CASyncDecoder` that the destructor of the instance calls, keep the names they have at HEAD.
 - 0x00C09830, the deleting destructor of the mixer (nothing in Fable.exe refers to it), still calls 0x00C0A9A0 by a stand-in name, as at HEAD.
+- `CASyncDecoder` has no shared header. 0x00C48290 (its destructor) takes only the name of the class here and keeps a class of its own, as at HEAD; the landed rows 0x00C47F10, 0x00C48640 and 0x00C39130 have one each too. The four rows go together into a later names kit, which gives the class a shared header.
 
 **Not checked.** The game was not run.
 

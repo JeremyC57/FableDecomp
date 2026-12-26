@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp
+index 29475d0..8721382 100644
+--- a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp
+@@ -1,14 +1,5 @@
+-class CEngineLayerRenderer { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineLayerRenderer_dtor(CEngineLayerRenderer* renderer);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineLayerRenderer_scalar_deleting_destructor(CEngineLayerRenderer* renderer, int edx_unused, unsigned int flags)
+-{
+-    CEngineLayerRenderer_dtor(renderer);
+-    if (flags & 1)
+-        operator delete(renderer);
+-    return renderer;
+-}
+\ No newline at end of file
++// CEngineLayerRenderer::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0F04: run the destructor 0x00B29780, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineLayerRenderer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B29760.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B29720, included below with no code of its own (Option S).
++#include "../src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp"

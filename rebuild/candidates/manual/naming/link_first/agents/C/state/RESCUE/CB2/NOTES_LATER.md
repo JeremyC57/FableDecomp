@@ -56,3 +56,17 @@ A's gate stopped C_ALIGN_1 once in step 7d with 'HEAD none': no line in reloc_au
 5. ED4's saved kits (E4_INVSTAT_1, E4_STATICS_2, E4_GUIDEF_1) are ours, name only, after the tables. If a table kit needs one of their rows or engine/CTCInventoryItem.h, CCRCSymbolMap.h, CPlayerGui.h: tell main.
 - (main 07:2x) claims pushed for C_AISTATE_6 (52), _7 (71), 008d4720 + CGameScriptThing.h, 009621f0, 00b71880. 17+1 MAY entries asked at A; until then step 7d of _6/_7 stops: expected, no work-around. Order: AISTATE_4, SHADERTAB_1, PERSTAB_1, PERSTAB_2, SURFCACHE_1; then _6/_7 (before local-commit kits; local commit with _4 if needed). README of SHADERTAB_1 names 00b71880 + why 00b7ee60 is thin on it; both READMEs (SHADERTAB_1, PERSTAB_1): may land in either order (CFailedAllocationHandler.h off switch).
 C_HDRDECL_1: 0066a670 leaves (C_ACTION_12 holds it, main 09:03); engine/CThingCreatureBase.h edited by C_AISTATE_6 and C_ACTION_12 too
+- [main 26 Dec 09:10] After the tables: small kit C_FONTCOPY_1: the used differing copies of C_SHADERTAB_1: 0x009E2E30 (DeleteData of CFontDataBank, CStreamingFontDataBank, CSymbolMap: homes 11 bytes with the virtual call; use the class headers with their virtual destructor switches) and 0x00B73760 (_M_insert_overflow of vector<CVertexShader>, home 0x00B6C120). Listed in lanes/CB1/UNCURED_COPIES.tsv.
+- LandscapeRenderer/PatchTesselator slot homes (00b67920 00b69000): 0x012a???? slot 10 00b6ca10 PeekSceneFilterFlags UBE vs self QBE; slots 3/4 00b6c980 00b6ccf0 self names old. Later table kit.
+C_R4NAMES_07: leaves for C_LANDTAB_1: 00b6ccf0 
+C_R4NAMES_08: leaves for C_LANDTAB_1: 00b6c980 
+- From C_SHADERBASE_1 prekit (as at HEAD, name kit): 009c0e50 and 009c1050 call 0x009D9A30 as CRenderManager2D(PAV..)/CRenderManagerBase; 00bc67b0 calls 0x00B38590 as CEnginePrimitiveGroupManager_dtor; 00b26360 calls 0x00B5A1D0 with CEngineInit.
+
+- 0065be6c left C_R3PLAIN_2 for C_VTASKTAB_1 (main, 26 Dec): take it out of that draft when it is cut.
+- name kit: 00742910 -> 00742930, 008cc260 -> 008cc280, 00862ec0 -> 008619c0 (?A0x digits), 0070b4d0 (??_E of 0041cce4).
+
+- TOOLS for a successor: tools/unwind.py KIT.. (self lines of the unwind rows of renamed functions; -w writes extra/KIT/SELF_ADD.tsv), tools/nn.sh KIT.. (used copies that call a name without a home, after copychk.sh), tools/callers.py 0xADDR (callers in Fable.exe).
+
+- 009c87c0, 00af1600 (data banks) call 0x009FC690 as ??1CBankSecondaryBase; PDB name ??1CResourceBank. For the bank kit (CB1).
+- 008954a0 calls 0x0084B010 with a local counted pointer; 00b3b240 calls 0x00A62E20 as ??0CMemoryPool: name kit.
+- unwind rows (A, 26 Dec 10:03): a row without a line in self_symbols.tsv gets no new line; a kit that renames the parent changes only their // Leaf: line and first comment line

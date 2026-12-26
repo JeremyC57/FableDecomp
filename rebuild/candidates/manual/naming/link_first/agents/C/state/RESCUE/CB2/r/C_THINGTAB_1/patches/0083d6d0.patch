@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/83/CThingPhysicalSwitch_CThingPhysicalSwitch_0083d6d0.cpp b/rebuild/src/compiled/00/83/CThingPhysicalSwitch_CThingPhysicalSwitch_0083d6d0.cpp
+index c33e715..65e7e0b 100644
+--- a/rebuild/src/compiled/00/83/CThingPhysicalSwitch_CThingPhysicalSwitch_0083d6d0.cpp
++++ b/rebuild/src/compiled/00/83/CThingPhysicalSwitch_CThingPhysicalSwitch_0083d6d0.cpp
+@@ -11,29 +11,36 @@
+ // Callees: CCharString::~CCharString 0x0099EAE0, CThingGameObject::~CThingGameObject 0x00838A00 (tail jump).
+ // Layout: Ego_r.pdb CThingPhysicalSwitch (240 bytes): Triggered +0xe8, TriggerableObjectScriptName +0xec; retail sits 0x18
+ //   lower (+0xd0 / +0xd4; the landed CThingPhysicalSwitch::Save 0x0083D800 model), so CThingGameObject is 0xd0 bytes in
+-//   retail. engine/CThingGameObject.h flattens the vptr into a data member, so the polymorphic base with its out-of-line
+-//   destructor is modelled locally over the same size.
+-class CCharStringData;
+-class CCharString {
+-public:
+-    ~CCharString();                                     // 0x0099EAE0
+-    CCharStringData* PStringData;
+-};
+-
+-class CThingGameObject {
+-public:
+-    virtual ~CThingGameObject();                        // 0x00838A00
+-private:
+-    unsigned char _pad_0x04[0xd0 - 4];
+-};
+-
+-class CThingPhysicalSwitch : public CThingGameObject {
+-public:
+-    virtual ~CThingPhysicalSwitch();
+-    bool        Triggered;                              // +0xd0
+-    CCharString TriggerableObjectScriptName;            // +0xd4
+-};
++//   retail. engine/CThingPhysicalSwitch.h has this layout.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS_CTOR
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_SERIALISE
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_VSLOTS
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_DRAWPREPARE
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_ONCREATE
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_WORLDUPDATE
++#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_OVERRIDES
++#include "fable_string.h"
++#include "engine/CThingPhysicalSwitch.h"
+ 
++#pragma auto_inline(off)   // the deleting destructor beside the class table calls the destructor, as the retail one does
+ CThingPhysicalSwitch::~CThingPhysicalSwitch()
+ {
+-}
+\ No newline at end of file
++}
++#pragma auto_inline(on)

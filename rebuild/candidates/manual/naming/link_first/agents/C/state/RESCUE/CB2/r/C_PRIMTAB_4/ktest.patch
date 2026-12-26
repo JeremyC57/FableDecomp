@@ -1,0 +1,1251 @@
+diff --git a/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp b/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp
+index de89574..ad154cc 100644
+--- a/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp
++++ b/rebuild/src/compiled/00/98/CShaderConstantRange_CShaderConstantRange_00987d50.cpp
+@@ -1,21 +1,19 @@
+ // CShaderConstantRange::CShaderConstantRange() -- construct an empty shader-constant range (offset 0, count 0)
+ // Leaf: ??0CShaderConstantRange@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00987D50, length 26 bytes (+ int3 padding).
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (root of the engine's polymorphic classes, vtable 0x01231710).
+-// Label correction: the manifest calls this "CTargetPoint::CTargetPoint" (propagated over the byte-identical
+-// shape); the vtable it stores, 0x0129A04C, is CShaderConstantRange's (rtti-vtables.tsv).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00987D50, length 26 bytes (+ int3 padding). Class table 0x0129A04C (one slot). Name: Ego_r.pdb and FableWin.pdb.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0.
+ // Layout (Ego_r.pdb CShaderConstantRange, 12 bytes): vptr +0, Offset +4, Count +8.
+ // Shape: base call, both members cleared from one zero register (plain initialisers scheduled before the
+ // derived vtable store), then the vtable store.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#include "engine/CShaderConstantRange.h"
+ 
+-class CShaderConstantRange : public CBaseClass { public:                  // vtable 0x0129A04C
+-    long          Offset;                                   // +0x04
+-    unsigned long Count;                                    // +0x08
+-    CShaderConstantRange();
+-};
+-
+-CShaderConstantRange::CShaderConstantRange()
+-    : Offset(0), Count(0)
++#pragma inline_depth(0)
++namespace {
++void* ReferenceConstructor()   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes it out of line
+ {
+-}
+\ No newline at end of file
++    return new CShaderConstantRange();
++}
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp
+index 2bb9655..3e3ca69 100644
+--- a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp
+@@ -1,40 +1,11 @@
+-// CEngineLayerRenderer::CEngineLayerRenderer(void* scene, void* layer, void* target) -- CBase, the scene at +4, own vtable, layer and target, three cleared words
+-// Leaf: ??0CEngineLayerRenderer@@QAE@PAX00@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B29720, length 64 bytes.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x012A0F04 = CEngineLayerRenderer (rtti-vtables.tsv); the chunk
+-// label "CVertexShaderData::CVertexShaderData" is propagated over this constructor-shell shape.
+-// Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), then
+-// `xor eax,eax`, the vtable, the two remaining arguments at +8 / +0xc and the zero register stored at
+-// +0x10, +0x14, +0x18 by the inline constructor of an empty 12-byte vector member (plain init-list zeros
+-// are hoisted above the vtable store -- wave 24i); `ret 0Ch`.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                  // 0x0099A2F0
+-};
+-
+-struct __declspec(novtable) CEngineLayerRendererBase : CBaseClassNonCopyable {
+-    void* m_pScene;                           // +0x04
+-    CEngineLayerRendererBase(void* scene) : CBaseClassNonCopyable(), m_pScene(scene) { }
+-};
+-
+-struct CRenderItemVector {                    // 12-byte retail vector {first, last, end}; the inline
+-    void* m_pFirst;                           //   constructor's zero stores are scheduled AFTER the vtable
+-    void* m_pLast;                            //   store (plain init-list zeros would be hoisted above it)
+-    void* m_pEnd;
+-    CRenderItemVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+-};
+-
+-class CEngineLayerRenderer : public CEngineLayerRendererBase { public:      // vtable 0x012A0F04
+-    void*             m_pLayer;               // +0x08
+-    void*             m_pTarget;              // +0x0c
+-    CRenderItemVector m_items;                // +0x10
+-    CEngineLayerRenderer(void* scene, void* layer, void* target);
+-public:
+-    virtual ~CEngineLayerRenderer();   // 0x00B29780, called by the deleting destructor 0x00B29760 in slot 0
+-};
+-
+-CEngineLayerRenderer::CEngineLayerRenderer(void* scene, void* layer, void* target)
+-    : CEngineLayerRendererBase(scene), m_pLayer(layer), m_pTarget(target), m_items()
++// CEngineLayerRenderer::CEngineLayerRenderer(EEngineRenderLayer, ERenderRenderLayerFlags, unsigned long) -- the layer, its flags, the scene filter flags and an empty list of components
++// Leaf: ??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B29720, 64 bytes, `ret 0Ch`. Class table 0x012A0F04. Name: FableWin.pdb 0x02C99F80 (one PDB). CEngine::Initialise 0x00B26360 has it expanded (0x00B26A51).
++// Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
++#define FABLE_RETAIL_CENGINELAYERRENDERER_CTOR_DECL
++#include "engine/CEngineLayerRenderer.h"
++
++CEngineLayerRenderer::CEngineLayerRenderer(EEngineRenderLayer layer, ERenderRenderLayerFlags flags, unsigned long scene_filter_flags)
++    : Layer(layer), Flags(flags), SceneFilterFlags(scene_filter_flags)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp
+index 29475d0..8721382 100644
+--- a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_scalardeletingdestructor_00b29760.cpp
+@@ -1,14 +1,5 @@
+-class CEngineLayerRenderer { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineLayerRenderer_dtor(CEngineLayerRenderer* renderer);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineLayerRenderer_scalar_deleting_destructor(CEngineLayerRenderer* renderer, int edx_unused, unsigned int flags)
+-{
+-    CEngineLayerRenderer_dtor(renderer);
+-    if (flags & 1)
+-        operator delete(renderer);
+-    return renderer;
+-}
+\ No newline at end of file
++// CEngineLayerRenderer::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0F04: run the destructor 0x00B29780, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineLayerRenderer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B29760.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B29720, included below with no code of its own (Option S).
++#include "../src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp
+index 22aa54b..b65d210 100644
+--- a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29780.cpp
+@@ -8,29 +8,10 @@
+ //   from the vtable it stores first).
+ // Callees: free 0x00BFEA14, CBaseClassNonCopyable::~CBaseClassNonCopyable() 0x0099A300 (catalog-bound ??1CBaseClassNonCopyable@@MAE@XZ, PDB-confirmed).
+ // Layout: CEngineLayerRenderer (Ego_r.pdb, no STL member before) Layer +0x04, Flags +0x08, SceneFilterFlags +0x0C, Components (CArray<CEngineComponent*>) +0x10.
+-//   Local model: the generated engine headers for these classes carry a data-member vptr (and Dinkumware vector sizes).
+-#include <stddef.h>
+-extern "C" void __cdecl free(void* block);                      // 0x00BFEA14
+-#include "engine/CArray.h"
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                                    // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                           // 0x0099A300
+-};
+-class CEngineComponent;
+-enum EEngineRenderLayer { EEngineRenderLayer_Force32 = 0x7fffffff };
+-enum ERenderRenderLayerFlags { ERenderRenderLayerFlags_Force32 = 0x7fffffff };
+-class CEngineLayerRenderer : public CBaseClassNonCopyable {                              // RTTI: CEngineLayerRenderer <- CBaseClassNonCopyable <- CBaseClass
+-public:
+-    virtual ~CEngineLayerRenderer();
+-    EEngineRenderLayer      Layer;                              // +0x04
+-    ERenderRenderLayerFlags Flags;                              // +0x08
+-    unsigned long           SceneFilterFlags;                   // +0x0C
+-    CArray<CEngineComponent*> Components;                       // +0x10
+-};
++#include "engine/CEngineLayerRenderer.h"
+ 
++#pragma auto_inline(off)   // the deleting destructor 0x00B29760 calls this function (0x00B29763), it is not expanded there
+ CEngineLayerRenderer::~CEngineLayerRenderer()
+ {
+-}
+\ No newline at end of file
++}
++#pragma auto_inline(on)
+diff --git a/rebuild/src/compiled/00/b3/CShaderLayoutOwner00b3eb90_CShaderLayoutOwner00b3eb90_00b3eb90.cpp b/rebuild/src/compiled/00/b3/CShaderLayoutOwner00b3eb90_CShaderLayoutOwner00b3eb90_00b3eb90.cpp
+index 031c53b..4dfcec8 100644
+--- a/rebuild/src/compiled/00/b3/CShaderLayoutOwner00b3eb90_CShaderLayoutOwner00b3eb90_00b3eb90.cpp
++++ b/rebuild/src/compiled/00/b3/CShaderLayoutOwner00b3eb90_CShaderLayoutOwner00b3eb90_00b3eb90.cpp
+@@ -1,32 +1,5 @@
+-// CShaderLayoutOwner_00b3eb90::~CShaderLayoutOwner_00b3eb90() -- four CBaseClass-derived members, then the base
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3EB90, length 55 bytes.
+-// Callees: CBaseClass::~CBaseClass @ 0x0099A2E0 (stores vtable 0x01231710, CBaseClass in
+-// rtti-vtables.tsv) on the 12-byte members at +0x170, +0x164, +0x158, +0x14c (reverse order),
+-// then the base destructor @ 0x0098D710 tail-called. No vtable stores anywhere: the derived
+-// class and the member class are both `__declspec(novtable)` (the members' inline destructors
+-// collapse to the out-of-line CBaseClass destructor). The manifest label (CarryCrateAndFollow
+-// dtor) is propagated garbage; names are descriptive.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-struct __declspec(novtable) CLayoutEntry : CBaseClass {
+-    long m_a;                               // +4
+-    long m_b;                               // +8
+-};
+-
+-struct CLayoutBase {
+-    virtual void v00();
+-    ~CLayoutBase();                         // 0x0098D710
+-    unsigned char _pad[0x148];              // +0x4..+0x14b
+-};
+-
+-struct __declspec(novtable) CShaderLayoutOwner_00b3eb90 : CLayoutBase {
+-    CLayoutEntry m_entry0;                  // +0x14c
+-    CLayoutEntry m_entry1;                  // +0x158
+-    CLayoutEntry m_entry2;                  // +0x164
+-    CLayoutEntry m_entry3;                  // +0x170
+-    ~CShaderLayoutOwner_00b3eb90();
+-};
+-
+-CShaderLayoutOwner_00b3eb90::~CShaderLayoutOwner_00b3eb90()
+-{
+-}
+\ No newline at end of file
++// CEngineVSConstantLayoutRepeatedMesh::~CEngineVSConstantLayoutRepeatedMesh() -- the compiler's own destructor: the four ranges +0x170 to +0x14C, then the base destructor 0x0098D710
++// Leaf: ??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B3EB90.
++// TU: VC7.1 writes it for the deleting destructor 0x00BDB220, in the unit of the constructor 0x00BDB080, included below with no code of its own (Option S).
++#include "../src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
+index f1c5410..2a5226a 100644
+--- a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp
+@@ -7,40 +7,10 @@
+ // the landed ModifyFadeDistanceForVideoOptions 0x00B597E0); only the first array (+0x0c) is initialised between base and +0x24.
+ // Shape: the argument member is the only initialiser (stored right after the array zeros); the constants are body assignments
+ // (VC groups the two `true` bytes through cl), the table an element loop that VC unrolls into eight zero then eight 1.0f stores.
+-// Leaf: ??0CEngineLocalDetailGenerator
+-struct CEngineBaseGenerator {                       // 0xc bytes, ctor 0x00B59710 (vtable 0x012A2544)
+-    virtual void v00();
+-    long m_04;
+-    bool m_08;
+-    bool m_09;
+-    CEngineBaseGenerator();                         // 0x00B59710
+-};
+-
+-struct CRuntimeFadeDistanceModiferTableEntry {
+-    float DistanceClampMin;
+-    float DistanceFactor;
+-};
+-
+-template <class T> struct CRetailArray {            // 12-byte retail array {first, last, end}
+-    T* m_first; T* m_last; T* m_end;
+-    CRetailArray() : m_first(0), m_last(0), m_end(0) {}
+-};
+-class CLocalDetailObjectCollectionType;
+-
+-class CEngineLocalDetailGenerator : public CEngineBaseGenerator { public:   // vtable 0x012A2588
+-    CRetailArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;   // +0x0c
+-    unsigned char _pad18[0xc];                       // +0x18 (retail layout differs from the PDB here)
+-    bool          ZSpriteGenerationEnabled;          // +0x24
+-    long          StippleAlphaMeshBias;              // +0x28
+-    long          RepeatedMeshBatchSize;             // +0x2c
+-    float         LocalDetailMaxUpdateTime;          // +0x30
+-    bool          LocalDetailEnabled;                // +0x34
+-    bool          DynamicUpdateEnabled;              // +0x35
+-    long          MinimumFileBlockSize;              // +0x38
+-    CRuntimeFadeDistanceModiferTableEntry RuntimeFadeDistanceModiferTable[8];   // +0x3c
+-    virtual void v00();
+-    CEngineLocalDetailGenerator(bool dynamicUpdate);
+-};
++// Leaf: ??0CEngineLocalDetailGenerator@@QAE@_N@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
++#include "engine/CEngineLocalDetailGenerator.h"
+ 
+ CEngineLocalDetailGenerator::CEngineLocalDetailGenerator(bool dynamicUpdate)
+     : DynamicUpdateEnabled(dynamicUpdate)
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+index 26528c9..ced10af 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+@@ -1,20 +1,5 @@
+-// CEngineScreenEffectColourFilter::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// CEngineScreenEffectColourFilter::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A25CC: run the destructor 0x00B5A0D0, then free the object when flag bit 0 is set
+ // Leaf: ??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B5BB00, 30 bytes, thiscall, `ret 4`.
+-// Identity (proven, chunk c671): slot 0 of vtable 0x012A25CC; Ego_r.pdb name set; calls ~CEngineScreenEffectColourFilter 0x00B5A0D0.
+-// Callees: CEngineScreenEffectColourFilter::~CEngineScreenEffectColourFilter 0x00B5A0D0 (??1CEngineScreenEffectColourFilter@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the CEngineScreenEffectColourFilter::ScalarDeletingDestructor (member stand-in)
+-//   calling CEngineScreenEffectColourFilter::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineInit;
+-
+-class CEngineScreenEffectColourFilter {
+-public:
+-    CEngineScreenEffectColourFilter(const CEngineInit&);   // ??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z
+-    virtual ~CEngineScreenEffectColourFilter();         // 0x00B5A0D0 (??1CEngineScreenEffectColourFilter@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit&) { }
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B5BB00.
++// TU: VC7.1 writes it beside the class table, in the unit of the destructor 0x00B5A0D0, included below with no code of its own (Option S).
++#include "../src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp"
+diff --git a/rebuild/src/compiled/00/b7/CTriangleStripifierBase_CTriangleStripifierBase_00b7a880.cpp b/rebuild/src/compiled/00/b7/CTriangleStripifierBase_CTriangleStripifierBase_00b7a880.cpp
+index c80ffe3..cfa9d29 100644
+--- a/rebuild/src/compiled/00/b7/CTriangleStripifierBase_CTriangleStripifierBase_00b7a880.cpp
++++ b/rebuild/src/compiled/00/b7/CTriangleStripifierBase_CTriangleStripifierBase_00b7a880.cpp
+@@ -1,25 +1,11 @@
+-// CTriangleStripifierBase::CTriangleStripifierBase() -- base CBase() then this class's vtable
++// CTriangleStripifierBase::CTriangleStripifierBase() -- the base constructor, then this class's table
+ // Leaf: ??0CTriangleStripifierBase@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B7A880, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CTriangleStripifierBase::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A3310
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                           // 0x0099A2F0
+-};
+-
+-class CTriangleStripifierBase : public CBaseClassNonCopyable { public:
+-    CTriangleStripifierBase();
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B7A880, 18 bytes. Class table 0x012A3310: the deleting destructor and one pure virtual function. Callee: CBaseClassNonCopyable 0x0099A2F0.
++// Compiler-generated in Ego_r.pdb and FableWin.pdb; written out here, as the definition of the row.
++#define FABLE_RETAIL_PASS22_TRIANGLE_ORIGINAL_COMPLETE_DECLARATIONS
++#define FABLE_RETAIL_CTRIANGLESTRIPIFIERBASE_CTOR_DECL
++#include "engine/CTriangleStripifier2.h"
+ 
+ CTriangleStripifierBase::CTriangleStripifierBase()
+-    : CBaseClassNonCopyable()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b7/CTriangleStripifier2_CTriangleStripifier2_00b7add0.cpp b/rebuild/src/compiled/00/b7/CTriangleStripifier2_CTriangleStripifier2_00b7add0.cpp
+index 31ba717..1707120 100644
+--- a/rebuild/src/compiled/00/b7/CTriangleStripifier2_CTriangleStripifier2_00b7add0.cpp
++++ b/rebuild/src/compiled/00/b7/CTriangleStripifier2_CTriangleStripifier2_00b7add0.cpp
+@@ -1,25 +1,11 @@
+-// CTriangleStripifier2::CTriangleStripifier2() -- base CBase() then this class's vtable
++// CTriangleStripifier2::CTriangleStripifier2() -- the base constructors, then this class's table
+ // Leaf: ??0CTriangleStripifier2@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B7ADD0, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CTriangleStripifier2::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A331C
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                           // 0x0099A2F0
+-};
+-
+-struct CTriangleStripifier2 : CBaseClassNonCopyable {
+-    CTriangleStripifier2();
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B7ADD0, 18 bytes. Class table 0x012A331C (2 slots). Callee: CBaseClassNonCopyable 0x0099A2F0; the constructor of CTriangleStripifierBase is expanded and its store dropped.
++// Compiler-generated in Ego_r.pdb and FableWin.pdb; written out here, as the definition of the row.
++#define FABLE_RETAIL_PASS22_TRIANGLE_ORIGINAL_COMPLETE_DECLARATIONS
++#define FABLE_RETAIL_CTRIANGLESTRIPIFIER2_CTOR_DECL
++#include "engine/CTriangleStripifier2.h"
+ 
+ CTriangleStripifier2::CTriangleStripifier2()
+-    : CBaseClassNonCopyable()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CEnginePrimitiveChangerManager_00bc5570.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CEnginePrimitiveChangerManager_00bc5570.cpp
+index 5708730..213e84f 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CEnginePrimitiveChangerManager_00bc5570.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CEnginePrimitiveChangerManager_00bc5570.cpp
+@@ -1,39 +1,19 @@
+-// CEnginePrimitiveChangerManager::CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes) -- base CEnginePrimitiveManager(scenes), then add the "EnableChangingPrimitives" console variable
++// CEnginePrimitiveChangerManager::CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes) -- base constructor, then add the "EnableChangingPrimitives" console variable
+ // Leaf: ??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00bc5570, 62 bytes, thiscall, `ret 4`, no EH frame.
+-// Identity (proven): it stores vtable 0x012A65D4 (RTTI .?AVCEnginePrimitiveChangerManager@@, direct base CEnginePrimitiveManager by rtti_bases) and registers "EnableChangingPrimitives" (0x012A6608); Ego_r.pdb / FableWin.pdb have ??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z; caller CEnginePrimitiveRenderer::CEnginePrimitiveRenderer 0x00B33B50.
+-// Callees: CEnginePrimitiveManager::CEnginePrimitiveManager(CArray<CEngineScene*>&) 0x00BACDB0, CCharString::CCharString(const char*, long) 0x0099EBF0 /
+-//   ~CCharString 0x0099EAE0, CEnginePrimitiveManager::AddEnableConsoleVariable(const CCharString&) 0x00BACD80 (the Ego_r.pdb
+-//   name; a retail no-op, `ret 4`).
+-// Shape (family L115): the literal goes through the implicit const char* -> const CCharString& conversion; the temporary
+-//   lives in the dead argument slot. Classes as in the landed CEnginePrimitiveManager2DSprites constructor 0x00BAD040.
+-// Kit N1_E1EN (PLAN3 E1, round 11): both PDBs' type records mark ~CEnginePrimitiveChangerManager, ~CEnginePrimitiveManager and
+-//   ~CEnginePrimitiveRenderUtil `public virtual compiler-generated`. The local model now declares none of them: CEnginePrimitiveManager sits on
+-//   the shared engine/CEnginePrimitiveRenderUtil.h (opt-in FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR) over CBaseClassNonCopyable, so
+-//   this unit's ??_GCEnginePrimitiveChangerManager (EQ at 0x00BC5E10, its Option S thin row) calls ~CBaseClassNonCopyable 0x0099A300 as
+-//   retail does. The constructor's bytes are unchanged.
+-class CCharString { public:
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                // 0x0099EAE0
+-    void* m_pData;
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC5570, 62 bytes, thiscall, `ret 4`, no EH frame. Class table 0x012A65D4 (RTTI .?AVCEnginePrimitiveChangerManager@@), 13 slots.
++// Callees: CEnginePrimitiveManager::CEnginePrimitiveManager(CArray<CEngineScene*>&) 0x00BACDB0, CCharString 0x0099EBF0 / 0x0099EAE0,
++//   CEnginePrimitiveManager::AddEnableConsoleVariable(const CCharString&) 0x00BACD80 (the Ego_r.pdb name; a retail no-op, `ret 4`).
++// Shape (family L115): the literal goes through the implicit const char* -> const CCharString& conversion; the temporary lives in the dead argument slot.
++// Destructors: both PDBs flag those of this class, CEnginePrimitiveManager and CEnginePrimitiveRenderUtil as compiler-generated, so the deleting destructor 0x00BC5E10
++//   (a thin row on this unit) calls ~CBaseClassNonCopyable 0x0099A300, as retail does.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+-#include "engine/CEnginePrimitiveRenderUtil.h"
+-template <class T> class CArray;
+-class CEngineScene;
+-
+-class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
+-    CArray<CEngineScene*>* SceneList;              // +0x04
+-    bool                   Enable;                 // +0x08
+-    CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+-    void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
+-};
+-class CEnginePrimitiveChangerManager : public CEnginePrimitiveManager { public:   // vtable 0x012A65D4
+-    CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes);
+-};
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVECHANGERMANAGER_IMPLICIT_DTOR
++#include "engine/CEnginePrimitiveChangerManager.h"
+ 
+ CEnginePrimitiveChangerManager::CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes)
+     : CEnginePrimitiveManager(scenes)
+ {
+     AddEnableConsoleVariable("EnableChangingPrimitives");
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_CEnginePrimitiveGroupManager_00bc61f0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_CEnginePrimitiveGroupManager_00bc61f0.cpp
+index 7667839..8e79fb9 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_CEnginePrimitiveGroupManager_00bc61f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_CEnginePrimitiveGroupManager_00bc61f0.cpp
+@@ -1,30 +1,18 @@
++// CEnginePrimitiveGroupManager::CEnginePrimitiveGroupManager(CArray<CEngineScene*>& scenes) -- the base constructor, then this class's table
+ // Leaf: ??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+-// CEnginePrimitiveGroupManager::CEnginePrimitiveGroupManager(void*) -- base CEnginePrimitiveManagerOcclusionBase(argument) then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC61F0, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CEnginePrimitiveManagerOcclusionBase::CEnginePrimitiveManagerOcclusionBase ; mov dword ptr [esi],offset CEnginePrimitiveGroupManager::`vftable' ; mov eax,esi ; pop esi ; ret 4
+-// One-argument constructor of a polymorphic class that only forwards the argument to its base
+-// constructor @ 0x00B90270; the compiler then stores this class's vtable (0x012A66AC, named
+-// through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.
+-
+-// NF83 (round 7, q11043 binder + own leaf): both constructors take the scene array by reference as both PDBs spell them
+-//   (??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z, ??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z);
+-//   in-place parameter edit of the pre-existing local models (engine/CArray.h for the type).
+-#include "engine/CArray.h"
+-class CEngineScene;
+-struct CEnginePrimitiveManagerOcclusionBase {
+-    virtual void v00();
+-    CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);   // 0x00B90270 (Ego_r.pdb / FableWin.pdb AAV?$CArray@PAVCEngineScene@@@@)
+-};
+-
+-class CEnginePrimitiveGroupManager : public CEnginePrimitiveManagerOcclusionBase { public:
+-    virtual void v00();
+-    CEnginePrimitiveGroupManager(CArray<CEngineScene*>& scenes);
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC61F0, 25 bytes. Class table 0x012A66AC (13 slots). Name: Ego_r.pdb and FableWin.pdb.
++// Callee: CEnginePrimitiveManagerOcclusionBase::CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>&) 0x00B90270.
++// Destructors: compiler-generated in both PDBs; the deleting destructor 0x00BC67B0 calls that of the base, 0x00B38590, directly.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVEGROUPMANAGER_IMPLICIT_DTOR
++#include "engine/CEnginePrimitiveGroupManager.h"
+ 
+ CEnginePrimitiveGroupManager::CEnginePrimitiveGroupManager(CArray<CEngineScene*>& scenes)
+     : CEnginePrimitiveManagerOcclusionBase(scenes)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
+index d6cf800..34be542 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_scalardeletingdestructor_00bc67b0.cpp
+@@ -1,14 +1,5 @@
+-class CEnginePrimitiveGroupManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveGroupManager_dtor(CEnginePrimitiveGroupManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveGroupManager_scalar_deleting_destructor(CEnginePrimitiveGroupManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveGroupManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CEnginePrimitiveGroupManager::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A66AC: run the destructor of the base 0x00B38590, then free the object when flag bit 0 is set
++// Leaf: ??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC67B0.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BC61F0, included below with no code of its own (Option S).
++#include "../src/compiled/00/bc/CEnginePrimitiveGroupManager_CEnginePrimitiveGroupManager_00bc61f0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp b/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp
+index 8ff16c0..a78720f 100644
+--- a/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp
++++ b/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp
+@@ -1,23 +1,16 @@
+-// CShaderConstantRange::CShaderConstantRange(long first, long count) -- CBase, the first register at +4, own vtable, the count at +8
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDAF80, length 34 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0129A04C = CShaderConstantRange (rtti-vtables.tsv); the chunk
+-// label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
+-// Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
+-// second at +8 after it; `ret 8`.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++// CShaderConstantRange::CShaderConstantRange(long offset, unsigned long count) -- the base, the first register and the number of registers
++// Leaf: ??0CShaderConstantRange@@QAE@JK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAF80, 34 bytes, `ret 8`. Class table 0x0129A04C (one slot). Name: Ego_r.pdb and FableWin.pdb.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0.
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#include "engine/CShaderConstantRange.h"
+ 
+-struct __declspec(novtable) CShaderConstantRangeBase : CBaseClass {
+-    long m_first;                             // +0x04
+-    CShaderConstantRangeBase(long first) : CBaseClass(), m_first(first) { }
+-};
+-
+-class CShaderConstantRange : public CShaderConstantRangeBase { public:      // vtable 0x0129A04C
+-    long m_count;                             // +0x08
+-    virtual void v00();
+-    CShaderConstantRange(long first, long count);
+-};
+-
+-CShaderConstantRange::CShaderConstantRange(long first, long count)
+-    : CShaderConstantRangeBase(first), m_count(count)
++#pragma inline_depth(0)
++namespace {
++void* ReferenceConstructor(long offset, unsigned long count)   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes it out of line
+ {
+-}
+\ No newline at end of file
++    return new CShaderConstantRange(offset, count);
++}
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp
+index 922fd7f..4c8e990 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp
+@@ -1,35 +1,16 @@
+-// CEngineVSConstantLayoutParticles::CEngineVSConstantLayoutParticles() -- constructor over CEngineVSConstantLayoutLights: own vtable, then the particle constant range (register 0x26, 0x3a registers) assigned from a CShaderConstantRange temporary
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDAFF0, length 74 bytes (the oracle row carries 6 bytes of int3 padding).
+-// Callees: CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights @ 0x00BDB400, CBaseClass::CBaseClass @ 0x0099A2D0 and CBaseClass::~CBaseClass
+-// @ 0x0099A2E0 on the 12-byte stack temporary (`sub esp,0Ch`, `lea ecx,[esp+4]`). This class's vtable is 0x012A7CC8 (rtti-vtables.tsv:
+-// CEngineVSConstantLayoutParticles); the temporary's vtable 0x0129A04C is CShaderConstantRange (rtti-vtables.tsv) -- a CBaseClass-derived
+-// {start, count} record whose implicit assignment copies the two words (`mov [esi+14h],ecx ; mov [esi+18h],eax`) interleaved with the
+-// temporary's own stores, before its destructor (inline: the dead derived vtable store, then the out-of-line CBaseClass destructor).
+-// The range being assigned lives in the base layout at +0x10 (the base constructor builds the one at +0x104 the same way); the engine
+-// header (CEngineVSConstantLayoutParticles.h) is a flattened 0x150-byte pad, so the members are modelled locally.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CShaderConstantRange : public CBaseClass { public:         // vtable 0x0129A04C: a register range {first register, register count}
+-    long m_firstRegister;                          // +0x04
+-    long m_registerCount;                          // +0x08
+-    CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+-};
+-
+-struct CEngineVSConstantLayoutLights {             // 0x150 bytes; the named ranges of the vertex-shader constant layout
+-    virtual void v00();
+-    unsigned char        _pad0[0xc];               // +0x04..+0x10
+-    CShaderConstantRange ParticleRange;            // +0x10 (vptr +0x10, first +0x14, count +0x18)
+-    unsigned char        _pad1[0x150 - 0x1c];
+-    CEngineVSConstantLayoutLights();               // 0x00BDB400
+-};
+-
+-struct CEngineVSConstantLayoutParticles : CEngineVSConstantLayoutLights {   // vtable 0x012A7CC8
+-    virtual void v00();
+-    CEngineVSConstantLayoutParticles();
+-};
++// CEngineVSConstantLayoutParticles::CEngineVSConstantLayoutParticles() -- run the base constructor, then name the registers this layout uses
++// Leaf: ??0CEngineVSConstantLayoutParticles@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAFF0. Name: Ego_r.pdb and FableWin.pdb. Class table 0x012A7CC8; the base is the one of the type descriptor.
++// Callees: CEngineVSConstantLayoutLights 0x00BDB400, CBaseClass 0x0099A2D0 and ~CBaseClass 0x0099A2E0 for each temporary range.
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT_SETTERS_INLINE
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTPARTICLES
++#include "engine/CEngineVSConstantLayoutParticles.h"
+ 
+ CEngineVSConstantLayoutParticles::CEngineVSConstantLayoutParticles()
+-    : CEngineVSConstantLayoutLights()
+ {
+-    ParticleRange = CShaderConstantRange(0x26, 0x3a);
+-}
+\ No newline at end of file
++    SetUser(CShaderConstantRange(0x26, 0x3a));
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_scalardeletingdestructor_00bdb060.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_scalardeletingdestructor_00bdb060.cpp
+index b8c31f8..b9923f8 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_scalardeletingdestructor_00bdb060.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_scalardeletingdestructor_00bdb060.cpp
+@@ -1,14 +1,5 @@
+-struct CEngineVSConstantLayoutParticles {
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineVSConstantLayoutParticles_dtor(CEngineVSConstantLayoutParticles* particles);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineVSConstantLayoutParticles_scalar_deleting_destructor(CEngineVSConstantLayoutParticles* particles, int edx_unused, unsigned int flags)
+-{
+-    CEngineVSConstantLayoutParticles_dtor(particles);
+-    if (flags & 1)
+-        operator delete(particles);
+-    return particles;
+-}
+\ No newline at end of file
++// CEngineVSConstantLayoutParticles::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A7CC8: run the destructor, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB060.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BDAFF0, included below with no code of its own (Option S).
++#include "../src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp
+index 2cdca49..9c9c477 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp
+@@ -1,47 +1,20 @@
+-// CEngineVSConstantLayoutRepeatedMesh::CEngineVSConstantLayoutRepeatedMesh() -- constructor over CVertexShaderConstantLayout: own vtable, four empty CShaderConstantRange members, then the lighting-result, object-matrix/offset and user register ranges assigned from temporaries
+-// Leaf: ??0CEngineVSConstantLayoutRepeatedMesh
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDB080, length 384 bytes.
+-// Callees: CVertexShaderConstantLayout::CVertexShaderConstantLayout @ 0x00BDBB70, CBaseClass::CBaseClass @ 0x0099A2D0
+-//   (members and temporaries), CBaseClass::~CBaseClass @ 0x0099A2E0 (temporaries).
+-// Identity: vtable 0x012A7CE4 = CEngineVSConstantLayoutRepeatedMesh, 0x0129A04C = CShaderConstantRange (rtti-vtables.tsv);
+-//   same range model as the landed sibling constructors 0x00BDAFF0 / 0x00BDB260 and 0x00BDB400 (this chunk).
+-// Layout: Ego_r.pdb CEngineVSConstantLayoutRepeatedMesh (0x180) puts LightingResults at +0x150; retail builds the four
+-//   ranges at +0x14c/+0x158/+0x164/+0x170 (sizeof 0x17c), so the retail CVertexShaderConstantLayout base ends at 0x14c.
+-//   User (+0x10) is the base's user range. engine/CEngineVSConstantLayoutRepeatedMesh.h is a flattened pad: modelled locally.
+-// Shape: the default range constructor zeroes both words after the base ctor; each assignment builds the stack temporary,
+-//   copies its two words and runs the implicit derived destructor (out-of-line base dtor only).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CShaderConstantRange : public CBaseClass { public:         // vtable 0x0129A04C: a register range {first register, register count}
+-    long m_firstRegister;                          // +0x04
+-    long m_registerCount;                          // +0x08
+-    CShaderConstantRange() : CBaseClass(), m_firstRegister(0), m_registerCount(0) { }
+-    CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+-};
+-
+-namespace N_00bdbb70 { struct CVertexShaderConstantLayout {               // retail 0x14c bytes
+-    virtual void v00();
+-    unsigned char        _pad04[0xc];              // +0x04 Reserved
+-    CShaderConstantRange User;                     // +0x10
+-    unsigned char        _pad1c[0x14c - 0x1c];     // +0x1c the remaining ranges
+-    CVertexShaderConstantLayout();                 // 0x00BDBB70
+-}; } using N_00bdbb70::CVertexShaderConstantLayout;
+-
+-class CEngineVSConstantLayoutRepeatedMesh : public CVertexShaderConstantLayout { public:   // vtable 0x012A7CE4
+-    CShaderConstantRange LightingResults;          // +0x14c
+-    CShaderConstantRange MainLightLightingResults; // +0x158
+-    CShaderConstantRange ObjectMatricies;          // +0x164
+-    CShaderConstantRange ObjectOffsets;            // +0x170
+-    virtual void v00();
+-    CEngineVSConstantLayoutRepeatedMesh();
+-};
++// CEngineVSConstantLayoutRepeatedMesh::CEngineVSConstantLayoutRepeatedMesh() -- run the base constructor, then name the registers this layout uses
++// Leaf: ??0CEngineVSConstantLayoutRepeatedMesh@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB080. Name: Ego_r.pdb and FableWin.pdb. Class table 0x012A7CE4; the base is the one of the type descriptor.
++// Callees: CEngineVSConstantLayoutBasic 0x00BDBB70, CBaseClass 0x0099A2D0 and ~CBaseClass 0x0099A2E0 for each temporary range.
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT_SETTERS_INLINE
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTREPEATEDMESH
++#include "engine/CEngineVSConstantLayoutRepeatedMesh.h"
+ 
+ CEngineVSConstantLayoutRepeatedMesh::CEngineVSConstantLayoutRepeatedMesh()
+-    : CVertexShaderConstantLayout()
+ {
+     LightingResults = CShaderConstantRange(0x33, 0x10);
+     MainLightLightingResults = CShaderConstantRange(0x43, 0x10);
+     ObjectMatricies = CShaderConstantRange(0x13, 0x10);
+     ObjectOffsets = CShaderConstantRange(0x23, 0x10);
+-    User = CShaderConstantRange(0x53, 0xd);
+-}
+\ No newline at end of file
++    SetUser(CShaderConstantRange(0x53, 0xd));
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_scalardeletingdestructor_00bdb220.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_scalardeletingdestructor_00bdb220.cpp
+index 0a88eef..eceb187 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_scalardeletingdestructor_00bdb220.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_scalardeletingdestructor_00bdb220.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineVSConstantLayoutRepeatedMesh { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineVSConstantLayoutRepeatedMesh::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineVSConstantLayoutRepeatedMesh::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A7CE4: run the destructor, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB220.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BDB080, included below with no code of its own (Option S).
++#include "../src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_CEngineVSConstantLayoutLightsBones_00bdb260.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_CEngineVSConstantLayoutLightsBones_00bdb260.cpp
+index 96cda25..9e27daa 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_CEngineVSConstantLayoutLightsBones_00bdb260.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_CEngineVSConstantLayoutLightsBones_00bdb260.cpp
+@@ -1,39 +1,17 @@
+-// CEngineVSConstantLayoutLightsBones::CEngineVSConstantLayoutLightsBones() -- constructor over CEngineVSConstantLayoutLights: own vtable, then the bone range (register 0x26, 0x36 registers) and the particle range (register 0x5c, 4 registers) assigned from CShaderConstantRange temporaries
+-// Leaf: ??0CEngineVSConstantLayoutLightsBones
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDB260, length 130 bytes (+ int3 padding).
+-// Callees: CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights @ 0x00BDB400, CBaseClass::CBaseClass @ 0x0099A2D0 and
+-// CBaseClass::~CBaseClass @ 0x0099A2E0 (twice each, on the 12-byte stack temporary). Vtables: 0x012A7D04 =
+-// CEngineVSConstantLayoutLightsBones, 0x0129A04C = CShaderConstantRange (rtti-vtables.tsv).
+-// Model reused from the landed sibling CEngineVSConstantLayoutParticles::CEngineVSConstantLayoutParticles @ 0x00BDAFF0: a
+-// CBaseClass-derived {first register, register count} range whose implicit assignment copies the two words interleaved
+-// with the temporary's own stores, then the temporary's destructor. The ranges live in the base layout at +0xd4 and +0x10;
+-// the engine header (engine/CEngineVSConstantLayoutLightsBones.h) is a flattened 0x150-byte pad, so they are modelled locally.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CShaderConstantRange : public CBaseClass { public:         // vtable 0x0129A04C
+-    long m_firstRegister;                          // +0x04
+-    long m_registerCount;                          // +0x08
+-    CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+-};
+-
+-struct CEngineVSConstantLayoutLights {             // 0x150 bytes
+-    virtual void v00();
+-    unsigned char        _pad0[0xc];               // +0x04..+0x10
+-    CShaderConstantRange ParticleRange;            // +0x10 (first +0x14, count +0x18)
+-    unsigned char        _pad1c[0xb8];             // +0x1c..+0xd4
+-    CShaderConstantRange BoneRange;                // +0xd4 (first +0xd8, count +0xdc)
+-    unsigned char        _pad1[0x150 - 0xe0];
+-    CEngineVSConstantLayoutLights();               // 0x00BDB400
+-};
+-
+-class CEngineVSConstantLayoutLightsBones : public CEngineVSConstantLayoutLights { public:   // vtable 0x012A7D04
+-    virtual void v00();
+-    CEngineVSConstantLayoutLightsBones();
+-};
++// CEngineVSConstantLayoutLightsBones::CEngineVSConstantLayoutLightsBones() -- run the base constructor, then name the registers this layout uses
++// Leaf: ??0CEngineVSConstantLayoutLightsBones@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB260. Name: Ego_r.pdb and FableWin.pdb. Class table 0x012A7D04; the base is the one of the type descriptor.
++// Callees: CEngineVSConstantLayoutLights 0x00BDB400, CBaseClass 0x0099A2D0 and ~CBaseClass 0x0099A2E0 for each temporary range.
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT_SETTERS_INLINE
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTSBONES
++#include "engine/CEngineVSConstantLayoutLightsBones.h"
+ 
+ CEngineVSConstantLayoutLightsBones::CEngineVSConstantLayoutLightsBones()
+-    : CEngineVSConstantLayoutLights()
+ {
+-    BoneRange = CShaderConstantRange(0x26, 0x36);
+-    ParticleRange = CShaderConstantRange(0x5c, 4);
+-}
+\ No newline at end of file
++    SetBoneMatrices(CShaderConstantRange(0x26, 0x36));
++    SetUser(CShaderConstantRange(0x5c, 4));
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_scalardeletingdestructor_00bdb310.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_scalardeletingdestructor_00bdb310.cpp
+index 2d79700..f170c91 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_scalardeletingdestructor_00bdb310.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_scalardeletingdestructor_00bdb310.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineVSConstantLayoutLightsBones { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineVSConstantLayoutLightsBones::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineVSConstantLayoutLightsBones::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A7D04: run the destructor, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB310.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BDB260, included below with no code of its own (Option S).
++#include "../src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_CEngineVSConstantLayoutLightsBones_00bdb260.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
+index f30116e..57c36b1 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
+@@ -1,57 +1,23 @@
+-// CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights() -- constructor over CVertexShaderConstantLayout: own vtable, then the spotlight, light-array, light-globals and user register ranges assigned from CShaderConstantRange temporaries and LightSize = 2
+-// Leaf: ??0CEngineVSConstantLayoutLights
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDB400, length 384 bytes (with int3 padding; body 0x172).
+-// Callees: CVertexShaderConstantLayout::CVertexShaderConstantLayout @ 0x00BDBB70 (manifest "CVertexShaderConstantLayout_Initialize"),
+-//   CBaseClass::CBaseClass @ 0x0099A2D0 and CBaseClass::~CBaseClass @ 0x0099A2E0 (once per temporary).
+-// Identity: vtable 0x012A7D24 = CEngineVSConstantLayoutLights; the temporaries' vtable 0x0129A04C = CShaderConstantRange
+-//   (rtti-vtables.tsv). The landed CEngineVSConstantLayoutLightsBones (0x00BDB260) and CEngineVSConstantLayoutParticles
+-//   (0x00BDAFF0) constructors call this one and use the same range model.
+-// Layout: Ego_r.pdb CVertexShaderConstantLayout (0x150 bytes, retail offsets equal): User +0x10, LightSize +0x4c,
+-//   LightArray +0x50, LightGlobals +0x5c, LightAttenuations +0x68, ShadowedSpotlightFalloffTransform +0x104,
+-//   ShadowedSpotlightAttenuation +0x110, ShadowedSpotlightColour +0x11c (CShaderConstantRange = CBaseClass vptr +
+-//   {first register, register count}). engine/CEngineVSConstantLayoutLights.h is a flattened 0x150-byte pad, so the
+-//   members are modelled locally.
+-// Shape: each `Range = CShaderConstantRange(first, count);` builds the 12-byte stack temporary, copies its two words
+-//   (interleaved with the temporary's stores), then runs the implicit derived destructor (the out-of-line base dtor only).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CShaderConstantRange : public CBaseClass { public:         // vtable 0x0129A04C: a register range {first register, register count}
+-    long m_firstRegister;                          // +0x04
+-    long m_registerCount;                          // +0x08
+-    CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+-};
+-
+-namespace N_00bdbb70 { struct CVertexShaderConstantLayout {               // 0x150 bytes
+-    virtual void v00();
+-    unsigned char        _pad04[0xc];                          // +0x04 Reserved
+-    CShaderConstantRange User;                                 // +0x10
+-    unsigned char        _pad1c[0x4c - 0x1c];                  // +0x1c Compression, Ambient, FogColour, CameraPos
+-    long                 LightSize;                            // +0x4c
+-    CShaderConstantRange LightArray;                           // +0x50
+-    CShaderConstantRange LightGlobals;                         // +0x5c
+-    CShaderConstantRange LightAttenuations;                    // +0x68
+-    unsigned char        _pad74[0x104 - 0x74];                 // +0x74 matrices, texture transforms, bones, shadow transforms
+-    CShaderConstantRange ShadowedSpotlightFalloffTransform;    // +0x104
+-    CShaderConstantRange ShadowedSpotlightAttenuation;         // +0x110
+-    CShaderConstantRange ShadowedSpotlightColour;              // +0x11c
+-    unsigned char        _pad128[0x150 - 0x128];               // +0x128 screen-space transforms, ReservedPresets
+-    CVertexShaderConstantLayout();                             // 0x00BDBB70
+-}; } using N_00bdbb70::CVertexShaderConstantLayout;
+-
+-struct CEngineVSConstantLayoutLights : CVertexShaderConstantLayout {   // vtable 0x012A7D24
+-    virtual void v00();
+-    CEngineVSConstantLayoutLights();
+-};
++// CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights() -- run the base constructor, then name the registers this layout uses
++// Leaf: ??0CEngineVSConstantLayoutLights@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB400. Name: Ego_r.pdb and FableWin.pdb. Class table 0x012A7D24; the base is the one of the type descriptor.
++// Callees: CEngineVSConstantLayoutBasic 0x00BDBB70, CBaseClass 0x0099A2D0 and ~CBaseClass 0x0099A2E0 for each temporary range.
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT_SETTERS_INLINE
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
++#define FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
++#include "engine/CEngineVSConstantLayoutLights.h"
+ 
+ CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights()
+-    : CVertexShaderConstantLayout()
+ {
+-    ShadowedSpotlightFalloffTransform = CShaderConstantRange(0xf, 3);
+-    ShadowedSpotlightAttenuation = CShaderConstantRange(0x24, 1);
+-    ShadowedSpotlightColour = CShaderConstantRange(0x25, 1);
+-    LightArray = CShaderConstantRange(0x13, 0xc);
+-    LightAttenuations = CShaderConstantRange(0x1f, 4);
+-    LightGlobals = CShaderConstantRange(0x23, 1);
+-    LightSize = 2;
+-    User = CShaderConstantRange(0x26, 0x3a);
+-}
+\ No newline at end of file
++    SetShadowedSpotlightFalloffTransform(CShaderConstantRange(0xf, 3));
++    SetShadowedSpotlightAttenuation(CShaderConstantRange(0x24, 1));
++    SetShadowedSpotlightColour(CShaderConstantRange(0x25, 1));
++    SetLightArray(CShaderConstantRange(0x13, 0xc));
++    SetLightAttenuations(CShaderConstantRange(0x1f, 4));
++    SetLightGlobals(CShaderConstantRange(0x23, 1));
++    SetLightSize(2);
++    SetUser(CShaderConstantRange(0x26, 0x3a));
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp
+index 93e91c3..a03a15d 100644
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_scalardeletingdestructor_00bdb5a0.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEngineVSConstantLayoutLights { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineVSConstantLayoutLights::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineVSConstantLayoutLights::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A7D24: run the destructor, then free the object when flag bit 0 is set
++// Leaf: ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB5A0.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BDB400, included below with no code of its own (Option S).
++#include "../src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp"
+diff --git a/rebuild/include/engine/CEngineLayerRenderer.h b/rebuild/include/engine/CEngineLayerRenderer.h
+index a82ab8b..abb90d2 100644
+--- a/rebuild/include/engine/CEngineLayerRenderer.h
++++ b/rebuild/include/engine/CEngineLayerRenderer.h
+@@ -18,8 +18,12 @@ class CEngineComponent;
+ class CEngineComponentParams;
+ class CEngineLayerRenderer : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CENGINELAYERRENDERER_CTOR_DECL   // opt-in: the row 0x00B29720 defines the constructor
++    CEngineLayerRenderer(EEngineRenderLayer layer, ERenderRenderLayerFlags flags, unsigned long scene_filter_flags);
++#else
+     CEngineLayerRenderer(EEngineRenderLayer layer, ERenderRenderLayerFlags flags, unsigned long scene_filter_flags)
+         : Layer(layer), Flags(flags), SceneFilterFlags(scene_filter_flags) { }
++#endif
+     virtual ~CEngineLayerRenderer();                                     // ??1CEngineLayerRenderer@@UAE@XZ
+     virtual void Render(const CEngineComponentParams& params);           // ?Render@CEngineLayerRenderer@@UAEXABVCEngineComponentParams@@@Z
+     void AddComponent(CEngineComponent* component);                      // 0x00B2AC80 ?AddComponent@CEngineLayerRenderer@@QAEXPAVCEngineComponent@@@Z
+@@ -30,5 +34,5 @@ private:
+     unsigned long            SceneFilterFlags;                           // +0x0c
+     CArray<CEngineComponent*> Components;                                // +0x10
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineLayerRenderer) == 0x1c);
++FABLE_STATIC_ASSERT_AT(33, sizeof(CEngineLayerRenderer) == 0x1c);
+ #endif // FABLE_ENGINE_CENGINELAYERRENDERER_H
+diff --git a/rebuild/include/engine/CEngineLocalDetailGenerator.h b/rebuild/include/engine/CEngineLocalDetailGenerator.h
+index e5b5e3f..c01bda1 100644
+--- a/rebuild/include/engine/CEngineLocalDetailGenerator.h
++++ b/rebuild/include/engine/CEngineLocalDetailGenerator.h
+@@ -10,11 +10,37 @@
+ #include "rebuild_abi.h"
+ #include "engine/CEngineComponent.h"
+ class CEngineInit;
++#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
++#include "engine/CArray.h"
++class CLocalDetailObjectCollectionType;
++#endif
+ class CEngineLocalDetailGenerator : public CEngineComponent {
+ public:
+     CEngineLocalDetailGenerator(bool);         // 0x00B59B60 ??0CEngineLocalDetailGenerator@@QAE@_N@Z
++#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
++    // Opt-in (row 0x00B59B60): the destructor, the overrides of slots 1 and 3 (table 0x012A2588) and the members that its constructor sets, with the names of both PDBs. No layout change.
++    virtual ~CEngineLocalDetailGenerator();                                                  // slot 0, 0x00B59BE0
++    virtual void FrameStart(const CEngineComponentParams& params);                          // slot 1, 0x00B59A30
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);            // slot 3, 0x00B599C0
++#endif
+     virtual unsigned long PeekSceneFilterFlags() const;
+-#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_ZSPRITE_PASS26
++#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
++private:
++    struct CRuntimeFadeDistanceModiferTableEntry {
++        float DistanceClampMin;
++        float DistanceFactor;
++    };
++    CArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;     // +0x0c
++    unsigned char _pad_0x18[0xc];                                        // +0x18 (retail has 12 bytes for the 0x40 of Ego_r.pdb; not modelled)
++    bool  ZSpriteGenerationEnabled;                                      // +0x24
++    long  StippleAlphaMeshBias;                                          // +0x28
++    long  RepeatedMeshBatchSize;                                         // +0x2c
++    float LocalDetailMaxUpdateTime;                                      // +0x30
++    bool  LocalDetailEnabled;                                            // +0x34
++    bool  DynamicUpdateEnabled;                                          // +0x35
++    long  MinimumFileBlockSize;                                          // +0x38
++    CRuntimeFadeDistanceModiferTableEntry RuntimeFadeDistanceModiferTable[8];   // +0x3c
++#elif defined(FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_ZSPRITE_PASS26)
+     // Overlay opt-in (row 0x00BAA870): FableWin.pdb inline ?PeekZSpriteGenerationEnabled@CEngineLocalDetailGenerator@@QBE_NXZ; Ego_r.pdb
+     // ZSpriteGenerationEnabled at retail +0x24 (0x00BAA944 reads [g_pLocalDetailGenerator]+24h; the landed 0x00B59B60 ctor stores it there).
+     bool PeekZSpriteGenerationEnabled() const { return ZSpriteGenerationEnabled; }
+diff --git a/rebuild/include/engine/CEnginePrimitiveChangerManager.h b/rebuild/include/engine/CEnginePrimitiveChangerManager.h
+index 6764c2c..733a2e1 100644
+--- a/rebuild/include/engine/CEnginePrimitiveChangerManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveChangerManager.h
+@@ -6,12 +6,14 @@
+ class CEnginePrimitiveChangerManager : public CEnginePrimitiveManager {
+ public:
+     CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes);   // 0x00BC5570
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVECHANGERMANAGER_IMPLICIT_DTOR   // opt-in (row 0x00BC5570): both PDBs flag the destructor as compiler-generated
+     virtual ~CEnginePrimitiveChangerManager();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);   // slot 1, 0x00BC5B70
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // slot 2, 0x00BC5BC0
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& primitive, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // slot 7, 0x00BC5970
+     virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase& primitive);   // slot 8, 0x00BC5A20
+     virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase& primitive, const C3DVector& position, unsigned long flags);   // slot 9, 0x00BC5820
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveChangerManager) == 0xc);
++FABLE_STATIC_ASSERT_AT(16, sizeof(CEnginePrimitiveChangerManager) == 0xc);
+ #endif
+diff --git a/rebuild/include/engine/CEnginePrimitiveGroupManager.h b/rebuild/include/engine/CEnginePrimitiveGroupManager.h
+index f87c351..7aca6f5 100644
+--- a/rebuild/include/engine/CEnginePrimitiveGroupManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveGroupManager.h
+@@ -7,12 +7,14 @@
+ class CEnginePrimitiveGroupManager : public CEnginePrimitiveManagerOcclusionBase {
+ public:
+     CEnginePrimitiveGroupManager(CArray<CEngineScene*>& scenes);   // 0x00BC61F0
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEGROUPMANAGER_IMPLICIT_DTOR   // opt-in (row 0x00BC61F0): both PDBs flag the destructor as compiler-generated
+     virtual ~CEnginePrimitiveGroupManager();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);   // slot 1, 0x00BC64F0
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // slot 2, 0x00BC6540
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& primitive, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // slot 7, 0x00BC6340
+     virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase& primitive);   // slot 8, 0x00BC6210
+     virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase& primitive, const C3DVector& position, unsigned long flags);   // slot 9, 0x00BC6270
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveGroupManager) == 0x20);
++FABLE_STATIC_ASSERT_AT(17, sizeof(CEnginePrimitiveGroupManager) == 0x20);
+ #endif
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerOcclusionBase.h b/rebuild/include/engine/CEnginePrimitiveManagerOcclusionBase.h
+index f34e829..eb1b6cd 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerOcclusionBase.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerOcclusionBase.h
+@@ -19,7 +19,9 @@ class CMatrix3x4;
+ class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
+ public:
+     virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_IMPLICIT_DTOR   // opt-in (row 0x00BC61F0): both PDBs flag the destructor as compiler-generated
+     virtual ~CEnginePrimitiveManagerOcclusionBase();
++#endif
+ public:
+     CEnginePrimitiveManagerOcclusionBase(const CEnginePrimitiveManagerOcclusionBase&);
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene *>&);
+diff --git a/rebuild/include/engine/CEngineVSConstantLayoutBasic.h b/rebuild/include/engine/CEngineVSConstantLayoutBasic.h
+index 6291e6d..0848cc0 100644
+--- a/rebuild/include/engine/CEngineVSConstantLayoutBasic.h
++++ b/rebuild/include/engine/CEngineVSConstantLayoutBasic.h
+@@ -16,10 +16,12 @@
+ class CEngineVSConstantLayoutBasic : public CVertexShaderConstantLayout {
+ public:
+     CEngineVSConstantLayoutBasic();                                                  // 0x00BDBB70
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: no class table is stored, the deleting destructor calls the base destructor 0x0098D710
+     virtual ~CEngineVSConstantLayoutBasic();
++#endif
+     virtual CCharString PeekName() const;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutBasic) == 0x14c);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CEngineVSConstantLayoutBasic) == 0x14c);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+diff --git a/rebuild/include/engine/CEngineVSConstantLayoutLights.h b/rebuild/include/engine/CEngineVSConstantLayoutLights.h
+index fd1b30f..cfe6861 100644
+--- a/rebuild/include/engine/CEngineVSConstantLayoutLights.h
++++ b/rebuild/include/engine/CEngineVSConstantLayoutLights.h
+@@ -13,13 +13,24 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ #include "engine/CVertexShaderConstantLayout.h"
++#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC
++#endif
++#include "engine/CEngineVSConstantLayoutBasic.h"
++class CEngineVSConstantLayoutLights : public CEngineVSConstantLayoutBasic {
++#else
+ class CEngineVSConstantLayoutLights : public CVertexShaderConstantLayout {
++#endif
+ public:
+     CEngineVSConstantLayoutLights();                                                  // 0x00BDB400
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: no class table is stored, the deleting destructor calls the base destructor 0x0098D710
+     virtual ~CEngineVSConstantLayoutLights();
++#endif
+     virtual CCharString PeekName() const;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutLights) == 0x14c);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CEngineVSConstantLayoutLights) == 0x14c);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+diff --git a/rebuild/include/engine/CEngineVSConstantLayoutLightsBones.h b/rebuild/include/engine/CEngineVSConstantLayoutLightsBones.h
+index 7f0a300..a13707b 100644
+--- a/rebuild/include/engine/CEngineVSConstantLayoutLightsBones.h
++++ b/rebuild/include/engine/CEngineVSConstantLayoutLightsBones.h
+@@ -13,13 +13,24 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ #include "engine/CVertexShaderConstantLayout.h"
++#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
++#endif
++#include "engine/CEngineVSConstantLayoutLights.h"
++class CEngineVSConstantLayoutLightsBones : public CEngineVSConstantLayoutLights {
++#else
+ class CEngineVSConstantLayoutLightsBones : public CVertexShaderConstantLayout {
++#endif
+ public:
+     CEngineVSConstantLayoutLightsBones();
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: no class table is stored, the deleting destructor calls the base destructor 0x0098D710
+     virtual ~CEngineVSConstantLayoutLightsBones();
++#endif
+     virtual CCharString PeekName() const;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+@@ -33,8 +44,8 @@ public:
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineVSConstantLayoutLightsBones, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(36, sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
++FABLE_STATIC_ASSERT_AT(37, offsetof(CEngineVSConstantLayoutLightsBones, __vftable) == 0x0);
+ 
+ #endif // FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTSBONES
+ 
+diff --git a/rebuild/include/engine/CEngineVSConstantLayoutParticles.h b/rebuild/include/engine/CEngineVSConstantLayoutParticles.h
+index 74db99f..6bf2928 100644
+--- a/rebuild/include/engine/CEngineVSConstantLayoutParticles.h
++++ b/rebuild/include/engine/CEngineVSConstantLayoutParticles.h
+@@ -13,13 +13,24 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ #include "engine/CVertexShaderConstantLayout.h"
++#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
++#endif
++#include "engine/CEngineVSConstantLayoutLights.h"
++class CEngineVSConstantLayoutParticles : public CEngineVSConstantLayoutLights {
++#else
+ class CEngineVSConstantLayoutParticles : public CVertexShaderConstantLayout {
++#endif
+ public:
+     CEngineVSConstantLayoutParticles();                                                  // 0x00BDAFF0
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: no class table is stored, the deleting destructor calls the base destructor 0x0098D710
+     virtual ~CEngineVSConstantLayoutParticles();
++#endif
+     virtual CCharString PeekName() const;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutParticles) == 0x14c);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CEngineVSConstantLayoutParticles) == 0x14c);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+diff --git a/rebuild/include/engine/CEngineVSConstantLayoutRepeatedMesh.h b/rebuild/include/engine/CEngineVSConstantLayoutRepeatedMesh.h
+index 23e141b..8cb7d8a 100644
+--- a/rebuild/include/engine/CEngineVSConstantLayoutRepeatedMesh.h
++++ b/rebuild/include/engine/CEngineVSConstantLayoutRepeatedMesh.h
+@@ -14,18 +14,29 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ #include "engine/CVertexShaderConstantLayout.h"
++#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
++// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC
++#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC
++#endif
++#include "engine/CEngineVSConstantLayoutBasic.h"
++class CEngineVSConstantLayoutRepeatedMesh : public CEngineVSConstantLayoutBasic {
++#else
+ class CEngineVSConstantLayoutRepeatedMesh : public CVertexShaderConstantLayout {
++#endif
+ public:
+     CEngineVSConstantLayoutRepeatedMesh();
++#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: 0x00B3EB90 stores no class table
+     virtual ~CEngineVSConstantLayoutRepeatedMesh();
++#endif
+     virtual CCharString PeekName() const;
+     CShaderConstantRange LightingResults;                                // +0x14c
+     CShaderConstantRange MainLightLightingResults;                       // +0x158
+     CShaderConstantRange ObjectMatricies;                                // +0x164
+     CShaderConstantRange ObjectOffsets;                                  // +0x170
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutRepeatedMesh) == 0x17c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineVSConstantLayoutRepeatedMesh, ObjectMatricies) == 0x164);
++FABLE_STATIC_ASSERT_AT(27, sizeof(CEngineVSConstantLayoutRepeatedMesh) == 0x17c);
++FABLE_STATIC_ASSERT_AT(28, offsetof(CEngineVSConstantLayoutRepeatedMesh, ObjectMatricies) == 0x164);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+diff --git a/rebuild/include/engine/CShaderConstantRange.h b/rebuild/include/engine/CShaderConstantRange.h
+index 754e53f..73dbc27 100644
+--- a/rebuild/include/engine/CShaderConstantRange.h
++++ b/rebuild/include/engine/CShaderConstantRange.h
+@@ -6,8 +6,14 @@
+ #include "engine/CBaseClass.h"
+ class CShaderConstantRange : public CBaseClass {
+ public:
++#ifdef FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE
++    // Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): both constructors are expanded there. Bodies only.
++    CShaderConstantRange() : Offset(0), Count(0) { }
++    CShaderConstantRange(long offset, unsigned long count) : Offset(offset), Count(count) { }
++#else
+     CShaderConstantRange();                                              // ??0CShaderConstantRange@@QAE@XZ
+     CShaderConstantRange(long offset, unsigned long count);              // ??0CShaderConstantRange@@QAE@JK@Z
++#endif
+ #ifdef FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
+     // Retail opt-in (chunk F2, row 0x00BCFB00 CEnginePrimitiveManagerAnimatedMeshesBase::RenderPrimitiveBlocksIndexBuffer): the copy
+     // constructor and the destructor are the implicit ones, as the row's expanded GetBoneMatrices() temporary shows:
+@@ -17,11 +23,13 @@ public:
+     CShaderConstantRange(const CShaderConstantRange& other);             // ??0CShaderConstantRange@@QAE@ABV0@@Z
+     virtual ~CShaderConstantRange();                                     // ??1CShaderConstantRange@@UAE@XZ
+ #endif
++#ifndef FABLE_RETAIL_CSHADERCONSTANTRANGE_CTORS_INLINE   // the same rows expand the assignment: the implicit one, Offset and Count
+     CShaderConstantRange& operator=(const CShaderConstantRange& other);  // ??4CShaderConstantRange@@QAEAAV0@ABV0@@Z
++#endif
+     bool operator!=(const CShaderConstantRange& other) const;            // ??9CShaderConstantRange@@QBE_NABV0@@Z
+     long GetEnd() const;                                                 // ?GetEnd@CShaderConstantRange@@QBEJXZ
+     long          Offset;                                                // +0x04
+     unsigned long Count;                                                 // +0x08
+ };
+-FABLE_STATIC_ASSERT(sizeof(CShaderConstantRange) == 0xc);
++FABLE_STATIC_ASSERT_AT(26, sizeof(CShaderConstantRange) == 0xc);
+ #endif // FABLE_ENGINE_CSHADERCONSTANTRANGE_H
+diff --git a/rebuild/include/engine/CTriangleStripifier2.h b/rebuild/include/engine/CTriangleStripifier2.h
+index 0aec8ee..26ff343 100644
+--- a/rebuild/include/engine/CTriangleStripifier2.h
++++ b/rebuild/include/engine/CTriangleStripifier2.h
+@@ -13,10 +13,16 @@ class C3DTriangle2;
+ #include "engine/CBaseClassNonCopyable.h"
+ class CTriangleStripifierBase : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CTRIANGLESTRIPIFIERBASE_CTOR_DECL
++ CTriangleStripifierBase();                                               // 0x00B7A880, defined by its row
++#endif
+  virtual void GenerateTriangleListAndStrip(const CArray<C3DTriangle2>&,CArray<C3DTriangle2>&,CArray<unsigned short>&)=0;
+ };
+ class CTriangleStripifier2 : public CTriangleStripifierBase {
+ public:
++#ifdef FABLE_RETAIL_CTRIANGLESTRIPIFIER2_CTOR_DECL
++ CTriangleStripifier2();                                                  // 0x00B7ADD0, defined by its row
++#endif
+  virtual void GenerateTriangleListAndStrip(const CArray<C3DTriangle2>&,CArray<C3DTriangle2>&,CArray<unsigned short>&);
+  void GenerateTriangleListAndStrip(CArray<unsigned short>&,CArray<unsigned short>&,CArray<unsigned short>&);
+  void ReorderTriangleListInPlace(unsigned short *,long);
+diff --git a/rebuild/include/engine/CVertexShaderConstantLayout.h b/rebuild/include/engine/CVertexShaderConstantLayout.h
+index dc4c824..dcea409 100644
+--- a/rebuild/include/engine/CVertexShaderConstantLayout.h
++++ b/rebuild/include/engine/CVertexShaderConstantLayout.h
+@@ -56,6 +56,33 @@ public:
+     CShaderConstantRange GetShadowedSpotlightColour();
+     CShaderConstantRange GetScreenSpaceTransformScale() const;
+     CShaderConstantRange GetScreenSpaceTransformOffset() const;
++#ifdef FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT_SETTERS_INLINE
++    // Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the setters that the derived constructors expand. Bodies only.
++    void SetReserved(const CShaderConstantRange&);
++    void SetUser(const CShaderConstantRange& range) { User = range; }
++    void SetCompression(const CShaderConstantRange&);
++    void SetAmbient(const CShaderConstantRange&);
++    void SetFogColour(const CShaderConstantRange&);
++    void SetCameraPos(const CShaderConstantRange&);
++    void SetLightSize(unsigned long size) { LightSize = size; }
++    void SetLightArray(const CShaderConstantRange& range) { LightArray = range; }
++    void SetLightAttenuations(const CShaderConstantRange& range) { LightAttenuations = range; }
++    void SetLightGlobals(const CShaderConstantRange& range) { LightGlobals = range; }
++    void SetCombinedProjectionMatrix(const CShaderConstantRange&);
++    void SetWorldMatrix(const CShaderConstantRange&);
++    void SetFogTransform(const CShaderConstantRange&);
++    void SetSphereMapMatrix(const CShaderConstantRange&);
++    void SetTextureTransform(unsigned long,const CShaderConstantRange&);
++    void SetBoneMatrices(const CShaderConstantRange& range) { BoneMatrices = range; }
++    void SetShadowTextureTransform(const CShaderConstantRange&);
++    void SetShadowFadeTransform(const CShaderConstantRange&);
++    void SetShadowFadeFactors(const CShaderConstantRange&);
++    void SetShadowedSpotlightFalloffTransform(const CShaderConstantRange& range) { ShadowedSpotlightFalloffTransform = range; }
++    void SetShadowedSpotlightAttenuation(const CShaderConstantRange& range) { ShadowedSpotlightAttenuation = range; }
++    void SetShadowedSpotlightColour(const CShaderConstantRange& range) { ShadowedSpotlightColour = range; }
++    void SetScreenSpaceTransformScale(const CShaderConstantRange&);
++    void SetScreenSpaceTransformOffset(const CShaderConstantRange&);
++#else
+     void SetReserved(const CShaderConstantRange&);
+     void SetUser(const CShaderConstantRange&);
+     void SetCompression(const CShaderConstantRange&);
+@@ -80,6 +107,7 @@ public:
+     void SetShadowedSpotlightColour(const CShaderConstantRange&);
+     void SetScreenSpaceTransformScale(const CShaderConstantRange&);
+     void SetScreenSpaceTransformOffset(const CShaderConstantRange&);
++#endif
+     void SetReservedPresets(const CArray<CVertexShaderConstant>&);
+     bool Validate(const CShaderConstantRange&) const;
+ private:

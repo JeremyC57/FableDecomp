@@ -5,14 +5,7 @@
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
 // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CEngineSceneEnumerator::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A12E8
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-#define FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
-#define FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_DECL
-#include "engine/CEngineSceneEnumerator.h"
-
-CEngineSceneEnumerator::CEngineSceneEnumerator()
-{
-}
+// Its base constructor 0x0099A2F0 runs, then the class table 0x012A12E8 is stored. Both PDBs mark the constructor as compiler-generated; Fable.exe never
+// calls this function, its users expand it.
+// Thin row: the file of CEnginePrimitiveRenderer::ResetVisibilityRatios 0x00B320A0 builds an enumerator and with it writes this function.
+#include "../src/compiled/00/b3/CEnginePrimitiveRenderer_ResetVisibilityRatios_00b320a0.cpp"

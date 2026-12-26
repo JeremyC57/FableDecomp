@@ -1,0 +1,10 @@
+006582df	??_GCVillageTaskBase@@UAEPAXI@Z
+0065edac	?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ
+0065eef1	?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ
+0065ef86	?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ
+00860560	?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z
+00860750	?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z
+00860c00	?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z
+00860e20	?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z
+00860fc0	?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ
+0065ed8e	?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ

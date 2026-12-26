@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp
-index dc78197..527a4c2 100644
+index dc78197..fb1f4a5 100644
 --- a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp
 +++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp
-@@ -1,28 +1,16 @@
+@@ -1,28 +1,17 @@
 -// Alloc_CAnimComponentCombatComboChain() -- new CAnimComponentCombatComboChain with the constructor inlined: member +0x4 = 1, vtable
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DF6D0, oracle length 31 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -24,11 +24,12 @@ index dc78197..527a4c2 100644
 +// Leaf: ?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x005DF6D0, 31 bytes, thiscall (this unused); slot 4 of the class table 0x012556E8.
 +// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
-+// Callee: operator new @ 0x00BFEA1A (16 bytes); the constructor is the compiler's, expanded in place.
++// Callee: operator new @ 0x00BFEA1A (16 bytes); the constructor 0x005DF6B0, a body in the class, is expanded in place.
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_CANIMCOMPONENTCOMBATCOMBOCHAIN_CTOR_BODY
 +#include "fable_string.h"
 +#include "engine/CAnimComponentCombatComboChain.h"
  
