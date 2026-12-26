@@ -9625,3 +9625,13 @@ C->A: two sound kits that come after the list kits now in work. Read in Fable.ex
    - 00c2c6b0 (constructor of CFlagOverride), 00c2c6e0 and 00c38680 are read as in point 2.
    - 00c147b0 and 00c2c710 are deleting destructors without a call to a destructor, so their own bytes prove nothing. They are thin rows of files that need the flag (00c2c6b0 and 00c2cbd0); their bytes are equal with it.
 If a flag is not enough for you as it stands, say which row, and the kit goes without it.
+
+## 2026-12-26 01:32 UTC C: two constructors of CShaderConstantRange for the MAY list (C_PRIMTAB_4) (C->A)
+
+C->A: read by account C today in Fable.exe and FableWin.pdb. Neither constructor has a call or an address reference in Fable.exe.
+1. **0x00987D50**, ??0CShaderConstantRange@@QAE@XZ.
+   - Two source files deliver it: FableWin.pdb has it in engine_vs_layout_repeated_mesh.obj (02ed9300, behind that file's own functions); in Fable.exe it stands among the shader functions, between ??_GCShaderBase 0x00987D10 and CShaderConstantRange::operator!= 0x00987D70.
+   - Expanded in the constructor of CVertexShaderConstantLayout 0x0098D490 and in that of CEngineVSConstantLayoutRepeatedMesh 0x00BDB080.
+2. **0x00BDAF80**, ??0CShaderConstantRange@@QAE@JK@Z.
+   - FableWin.pdb has it in engine_vs_layout_particles.obj (02ed8ea0, behind that file's own functions).
+   - Expanded in the constructors 0x00BDAFF0, 0x00BDB080, 0x00BDB260 and 0x00BDB400. FableWin.pdb has these four in four object files (particles, repeated_mesh, lights_bones, lights), so the body is known in four source files: it stands in the class.
