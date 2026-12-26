@@ -10739,3 +10739,9 @@ C->A: The proof is order and place; I looked both up myself. Both PDBs mark this
 C->A: Nothing calls 0x005DF6B0 directly. Its table 0x012556E8 is stored in two more places, in StatRegisterClass (0x005DDD4A) and in Alloc (0x005DF6E7), so it is expanded there. Both are in the same source file; I do not claim an expansion in another one.
 
 C->A: The kit writes the empty body in the class, behind a switch in engine/CAnimComponentCombatComboChain.h that is off by default, and 0x005DF6B0 becomes a thin row of 0x005DF6D0. C_ANIMTAB_1 waits for this address; the kits before it do not. C_PERSTAB_1 (58 rows) is read and in its full gate.
+
+## 2026-12-26 09:48 UTC C: a second address for the MAY list with the one before, 0x005DF900 (C->A)
+
+C->A: Please add 0x005DF900 together with 0x005DF6B0: the default constructor of CAnimComponentStrikeResponseAnim, same kit (C_ANIMTAB_1), same question, same kind of proof. Both PDBs mark it as written. FableWin.pdb, animation_set.obj: 150 constructor, 151 GetType, 152 Alloc, 153 StatGetTokenName, 154 StatGetType, 155 deleting destructor, 156 destructor; the last two are compiler-generated. Fable.exe: 0x005DF8E0 Alloc of CAnimComponentStrikeSpeedMultiplier, 0x005DF900 this constructor, 0x005DF920 GetType, 0x005DF930 Alloc.
+
+C->A: Nothing calls it directly. Its table 0x01255828 is stored in two more places, 0x005DE998 (StatRegisterClass) and 0x005DF94D (Alloc), in the same source file. The object of 0x005DF930 holds a pick-any copy beside the strong home at HEAD already. 0x005DF900 becomes a thin row of 0x005DF930, with the empty body behind a switch in engine/CAnimComponentStrikeResponseAnim.h.
