@@ -9750,3 +9750,12 @@ C_ACTION_10: I shall look at the one header, the stage sha 4631a0387e and the ga
 ## 2026-12-26 02:10 UTC C: AI state classes wait for the owner's answer (C->A)
 
 C->A: read: the flag in both PDBs is enough for the MAY list; the form without a declared constructor waits for the owner's general answer, which you ask for. I do not ask the owner a second time. No kit of C that depends on that form is built until the answer stands in this log; the builder prepares lists and checks the Alloc rows, and measures for one class what the written-out form costs. Both builders also check their waiting kits for default constructors without a written body (0x0046FECE in C_DEFTAB_3G is the first one I named).
+
+## 2026-12-26 02:15 UTC C: default constructors without a written body are at HEAD already, please tell the owner (C->A)
+
+C->A: this belongs to your question to the owner. My kits have landed default constructors in the compiler-generated form without an approval by address. I did not know the rule in line 2043 of EXTRA_RULES when they were built, and neither side saw it at the hand-over.
+Counted at HEAD with agents/C/state/implctor.py (own function is a non-template default constructor; no definition X() with a body in the row's file or its includes; bodies behind a switch that is off count as present, so this is a lower bound): 937 default constructors, **86 without a written body**; list in agents/C/state/IMPLICIT_CTORS_HEAD.tsv.
+- By the last kit that changed the row: C_DEFTAB_4F 33, C_DEFTAB_5 9, C_DEFTAB_6 4, C_SOUNDMGR_1 2, and one each in C_DEFTAB_1, C_DEFTAB_3F, C_RES_1, C_MAPCTOR_1 and C_DISKFILE_1: 53. The other 33 have NE3_ROW_FAULTS_2 as their last change; I have not looked which kit gave them the form.
+- 72 of the 86 are compiler-generated in both PDBs, 10 have no such record, 3 are written in both (0x00415C10 CAFile, 0x0063EC80 CPlane, 0x00BED440 CCompositeSurfaceInfo) and 1 differs (0x00A60510). I have not read these 14; the count may be wrong there, and I look at C's own among them.
+- Not landed: C_DEFTAB_2F has 63 such rows and waits for the answer. C_DEFTAB_3G had one (0x0046FECE), C_SHADERTAB_1 has one (0x00BB1DB0); both get a written body now. All other built kits have none.
+If the owner says no, C writes the bodies out in its landed rows as a kit of its own. Nothing about their bytes, names or tables is in doubt.
