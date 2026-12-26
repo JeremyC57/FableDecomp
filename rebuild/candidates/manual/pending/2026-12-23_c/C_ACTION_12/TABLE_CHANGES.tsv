@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+add	?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ	0066a650	0066a650	respell_batch C_ACTION_12: the PDB spelling, bound by 0066a650
+add	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ	0066a660	0066a660	respell_batch C_ACTION_12: the PDB spelling, bound by 0066a660
+add	??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z	0066a730	0066a730	respell_batch C_ACTION_12: the PDB spelling, bound by 0066a730
+add	?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ	0066a7b0	0066a7b0	respell_batch C_ACTION_12: the PDB spelling, bound by 0066a7b0
+add	?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ	007f05e0	007f05e0	respell_batch C_ACTION_12: the PDB spelling, bound by 007f05e0
+add	??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z	007f05f0	007f05f0	respell_batch C_ACTION_12: the PDB spelling, bound by 007f05f0
+add	?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ	007f0630	007f0630	respell_batch C_ACTION_12: the PDB spelling, bound by 007f0630
+add	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z	007f0640	007f0640	respell_batch C_ACTION_12: the PDB spelling, bound by 007f0640
+add	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecover@@UBEPAVCCreatureActionBase@@XZ	007f0660	007f0660	respell_batch C_ACTION_12: the PDB spelling, bound by 007f0660
+add	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z	007f06b0	007f06b0	respell_batch C_ACTION_12: the PDB spelling, bound by 007f06b0
+add	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ	007f06d0	007f06d0	respell_batch C_ACTION_12: the PDB spelling, bound by 007f06d0
+add	?SetThingAsConscious@CGameScriptInterface@@UBEXABVCScriptThing@@_NABVCCharString@@@Z	008a9610	008a9610	respell_batch C_ACTION_12: the PDB spelling, bound by 008a9610
+add	??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z	008ae280	008ae280	respell_batch C_ACTION_12: the PDB spelling, bound by 008ae280
+add	?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ	008ae330	008ae330	respell_batch C_ACTION_12: the PDB spelling, bound by 008ae330
+add	?Recover@CModeStunned@NCreatureMode@@EAEXXZ	008de650	008de650	respell_batch C_ACTION_12: the PDB spelling, bound by 008de650

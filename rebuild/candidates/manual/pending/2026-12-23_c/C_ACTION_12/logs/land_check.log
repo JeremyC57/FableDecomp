@@ -1,0 +1,165 @@
+[step 0] 21:05:36 +1s
+[step 0b] 21:05:48 +13s
+[step 0e] 21:05:57 +22s
+header snapshot: 25 staged sources / tests (0 new); HDR_AS_HEAD 18 rows
+[step 1] 21:05:57 +22s
+include_gate: 25 changed path(s), 18 includer line(s) (0 not carried, 0 flags_differ); 18 src/compiled include(s) checked in 55 file(s)
+placeholder_gate: 32 staged files, 0 new placeholder identifiers
+[step 1e] 21:06:02 +27s
+header policy: 25 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 21:06:03 +28s
+oracle edits 1
+rows: 0; owners: 24
+[step 2] 21:06:03 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 21:06:05 +30s
+strict headers: 24 rows, 18 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 24 owners, 0 the regrade refuses
+[step 3] 21:06:06 +31s
+table lines 15 to apply; 0 adds already in the table
+{'add': 15} misses 0
+multi-target before 23 after 23 new []
+self_symbols lines added 7 replaced (in-place rows) 17
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 768, now 768; widened or new 0
+respelt selves 12; descriptive lines left on an old spelling 0
+names with several addresses: 23 (HEAD 23)
+[step 3d] 21:06:07 +32s
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13735 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CCombatAction_GenericResponseToExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_GenericStrikeResponseKnockdownRecoverBase_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_RecoverFromStunned_scalar_deleting_destructor@@YIPAXPAVCCombatAction_RecoverFromStunned@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@QBEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 21:06:13 +38s
+# residual binders: 0
+[step 4] 21:06:15 +40s
+regrade 32 / 32 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 21:07:02 +87s
+CALLTARGETS C_ACTION_12: 119 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 21:07:02 +87s
+ROWDATA C_ACTION_12: 24 rows read, 2 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 21:07:02 +87s
+header includers to check 2943 via 25 headers
+header equivalence: 2943 includers, 7 differ (kit rows only: yes)
+[step 4w] 21:08:28 +173s
+datum witnesses: none
+[step 4p] 21:08:28 +173s
+einit proc anchors: none; einit thunks: none
+[step 5] 21:08:29 +174s
+00667450 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a5b0 no-home pick-any copies gained 79: booked and graded EQ 0, listed (unbooked, unreached) 79, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a650 no-home pick-any copies gained 81: booked and graded EQ 0, listed (unbooked, unreached) 81, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a660 no-home pick-any copies gained 81: booked and graded EQ 0, listed (unbooked, unreached) 81, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a670 no-home pick-any copies gained 81: booked and graded EQ 0, listed (unbooked, unreached) 81, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a730 no-home pick-any copies gained 81: booked and graded EQ 0, listed (unbooked, unreached) 81, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a7b0 no-home pick-any copies gained 81: booked and graded EQ 0, listed (unbooked, unreached) 81, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a7e0 no-home pick-any copies gained 80: booked and graded EQ 0, listed (unbooked, unreached) 80, stopping 0 (static / strong copies with no address, not graded: 0)
+007f04c0 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+007f05c0 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+007f05e0 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+007f05f0 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+007f0630 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+007f0640 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+007f0660 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+007f06b0 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+007f06d0 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+00867af0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008a9610 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ae1b0 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+008ae280 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+008ae330 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+008de650 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008e08c0 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 341 NOADDR 843 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 741 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 741 lines in 95 (copies of one unit grouped)
+[step 6] 21:09:05 +210s
+vtgate2: 24 objects with a vftable, 24 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 21:09:29 +234s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 18 new selves (orphan cache census)
+strong-definition pre-check: 24 row objects, 181 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 6 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 18 new selves (0 homes define no copy, 0 anonymous-namespace), 299 candidate objects read (2 landed compiled, 0 not compilable), 20 define the self: 20 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 21:09:44 +249s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 21:09:44 +249s
+[step 7d] 21:09:44 +249s
+SELECTION_CHANGE 0066a5b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+SELECTION_CHANGE 0066a650 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+SELECTION_CHANGE 0066a660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+SELECTION_CHANGE 0066a670 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
+SELECTION_CHANGE 0066a730 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z
+SELECTION_CHANGE 0066a7b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ
+SELECTION_CHANGE 0066a7e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z
+SELECTION_CHANGE 007f05c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_GenericStrikeResponseKnockdownRecover@@QAE@AAVCThingCreatureBase@@_N@Z
+SELECTION_CHANGE 007f05e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ
+SELECTION_CHANGE 007f05f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z
+SELECTION_CHANGE 007f0630 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
+SELECTION_CHANGE 007f0660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecover@@UBEPAVCCreatureActionBase@@XZ
+SELECTION_CHANGE 007f06b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
+SELECTION_CHANGE 007f06d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ
+SELECTION_CHANGE 008ae1b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+SELECTION_CHANGE 008ae280 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z
+SELECTION_CHANGE 008ae330 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ
+SELECTION_CHANGE summary: 24 rows measured, 7 unchanged, 17 changed, 0 not measured
+HOME_CHANGE 0066a5b0 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in thing_creature_base.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 0066a650 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in thing_creature_base.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 0066a660 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in thing_creature_base.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 0066a670 NODUPLICATES -> ANY, as measured (compiler-generated destructor in both PDBs, not declared in the shared header (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 0066a7b0 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in thing_creature_base.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 0066a7e0 NODUPLICATES -> ANY, as measured (compiler-generated copy constructor in both PDBs, not declared in the shared header (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 007f05c0 NODUPLICATES -> ANY, as measured (class body in the shared header: expanded in another source file at 0x008E08C0; tc_resurrection_item.obj in FableWin.pdb, the own functions of the class in combat_action_generic_response.obj (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 007f05e0 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in tc_resurrection_item.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 007f0630 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in tc_resurrection_item.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 007f0660 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in tc_resurrection_item.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 007f06d0 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in tc_resurrection_item.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 008ae1b0 NODUPLICATES -> ANY, as measured (class body in the shared header: expanded in another source file at 0x008DE650; creature_modes.obj in FableWin.pdb, the own functions of the class in combat_action_generic_response.obj (home_change.py MAY list, f3e76145b5))
+HOME_CHANGE 008ae330 NODUPLICATES -> ANY, as measured (class body in the shared header: the own functions of the class stand in combat_action_generic_response.obj in both PDBs, this function in creature_modes.obj in both PDBs (home_change.py MAY list, f3e76145b5))
+leaf equality 00667450: LEAFEQ PASS (1755 bytes, 44 relocations, map 3 lines)
+leaf equality 0066a5b0: LEAFEQ PASS (159 bytes, 5 relocations, map 1 lines)
+leaf equality 0066a650: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 0066a660: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 0066a670: LEAFEQ PASS (22 bytes, 2 relocations, map 1 lines)
+leaf equality 0066a730: LEAFEQ PASS (43 bytes, 3 relocations, map 1 lines)
+leaf equality 0066a7b0: LEAFEQ PASS (34 bytes, 2 relocations, map 1 lines)
+leaf equality 0066a7e0: LEAFEQ PASS (151 bytes, 6 relocations, map 1 lines)
+leaf equality 007f04c0: LEAFEQ PASS (203 bytes, 12 relocations, map 1 lines)
+leaf equality 007f05c0: LEAFEQ PASS (32 bytes, 2 relocations, map 1 lines)
+leaf equality 007f05e0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 007f05f0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 007f0630: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 007f0640: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 007f0660: LEAFEQ PASS (77 bytes, 4 relocations, map 1 lines)
+leaf equality 007f06b0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 007f06d0: LEAFEQ PASS (77 bytes, 4 relocations, map 1 lines)
+leaf equality 00867af0: LEAFEQ PASS (76 bytes, 2 relocations, map 1 lines)
+leaf equality 008a9610: LEAFEQ PASS (162 bytes, 6 relocations, map 3 lines)
+leaf equality 008ae1b0: LEAFEQ PASS (32 bytes, 2 relocations, map 1 lines)
+leaf equality 008ae280: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008ae330: LEAFEQ PASS (77 bytes, 4 relocations, map 1 lines)
+leaf equality 008de650: LEAFEQ PASS (70 bytes, 5 relocations, map 1 lines)
+leaf equality 008e08c0: LEAFEQ PASS (203 bytes, 8 relocations, map 1 lines)
+[step 7b] 21:10:00 +265s
+owner link: 24 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 21:10:02 +267s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 21:10:14 +279s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 21:10:14 +279s
+[step end] 21:10:14 +279s
+steps (s): 0=12 0b=9 0e=0 1=5 1e=1 1b=0 2=2 2b=1 3=1 3d=6 3b=2 4=47 4c=0 4d=0 4b=86 4w=0 4p=1 5=36 6=24 6b=15 7=0 7c=0 7d=16 7b=2 8=12 9=0 10=0 total=279
+KIT_C_ACTION_12_GATES_PASS

@@ -1,0 +1,8 @@
+old	new	address	note
+?DestVal_Music_C@@YIXPAUOwner@@@Z	??1CCombatAction_GenericResponseToExplosion@@UAE@XZ	0066a670	the self (respell_batch)
+?CCombatAction_GenericResponseToExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z	0066a730	the self (respell_batch)
+?ScalarDeletingDestructor@CCombatAction_GenericStrikeResponseKnockdownRecover@@QAEPAXI@Z	??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z	007f05f0	the self (respell_batch)
+?CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage@@YI_NXZ	?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ	007f0630	the self (respell_batch)
+?CCombatAction_GenericStrikeResponseKnockdownRecoverBase_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@HI@Z	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z	007f06b0	the self (respell_batch)
+?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@QBEPAVCCombatActionBase@@XZ	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ	007f06d0	the self (respell_batch)
+?CCombatAction_RecoverFromStunned_scalar_deleting_destructor@@YIPAXPAVCCombatAction_RecoverFromStunned@@HI@Z	??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z	008ae280	the self (respell_batch)
