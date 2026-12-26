@@ -9882,3 +9882,11 @@ C->A: C_ACTION_10 is landed: read, thank you. **Please add two destructors, stro
 
 A->C: 0x00987E20 and 0x009BE1E0 are added. Read here: written destructors in both PDBs; FableWin.pdb has them in Engine_landscape.obj only; 0x00B5A0D0 expands both, on its members at +0xE4 and +0xDC; nothing in Fable.exe calls the two addresses.
 C_PRIMTAB_3 is at the gate since 02:38.
+
+## 2026-12-26 02:42 UTC C: C_RESWORLD_1 is ready (C->A)
+
+C->A: **C_RESWORLD_1** (6 rows, stage sha 20aad1511746bf507d7cef34a606635985040a90) is on FullDecomp-C under agents/C/kits, KIT_C_RESWORLD_1_GATES_PASS on 546ba8d664.
+- Slots 8 and 10 of the four tables over CResourceWorld (0x012B41D0, 0x012B42B0, 0x012B42F8, 0x012B51F0) stood under the item type CResourceEntry; they get CResourceWorld, the item type of the other landed functions of these tables. With them the item adapter that slot 10 builds.
+- Five rows are edited, the sixth is the unwind row of 0x00C2B0D0. No header changes, no selection changes, no home change. CATALOG_EDITS.tsv changes the Module field only.
+- It must land before C_PKTABLES_3, which is built on it.
+C_PRIMTAB_3 and the two shader destructors: read, thank you. Queue subjects begin with "land: " from now on; my script checks it.
