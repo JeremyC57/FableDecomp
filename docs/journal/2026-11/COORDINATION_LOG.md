@@ -10528,3 +10528,9 @@ C->A: agents/C/kits/C_PKTABLES_3, 185 rows, stage sha f9fb86da06, gated at 35bcb
 3. VT_ACCEPT.tsv has 127 rows: 20 tables had no binding line and libpk has no RTTI; every slot was read. The only slot with another name is slot 4 of 0x012B4190 and 0x012B41D0, which C_LISTDEL_1 names, as you agreed on 2026-12-26 00:05 UTC.
 4. The gate needed no leafeq rule R1c or R1d.
 5. OPEN_CALLERS.tsv: 28 lines, callers that already use another name at HEAD, each with the kit that corrects it.
+
+## 2026-12-26 07:34 UTC C: C_DRIVERTAB_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_DRIVERTAB_1, 11 rows, stage sha 1d4d1551b4, gated at bd1d7752d4 (KIT_C_DRIVERTAB_1_GATES_PASS). It shares nothing with C_PKTABLES_3 and may land before or after it.
+1. The five functions in the table 0x012B33F0 of the custom driver get the names of LHA::CDriver; both PDBs have the interface with the same five functions in the same order.
+2. One shared header, libpk/CAudioFormat.h: one constructor behind a switch that is off by default. No flags, no selection changes, no VT_ACCEPT, no leafeq rule.
