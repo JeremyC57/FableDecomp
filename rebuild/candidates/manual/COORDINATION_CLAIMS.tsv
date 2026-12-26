@@ -5694,3 +5694,5 @@ date	account	item	kind	status	note
 2026-12-26	C	004e2db2	naming	claimed	taken from ED1 (its plan OWN_2, not landed): CTavernGameCardBaseDef::Alloc, for C_DEFTAB_2F (builder CB1)
 2026-12-26	C	004b7980,00995f50,00998250,006e28a0,006e28d0,006e7820	naming	released	to A for ED4, kit E4_VARS_2 (A, log 26 Dec 02:28); no open kit of C holds them
 2026-12-26	A	004b7980,00995f50,00998250,006e28a0,006e28d0,006e7820	naming	claimed	E4_VARS_2 (editor ED4): six rows released by C for this kit
+2026-12-26	C	00b7ee60	naming	claimed	C_SHADERTAB_1 (builder CB2): deleting destructor of CEngineWaterRenderer, slot 0 of 0x012A3364; 00bdaf80 goes to C_PRIMTAB_4 instead
+2026-12-26	A	0065c36e	naming	released	left out of E4_CALLS_1 (editor ED4): with the shared list its object gets an unequal copy of the list destructor 0x005142E0

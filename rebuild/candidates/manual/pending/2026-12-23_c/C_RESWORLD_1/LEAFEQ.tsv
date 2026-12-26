@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c2b0d0	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@	??_7?$PKCTRItemAdapter@UCResourceWorld@@@@6B@
+00c2b0d0	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z
+00c2b0d0	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ
+00c2b120	??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ
+00c2b150	??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z	??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z	??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ
+01213690	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z
+01213690	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@	??_7?$PKCTRItemAdapter@UCResourceWorld@@@@6B@
+01213690	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ

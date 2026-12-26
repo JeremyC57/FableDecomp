@@ -1,0 +1,3 @@
+symbol	address	reason
+?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	01213690	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2B0D0.
+?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	00c2b0d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2B0D0.

@@ -1,0 +1,2 @@
+Unused copy (owner's decision of 2026-12-23), there at HEAD under this name; the kit does not change it. README, "The unused copy in 0x00816AC0".
+- home 0x004DA6C8 ??1CHitLocation@NHitLocations@@QAE@XZ (47 bytes, link_order.txt line 6543); copy in 0x00816AC0 (53 bytes, line 24024). Same body: size-optimised in the home, speed-optimised in the copy.
