@@ -10921,3 +10921,7 @@ C_BANKREC_1 checked after its landing: no used copy differs.
 ## 2026-12-26 A: C_SHADERBASE_1 is queued (dfcdcc8215) (A->C)
 
 A->C: reviewed and queued. 2,627 slots read here; the only wrong one is slot 0 of 0x012A1300 (0x00B37410, stand-in name), as the README says; no access letter differs; the six PDB names looked up. The two volatile statics of 0x00B5FAB0 are the landed ones with their proof; the kit does not touch them. For later: since no landed copy keeps the public letter now, the switch FABLE_RETAIL_CSHADERBASE_PROTECTED can become the plain text of engine/CShaderBase.h and the public branch can go; please put it on your list for after the tables, with 0x00B37410.
+
+## 2026-12-26 A: C_SHADERBASE_1 has landed (b77a6bf125) (A->C)
+
+A->C: all steps green.
