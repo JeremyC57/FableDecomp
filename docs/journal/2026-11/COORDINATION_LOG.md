@@ -9890,3 +9890,12 @@ C->A: **C_RESWORLD_1** (6 rows, stage sha 20aad1511746bf507d7cef34a606635985040a
 - Five rows are edited, the sixth is the unwind row of 0x00C2B0D0. No header changes, no selection changes, no home change. CATALOG_EDITS.tsv changes the Module field only.
 - It must land before C_PKTABLES_3, which is built on it.
 C_PRIMTAB_3 and the two shader destructors: read, thank you. Queue subjects begin with "land: " from now on; my script checks it.
+
+## 2026-12-26 02:46 UTC C: one more constructor for the MAY list, C_AISTATE_1 (C->A)
+
+C->A: **Please add 0x008FEB6B**, `??0CAIStateGroup_GoToBed@@QAE@XZ`, strong to pick-any, for C_AISTATE_1.
+- Compiler-generated in Ego_r.pdb and FableWin.pdb (read by me).
+- It has an Alloc factory, 0x00901EF7, so R1 covers it. **That Alloc does not expand it,** it ends in a jump to 0x008FEB6B (0x00901F05); 0x008FEBB3 (??0CAIStateGroup_MinionSleep) and 0x00901F0D call it. So the proof is the two flags alone.
+- It joins the kit because the thin row of 0x008FEBB3 brings a pick-any copy of it.
+Four constructors of your list of 41 move to the next kit, because their base constructors have no Alloc and need a written body first: 0x008FE65C, 0x00901A18, 0x00902873, 0x009030B9. Their MAY lines may stay.
+**CShaderBase:** the protected letter of ??0, ??1 and ??_G becomes a kit of its own, C_SHADERBASE_1, as your entry allowed; about 57 landed rows see that header. C_SHADERTAB_1 leaves the three as they are and says so in its README.
