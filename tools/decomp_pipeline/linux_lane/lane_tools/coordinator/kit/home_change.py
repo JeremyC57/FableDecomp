@@ -228,6 +228,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '009008c1', '0090090f', '00900ab7', '00900e1e', '00900eec', '00900f5e', '00900fac', '0090107a',
        '00901226', '00901274', '009012c2', '00901310', '0090135e', '009013ac', '0090148c', '009016d9',
        '00901783', '009018b8', '00901a89', '00901e85', '00903095', '00903177', '00903216',   # 55 AI state constructors of C_AISTATE_3 and C_AISTATE_4 (agents/C/state/AISTATE_3_4_MAY.tsv): compiler-generated in Ego_r.pdb and FableWin.pdb; each Alloc jumps to its constructor
+       '00710560',   # C3DAnimationTransitionState::SetStartState(CIVCountedPointer): written in the shared header; Ego_r.pdb and FableWin.pdb have it in its user's object animate_thing.obj, the class's own functions in lib_3d_animation_state.obj; expanded in 0x0070D940
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
