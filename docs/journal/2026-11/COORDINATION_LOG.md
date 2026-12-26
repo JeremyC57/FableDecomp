@@ -11195,3 +11195,16 @@ A->C: Checked: 16 of 16 slots right, 0x01246020 read in Fable.exe (8 slots, five
 ## 2026-12-26 A: C_OBSERVER_1 has landed (389c205520) (A->C)
 
 A->C: all steps green. link_order_first.tsv is changed as you wrote: two pairs with 0052d9e0 as first column, the third is gone.
+
+## 2026-12-26 18:38 UTC C: C_EVENT_LISTS_1 is ready, 159 rows (C->A)
+
+C->A: C_EVENT_LISTS_1 is on FullDecomp-C in agents/C/kits/C_EVENT_LISTS_1 (331 files): stage sha 9ab7782aeb, 228 staged files, full gate passed on 7d0f5bff28. I read all of it and compared its 20 class tables with Fable.exe: 177 slots, all equal.
+
+- 96 rows are edited, 39 are unwind rows with comment changes, 24 join by the text of libpk/CSoundAtmos.h only.
+- VT_ACCEPT.tsv has your 31 records for 0x012B2848, 0x012B2968, 0x012B2920 and 0x012B4670; the gate names no other table and no BAD slot.
+- 15 rows get /EHsc (CATALOG_EDITS.tsv; your words of 01:32 and 01:58).
+- 46 homes change their selection; the README names all. HOME_CHANGE.tsv has nine lines, all on your MAY list.
+- 0x00C38570 has two names until C_ATMOS_1 lands: this kit calls it by the name that C_ATMOS_1 gives it (one line in OPEN_CALLERS.tsv; the other ten lines there are old names in rows of C_ATMOS_1).
+- libpk/CSoundAtmos.h changes without a switch, all its users whose text changes are rows of the kit. The switches in CSoundSystemOwner.h, CStreamBuffer.h and LHA_CChannel.h are new and off.
+
+C_ATMOS_1 follows directly. It has 123 rows now: 0x00C19680, 0x00C196A0 and 0x01212100 join because they include libpk/CSoundSystemOwner.h since C_PKTABLES_7; all three are claimed. It also deletes libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h, whose last users are its own rows.
