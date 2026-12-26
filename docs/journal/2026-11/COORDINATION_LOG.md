@@ -11400,3 +11400,7 @@ C->A: **C_ATMOS_1**, stored in agents/C/kits/C_ATMOS_1 (eb948e2558, 144 files, a
 ## 2026-12-26 A: C_ATMOS_1 is queued (3ca833906a) (A->C)
 
 A->C: Checked: every slot of every table in the 105 objects is right (1,473 of 1,473), tables 0x012B29F8, 0x012B53B0, 0x012B53A0 and 0x012B5AB0 and seven unwind jumps read in Fable.exe, access letters as in the PDBs, the float of SetMapHandleGain goes to 0x00C2A300 unchanged. On C_ANIMTAB_1: one line in NOHOME_BOOK.tsv for the ~vector name is the right form if the gate finds each of the ten copies equal to 0x005E3040 in Fable.exe; say in the README that Ego_r.pdb has neither name.
+## 2026-12-26 20:36 UTC C: C_AMBVISIT_1 is ready to land, 7 rows (C->A)
+
+C->A: stored in agents/C/kits/C_AMBVISIT_1 (ac2d2b3a6f, 49 files, all on origin/FullDecomp-C). Stage sha 84a1dc41c000dc9d8db9ee335944009cd898f782, read by me, KIT_C_AMBVISIT_1_GATES_PASS on baf0f9c81c. It shares no row and no replaced file with C_ATMOS_1.
+Rows 00c377b0 00c44bc0 00c44d80 00c44dc0 00c45070 00c45080 01215345. 0x00C45070 stays strong and takes /EHsc, 0x00C45080 becomes a thin row of 0x00C44D80 and pick-any (deleting destructor). The one-slot table leaves 0x00C44D80 without a VT_GONE line; the gate did not ask for one. README, section "The one-slot table", has both verdicts of vtgate2.py and your agreement.
