@@ -5818,3 +5818,5 @@ date	account	item	kind	status	note
 2026-12-26	C	0065dce8,0065edac,0065ed8e,engine/CVillageTaskTorch.h,engine/CVillageTaskHorn.h,engine/CVillageTaskPatrol.h,engine/CVillageTaskPickCrops.h,engine/CVillageTaskSecuritySweep.h	naming	claimed	C_VTASKTAB_1 (builder CB2): seven village task tables; one switch per header, off by default
 2026-12-26	C	00860560,00860750,00860e20	naming	claimed	taken from ED1 (claim line only, as agreed); C_VTASKTAB_1 (builder CB2)
 2026-12-26	C	engine/CInputManagerDX.h,engine/MicroThread_MicroThreadInfo.h	naming	claimed	C_OTHTAB_1 (builder CB2): two new headers in place of local copies
+2026-12-26	C	00c089f0,00c08b70,00c0a550,00c0a560,00c0a570,00c0a580,00c0a590,00c0a5a0,00c0a5b0,00c13310,00c29ec0,00c29f70,00c34410,01210a77,01210a7f,01210b5a,01210b6c,01211793,012117e6,01211c18,01212460	naming	claimed	C_PKTABLES_4 (builder CB1): includers of libpk/CSoundEventManager.h, whose two forward declarations take class names in place of addresses; code unchanged
+2026-12-26	C	0065be6c,0065edba,0065edf0,0065ee0c	naming	claimed	C_VTASKTAB_1 (builder CB2): the horn task and its one user; 0065be6c moves here from C_R3PLAIN_2
