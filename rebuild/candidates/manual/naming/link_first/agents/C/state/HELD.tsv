@@ -108,3 +108,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 107	C_PRIMTAB_2	33	2d4744f85a	3949a659ed	KIT_C_PRIMTAB_2_GATES_PASS	agents/C/kits/C_PRIMTAB_2	nothing
 108	C_SIG_4	25	128aba67be	911ca25545	KIT_C_SIG_4_GATES_PASS	agents/C/kits/C_SIG_4	nothing
 109	C_ALIGN_1	11	a856bea5bb	f9204d684f	KIT_C_ALIGN_1_GATES_PASS	agents/C/kits/C_ALIGN_1	nothing
+110	C_OTHTAB_2	72	53be352029	b6e8726239	KIT_C_OTHTAB_2_GATES_PASS	agents/C/kits/C_OTHTAB_2	nothing

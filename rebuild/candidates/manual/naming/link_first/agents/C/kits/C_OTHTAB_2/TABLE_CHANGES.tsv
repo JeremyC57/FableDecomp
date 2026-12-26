@@ -1,0 +1,43 @@
+action	symbol	target	witness	note
+delete	??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	00a3be70	0070cad0	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (0070cad0,0070cc70,00a3be70)
+delete	??0CEventHitBase@@QAE@PAVCHitParameters@@@Z	00811760	0083af30	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (0083af30)
+delete	??1CListMember_00b83df0@@QAE@XZ	00b83df0	00b84070	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (00b84070)
+delete	??_7CEventHitBy@@6B@	01272fa8	0083af30	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (0083af30)
+delete	?CEventHitBySpecialAbility_dtor@@YIXPAUCEventHitBySpecialAbility@@@Z	00811be0	00812320	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (00812320)
+delete	?CEventVillagerInteraction_dtor@@YIXPAUCEventVillagerInteraction@@@Z	009825c0	009825a0	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (009825a0)
+delete	?CLandscapeBackgroundPatch_dtor_00710900@@YIXPAVCLandscapeBackgroundPatch@@@Z	00710900	007108e0	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (007108e0)
+delete	?CSharedData_dtor@@YIXPAUCSharedData@@@Z	00a3d460	00a3d440	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (00a3d440)
+delete	?Dtor@CEventHitBy@@QAEXXZ	00811be0	0083b0f0	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (0083b0f0)
+delete	?GetPWeapon@CTCWeaponHolder_77@@QAEPAVCThing@@XZ	007beff0	00811760	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (00811760)
+rewitness	?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	00a01b90	0084b010	respell_batch C_OTHTAB_2: the witness is respelt; 1 binders remain
+delete	?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	013bac20	01229630	respell_batch C_OTHTAB_2: every binder of this spelling is respelt (01229630)
+add	??_GCEventDied@NEntityEvents@@UAEPAXI@Z	00669360	00669360	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00669360
+add	??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z	006957e0	006957e0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 006957e0
+add	?PerformAction@CCreatureAction_UseObject@@UAEXXZ	0069fe60	0069fe60	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0069fe60
+add	?GetStartMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ	0070cad0	0070cad0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0070cad0
+add	?GetEndMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ	0070cc70	0070cc70	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0070cc70
+add	??_GC3DAnimationTransitionState@@UAEPAXI@Z	007108e0	007108e0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 007108e0
+add	??1C3DAnimationTransitionState@@UAE@XZ	00710900	007108e0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 007108e0
+add	??1CEventHitBase@NEntityEvents@@UAE@XZ	00811be0	00811be0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00811be0
+add	??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z	00811c30	00811c30	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00811c30
+add	??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z	00812320	00812320	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00812320
+add	??_7CEventHitBy@NEntityEvents@@6B@	01272fa8	0083af30	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0083af30
+add	??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z	0083b0f0	0083b0f0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0083b0f0
+add	?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	008448e0	008448e0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 008448e0
+add	??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z	0084b080	0084b080	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0084b080
+add	??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z	0084b150	0084b150	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0084b150
+add	?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ	0087f3a0	0087f3a0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 0087f3a0
+add	??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z	008ab810	008ab810	respell_batch C_OTHTAB_2: the PDB spelling, bound by 008ab810
+add	??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z	008ab8a0	008ab8a0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 008ab8a0
+add	??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z	008ab930	008ab930	respell_batch C_OTHTAB_2: the PDB spelling, bound by 008ab930
+add	??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z	008bfe80	008bfe80	respell_batch C_OTHTAB_2: the PDB spelling, bound by 008bfe80
+add	??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z	009156c0	009156c0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 009156c0
+add	??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z	00915720	00915720	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00915720
+add	??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z	00982320	00982320	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00982320
+add	??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z	009825a0	009825a0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 009825a0
+add	??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ	009825c0	009825a0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 009825a0
+add	??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z	00a3d440	00a3d440	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00a3d440
+add	??1CSharedData@C3DAnimationBlendState@@UAE@XZ	00a3d460	00a3d440	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00a3d440
+add	?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	00a9f0d0	00a9f0d0	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00a9f0d0
+add	??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z	00b84070	00b84070	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00b84070
+add	??1?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ	00b83df0	00b84070	respell_batch C_OTHTAB_2: the PDB spelling, bound by 00b84070

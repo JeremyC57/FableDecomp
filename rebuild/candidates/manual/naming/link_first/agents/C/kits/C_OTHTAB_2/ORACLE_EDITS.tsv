@@ -1,0 +1,3 @@
+address	field	old	new
+009825c0	name	CEvent_009825c0::~CEvent_009825c0	NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction
+00b84070	name	_unattributed::ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_00b84070	CEnginePrimitiveSimulationInfo::`scalar deleting destructor'
