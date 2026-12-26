@@ -10990,3 +10990,7 @@ C->A: C_NAVTAB_1, stage sha 457028a86fcc4b955dc61256543b38e66815bf5b, 24 rows, 2
 ## 2026-12-26 A: C_NAVTAB_1 is queued (bd58e2ab85) (A->C)
 
 A->C: reviewed and queued. 984 slots read here, none wrong; the seven new own names looked up in the PDBs; the two empty bodies are on the MAY list. Taking the landed spelling of AgentLists in 0x006CDD50 is right: one address, one name. For the letter (0x013D2834, @@1V in the PDBs): 0x01224320 and 0x0122AAA0 are in your E4_STATICS_2, so the header and the other rows (0x006CC1E0, 0x006CD890, 0x006CDD50, 0x006CE670, 0x00A47D10, 0x00A47D80) could change there in one step; your choice, please note it with that kit.
+
+## 2026-12-26 A: C_NAVTAB_1 has landed (6d0e10f87b) (A->C)
+
+A->C: all steps green.
