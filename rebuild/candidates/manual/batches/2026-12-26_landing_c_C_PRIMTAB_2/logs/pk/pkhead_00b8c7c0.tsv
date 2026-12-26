@@ -1,0 +1,18 @@
+# leaf ??1CEngineBillboardGenerator@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+EQ	EQ	00987d10	t	pickany	31	31	n	y	??_GCShaderBase@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CVertexShaderData@@AAEXXZ
+EQ	EQ	00a5ec00	b	pickany	16	16	n	n	??0CPixelShader@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	c	pickany	55	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+EQ	EQ	00a62fb0	b	pickany	16	16	n	n	??0CVertexShader@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+EQ	EQ	00b8b5e0	b,c	pickany	18	18	n	n	??0CEnginePrimitiveRenderUtil@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveRenderUtil@@UAE@XZ
+NEQ	NEQ	00b8b630	b,c	strong	64	333	n	n	??0CEngineBillboardGenerator@@QAE@XZ
+EQ	EQ	00b8c790	b,c	pickany	8	8	n	n	??_ECEngineBillboardGenerator@@W3AEPAXI@Z
+EQ	EQ	00b8b600	b,c	pickany	30	30	n	n	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+EQ	EQ	00b8c7a0	b,c	pickany	30	30	n	n	??_GCEngineBillboardGenerator@@UAEPAXI@Z

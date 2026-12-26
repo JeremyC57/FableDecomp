@@ -12,11 +12,14 @@
 class CMatrix3x4;
 class CParticleContext : public CBaseClassNonCopyable {
 public:
+#ifdef FABLE_RETAIL_CPARTICLECONTEXT_CTOR_BODY
+    CParticleContext() { }                                               // 0x00B80660: the constructor that the compiler makes, written out (rule for default constructors, EXTRA_RULES.md)
+#endif
     virtual C3DVector GetGravityVector() const = 0;                      // slot 1
     virtual C3DVector GetWindVector() const = 0;                         // slot 2
     virtual void GetDeltaTransform(CMatrix3x4& transform) const = 0;     // slot 3
     virtual long GetMaximumIterations() const = 0;                       // slot 4
     virtual float GetMaximumDistanceError() const = 0;                   // slot 5
 };
-FABLE_STATIC_ASSERT(sizeof(CParticleContext) == 4);
+FABLE_STATIC_ASSERT_AT(21, sizeof(CParticleContext) == 4);
 #endif

@@ -1,0 +1,17 @@
+00b8b5e0.obj ??_7CEngineBillboardGenerator@@6BCEngineComponent@@@ retail 012a3bfc slots 13 OK notes 0
+  BOUND 012a3bfc from the landed bindings; stored by the instruction at 00b8b64e
+  BASE CEngineComponent@@ at offset 4 by the type descriptor
+  0 OK 00b8c790 ??_ECEngineBillboardGenerator@@W3AEPAXI@Z ??_G by name
+00b8b5e0.obj ??_7CEngineBillboardGenerator@@6BCEnginePrimitiveRenderUtil@@@ retail 012a3bf4 slots 1 OK notes 0
+  BOUND 012a3bf4 from the landed bindings; stored by the instruction at 00b8b659
+  BASE CEnginePrimitiveRenderUtil@@ at offset 0 by the type descriptor
+  0 OK 00b8c7a0 ??_ECEngineBillboardGenerator@@UAEPAXI@Z ??_G by name
+00b8b5e0.obj ??_7CEnginePrimitiveRenderUtil@@6B@ retail 012a3bd0 slots 1 OK notes 0
+  0 OK 00b8b600 ??_ECEnginePrimitiveRenderUtil@@UAEPAXI@Z ??_G bytes EQ (30)
+00b8b5e0.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 OK notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+00b8b5e0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00b8b5e0.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

@@ -1,0 +1,3 @@
+stand-in 00b86510 -> 00b866a0 ??_ECEngineSubPrimitiveRenderer@@UAEPAXI@Z | home self ??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z
+stand-in 00b8c790 -> 00b8c7a0 ??_ECEngineBillboardGenerator@@UAEPAXI@Z | home self ??_GCEngineBillboardGenerator@@UAEPAXI@Z
+CALLTARGETS C_PRIMTAB_2: 403 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

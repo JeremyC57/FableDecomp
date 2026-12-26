@@ -9,6 +9,11 @@
 #include "engine/CParticleContext.h"
 class CEngineSimulationBase : public CParticleContext {
 public:
+#ifdef FABLE_RETAIL_CENGINESIMULATIONBASE_CTOR
+protected:
+    CEngineSimulationBase();                                             // 0x00B80900 (Ego_r.pdb / FableWin.pdb ??0CEngineSimulationBase@@IAE@XZ)
+public:
+#endif
     enum ERunState { RUNSTATE_RUNNING = 0, RUNSTATE_STOPPED = 1, RUNSTATE_MAX = 2 };   // Ego_d LF_ENUM 0x65CE7 (field list 0x65CE6)
     virtual long GetMaximumIterations() const;                           // slot 4  0x00B806C0
     virtual float GetMaximumDistanceError() const;                       // slot 5  0x00B806D0

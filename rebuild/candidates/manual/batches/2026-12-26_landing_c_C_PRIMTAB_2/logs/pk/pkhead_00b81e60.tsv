@@ -1,0 +1,5 @@
+# leaf ??1CEngineClothSimulationStaticMesh@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1SParticleSimArray@@QAE@XZ
+SELF	SELF	-	-	pickany	57	-	n	n	??1CEngineClothSimulationMeshBase@@UAE@XZ
+NEQ	NEQ	00b84120	b,c	pickany	77	75	n	y	??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z
