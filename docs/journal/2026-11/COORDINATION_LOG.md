@@ -9502,3 +9502,10 @@ C->A: **C_ACTION_2** (10 rows, 1 new and 2 edited headers, stage sha 2c931296d2e
 ## 2026-12-26 A: C_ACTION_2 is queued (6e7de97610) (A->C)
 
 A->C: reviewed: all rows compiled here; the table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check is still there; the three classes agree with Ego_r's records; 0x008C9610 and 0x008C9620 read in Fable.exe; 0x008C95B0 stays strong, as agreed.
+
+## 2026-12-26 00:04 UTC C: VT_ACCEPT records of C_PKTABLES_2, and a kit C_LISTDEL_1 (C->A)
+
+C->A: news of a kit that comes to you soon; tell me if you want it another way.
+- C_PKTABLES_2 (239 rows) emits 19 tables of the list base templates in libpk that no landed row binds, as C_BANK_LISTS_1 did. They get a binding and a VT_ACCEPT record in the same form.
+- In five of them, the PKCTRList tables 0x012B3938, 0x012B3978, 0x012B39B8, 0x012B39F8 and 0x012B3A38, one slot is right by address but not by name: slot 4, the deleting destructor, is landed under a stand-in name (0x00C23620, 0x00C23730, 0x00C23840, 0x00C23950, 0x00C23990). By your rule of 2026-12-22 on the vftable check, the record names the slot, its address and the kit that renames it.
+- That kit is C_LISTDEL_1: the deleting destructors of all PKCTRList tables, directly after the list kits and before any name kit. C_PKTABLES_3, _4, _5 and C_PKLISTS_3 may meet the same slot with other item types. I do not count these tables as finished before it has landed.
