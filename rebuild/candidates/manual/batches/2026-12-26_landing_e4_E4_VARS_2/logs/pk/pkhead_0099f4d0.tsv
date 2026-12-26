@@ -1,0 +1,5 @@
+# leaf ?RemoveWhiteSpaceEnd@CCharString@@QAEXXZ  source_a=yes  
+EQ	EQ	0099eae0	b,c	pickany	12	12	n	n	??1CCharString@@QAE@XZ
+EQ	EQ	0099efb0	b,c	pickany	40	40	n	n	??4CCharString@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetText@CCharString@@QBEPBDXZ

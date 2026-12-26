@@ -22,11 +22,12 @@ class CCharStringData { public:
     char*         PData;                                    // +0x00 CBasicString<char>::PData
     unsigned long StringLength;                             // +0x04
 };
-extern const char g_EmptyString[];                          // 0x0129AAF4
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;
-    const char* GetPString() const { return PStringData == 0 ? g_EmptyString : PStringData->PData; }
+    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
     unsigned long GetCRC() const { return CCRC::Calc(0, GetPString(), GetLength()); }
 };

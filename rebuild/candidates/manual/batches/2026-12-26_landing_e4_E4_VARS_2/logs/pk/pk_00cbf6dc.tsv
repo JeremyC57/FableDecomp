@@ -1,0 +1,7 @@
+# leaf ?GiveGameInfo@@YIXABV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPActiveProcess@CASuspendableProcess@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsSuspendableProcessStopping@CASuspendableProcess@@QBE_NXZ
+NEQ	NEQ	00cbe09a	a,b	pickany	28	25	y	y	??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00cbe0b3	b,c	pickany	13	13	n	n	??1CWideScreenMagicPauseEntities@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ
+NEQ	NEQ	0040f110	b,c	pickany	15	12	n	n	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z

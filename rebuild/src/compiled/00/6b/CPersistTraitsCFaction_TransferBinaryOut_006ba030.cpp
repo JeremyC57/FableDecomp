@@ -1,3 +1,4 @@
+// Leaf: ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z
 // CPersistTraits<CFaction>::TransferBinaryOut(CDataOutputStream*, const CFaction*) -- save the faction as text into a string through a saving persist context, then write the text's length and characters
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006BA030, 121 bytes, `ret 8` (__fastcall on the traits: its TransferOut is called on `this`).
 // Callees: CCharString::CCharString() @ 0x0099E4B0, CPersistContext::CPersistContext(CCharString&) @ 0x009BAE10 (the
@@ -21,8 +22,10 @@ struct CBasicStringChar {
 class CCharStringData { public:
     CBasicStringChar Data;
 };
-extern const char g_EmptyCharString[];                // 0x0129AAF4
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* PStringData;
     CCharString();                                    // 0x0099E4B0
     ~CCharString();                                   // 0x0099EAE0
@@ -35,7 +38,7 @@ class CCharString { public:
     const char* GetString() const
     {
         if (PStringData == 0)
-            return g_EmptyCharString;
+            return &NullChar;
         return PStringData->Data.PData;
     }
 };

@@ -1,0 +1,8 @@
+00401b80	?GetManager@CThreadedFile@@SIPAVCThreadedFileManager@@XZ	listed: unbooked, unreached
+004bd2e0,00663c40,00665860,0070d940,0070e2a0,0070fe30	?GetGamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@SIMXZ	listed: unbooked, unreached
+00541f20,006e28a0,006e28d0,006e2dc0,0095e790	?Get@CMainGameComponent@@SIPAV1@XZ	listed: unbooked, unreached
+00541f20	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ	listed: unbooked, unreached
+006e71b0,006e71f0,006e7410,006e7820,008902e0,00898c40,0089b5b0,00cbf6dc	?GetPActiveProcess@CASuspendableProcess@@SIPAV1@XZ	listed: unbooked, unreached
+006e71b0,006e71f0,006e7410,006e7820,0089b5b0,00cbf6dc	?IsSuspendableProcessStopping@CASuspendableProcess@@QBE_NXZ	listed: unbooked, unreached
+0095e790	?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ	listed: unbooked, unreached
+009bba40	?GetString@CCharString@@QBEPBDXZ	listed: unbooked, unreached

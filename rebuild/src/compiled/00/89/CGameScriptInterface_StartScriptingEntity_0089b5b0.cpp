@@ -6,7 +6,7 @@
 // Callees (PDB spellings): CScriptThing slots 75 IsAlive / 11 GetPThing, CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem
 //   0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10, CThingAICreature::GetCurrentStateGroupScriptPriority() const 0x006D5AD0,
 //   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 (GetTC, TCI_SCRIPTED_CONTROL 31), CTCScriptedControl::IsLocked()
-//   (inline, +0x18), g_pScriptRunner 0x013D2838 (CASuspendableProcess::StopRunning +5), own slot 7 NewScriptFrame,
+//   (inline, +0x18), PActiveProcess 0x013D2838 (CASuspendableProcess::StopRunning +5), own slot 7 NewScriptFrame,
 //   CScriptGameResourceObjectScriptedThing ctor 0x009039D0 (operator new 0x00BFEA1A, 0x28 bytes),
 //   CScriptGameResourceObjectScriptedThingBase::SetImplementation 0x008AB960 / operator= 0x008ABD10 (out of line),
 //   CScriptGameResourceObjectScriptedThing::CreateNullHandle 0x00903810 (static fastcall), CBaseObject dtor 0x0099A430,
@@ -51,11 +51,11 @@
 #include "engine/CTCScriptedControl.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CScriptGameResourceObjectScriptedThing.h"
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
 #include "engine/CSuspendableProcessMicrothread.h"
 #include "engine/CGameScriptInterface.h"
 #include "engine/CScriptThing.h"
 
-extern CSuspendableProcessMicrothread* g_pScriptRunner;                  // 0x013D2838
 
 bool CGameScriptInterface::StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& resource, EScriptAIPriority priority)
 {
@@ -67,7 +67,7 @@ bool CGameScriptInterface::StartScriptingEntity(const CScriptThing& thing, CScri
         CTCScriptedControl* control;
         pthing->GetTC(&control);
         while (control->IsLocked()) {
-            if (!thing.IsAlive() || g_pScriptRunner->StopRunning)
+            if (!thing.IsAlive() || CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                 return false;
             NewScriptFrame();
         }

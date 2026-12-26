@@ -40,7 +40,7 @@
 //   0x00710B00 / _M_insert_overflow 0x00711080, STLport __stable_sort_aux 0x00711B80 (__fastcall, empty comparator),
 //   CAnimateThing::GetMeshBank (inline, out of line 0x0070C0D0), CMeshDataBank::PeekAnimation 0x00A242C0 (x4), C3DAnimationInfo::IsLoaded 0x00A23F50 / TouchAnimation 0x00A26A50 (x2 each),
 //   CAnimSet::GetInterpolatedTime 0x0070C800 (x2), malloc / free / atexit.
-// Globals: g_primitiveDrawDistanceScale 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
+// Globals: CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
 //   CMainGameComponent::PMainGameComponent 0x013B86A0, DELTA_NOTIONAL_ZERO 0x0129BA3C, 1.0f / 24.0f literals.
 // Headers: engine/CAnimateThing.h (CALCCACHEDANIMS, PROGRESSFROMALPHA), CAnimSet.h (MESHANIM), C3DAnimationTransitionState.h
 //   (SETTERS), C3DAnimationStateAlpha.h (INDEX_CTOR), C3DAnimationBlendState.h (ADDCOMBINATIONBLEND), CAnimateThing_GetMeshBank.h
@@ -133,7 +133,8 @@
 #include "engine/CAnimSetItPriorityLessThan.h"
 #include "engine/CAnimateThing_GetMeshBank.h"
 
-extern float g_primitiveDrawDistanceScale;                          // 0x013B8774
+#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
 extern bool g_AnimationLOD;                                         // 0x01380BDA (name descriptive)
 namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x013756F7 (name from ONE source: Ego_d.pdb publics
                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
@@ -144,7 +145,7 @@ C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAn
 {
     bool beyond_lod = false;
     if (ParentThing.HasTC(TCI_PHYSICS)) {
-        float distance = (g_primitiveDrawDistanceScale + 1.0f) * 24.0f;
+        float distance = (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f) * 24.0f;
         beyond_lod = g_AnimationLOD && !GFWorld3DDistanceSmallerThan(CMainGameComponent::Get()->GetWorld().GetGameLODCentre(), ParentThing.GetPos(), distance);
     }
     C3DAnimationBlendState state;

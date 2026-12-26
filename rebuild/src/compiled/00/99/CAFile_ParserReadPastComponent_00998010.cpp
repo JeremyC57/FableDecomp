@@ -24,7 +24,6 @@
 #include <string.h>
 #pragma intrinsic(strcmp)
 
-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
 
 template <class T> class CBasicString { public:                               // CBasicString<char> (packed 13 bytes in retail)
     char*         PData;                                // +0x00
@@ -37,6 +36,8 @@ class CCharStringData { public:
 
 class CCharString
 {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;                       // +0x00
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
@@ -44,7 +45,7 @@ public:
     const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
     CCharString GetSubString(unsigned long start, unsigned long end) const;   // 0x0099EC70
     long GetLength() const { return PStringData == 0 ? 0 : PStringData->Data.StringLength; }
-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
+    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
     char operator[](long index) const { return GetString()[index]; }
     FABLE_FORCEINLINE bool operator==(const char* text) const
     {

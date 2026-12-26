@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp: new local class FadeRangeRatio (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GiveHeroObject_008902e0_test.cpp: gains SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+NOTE	rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_InternalSwitchToProcess_00a44660.cpp: 1 declarations added to the local model of CASuspendableProcess, which has a shared header

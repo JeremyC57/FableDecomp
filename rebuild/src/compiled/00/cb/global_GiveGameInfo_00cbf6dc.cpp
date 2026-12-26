@@ -42,8 +42,8 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
 #include "engine/CSuspendableProcessMicrothread.h"     // retail CASuspendableProcess: Running +4, StopRunning +5
-extern CSuspendableProcessMicrothread* g_pScriptRunner; // 0x013D2838
 
 #include "engine/CWideScreenMagicPauseEntities.h"   // Ego_r TPI: protected Game; ctor(CGameScriptInterfaceBase&) inline, retail calls the COMDAT 0x00CBE09A
 
@@ -81,7 +81,7 @@ void __fastcall GiveGameInfo(const std::vector<CCharString>& info)
             pDSTGame->GiveHeroYesNoQuestion(info[i], answer1, answer2, answer3, true);
         }
         while (pDSTGame->MsgIsQuestionAnsweredYesOrNo() < 0) {
-            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                 break;
             pDSTGame->NewScriptFrame();
         }

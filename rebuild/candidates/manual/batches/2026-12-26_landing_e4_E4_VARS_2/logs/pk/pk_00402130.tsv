@@ -1,0 +1,9 @@
+# leaf ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?length@char_traits_w@@SIKPBG@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@CBasicStringW@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?data@CBasicStringW@@QBEPBGXZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??8@YI_NABUCBasicStringW@@PBG@Z
+NOADDR	NOADDR	-	-	pickany	99	-	n	n	??8CWideString@@QBE_NPBG@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Length@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?CalcFromString@CCRC@@SIKABVCCharString@@@Z

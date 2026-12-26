@@ -21,6 +21,7 @@
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
 #define FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
+#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
 #include "engine/CDisplayEngine.h"
 
 class CIEngine { public:
@@ -40,7 +41,6 @@ namespace NProgressDisplay { void __fastcall StopProgress(bool stopNow, bool kee
 
 extern CWideString GResetProgressTipText;                // 0x013B89D8
 extern CWideString GResetProgressTipTitleText;                 // 0x013B89DC
-extern float g_primitiveDrawDistanceScale;         // 0x013B8774
 
 void CDisplayEngine::WorldUpdate()
 {
@@ -54,5 +54,5 @@ void CDisplayEngine::WorldUpdate()
     if (InitialFadeReadynessCount > 0)
         SetAboutToRun();
     if (Engine3D != 0)
-        g_primitiveDrawDistanceScale = Engine3D->GetPrimitiveDrawDistanceFactor() - 1.0f;
+        GamePrimitiveDefaultFadeRangeRatio = Engine3D->GetPrimitiveDrawDistanceFactor() - 1.0f;
 }

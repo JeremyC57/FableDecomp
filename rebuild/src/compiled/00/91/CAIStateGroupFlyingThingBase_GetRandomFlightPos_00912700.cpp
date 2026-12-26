@@ -5,7 +5,7 @@
 //   bool is unused by retail.
 // Callees: CAIStateGroupBase::PeekWorldMap 0x008FCFF0, CWorldMap::GetMapNumberAt (virtual slot 16), CThing::GetPos 0x004C73D0,
 //   CTCCreatureNavigation::GetNavigatorType 0x006CB6A0 / SetNavigatorToType 0x006CBA80 / GetNearbyWanderPosition 0x006CB6E0,
-//   CThingCreatureBase::GetHeightZBelowAt 0x00666D40, CWorldMap::GetThemeSizeZAt 0x0063A390; FlyingNavigatorType 0x0129CB44,
+//   CThingCreatureBase::GetHeightZBelowAt 0x00666D40, CWorldMap::GetThemeSizeZAt 0x0063A390; NAVIGATOR_TYPE_FLYER 0x0129CB44,
 //   HeightProbeOffset 0x0138C500.
 // NF41 (2026-11-16): moved off its FlyingMethods / CNavigationMethods / CThingRetail / CWorldMapMethods stand-ins onto the shared
 //   engine/CAIStateGroup_FlyingThingBase.h (the include chain of the landed sibling 0x00912840) plus engine/CTCCreatureNavigation.h
@@ -45,7 +45,7 @@
 #include "engine/CWorldMap.h"
 #include "engine/CTCCreatureNavigation.h"
 #include "engine/CAIStateGroup_FlyingThingBase.h"
-extern unsigned long FlyingNavigatorType;          // 0x0129CB44
+extern const unsigned long NAVIGATOR_TYPE_FLYER;   // 0x0129CB44
 extern const C3DVector HeightProbeOffset;          // 0x0138C500
 
 bool CAIStateGroup_FlyingThingBase::GetRandomFlightPos(const C3DVector& centre, float range, C3DVector& out, bool allowGround) const
@@ -55,7 +55,7 @@ bool CAIStateGroup_FlyingThingBase::GetRandomFlightPos(const C3DVector& centre, 
     CTCCreatureNavigation* nav;
     GetCreature().GetTC(TCI_NAVIGATION, &nav);
     unsigned long oldType = nav->GetNavigatorType();
-    nav->SetNavigatorToType(FlyingNavigatorType);
+    nav->SetNavigatorToType(NAVIGATOR_TYPE_FLYER);
     if (!nav->GetNearbyWanderPosition(centre, range, out, true))
         return false;
     nav->SetNavigatorToType(oldType);

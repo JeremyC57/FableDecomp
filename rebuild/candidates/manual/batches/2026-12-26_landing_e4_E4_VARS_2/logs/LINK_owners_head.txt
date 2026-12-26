@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+004bd160.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004c0560.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+0070e2a0.obj : error LNK2005: "private: class C3DAnimationBlendState __thiscall CAnimateThing::CalcInterpolatedMeshAnim(class CAnimateThing::CCompleteAnimation const &,class CAnimateThing::CDelayedAnimation const &,float)const " (?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z) already defined in 0070d940.obj
+0070e2a0.obj : error LNK2005: "private: void __thiscall CAnimateThing::CalcCachedAnims(void)const " (?CalcCachedAnims@CAnimateThing@@ABEXXZ) already defined in 0070d940.obj
+0070fe30.obj : error LNK2005: "private: class C3DAnimationBlendState __thiscall CAnimateThing::CalcInterpolatedMeshAnim(class CAnimateThing::CCompleteAnimation const &,class CAnimateThing::CDelayedAnimation const &,float)const " (?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z) already defined in 0070d940.obj
+0070fe30.obj : error LNK2005: "private: void __thiscall CAnimateThing::CalcCachedAnims(void)const " (?CalcCachedAnims@CAnimateThing@@ABEXXZ) already defined in 0070d940.obj
+00be0bf0.obj : error LNK2005: "public: void __thiscall CEngineStaticMapFileBlockManager::AddRequest(long,long,bool)" (?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z) already defined in 00be06b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_e4_E4_VARS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

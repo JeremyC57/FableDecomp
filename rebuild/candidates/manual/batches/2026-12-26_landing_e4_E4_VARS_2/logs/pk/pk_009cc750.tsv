@@ -1,0 +1,8 @@
+# leaf ?Equals@CBankFileEntryUpdateData@@ABE_NABV?$CArray@VCCharString@@@@V?$CCountedPointer@VCBankStateBlock@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?c_str@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?size@?$CSmallVector@VCCharString@@$07@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CSmallVector@VCCharString@@$07@@QBEABVCCharString@@K@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCBankStateBlock@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankStateBlock@@@@QBEPAVCBankStateBlock@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCCharString@@@@QBEABVCCharString@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ

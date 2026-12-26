@@ -12,11 +12,12 @@
 //   time from the right as digit * 10^(n-1) through the float pow overload (the inline powf's float result is stored and
 //   the register copy used), added with the implicit long conversion (fiadd, then __ftol2).
 #include <math.h>
-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
 
 class CCharStringData;
 class CCharString
 {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;                       // +0x00 {PData +0, StringLength +4}
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
@@ -26,7 +27,7 @@ public:
     const CCharString& operator+=(const CCharString& other); // 0x0099F0A0
     CCharString GetSubString(unsigned long start, unsigned long end) const;   // 0x0099EC70
     long GetLength() const { return PStringData == 0 ? 0 : ((const long*)PStringData)[1]; }
-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : *(const char* const*)PStringData; }
+    const char* GetString() const { return PStringData == 0 ? &NullChar : *(const char* const*)PStringData; }
     char operator[](long index) const { return GetString()[index]; }
 };
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570

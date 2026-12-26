@@ -15,27 +15,29 @@
 // before the length call; the result is a copy of the local (no NRVO).
 #include <string.h>
 
-extern const char g_szEmpty[];                       // 0x0129AAF4 ""
 
 class CWideString;
 class CCharStringData { public:
     const char*   Chars;                             // +0
     unsigned long Length;                            // +4
 };
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* PStringData;
     CCharString(const char* text, long length);      // 0x0099EBF0
     ~CCharString();                                  // 0x0099EAE0
     CCharString GetSubString(unsigned long start, unsigned long count) const;   // 0x0099EC70
     CWideString ToWideString() const;                // 0x0099E480
-    const char* GetCharPtr() const { return PStringData == 0 ? g_szEmpty : PStringData->Chars; }
+    const char* GetCharPtr() const { return PStringData == 0 ? &NullChar : PStringData->Chars; }
     bool BeginsWith(const CCharString& prefix) const
     {
         const char*   prefixText;
         unsigned long prefixLength;
         if (prefix.PStringData == 0) {
             prefixLength = 0;
-            prefixText = g_szEmpty;
+            prefixText = &NullChar;
         }
         else {
             prefixLength = prefix.PStringData->Length;

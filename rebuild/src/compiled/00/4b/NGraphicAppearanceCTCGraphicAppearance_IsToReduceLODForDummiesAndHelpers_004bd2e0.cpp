@@ -6,9 +6,9 @@
 // Callees: CTCBase::PeekWorld() const @ 0x00686A80, the file-static `__fastcall` GetRenderPositionForThing(const CThing&,
 //          float) @ 0x004BBF00, the world's virtual slot 8 (+0x20, a C3DVector by hidden pointer), WasRenderedLastFrame()
 //          const @ 0x004BD200. Globals: the fade-distance override flag (byte) @ 0x013B86CA and value (long) @ 0x01375710,
-//          g_primitiveDrawDistanceScale @ 0x013B8774; float pool 0x0122DED8 = 1.0f.
+//          CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() @ 0x013B8774; float pool 0x0122DED8 = 1.0f.
 // Shape: the fade distance is a ternary (override as `fild`, else the base def's RenderFadeDistance) scaled by
-//        (g_primitiveDrawDistanceScale + 1.0f) into a named float; the view-to-owner delta lives in an inline
+//        (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f) into a named float; the view-to-owner delta lives in an inline
 //        GetDistanceSquared(view, position) (three float locals on the x87 stack, the square summed z, x, y; the
 //        by-value returns are read through their result pointers, the position evaluated first); `distanceSq > fade * fade` returns true (`test ah,5 ; jp`),
 //        else `!WasRenderedLastFrame()` (the widened `neg al ; sbb eax,eax ; inc eax` tail; the
@@ -53,7 +53,8 @@ namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, 
 
 namespace NGlobalConsole { extern bool ForcePrimitiveFadeDistance; }   // 0x013B86CA (Ego_d)
 namespace NGlobalConsole { extern long PrimitiveFadeDistance; }   // 0x01375710 (Ego_d)
-extern float g_primitiveDrawDistanceScale;                  // 0x013B8774
+#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
 
 class CTCBase
 {
@@ -75,7 +76,7 @@ bool CTCGraphicAppearance::IsToReduceLODForDummiesAndHelpers() const
 {
     float fadeDistance = (NGlobalConsole::ForcePrimitiveFadeDistance ? (float)NGlobalConsole::PrimitiveFadeDistance
                                                            : ParentThing->PBaseDef->RenderFadeDistance)
-                         * (g_primitiveDrawDistanceScale + 1.0f);
+                         * (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f);
     const CWorld* world = (&PeekWorld());
     if (GetDistanceSquared(world->GetViewPosition(), GetRenderPositionForThing(*ParentThing, 1.0f)) > fadeDistance * fadeDistance)
         return true;

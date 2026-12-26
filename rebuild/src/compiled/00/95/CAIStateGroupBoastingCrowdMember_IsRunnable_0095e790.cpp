@@ -26,13 +26,10 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
 #include "engine/CPlayerManager.h"
 class CTCCreatureGroupBoastingCrowd;
             // 0x00449970
-class CEngine
-{ public:
-    unsigned char _pad00[0x1c];
-    CPlayerManager* PlayerManager;                  // +0x1c
-    CPlayerManager* GetPlayerManager() const { return PlayerManager; }
-};
-extern CEngine* g_pEngine;                          // 0x013B86A0
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#include "engine/CMainGameComponent.h"
 
 class CAIBrain
 { public:
@@ -87,7 +84,7 @@ struct CAIStateGroup_BoastingCrowdMember
 
 bool CAIStateGroup_BoastingCrowdMember::IsRunnable()
 {
-    CThing* hero = g_pEngine->GetPlayerManager()->GetMainPlayer().GetPControlledCreature();
+    CThing* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     CCrowdGroup* group;
     CTCBoastingCrowdControl* crowd;
     if (hero && !hero->IsDead() && hero->GetTC(TCI_BOASTING_CROWD_CONTROL, &crowd))

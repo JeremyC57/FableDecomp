@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+004bd160.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004c0560.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_e4_E4_VARS_2\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

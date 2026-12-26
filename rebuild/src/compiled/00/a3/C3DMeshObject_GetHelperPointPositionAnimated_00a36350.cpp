@@ -1,5 +1,5 @@
 // C3DMeshObject::GetHelperPointPositionAnimated(const CCharString& name, long index, const C3DAnimationBlendState& state, const C3DAnimationBlendState& other, float blend, C3DAnimationManager& manager) const -- animate the named helper point through the mesh and transform it by the object's position matrix
-// Leaf: GetHelperPointPositionAnimated
+// Leaf: ?GetHelperPointPositionAnimated@C3DMeshObject@@QBE?AVC3DVector@@ABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A36350, 219 bytes (+ int3 padding), `ret 1Ch` (hidden result + six arguments).
@@ -19,11 +19,13 @@ class CCharStringData { public:
     const char*   m_pChars;                        // +0x00
     unsigned long m_length;                        // +0x04
 };
-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: ""
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* m_pStringData;
     unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
+    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
 };
 class CCRC {
 public:

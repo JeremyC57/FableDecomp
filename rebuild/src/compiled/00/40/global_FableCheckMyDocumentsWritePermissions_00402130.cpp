@@ -74,8 +74,9 @@ public:
 };
 CWideString operator+(const CWideString& lhs, const wchar16* rhs);   // 0x0099BF30
 
-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: "" (the string library's shared empty literal; this TU's own "" is 0x0122D70E)
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     struct CStringData {
         const char* Data;                               // +0x0
@@ -86,7 +87,7 @@ public:
     ~CCharString();                                     // 0x0099EAE0
     const CCharString& operator=(const char* text);     // 0x0099EFE0
     bool operator!=(const char* text) const;            // 0x0099E960
-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data; }   // the shared "" 0x0129AAF4
+    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data; }   // the shared "" 0x0129AAF4
     unsigned long Length() const { return PStringData == 0 ? 0 : PStringData->Length; }
 };
 class CCRC {

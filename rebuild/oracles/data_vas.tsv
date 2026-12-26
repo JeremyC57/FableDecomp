@@ -2336,7 +2336,7 @@ va	section	kind	evidence
 0x0129CA38	.rdata	vftable	RTTI .?AVCInputProcessManager@@
 0x0129CA6C	.rdata	vftable	RTTI .?AVCAsyncLoadingMemoryPool@@
 0x0129CA84	.rdata	vftable	RTTI .?AVCNavigatorManager@@
-0x0129CB44	.rdata	bound	?FlyingNavigatorType@@3KA (witness 00912700)
+0x0129CB44	.rdata	bound	?g_NavigatorTypeHover@@3JA (witness 004a6e30)
 0x0129CB48	.rdata	bound	?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB (witness 00a18fc0)
 0x0129CB54	.rdata	vftable	RTTI .?AVCNavigatorFlyer@@
 0x0129CBA4	.rdata	bound	?NAVIGATOR_TYPE_A_STAR@@3KB (witness 00914650)
@@ -4946,7 +4946,7 @@ va	section	kind	evidence
 0x0139A704	.data	bound	?g_skyZBufferStart_0139a704@@3MA (witness 00b662f0)
 0x0139A70C	.data	bound	_SKY_ONE_ON_STEPS_H (witness 00b61dd0)
 0x0139A710	.data	bound	_CLOUD_V_ANGLE_FACTOR (witness 00b61dd0)
-0x0139A728	.data	bound	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A (witness 00b6dc40)
+0x0139A728	.data	bound	?StaticMapLoadingPriority@@3JA (witness 00bf3b60)
 0x0139A838	.data	bound	_mip (witness 00b70230)
 0x0139AAFC	.data	bound	?QuadIndices@?1??ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ@4PAGA (witness 00b87870)
 0x0139AB08	.data	bound	?UseStencil@?1??ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ@4_NA (witness 00b87870)
@@ -5153,7 +5153,7 @@ va	section	kind	evidence
 0x013B8688	.data	bound	?g_b13B8688@@3_NA (witness 0041674a)
 0x013B8690	.data	bound	?g_updateTime_013b8690@@3NA (witness 004162b5)
 0x013B8698	.data	bound	?g_renderTime_013b8698@@3NA (witness 004162b5)
-0x013B86A0	.data	bound	?g_pWorld@@3PAVCWorld@@A (witness 006e28a0)
+0x013B86A0	.data	bound	?g_pWorld@@3PAVCWorld@@A (witness 0095f9a0)
 0x013B86A4	.data	bound	?g_immediatePresent@@3_NA (witness 004166e2)
 0x013B86A8	.data	bound	?g_MemLogIndex@@3JA (witness 00415e85)
 0x013B86AC	.data	bound	?BRequireUnpause@?3??Update@CMainGameComponent@@MAEXXZ@4_NA (witness 00418289)
@@ -5214,7 +5214,7 @@ va	section	kind	evidence
 0x013B8768	.data	bound	?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA (witness 0054ef00)
 0x013B876C	.data	bound	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA (witness 0054ef00)
 0x013B8770	.data	bound	?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA (witness 0054ef00)
-0x013B8774	.data	bound	?g_primitiveDrawDistanceScale@@3MA (witness 00434f60)
+0x013B8774	.data	bound	?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA (witness 00435190)
 0x013B8778	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5861593c@@3VCCharString@@A (witness 0121a2f0)
 0x013B877C	.data	bound	?ScriptDebugString@@3VCWideString@@A (witness 0121a310)
 0x013B8780	.data	bound	?g_frontendActive@@3EA (witness 0064dfde)
@@ -5250,7 +5250,7 @@ va	section	kind	evidence
 0x013B89F0	.data	bound	?startTime@?1??UpdateFrame@CWorld@@IAEXXZ@4NA (witness 004a5a40)
 0x013B89F8	.data	bound	?$S1@?1??UpdateFrame@CWorld@@IAEXXZ@4IA (witness 004a5a40)
 0x013B89FC	.data	bound	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (witness 004c7e90)
-0x013B8A04	.data	bound	?g_pMeshDataBank@@3PAVCMeshDataBank@@A (witness 004bd160)
+0x013B8A04	.data	bound	?g_pMeshDataBank@@3PAVCMeshDataBank@@A (witness 004be170)
 0x013B8A08	.data	bound	?PGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCGraphicDataBank@@A (witness 004bbfc0)
 0x013B8A0C	.data	bound	?g_013B8A0C@@3JA (witness 00435530)
 0x013B8A10	.data	bound	?g_013B8A10@@3JA (witness 00435530)
