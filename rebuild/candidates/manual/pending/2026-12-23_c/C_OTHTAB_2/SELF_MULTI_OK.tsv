@@ -1,0 +1,2 @@
+symbol	address	reason
+_$E2	01229630	a function-local static of CAnimateThing::CalcInterpolatedMeshAnim 0x0070D940: the compiler numbers the exit functions of one source file, so many files have a function called _$E2; it is static, no other object can hold it. The row spells the same name in its Leaf line at HEAD.
