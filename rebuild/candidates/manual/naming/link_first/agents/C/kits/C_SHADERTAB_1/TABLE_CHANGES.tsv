@@ -1,0 +1,44 @@
+action	symbol	target	witness	note
+rewitness	??0CBaseObject@N_0099a2f0@@QAE@XZ	0099a2f0	006b4900	respell_batch C_SHADERTAB_1: the witness is respelt; 1 binders remain
+delete	??0CVertexShader@@QAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z	00a63020	00a5d510	respell_batch C_SHADERTAB_1: every binder of this spelling is respelt (00a5d510)
+delete	??_7CVertexShaderConstructorView@@6B@	0129b3d0	00a63020	respell_batch C_SHADERTAB_1: every binder of this spelling is respelt (00a63020)
+delete	?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z	00bd9ed0	00bdaf60	respell_batch C_SHADERTAB_1: every binder of this spelling is respelt (00bdaf60)
+delete	?Dtor@CEngineWaterRenderer@@QAEXXZ	00b71880	00b7ee60	respell_batch C_SHADERTAB_1: every binder of this spelling is respelt (00b7ee60)
+delete	?Dtor@CShaderRenderManager@@QAEXXZ	0098abf0	0098de90	respell_batch C_SHADERTAB_1: every binder of this spelling is respelt (0098de90)
+delete	?Override_00bdaf60@CMulti_00bdaf60@@UAEXXZ	00bdaf60	00bdaec0	respell_batch C_SHADERTAB_1: every binder of this spelling is respelt (00bdaec0)
+add	??_GCShaderBase@@UAEPAXI@Z	00987d10	00987d10	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00987d10
+add	??1CPixelShader@@UAE@XZ	00987e20	00987e20	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00987e20
+add	??_GCPixelShader@@UAEPAXI@Z	0098c3d0	0098c3d0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 0098c3d0
+add	??_GCShaderRenderManager@@UAEPAXI@Z	0098de90	0098de90	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 0098de90
+add	??1CVertexShader@@UAE@XZ	009be1e0	009be1e0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009be1e0
+add	??_GCVertexShader@@UAEPAXI@Z	009c1ae0	009c1ae0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009c1ae0
+add	??_GCMovableResource@@UAEPAXI@Z	009d5110	009d5110	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009d5110
+add	??_GCFailedAllocationHandler@@UAEPAXI@Z	009d5140	009d5140	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009d5140
+add	??0CVertexShaderConstantLayoutEmpty@@QAE@XZ	009e1690	009e1690	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009e1690
+add	??0CVertexBufferBase@@IAE@XZ	009e27e0	009e27e0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009e27e0
+add	??0CVertexBufferWin32@@QAE@W4EVertexType@@JJKW4EVertexBufferPool@@@Z	009e2830	009e2830	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009e2830
+add	??_GCVertexBufferWin32@@UAEPAXI@Z	009e2890	009e2890	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 009e2890
+add	??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z	00a63020	00a5d510	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00a5d510
+add	??_GCPixelShaderData@@EAEPAXI@Z	00a5ed00	00a5ed00	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00a5ed00
+add	??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z	00a62fc0	00a62fc0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00a62fc0
+add	??_GCVertexShaderData@@EAEPAXI@Z	00a630d0	00a630d0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00a630d0
+add	??0CVertexBufferWin32@@QAE@XZ	00a8e160	00a8e160	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00a8e160
+add	??_GCIndexBuffer@@UAEPAXI@Z	00ac2070	00ac2070	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00ac2070
+add	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b6d6a0	00b6d6a0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00b6d6a0
+add	??1CEngineWaterRenderer@@UAE@XZ	00b71880	00b71880	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00b71880
+add	??_GCEngineWaterRenderer@@UAEPAXI@Z	00b7ee60	00b7ee60	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00b7ee60
+add	??0CParticleSimulationRenderData@@QAE@XZ	00bb1db0	00bb1db0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bb1db0
+add	??_GCEngineParticleSimulationRenderData@@UAEPAXI@Z	00bb6520	00bb6520	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bb6520
+add	??1CEngineLandscapeMemoryManager@@UAE@XZ	00bd9ed0	00bd9ed0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bd9ed0
+add	??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z	00bdaec0	00bdaec0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bdaec0
+add	??_ECEngineLandscapeMemoryManager@@UAEPAXI@Z	00bdaf60	00bdaec0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bdaec0
+add	??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z	00bdaf60	00bdaf60	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bdaf60
+add	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bdf6d0	00bdf6d0	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bdf6d0
+add	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z	00bdf720	00bdf720	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bdf720
+add	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z	00bdfd60	00bdfd60	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bdfd60
+add	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z	00be8e60	00be8e60	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00be8e60
+add	??_GCLocalDetailPrimitiveRepeatedMesh@@UAEPAXI@Z	00bfbc50	00bfbc50	respell_batch C_SHADERTAB_1: the PDB spelling, bound by 00bfbc50
+delete	??_ECPixelShaderData@@UAEPAXI@Z	00a5ed00	00a5ec40	C_SHADERTAB_1: the destructor is private in Ego_r.pdb, so the slot name has the letter E; every binder is respelt (00a5ec40)
+add	??_ECPixelShaderData@@EAEPAXI@Z	00a5ed00	00a5ec40	C_SHADERTAB_1: the second name of ??_GCPixelShaderData@@EAEPAXI@Z, bound by 00a5ec40
+delete	??_ECVertexShaderData@@UAEPAXI@Z	00a630d0	00a62fc0	C_SHADERTAB_1: the destructor is private in Ego_r.pdb, so the slot name has the letter E; every binder is respelt (00a62fc0)
+add	??_ECVertexShaderData@@EAEPAXI@Z	00a630d0	00a62fc0	C_SHADERTAB_1: the second name of ??_GCVertexShaderData@@EAEPAXI@Z, bound by 00a62fc0
