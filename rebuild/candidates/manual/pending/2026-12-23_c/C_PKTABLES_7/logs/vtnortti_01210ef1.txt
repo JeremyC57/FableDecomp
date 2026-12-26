@@ -1,0 +1,6 @@
+??_7CAudioParamBlock@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1e84
+01210ef1.obj ??_7CAudioParamBlock@@6B@ retail 012b1e84 slots 9 OK notes 0
+??_7CMixer@LHA@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1e60
+01210ef1.obj ??_7CMixer@LHA@@6B@ retail 012b1e60 slots 9 OK notes 0
+  END next table 012b1e84 starts here: its address is stored by the instruction at 00c0a9bd
+GATE2 OK
