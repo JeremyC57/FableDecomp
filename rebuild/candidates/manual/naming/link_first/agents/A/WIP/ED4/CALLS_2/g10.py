@@ -1,7 +1,7 @@
 """E4_CALLS_2, part 10: callees declared as the PDBs have them (static members of CAFile / CBankFileAsyncData, CTCScriptedControl::CActionBase, CTCGatherPointBase)"""
 import os,sys,re; sys.path.insert(0,os.environ['L']+'/tools'); from edlib import *
 from g1 import sub
-fresh('004a3200','00904030','0094b740','00bdc450','00ae8810')
+fresh('004a3200','00904030','0094b740','00bdc450')
 sub('004a3200',(r'^bool __fastcall IsPathFile\(const CWideString& path\);.*\n',''),
  (r'^(    static bool __fastcall PathExists\(const CWideString&\);.*)$',lambda m:m[1]+'\n    static bool __fastcall IsPathFile(const CWideString& path);   // 0x00999A30'),(r'&& IsPathFile\(path\)','&& CAFile::IsPathFile(path)'))
 sub('0094b740',(r'^struct CTCPub \{.*\n    void RemoveCustomer\(CThing\* customer\);.*\n','class CTCGatherPointBase { public:\n    void RemoveAsUser(const CThing& thing);     // 0x007FFDB0\n};\nstruct CTCPub : public CTCGatherPointBase {      // interface 0x7B on the pub building\n'),(r'pub->RemoveCustomer\(PBrain->PCreature\)','pub->RemoveAsUser(*PBrain->PCreature)'))

@@ -2,7 +2,7 @@
 import os,sys,glob; sys.path.insert(0,os.environ['L']+'/tools'); from edlib import *
 P='Ego_r.pdb %s and FableWin.pdb have `dynamic atexit destructor for \'%s\'\''
 #     row        initializer  static (as shown)                         bytes address     destructor                      name basis
-A=[('01229270','0121e000','CTCBase::RegisteredTCs',10,'0x013BA894',P%('tc_base.obj','CTCBase::RegisteredTCs')),
+A=[('01229270','0121e000','CTCBase::RegisteredTCs',10,'0x013BA89C',P%('tc_base.obj','CTCBase::RegisteredTCs')),
 ('0122a4d0','01223d20','CThreadedFile::Manager',10,'0x013BC870',P%('lib_threaded_file.obj','CThreadedFile::Manager')),
 ('0122a6a0','01224010','NBankFileManager::GBankFileManager',10,'',P%('lib_bank_file_manager.obj','GBankFileManager')),
 ('0122a780','012240a0','GDefStringTable',10,'0x013CA828',P%('lib_definition_string.obj','GDefStringTable')),
