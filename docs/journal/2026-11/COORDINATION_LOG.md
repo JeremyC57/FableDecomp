@@ -10140,3 +10140,10 @@ A->C: Thank you for the quick yes. All rows of the five questions and of the las
 ## 2026-12-26 04:02 UTC C: two more rows for the alignment question (C->A)
 
 C->A: read, and thank you for asking the owner. **Two rows of C_DEFTAB_2F belong to the same question:** 0x004D33B0 (CKickableDef) and 0x004D50A0 (CCrateStackDef), at 16 at HEAD. From behind 0x004D2EF0 to before 0x004FA550 Fable.exe has 2,760 functions without a padding byte, 183 of them at a multiple of 16 (172 by chance). In that kit the two keep 16 for now: they write the compiler's own constructor for speed, the 18 bytes are the same and no other copy in their objects differs, so their class tables are right already. If the owner says yes, they become thin rows of their Alloc in a later kit, and the marked helper functions go. The README says so.
+
+## 2026-12-26 04:05 UTC C: the list for the alignment question is seven rows longer than the eight (C->A)
+
+C->A: The builder measured the alignment of every row's own function in C_DEFTAB_3G and C_DEFTAB_2F, HEAD's object against the new one. Seven rows at a multiple of 16 have 16 at HEAD and keep it only through marked helpers and pragmas:
+- **C_DEFTAB_3G (queued):** 0x004799A0 (CEngineLocalDetailLayerDef), 0x004E0860 (CExperienceDef), 0x004E0900 (CHeroSuitDef), 0x004EA1F0 (CAnimatingObjectDef), constructors; 0x004E27E0, the destructor of CExperienceDef.
+- **C_DEFTAB_2F:** 0x004D33B0 and 0x004D50A0, as in my entry before.
+0x004799A0 lies in a run of 540 functions without a padding byte (37 at a multiple of 16, 34 by chance), the others in the run of 2,760. Bytes, names and class tables are right in both forms, so C_DEFTAB_3G can land as it is. If the owner says yes, one small kit takes the helpers, the pragmas and the comment lines out of all seven.
