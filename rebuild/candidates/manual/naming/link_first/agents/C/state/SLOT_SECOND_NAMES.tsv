@@ -1,0 +1,30 @@
+# landed functions of class tables that are bound by a second name beside the home's name (CB2, slothome.py, HEAD of 26 Dec 02:50): a slot with the second name passes vtgate2.py
+004c74b0	3 tables, first 01239abc slot 25	HOME ?DrawGetEditDrawInfo@CThing@@QAE_NPAUCEditContext@@PAUSEditDrawInfo@@@Z	?DrawGetEditDrawInfo@CThing@@UBE_NMPAVCEditEngineDrawInfo@@@Z <006a4e90>
+004c7d50	3 tables, first 01239abc slot 11	HOME ?OnDie@CThing@@MAEXXZ	_ForwardTarget_004c7d50 <006a4cf0>
+00535c10	1 tables, first 0124608c slot 0	HOME ?ScalarDeletingDestructor@CComponent@@QAEPAXI@Z	??_ECComponent@NUISystem@@UAEPAXI@Z <00535ab0>
+00550030	1 tables, first 01249ccc slot 0	HOME ?ScalarDeletingDestructor@CText@@QAEPAXI@Z	??_ECText@NUISystem@@UAEPAXI@Z <00550010>
+005bd597	2 tables, first 01253dbc slot 31	HOME ?CloseInventory@CTCInventoryBase_Retail@@QAEXXZ	?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ <0072dc40>
+005be119	10 tables, first 0124356c slot 48	HOME ?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ	?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ <0059b6e8>
+005e9aa0	1 tables, first 012560bc slot 33	HOME ?EndRound@CTCTavernGame@@UAEXXZ	?EndRound@CTCTavernGame@@QAEXXZ <008f1720>
+005ec0f0	1 tables, first 012560bc slot 29	HOME ?EnterGame@CTCTavernGame@@QAEXXZ	?EnterGameBase@CTCTavernGame@@QAEXXZ <008ef390>	?EnterGame@CTCTavernGame@@UAEXXZ <008f1e30>
+00694430	76 tables, first 01258f24 slot 4	HOME ?FinishAction@CCreatureActionBase@@UAEXXZ	?FinishAction@Base@@UAEXXZ <008ed830>
+0074e240	1 tables, first 01269424 slot 1	HOME ?Persist@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z <00812370>
+007bfe30	13 tables, first 0123cdc4 slot 37	HOME ?UpdateCollision@CTCShotDefinitionBase@NThingShot@@MAEXAA_N@Z	?UpdateCollision@CTCShotDefinitionBase@@QAEXPA_N@Z <007bdac7>
+007eed20	1 tables, first 0127185c slot 28	HOME ?Smash@CTCSmashableBase@@MAEXXZ	?Smash@CTCBase@@UAEXXZ <007eeb20>
+008278b0	1 tables, first 0127252c slot 0	HOME ?ScalarDeletingDestructor@CMap@@QAEPAXI@Z	??_ECMap@@UAEPAXI@Z <00827880>
+009000f2	1 tables, first 0128be4c slot 0	HOME ?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z <009000bc>
+0090ca60	1 tables, first 01288e34 slot 10	HOME ?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	@BaseGroupOnReplace@4 <0090e590>
+009498b0	1 tables, first 0128bec4 slot 10	HOME ?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ	?OnReplace@CAIStateGroup_SeatBase@@UAEXXZ <0094ca80>
+009945b0	1 tables, first 0129a788 slot 2	HOME ?CMemoryDataOutputStream_GetPosition@@YIHPBE@Z	?GetPosition@CMemoryDataOutputStream@@UBEKXZ <00a8b6c0>
+00994c80	3 tables, first 0129a6b0 slot 6	HOME ?ReadNullTerminatedString@CDataInputStreamReader@@QAE?AVCCharString@@XZ	?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ <00a60d40>
+009cb840	1 tables, first 0129b4d4 slot 0	HOME ?ScalarDeletingDestructor@CDataBank@@QAEPAXI@Z	??_ECDataBank@NGameText@@UAEPAXI@Z <009cb730>
+009ce360	1 tables, first 0129b54c slot 5	HOME ?Close@CBankFile@@UAEXXZ	?Method_009ce360@CTwoStep_Retail@@QAEXXZ <009c8bf0>	?Close@CBankFileNative@@UAEXXZ <009febc0>
+009d5200	9 tables, first 012442dc slot 4	HOME ?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z <00502170>
+009e41b0	1 tables, first 0129c0ec slot 10	HOME ?Update@CJoystick@@UAEXXZ	?h1@@YIXPAUCJoystickDX@@@Z <00ab78d0>
+00a01800	1 tables, first 0129c8cc slot 0	HOME ?CGraphicDataBank_scalar_deleting_destructor@@YIPAXPAVCGraphicDataBank@@HI@Z	??_ECGraphicDataBank@@UAEPAXI@Z <00a013d0>
+00aa78c0	5 tables, first 0129e090 slot 8	HOME ?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	?WriteToFile@C3DMeshFileChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z <00aa4ca0>
+00aa8830	5 tables, first 0129e090 slot 7	HOME ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?ReadFromFile@CChunkedFileSuperChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z <00a98af0>	?ReadFromFile@C3DMeshFileChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z <00ab9c50>
+00af21e0	1 tables, first 0129f38c slot 0	HOME ?CParticleDataBank_scalar_deleting_destructor@@YIPAXPAUCParticleDataBank@@HI@Z	??_ECParticleDataBank@NParticleEngine@@UAEPAXI@Z <00af2160>
+00b202c0	1 tables, first 012a0b14 slot 20	HOME ?GetComponentCost@C00b202c0@@QAEXHHHH@Z	?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z <00b05c60>	_ForwardTarget_00b202c0 <00b1af40>
+00b215a0	2 tables, first 012a0934 slot 28	HOME ?Initialise@CPSCSplineBase@NParticleEngine@@QAE_NPAXKPAUCParticleUpdateParameters@2@M@Z	?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z <00b094b0>
+00bdaf60	1 tables, first 012a7cbc slot 0	HOME ?CEngineLandscapeMemoryManager_scalar_deleting_destructor@@YIPAXPAVCEngineLandscapeMemoryManager@@HI@Z	?Override_00bdaf60@CMulti_00bdaf60@@UAEXXZ <00bdaec0>
