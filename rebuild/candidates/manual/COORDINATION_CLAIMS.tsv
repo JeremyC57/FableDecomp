@@ -5754,3 +5754,6 @@ date	account	item	kind	status	note
 2026-12-26	A	0121a360,rebuild/include/engine/CPlayerGui.h	naming	claimed	E4_STATICS_2 (editor ED4): CPlayerGui::PGuiDef, one new switch, off by default
 2026-12-26	C	01229630	naming	claimed	taken from ED4 (list of addresses with several spellings) for C_OTHTAB_2 (builder CB2): thin row on 0070d940, name stays
 2026-12-26	C	0055bb40	naming	released	given to A for ED4 (CHoverable::GAlreadyHovered)
+2026-12-26	A	008d0110,00b81d60	naming	claimed	E4_STATICS_1 (editor ED4): users of SThingNullName and StaticParticleSims
+2026-12-26	A	004ce1b0	naming	claimed	E4_STATICS_2 (editor ED4): AttitudeSymbols
+2026-12-26	A	008cffe0	naming	released	ED4 named the wrong address, the user of SThingNullName is 0x008CFF60
