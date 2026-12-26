@@ -1,0 +1,5 @@
+0084c750.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0084c750.obj ??_7CCreatureAction_ShowLove@@6B@ retail 01274f4c slots 70 OK notes 0
+  0 OK 0084b460 ??_ECCreatureAction_ShowLove@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

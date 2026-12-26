@@ -1,0 +1,5 @@
+# leaf ?OnActionUse@CTCActionUsePutInInventory@@UAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+EQ	EQ	007eb470	c	pickany	22	22	n	n	??1CCreatureAction_AddRealObjectToInventory@@UAE@XZ

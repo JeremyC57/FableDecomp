@@ -1,0 +1,53 @@
+moves 50 expected 50
+
+MOVE	0062db90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayerInteractionGreet@@UAEPAXI@Z
+MOVE	0062dc70	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayerInteractionInsult@@UAEPAXI@Z
+MOVE	0062dd50	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayerInteractionThreaten@@UAEPAXI@Z
+MOVE	0062de30	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayerInteractionBribe@@UAEPAXI@Z
+MOVE	0062df10	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayerInteractionFlirt@@UAEPAXI@Z
+MOVE	0062dff0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_TavernGameMasterInteraction@@UAEPAXI@Z
+MOVE	007eb2d0	split_unknown	->	agree_pdb	1	??0CCreatureAction_AddRealObjectToInventory@@QAE@AAVCThingCreatureBase@@AAVCThingObject@@@Z
+MOVE	007eb360	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_AddRealObjectToInventory@@UAEPAXI@Z
+MOVE	007eb540	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayerInteractionViewQuests@@UAEPAXI@Z
+MOVE	007ee0a0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UseSwitch@@UAEPAXI@Z
+MOVE	007ee870	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_OpenChest@@UAEPAXI@Z
+MOVE	00843840	split_fixable	->	agree_pdb	1	??0CCreatureAction_FillBucket@@QAE@AAVCThingAICreature@@@Z
+MOVE	008438c0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ShowLove@@QAE@AAVCThingAICreature@@@Z
+MOVE	0084b240	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_BlowHorn@@UAEPAXI@Z
+MOVE	0084b360	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ShopkeeperPutAway@@UAEPAXI@Z
+MOVE	0084b3b0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PickUpGenericBox@@UAEPAXI@Z
+MOVE	0084b430	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_FillBucket@@UAEPAXI@Z
+MOVE	0084b460	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ShowLove@@UAEPAXI@Z
+MOVE	0084b4d0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_Hammer@@UAEPAXI@Z
+MOVE	0084b570	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PickUpJugToFill@@UAEPAXI@Z
+MOVE	0084b5a0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PutDownJugFromFilling@@UAEPAXI@Z
+MOVE	00855d50	rtti_identified	->	agree_pdb	1	?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ
+MOVE	00855d90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_BlockRespond@@UAEPAXI@Z
+MOVE	00860100	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_GetOutOfBed@@UAEPAXI@Z
+MOVE	008b8720	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z
+MOVE	008b88a0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase@@XZ
+MOVE	008b91e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ScreamerDie@@UAEPAXI@Z
+MOVE	008bdfe0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z
+MOVE	008c39a0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008c3b90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_BriarRoseShotFarOutof@@UAEPAXI@Z
+MOVE	008c5cb0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ScorpionChargeStrike@@UAEPAXI@Z
+MOVE	008c7390	agree_unverified	->	agree_pdb	1	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+MOVE	008c7d00	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_TrollThrowProjectile@@UAEPAXI@Z
+MOVE	008c93e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_BanditKingThrowWeapons@@UAEPAXI@Z
+MOVE	008cecc0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastTimeSpell@@UAEPAXI@Z
+MOVE	008cee70	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ
+MOVE	008e8bb0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@AAVCThingCreatureBase@@0_N@Z
+MOVE	008e8cd0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_BriarRoseConcentrateInto@@UAEPAXI@Z
+MOVE	00933fa0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_KickCreature@@UAEPAXI@Z
+MOVE	00940680	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PickCrop@@UAEPAXI@Z
+MOVE	009536d0	split_fixable	->	agree_pdb	1	??1CCreatureAction_DragonFireBlastBase@@UAE@XZ
+MOVE	009539e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DragonFireBlastBase@@UAEPAXI@Z
+MOVE	00953a20	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DragonFireBlastLeft@@UAEPAXI@Z
+MOVE	00953d30	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@XZ
+MOVE	00971820	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DuckAndCover@@UAEPAXI@Z
+MOVE	00977440	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_JackScream@@UAEPAXI@Z
+MOVE	0097c920	split_fixable	->	agree_pdb	1	??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	0097ca00	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z
+MOVE	009821e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_MagicBlast@@UAEPAXI@Z
+MOVE	0127b4d8	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

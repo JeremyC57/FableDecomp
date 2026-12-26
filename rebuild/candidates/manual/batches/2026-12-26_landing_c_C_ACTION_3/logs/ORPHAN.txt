@@ -1,0 +1,54 @@
+orphan check: 49 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13855 live self addresses added)
+orphan check: 49 symbols lose their last address
+orphan check: 60 landed candidate objects
+orphan check: preprocessor cache 36 hits, 29 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 60 hits (5 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BriarRoseConcentrateInto@@QAE@PAVCThingCreatureBase@@PAVCBaseObject@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BriarRoseShotFarOutof@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_FillBucket@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ShowLove@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GSPairCMember_0062e900CountedPointer_00977440@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_AddRealObjectToInventory_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BanditKingThrowWeapons_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BlockRespond_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BlockRespond@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BlowHorn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BriarRoseConcentrateInto_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BriarRoseShotFarOutof_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastTimeSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastTimeSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastWillReclaimUndeadFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonFireBlastBase_dtor@@YIXPAVCCreatureAction_DragonFireBlastBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonFireBlastBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBlastBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonFireBlastLeft_dtor@@YIXPAVCCreatureAction_DragonFireBlastLeft@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonFireBlastLeft_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBlastLeft@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DuckAndCover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DuckAndCover@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_FillBucket_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GetOutOfBed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_Hammer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KickCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_MagicBlast_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_OpenChest_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PickCrop_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PickUpGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PickUpJugToFill_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayCombatAnimationWithLooking_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PlayCombatAnimationWithLooking@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayerInteractionBribe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayerInteractionFlirt_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayerInteractionGreet_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayerInteractionInsult_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayerInteractionThreaten_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayerInteractionViewQuests_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PutDownJugFromFilling_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionChargeStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionChargeStrike@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionPrepareTailPlunge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionPrepareTailPlunge@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScreamerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ShopkeeperPutAway_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ShowLove_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TavernGameMasterInteraction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TrollThrowProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UseSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_CastTimeSpell@@QAEPAUCBase_0062f3b0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_DragonFireBlastLeft@@QAEPAVCCreatureAction_DragonFireBlastBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared

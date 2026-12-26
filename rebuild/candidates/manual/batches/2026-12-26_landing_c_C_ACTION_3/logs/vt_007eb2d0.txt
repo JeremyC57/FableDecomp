@@ -1,0 +1,5 @@
+007eb2d0.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 1 OK notes 0
+  0 OK 0065d7ba ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z ??_G bytes EQ (28)
+007eb2d0.obj ??_7CCreatureAction_AddRealObjectToInventory@@6B@ retail 01270d5c slots 70 OK notes 0
+  0 OK 007eb360 ??_ECCreatureAction_AddRealObjectToInventory@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

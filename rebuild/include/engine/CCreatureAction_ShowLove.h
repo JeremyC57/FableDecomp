@@ -15,6 +15,10 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
 #include "engine/CCreatureActionBase.h"
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHOWLOVE_CTOR
+#include "engine/CIntelligentPointer.h"
+class CThing; class CThingCreatureBase; class CThingAICreature;
+#endif
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ShowLove : public CCreatureActionBase {
@@ -22,11 +26,20 @@ public:
     virtual void PerformAction();                                         // slot 3 0x008422F0 ?PerformAction@CCreatureAction_ShowLove@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0084C720 ?Clone@CCreatureAction_ShowLove@@UBEPAVCCreatureActionBase@@XZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHOWLOVE_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the constructor (Ego_r.pdb and FableWin.pdb) and the member with its type of the class record. Same offset and size.
+    CCreatureAction_ShowLove(CThingAICreature& creature);   // 0x008438C0
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHOWLOVE_COPY_CTOR
+    CCreatureAction_ShowLove(const CCreatureAction_ShowLove& other);                      // 0x0084C750
+#endif
+    CIntelligentPointer<CThingAICreature> PAICreature;    // +0xa8
+#else
     unsigned char PAICreature[0x8];                          // +0xa8 CIntelligentPointer<CThingAICreature>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ShowLove) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ShowLove, PAICreature) == 0xa8);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CCreatureAction_ShowLove) == 0xb0);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CCreatureAction_ShowLove, PAICreature) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ShowLove {

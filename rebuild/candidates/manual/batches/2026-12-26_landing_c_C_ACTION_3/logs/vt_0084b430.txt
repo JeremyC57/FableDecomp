@@ -1,0 +1,5 @@
+0084b430.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0084b430.obj ??_7CCreatureAction_FillBucket@@6B@ retail 01274e2c slots 70 OK notes 0
+  0 OK 0084b430 ??_ECCreatureAction_FillBucket@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

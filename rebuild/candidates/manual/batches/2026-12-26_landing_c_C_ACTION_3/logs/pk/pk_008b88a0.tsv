@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0CCreatureAction_PlayCombatAnimation@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+EQ	EQ	008b8700	c	pickany	30	30	n	y	??_GCCreatureAction_PlayCombatAnimation@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??0CCreatureAction_PlayCombatAnimationWithLooking@@QAE@ABV0@@Z
+EQ	EQ	008b8720	b,c	pickany	30	30	n	y	??_GCCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z

@@ -1,5 +1,10 @@
 #ifndef FABLE_ENGINE_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE_H
 #define FABLE_ENGINE_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE_H
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
 // Retail opt-in (chunk 2034, row 0x0097BDA0): the retail class. RTTI .?AVCCreatureAction_ScorpionPrepareTailPlunge@@ :
 // CCombatActionBase; Ego_r.pdb member TargetPos (C3DVector) at the retail offset +0x114 (0x120 bytes). Ctor: Ego_r.pdb
@@ -8,13 +13,29 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/C3DVector.h"
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScorpionPrepareTailPlunge : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual void FinishAction();
+    virtual bool IsToEvadeAllHits() const;
+    virtual CCreatureActionBase *Clone() const;
+#endif
+public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE_CONSTRUCTORS
+    // Opt-in (account C, 2026-12-25), off by default: the constructors as in Ego_r.pdb and FableWin.pdb.
+    CCreatureAction_ScorpionPrepareTailPlunge(const CCreatureAction_ScorpionPrepareTailPlunge& other);   // 0x0097CAB0
+#endif
     CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0097C920
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE_FINISHACTION
     // NF53 opt-in (row 0x008C4990): Ego_r.pdb ?FinishAction@CCreatureAction_ScorpionPrepareTailPlunge@@UAEXXZ (public virtual override
     // of CCombatActionBase::FinishAction 0x00859A20, which it tail-calls). Declaration only.
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
     virtual void FinishAction();                                          // 0x008C4990
+#endif
 #endif
 protected:
     C3DVector TargetPos;                                                 // +0x114
@@ -39,24 +60,54 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScorpionPrepareTailPlunge : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase &, CThingCreatureBase &);
+public:
+    virtual void FinishAction();
+    virtual bool IsToEvadeAllHits() const;
+    virtual CCreatureActionBase *Clone() const;
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
     virtual void FinishAction();                                          // slot 4 0x008C4990 ?FinishAction@CCreatureAction_ScorpionPrepareTailPlunge@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097CA80 ?Clone@CCreatureAction_ScorpionPrepareTailPlunge@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x0097C9A0 ?IsToEvadeAllHits@CCreatureAction_ScorpionPrepareTailPlunge@@UBE_NXZ
+#endif
 public:
     float         TargetPos_X;                               // +0x114 C3DVector::X
     float         TargetPos_Y;                               // +0x118 C3DVector::Y
     float         TargetPos_Z;                               // +0x11c C3DVector::Z
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionPrepareTailPlunge) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionPrepareTailPlunge, TargetPos_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionPrepareTailPlunge, TargetPos_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionPrepareTailPlunge, TargetPos_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_ScorpionPrepareTailPlunge) == 0x120);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CCreatureAction_ScorpionPrepareTailPlunge, TargetPos_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CCreatureAction_ScorpionPrepareTailPlunge, TargetPos_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CCreatureAction_ScorpionPrepareTailPlunge, TargetPos_Z) == 0x11c);
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScorpionPrepareTailPlunge {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase &, CThingCreatureBase &);
+public:
+    virtual void FinishAction();
+    virtual bool IsToEvadeAllHits() const;
+    virtual CCreatureActionBase *Clone() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

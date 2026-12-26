@@ -8,12 +8,16 @@
 
 class CCreatureAction_PutDownJugFromFilling : public CCreatureActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PUTDOWNJUGFROMFILLING_COPY_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the copy constructor, out of line in Fable.exe (compiler-generated in Ego_r.pdb and FableWin.pdb); Clone calls it.
+    CCreatureAction_PutDownJugFromFilling(const CCreatureAction_PutDownJugFromFilling& other);                      // 0x0084CB40
+#endif
     CCreatureAction_PutDownJugFromFilling(CThingCreatureBase&, CThing&);
     virtual CCreatureActionBase* Clone() const;
     virtual void PerformAction();
 private:
     CIntelligentPointer<CThing> PThingToPutDown;
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PutDownJugFromFilling) == 0xb0);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CCreatureAction_PutDownJugFromFilling) == 0xb0);
 #endif
 #endif

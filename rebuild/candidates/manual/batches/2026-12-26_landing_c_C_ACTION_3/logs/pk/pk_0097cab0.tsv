@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0097ca00	b,c	pickany	30	30	n	y	??_GCCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z

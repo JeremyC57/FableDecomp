@@ -1,4 +1,5 @@
-// CCreatureAction_ScorpionPrepareTailPlunge::CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 250, GetSoundPair(owner, SWORD_SWING)), then the name RISE_PREPARE through the setter @ 0x008574D0
+// Leaf: ??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z
+// CCreatureAction_ScorpionPrepareTailPlunge::CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, thing, 250, GetSoundPair(owner, SWORD_SWING)), then the name RISE_PREPARE through the setter @ 0x008574D0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0097C920, oracle length 124 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,43 +12,34 @@
 // @ 0x00857F30 with the action code 250 (0xfa); the string temporary dies after the base
 // constructor, then this class's vtable (0x01298CD4, rtti-vtables.tsv) is stored and a scoped CCharString passed to the setter @ 0x008574D0 (its manifest label is propagated).
 // One of 10 bodies of this shape.
-class CThingCreatureBase;
-class CThing;
-
-class CCharString { public:                     // one pointer; the default length makes the literal convert implicitly
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                        // 0x0099EAE0
-};
-
-class CSoundPair { public:                       // a user constructor makes the 8-byte result return through the hidden pointer (a POD would ride in edx:eax)
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-
-class CCombatActionBase { public:
-    // NF123 (2026-11-20, q6403): Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z
-    //   (protected static __fastcall, 0x008561A0; engine/CCombatActionBase.h SOUNDCTOR); was a free GetSoundPair(CThingCreatureBase*, ...).
-protected:
-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
-public:
-    virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
-};
-
-class CCreatureAction_ScorpionPrepareTailPlunge : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase* owner, CThing* thing);
-};
-
-CCreatureAction_ScorpionPrepareTailPlunge::CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 250, GetSoundPair(*owner, "SWORD_SWING"))
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE
+#define FABLE_RETAIL_CCREATUREACTION_SCORPIONPREPARETAILPLUNGE_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_ScorpionPrepareTailPlunge.h"
+CCreatureAction_ScorpionPrepareTailPlunge::CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& target)
+    : CCombatActionBase(owner, target, 250, GetSoundPair(owner, "SWORD_SWING"))
 {
     {
-        CCharString name("RISE_PREPARE", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
-        SetCombatAnimation(name);                     // 0x008574D0
+        CCharString name("RISE_PREPARE", -1);
+        SetCombatAnimation(name);
     }
 }

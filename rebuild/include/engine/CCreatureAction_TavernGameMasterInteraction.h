@@ -29,6 +29,10 @@ class CThingCreatureBase;
 #pragma pack(push, 1)
 class CCreatureAction_TavernGameMasterInteraction : public CCreatureActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_TAVERNGAMEMASTERINTERACTION_COPY_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the copy constructor, out of line in Fable.exe (compiler-generated in Ego_r.pdb and FableWin.pdb); Clone calls it.
+    CCreatureAction_TavernGameMasterInteraction(const CCreatureAction_TavernGameMasterInteraction& other);                      // 0x0062F1E0
+#endif
     virtual void PerformAction();                                         // slot 3 0x0062DFD0 ?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0062F1B0 ?Clone@CCreatureAction_TavernGameMasterInteraction@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x00845B10 ?Initialise@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ

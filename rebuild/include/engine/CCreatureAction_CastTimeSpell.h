@@ -18,20 +18,33 @@ class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTTIMESPELL_CONSTRUCTORS
+#pragma pack(push, 4)
+#else
 #pragma pack(push, 1)
+#endif
 class CCreatureAction_CastTimeSpell : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTTIMESPELL_CONSTRUCTORS
+    // Opt-in (account C, 2026-12-25), off by default: the constructors as in Ego_r.pdb and FableWin.pdb.
+    CCreatureAction_CastTimeSpell(CThingCreatureBase& owner, bool activate, const CCharString& animation);   // 0x008CDEF0
+    CCreatureAction_CastTimeSpell(CThingCreatureBase& owner, const CCharString& animation);   // 0x008CDF40
+#endif
     virtual void PerformAction();                                         // slot 3 0x008CEB90 ?PerformAction@CCreatureAction_CastTimeSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CEE70 ?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008CD730 ?Initialise@CCreatureAction_CastTimeSpell@@UAEXXZ
 public:
     bool          Activate;                                  // +0x114
+#ifndef FABLE_RETAIL_CCREATUREACTION_CASTTIMESPELL_CONSTRUCTORS
     unsigned char _pad_0x115[0x3];                           // +0x115
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastTimeSpell) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastTimeSpell, Activate) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastTimeSpell, _pad_0x115) == 0x115);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_CastTimeSpell) == 0x118);
+FABLE_STATIC_ASSERT_AT(33, offsetof(CCreatureAction_CastTimeSpell, Activate) == 0x114);
+#ifndef FABLE_RETAIL_CCREATUREACTION_CASTTIMESPELL_CONSTRUCTORS
+FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_CastTimeSpell, _pad_0x115) == 0x115);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastTimeSpell {

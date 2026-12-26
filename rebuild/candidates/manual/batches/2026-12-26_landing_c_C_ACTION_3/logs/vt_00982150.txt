@@ -1,0 +1,5 @@
+00982150.obj ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@ retail 0125aaec slots 1 OK notes 0
+  0 OK 00668c50 ??_E?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00982150.obj ??_7CCreatureAction_MagicBlast@@6B@ retail 0129935c slots 70 OK notes 0
+  0 OK 009821e0 ??_ECCreatureAction_MagicBlast@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

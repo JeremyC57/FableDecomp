@@ -1,0 +1,7 @@
+# leaf ??_GCCreatureAction_FillBucket@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+EQ	EQ	0050f3f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z
+EQ	EQ	004d6931	c	pickany	28	28	n	n	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+EQ	EQ	00843840	b,c	strong	128	128	n	n	??0CCreatureAction_FillBucket@@QAE@AAVCThingAICreature@@@Z

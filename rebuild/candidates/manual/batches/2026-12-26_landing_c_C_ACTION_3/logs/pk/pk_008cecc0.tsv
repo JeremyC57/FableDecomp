@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_CastTimeSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008cdef0	b,c	strong	75	75	n	n	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@_NABVCCharString@@@Z

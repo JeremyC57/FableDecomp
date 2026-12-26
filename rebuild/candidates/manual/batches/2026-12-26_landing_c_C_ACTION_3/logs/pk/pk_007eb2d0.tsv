@@ -1,0 +1,7 @@
+# leaf ??0CCreatureAction_AddRealObjectToInventory@@QAE@AAVCThingCreatureBase@@AAVCThingObject@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z
+EQ	EQ	0065e133	b,c	pickany	31	31	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+EQ	EQ	0065d7ba	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+EQ	EQ	007eb360	b,c	pickany	43	43	n	y	??_GCCreatureAction_AddRealObjectToInventory@@UAEPAXI@Z

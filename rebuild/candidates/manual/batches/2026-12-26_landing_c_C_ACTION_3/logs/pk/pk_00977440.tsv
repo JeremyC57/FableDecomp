@@ -1,0 +1,6 @@
+# leaf ??_GCCreatureAction_JackScream@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCModeJackOfBladesScream@NCreatureMode@@@@QAE@XZ
+EQ	EQ	008c2e50	c	pickany	53	53	n	n	??1?$CCountedPointer@VCModeJackOfBladesScream@NCreatureMode@@@@QAE@XZ
+EQ	EQ	00977100	b,c	strong	133	133	n	n	??0CCreatureAction_JackScream@@QAE@AAVCThingCreatureBase@@@Z
+EQ	EQ	009771a0	c	pickany	75	75	n	n	??1CCreatureAction_JackScream@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	77	-	n	n	?ReferenceDestructor@?A0x47642c26@@YAXAAVCCreatureAction_JackScream@@@Z

@@ -18,12 +18,35 @@
 class CThing;
 class CThingCreatureBase;
 class CCharString;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
+class CCreatureActionBase;
+#endif
 class CCreatureAction_OpenChest : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual bool IsToHaveEmptyHands() const;
+    virtual bool IsToReplaceItemIfRemoved() const;
+    virtual void OnFollowUpActionFailedToAdd();
+    virtual CCreatureActionBase *Clone() const;
+#endif
+public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_OPENCHEST_COPY_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the copy constructor, out of line in Fable.exe (compiler-generated in Ego_r.pdb and FableWin.pdb); Clone calls it.
+    CCreatureAction_OpenChest(const CCreatureAction_OpenChest& other);                      // 0x007EEA80
+#endif
     CCreatureAction_OpenChest(CThingCreatureBase& creature, CThing& chest, const CCharString& animation);   // 0x007EE7E0
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
     virtual void PerformAction();                                        // 0x008448E0 ?PerformAction@CCreatureAction_OpenChest@@
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
     virtual void FinishAction();                                         // 0x00842B60
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
     virtual CCreatureActionBase* Clone() const;                          // 0x007EEA50
+#endif
 private:
     CIntelligentPointer<CThing> PChest;                                  // +0xa8
 #ifdef FABLE_RETAIL_CCREATUREACTION_OPENCHEST_RTTI_DECLS
@@ -32,9 +55,13 @@ private:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x007EE850: ?IsToHaveEmptyHands@CCreatureAction_OpenChest@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
     virtual bool IsToHaveEmptyHands() const;
+#endif
     // 0x007EE860: ?IsToReplaceItemIfRemoved@CCreatureAction_OpenChest@@UBE_NXZ (FableWin.pdb)
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
     virtual bool IsToReplaceItemIfRemoved() const;
+#endif
 private:
 #endif
 };
@@ -44,7 +71,22 @@ FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_OpenChest) == 0xb0);
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
+class CCreatureActionBase;
+#endif
 class CCreatureAction_OpenChest {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_OPENCHEST
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_OpenChest(CThingCreatureBase &, CThing &, const CCharString &);
+public:
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual bool IsToHaveEmptyHands() const;
+    virtual bool IsToReplaceItemIfRemoved() const;
+    virtual void OnFollowUpActionFailedToAdd();
+    virtual CCreatureActionBase *Clone() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

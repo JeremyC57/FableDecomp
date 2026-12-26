@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_ScorpionChargeStrike@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+EQ	EQ	008c5cb0	b,c	pickany	30	30	n	y	??_GCCreatureAction_ScorpionChargeStrike@@UAEPAXI@Z

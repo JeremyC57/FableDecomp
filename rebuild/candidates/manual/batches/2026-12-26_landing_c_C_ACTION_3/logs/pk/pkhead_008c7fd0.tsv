@@ -1,0 +1,9 @@
+# leaf ??0CCreatureAction_BanditKingThrowWeapons@@QAE@AAVCThingCreatureBase@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerCreature@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerCreature@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerCreature@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerCreature@@UAE@XZ
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6915	t	pickany	30	28	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z

@@ -4,6 +4,11 @@
 // Retail opt-in (Codex pass 17): original raw PDB base/data, native constructors and setter.
 #include "engine/CCreatureAction_PlayCombatAnimation.h"
 class CCreatureAction_PlayCombatAnimationWithLooking:public CCreatureAction_PlayCombatAnimation {
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: the function as in Ego_r.pdb and FableWin.pdb.
+    virtual CCreatureActionBase* Clone() const;   // slot 11, 0x008B88A0
+#endif
 public:CCreatureAction_PlayCombatAnimationWithLooking(CThingCreatureBase&,const CCharString&,bool);
 #ifdef FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATIONWITHLOOKING_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement

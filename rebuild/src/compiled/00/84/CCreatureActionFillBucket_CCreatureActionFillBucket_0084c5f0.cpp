@@ -1,4 +1,5 @@
 // CCreatureAction_FillBucket::CCreatureAction_FillBucket(const CCreatureAction_FillBucket&) -- copy constructor: base CCreatureActionBase(other), own vtable, CIntelligentPointer member at +0xa8 copied via GetPItem/SetPItem
+// Leaf: ??0CCreatureAction_FillBucket@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084C5F0, oracle length 67 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -9,34 +10,34 @@
 // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0123E7E0),
 // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
 // One of 30 bodies of this shape.
-class CBaseObject;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    CBaseObject* GetPItem() const;         // 0x00A01B50
-    void SetPItem(CBaseObject* item);      // 0x00A01B90
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-
-class CCreatureActionBase { public:
-    virtual void v00();
-    CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
-};
-
-class CCreatureAction_FillBucket : public CCreatureActionBase { public:
-    unsigned char _pad[0xa4];
-    CIntelligentPointer m_target;                       // +0xa8
-    virtual void v00();
-    CCreatureAction_FillBucket(const CCreatureAction_FillBucket& other);
-};
-
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCREATUREACTION_FILLBUCKET_VIRTUAL_MODEL
+#define FABLE_RETAIL_GOTOWELL_PASS29
+#define FABLE_RETAIL_CCREATUREACTION_FILLBUCKET_COPY_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_FillBucket.h"
 CCreatureAction_FillBucket::CCreatureAction_FillBucket(const CCreatureAction_FillBucket& other)
     : CCreatureActionBase(other)
-    , m_target(other.m_target)
+    , PAICreature(other.PAICreature)
 {
 }

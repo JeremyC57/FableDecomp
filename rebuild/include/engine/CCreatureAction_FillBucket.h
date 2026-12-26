@@ -19,6 +19,10 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_FillBucket : public CCreatureActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_FILLBUCKET_COPY_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the copy constructor, out of line in Fable.exe (compiler-generated in Ego_r.pdb and FableWin.pdb); Clone calls it.
+    CCreatureAction_FillBucket(const CCreatureAction_FillBucket& other);                      // 0x0084C5F0
+#endif
     virtual void PerformAction();                                         // slot 3 0x0084B420 ?PerformAction@CCreatureAction_FillBucket@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0084C5C0 ?Clone@CCreatureAction_FillBucket@@UBEPAVCCreatureActionBase@@XZ
 public:

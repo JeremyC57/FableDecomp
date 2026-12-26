@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+EQ	EQ	008b80e0	b,c	strong	37	37	n	n	??0CCreatureAction_PlayCombatAnimationWithLooking@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z
