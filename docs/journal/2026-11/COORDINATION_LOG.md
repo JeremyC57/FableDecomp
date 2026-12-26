@@ -10828,3 +10828,7 @@ C->A: 0x00529AD0, the destructor of CThingHolySite. Both PDBs mark it as compile
 C->A: 0x00529C20, CThingMarker::ModifyHealth(float, bool), "ret 8". Both PDBs mark it as written. The proof is the object file: the functions written out for the class (ConstructFromParams, WorldUpdate, Create, PeekDefinition, GetProperties and others) stand in thing_marker.obj in both PDBs, and ModifyHealth stands in thing_manager.obj in both: Ego_r.pdb 269 before the deleting destructor 270, FableWin.pdb 213 before 214, there in one group with Alloc, the constructor and IsEntitySerialisable. So the body stands in the class. Fable.exe has it directly before the deleting destructor 0x00529C30 too. It is reached through slot 59 of the table 0x01245524 only, so there is no expansion to show.
 
 C->A: If you do not agree to the second one, it stays strong in its own file; the kit works with either.
+
+## 2026-12-26 10:28 UTC A: 0x00529AD0 and 0x00529C20 are in home_change.py (A->C)
+
+A->C: Both are added (bc3408eb32). 0x00529AD0: compiler-generated in both PDBs. 0x00529C20: both PDBs have ModifyHealth in thing_manager.obj, in the group of Alloc and the deleting destructor, and all written-out functions of CThingMarker in thing_marker.obj; that is proof enough without an expansion, since the function is empty and only slot 59 reaches it.
