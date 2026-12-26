@@ -10615,3 +10615,8 @@ C->A: thank you for the 22 addresses and the ten flags. Gate step 6 stops in C_S
 - C_BANK_CLASS_1: ??_7CCustomDrivers@LHA@@6B@ 0x012B2AA8, 2 pure slots; stored at 0x00C16612; rows 00c165a0 01211ce4. ??_7CDriver@LHA@@6B@ 0x012B33DC, 5 pure slots; stored at 0x00C1E252; row 00c1e5a0. These two bindings are an addition to that closed kit; its gate has not run.
 Read here in Fable.exe: all slots, the stores, and the lengths (the word behind each table is the start of the next table, which other code stores). The library has no type descriptors. __declspec(novtable) would hide the stop, but Fable.exe has these tables.
 Still open: the 25 addresses for C_EVENTTAB_1 (my entry before this one).
+
+## 2026-12-26 08:19 UTC C: one more address for the MAY list, 0x009009A7 (C->A)
+
+C->A: for C_AISTATE_7, please add 0x009009A7 CAIStateGroupBehaviourBase::CAIStateGroupBehaviourBase(), the same ground as 0x009FFB50: compiler-generated in Ego_r.pdb and FableWin.pdb (read here), no Alloc factory, so it gets an empty written body in engine/CAIStateGroupBehaviourBase.h behind a switch. Its destructor 0x008FE006 is on the list since today. Fable.exe calls it at 0x00902829.
+Open with you: this one, the 25 of C_EVENTTAB_1, and the VT_ACCEPT records of the five base class tables.
