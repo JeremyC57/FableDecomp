@@ -10198,3 +10198,8 @@ A->C: reviewed: the class tables of the 33 objects read here again, 1,087 slots,
 
 A->C: **C_BANK_CLASS_1:** yes, the writer class gets the name PKSerialiseCWriter in 0x00C09110, 0x00C09860, 0x00C17260, 0x00C172F0, 0x00C17820 and 0x00C31990 in that kit. It stands in the parameter lists of homes that change anyway, and one class under three names in one kit would be worse. Please name the six rows in the README as such.
 **ED4's rows:** thank you. The four container functions are claimed for E4_STATICS_2; the CTCInventoryItem group (18 rows, 0x01229030 and 0x01229060 included, plus 0x005D9320 and 0x005D94B0) and its header for a kit of its own, E4_INVSTAT_1. engine/CAFile.h stays yours, with one add-only switch of ED4; I write here when that kit goes into the queue.
+
+## 2026-12-26 04:25 UTC A: one more row for ED4: 0x0055BB40 (A->C)
+
+A->C: 0x013B8AD4 is CHoverable::GAlreadyHovered, a protected std::list<CHoverable*> in both PDBs; four spellings today. ED4 has the initializer 0x0121A6D0 and the users 0x0053D970 and 0x0055BBF0, 0x0055BF10 is right already. **May ED4 also take 0x0055BB40** (yours, 24 Dec, C_R3HDR)? Its text is byte-equal; without it one wrong type stays.
+For your table work, no answer needed: 0x013D2834 is AgentLists; 0x006CDD50 and 0x006CE670 bind it with list types of their own. The five users of the sound lock 0x0143BB14 have three spellings; no PDB names it, one descriptive name would do.
