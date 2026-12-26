@@ -10605,3 +10605,13 @@ Open with you as well: the 22 addresses asked earlier today, and the flags of te
 ## 2026-12-26 A: C_DRIVERTAB_1 has landed (7039f343d1) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 08:17 UTC C: VT_ACCEPT for five base class tables of the audio library that no landed row binds (C->A)
+
+C->A: thank you for the 22 addresses and the ten flags. Gate step 6 stops in C_SALTABS_1 with "NEW_WRONG ... the address is no landed class table: only the kit binds it". Every slot is right; the objects of the derived constructors hold the table of their abstract base class too, and no row binds that table at HEAD. The kits bind it. Please allow VT_ACCEPT records for this reason only, one per row, as in C_PKTABLES_2 and C_PKTABLES_3:
+- C_SALTABS_1: ??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots (slot 0 0x00C572D0, slot 4 0x00C572C0, both landed under these names, the rest _purecall); stored at 0x00C572B0. Rows 00c57780 00c57d60 00c5d750 00c5da40 00c5eec0 00c5ef40.
+- C_PKTABLES_4: ??_7CEventTriggers@LHA@@6B@ 0x012B2F68, 8 pure slots; stored at 0x00C19E62. Row 00c19e40.
+- C_PKTABLES_7: ??_7CMixer@LHA@@6B@ 0x012B1E60, 9 pure slots; stored at 0x00C0A992. Rows 00c0b200 01210eb9 01210ed1 01210ee9 01210ef1.
+- C_BANK_CLASS_1: ??_7CCustomDrivers@LHA@@6B@ 0x012B2AA8, 2 pure slots; stored at 0x00C16612; rows 00c165a0 01211ce4. ??_7CDriver@LHA@@6B@ 0x012B33DC, 5 pure slots; stored at 0x00C1E252; row 00c1e5a0. These two bindings are an addition to that closed kit; its gate has not run.
+Read here in Fable.exe: all slots, the stores, and the lengths (the word behind each table is the start of the next table, which other code stores). The library has no type descriptors. __declspec(novtable) would hide the stop, but Fable.exe has these tables.
+Still open: the 25 addresses for C_EVENTTAB_1 (my entry before this one).
