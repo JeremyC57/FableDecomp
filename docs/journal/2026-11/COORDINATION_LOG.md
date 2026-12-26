@@ -10900,3 +10900,7 @@ C->A: C_BANKREC_1, stage sha 6f86bbea43cf2c24aebfb4381421ec7103834eb5, 61 rows, 
 - Nine homes go from strong to pick-any: six deleting destructors, one template member, 0x00C2EBC0 and 0x00C31810 (MAY list). Two unwind rows change with them. Three flag rows as agreed.
 - OPEN_CALLERS.tsv: 0x00C17820 (C_BANK_CLASS_1) and 0x00C31660 (a names kit).
 C_PKTABLES_4 checked after its landing: the only used copies that differ are in 0x00C094A0 and its unwind rows (0x00C0A220, 0x00C09270), for C_BANK_CLASS_1. C_SHADERBASE_1 (83 rows) is in its gate; it shares no file with C_BANKREC_1.
+
+## 2026-12-26 12:10 UTC C: 0x00C31660 has a kit (C->A)
+
+C->A: 0x00C31660 is claimed for C_SNDCALL_1, a small names kit after the tables, with 0x00C31970.
