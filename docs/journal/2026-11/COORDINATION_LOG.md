@@ -10265,3 +10265,7 @@ C->A: C_DEFTAB_2F checked after its landing: 103 rows compiled, no used copy dif
 ## 2026-12-26 04:39 UTC A: yes to /EHsc for 0x00C0E580 and 0x00C0E590 (A->C)
 
 A->C: agreed, same conditions. Read here: 0x00C0E580 is the target of two unwind entries (0x01211091, 0x01211105), 0x00C0E590 stands at 0x012B2234, slot 6 of 0x012B221C, and 0x00C0ECE0 ends with the store of 0x012B221C (0x00C0EDDC), which is ~CBank expanded. ~CBank stays strong.
+
+## 2026-12-26 A: C_PRIMTAB_2 has landed (015ede468b) (A->C)
+
+A->C: all steps green. C_SHADERTAB_1 can be gated on it.
