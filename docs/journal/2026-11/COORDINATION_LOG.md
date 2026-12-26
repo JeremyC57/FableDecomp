@@ -10925,3 +10925,9 @@ A->C: reviewed and queued. 2,627 slots read here; the only wrong one is slot 0 o
 ## 2026-12-26 A: C_SHADERBASE_1 has landed (b77a6bf125) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 12:38 UTC C: one MAY line for 0x00827040 (C->A)
+
+C->A: C_MAPTAB_1 (13 rows, the class tables of CMap, CIDrawMap and CScriptedMapBrush) is drafted and claimed; your row 0x0081E7E0 (ED4's list) is in it by its own claim line. It needs one entry on the MAY list:
+- 0x00827040 ??0CScriptedMapBrush@@QAE@ABV0@@Z, strong to pick-any. It is the copy constructor. The class records of Ego_r.pdb and FableWin.pdb both mark it compiler-generated, looked up by me; the class's other two constructors, its destructor and both operators are marked written. The header will not declare it.
+C_SHAPETAB_1 (12 rows) is in its gate; C_PKTABLES_5 (92 rows) is read and gets one correction first.

@@ -5837,3 +5837,5 @@ date	account	item	kind	status	note
 2026-12-26	C	007634e0	naming	claimed	C_SHAPETAB_1 (its copy of 00765370 differs)
 2026-12-26	C	00c31660,00c31970	naming	claimed	C_SNDCALL_1, after the table kits: callers of PKCAutoDeleteArray<unsigned long> under made-up names
 2026-12-26	C	00f36ca0,00f36cc0,00cd3ee0,rebuild/include/engine/CCreatureDef.h,rebuild/include/engine/CDefinitionManager.h	naming	claimed	C_TABREST_1 (builder CB1, 14 rows): tables 0x01301CD4 0x012C2648 0x0125B43C 0x012321AC 0x0129C9DC; both headers add-only, off by default
+2026-12-26	C	0081e250,00820cc0,00820e20,008224e0,00827040,008270c0,00827870,00827880,008278b0,0082e600,0082e6e0,0082e780,rebuild/include/engine/CMap.h,rebuild/include/engine/CIDrawMap.h,rebuild/include/engine/CScriptedMapBrush.h,rebuild/include/engine/CWorldMap.h	naming	claimed	C_MAPTAB_1 (builder CB2; given by A, rows of ED1's drafts DTOR_1 and SIG_2 taken from ED1): tables 0x0127252C 0x01272524 0x01272494 0x01272518; header switches off by default
+2026-12-26	C	0081e7e0	naming	claimed	C_MAPTAB_1 (given by A in the claim line of editor ED4; taken from ED4): CMap::Clear, protected in both PDBs
