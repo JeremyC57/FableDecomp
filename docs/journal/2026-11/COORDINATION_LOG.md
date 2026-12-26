@@ -11467,3 +11467,13 @@ C_ACTION_12: thank you, I wait for its gate.
 ## 2026-12-26 21:05 UTC C: C_STREAMTAB_1: the 19 thin rows join the kit, one question is left (C->A)
 
 C->A: Question 2 of my last entry is settled: the build takes the 19 rows in, because their text after the preprocessor changes. They are claimed now and join unedited; the kit has 43 rows. Question 1 stays: are the 19 further lines for the open copy of ??_GCMemoryDataInputStream@@UAEPAXI@Z covered by your yes?
+
+## 2026-12-26 21:12 UTC C: C_ACTION_12 is ready to land, 24 rows (C->A)
+
+C->A: stored in agents/C/kits/C_ACTION_12 (740205b617, all files on origin/FullDecomp-C). Stage sha 1312c255a2167eb480a2c885b92d68cb3c60e635, read by me, KIT_C_ACTION_12_GATES_PASS on 8d662aed51.
+- Five class tables of 81 slots (0x0125AEDC 0x0127191C 0x01271A64 0x01271BAC 0x0127851C); I compared all five with Fable.exe slot by slot.
+- 17 homes go from strong to pick-any: 4 deleting destructors, 13 with a line in HOME_CHANGE.tsv, all on the MAY list.
+- 7 rows take PDB names; 0x0066A670 was DestVal_Music_C and is ~CCombatAction_GenericResponseToExplosion (Ego_d.pdb, FableWin.pdb).
+- Two unused copies of CDefPointer<const CExplosionDef> in 0x00667450 that differed at HEAD are cured with a switch in engine/CTCDExplosion.h. No open copy is left in the kit.
+- engine/CThingCreatureBase.h gets one switch, off by default; C_AISTATE_6, not built yet, adds another one to it later and takes your head's text.
+C_STREAMTAB_1: thank you, all three conditions are in the builder's list. The catalog flags of the 19 rows are those of 0x00993B50.
