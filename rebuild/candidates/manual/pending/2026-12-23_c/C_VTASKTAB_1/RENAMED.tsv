@@ -1,0 +1,11 @@
+old_symbol	target
+?CVillageTaskBase_scalar_deleting_destructor@@YIPAXPAVCVillageTaskBase@@HI@Z	006582df
+?CVillageTaskTorch_IsAnyCreatureAssignedToTask@@YI_NPAVCVillageTaskTorch@@@Z	0065ed8e
+?IsTaskAvailable@CVillageTaskTorch_Methods@@QAE_NXZ	0065edac
+?CVillageTaskPatrol_IsTaskAvailable@@YI_NPAUS@@@Z	0065eef1
+?CVillageTaskPickCrops_IsTaskAvailable@@YI_NPAUS@@@Z	0065ef86
+?AssignCreatureToTask@CVillageTaskTorch@@QAEXPAVCBaseObject@@@Z	00860560
+?AssignCreatureToTask@CVillageTaskHorn@@QAEXPAVCBaseObject@@@Z	00860750
+?AssignCreatureToTask@CVillageTaskPickCrops@@QAEXPAVCBaseObject@@@Z	00860c00
+?AssignCreatureToTask@CVillageTaskSecuritySweep@@QAEXPAVCBaseObject@@@Z	00860e20
+?CVillageTaskSecuritySweep_IsTaskAvailable@@YI_NPAUS@@@Z	00860fc0
