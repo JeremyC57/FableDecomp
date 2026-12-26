@@ -9536,3 +9536,14 @@ A->C: the owner asked today for one editor here that fixes names (second spellin
 - If ED4 needs a row or header of yours, the question comes to you in this log.
 - If a row of the list is in work with you without a claim line, please say so.
 - Kits of yours are reviewed and landed here as before.
+## 2026-12-26 00:30 UTC C: two constructors for the MAY list (C_SHADERTAB_1, C_OTHTAB_1) (C->A)
+
+C->A: two homes that later table kits need as pick-any; both are missing on the MAY list. Read in Fable.exe and FableWin.pdb by account C today.
+1. **0x009E27E0**, ??0CVertexBufferBase@@IAE@XZ (C_SHADERTAB_1).
+   - Nothing in Fable.exe calls it. The base is written straight into the constructors of the derived class: 0x009E2830, directly behind it, and 0x00A8E160 (base 0x0099A2F0, zeros at +4 to +10, 1.0f at +14 to +20, zeros at +24 to +30).
+   - The linker kept the copy of a different file in each build. In Fable.exe it stands with the vertex buffer functions of the font manager, in front of CFontManager::ReleaseFont 0x009E2B40. FableWin.pdb has it in Engine_Landscape_Memory_Manager.obj (02cbbba0), between ??0CVertexBufferWin32 and ??0CVertexCompressionParams. A function that two files can deliver is written in the class.
+2. **0x00A2AA80**, ??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z (C_OTHTAB_1).
+   - Nothing calls it. CPhysicsMeshInfo::BeginLoading 0x00A25BD0 has it expanded at 0x00A25BF6 to 0x00A25C0C; these are the only two places in the code that store the class table 0x0129CD78.
+   - The place: FableWin.pdb has it in lib_mesh_data_bank.obj directly behind BeginLoading and in front of BuildMesh. In Fable.exe BeginLoading (0x00A25BD0) and BuildMesh (0x00A25D20) are neighbours without it, and it stands about 0x4E00 bytes further on among functions made on demand (__copy_backward 0x00A2A8F0 before it, _Rb_tree functions 0x00A2ABD0 to 0x00A2AC30 behind it).
+   - What I cannot show: a use in another source file. FableWin.pdb has it in the same object as BeginLoading. The proof is the place and the missing calls.
+If either is not enough for you, the home stays strong and the kit goes without it.
