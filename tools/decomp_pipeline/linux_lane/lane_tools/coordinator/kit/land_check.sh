@@ -291,7 +291,7 @@ step 3d
 #     the end of step 5, with step 5's own reasons, so one run reports every reason (no step after 5 runs)
 git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/reloc_bindings_head.tsv || stop "reloc_bindings at HEAD"
 python3 $LC/kit/orphan_check.py $NR $L $L/self_symbols_head.tsv $L/reloc_bindings_head.tsv $(cat $L/rows.txt 2>/dev/null) $owners > $L/ORPHAN.txt 2>&1; orc=$?; cat $L/ORPHAN.txt
-ostop=""; [ $orc = 0 ] || { grep -P '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv | head -40; ostop="orphaned spellings: $(grep -cP '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv) landed objects outside the kit still define or reference a symbol whose address the kit removes ($L/ORPHANS.tsv); "; echo "step 3d: ${ostop}the stop is taken after step 5"; }
+ostop=""; [ $orc = 0 ] || { grep -P '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv | head -40; ostop="orphaned spellings: $(grep -cP '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv) landed objects outside the kit still define or reference a symbol whose address the kit removes ($L/ORPHANS.tsv); "; [ -s $L/ORPHANS.tsv ] || ostop="orphan check stopped without a verdict: $(tail -1 $L/ORPHAN.txt); "; echo "step 3d: ${ostop}the stop is taken after step 5"; }
 rm -rf $L/orphan
 fi   # LAND_PRE (3d)
 step 3b
