@@ -1,0 +1,10 @@
+01212720.obj ??_7CItem@@6B@ retail 012b3420 slots 9 OK notes 0
+  BOUND 012b3420 from the landed bindings; stored by the instruction at 00c1ed80, 00c1ed98, 00c1f532
+  8 OK 00c1ed90 ??_ECItem@@UAEPAXI@Z ??_G by name
+  END next table 012b3444 starts here, stored by the instruction at 00c1edb0
+01212720.obj ??_7CKeyedRowItem@@6B@ retail 012b34bc slots 9 OK notes 0
+  BINDING_BY_KIT 012b34bc: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b34bc@@6B@
+  BOUND 012b34bc from the landed bindings; stored by the instruction at 00c1f80c
+  8 OK 00c1ff00 ??_ECKeyedRowItem@@UAEPAXI@Z ??_G by name
+  END next table 012b34e0 starts here, stored by the instruction at 00c1f8cc
+GATE2 OK

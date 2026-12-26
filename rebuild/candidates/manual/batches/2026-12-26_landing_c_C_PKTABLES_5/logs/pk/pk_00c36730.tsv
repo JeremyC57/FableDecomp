@@ -1,0 +1,9 @@
+# leaf ??1CEmitterClearCellsVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAmbientEmitterVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAmbientEmitterVisitor@@UAE@XZ
+EQ	EQ	00c36700	b,c	pickany	31	31	n	y	??_GCAmbientEmitterVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEmitterClearCellsVisitor@@QAE@XZ
+EQ	EQ	00c36740	b,c	pickany	30	30	n	n	??_GCEmitterClearCellsVisitor@@UAEPAXI@Z
+EQ	EQ	00c36390	b,c	strong	65	65	n	n	?ClearEmitterCells@CAmbientZone@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2594
+EQ	EQ	01214451	a2	static	10	-	n	n	__ehhandler$?ClearEmitterCells@CAmbientZone@@QAEXXZ

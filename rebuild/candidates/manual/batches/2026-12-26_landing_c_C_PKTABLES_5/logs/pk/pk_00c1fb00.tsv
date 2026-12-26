@@ -1,0 +1,19 @@
+# leaf ??0CHashedListItem@@QAE@K@Z  source_a=yes  
+EQ	EQ	00c1ed80	b,c	pickany	7	7	n	n	??1CItem@@UAE@XZ
+EQ	EQ	00c1ed90	b,c	pickany	31	31	n	y	??_GCItem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItem@@QAE@XZ
+EQ	EQ	00c1f5a0	a2,b,c	pickany	67	67	n	y	??1CHashedListItem@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1127
+EQ	EQ	012126a8	a2	static	10	-	n	y	__ehhandler$??1CHashedListItem@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1144
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CHashedListItem@@QAE@K@Z
+EQ	EQ	00c20070	b,c	pickany	30	30	n	y	??_GCHashedListItem@@UAEPAXI@Z
+EQ	EQ	00c1fd60	b,c	strong	105	105	n	n	??0CNamedListItem@@QAE@ABVCString@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1163
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1160
+EQ	EQ	01212810	a2	static	10	-	n	n	__ehhandler$??0CNamedListItem@@QAE@ABVCString@@K@Z
+EQ	EQ	00c20130	b,c	pickany	30	30	n	n	??_GCNamedListItem@@UAEPAXI@Z
+EQ	EQ	00c20150	a2,b,c	pickany	83	83	n	n	??1CNamedListItem@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1183
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1186
+EQ	EQ	012128d0	a2	static	10	-	n	n	__ehhandler$??1CNamedListItem@@UAE@XZ

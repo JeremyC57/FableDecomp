@@ -1,0 +1,8 @@
+# leaf ??0CNamedItem@@QAE@ABVCString@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CItem@@QAE@XZ
+EQ	EQ	00c1f640	b,c	pickany	78	78	n	n	??0CHashedItem@@QAE@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L363
+EQ	EQ	012126e8	a2	static	10	-	n	n	__ehhandler$??0CHashedItem@@QAE@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L383
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L380
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CNamedItem@@QAE@ABVCString@@K@Z

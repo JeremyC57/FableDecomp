@@ -1,0 +1,19 @@
+# leaf ??0CNamedItem@@QAE@ABVCString@@K@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+EQ	EQ	00c1ed80	b,c	pickany	7	7	n	n	??1CItem@@UAE@XZ
+EQ	EQ	00c1ed90	b,c	pickany	31	31	n	y	??_GCItem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItem@@QAE@XZ
+EQ	EQ	00c1f540	b,c	pickany	7	7	n	n	??1CSingleItemTable@@UAE@XZ
+EQ	EQ	00c1fea0	a,a2,b,c	pickany	14	14	y	y	??1CHashedItem@@UAE@XZ
+EQ	EQ	00c1f640	b,c	strong	78	78	n	n	??0CHashedItem@@QAE@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1163
+EQ	EQ	012126e8	a2	static	10	-	n	n	__ehhandler$??0CHashedItem@@QAE@K@Z
+EQ	EQ	00c1feb0	b,c	pickany	30	30	n	y	??_GCHashedItem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1186
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1183
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CNamedItem@@QAE@ABVCString@@K@Z
+EQ	EQ	00c202d0	b,c	pickany	30	30	n	y	??_GCNamedItem@@UAEPAXI@Z
+EQ	EQ	00c202f0	a2,b,c	pickany	74	74	n	y	??1CNamedItem@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1206
+EQ	EQ	012129f8	a2	static	10	-	n	y	__ehhandler$??1CNamedItem@@UAE@XZ

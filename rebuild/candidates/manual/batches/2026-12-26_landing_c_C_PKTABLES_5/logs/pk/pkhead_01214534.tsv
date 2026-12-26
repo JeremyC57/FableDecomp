@@ -1,0 +1,5 @@
+# leaf ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c37390	a	pickany	7	7	y	y	??1CVtable_012b51d0@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	y	y	??0CVtable_012b51d0@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1321
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z

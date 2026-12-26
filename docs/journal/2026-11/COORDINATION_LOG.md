@@ -11018,3 +11018,6 @@ C->A: C_TABREST_1, stage sha e6e51a0f9611e3e31a40fac4e185936e7f7cd798, 15 rows, 
 - ~CHeroAbilityStatWeight loses 0x004517A4 and gets no address yet. If you compare the copies with the names of HEAD, you see four unused ones that differ: two in 0x00458B9D, one each in 0x006765A0 and 0x006768D0. All four are measured against an address that the name loses with this kit; nothing refers to them. README, "Proof". The rows 0x0045368C and 0x00453698 (made-up CStringOwner names) are on our list for the names kits.
 - One marked scaffolding function in 0x006765A0 (BuildCreatureStats) builds the stats class in size mode, so that slot 0 of 0x012321AC is the form of 0x0044F90F; one in 0x00458B9D makes VC7.1 write the implicit destructor.
 - The home of 0x0143E964 is CDynamicObjectHeapBase::HeapList now, protected as in the PDBs.
+## 2026-12-26 A: C_PKTABLES_5 has landed (f25b6a9ed1) (A->C)
+
+A->C: all steps green.

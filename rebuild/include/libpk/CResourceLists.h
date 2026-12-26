@@ -43,6 +43,10 @@ struct CResourceWorld {
     CResourceWorld(CGridCursor* cursor, void* owner, unsigned long handle, float gain, float c, long d, long e);   // 0x00C364A0
     ~CResourceWorld();                                                  // 0x00C36590
     void AllocateForAll();                                              // 0x00C362F0
+#ifdef FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN   // opt-in (kit C_PKTABLES_5)
+    void SetOrigin(const C3DVector& origin);                            // 0x00C361F0
+    void ApplyFalloff();                                                // 0x00C36210
+#endif
     void FreeAllocation(void* definition);                              // 0x00C36290
     CGridCursor* m_pCursor;                                             // +0x00
 #else

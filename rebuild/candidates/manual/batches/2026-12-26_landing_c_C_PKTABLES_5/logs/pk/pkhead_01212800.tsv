@@ -1,0 +1,8 @@
+# leaf ??0CIntelligentPointer_00c1fd60@@QAE@PAX0@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CDestructible@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0CPointerBase_00c1fd60@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L366
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CPointerBase_00c1fd60@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L386
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L383
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CIntelligentPointer_00c1fd60@@QAE@PAX0@Z

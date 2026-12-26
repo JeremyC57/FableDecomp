@@ -13,10 +13,10 @@
 // byte-identical copies exist; this file is the copy at this address.
 #include "libpk/CEmitterVisitors.h"
 
-// Fidelity: scaffolding, not retail: an explicit call of the inline destructor of CEmitterDeactivateVisitor stores the base table, so this object emits that table and this row's leaf. File-local; never called.
+// Fidelity: scaffolding, not retail: an explicit call of the inline destructor of CEmitterVisitor stores its table, so this object emits that table and this row's leaf. File-local; never called.
 namespace {
-void EmitVisitorDestructor(CEmitterDeactivateVisitor* visitor)
+void EmitVisitorDestructor(CEmitterVisitor* visitor)
 {
-    visitor->CEmitterDeactivateVisitor::~CEmitterDeactivateVisitor();
+    visitor->CEmitterVisitor::~CEmitterVisitor();
 }
 }

@@ -1,13 +1,9 @@
-// Leaf: ?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c1ff70 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B34E0 (slot 8); the table's landed class name CVtable_012b34e0 is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
-struct T { void Dtor_00c1ff90(); void* ScalarDeletingDestructor_00c1ff70(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c1ff70(unsigned flags) {
-    this->Dtor_00c1ff90();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CKeyedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
+// CKeyedListItem deleting destructor (slot 8 of 0x012B34E0)
+// Leaf: ??_GCKeyedListItem@@UAEPAXI@Z
+// Name: compiler-generated; the class is that of libpk/CItem.h.
+// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FF70.
+// TU: the file of the constructor 0x00C1F8A0 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
+// Flags: /EHsc
+#include "../src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp"

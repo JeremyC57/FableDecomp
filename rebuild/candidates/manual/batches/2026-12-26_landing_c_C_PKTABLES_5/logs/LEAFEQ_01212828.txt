@@ -1,0 +1,13 @@
+LEAFEQ_SITE 01212828 section 1 +0x4: ??1CDestructible@@QAE@XZ -> ??1CItem@@UAE@XZ, retail 0x00c1ed80; elsewhere ??1CHashedTableItem@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L383 in HEAD, $L1160 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CIntelligentPointer_00c1fe00@@QAE@PAX0@Z -> ??0CNamedTableItem@@QAE@ABVCString@@K@Z
+LEAFEQ_EH map line used: ??0CMember8@N_00c34dd0@@QAE@XZ -> ??0CRowTable@@QAE@XZ
+LEAFEQ_EH map line used: ??0CMemberN@@QAE@PAX@Z -> ??0CString@@QAE@ABV0@@Z
+LEAFEQ_EH map line used: ??1CDestructible@@QAE@XZ -> ??1CHashedTableItem@@UAE@XZ
+LEAFEQ_EH map line used: ??1CPointerBase_00c1fe00@@QAE@XZ -> ??1CHashedTableItem@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CIntelligentPointer_00c1fe00@@6B@ -> ??_7CNamedTableItem@@6B@
+LEAFEQ_EH map line used: ??_7CPointerBase_00c1fe00@@6B@ -> ??_7CHashedTableItem@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CIntelligentPointer_00c1fe00@@QAE@PAX0@Z -> __ehhandler$??0CNamedTableItem@@QAE@ABVCString@@K@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 12 in new
+LEAFEQ PASS (--eh: leaf 105 bytes, 2 tied and 0 named sections, 70 bytes, 15 relocations, 8 map lines used)

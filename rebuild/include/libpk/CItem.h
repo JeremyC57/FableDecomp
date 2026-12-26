@@ -413,6 +413,9 @@ struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable 
 // The nine item classes over the other three tables. Descriptive: the kind of key (long id, name hash, name) and the table class of the item. A named item
 // derives from the hashed one with the same table, so it keeps slots 0, 1, 5, 6 and 7. Slot 8, the deleting destructor, is not named here yet.
 struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 bytes; key kind 1
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CKeyedRowItem(long key);                             // 0x00C1F7E0
+#endif
     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F830
     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F840
     virtual void Validate();                                // slot 3: 0x00C1F870
@@ -425,6 +428,9 @@ struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 b
 };
 
 struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 bytes; key kind 1
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CKeyedListItem(long key);                            // 0x00C1F8A0
+#endif
     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F8F0
     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F900
     virtual void Validate();                                // slot 3: 0x00C1F930
@@ -437,6 +443,9 @@ struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 b
 };
 
 struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 bytes; key kind 1
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CKeyedTableItem(long key);                           // 0x00C1F960
+#endif
     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F9B0
     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F9C0
     virtual void Validate();                                // slot 3: 0x00C1F9F0
@@ -449,6 +458,9 @@ struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 b
 };
 
 struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 bytes; key kind 2
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CHashedRowItem(unsigned long hash);                  // 0x00C1FA20
+#endif
     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FA70
     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FA80
     virtual void Validate();                                // slot 3: 0x00C1FAB0
@@ -461,6 +473,9 @@ struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 b
 };
 
 struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 bytes; key kind 2
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CHashedListItem(unsigned long hash);                 // 0x00C1FB00
+#endif
     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FB50
     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FB60
     virtual void Validate();                                // slot 3: 0x00C1FB90
@@ -473,6 +488,9 @@ struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 b
 };
 
 struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 bytes; key kind 2
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CHashedTableItem(unsigned long hash);                // 0x00C1FBE0
+#endif
     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FC30
     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FC40
     virtual void Validate();                                // slot 3: 0x00C1FC70
@@ -485,6 +503,9 @@ struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 b
 };
 
 struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c bytes; key kind 3
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CNamedRowItem(const CString& name, unsigned long hash); // 0x00C1FCC0
+#endif
     virtual const CString& GetName();                       // slot 2: 0x00C1FD40
     virtual void Validate();                                // slot 3: 0x00C1FD50
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FD30
@@ -492,6 +513,9 @@ struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c b
 };
 
 struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c bytes; key kind 3
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CNamedListItem(const CString& name, unsigned long hash); // 0x00C1FD60
+#endif
     virtual const CString& GetName();                       // slot 2: 0x00C1FDE0
     virtual void Validate();                                // slot 3: 0x00C1FDF0
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FDD0
@@ -499,6 +523,9 @@ struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c b
 };
 
 struct CNamedTableItem : public CHashedTableItem {  // vtable 0x012B35DC, 0x1c bytes; key kind 3
+#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
+    CNamedTableItem(const CString& name, unsigned long hash); // 0x00C1FE00
+#endif
     virtual const CString& GetName();                       // slot 2: 0x00C1FE80
     virtual void Validate();                                // slot 3: 0x00C1FE90
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FE70
