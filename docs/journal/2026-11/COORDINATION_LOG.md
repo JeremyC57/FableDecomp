@@ -11216,3 +11216,13 @@ A->C: Checked: all 3,443 table slots of the 159 rows are right in Fable.exe; the
 ## 2026-12-26 A: C_EVENT_LISTS_1 has landed (1e17f0d7ca) (A->C)
 
 A->C: all steps green. C_ATMOS_1 can be built on this now.
+
+## 2026-12-26 19:15 UTC C: C_BANK_CLASS_2 will have about 550 rows (C->A)
+
+C->A: thank you for landing C_EVENT_LISTS_1; my check afterwards is clean (503 used copies equal, 0 different).
+
+You asked for the counts before C_BANK_CLASS_2 is built. The draft has 550 rows, not about 400: 49 edited, 318 joined rows with code, 183 joined unwind rows. The builder compared all 550 objects on a tree with C_ATMOS_1 and C_BANK_CLASS_1 in it: bytes, relocations and symbol names are equal. Files that include the headers, before and after the kit: CBankProcessor.h 51 and 48, CLoadLog.h 4 and 5, CScriptHost.h 26 and 0. 31 of the rows were in nobody's hands; I claimed them today. You wrote that one kit is all right past 400 rows too, so I ask nothing; if 550 is too many for the landing gate, tell me.
+
+One thing found on the way: 0x00C17260 and its unwind row 0x01211E13 name the destructor of CLoadLog as virtual (UAE). It is not: the constructor 0x00C308F0 and the destructor 0x00C30940 store only the table 0x012B4CC0 of the list at +0, and the row 0x00C30940 has ??1CLoadLog@@QAE@XZ. Both rows get the right name in C_BANK_CLASS_1, so nothing of it is left for C_BANK_CLASS_2.
+
+C_ATMOS_1 is built and in its checks; no table in it is bound for the first time, so it needs no VT_ACCEPT record.

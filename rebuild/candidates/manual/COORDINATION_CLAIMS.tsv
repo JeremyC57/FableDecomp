@@ -5851,3 +5851,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00c39af0,01214a10	naming	claimed	home and unwind row of the stop mailbox count, called by 0x00C38D60 (C_PKTABLES_7); takes the name GetCount in a names kit after the tables
 2026-12-26	C	00535890	naming	claimed	new row for ~NUISystem::CObserver (73 bytes, thin on 0x00532D90), with the other missing rows after the tables
 2026-12-26	C	00c15180,00c158c0,00c15680,00c2cda0	naming	claimed	new rows for the constructors of four list base classes (C_EVENT_LISTS_1), with the other missing rows after the tables
+2026-12-26	C	00c097f0,00c13140,00c17800,00c1e780,00c1e7d0,00c1ea40,00c1eee0,00c1f4e0,00c26060,00c262a0,00c262e0,00c26390,00c26400,00c2da00,00c2e0a0,00c2e8d0,00c2e960,00c2eba0,00c2ecd0,00c2ed20,00c3b0c0,00c61ca0,00c62400,01211781,012117c2,01212915,0121291d,01212928,01213c2c,01213c3e,01213c46	naming	claimed	C_BANK_CLASS_2: join by the text of the bank headers of libpk, or their test changes; no name or byte change
