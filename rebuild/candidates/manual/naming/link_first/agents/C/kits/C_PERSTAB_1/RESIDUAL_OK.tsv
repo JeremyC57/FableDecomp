@@ -1,0 +1,2 @@
+symbol	reason
+?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	respell_batch: the text census greps `CTransferableLong_009e2560::TransferOut`, which also matches 10 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CDCF60
