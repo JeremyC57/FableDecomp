@@ -1,0 +1,3 @@
+symbol	reason
+??0CEnginePrimitiveGroupManager@N_00bacf70@@QAE@PAUCEngineSceneArray@@@Z	respell_batch: the text census greps `CEnginePrimitiveGroupManager::CEnginePrimitiveGroupManager`, which also matches 3 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BACF70
+??0CEnginePrimitiveManagerFlareSprites@@QAE@PAUCEngineSceneArray@@@Z	respell_batch: the text census greps `CEnginePrimitiveManagerFlareSprites::CEnginePrimitiveManagerFlareSprites`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BCE070

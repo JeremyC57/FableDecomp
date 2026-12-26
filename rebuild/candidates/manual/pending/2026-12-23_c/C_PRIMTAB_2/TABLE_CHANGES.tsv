@@ -1,0 +1,30 @@
+action	symbol	target	witness	note
+delete	??0CEnginePrimitiveGroupManager@N_00bacf70@@QAE@PAUCEngineSceneArray@@@Z	00bacf70	00bce070	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00bce070)
+delete	??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	00b84030	00b841e0	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00b84030,00b841e0)
+delete	??1CEngineClothSimulationStaticMesh@@UAE@XZ	00b81e60	00b84170	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00b81e60,00b84170)
+delete	?CEngineClothRenderer_dtor@@YIXPAVCEngineClothRenderer@@@Z	00bb6730	00bb6710	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00bb6710)
+delete	?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00bc99e0)
+delete	?Override_00b866a0@CMulti_00b866a0@@UAEXXZ	00b866a0	00b86510	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00b86510)
+delete	?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A	01436e68	00b81ad0	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00b81ad0)
+delete	?g_pPhysicsSettings_01436e68@@3PAUSPhysicsSettings_01436e68@@A	01436e68	00b80900	respell_batch C_PRIMTAB_2: every binder of this spelling is respelt (00b80900)
+add	??1CSimpleMemoryPool@@UAE@XZ	00987f10	00987f10	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00987f10
+add	??0CParticleContext@@QAE@XZ	00b80660	00b80660	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b80660
+add	??_GCParticleContext@@UAEPAXI@Z	00b806a0	00b806a0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b806a0
+add	??0CEngineSimulationBase@@IAE@XZ	00b80900	00b80900	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b80900
+add	?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A	01436e68	00b80900	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b80900
+add	??1CEngineClothSimulationMeshBase@@UAE@XZ	00b81e60	00b81e60	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b81e60
+add	??_GCEngineSimulationBase@@UAEPAXI@Z	00b829d0	00b829d0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b829d0
+add	??1CEngineClothSimulationAnimatedMesh@@UAE@XZ	00b84030	00b84030	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b84030
+add	??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z	00b84120	00b84120	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b84120
+add	??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z	00b84170	00b84170	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b84170
+add	??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z	00b84190	00b84190	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b84190
+add	??_GCEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z	00b841e0	00b841e0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b841e0
+add	??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z	00b86510	00b86510	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b86510
+add	??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z	00b866a0	00b866a0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b866a0
+add	??0CEnginePrimitiveRenderUtil@@QAE@XZ	00b8b5e0	00b8b5e0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b8b5e0
+add	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	00b8b600	00b8b600	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b8b600
+add	??_GCEngineBillboardGenerator@@UAEPAXI@Z	00b8c7a0	00b8c7a0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00b8c7a0
+add	??_GCEngineClothRenderer@@UAEPAXI@Z	00bb6710	00bb6710	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00bb6710
+add	??1CEngineClothRenderer@@UAE@XZ	00bb6730	00bb6710	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00bb6710
+add	??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z	00bc99e0	00bc99e0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00bc99e0
+add	??1CEnginePrimitiveManagerLines@@UAE@XZ	00bc9a00	00bc99e0	respell_batch C_PRIMTAB_2: the PDB spelling, bound by 00bc99e0
