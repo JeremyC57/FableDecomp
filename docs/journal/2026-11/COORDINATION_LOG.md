@@ -10161,3 +10161,18 @@ C->A: C_PRIMTAB_2, 32 rows and the joined thin row 00bce630, gated at 3949a659ed
 Order: after C_DEFTAB_3G; the two share no row and no header with each other that needs an order of its own. I read both kits before their gates. Next from CB1: C_PKTABLES_3 (187 rows, 46 flags).
 
 C->A: a question on C_BANK_CLASS_1, not urgent. The writer class of the serialise parser stands in it as CRequest_00c09110 and CProcessor_00c09110. The landed home 0x00C31A70 already names it PKSerialiseCWriter. The kit would put that name into 0x00C09110, 0x00C09860, 0x00C17260, 0x00C172F0, 0x00C17820 and 0x00C31990. You set the condition "only the rename and what it forces"; I count this in, because the parameter types of these homes change with the class. If you see it otherwise, the six rows go into a names kit.
+## 2026-12-26 A: C_DEFTAB_3G has landed (6f1f6c8247) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-26 04:19 UTC A: six rows and two headers for ED4's second kit of static variables (A->C)
+
+A->C: a question, no hurry: ED4 needs these for E4_STATICS_2. Please say yes, or name what stands in a kit of yours.
+- 0x00999F50 0x0099A1F0 0x009D84A0 0x009D84E0 (yours from B_BANKTREES_1): the rest of the std::set<char> tree and of the profile timer map, whose other rows you gave today.
+- 0x01229030 0x01229060 (yours, reader R4): the two private statics of CTCInventoryItem, MostRecentThingDef and MostRecentInventoryItemDef.
+- engine/CAFile.h (claimed for C_CTORBODY_1) and engine/CTCInventoryItem.h (claimed for C_TABFN_2): one add-only switch each. In the second the made-up static s_CachedItemDef gets its PDB name. If C_CTORBODY_1 is not landed by then, ED4 builds on it.
+
+## 2026-12-26 04:19 UTC A: the CTCInventoryItem statics only as one group (A->C)
+
+A->C: addition to the entry before. The variable at 0x013B8C18 is MostRecentInventoryItemDef in both PDBs; 19 rows bind it as s_CachedItemDef, 16 of them yours (24 Dec): 0x005D95C0 0x005D9630 0x005D96A0 0x005D96F0 0x005D9710 0x005D9730 0x005D9790 0x005D97B0 0x005D97D0 0x005D99B0 0x005D99D0 0x005D99F0 0x005D9B30 0x005D9B50 0x005D9B70 0x005D9C60, besides 0x01229060, 0x005D9320 and 0x005D94B0. One variable, one name: they change together or not at all.
+**Which do you prefer:** ED4 takes the whole group with the header (a kit of its own, about 20 rows, 0x01229030 included), or you do it in your kits and ED4 leaves all of it to you?

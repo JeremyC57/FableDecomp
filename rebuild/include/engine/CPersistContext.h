@@ -118,6 +118,11 @@ public:
 #ifdef FABLE_RETAIL_CCREATUREDEF_TRANSFER
     template<class T> void TransferSubComponent(T& value) { CheckCRC(""); value.Transfer(*this); }
 #endif
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
+    // Retail opt-in (row 0x00455F3C): the named overload, Ego_r.pdb / FableWin.pdb ??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
+    // (body below the class).
+    template<class T> void TransferSubComponent(const char*,T&);
+#endif
 #ifdef FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
     // Retail opt-in (chunk 802, row 0x007ABBD0 CTCAIScratchpad::OnSerialise): Ego_r.pdb 0x0040D2E0 / FableWin.pdb 0x018951E0
     // ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z (and the CCharString twin 0x0040DAD0 / 0x01895D30) is inline in retail: the
@@ -166,6 +171,9 @@ protected:
     void TransferVectorSaveText(const char*,CPersistContext_TransferableVectorGenericType&);
 #endif
     void TransferSubComponentLoadText(const char*,CPersistContext_TransferableSubComponentGenericType&);
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
+    void TransferSubComponentSaveText(const char*,CPersistContext_TransferableSubComponentGenericType&);   // 0x009BADA0, protected in both PDBs
+#endif
     void CleanOutLine(long,long);
     // Chunk 728 round 2 (row 0x006D2BD0 CTCWife::OnSerialise): the protected text-arm workers of the three-argument Transfer<T> body
     // (Ego_r.pdb 0x00B0F770 / 0x00B10710, FableWin.pdb 0x02FEBD50 / 0x02FEBDC0; retail 0x009BAD60 / 0x009BBA40, the only spellings
@@ -239,6 +247,25 @@ template<class T> void CPersistContext::TransferVectorOfSubComponents(std::vecto
             value[i].Transfer(*this);
         break;
     }
+    }
+}
+#endif
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
+// Retail opt-in (row 0x00455F3C): the body of the named TransferSubComponent<T>: the binary modes and MODE_CLEAR go to the component's own Transfer, the two
+// text modes hand the wrapper to the text writer 0x009BADA0 and the text loader 0x009BBCC0.
+#include "engine/CPersistContext_TransferableSubComponent.h"
+template<class T> void CPersistContext::TransferSubComponent(const char* name,T& value)
+{
+    CheckCRC(name);
+    long mode=Mode;
+    if (mode!=MODE_LOAD_TEXT && mode!=MODE_SAVE_TEXT) {
+        value.Transfer(*this);
+    } else if (mode==MODE_SAVE_TEXT) {
+        CPersistContext_TransferableSubComponent<T> item(value);
+        TransferSubComponentSaveText(name,item);
+    } else {
+        CPersistContext_TransferableSubComponent<T> item(value);
+        TransferSubComponentLoadText(name,item);
     }
 }
 #endif

@@ -104,7 +104,12 @@ public:
 #else
     unsigned char ArrowTrails[0xc];                                  // +0xb0 map<EObjectAugmentationType,long>
 #endif
+#ifdef FABLE_RETAIL_CWEAPONDEF_RELOADSPEEDRANGE
+    // Opt-in (row 0x004E2612): the member with its original type (Ego_r.pdb); engine/CFloatRange.h stands before this header. No layout change.
+    CFloatRange   ReloadSpeedRange;                                  // +0xbc
+#else
     float         ReloadSpeedRange[2];                               // +0xbc CFloatRange {HighValue, LowValue}
+#endif
     bool          ProjectileWeaponAutoReload;                        // +0xc4
     bool          ProjectileWeaponStartLoaded;                       // +0xc5
     bool          UseExtendedProjectileTrails;                       // +0xc6

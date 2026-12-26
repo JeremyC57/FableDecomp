@@ -9,6 +9,8 @@
 #include "engine/CParentDefClassBase.h"
 #include "engine/CAbilityTrackDef.h"
 
+// Shape: the definition modules are compiled for size; the class table brings the deleting destructor along, 28 bytes for size (0x00478706).
+#pragma optimize("s", on)
 CAbilityTrackDef::CAbilityTrackDef()
 {
 }

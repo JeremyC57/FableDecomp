@@ -1,0 +1,47 @@
+orphan check: 43 symbols to census (--symbols)
+orphan check: 41405 landed candidate objects
+orphan check: preprocessor cache 43608 hits, 587 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41312 hits (2790 of them thin rows read from their unit), 93 compiled ($S/orphan_cache)
+  ??0?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBJVCComboMultiplierData@@@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@J@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAppearanceModifierGraphics@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CObjectAugmentationParticleSet@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CAppearanceModifierDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEntitySoundDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CExperienceDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CQuestCardDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundMap@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CWeaponDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CAnimationSet@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCActionUseDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAnimatingObjectDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAppearanceModifierDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEntitySoundDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCExperienceDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHeroExperienceDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHeroSuitDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCQuestCardDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSmashableDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTavernGameDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingBuildingDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCWeaponDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSmashableDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CAppearanceModifierDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CExperienceDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CHeroSuitDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared

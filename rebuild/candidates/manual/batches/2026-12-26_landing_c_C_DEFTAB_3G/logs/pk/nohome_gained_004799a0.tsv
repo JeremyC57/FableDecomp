@@ -1,0 +1,6 @@
+??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0@Z
+??$__destroy@PAVCEngineLocalDetailObjectDef@@V1@@std@@YAXPAVCEngineLocalDetailObjectDef@@00@Z
+??$__destroy_aux@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0ABU__false_type@0@@Z
+??1?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+?deallocate@?$allocator@VCEngineLocalDetailObjectDef@@@std@@QAEXPAVCEngineLocalDetailObjectDef@@I@Z

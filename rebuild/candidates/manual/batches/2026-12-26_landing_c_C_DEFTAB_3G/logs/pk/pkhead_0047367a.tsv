@@ -1,0 +1,5 @@
+# leaf ??$Transfer@VCAnimationSet@@@CPersistContext@@QAEXAAVCAnimationSet@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCAnimationSet@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCAnimationSet@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCAnimationSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCAnimationSet@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCAnimationSet@@@@QAEXAAVCDataOutputStream@@ABVCAnimationSet@@@Z

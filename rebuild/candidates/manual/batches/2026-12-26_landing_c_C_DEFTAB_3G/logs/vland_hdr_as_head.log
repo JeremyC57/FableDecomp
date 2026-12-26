@@ -1,0 +1,113 @@
+addr       parity           behav  name
+0044c213   RELOCATION_MATCH PASS   CSmashableDef
+0044f7c3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00454b5f   RELOCATION_MATCH PASS   CThingBuildingDef
+00455fa8   MATCH            PASS   AreDefaultValsApplied
+0045641a   RELOCATION_MATCH PASS   ~CAppearanceModifierDef
+0045ce22   RELOCATION_MATCH PASS   ~CEntitySoundDef
+0046f1b4   RELOCATION_MATCH PASS   CAbilityButtonGuiDef
+00477460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e00bc   RELOCATION_MATCH PASS   CQuestCardDef
+004e1049   RELOCATION_MATCH PASS   CTavernGameDef
+004e2612   WARN RELOC_NAME: ??0?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ -> 004df8cb labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e2612   WARN RELOC_NAME: ??0?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ -> 004df8e9 labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e2612   RELOCATION_MATCH PASS   CWeaponDef
+004e2d54   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e9627   MATCH            PASS   CObjectAugmentationParticleSet
+004eba84   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006773f0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006773f0   RELOCATION_MATCH PASS   Transfer
+0046fece   MATCH            PASS   CAppearanceModifierGraphics
+
+WINS: 16
+  0044c213 RELOCATION_MATCH CSmashableDef::??0CSmashableDef@@QAE@XZ
+  0044f7c3 RELOCATION_MATCH CActionUseDef::??_GCActionUseDef@@UAEPAXI@Z
+  00454b5f RELOCATION_MATCH CThingBuildingDef::??0CThingBuildingDef@@QAE@XZ
+  00455fa8 MATCH CPersistContext_TransferableSubComponent<CTCNoiseDef>::?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ
+  0045641a RELOCATION_MATCH CAppearanceModifierDef::??1CAppearanceModifierDef@@UAE@XZ
+  0045ce22 RELOCATION_MATCH CEntitySoundDef::??1CEntitySoundDef@@UAE@XZ
+  0046f1b4 RELOCATION_MATCH CAbilityButtonGuiDef::??0CAbilityButtonGuiDef@@QAE@ABV0@@Z
+  00477460 RELOCATION_MATCH CEngineLocalDetailLayerDef::??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z
+  004e00bc RELOCATION_MATCH CQuestCardDef::??0CQuestCardDef@@QAE@XZ
+  004e1049 RELOCATION_MATCH CTavernGameDef::??0CTavernGameDef@@QAE@XZ
+  004e2612 RELOCATION_MATCH CWeaponDef::??0CWeaponDef@@QAE@XZ
+  004e2d54 RELOCATION_MATCH CTavernGameDef::??_GCTavernGameDef@@UAEPAXI@Z
+  004e9627 MATCH CObjectAugmentationParticleSet::??0CObjectAugmentationParticleSet@@QAE@XZ
+  004eba84 RELOCATION_MATCH CAnimatingObjectDef::??_GCAnimatingObjectDef@@UAEPAXI@Z
+  006773f0 RELOCATION_MATCH CActionUseDef::?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z
+  0046fece MATCH CAppearanceModifierGraphics::??0CAppearanceModifierGraphics@@QAE@XZ
+addr       parity           behav  name
+0044c253   RELOCATION_MATCH PASS   CActionUseDef
+004546af   RELOCATION_MATCH PASS   CAppearanceModifierDef
+00455f3c   RELOCATION_MATCH PASS   TransferSubComponent
+00455fb4   MATCH            PASS   SetDefaulValsApplied
+0045645d   RELOCATION_MATCH PASS   ~CSoundMap
+0046a130   RELOCATION_MATCH PASS   CAppearanceDef
+0047318d   RELOCATION_MATCH PASS   CEnvironmentThemeDef
+004784b3   RELOCATION_MATCH PASS   CAppearanceModifierScalingDef
+004e0860   RELOCATION_MATCH PASS   CExperienceDef
+004e2349   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e27e0   RELOCATION_MATCH PASS   ~CExperienceDef
+004e3d2e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004ea1f0   RELOCATION_MATCH PASS   CAnimatingObjectDef
+004ebb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459321   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00473496   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 16
+  0044c253 RELOCATION_MATCH CActionUseDef::??0CActionUseDef@@QAE@XZ
+  004546af RELOCATION_MATCH CAppearanceModifierDef::??0CAppearanceModifierDef@@QAE@XZ
+  00455f3c RELOCATION_MATCH CPersistContext::??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
+  00455fb4 MATCH CPersistContext_TransferableSubComponent<CTCNoiseDef>::?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z
+  0045645d RELOCATION_MATCH CSoundMap::??1CSoundMap@@QAE@XZ
+  0046a130 RELOCATION_MATCH CAppearanceDef::??0CAppearanceDef@@QAE@XZ
+  0047318d RELOCATION_MATCH CEnvironmentThemeDef::??0CEnvironmentThemeDef@@QAE@ABV0@@Z
+  004784b3 RELOCATION_MATCH CAppearanceModifierScalingDef::??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z
+  004e0860 RELOCATION_MATCH CExperienceDef::??0CExperienceDef@@QAE@XZ
+  004e2349 RELOCATION_MATCH CQuestCardDef::??_GCQuestCardDef@@UAEPAXI@Z
+  004e27e0 RELOCATION_MATCH CExperienceDef::??1CExperienceDef@@UAE@XZ
+  004e3d2e RELOCATION_MATCH CWeaponDef::??_GCWeaponDef@@UAEPAXI@Z
+  004ea1f0 RELOCATION_MATCH CAnimatingObjectDef::??0CAnimatingObjectDef@@QAE@XZ
+  004ebb00 RELOCATION_MATCH CHeroExperienceDef::??_GCHeroExperienceDef@@UAEPAXI@Z
+  00459321 RELOCATION_MATCH CThingBuildingDef::??_GCThingBuildingDef@@UAEPAXI@Z
+  00473496 RELOCATION_MATCH CEnvironmentThemeDef::??_GCEnvironmentThemeDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044f78b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004546d5   MATCH            PASS   GetSizeofClass
+00455fa0   MATCH            PASS   Transfer
+004563fe   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045647d   RELOCATION_MATCH PASS   CEntitySoundDef
+0046cdfc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0047367a   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0047367a   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047367a   RELOCATION_MATCH PASS   Transfer<CAnimationSet>
+00478706   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e0900   RELOCATION_MATCH PASS   CHeroSuitDef
+004e2365   WARN RELOC_NAME: ??1?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ -> 004dd118 labelled '_global::StdList_Dtor_004dd118'
+004e2365   RELOCATION_MATCH PASS   ~CQuestCardDef
+004e281f   WARN RELOC_NAME: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ -> 004dd159 labelled '_global::StdList_Dtor_004dd159'
+004e281f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e3d4a   WARN RELOC_NAME: ??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ -> 004dd3ad labelled '_global::StdList_Dtor_004dd3ad'
+004e3d4a   RELOCATION_MATCH PASS   ~CWeaponDef
+004eb9e8   RELOCATION_MATCH PASS   CHeroExperienceDef
+004ebbf2   RELOCATION_MATCH PASS   Copy
+0045ce06   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e27c4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 16
+  0044f78b RELOCATION_MATCH CSmashableDef::??_GCSmashableDef@@UAEPAXI@Z
+  004546d5 MATCH CAppearanceModifierDef::?GetSizeofClass@CAppearanceModifierDef@@UAEKXZ
+  00455fa0 MATCH CPersistContext_TransferableSubComponent<CTCNoiseDef>::?Transfer@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEXAAVCPersistContext@@@Z
+  004563fe RELOCATION_MATCH CAppearanceModifierDef::??_GCAppearanceModifierDef@@UAEPAXI@Z
+  0045647d RELOCATION_MATCH CEntitySoundDef::??0CEntitySoundDef@@QAE@XZ
+  0046cdfc RELOCATION_MATCH CAppearanceDef::??_GCAppearanceDef@@UAEPAXI@Z
+  0047367a RELOCATION_MATCH CPersistContext::??$Transfer@VCAnimationSet@@@CPersistContext@@QAEXAAVCAnimationSet@@@Z
+  00478706 RELOCATION_MATCH CAbilityTrackDef::??_GCAbilityTrackDef@@UAEPAXI@Z
+  004e0900 RELOCATION_MATCH CHeroSuitDef::??0CHeroSuitDef@@QAE@XZ
+  004e2365 RELOCATION_MATCH CQuestCardDef::??1CQuestCardDef@@UAE@XZ
+  004e281f RELOCATION_MATCH CHeroSuitDef::??_GCHeroSuitDef@@UAEPAXI@Z
+  004e3d4a RELOCATION_MATCH CWeaponDef::??1CWeaponDef@@UAE@XZ
+  004eb9e8 RELOCATION_MATCH CHeroExperienceDef::??0CHeroExperienceDef@@QAE@XZ
+  004ebbf2 RELOCATION_MATCH CAnimatingObjectDef::?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z
+  0045ce06 RELOCATION_MATCH CEntitySoundDef::??_GCEntitySoundDef@@UAEPAXI@Z
+  004e27c4 RELOCATION_MATCH CExperienceDef::??_GCExperienceDef@@UAEPAXI@Z

@@ -11,6 +11,10 @@
 #include "engine/ETutorialCategory.h"
 #endif
 
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#endif
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_VIRTUAL_MODEL
 // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x0123200C (RTTI .?AVCActionUseDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CActionUseDef); every other slot stays the base's.
@@ -33,7 +37,12 @@ public:
     virtual unsigned long GetSizeofClass();                               // slot 20 0x0044C269 ?GetSizeofClass@CActionUseDef@@UAEKXZ
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
+    // Opt-in (row 0x0044C253): the member with its original type (Ego_r.pdb), whose inline constructor sets it. No layout change.
+    CDefString    AnimationGroup;                            // +0x28
+#else
     long          AnimationGroup_TablePos;                   // +0x28 CDefString::TablePos
+#endif
     bool          SnapToActionPoint;                         // +0x2c
     bool          IgnoreActionPoints;                        // +0x2d
     unsigned char _pad_0x2e[0x2];                            // +0x2e
@@ -54,7 +63,9 @@ public:
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(40, sizeof(CActionUseDef) == 0x34);
 FABLE_STATIC_ASSERT_AT(41, offsetof(CActionUseDef, _pad_0x25) == 0x25);
+#ifndef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
 FABLE_STATIC_ASSERT_AT(42, offsetof(CActionUseDef, AnimationGroup_TablePos) == 0x28);
+#endif
 FABLE_STATIC_ASSERT_AT(43, offsetof(CActionUseDef, SnapToActionPoint) == 0x2c);
 FABLE_STATIC_ASSERT_AT(44, offsetof(CActionUseDef, IgnoreActionPoints) == 0x2d);
 FABLE_STATIC_ASSERT_AT(45, offsetof(CActionUseDef, _pad_0x2e) == 0x2e);

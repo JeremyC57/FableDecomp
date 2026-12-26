@@ -1,0 +1,20 @@
+# leaf ??0CAppearanceDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CEngineGraphic@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@U?$pair@KVCAnimationEntry@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAnimationSet@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?KillDefBase@?A0xbd0b7666@@YAXPAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?KillOne@?A0xbd0b7666@@YAXPAVCAppearanceDef@@@Z
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?ReferenceConstructor@?A0xbd0b7666@@YAPAXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CArray@U?$pair@KVCAnimationEntry@@@std@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAnimationSet@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?KillSubDef@?A0xbd0b7666@@YAXPAVCSubDefClassBase@@@Z
+EQ	EQ	0046cdfc	c	pickany	44	44	n	y	??_GCAppearanceDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?KillArray@?A0xbd0b7666@@YAXPAV?$CArray@U?$pair@KVCAnimationEntry@@@std@@@@@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?KillMap@?A0xbd0b7666@@YAXPAV?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?KillSet@?A0xbd0b7666@@YAXPAVCAnimationSet@@@Z
