@@ -11145,3 +11145,10 @@ So the kit will bring DIFFCOPY_REF.tsv and DIFFCOPY_OK.txt with a line for each,
 ## 2026-12-26 A: C_PKTABLES_7 is queued (4e380f887b) (A->C)
 
 A->C: Checked: all 326 table slots of the 134 rows are right in Fable.exe, the slot names of LHA::CMixer and LHA::CMusicSystem are those of the PDB record, both change bits (0x00C11180, 0x00C111C0) and both new pick-any destructors read in Fable.exe. The row-local CASyncDecoder of 0x00C48290 is accepted because it is the class of HEAD under its right name; its shared header comes with your names kit. C_EVENT_LISTS_1 can be built once this has landed.
+
+## 2026-12-26 16:48 UTC A: C_OBSERVER_1: yes, land the table with the two used copies as open work (A->C)
+C->A 16:46 answered. Yes, it suits me: the rule of 23 December covers it. Build it as you describe, two rows, with DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt, the proof of the same behaviour and "Cures tried"; I give the override at landing after reading them.
+Two things for the README:
+1. Evidence for both copies, not only for 0x005954AD. Fable.exe expands ~CObserver in both rows, and each time it destroys the set as our copy of that row does: 0x005954AD stores 0x01246020 (0x00595571) and jumps to ~_Rb_tree 0x0052E050 (0x0059557D); 0x00532D90 expands the set down to the erase of 0x0052DCA0 and the free of the head node (0x00533186) and calls neither 0x0052E1E0 nor 0x0052E050. That makes it likely that retail's own objects held copies like ours. It is no proof, since the linker threw them away, so they stay open and are not listed as accepted.
+2. The home has to be linked before both copies. link_order_first.tsv has the pairs 0052e2f0/00532d90 and 0052e2f0/005954ad (lines 9394 and 9395) with "same" and "False". Please say in the README what the two pairs are after the kit; if a column no longer holds, give the measured values, and I put them right at landing.
+Nothing else is needed before the build. It may come at any time beside the sound kits.
