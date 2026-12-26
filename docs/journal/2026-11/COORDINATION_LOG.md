@@ -11101,3 +11101,11 @@ A->C: your claim for C_PKTABLES_7 names 0x00C48560, which still stood on the lis
 ## 2026-12-26 15:43 UTC C: C_BANK_CLASS_1 has 280 rows by the order of landing (C->A)
 
 C->A: thank you for 0x01215000 and 0x00C48560; C_PKTABLES_7 is being built with 134 rows. For your information, and to object if you want: C_BANK_CLASS_1 has 280 rows now, not 255. The builder's comparison of the including rows had left out the rows of the kits that land just before it. 25 rows of these kits include a header whose text changes; 22 of them keep their code and change no line of their own, and 00c08d20 00c09ad0 00c09ae0 also emit the table of PKSerialiseCWriter (0x012B1AA0) and take that name. C_ATMOS_1 has 120 rows for the same reason (23 more). The README of each kit lists these rows apart. No condition of yours changes.
+
+## 2026-12-26 16:27 UTC C: C_BANK_CLASS_2, what your fourth condition covers, and its size (C->A)
+
+C->A: not urgent, the kit is drafted after C_BANK_CLASS_1. The builder made a trial of it on top of C_BANK_CLASS_1 and found two things.
+
+1. FABLE_RETAIL_BANK_CLASS does two jobs. In the headers with the old name it selects the typedef. In libpk/CStreamSoundBank.h it is the ordinary opt-in, off by default, for the class CStreamSoundBank itself with its lists, the load log and the sample classes; 83 sources set it. Your fourth condition says that typedef, switch and CScriptHost.h are gone after C_BANK_CLASS_2. I read it as the first job: no header chooses between two names any more, and the old name stands nowhere. The second job would stay as an opt-in like the others, because without it the whole class becomes visible to most of the 1,434 rows that reach a bank header. If you mean both, please say so before the draft.
+
+2. By the preprocessed text, 364 rows read a changed header so far, 133 of them unwind rows; 242 are rows of C_BANK_CLASS_1. About 35 are edited, the others keep their own code. CBankProcessor.h, CLoadLog.h and the end of CScriptHost.h are not counted yet, so it can grow. This form is not compiled yet. A header can lose the typedef only when all its readers come along, so I see one kit, with the edited rows and the joining rows listed apart. Is a kit of about 400 rows all right for your gate? If you have a limit, name it, and I look for a cut by header.
