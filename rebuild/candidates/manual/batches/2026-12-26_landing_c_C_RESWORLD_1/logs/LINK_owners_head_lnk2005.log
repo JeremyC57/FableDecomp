@@ -1,0 +1,1 @@
+01213690.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CResourceEntry>::ForEach(void *)" (?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z) already defined in 00c2b0d0.obj

@@ -2985,7 +2985,7 @@ va	section	kind	evidence
 0x012B4180	.rdata	bound	??_7CAllocateEmitterVisitor@@6B@ (witness 00c2a690)
 0x012B4188	.rdata	bound	??_7CReleaseEmitterVisitor@@6B@ (witness 00c2a6b0)
 0x012B4250	.rdata	bound	??_7?$PKCTRItemAdapter@UCSoundResource@@@@6B@ (witness 00c2b030)
-0x012B4258	.rdata	bound	??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@ (witness 00c2b0d0)
+0x012B4258	.rdata	bound	??_7?$PKCTRItemAdapter@UCResourceWorld@@@@6B@ (witness 00c2b0d0)
 0x012B4260	.rdata	bound	??_7?$PKCTRItemAdapter@UCGridCursor@@@@6B@ (witness 00c2b180)
 0x012B4268	.rdata	bound	??_7CContainerB_00c2a8c0@@6B@ (witness 00c2a8c0)
 0x012B42B0	.rdata	bound	??_7CContainerC_00c2a8c0@@6B@ (witness 00c2a8c0)

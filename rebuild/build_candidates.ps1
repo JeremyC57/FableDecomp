@@ -42159,7 +42159,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ae70'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae70.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae70_test.cpp'
         PassPattern = 'OK_00c2ae70'
@@ -55512,7 +55512,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b150'
-        Module = 'CVtable_012b4210'
+        Module = 'PKCTRItemAdapter<CResourceWorld>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b150.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b150_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -116570,7 +116570,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b130'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CResourceWorld>'
         Source = '00/c2/gapscan_sub00c2b130_00c2b130.cpp'
         TestSource = '00/c2/gapscan_sub00c2b130_00c2b130_test.cpp'
         PassPattern = 'PASS_00c2b130'
@@ -122105,7 +122105,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b120'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CResourceWorld>'
         Source = '00/c2/CBase_CBase_00c2b120.cpp'
         TestSource = '00/c2/CBase_CBase_00c2b120_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157904,7 +157904,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b0d0'
-        Module = '_unattributed'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/unattributed_Call00c2b0d0_00c2b0d0.cpp'
         TestSource = '00/c2/unattributed_Call00c2b0d0_00c2b0d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

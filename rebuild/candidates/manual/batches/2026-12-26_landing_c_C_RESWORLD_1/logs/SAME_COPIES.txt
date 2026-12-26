@@ -1,0 +1,6 @@
+SAME	0x00C2B120 new self (pickany) v 0x00C2B0D0 (pickany): ??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C2B120 new self (pickany) v 0x00C2B150 (pickany): ??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C2B120 new self (pickany) v 0x01213690 (pickany): ??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C2B150 new self (pickany) v 0x00C2B0D0 (pickany): ??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2B150 new self (pickany) v 0x00C2B120 (pickany): ??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2B150 new self (pickany) v 0x01213690 (pickany): ??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]

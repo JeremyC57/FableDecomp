@@ -42089,7 +42089,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z	00c151e0	00c151e0
 ?Remove@?$PKCTRList@VCSoundControl@@@@UAEXPAVCSoundControl@@@Z	00c236a0	00c236a0
 ?Remove@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z	00c2ad60	00c2ad60
-?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z	00c2ae70	00c2ae70
 ?Find@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@PBU2@@Z	00c2af60	00c2af60
 ?Remove@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z	00c2c010	00c2c010
 ?Find@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@PBU2@@Z	00c2dd10	00c2dd10
@@ -43211,10 +43210,6 @@ __imp___onexit	01440170	00401296
 ??1?$PKCTRItemAdapter@UCSoundResource@@@@UAE@XZ	00c2b080	00c2b080
 ?Visit@?$PKCTRItemAdapter@UCSoundResource@@@@UAEXPAX@Z	00c2b090	00c2b090
 ??_G?$PKCTRItemAdapter@UCSoundResource@@@@UAEPAXI@Z	00c2b0b0	00c2b0b0
-??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@	012b4258	00c2b0d0
-??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	00c2b120	00c2b120
-?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z	00c2b130	00c2b130
-??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z	00c2b150	00c2b150
 ??_7?$PKCTRItemAdapter@UCGridCursor@@@@6B@	012b4260	00c2b180
 ??1?$PKCTRItemAdapter@UCGridCursor@@@@UAE@XZ	00c2b1d0	00c2b1d0
 ?Visit@?$PKCTRItemAdapter@UCGridCursor@@@@UAEXPAX@Z	00c2b1e0	00c2b1e0
@@ -48015,3 +48010,9 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??4?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00674520	00675c00
 ??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV12@@Z	006b6670	006b6670
 ?IsCombatRingOuterRing@CCombatWheel@CDefendingCombatantInfo@@QBE_NABVCCombatTypeDef@@J@Z	006e84a0	006e84a0
+?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z	00c2ae70	00c2ae70
+?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	00c2b0d0	00c2b0d0
+??_7?$PKCTRItemAdapter@UCResourceWorld@@@@6B@	012b4258	00c2b0d0
+??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ	00c2b120	00c2b120
+?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z	00c2b130	00c2b130
+??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z	00c2b150	00c2b150
