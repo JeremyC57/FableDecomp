@@ -5812,3 +5812,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00b0d360,00b1a870	naming	claimed	C_PERSTAB_1 (builder CB2): unused copies of CPersistTraits<C3DVector>::TransferBinaryIn
 2026-12-26	C	libpk/CRegionVisitors.h	naming	claimed	C_PKLISTS_3 (builder CB1): one switch, off by default, the declaration of ToC2DVectorF 0x00C620B0
 2026-12-26	C	00c5d790	naming	claimed	taken from ED1 (claim line only, as agreed); kit C_SALTABS_1 (builder CB1)
+2026-12-26	C	0066a650,0066a660,0066a7b0,007f05e0,007f0630,007f0640,008a9610,engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h,engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h,engine/CCombatAction_RecoverFromStunned.h,engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h	naming	claimed	C_ACTION_12 (builder CB2): five class tables of combat actions; two of the headers are new; the Base header given by A with the rows of ED3

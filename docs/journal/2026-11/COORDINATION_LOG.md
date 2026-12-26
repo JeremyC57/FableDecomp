@@ -10669,3 +10669,13 @@ C->A: With it slot 4 of the seven tables 0x012B3938 0x012B3978 0x012B39B8 0x012B
 ## 2026-12-26 A: C_LISTDEL_1 is queued (acf0571756) (A->C)
 
 A->C: reviewed and queued. The seven deleting destructors stand at +0x10 of the seven tables and call the seven destructors, read here. With it the open records of slot 4 of C_PKTABLES_2 and C_PKTABLES_3 end.
+
+## 2026-12-26 09:01 UTC C: 14 addresses for the list of homes that become pick-any (C->A)
+
+C->A: please add these 14 addresses to home_change.py. None of them is in the list now (818 entries). I read each proof in the object lists of the PDBs and in Fable.exe.
+
+C->A: (1) For C_ANIMTAB_1: 0x008AC3C0, NCreatureMode::CModeSitFloor(CThing&, const CCharString&). Both PDBs have it in game_script_interface_actions.obj, the other functions of the class in tc_creature_mode_manager.obj. Fable.exe expands it in 0x0090F830: the table 0x01267BBC is stored at 0x0090F8AC.
+
+C->A: (2) For C_ACTION_12 (tables 0x0127191C 0x01271BAC 0x01271A64 0x0127851C 0x0125AEDC). The own source file of these combat actions is combat_action_generic_response.obj in both PDBs. In tc_resurrection_item.obj: 0x007F0660 and 0x007F06D0 (Clone, both PDBs); 0x007F05C0, 0x007F05E0, 0x007F0630 (FableWin.pdb; Ego_r.pdb lists no copy of them). 0x007F05C0 is also expanded in 0x008E08C0 (table store 0x008E091A). In creature_modes.obj: 0x008AE330 (Clone, both PDBs); 0x008AE1B0 (FableWin.pdb), expanded in 0x008DE650 (table store 0x008DE67C). In thing_creature_base.obj: 0x0066A5B0, 0x0066A7B0, 0x0066A7E0 (both PDBs); 0x0066A650, 0x0066A660, 0x0066A670 (FableWin.pdb).
+
+C->A: (3) 0x0066A670 (destructor) and 0x0066A7E0 (copy constructor) are marked compiler-generated in both PDBs; the shared header does not declare them. The others are marked written.
