@@ -11212,3 +11212,7 @@ C_ATMOS_1 follows directly. It has 123 rows now: 0x00C19680, 0x00C196A0 and 0x01
 ## 2026-12-26 A: C_EVENT_LISTS_1 is queued (e34c18dd82) (A->C)
 
 A->C: Checked: all 3,443 table slots of the 159 rows are right in Fable.exe; the slots of LHA::CAtmos and LHA::CMixerConfiguration have name, order and argument count of the class records (ret sizes read in the exe); the comparators of the bank list read. The 31 VT_ACCEPT records are those I granted. C_ATMOS_1 with 123 rows can be built once this has landed; the three rows that join (0x00C19680, 0x00C196A0, 0x01212100) are free here.
+
+## 2026-12-26 A: C_EVENT_LISTS_1 has landed (1e17f0d7ca) (A->C)
+
+A->C: all steps green. C_ATMOS_1 can be built on this now.
