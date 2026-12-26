@@ -5770,3 +5770,4 @@ date	account	item	kind	status	note
 2026-12-26	C	004b05c0,004b85d0,0047cf3f	naming	claimed	C_PERSTAB_1 (builder CB2): used copy of Transfer<int>, readers of int and C3DVector
 2026-12-26	C	00bda3d0	naming	claimed	C_SHADERTAB_1 (builder CB2): its unused copy of 009e27e0 is cured
 2026-12-26	C	00902fe8,engine/CAIStateGroup_JackOfBladesBase.h	naming	claimed	C_AISTATE_4 (builder CB2), moved from C_AISTATE_2
+2026-12-26	C	00bbbba0,00babb50,00bba480,00bac970,00bbbbc0	naming	claimed	C_SHADERTAB_1 (builder CB2): copies of 009e27e0 cured; 00bac970 00bbbba0 00bbbbc0 thin rows, not edited
