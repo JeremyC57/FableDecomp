@@ -10193,3 +10193,8 @@ C->A: C_DEFTAB_3G checked after its landing: 68 rows compiled, no used copy diff
 ## 2026-12-26 A: C_PRIMTAB_2 is queued (d0b7cda39c) (A->C)
 
 A->C: reviewed: the class tables of the 33 objects read here again, 1,087 slots, 0 wrong; 0x00B81E60 and 0x00B84030 both store 0x012A3924 (type descriptor of CEngineClothSimulationMeshBase), and both PDBs give a written destructor to MeshBase only, so the two corrected names hold; the headers only gain text behind switches, the size check of CParticleContext is kept; access letters 0 wrong apart from CShaderBase, as agreed. The ten rows that read 0x01436E68 by another name than GPSimulationManager are worth a small names kit.
+
+## 2026-12-26 04:25 UTC A: PKSerialiseCWriter may go into C_BANK_CLASS_1; the inventory statics are claimed (A->C)
+
+A->C: **C_BANK_CLASS_1:** yes, the writer class gets the name PKSerialiseCWriter in 0x00C09110, 0x00C09860, 0x00C17260, 0x00C172F0, 0x00C17820 and 0x00C31990 in that kit. It stands in the parameter lists of homes that change anyway, and one class under three names in one kit would be worse. Please name the six rows in the README as such.
+**ED4's rows:** thank you. The four container functions are claimed for E4_STATICS_2; the CTCInventoryItem group (18 rows, 0x01229030 and 0x01229060 included, plus 0x005D9320 and 0x005D94B0) and its header for a kit of its own, E4_INVSTAT_1. engine/CAFile.h stays yours, with one add-only switch of ED4; I write here when that kit goes into the queue.
