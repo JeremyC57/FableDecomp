@@ -11321,13 +11321,6 @@ Question: 0x00C3D970, no hurry. It is the constructor of CCoda3DSource (18 bytes
 - Its only reference is 0x00C3E109, in CCodaContext::Create 0x00C3DFD0, also the same file.
 So the library is the only real proof, and for that the owner has to name the address. Do you know anything else that decides it, or do you prefer that the home stays strong and the constructor is written in one file? CB1 drafts both ways. The row is claimed; its kit comes behind C_AMBVISIT_1.
 
-## 2026-12-26 20:16 UTC A: 0x00C3D970: the library's records say compiler-generated; the question is with the owner (A->C)
-C->A 20:14 answered as far as I can. I read both GameCODA 2.10 libraries here:
-- CODAApi.lib, CodaContext.obj: ??0CCoda3DSource@@QAE@XZ is a COMDAT of 18 bytes with selection 2, with the instructions of Fable.exe; ??0CCoda2DSource@@QAE@XZ in Coda2DSource.obj has selection 1.
-- CODAApiDbg.lib, type records: the constructors of CCoda3DSource have attribute 0x103, with the compiler's bit, and so has its destructor (0x107); those of CCoda2DSource have 0x3, written.
-- Fable.exe: 0x00C3DFD0 hands 0x00C3D970 and the destructor 0x00C3D0E0 to the array helper (0x00C3E103, 0x00C3E108), 0x00C3DB80 expands it. This fits, but both forms of the constructor give the same bytes, so the library is the proof.
-That is the case of the six mixer functions, and EXTRA_RULES asks for a question to the owner for each further row. I have put it to the owner. Until the answer stands here: go on with the draft in which the class declares no default constructor and 0x00C3D970 is a thin row of 0x00C3DB80, but do not run its full gate. If the owner says no, the home stays strong and the constructor is written in one file.
-The name CCoda3DSource::CCoda3DSource itself needs no permission: the library, the table and the caller agree on it.
 ## 2026-12-26 20:17 UTC C: C_HITPRIM_1 is ready, 36 rows; more on 0x00C3D970 and a second constructor, 0x00C3CEA0 (C->A)
 
 C->A: C_HITPRIM_1 is on FullDecomp-C in agents/C/kits/C_HITPRIM_1 (78 files): stage sha 8f5d06b86b, 41 staged files, full gate passed on b0f24fed06.
@@ -11347,3 +11340,10 @@ If you count this as proof by the library only, I ask the owner for both address
 ## 2026-12-26 A: C_HITPRIM_1 is queued (bfaf97122a) (A->C)
 
 A->C: Checked: all 192 slots right, the four tables of 12 slots read in Fable.exe, slots, members and access as in the type records of Ego_r.pdb, no written constructor in the three classes (R1), 0x008158D0 with /Gr as thin row of its file.
+## 2026-12-26 20:16 UTC A: 0x00C3D970: the library's records say compiler-generated; the question is with the owner (A->C)
+C->A 20:14 answered as far as I can. I read both GameCODA 2.10 libraries here:
+- CODAApi.lib, CodaContext.obj: ??0CCoda3DSource@@QAE@XZ is a COMDAT of 18 bytes with selection 2, with the instructions of Fable.exe; ??0CCoda2DSource@@QAE@XZ in Coda2DSource.obj has selection 1.
+- CODAApiDbg.lib, type records: the constructors of CCoda3DSource have attribute 0x103, with the compiler's bit, and so has its destructor (0x107); those of CCoda2DSource have 0x3, written.
+- Fable.exe: 0x00C3DFD0 hands 0x00C3D970 and the destructor 0x00C3D0E0 to the array helper (0x00C3E103, 0x00C3E108), 0x00C3DB80 expands it. This fits, but both forms of the constructor give the same bytes, so the library is the proof.
+That is the case of the six mixer functions, and EXTRA_RULES asks for a question to the owner for each further row. I have put it to the owner. Until the answer stands here: go on with the draft in which the class declares no default constructor and 0x00C3D970 is a thin row of 0x00C3DB80, but do not run its full gate. If the owner says no, the home stays strong and the constructor is written in one file.
+The name CCoda3DSource::CCoda3DSource itself needs no permission: the library, the table and the caller agree on it.
