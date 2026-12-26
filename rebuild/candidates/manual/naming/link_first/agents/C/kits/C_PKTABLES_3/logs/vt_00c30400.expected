@@ -1,0 +1,19 @@
+00c30400.obj ??_7?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b4a70 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4a70: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4a70 from the landed bindings; stored by the instruction at 00c2fec9
+  BAD the address 012b4a70 is no landed class table: only the kit binds it
+  4 OK 00c2fff0 ??_E?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b4ab8 starts here, stored by the instruction at 00c30019
+00c30400.obj ??_7?$PKCTRList@USSampleHeader@@@@6B@ retail 012b4998 slots 16 OK notes 0
+  BOUND 012b4998 from the landed bindings; stored by the instruction at 00c2f4a6
+  4 OK 00c2f590 ??_E?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z ??_G by name
+  END next table 012b49d8 starts here, stored by the instruction at 00c2f5b6
+00c30400.obj ??_7CSampleHeaderList@@6B@ retail 012b4b48 slots 18 OK notes 0
+  BINDING_BY_KIT 012b4b48: HEAD binds no such name; HEAD's names of this address: ??_7CContainer_00c304f0@@6B@, ??_7CContainer_00c30550@@6B@, ??_7CVtable_012b4b48@@6B@
+  BOUND 012b4b48 from the landed bindings; stored by the instruction at 00c302cd, 00c30430, 00c3051d
+  4 OK 00c303a0 ??_ECSampleHeaderList@@UAEPAXI@Z ??_G by name
+  END next table 012b4b90 starts here, stored by the instruction at 00c3031d
+00c30400.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

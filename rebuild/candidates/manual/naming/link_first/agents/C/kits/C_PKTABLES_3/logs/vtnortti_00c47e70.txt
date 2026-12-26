@@ -1,0 +1,15 @@
+??_7?$PKCTRList@VCAmbientChannel@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7ea8
+00c47e70.obj ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ retail 012b7ea8 slots 16 OK notes 0
+  4 OK 00c47800 ??_E?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7ee8 starts here: its address is stored by the instruction at 00c4784c
+??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7f40
+00c47e70.obj ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ retail 012b7f40 slots 17 OK notes 0
+  4 OK 00c47cf0 ??_E?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CAmbientChannelList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7fd0
+00c47e70.obj ??_7CAmbientChannelList@@6B@ retail 012b7fd0 slots 17 OK notes 0
+  4 OK 00c47e70 ??_ECAmbientChannelList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b8014 starts here: its address is stored by the instruction at 00c48d82
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c47e70.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

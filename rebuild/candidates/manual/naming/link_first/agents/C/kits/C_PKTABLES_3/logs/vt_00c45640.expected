@@ -1,0 +1,19 @@
+00c45640.obj ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail 012b4190 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b4190: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4190 from the landed bindings; stored by the instruction at 00c2ad06
+  BAD the address 012b4190 is no landed class table: only the kit binds it
+  4 BAD 00c2adf0 ??_E?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z
+  END next table 012b41d0 starts here, stored by the instruction at 00c2ae16
+00c45640.obj ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail 012b7c58 slots 17 BAD notes 0
+  BINDING_BY_KIT 012b7c58: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b7c58 from the landed bindings; stored by the instruction at 00c45429
+  BAD the address 012b7c58 is no landed class table: only the kit binds it
+  4 OK 00c45640 ??_E?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z ??_G by name
+00c45640.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 OK notes 0
+  BINDING_BY_KIT 012b7ce8: HEAD binds no such name; HEAD's names of this address: ??_7CContainerB_00c44f80@@6B@, ??_7CContainer_00c44eb0@@6B@, ??_7CVtable_012b7ce8@@6B@
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  4 OK 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z ??_G by name
+00c45640.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

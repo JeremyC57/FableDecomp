@@ -1,0 +1,4 @@
+stand-in 00c30550 -> 00c3b840 ??1SSampleHeader@@QAE@XZ | home self ??1CUnprovenTransferRecord_00C3B850@@QAE@XZ
+stand-in 00c37990 -> 00c47340 ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z | home self ??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z
+stand-in 00c37da0 -> 00c37b90 ?DestroyEntry@CSoundEmitter@@QAEXPAX@Z | home self ?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z
+CALLTARGETS C_PKTABLES_3: 421 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 74 funclet rows left out
