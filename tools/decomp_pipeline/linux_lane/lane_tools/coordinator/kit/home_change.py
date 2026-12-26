@@ -232,6 +232,10 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c162a0',   # destructor of the audio request class at +4 (0x00C167C0): no PDB has the audio library; its home stands with the sound player at 0x00C161A0, and 0x00C2D3B0, the destructor of the instance manager 94 KB behind it, has it expanded too (0x00C2D3E7, its unwind code 0x01213AE2 and 0x01213B13 jumps to it): two files expand it
        '00c0a250', '00c0a300',   # IsKeyEqual / IsKeyLess of the class template PKCTRUnkeyedList over the stream sound bank: the error text names the header PKCTRList.h (0x012B1D14); only slots 2 and 3 of the tables 0x012B1C98 and 0x012B1DE0; the same case as 00c15740 00c157f0 00c2ce60 00c2cf10
        '00903265',   # ??1CAIStateGroup_JackOfBladesStage1: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb; only call from the deleting destructor 0x00903249 (table word 0x0128D6B4); C_AISTATE_4
+       '008fe862', '00901658', '00901867', '009030cb', '0090310e', '009031ba', '00902907', '00902d2f',
+       '00902d03', '008ffd3a', '008fd38f', '008fee89', '008ff5d6', '008ffbee', '008ffcf0', '00900129',   # sixteen default constructors of CAIStateGroup_ classes with an Alloc factory (R1): compiler-generated in the type records of Ego_r.pdb and FableWin.pdb; C_AISTATE_5
+       '008fe094', '008fe394', '009016b6', '0090332e', '00903383', '00902eef', '00902f49', '00901750',
+       '009017f2',   # nine destructors of CAIStateGroup_ classes: compiler-generated in the type records of both PDBs, called only by the deleting destructor in slot 0 of the class's own table; C_AISTATE_5
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

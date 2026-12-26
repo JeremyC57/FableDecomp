@@ -1,0 +1,11 @@
+old_symbol	target
+?CCombatAction_GenericResponseToDrain_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericResponseToDrain@@HI@Z	0066a760
+?Clone@CCombatAction_GenericResponseToDrain@@QAEPAVCCombatActionBase@@XZ	0066a880
+??0CCreatureActionBase@@QAE@JJ@Z	00693dc0
+?ResetStrikeState@CCombatActionBase@@QAEXXZ	008561c0
+??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z	00857e40
+??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	00857f30
+?CCombatAction_KickThingOnGround_scalar_deleting_destructor@@YIPAXPAVCCombatAction_KickThingOnGround@@HI@Z	00880080
+?CCombatAction_StabThing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StabThing@@HI@Z	008800a0
+??0CCreatureAction_SummonerFlameSlice@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008cbca0
+??0CCreatureAction_IceTrollIcicleAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00962920

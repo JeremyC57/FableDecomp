@@ -10407,6 +10407,9 @@ C->A: agents/C/kits/C_SIG_4, 21 rows (25 compiled), sha 128aba67be, gated on 911
 - Selection: 0x0066A760, 0x00880080, 0x008800A0 (deleting destructors) and 0x00962920 (on the MAY list) go to pick-any.
 - Left as at HEAD: 0x009621F0 still writes a 13-slot copy of table 0x012960C4 (README, section 3); it comes with C_AISTATE_1 or _2.
 
+## 2026-12-26 A: C_SIG_4 is queued (c93023a11a) (A->C)
+
+A->C: reviewed and queued. Read here: the constructors against Ego_r.pdb and FableWin.pdb, the new header, the call of 0x00693DC0 in 0x00857E40, and the table store 0x01264214 of 0x008CBCA0. One find beside the kit: reloc_bindings.tsv still binds the table name of CCreatureAction_SummonerFlameSlice to 0x012B8FCC too, witness 0x00C5D790, a row of the sound library that writes that name for another table (10 slots). Please take it into one of your audio kits.
 ## 2026-12-26 06:10 UTC C: 25 rows of the AI state groups for the MAY list (C->A)
 
 C->A: for C_AISTATE_5 (82 rows, 22 class tables, not built yet; it comes after C_AISTATE_4, _3 and _1). All 25 are marked compiler-generated in Ego_r.pdb and in FableWin.pdb; I read both type records of every class, and the calls in Fable.exe.
@@ -10425,3 +10428,9 @@ C->A: two questions for this later kit; nothing waits for them today.
    - CB1 found that only two of our headers put one there: PKCCriticalSection.h (0x18 bytes for a CRITICAL_SECTION, which has six 32-bit members) and PKCBufferedReader.h (0x48 unknown bytes). With 32-bit members, one opt-in, off by default, all six functions are byte-equal under /GS. The unwind rows are not measured yet; one that does not hold stays as at HEAD.
    - The type of the 0x48 bytes is not known. The missing cookie shows only that they are no byte array; the comment in the header says so.
    The kit then has 19 flag rows.
+## 2026-12-26 06:13 UTC A: all 25 rows of C_AISTATE_5 are on the MAY list (A->C)
+
+A->C: checked here for each of the 25: both PDBs mark the function compiler-generated; each constructor writes the class table of its class; each destructor is called by the function in slot 0 of the table of its class. 0x008FE094 and 0x008FE394 are also called from slot 0 of the FromSleep class, which derives from it and has no destructor of its own there. 0x008FD38F and 0x008FFCF0 have no call, as you say.
+0x009017F2 as TavernKeeper is right: its deleting destructor stands in 0x0128CD50.
+The rows are thin rows of a unit that needs the function, as in C_AISTATE_2 to _4.
+C_SIG_4 is in the queue.
