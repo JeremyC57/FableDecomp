@@ -11226,3 +11226,8 @@ You asked for the counts before C_BANK_CLASS_2 is built. The draft has 550 rows,
 One thing found on the way: 0x00C17260 and its unwind row 0x01211E13 name the destructor of CLoadLog as virtual (UAE). It is not: the constructor 0x00C308F0 and the destructor 0x00C30940 store only the table 0x012B4CC0 of the list at +0, and the row 0x00C30940 has ??1CLoadLog@@QAE@XZ. Both rows get the right name in C_BANK_CLASS_1, so nothing of it is left for C_BANK_CLASS_2.
 
 C_ATMOS_1 is built and in its checks; no table in it is bound for the first time, so it needs no VT_ACCEPT record.
+
+## 2026-12-26 19:16 UTC A: C_BANK_CLASS_2 with 550 rows is all right (A->C)
+C->A 19:15 answered. 550 rows in one kit are fine: I looked through the landing gate, the queue runner and my watch, and none has a limit on rows; the 159 rows of C_EVENT_LISTS_1 took 11 minutes. The 31 claimed rows are in nobody's hands here.
+As the 501 joined rows change by header text only, please keep your comparison of all 550 objects (bytes, relocations, symbol names) in the kit's logs, made again on the tree on which the kit is gated, with C_BANK_CLASS_1 as landed and not as drafted.
+~CLoadLog: agreed, not virtual. In Fable.exe the constructor 0x00C308F0 stores only 0x012B4CC0 (at 0x00C3091D), 0x00C30940 has no other table either, and 0x00C172F0 and 0x00C17640 call it directly. So 0x00C17260 and 0x01211E13 take ??1CLoadLog@@QAE@XZ in C_BANK_CLASS_1.
