@@ -4,6 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C08D40, 964 bytes.
 // Identity: slot 10 of table 0x012B1E24, which implements LHA::CSystem (class records of Ego_r.pdb and FableWin.pdb): name and parameters are the interface's. The assertion names .\\CSystem.cpp, line 54.
 // Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?LoadBank@CSystem@@UAEPAVCUnprovenPKObject_00c099f0@@PBGABUCBankParams_00c08d40@@@Z.
+#define FABLE_RETAIL_CITEMDISPATCHER_LOCK
 #define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR

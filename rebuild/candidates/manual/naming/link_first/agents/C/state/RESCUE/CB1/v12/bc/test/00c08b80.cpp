@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
 

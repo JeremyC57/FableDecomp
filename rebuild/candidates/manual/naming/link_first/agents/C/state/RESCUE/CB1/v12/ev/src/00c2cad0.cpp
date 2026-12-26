@@ -4,6 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2CAD0, 174 bytes.
 // Identity: slot 2 of LHA::CAtmos (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B46FC; the class name CSoundAtmos is descriptive.
 // Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z.
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #include "libpk/CSoundAtmos.h"
 #include "libpk/CResourceRegistry.h"
 #include "libpk/PKCProtectionInstance.h"

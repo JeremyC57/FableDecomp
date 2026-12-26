@@ -1,6 +1,7 @@
 // Leaf: ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
 // Flags: /O2 /Oy /W3 /EHsc
 // Descriptive: libpk sound system. Slot and lifetime evidence in 00C16580.
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
 #include "libpk/CSoundAtmos.h"

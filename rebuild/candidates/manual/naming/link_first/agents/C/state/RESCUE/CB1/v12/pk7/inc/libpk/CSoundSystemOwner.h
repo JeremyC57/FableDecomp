@@ -56,8 +56,19 @@ struct PKCDeferredBank {
     MapOwner* Owner;
     unsigned char State[0x98];
 };
-// The write stream of ExtractMetaData and its interface (0x012B1B40, 0x012B1AA0) stand in a header of their own (kit C_PKTABLES_7).
+#ifdef FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM   // opt-in (kit C_PKTABLES_7, row 0x00C09110): the write stream of ExtractMetaData with its class tables 0x012B1B40 and 0x012B1AA0
 #include "libpk/PKCBinaryDataWriterStream.h"
+#else
+struct CRequest_00c09110 {
+    virtual void Invoke() = 0;
+    virtual ~CRequest_00c09110() {}
+};
+struct CVtable_012b1b40 : CRequest_00c09110 {
+    CVtable_012b1b40(void*);
+    virtual void Invoke();
+    LHA::CBinaryDataWriter* Writer;
+};
+#endif
 
 class CLockPair_00c10100 {
 public:

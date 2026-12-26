@@ -1,0 +1,1045 @@
+## 00c088d0 obj_old
+GATE2 OK
+## 00c088d0 obj
+GATE2 OK
+## 00c08940 obj_old
+GATE2 OK
+## 00c08940 obj
+GATE2 OK
+## 00c147f0 obj_old
+GATE2 OK
+## 00c147f0 obj
+GATE2 OK
+## 00c14800 obj_old
+GATE2 OK
+## 00c14800 obj
+GATE2 OK
+## 00c14810 obj_old
+GATE2 OK
+## 00c14810 obj
+GATE2 OK
+## 00c14820 obj_old
+GATE2 OK
+## 00c14820 obj
+GATE2 OK
+## 00c14860 obj_old
+GATE2 OK
+## 00c14860 obj
+GATE2 OK
+## 00c14890 obj_old
+GATE2 OK
+## 00c14890 obj
+GATE2 OK
+## 00c148c0 obj_old
+GATE2 OK
+## 00c148c0 obj
+GATE2 OK
+## 00c14930 obj_old
+GATE2 OK
+## 00c14930 obj
+GATE2 OK
+## 00c14970 obj_old
+GATE2 OK
+## 00c14970 obj
+GATE2 OK
+## 00c149e0 obj_old
+GATE2 OK
+## 00c149e0 obj
+GATE2 OK
+## 00c14a50 obj_old
+GATE2 OK
+## 00c14a50 obj
+GATE2 OK
+## 00c14ad0 obj_old
+GATE2 OK
+## 00c14ad0 obj
+GATE2 OK
+## 00c14b20 obj_old
+GATE2 OK
+## 00c14b20 obj
+GATE2 OK
+## 00c14b50 obj_old
+GATE2 OK
+## 00c14b50 obj
+GATE2 OK
+## 00c14bc0 obj_old
+GATE2 OK
+## 00c14bc0 obj
+GATE2 OK
+## 00c14c30 obj_old
+GATE2 OK
+## 00c14c30 obj
+GATE2 OK
+## 00c14c40 obj_old
+GATE2 OK
+## 00c14c40 obj
+GATE2 OK
+## 00c14ca0 obj_old
+GATE2 OK
+## 00c14ca0 obj
+GATE2 OK
+## 00c14d00 obj_old
+GATE2 OK
+## 00c14d00 obj
+GATE2 OK
+## 00c14e40 obj_old
+00c14e40.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+00c14e40.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+00c14e40.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14e40.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14e40.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 00c14e40 obj
+00c14e40.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+00c14e40.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+00c14e40.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14e40.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14e40.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 00c14f90 obj_old
+00c14f90.h.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14f90.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+00c14f90.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+00c14f90.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14f90.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14f90.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 00c14f90 obj
+00c14f90.n.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14f90.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+00c14f90.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+00c14f90.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14f90.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c14f90.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 00c15a10 obj_old
+GATE2 OK
+## 00c15a10 obj
+GATE2 OK
+## 00c2a300 obj_old
+GATE2 OK
+## 00c2a300 obj
+GATE2 OK
+## 00c2a320 obj_old
+GATE2 OK
+## 00c2a320 obj
+GATE2 OK
+## 00c2a5c0 obj_old
+GATE2 OK
+## 00c2a5c0 obj
+GATE2 OK
+## 00c2a640 obj_old
+GATE2 OK
+## 00c2a640 obj
+GATE2 OK
+## 00c2a6d0 obj_old
+GATE2 OK
+## 00c2a6d0 obj
+GATE2 OK
+## 00c2aa70 obj_old
+GATE2 OK
+## 00c2aa70 obj
+GATE2 OK
+## 00c2aa90 obj_old
+GATE2 OK
+## 00c2aa90 obj
+GATE2 OK
+## 00c2bea0 obj_old
+GATE2 OK
+## 00c2bea0 obj
+GATE2 OK
+## 00c38400 obj_old
+GATE2 OK
+## 00c38400 obj
+GATE2 OK
+## 00c38410 obj_old
+GATE2 OK
+## 00c38410 obj
+GATE2 OK
+## 00c38470 obj_old
+00c38470.h.obj ??_7CConstraintBase_00c38470@@6B@ retail 012b53a0 slots 1 BAD notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  0 BAD 00bfea08 ?v00@CConstraintBase_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c38470.h.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 1 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  0 BAD 00c38410 ?v00@CConstraintBase_00c38470@@UAEXXZ want ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  RETAIL_LONGER next dword 00c38600 is a manifest function start
+00c38470.h.obj ??_7CConstraintSlot_00c38470@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CConstraintSlot_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c38470 obj
+00c38470.n.obj ??_7CConstraintBase_00c38470@@6B@ retail 012b53a0 slots 1 BAD notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  0 BAD 00bfea08 ?v00@CConstraintBase_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c38470.n.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 1 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  0 BAD 00c38410 ?v00@CConstraintBase_00c38470@@UAEXXZ want ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ;?DeleteMe@CSoundAtmosChannel@@UAEXXZ
+  RETAIL_LONGER next dword 00c38600 is a manifest function start
+00c38470.n.obj ??_7CConstraintSlot_00c38470@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CConstraintSlot_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c38570 obj_old
+00c38570.h.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38570.h.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 4 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 BAD 00c38680 ??_ECConstraintRepeat_00c38470@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 BAD
+## 00c38570 obj
+00c38570.n.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38570.n.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 4 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  0 BAD 00c38410 ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ the row of this function has another name: ?DeleteMe@CSoundAtmosChannel@@UAEXXZ
+  1 BAD 00c38600 ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z the row of this function has another name: ?SetGain@CSoundAtmosChannel@@UAEXMM@Z
+  2 BAD 00c38400 ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ the row of this function has another name: ?GetMixerConfiguration@CSoundAtmosChannel@@UAEPAVCMixerConfiguration@LHA@@XZ
+  3 BAD 00c38680 ??_ECConstraintRepeat_00c38470@@UAEPAXI@Z want ??_GCSoundAtmosChannel@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 BAD
+## 00c38600 obj_old
+GATE2 OK
+## 00c38600 obj
+GATE2 OK
+## 00c38680 obj_old
+GATE2 OK
+## 00c38680 obj
+GATE2 OK
+## 01210a00 obj_old
+GATE2 OK
+## 01210a00 obj
+GATE2 OK
+## 01210a12 obj_old
+GATE2 OK
+## 01210a12 obj
+GATE2 OK
+## 01211940 obj_old
+GATE2 OK
+## 01211940 obj
+GATE2 OK
+## 01211952 obj_old
+GATE2 OK
+## 01211952 obj
+GATE2 OK
+## 01211964 obj_old
+GATE2 OK
+## 01211964 obj
+GATE2 OK
+## 01211976 obj_old
+GATE2 OK
+## 01211976 obj
+GATE2 OK
+## 01211988 obj_old
+GATE2 OK
+## 01211988 obj
+GATE2 OK
+## 0121199a obj_old
+GATE2 OK
+## 0121199a obj
+GATE2 OK
+## 012119af obj_old
+GATE2 OK
+## 012119af obj
+GATE2 OK
+## 012119c1 obj_old
+GATE2 OK
+## 012119c1 obj
+GATE2 OK
+## 012119f7 obj_old
+012119f7.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+012119f7.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+012119f7.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119f7.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119f7.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 012119f7 obj
+012119f7.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+012119f7.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+012119f7.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119f7.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119f7.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 012119ff obj_old
+012119ff.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+012119ff.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+012119ff.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119ff.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119ff.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 012119ff obj
+012119ff.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+012119ff.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+012119ff.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119ff.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012119ff.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a07 obj_old
+01211a07.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a07.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a07.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a07.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a07.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a07 obj
+01211a07.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a07.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a07.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a07.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a07.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a12 obj_old
+01211a12.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a12.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a12.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a12.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a12.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a12 obj
+01211a12.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a12.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a12.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a12.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a12.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a1a obj_old
+01211a1a.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a1a.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a1a.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a1a.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a1a.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a1a obj
+01211a1a.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a1a.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a1a.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a1a.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a1a.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a25 obj_old
+01211a25.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a25.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a25.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a25.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a25.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a25 obj
+01211a25.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a25.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a25.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a25.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a25.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a30 obj_old
+01211a30.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a30.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a30.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a30.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a30.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a30 obj
+01211a30.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a30.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a30.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a30.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a30.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a3e obj_old
+01211a3e.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a3e.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a3e.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a3e.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a3e.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a3e obj
+01211a3e.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a3e.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a3e.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a3e.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a3e.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a4c obj_old
+01211a4c.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a4c.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a4c.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a4c.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a4c.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a4c obj
+01211a4c.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a4c.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a4c.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a4c.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a4c.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a57 obj_old
+01211a57.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a57.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a57.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a57.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a57.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a57 obj
+01211a57.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+01211a57.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a57.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a57.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a57.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a6c obj_old
+01211a6c.h.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a6c.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a6c.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a6c.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a6c.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a6c.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a6c obj
+01211a6c.n.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a6c.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a6c.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a6c.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a6c.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a6c.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a74 obj_old
+01211a74.h.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a74.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a74.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a74.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a74.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a74.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a74 obj
+01211a74.n.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a74.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a74.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a74.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a74.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a74.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a7f obj_old
+01211a7f.h.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a7f.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a7f.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a7f.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a7f.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a7f.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a7f obj
+01211a7f.n.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a7f.n.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a7f.n.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a7f.n.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a7f.n.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a7f.n.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a8a obj_old
+01211a8a.h.obj ??_7CDiceQuadBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECDiceQuadBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a8a.h.obj ??_7CDiceRuleHolderA@@6B@ retail 012b29b0 slots 12 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ??_ECDiceRuleHolderA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  1 BAD 00c15730 ?v01@CDiceRuleHolderA@@UAEXXZ want ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  2 BAD 00c15740 ?v02@CDiceRuleHolderA@@UAEXXZ want ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z
+  3 BAD 00c157f0 ?v03@CDiceRuleHolderA@@UAEXXZ want ?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z
+  4 BAD 00c159f0 ?v04@CDiceRuleHolderA@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c152b0 ?v05@CDiceRuleHolderA@@UAEXXZ want ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  6 BAD 00c152c0 ?v06@CDiceRuleHolderA@@UAEXXZ want ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  7 BAD 00c152d0 ?v07@CDiceRuleHolderA@@UAEXXZ want ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  8 BAD 00c152f0 ?v08@CDiceRuleHolderA@@UAEXXZ want ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  9 BAD 00c15310 ?v09@CDiceRuleHolderA@@UAEXXZ want ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  10 BAD 00c15450 ?v10@CDiceRuleHolderA@@UAEXXZ want ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  11 BAD 00c15330 ?Next@CDiceRuleHolderA@@UAEPAVCAtmos@LHA@@XZ want ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+  RETAIL_LONGER next dword 00c15340 is a manifest function start
+01211a8a.h.obj ??_7CDiceRuleHolderB@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ??_ECDiceRuleHolderB@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+01211a8a.h.obj ??_7CDiceRuleHolderBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECDiceRuleHolderBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a8a.h.obj ??_7CTCBaseShell@@6B@ retail 012b27e0 slots 1 BAD notes 0
+  BOUND 012b27e0 from the landed bindings; stored by the instruction at 00c14762, 00c14770, 00c14788
+  0 BAD 00bfea08 ??_ECTCBaseShell@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211a8a.h.obj ??_7PKCDeferredBank@@6B@ retail 012b29f8 slots 1 BAD notes 0
+  BOUND 012b29f8 from the landed bindings; stored by the instruction at 00c14e6d, 00c14fb1
+  0 BAD 00c14b20 ??_EPKCDeferredBank@@UAEPAXI@Z want ?UpdateMaps@PKCDeferredBank@@UAEXXZ
+  RETAIL_LONGER next dword 00c14b50 is a manifest function start
+GATE2 BAD
+## 01211a8a obj

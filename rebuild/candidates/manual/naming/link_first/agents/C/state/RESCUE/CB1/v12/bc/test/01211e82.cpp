@@ -1,4 +1,5 @@
 // Behaviour and unwind test for 0x01211E82: the whole load chain of a sound bank, every file kind, fault and option. It runs the row's own code.
+#define FABLE_RETAIL_CSTRING_APPEND_POINTER
 #define FABLE_RETAIL_PASS23_HOST_TEST_ABI
 #ifndef _MSC_VER
 #define __fastcall

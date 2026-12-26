@@ -1,3 +1,12 @@
++// Identity: slot 7 of LHA::CAtmos (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B46FC; the class name CSoundAtmos is descriptive.
++// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??_GCEventScript@@UAEPAXI@Z.
++// Option S thin row (no home change): the unit of 0x00C2CBD0 emits this function.
+ #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp b/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp
+index d0578d8f13..a1a3ca9e43 100644
+--- a/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp
++++ b/rebuild/src/compiled/00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp
+@@ -1,59 +1,28 @@
 -// CTCMapwho_00c2bb10::CreateInstance(owner, key, c, d, position, fa, fb) -- EH-framed (the manifest's "CTCMapwho_CreateInstance" is propagated): a two-word find key (owner, c) on the frame (@ 0x00C38330, empty out-of-line destructor @ 0x00C38350; state 0) is resolved through slot 17 of the registry at +0x34 and any existing entry destroyed (@ 0x00C2BAF0: unlink @ 0x00C37DA0 then `operator delete`); a frame position (@ 0x00C20390 zeroes three words and a flag byte) takes the caller's vector with the flag cleared, and a 0x60-byte entry is allocated (null-checked `new`, state 1 covers the raw block) and built from (this, owner, key, c, d, &position, fa, fb) (the landed 0x00C37C90, which registers it with the owner); the key is returned
 +// CInstanceRegistry::CreateInstance(owner, key, c, d, position, fa, fb) -- EH-framed (the manifest's "CTCMapwho_CreateInstance" is propagated): a two-word find key (owner, c) on the frame (@ 0x00C38330, empty out-of-line destructor @ 0x00C38350; state 0) is resolved through slot 17 of the registry at +0x34 and any existing entry destroyed (@ 0x00C2BAF0: unlink @ 0x00C37DA0 then `operator delete`); a frame position (@ 0x00C20390 zeroes three words and a flag byte) takes the caller's vector with the flag cleared, and a 0x60-byte entry is allocated (null-checked `new`, state 1 covers the raw block) and built from (this, owner, key, c, d, &position, fa, fb) (the landed 0x00C37C90, which registers it with the owner); the key is returned
 +// Leaf: ?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
@@ -559,10 +568,10 @@ index de8787a018..de9d6996d7 100644
 +    return channel;
 +}
 diff --git a/rebuild/src/compiled/00/c2/unattributed_CreateInstance00c2cad0_00c2cad0.cpp b/rebuild/src/compiled/00/c2/unattributed_CreateInstance00c2cad0_00c2cad0.cpp
-index 45e84ad842..fa65b0098d 100644
+index 45e84ad842..5c1f1e651f 100644
 --- a/rebuild/src/compiled/00/c2/unattributed_CreateInstance00c2cad0_00c2cad0.cpp
 +++ b/rebuild/src/compiled/00/c2/unattributed_CreateInstance00c2cad0_00c2cad0.cpp
-@@ -1,49 +1,20 @@
+@@ -1,49 +1,21 @@
 -// CCombat_00c2cad0::CreateInstance(void*, void*, const C3DVector*, void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the position is copied to a stack vector (memberwise copy constructor), the instance counter at +0x88c of the stats object (owner at +4, its +4, its +0x38) is post-incremented, and the factory at +0xc of the owner creates the instance from `this`, the old counter, a, b, the vector and d, e (@ 0x00C2BB10); the result survives the lock's destructor in esi
 -// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2CAD0, oracle length 174 bytes. Built under /EHsc.
@@ -574,6 +583,7 @@ index 45e84ad842..fa65b0098d 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2CAD0, 174 bytes.
 +// Identity: slot 2 of LHA::CAtmos (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B46FC; the class name CSoundAtmos is descriptive.
 +// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z.
++#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 +#include "libpk/CSoundAtmos.h"
 +#include "libpk/CResourceRegistry.h"
  #include "libpk/PKCProtectionInstance.h"
@@ -1101,10 +1111,18 @@ index 320df651f4..648decdde8 100644
 +    static_cast<CSoundAtmosChannel*>(channel)->Update();
 +}
 diff --git a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
-index dc80e02828..fdf1524b95 100644
+index dc80e02828..0692d4eb2d 100644
 --- a/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
 +++ b/rebuild/tests/00/c0/unattributed_Initialize00c08b80_00c08b80_test.cpp
-@@ -86,6 +86,15 @@ inline void CSoundSystem::SetBankParsingBufferSize(unsigned int) { abort(); }
+@@ -2,6 +2,7 @@
+ #include <assert.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
+ #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+ #include "libpk/CSoundSystem.h"
+ 
+@@ -86,6 +87,15 @@
  inline LHA::CDebugSystem* CSoundSystem::GetDebugSystem() { abort(); return 0; }
  inline void CSoundSystem::DeleteMe() { abort(); }
  
@@ -2574,19 +2592,3 @@ index ba89645914..a1d482f73d 100644
 -// Behaviour test for 0x00C15310 PKCTRList<CEventScript>::Add (list vtable 0x012B2888 slot 9): links the row object and checks that the
 -// list forwards to its container implementation (+4), container slot 5, passing the list itself as the first argument.
 -// The libpk/PKCTRList.h members other than Add get stub bodies here (the list's vtable names them); Add comes from the row.
-+// Behaviour test for 0x00C15310: PKCTRList<CSoundAtmos>::Add makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
- #include <cstdio>
--#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
--#include "libpk/PKCTRList.h"
--class CEventScript;               // the item type, opaque here (libpk/CEventScript.h models it under an opt-in); the list stores pointers only
--static int g_slot = -1;
--static const void* g_a = 0;
--static const void* g_b = 0;
--static long g_found = 7;           // storage standing for a CEventScript item
--int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
--int PKCContainer_00c17b70::IsTree() { return 0; }
--void PKCContainer_00c17b70::MorphToArray(void*) { }
--void PKCContainer_00c17b70::MorphToTree(void*) { }
--void PKCContainer_00c17b70::Reserve(long) { }
--void PKCContainer_00c17b70::Add(void*, void*) { }
--void PKCContainer_00c17b70::Remove(void*, void*) { }

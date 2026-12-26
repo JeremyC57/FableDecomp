@@ -30,3 +30,5 @@ main, 2026-12-26 00:33 UTC: C_ALLOC_2 must be cut again: A's editor ED4 may chan
 engine/CEngineInternalPrimitiveBase.h changes with E4_CALLS_2 (A's gate, 26 Dec): take the head's text before in/O_PT3 is used (C_OTHTAB_3).
 O_ANIMCOMP drafts (12 rows) and the drafts of table 0x012944D4 (4 rows) are used by CB2's C_ANIMTAB_1; do not build them again
 2026-12-26 10:10 from the main session: rows 00666090 and 00835c20 leave your name kits; they go to CB2's table kit C_THINGTAB_1. Take them out of your row lists before you build again.
+- 2026-12-26: C_MAPCTOR_2 loses 00458b9d (now in C_TABREST_1, CB1).
+- 2026-12-26: C_R3HDR_1 loses 00994c80 (now in C_STREAMTAB_1, CB2).

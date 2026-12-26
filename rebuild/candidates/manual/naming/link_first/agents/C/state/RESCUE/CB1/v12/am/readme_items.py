@@ -40,6 +40,8 @@ ITEMS=['''## The table of the system
 NAMETEXT='''The interfaces `LHA::CAtmosSystem`, `LHA::CAtmos`, `LHA::CChannel` and `LHA::CMixerConfiguration` and the names of their slots come from the class records of FableWin.pdb and Ego_r.pdb. libpk itself has no PDB record and no RTTI, so the names of its own classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. The class name `PKCDeferredBank` stays, by the owner's decision of 2026-11-01. No address has two names, and no name stands on two addresses.'''
 HDRTEXT='''Changed: libpk/CResourceRegistry.h gets FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY, off by default. libpk/CSoundSystemOwner.h: the member function at 0x00C088D0 is declared as `DeleteAtmosSystem` in place of `ReleaseDevice`; the only landed callers are rows of this kit and 0x00C09380 (OPEN_CALLERS.tsv), which does not include the header.
 
+**23 rows are in the kit only because the text of an included header, libpk/CSoundSystemOwner.h, changes for them; their own code is the same:** 0x00C089F0 0x00C08B70 0x00C08C50 0x00C091A0 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B36 0x01210B5A 0x01210B6C 0x01211C18 0x01212460. None of their files changes.
+
 After this kit two landed headers have no user any more: libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h. They stay where they are; account A decides about them at the landing.
 
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_SOUNDMGR_1, C_PKTABLES_7 and C_EVENT_LISTS_1, which land before it.

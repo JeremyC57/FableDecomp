@@ -48,7 +48,7 @@ public:
     CEmitterSourceIndex m_bySource;                                     // +0x04
     CEmitterKeyIndex m_byKey;                                           // +0x34
 };
-FABLE_STATIC_ASSERT(offsetof(CResourceRegistry, m_blendTime) == 0xc8);
-FABLE_STATIC_ASSERT(sizeof(CResourceRegistry) == 0xd4);
-FABLE_STATIC_ASSERT(sizeof(CInstanceRegistry) == 0x64);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CResourceRegistry, m_blendTime) == 0xc8);
+FABLE_STATIC_ASSERT_AT(49, sizeof(CResourceRegistry) == 0xd4);
+FABLE_STATIC_ASSERT_AT(50, sizeof(CInstanceRegistry) == 0x64);
 #endif // FABLE_LIBPK_CRESOURCEREGISTRY_H

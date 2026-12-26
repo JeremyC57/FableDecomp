@@ -1,8 +1,8 @@
 diff --git a/rebuild/include/libpk/CResourceRegistry.h b/rebuild/include/libpk/CResourceRegistry.h
-index cae0cd1c97..997b89941c 100644
+index cae0cd1c97..cd02f0c9f2 100644
 --- a/rebuild/include/libpk/CResourceRegistry.h
 +++ b/rebuild/include/libpk/CResourceRegistry.h
-@@ -20,6 +20,9 @@ public:
+@@ -20,6 +20,9 @@
      bool HasEntry(unsigned long handle);                                // 0x00C2A320
      void ReleaseByKey(unsigned long handle);                            // 0x00C2A6D0
      void ReleaseOwnerEntries(void* owner);                              // 0x00C2A640
@@ -12,10 +12,21 @@ index cae0cd1c97..997b89941c 100644
      PKCDeferredBank* m_pSystem;                                         // +0x00
      bool m_bDirty;                                                      // +0x04 look at every map again
      CGridCursorList m_cursors;                                          // +0x08
+@@ -45,7 +48,7 @@
+     CEmitterSourceIndex m_bySource;                                     // +0x04
+     CEmitterKeyIndex m_byKey;                                           // +0x34
+ };
+-FABLE_STATIC_ASSERT(offsetof(CResourceRegistry, m_blendTime) == 0xc8);
+-FABLE_STATIC_ASSERT(sizeof(CResourceRegistry) == 0xd4);
+-FABLE_STATIC_ASSERT(sizeof(CInstanceRegistry) == 0x64);
++FABLE_STATIC_ASSERT_AT(48, offsetof(CResourceRegistry, m_blendTime) == 0xc8);
++FABLE_STATIC_ASSERT_AT(49, sizeof(CResourceRegistry) == 0xd4);
++FABLE_STATIC_ASSERT_AT(50, sizeof(CInstanceRegistry) == 0x64);
+ #endif // FABLE_LIBPK_CRESOURCEREGISTRY_H
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -116,7 +116,7 @@
+@@ -134,7 +134,7 @@
      void FrameUpdate();
      void WaitForSprite();
      void ProcessAll();
@@ -63,10 +74,10 @@ index 532e2c181e..bcaaad9e95 100644
      m_items.ReleaseBank((CStreamSoundBank*)event);     // 0x00C104F0
      if (event->m_pPayload) {
 diff --git a/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp b/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp
-index c6d9237a59..bf6b79cb7a 100644
+index c6d9237a59..92ec0fe521 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp
-@@ -1,31 +1,20 @@
+@@ -1,31 +1,21 @@
 -// CInputManagerDX_00c088d0::ReleaseDevice() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the device at +0x64 is released through its virtual slot 17 with 1 and cleared when present
 -// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C088D0, oracle length 103 bytes. Built under /EHsc.
@@ -79,6 +90,7 @@ index c6d9237a59..bf6b79cb7a 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C088D0, 103 bytes.
 +// Identity: descriptive, libpk has no PDB or RTTI. Its two users call it on the sound system: the destructor 0x00C09380 (call 0x00C093EB) and PKCDeferredBank::DeleteMe 0x00C14C30 on its member +0x04. The object at +0x64 is what LHA::CSystem::GetAtmosSystem returns; slot 17 is its destructor.
 +// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ.
++#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 +#include "libpk/CSoundAtmos.h"
 +#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 +#include "libpk/CSoundSystem.h"
@@ -891,10 +903,10 @@ index 159b6cdbb1..c509e9c6fd 100644
 +    return &m_sfxMixer;
 +}
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp
-index c54895fe1a..909b17e38e 100644
+index c54895fe1a..3d83304bd9 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c14c30_00c14c30.cpp
-@@ -1,17 +1,13 @@
+@@ -1,17 +1,14 @@
 -// Leaf: ?ForwardToMember_00c14c30@T@@QAEXXZ
 -// Name: ForwardToMember_00c14c30 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -918,6 +930,7 @@ index c54895fe1a..909b17e38e 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14C30, 8 bytes.
 +// Identity: slot 10 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
 +// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ForwardToMember_00c14c30@T@@QAEXXZ.
++#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 +#include "libpk/CSoundAtmos.h"
 +#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 +#include "libpk/CSoundSystem.h"
@@ -2685,9 +2698,3 @@ index 26d9c9a106..31d8402675 100644
 +void CSoundAtmosChannel::SetGain(float, float) { }
 +LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }
 +template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
-+template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
-+template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }

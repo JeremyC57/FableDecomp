@@ -4,6 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C08940, 149 bytes.
 // Identity: member of the sound system (table 0x012B1E24): it reads the event manager at +0x38, the item dispatcher at +0x3C and the atmosphere system at +0x64. Called by CStreamSoundBank::DeleteMe 0x00C0E970 and DeleteAllBanks 0x00C08A00. Descriptive.
 // Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z.
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
 #include "libpk/CStreamSoundBank.h"

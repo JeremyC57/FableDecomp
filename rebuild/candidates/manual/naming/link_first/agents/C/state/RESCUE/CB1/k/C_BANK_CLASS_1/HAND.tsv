@@ -697,3 +697,7 @@ owner	old	new	target
 01211df3	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
 01211dfe	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
 01211e82	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
+00c09b10	??1CPurgeOwnersVisitor@@UAE@XZ	??1CPurgeOwnersVisitor@@UAE@XZ	00c09b10
+00c09b10	?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z	?Visit@CPurgeOwnersVisitor@@UAEXPAVCStreamSoundBank@@@Z	00c088c0
+00c09b20	??_GCPurgeOwnersVisitor@@UAEPAXI@Z	??_GCPurgeOwnersVisitor@@UAEPAXI@Z	00c09b20
+00c09b20	?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z	?Visit@CPurgeOwnersVisitor@@UAEXPAVCStreamSoundBank@@@Z	00c088c0

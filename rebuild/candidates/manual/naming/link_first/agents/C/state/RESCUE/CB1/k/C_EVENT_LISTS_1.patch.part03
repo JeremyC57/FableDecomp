@@ -1,3 +1,19 @@
++// Behaviour test for 0x00C15310: PKCTRList<CSoundAtmos>::Add makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
+ #include <cstdio>
+-#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+-#include "libpk/PKCTRList.h"
+-class CEventScript;               // the item type, opaque here (libpk/CEventScript.h models it under an opt-in); the list stores pointers only
+-static int g_slot = -1;
+-static const void* g_a = 0;
+-static const void* g_b = 0;
+-static long g_found = 7;           // storage standing for a CEventScript item
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
 -void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
 -void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
 -void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
@@ -2436,22 +2452,3 @@ index b9a4e73e28..7d6dce7544 100644
 +int main()
 +{
 +    int step = Check();
-+    if (step) { std::printf("00c15710 FAIL step %d\n", step); return 1; }
-+    std::printf("PASS_00c15710\n");
-+    return 0;
-+}
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c15730_00c15730_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c15730_00c15730_test.cpp
-index 07a6f65b18..33b00ebb45 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c15730_00c15730_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c15730_00c15730_test.cpp
-@@ -1,2 +1,62 @@
--#include <stdio.h>
--int main(void){ printf("PASS_00c15730\n"); return 0; }
-\ No newline at end of file
-+// Behaviour test for 0x00C15730: the order is that of the addresses, as unsigned numbers. It runs the row's own code.
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+#include <new>
-+#include "../src/compiled/00/c1/gapscan_sub00c15730_00c15730.cpp"
-+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }

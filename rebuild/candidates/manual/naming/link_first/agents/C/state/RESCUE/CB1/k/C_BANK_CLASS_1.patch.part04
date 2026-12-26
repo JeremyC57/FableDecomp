@@ -1,3 +1,5 @@
++long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
++void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
 +template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
 +template <class T> void PKCTRList<T>::MorphToTree() { m_pImpl->MorphToTree(this); }
 +template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
@@ -1706,7 +1708,7 @@ index bc14be0b29..5a736027ea 100644
 diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
 --- a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
 +++ b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
-@@ -8,14 +8,15 @@
+@@ -9,14 +9,15 @@
  static bool observe;
  static unsigned stage;
  static unsigned destroyed;
@@ -1726,7 +1728,7 @@ diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp 
  inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
  inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
  inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
-@@ -44,10 +45,31 @@
+@@ -45,10 +46,31 @@
  inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
  inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
  inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
@@ -1762,7 +1764,7 @@ diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp 
  template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
  template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
  template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
-@@ -97,10 +119,11 @@
+@@ -98,10 +120,11 @@
      if (current) { assert(entered && p==&output); ++made; }
  }
  inline bool PKCBinaryDataWriterStream::Write(void*,unsigned int) { abort(); return false; }
@@ -1777,7 +1779,7 @@ diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp 
      ++made;
      return result;
  }
-@@ -108,7 +131,7 @@
+@@ -109,7 +132,7 @@
  int main()
  {
      { PKCProtectionInstance guard(&g_lock_0143bb14); }
@@ -2438,5 +2440,3 @@ index e98920a49c..7acb202f25 100644
 -}
 -inline CSoundPlayParameters::CSoundPlayParameters() {
 -    if (lockDepth) { CHECK(stage++==3); packed=this; }
-+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
-+PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }

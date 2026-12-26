@@ -69,7 +69,7 @@ GATE2 BAD
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c45210 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b50c4,01301cd4
 GATE2 BAD
 ## 00c45210 obj
 ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
@@ -253,7 +253,7 @@ GATE2 BAD
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c469c0 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b50c4,01301cd4
 GATE2 BAD
 ## 00c469c0 obj
 00c469c0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
@@ -292,7 +292,7 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c46ae0 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b50c4,01301cd4
 GATE2 BAD
 ## 00c46ae0 obj
 ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
@@ -498,7 +498,7 @@ GATE2 OK
 ## 00c474d0 obj
 GATE2 OK
 ## 00c47820 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b50c4,01301cd4
 GATE2 BAD
 ## 00c47820 obj
 00c47820.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0

@@ -1,3 +1,5 @@
+-// PKCAutoDelete.h's checked accessor 0x00C17740 (the landed self row's body, on engine/CString.h): defined in this TU like retail's
+-// object, so VC7.1 sees it does not touch Pointer and keeps the owned pointer in edi across the call (0x00C17400 `mov ecx,edi`).
 -__declspec(noinline) CBankData* CBankDataOwner::GetChecked()
 -{
 -    if (Pointer == 0) {
@@ -522,19 +524,20 @@ index f65991d681..ddb7fe8f97 100644
  {
      m_pCriteriaTriggers = 0;
 diff --git a/rebuild/src/compiled/00/c2/CVtable012b3858_Visit_00c21f00.cpp b/rebuild/src/compiled/00/c2/CVtable012b3858_Visit_00c21f00.cpp
-index 9e75bec71f..dbecfe8bf5 100644
+index 9e75bec71f..cac731b419 100644
 --- a/rebuild/src/compiled/00/c2/CVtable012b3858_Visit_00c21f00.cpp
 +++ b/rebuild/src/compiled/00/c2/CVtable012b3858_Visit_00c21f00.cpp
-@@ -4,7 +4,7 @@
+@@ -4,7 +4,8 @@
  // Identity: slot 0 of the two-slot vtable 0x012B3858 (slot 1 its scalar deleting destructor 0x00C242F0), sent over the loading buffers by
  //   CSoundEventSet::ReleaseBankBuffers 0x00C22260. libpk has no PDB or RTTI; the class name is descriptive.
  // Shape: a null test of the buffer's sample (+0), the compare of the sample's bank (+4), then the call with ecx = the buffer (`mov ecx,edx`).
 -//   CScriptHost (the sample's +4) and CStreamSoundBank (the pooled resource's +0x20) are two landed descriptive models of the same bank object.
 +//   CStreamSoundBank (the sample's +4) and CStreamSoundBank (the pooled resource's +0x20) are two landed descriptive models of the same bank object.
++#define FABLE_RETAIL_BANK_CLASS
  #define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
  #define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
  #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
-@@ -16,6 +16,6 @@
+@@ -16,6 +17,6 @@
  
  void CReleaseBankBuffersVisitor::Visit(CStreamBuffer* buffer)
  {
@@ -2503,5 +2506,3 @@ index 799ef6abc6..68e64d6480 100644
 +        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
  }
 +void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
-+long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
-+void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }

@@ -1,6 +1,3 @@
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a6f0@T@@QAEHXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6F0.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
 +#include "libpk/PKCOneShotQueue.h"
 +template int PKCOneShotQueue<CInstanceStopMessage>::Count();
 diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3d990_00c3d990.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3d990_00c3d990.cpp
@@ -665,10 +662,18 @@ index 1f5f56abde..015303db03 100644
 +    return 2;
 +}
 diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
-index 52d13a503e..3e733b81f0 100644
+index 52d13a503e..2d9c3719c6 100644
 --- a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
 +++ b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
-@@ -92,15 +92,15 @@
+@@ -3,6 +3,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
++#define FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM
+ #include "libpk/CSoundSystem.h"
+ 
+ static bool observe;
+@@ -92,15 +93,15 @@
  static Writer output;
  static unsigned short fileName[3];
  static bool result;
@@ -687,7 +692,7 @@ index 52d13a503e..3e733b81f0 100644
      ++made;
      return result;
  }
-@@ -109,7 +109,7 @@
+@@ -109,7 +110,7 @@
  {
      { PKCProtectionInstance guard(&g_lock_0143bb14); }
      require(&Process_00c172f0);

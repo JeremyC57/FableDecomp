@@ -1,6 +1,6 @@
 # C_PKTABLES_7: the mixer, the sound player and the stream instance of the audio library write whole class tables
 
-Account C link-first kit, 135 rows. 80 are edited. 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 0x00C09860, 0x00C19680, 0x00C196A0 and the unwind row 0x01212100 are not edited: a changed header or file reaches them, so they are built and compared with the kit.
+Account C link-first kit, 132 rows. 80 are edited. 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 0x00C09860 is not edited: it includes the file of 0x00C09110, which is.
 
 ## Why
 
@@ -151,13 +151,13 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: libpk/CInstance.h (the instance, its five channels, `CASyncDecoder` and `CInterpolatedFloat`), libpk/CInstanceManager.h (with `SThemeRequest`), libpk/CSoundPlayer.h, libpk/PKCBinaryDataWriterStream.h (moved out of libpk/CSoundSystemOwner.h, with the interface), libpk/PKCOneShotQueue.h and libpk/PKCWideString.h.
+New: libpk/CInstance.h (the instance, its five channels, `CASyncDecoder` and `CInterpolatedFloat`), libpk/CInstanceManager.h (with `SThemeRequest`), libpk/CSoundPlayer.h, libpk/PKCBinaryDataWriterStream.h (the write stream and its interface), libpk/PKCOneShotQueue.h and libpk/PKCWideString.h.
 
-Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, libpk/CSoundEventManager.h FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
+Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS and FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, libpk/CSoundEventManager.h FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
 
-Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers. It also changes the text that 0x00C196A0 (with its thin row 0x00C19680 and its unwind row 0x01212100) compiles, since that file includes the header; the three rows stay as they are and are built with the kit.
+No row outside the kit changes through a header. libpk/CSoundSystemOwner.h has at HEAD a stand-in of the write stream, two classes with an address in their name (`CRequest_00c09110`, `CVtable_012b1b40`). They stay there for the rows that do not set FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM; only 0x00C09110 and its test set it, and with it the header includes libpk/PKCBinaryDataWriterStream.h in their place. Taking the old pair out of the header is open work for a clean-up after the tables.
 
-The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_SOUNDMGR_1 and C_PKTABLES_4, which land before it.
+The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_SOUNDMGR_1 and C_PKTABLES_4, which have landed.
 
 Headers that another kit of account C changes too, with the order: libpk/PKCAutoDeleteArray.h (after C_BANKREC_1), libpk/CSoundEventManager.h (after C_PKTABLES_4; before C_BANK_CLASS_1), libpk/CSoundSystemOwner.h (before C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1), engine/CString.h (before C_BANK_CLASS_1), libpk/PKCBinaryDataWriterStream.h (before C_BANK_CLASS_1).
 
@@ -210,6 +210,7 @@ These rows include the file that emits their function, and have no code of their
 **LEFT.tsv.** @@LEFTX@@
 
 **Open work.** - The interface of the write stream (0x012B1AA0) keeps its name with an address here, `CRequest_00c09110`; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1, together with 0x00C172F0, 0x00C17820 and 0x00C31990.
+- 0x00C3DB80 creates a `CCoda3DSource`, so VC7.1 writes a scalar deleting destructor of the class into its file, as at HEAD. Slot 0 of the class table names the vector form `??_E`, a weak external with that copy as its default. The landed 0x00C3D910 is the vector form and strong, so the linker takes it, and slot 0 is 0x00C3D910 as in Fable.exe.
 - 0x00C48430 and 0x00C48560, two functions of `CASyncDecoder` that the destructor of the instance calls, keep the names they have at HEAD.
 - 0x00C09830, the deleting destructor of the mixer (nothing in Fable.exe refers to it), still calls 0x00C0A9A0 by a stand-in name, as at HEAD.
 - `CASyncDecoder` has no shared header. 0x00C48290 (its destructor) takes only the name of the class here and keeps a class of its own, as at HEAD; the landed rows 0x00C47F10, 0x00C48640 and 0x00C39130 have one each too. The four rows go together into a later names kit, which gives the class a shared header.
@@ -218,5 +219,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 135 rows
-- Body: 135 rows, 80 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 132 rows
+- Body: 132 rows, 80 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

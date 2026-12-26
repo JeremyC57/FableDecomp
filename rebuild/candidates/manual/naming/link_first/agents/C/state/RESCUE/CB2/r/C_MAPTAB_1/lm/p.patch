@@ -568,10 +568,10 @@ index 05a1f72..b68297c 100644
 +    LoadFromFile(file, psuspendable_process);
 +}
 diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
-index 694a444..c0ebc38 100644
+index 694a444..7960169 100644
 --- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
 +++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
-@@ -13,48 +13,26 @@
+@@ -13,48 +13,20 @@
  // BrushName +0x48, CreationTimeSeconds +0x4c, CreationPattern +0x50; sizeof 0x54). Modelled locally with
  // the header's member names.
  #define FABLE_RETAIL_BASE_OBJECT
@@ -594,12 +594,7 @@ index 694a444..c0ebc38 100644
 -    void* PStringData;
 -    CCharString(const CCharString& other);            // 0x0099EC30
 -};
-+namespace {
-+struct CPlace { };
-+}
-+inline void* operator new(unsigned int, void* place, CPlace) { return place; }
-+inline void operator delete(void*, void*, CPlace) { }
- 
+-
 -struct CScriptedMapCellVector {                       // vector<CScriptedMapBrush::CScriptedMapCell>
 -    void* m_start; void* m_finish; void* m_end_of_storage;
 -    CScriptedMapCellVector(const CScriptedMapCellVector& other);   // 0x00824DD0
@@ -640,7 +635,7 @@ index 694a444..c0ebc38 100644
 -}
 \ No newline at end of file
 +namespace {
-+void CopyOne(void* place, const CScriptedMapBrush& other) { new (place, CPlace()) CScriptedMapBrush(other); }   // Fidelity: scaffolding, not retail; the use that makes the compiler write the copy constructor
++void CopyOne(void* place, const CScriptedMapBrush& other) { new (place) CScriptedMapBrush(other); }   // Fidelity: scaffolding, not retail; the use that makes the compiler write the copy constructor
 +}
 diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp
 index 97417f9..5ab597e 100644

@@ -1,0 +1,92 @@
+VTG_EXTRA 00c1e750 ?GetOtherDriverCount@CDriverGroup@@QBEKXZ
+VTG_EXTRA 00c2bad0 ?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z
+VTG_EXTRA 00c36cf0 ?CountCells@CGridCursor@@QAEJM@Z
+VTG_EXTRA 00c37b90 ?DestroyEntry@CSoundEmitter@@QAEXPAX@Z
+VTG_EXTRA 00c44eb0 ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
+VTG_EXTRA 00c44f80 ??1CAmbientEmitter@@QAE@XZ
+VTG_EXTRA 00c45210 ??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c452f0 ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList
+VTG_EXTRA 00c45360 ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAVCAmbientEvent@@ABK
+VTG_EXTRA 00c45380 ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c453a0 ?IsLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c453c0 ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c453e0 ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c45400 ??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c45660 ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c456b0 ??1CAmbientEventList@@UAE@XZ
+VTG_EXTRA 00c457a0 ??_GCAmbientEventList@@UAEPAXI@Z
+VTG_EXTRA 00c465f0 ?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z
+VTG_EXTRA 00c466f0 ?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z
+VTG_EXTRA 00c467d0 ??0CRegionMap@@QAE@MM@Z
+VTG_EXTRA 00c46860 ??1CRegionMap@@QAE@XZ
+VTG_EXTRA 00c469c0 ??1?$PKCTRList@USRegionNode@@@@UAE@XZ
+VTG_EXTRA 00c469f0 ?MorphToArray@?$PKCTRList@USRegionNode@@@@UAEXXZ
+VTG_EXTRA 00c46a00 ?MorphToTree@?$PKCTRList@USRegionNode@@@@UAEXXZ
+VTG_EXTRA 00c46a10 ?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z
+VTG_EXTRA 00c46a50 ?Add@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z
+VTG_EXTRA 00c46ac0 ??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z
+VTG_EXTRA 00c46ae0 ??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ
+VTG_EXTRA 00c46bb0 ?TransferAllFrom@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEXPAV?$
+VTG_EXTRA 00c46c20 ?FindByKey@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAUSRegionNo
+VTG_EXTRA 00c46cc0 ??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z
+VTG_EXTRA 00c46ce0 ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c46d30 ??1CRegionNodeList@@UAE@XZ
+VTG_EXTRA 00c46d80 ??_GCRegionNodeList@@UAEPAXI@Z
+VTG_EXTRA 00c47170 ?ClearTriggers@CAmbientSource@@QAEXXZ
+VTG_EXTRA 00c471c0 ?ClearChannels@CAmbientSource@@QAEXXZ
+VTG_EXTRA 00c47340 ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+VTG_EXTRA 00c473f0 ??1CAmbientSource@@QAE@XZ
+VTG_EXTRA 00c474b0 ??_GCAmbientTrigger@@QAEPAXI@Z
+VTG_EXTRA 00c474d0 ??_GCAmbientChannel@@QAEPAXI@Z
+VTG_EXTRA 00c47820 ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c479a0 ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@
+VTG_EXTRA 00c47a10 ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAVCAmbientTrigger@@AB
+VTG_EXTRA 00c47a30 ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c47a50 ?IsLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c47a70 ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c47a90 ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
+VTG_EXTRA 00c47ab0 ??_G?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c47d10 ??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c47d60 ??1CAmbientTriggerList@@UAE@XZ
+VTG_EXTRA 00c47e50 ??_GCAmbientTriggerList@@UAEPAXI@Z
+VTG_EXTRA 00c62140 ??1CAmbientChannel@@QAE@XZ
+VTG_EXTRA 00c62180 ?ReleaseHandle@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z
+VTG_EXTRA 00c62340 ??1CAmbientTrigger@@QAE@XZ
+VTG_EXTRA 00c62500 ?RemoveHandle@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+VTG_EXTRA 01214510 ?CountCells@CGridCursor@@QAEJM@Z
+VTG_EXTRA 01215460 ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01215480 ??1CAmbientEventList@@UAE@XZ
+VTG_EXTRA 01215560 ?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z
+VTG_EXTRA 0121558a ??1CRegionMap@@QAE@XZ
+VTG_EXTRA 01215595 ??1CRegionMap@@QAE@XZ
+VTG_EXTRA 012155d0 ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 012155f0 ??1CRegionNodeList@@UAE@XZ
+VTG_EXTRA 01215670 ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+VTG_EXTRA 01215678 ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+VTG_EXTRA 01215683 ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+VTG_EXTRA 0121568b ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+VTG_EXTRA 012156a0 ??1CAmbientSource@@QAE@XZ
+VTG_EXTRA 012156ab ??1CAmbientSource@@QAE@XZ
+VTG_EXTRA 012156b6 ??1CAmbientSource@@QAE@XZ
+VTG_EXTRA 012156be ??1CAmbientSource@@QAE@XZ
+VTG_EXTRA 01215750 ??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01215770 ??1CAmbientTriggerList@@UAE@XZ
+00c47ab0.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+00c47ab0.obj ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989
+  BAD the address 012b7ef8 is no landed class table: only the kit binds it
+  4 OK 00c47ab0 ??_E?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b7f40 starts here, stored by the instruction at 00c47ad9
+00c47ab0.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BINDING_BY_KIT 012b7f88: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c47340@@6B@, ??_7CContainerA_00c473f0@@6B@, ??_7CVtable_012b7f88@@6B@
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47ab0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
