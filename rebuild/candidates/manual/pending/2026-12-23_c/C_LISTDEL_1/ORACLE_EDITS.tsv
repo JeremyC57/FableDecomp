@@ -1,0 +1,15 @@
+address	field	old	new
+00c227b0	name	_global::SetMemberConst_00c227b0	PKCTRList<CCodaPlayback>::~PKCTRList
+00c227c0	name	_global::SetMemberConst_00c227c0	PKCTRList<CStreamBuffer>::~PKCTRList
+00c22e80	name	_global::SetMemberConst_00c22e80	PKCTRList<CPooledResource>::~PKCTRList
+00c22e90	name	_global::SetMemberConst_00c22e90	PKCTRList<CSoundControl>::~PKCTRList
+00c22ea0	name	_global::SetMemberConst_00c22ea0	PKCTRList<CSoundEvent>::~PKCTRList
+00c23620	name	CVtable_012b3938::`scalar deleting destructor'	PKCTRList<CPooledResource>::`scalar_deleting_destructor'
+00c23730	name	CVtable_012b3978::`scalar deleting destructor'	PKCTRList<CSoundControl>::`scalar_deleting_destructor'
+00c23840	name	CVtable_012b39b8::`scalar deleting destructor'	PKCTRList<CSoundEvent>::`scalar_deleting_destructor'
+00c23950	name	CVtable_012b39f8::`scalar deleting destructor'	PKCTRList<CCodaPlayback>::`scalar_deleting_destructor'
+00c23990	name	CVtable_012b3a38::`scalar deleting destructor'	PKCTRList<CStreamBuffer>::`scalar_deleting_destructor'
+00c2aca0	name	_global::SetMemberConst_00c2aca0	PKCTRList<CSoundResource>::~PKCTRList
+00c2acb0	name	_global::SetMemberConst_00c2acb0	PKCTRList<CResourceWorld>::~PKCTRList
+00c2adf0	name	CVtable_012b4190::`scalar deleting destructor'	PKCTRList<CSoundResource>::`scalar_deleting_destructor'
+00c2af00	name	CVtable_012b41d0::`scalar deleting destructor'	PKCTRList<CResourceWorld>::`scalar_deleting_destructor'
