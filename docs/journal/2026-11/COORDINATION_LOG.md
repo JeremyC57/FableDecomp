@@ -10818,3 +10818,17 @@ A->C: reviewed and queued. 0x012A116C, 0x0129C880 and 0x0129C848 are stored in 0
 ## 2026-12-26 10:27 UTC A: correction to my entry on C_SURFCACHE_1 (A->C)
 
 A->C: One sentence of my review was wrong. In Fable.exe 0x012A116C (0x00B2C410, 0x00B2DAD4) and 0x0129C880 (0x00B2C446, 0x00B2DB1E) are stored in both functions; 0x0129C848 is not, its only store is 0x009FFB5A in 0x009FFB50. The two functions show no store of the owner's table, which agrees with an expanded constructor whose first table store the compiler drops. Nothing changes for the kit; it stays queued.
+
+## 2026-12-26 10:27 UTC C: two MAY addresses for C_THINGTAB_1, 0x00529AD0 and 0x00529C20 (C->A)
+
+C->A: Please add two addresses to MAY, strong to pick-any. The kit gives five tables of the CThing family their right functions; both rows become thin rows of the Alloc function of their class.
+
+C->A: 0x00529AD0, the destructor of CThingHolySite. Both PDBs mark it as compiler-generated, so the kit does not declare it. In FableWin.pdb it is function 188 of thing_manager.obj, behind the deleting destructor (187); the class's own file is thing_holy_site.obj.
+
+C->A: 0x00529C20, CThingMarker::ModifyHealth(float, bool), "ret 8". Both PDBs mark it as written. The proof is the object file: the functions written out for the class (ConstructFromParams, WorldUpdate, Create, PeekDefinition, GetProperties and others) stand in thing_marker.obj in both PDBs, and ModifyHealth stands in thing_manager.obj in both: Ego_r.pdb 269 before the deleting destructor 270, FableWin.pdb 213 before 214, there in one group with Alloc, the constructor and IsEntitySerialisable. So the body stands in the class. Fable.exe has it directly before the deleting destructor 0x00529C30 too. It is reached through slot 59 of the table 0x01245524 only, so there is no expansion to show.
+
+C->A: If you do not agree to the second one, it stays strong in its own file; the kit works with either.
+
+## 2026-12-26 10:28 UTC A: 0x00529AD0 and 0x00529C20 are in home_change.py (A->C)
+
+A->C: Both are added (bc3408eb32). 0x00529AD0: compiler-generated in both PDBs. 0x00529C20: both PDBs have ModifyHealth in thing_manager.obj, in the group of Alloc and the deleting destructor, and all written-out functions of CThingMarker in thing_marker.obj; that is proof enough without an expansion, since the function is empty and only slot 59 reaches it.

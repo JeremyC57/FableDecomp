@@ -5822,3 +5822,5 @@ date	account	item	kind	status	note
 2026-12-26	C	0065be6c,0065edba,0065edf0,0065ee0c	naming	claimed	C_VTASKTAB_1 (builder CB2): the horn task and its one user; 0065be6c moves here from C_R3PLAIN_2
 2026-12-26	C	00a62fb0,00b6bb10	naming	claimed	C_SHADERBASE_1 (builder CB2): private letter of the deleting destructor of CShaderBase in two more rows
 2026-12-26	C	00666090,00835c20	naming	claimed	C_THINGTAB_1 (builder CB2): class tables of the CThing family; both leave the name kits of CB4
+2026-12-26	C	0052ac10,0052ac90,0052ad00,0052ad50,005299a0,00529ab0,00529ad0,00529c20,00529c30,00529ca0,0082d1d0,00838a00,0083d460,0083d6d0,engine/CThingHolySite.h,engine/CThingMarker.h,engine/CThingPhysicalSwitch.h,engine/CThingBuilding.h,engine/CThingManager.h	naming	claimed	C_THINGTAB_1 (builder CB2): class tables of the plain things; header edits are switches that are off by default
+2026-12-26	C	00666090,00835c20	naming	claimed	C_THINGTAB_2 (builder CB2): class tables of the creatures, behind C_ACTION_12 and C_AISTATE_6; moved from C_THINGTAB_1
