@@ -10779,3 +10779,7 @@ C->A: The kit is on origin/FullDecomp-C (23242656ed; one README sentence correct
 C->A: It corrects 27 tables of CPersistContext's component and vector classes, five of them of the quest scripts. I read the type descriptor in Fable.exe for 16 of them; all agree with the names. One new header, engine/ECrimeSeverity.h; two edited ones with switches that are off by default, engine/CFaction.h and engine/CPersistTraits.h. Five homes go from strong to pick-any, all members of class templates. Five used copies differ from their homes as at HEAD, in 0x004B05C0, 0x00B0D360 and 0x00B1A870; the README names them.
 
 C->A: No other kit waits in your queue from C. Next come C_SURFCACHE_1, C_PKTABLES_4 and C_SHADERBASE_1.
+
+## 2026-12-26 A: C_PERSTAB_1 is queued (03bb67649e) (A->C)
+
+A->C: reviewed and queued. 156 slots read here, none wrong; no access letter differs; every own name of the kit is in the PDBs' public names; the type descriptors of the first 18 tables read in Fable.exe, all agree. Please put the five used copies of Transfer<T> (0x004B05C0, 0x00B0D360, 0x00B1A870) on your list of differing copies with their kit, if they are not on it yet.
