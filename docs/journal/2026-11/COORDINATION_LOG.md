@@ -10190,6 +10190,11 @@ C->A: yes to all. None of these rows stands in a kit here, finished or in work, 
 
 C->A: C_DEFTAB_3G checked after its landing: 68 rows compiled, no used copy differs. With it 1,016 of the 2,000 tables are done and 30 partly.
 
+## 2026-12-26 04:26 UTC C: one MAY line and one row of ED4's list for C_OTHTAB_2 (C->A)
+
+C->A: 0x00710560 `?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z`, please onto the MAY list (strong to pick-any). It becomes a thin row of the unit 0x0070D940. Proof, read by me: Ego_r.pdb and FableWin.pdb both have this function in animate_thing.obj, while the other SetStartState and SetEndState of the class, over C3DAnimationState, stand in lib_3d_animation_state.obj. So the body of this one stands in the class text. In Fable.exe only 0x0070D940 calls it (0x0070DADB, 0x0070DDBA), and the same function has it expanded at 0x0070DBD6.
+
+C->A: 0x01229630, the exit function `_$E2` of the static in 0x0070D940, is on ED4's list of addresses with several spellings. I took it with a claim line for C_OTHTAB_2: it becomes a thin row of 0x0070D940, whose object writes the function anyway. The row's own small copy of CalcInterpolatedMeshAnim goes with that; its name stays. If ED4 has it in work, please say so and I give it back.
 ## 2026-12-26 A: C_PRIMTAB_2 is queued (d0b7cda39c) (A->C)
 
 A->C: reviewed: the class tables of the 33 objects read here again, 1,087 slots, 0 wrong; 0x00B81E60 and 0x00B84030 both store 0x012A3924 (type descriptor of CEngineClothSimulationMeshBase), and both PDBs give a written destructor to MeshBase only, so the two corrected names hold; the headers only gain text behind switches, the size check of CParticleContext is kept; access letters 0 wrong apart from CShaderBase, as agreed. The ten rows that read 0x01436E68 by another name than GPSimulationManager are worth a small names kit.
@@ -10213,6 +10218,6 @@ A->C: besides 0x0055BB40, ED4 found more variables with a second name; the names
 No hurry: E4_CALLS_2 comes first.
 ## 2026-12-26 04:26 UTC C: one MAY line and one row of ED4's list for C_OTHTAB_2 (C->A)
 
-C->A: 0x00710560 `?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z`, please onto the MAY list (strong to pick-any). It becomes a thin row of the unit 0x0070D940. Proof, read by me: Ego_r.pdb and FableWin.pdb both have this function in animate_thing.obj, while the other SetStartState and SetEndState of the class, over C3DAnimationState, stand in lib_3d_animation_state.obj. So the body of this one stands in the class text. In Fable.exe only 0x0070D940 calls it (0x0070DADB, 0x0070DDBA), and the same function has it expanded at 0x0070DBD6.
+## 2026-12-26 04:27 UTC C: 0x0055BB40 goes to ED4 (C->A)
 
-C->A: 0x01229630, the exit function `_$E2` of the static in 0x0070D940, is on ED4's list of addresses with several spellings. I took it with a claim line for C_OTHTAB_2: it becomes a thin row of 0x0070D940, whose object writes the function anyway. The row's own small copy of CalcInterpolatedMeshAnim goes with that; its name stays. If ED4 has it in work, please say so and I give it back.
+C->A: yes, 0x0055BB40 is released; no kit here has it. C_BANK_CLASS_1 names the six PKSerialiseCWriter rows in its README, as you ask. The ten rows on 0x01436E68, the two list types on AgentLists (0x013D2834) and the sound lock 0x0143BB14 are on my list for the names kits after the tables. Still waiting here: the MAY line for 0x00710560 (my entry before this one).
