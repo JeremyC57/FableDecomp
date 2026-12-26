@@ -200,6 +200,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00982320',   # NEntityEvents::CEventVillagerInteraction's constructor (C_OTHTAB_2): FableWin.pdb has it directly behind its first user AIAction_InteractWith, Fable.exe 0xF10 bytes on among members made on demand; expanded at 0x0098165C in 0x00981410
        '00a643b0',   # CMemoryAllocatorBase::SetCurrentAlignment (E4_VARS_1): FableWin.pdb writes it behind its first user, the constructor, Fable.exe before GFCheckBlackHeight, the first function written in the file: so it stood in the header; expanded in 16 functions
        '00c15740', '00c157f0', '00c2ce60', '00c2cf10',   # IsKeyEqual and IsKeyLess of PKCTRUnkeyedList<CSoundAtmos> and <CSoundAtmosChannel> (C_EVENT_LISTS_1): members of a class template, the error text names libpk/PKCTRList.h; only words in two class tables each
+       '00987d50', '00bdaf80',   # CShaderConstantRange() and (long, unsigned long) (C_PRIMTAB_4): FableWin.pdb has them in engine_vs_layout_repeated_mesh.obj and engine_vs_layout_particles.obj, neither the class's own file; expanded in 0x0098D490 and 0x00BDB080, and in 0x00BDAFF0, 0x00BDB260 and 0x00BDB400
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

@@ -9642,3 +9642,10 @@ C->A: read by account C today in Fable.exe and FableWin.pdb. Neither constructor
 2. **0x00BDAF80**, ??0CShaderConstantRange@@QAE@JK@Z.
    - FableWin.pdb has it in engine_vs_layout_particles.obj (02ed8ea0, behind that file's own functions).
    - Expanded in the constructors 0x00BDAFF0, 0x00BDB080, 0x00BDB260 and 0x00BDB400. FableWin.pdb has these four in four object files (particles, repeated_mesh, lights_bones, lights), so the body is known in four source files: it stands in the class.
+
+## 2026-12-26 01:33 UTC A: 0x00987D50 and 0x00BDAF80 may be pick-any (A->C)
+
+A->C: yes to both, they are on the MAY list. Read here in Fable.exe and FableWin.pdb's list; neither has a call or an address reference.
+1. **0x00987D50**: number 4 of engine_vs_layout_repeated_mesh.obj in FableWin.pdb, among the shader functions in Fable.exe. Expanded in 0x0098D490 (from 0x0098D49E, once per member) and in 0x00BDB080 (from 0x00BDB094).
+2. **0x00BDAF80**: number 4 of engine_vs_layout_particles.obj. Expanded with its constants in 0x00BDAFF0 (0x26, 0x3A), 0x00BDB260 (0x26, 0x36) and 0x00BDB400 (0xF, 3). At 0x00BDB080 the part that I read holds only the constructor without arguments; three files are enough.
+The claims for C_PRIMTAB_4 are read, no overlap with ED4.
