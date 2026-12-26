@@ -48014,3 +48014,5 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbca0	008cbca0
 ?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ	009621f0	009621f0
 ??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00962920	00962920
+??0CKickableDef@@QAE@XZ	004d33b0	004d33b0
+??0CCrateStackDef@@QAE@XZ	004d50a0	004d50a0

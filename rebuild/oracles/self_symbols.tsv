@@ -2841,7 +2841,7 @@ address	symbol	status	leaf_given
 004d32da	?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z
 004d330a	??0CDoorDef@@QAE@XZ	RELOCATION_MATCH	??0CDoorDef@
 004d331c	?GetSizeofClass@CDoorDef@@UAEKXZ	MATCH	?GetSizeofClass@CDoorDef@@UAEKXZ
-004d33b0	??0CKickableDef@@QAE@XZ	RELOCATION_MATCH	??0CKickableDef@
+004d33b0	??0CKickableDef@@QAE@XZ	RELOCATION_MATCH	??0CKickableDef@@QAE@XZ
 004d33c2	?GetSizeofClass@CKickableDef@@UAEKXZ	MATCH	?GetSizeofClass@CKickableDef@@UAEKXZ
 004d33c6	??0CLightDef@@QAE@XZ	RELOCATION_MATCH	??0CLightDef@
 004d33d8	?GetSizeofClass@CLightDef@@UAEKXZ	MATCH	?GetSizeofClass@CLightDef@@UAEKXZ
@@ -2962,7 +2962,7 @@ address	symbol	status	leaf_given
 004d4ffd	??0CGuardDef@@QAE@XZ	RELOCATION_MATCH	??0CGuardDef@
 004d500f	?GetSizeofClass@CGuardDef@@UAEKXZ	MATCH	?GetSizeofClass@CGuardDef@@UAEKXZ
 004d506c	?GetSizeofClass@CActivateQuestDef@@UAEKXZ	MATCH	?GetSizeofClass@CActivateQuestDef@@UAEKXZ
-004d50a0	??0CCrateStackDef@@QAE@XZ	RELOCATION_MATCH	??0CCrateStackDef@
+004d50a0	??0CCrateStackDef@@QAE@XZ	RELOCATION_MATCH	??0CCrateStackDef@@QAE@XZ
 004d50b2	?GetSizeofClass@CCrateStackDef@@UAEKXZ	MATCH	?GetSizeofClass@CCrateStackDef@@UAEKXZ
 004d5116	??0COverheadDisplayDef@@QAE@XZ	RELOCATION_MATCH	??0COverheadDisplayDef@
 004d5128	?GetSizeofClass@COverheadDisplayDef@@UAEKXZ	MATCH	?GetSizeofClass@COverheadDisplayDef@@UAEKXZ
@@ -3582,7 +3582,7 @@ address	symbol	status	leaf_given
 004e08ab	??_GCTCActivationReceptorDoor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCActivationReceptorDoor@@UAEPAXI@Z
 004e08c7	?Alloc@CTCActivationReceptorRelay@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004e08e4	??_GCTCActivationReceptorRelay@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCActivationReceptorRelay@@UAEPAXI@Z
-004e0900	??0CHeroSuitDef@@QAE@XZ	RELOCATION_MATCH	??0CHeroSuitDef@
+004e0900	??0CHeroSuitDef@@QAE@XZ	RELOCATION_MATCH	??0CHeroSuitDef@@QAE@XZ
 004e091a	?GetSizeofClass@CHeroSuitDef@@UAEKXZ	MATCH	?GetSizeofClass@CHeroSuitDef@@UAEKXZ
 004e091e	?Copy@CHighlightItemDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CHighlightItemDef@@UAEXPBVCDefClassBase@@@Z
 004e0968	?CTCCreatureItemLevitationBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -3919,7 +3919,7 @@ address	symbol	status	leaf_given
 004e9e0b	?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z
 004e9f47	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXIABVCParticleAttachmentInfo@NParticleAttachment@@@Z	RELOCATION_MATCH	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@
 004ea0e3	??$uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@@Z	MATCH	??$uninitialized_fill_n@PAVCParticleAttachmentInfo@NParticleAttachment@@IV12@@std@@YIPAVCParticleAttachmentInfo@NParticleAttachment@@PAV12@IABV12@@Z
-004ea1f0	??0CAnimatingObjectDef@@QAE@XZ	RELOCATION_MATCH	??0CAnimatingObjectDef@
+004ea1f0	??0CAnimatingObjectDef@@QAE@XZ	RELOCATION_MATCH	??0CAnimatingObjectDef@@QAE@XZ
 004ea20a	?GetSizeofClass@CAnimatingObjectDef@@UAEKXZ	MATCH	?GetSizeofClass@CAnimatingObjectDef@@UAEKXZ
 004ea26b	?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z	RELOCATION_MATCH	TransferBinaryOut
 004ea2ae	??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	MATCH	??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ
@@ -34870,3 +34870,5 @@ address	symbol	status	leaf_given
 00857520	?Initialise@CCombatActionBase@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCombatActionBase@@UAEXXZ
 00858030	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z	RELOCATION_MATCH	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
 0087fd20	??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+004799a0	??0CEngineLocalDetailLayerDef@@QAE@XZ	RELOCATION_MATCH	??0CEngineLocalDetailLayerDef@@QAE@XZ
+004e0860	??0CExperienceDef@@QAE@XZ	RELOCATION_MATCH	??0CExperienceDef@@QAE@XZ

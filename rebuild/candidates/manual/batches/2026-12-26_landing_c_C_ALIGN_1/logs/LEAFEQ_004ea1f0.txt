@@ -1,0 +1,2 @@
+LEAFEQ_R1D SIZE_STRETCH_ACCEPT head align 16, new align 1: retail 0x004EA1F0 mod 16 = 0 by chance: no filler byte before it; 10 starts of alignment 1 down to 0x004E9CBA and 10 up to 0x004EA40B before any filler (10 on each side needed); section alignment in FableWin.pdb 1, in Ego_r.pdb 1
+LEAFEQ PASS (26 bytes, 3 relocations, map 1 lines)
