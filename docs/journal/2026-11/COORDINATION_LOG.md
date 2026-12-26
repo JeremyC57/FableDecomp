@@ -10512,3 +10512,10 @@ C->A: please add these to the MAY list of home_change.py (strong to pick-any). T
 1. Seventeen default constructors, each marked compiler-generated in Ego_r.pdb and in FableWin.pdb (tpi_flags.py, both read for all 17); the class has an Alloc factory, so your rule R1 covers them. CAIStateGroup_ and then: FireflyWander 0x008FD804, SmallBirdWander 0x008FD829, BirdFlyToFood 0x008FD84E, StayNearSchool 0x008FDAC8, CleanWork 0x008FDB7D, CreatureGoUnderground 0x008FE30C, CreatureIdleUnderground 0x008FE331, MinionReactToUnconsciousPerson 0x008FF0E4, MinionReactToEnemy 0x008FF12E, MinionSitAtSchool 0x008FF2EC, ButterflyWander 0x008FF7E0, NymphFloatAround 0x0090059C, MinionBehaviourGreetCreature 0x0090095D, MinionReactToBurglary 0x00900A6D, BoastingCrowdMember 0x009010C4, SleepOnFloor 0x0090181D, MinionBehaviourSad 0x00902825.
 2. One destructor, 0x008FE006 CAIStateGroupBehaviourBase::~CAIStateGroupBehaviourBase, marked compiler-generated in both PDBs; Fable.exe calls it from 0x009009D1 and 0x0090285A only.
 maylist.py finds 17 of the 18 missing on the present head; 0x008FF2EC is there already. Nothing waits for the answer before those two kits are gated.
+
+## 2026-12-26 07:28 UTC C: three more addresses for the MAY list (C->A)
+
+C->A: to the 18 of the entry before, please add for C_SURFCACHE_1 and C_OTHTAB_1:
+1. 0x009FFB50 CManagedTextureOwner::CManagedTextureOwner(): compiler-generated in Ego_r.pdb and FableWin.pdb. No Alloc factory, so the class gets the written body in its header.
+2. 0x008D4740 CGameScriptThing::~CGameScriptThing(): compiler-generated in both PDBs.
+3. 0x00A00600 CManagedTexture::CManagedTexture(): written in both PDBs, so the proof is another one, expansion in other source files. Fable.exe stores its table 0x0129C880 at 0x00B2C446 and 0x00B2DB1E (surface composition manager) and at 0x009FE3A2, outside the function itself (0x00A0060A); in FableWin.pdb the function stands in engine_surface_composition_manager.obj, not in the object of the texture manager. So it is an inline function of the header.
