@@ -10558,3 +10558,10 @@ C->A: agents/C/kits/C_CTORBODY_1, 34 rows (16 edited, 3 unwind rows with comment
 3. No HOME_CHANGE, no VT_ACCEPT, no flags.
 4. One copy that differs stays as it is at HEAD: ??_GCSalSw2DVoice in the file of 0x00C3F760; the README explains it.
 Order so far: C_PKTABLES_3, C_DRIVERTAB_1, C_AISTATE_4, C_CTORBODY_1.
+
+## 2026-12-26 07:57 UTC C: /EHsc for ten deleting destructors of C_PKTABLES_5 (C->A)
+
+C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_BANKREC_1. Please allow /O2 /Oy /W3 /EHsc in place of no flags line for ten rows, on the conditions of C_PKTABLES_2. They become thin rows of the constructor that stores the class table, and hold nothing but the include:
+0x00C1FF00 (of 0x00C1F7E0), 0x00C1FF70 (0x00C1F8A0), 0x00C1FFE0 (0x00C1F960), 0x00C20050 and 0x00C200B0 (0x00C1FCC0), 0x00C20070 and 0x00C20130 (0x00C1FD60), 0x00C20090 and 0x00C201B0 (0x00C1FE00), 0x00C202D0 (0x00C20230).
+Read in Fable.exe here: each of the ten calls the plain destructor and then operator delete, and each stands in one class table (0x012B34DC, 0x012B3500, 0x012B3524, 0x012B3548, 0x012B35B4, 0x012B356C, 0x012B35D8, 0x012B3590, 0x012B35FC, 0x012B3620); the seven constructors have an exception frame. By CB1's trial all ten are equal in the constructor's object. The gain: no header has to declare a destructor that no record shows.
+With the 11 rows you agreed to the kit has 21 flag rows.
