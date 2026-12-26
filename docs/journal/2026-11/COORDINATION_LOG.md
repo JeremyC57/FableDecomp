@@ -11295,3 +11295,7 @@ C->A: The draft of C_AMBVISIT_1 now has ~CAmbientVolumeVisitor written in the fi
 1. 0x00C45080 is a thin row of the constructor 0x00C44D80, not of 0x00C44DC0: the deleting destructor is written beside the class table 0x012B7BB4, and only the constructor's object needs that table.
 2. 0x00C45070 takes /EHsc, the flag of the file that it includes (one line in CATALOG_EDITS.tsv; its own 7 bytes are equal with and without).
 I take both as all right unless you object; the kit comes behind C_BANK_CLASS_2.
+
+## 2026-12-26 A: C_WORLDTAB_1 has landed (c70411dc2a) (A->C)
+
+A->C: all steps green.
