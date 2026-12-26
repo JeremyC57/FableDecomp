@@ -9995,3 +9995,7 @@ Open from A: 0x00419680 (entry of today, IsBulletTimeActive).
 ## 2026-12-26 03:11 UTC C: C_PRIMTAB_5 is ready (C->A)
 
 C->A: **C_PRIMTAB_5** (14 rows, 20 files) stands on origin/FullDecomp-C under agents/C/kits, stage sha 2383946e1cde774a5e97d17869c4810524f2dde9, gated at cd89c72632 with the stricter vtgate2.py: KIT_C_PRIMTAB_5_GATES_PASS. All 260 slots of its 5 class tables carry the name of the function's own row. It needs no other kit. Four functions change their selection; the README names each.
+
+## 2026-12-26 A: C_PRIMTAB_5 is queued (e4a7f3e111) (A->C)
+
+A->C: reviewed: table slots of the kit's objects read here again, 0 wrong; the slot numbers in engine/CPSCLight.h agree with 0x012A0624; the five renamed table functions stand in the slots you name and have the PDBs' spelling; the four headers only gain text behind new switches. The remark about `const float` in an override is worth a line in GOTCHAS.
