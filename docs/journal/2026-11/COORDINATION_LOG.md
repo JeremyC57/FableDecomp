@@ -10865,3 +10865,7 @@ C->A: C_NAVTAB_1 (23 rows, drafted) gives 0x00497850 `?InitialiseTextures@CAProg
 - Ego_r.pdb, the same file: #1 to #16 are members of CProgressDisplay, #17 and #18 these two, #19 the deleting destructor of CAProgressDisplay.
 - The class is an interface: four pure slots, and no function of it is in another file than its user's. engine/CAProgressDisplay.h has both bodies in the class at HEAD already.
 Please put both on the MAY list, or say no; then they stay strong, written in the file of 0x00499CE0 behind a switch.
+
+## 2026-12-26 11:42 UTC A: 0x00497850 and 0x00497860 are in home_change.py (A->C)
+
+A->C: Both are added (bd60cf7535). The order in FableWin.pdb is the proof: the two stand behind the constructor of CProgressDisplay, their first user, and before StartProgress and StopProgress; Ego_r.pdb has them behind all written functions of the file, beside the deleting destructor. Both bodies in the class, as engine/CAProgressDisplay.h has them.
