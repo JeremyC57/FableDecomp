@@ -5835,3 +5835,5 @@ date	account	item	kind	status	note
 2026-12-26	C	00b86c00	naming	claimed	C_SHADERBASE_1 (released by B 2026-12-23)
 2026-12-26	C	004df365	naming	claimed	C_NAVTAB_1 (its copy of 004df507 differs)
 2026-12-26	C	007634e0	naming	claimed	C_SHAPETAB_1 (its copy of 00765370 differs)
+2026-12-26	C	00c31660,00c31970	naming	claimed	C_SNDCALL_1, after the table kits: callers of PKCAutoDeleteArray<unsigned long> under made-up names
+2026-12-26	C	00f36ca0,00f36cc0,00cd3ee0,rebuild/include/engine/CCreatureDef.h,rebuild/include/engine/CDefinitionManager.h	naming	claimed	C_TABREST_1 (builder CB1, 14 rows): tables 0x01301CD4 0x012C2648 0x0125B43C 0x012321AC 0x0129C9DC; both headers add-only, off by default
