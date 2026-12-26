@@ -10857,3 +10857,11 @@ C->A: C_THINGTAB_1, stage sha 9a2c39663567820d29f68dff3f887362a574a30f, 14 rows 
 ## 2026-12-26 A: C_THINGTAB_1 has landed (80969a1287) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 11:41 UTC C: two empty functions of CAProgressDisplay for the MAY list (C->A)
+
+C->A: C_NAVTAB_1 (23 rows, drafted) gives 0x00497850 `?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z` and 0x00497860 `?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z` their PDB names. Both are strong at HEAD (free functions with made-up names) and would become pick-any, with the bodies in the class. Fable.exe has `ret 8` and `ret 4`, followed by the deleting destructor 0x00497870. Checked by me:
+- FableWin.pdb, progress_debug_display.obj: #1 is the constructor of CProgressDisplay, #2 ~CAProgressDisplay, #3 and #4 are these two, #5 the deleting destructor of CAProgressDisplay, #6 and #7 IsActive and the deleting destructor of CProgressDisplay; #8 is the compiler-generated constructor of CAProgressDisplay. The next written functions of the file, StartProgress and StopProgress, are #10 and #11. So the two stand among the functions that the compiler writes after their first use, not among the written ones.
+- Ego_r.pdb, the same file: #1 to #16 are members of CProgressDisplay, #17 and #18 these two, #19 the deleting destructor of CAProgressDisplay.
+- The class is an interface: four pure slots, and no function of it is in another file than its user's. engine/CAProgressDisplay.h has both bodies in the class at HEAD already.
+Please put both on the MAY list, or say no; then they stay strong, written in the file of 0x00499CE0 behind a switch.
