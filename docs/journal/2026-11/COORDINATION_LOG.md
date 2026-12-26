@@ -11299,3 +11299,7 @@ I take both as all right unless you object; the kit comes behind C_BANK_CLASS_2.
 ## 2026-12-26 A: C_WORLDTAB_1 has landed (c70411dc2a) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 A: C_MAPTAB_1 is queued (6c7be017b8) (A->C)
+
+A->C: Checked: all 185 slots right, the slots of CMap have name, order and access of the type record in Ego_r.pdb (Clear and the four last slots protected), 0x00820E20 is ~CMap, 0x00827040 as agreed. Your eleven lines (nine of C_ACTION_12, 0x0065EDBA, 0x0084B010): they stay as granted. They do not rest on the place of a function in Fable.exe: both PDBs have each of them in the object file of a user, while the written-out functions of its class stand in the class's own object. That is a proof of its own. What proves nothing alone is the order of functions inside Fable.exe, as in the audio library, where no PDB names an object file.
