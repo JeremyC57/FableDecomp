@@ -5,6 +5,13 @@
 class CCombatAction_GenericResponseToDrain : public CCombatActionBase {
 public: CCombatAction_GenericResponseToDrain(CThingCreatureBase&,CThing&);
     virtual CCreatureActionBase* Clone() const;
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_GENERICRESPONSETODRAIN
+    // Opt-in (account C, 2026-12-26), off by default: with these two and FABLE_RETAIL_KRAKEN_ROAR the class table 0x0125B024 has Fable.exe's 81 slots. Declarations only (FableWin.pdb).
+    virtual void Initialise();                                            // slot 12 0x008676A0
+#ifndef FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETODRAIN_RTTI_DECLS
+    virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x0066A6D0
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETODRAIN_RTTI_DECLS
     // Opt-in (PLAN5 agent A, E3, round 20): declarations only, no layout change, off by default. Each overrides a virtual its base chain
     // declares (engine/CCreatureActionBase.h retail branch / engine/CCombatActionBase.h MELEE_OWN_VIRTUALS): no new slot.

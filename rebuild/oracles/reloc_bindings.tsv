@@ -1799,11 +1799,8 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetTotalTimeSeconds@CAnimation@@QBEMXZ	00a23ce0	00856dd0
 ?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ	00692bc0	008571c0
 ?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ	0085ad30	008571c0
-?ResetCombatState@CCombatActionBase@@QAEXXZ	008561c0	00857520
 ?ShouldAttackDecapitate@CTCBerserk_Calls@@QAE_NXZ	0078bfc0	00857cb0
 ??_7CCombatActionBase@@6B@	01259e44	00857e40
-??_7CConstIntelligentPointer@@6B@	01237f1c	00857e40
-?InitialiseStrikeState@CCombatActionBase@@QAEXXZ	008561c0	00857e40
 ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	0085adb0
 ??_7CCreatureActionHeroRunningStop@@6B@	012767ec	0085bd20
 ??_7CCombatAction_ControlledStrafeJump@@6B@	01276974	0085c360
@@ -9482,7 +9479,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureInteraction@@QAE@W4ECreatureInteractionType@@AAVCThingCreatureBase@@@Z	00863200	00662970
 ?RemoveParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z	008631b0	006629b0
 ??0CThingBodyReorienter@@QAE@PAVCThingCreatureBase@@@Z	00863750	00663490
-??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	00857f30	0066a690
 ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z	0066a7e0	0066a7b0
 ??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6B@	0125b1b8	0066aef0
 ?resize@?$CRetailVector@VCRGBColour@@@@QAEXKABVCRGBColour@@@Z	00468fa5	0066dbb0
@@ -9895,9 +9891,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008569c0
 ?SetAnimation@CCombatActionBase@@QAEXPBVCAnimationEntry@@MM@Z	00693030	00856ac0
 ?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAUCAnimationEntryVector@@@Z	006668a0	008574d0
-?SetAnimation@CCreatureActionBase@@QAEXPBVCAnimationEntry@@MM@Z	00693030	00857520
 ?SetNextComboChainPos@CTCCombat@@QAEXPAVCCombatActionBase@@@Z	00734570	00857520
-??0CCreatureActionBase@@QAE@JPAVCThingCreatureBase@@@Z	00693dc0	00857e40
 ??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z	0087cf90	00858cc0
 ??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z	0085c360	0085c330
 ?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z	008614b0	00861530
@@ -48011,3 +48005,12 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	00b83d30	00b81d60
 ?GForcedStaticMapUpdateList@@3V?$CArray@VCCharString@@@@A	013b8678	012289b0
 ?BlankTexture@CTexture@@0V?$CCountedPointer@VCTexture@@@@A	013cb4fc	0122aa00
+??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z	0066a760	0066a760
+?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ	0066a880	0066a880
+??0CCreatureActionBase@@IAE@JJ@Z	00693dc0	00693dc0
+?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ	008561c0	008561c0
+??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z	00880080	00880080
+??_GCCombatAction_StabThing@@UAEPAXI@Z	008800a0	008800a0
+??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbca0	008cbca0
+?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ	009621f0	009621f0
+??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00962920	00962920

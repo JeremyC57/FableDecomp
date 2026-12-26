@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: the constructor as in FableWin.pdb, with its body in the class; Fable.exe expands it in 0x009621F0.
+    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase& owner, CThing& thing) : CCombatActionBase(owner, thing, 150, CSoundPair()) { }   // 0x00962920
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008C6DB0 ?PerformAction@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00962A30 ?Clone@CCreatureAction_IceTrollIcicleAttack@@UBEPAVCCreatureActionBase@@XZ
@@ -29,7 +34,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_IceTrollIcicleAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_IceTrollIcicleAttack) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_IceTrollIcicleAttack {

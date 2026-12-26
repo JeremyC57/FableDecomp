@@ -1,0 +1,1 @@
+00962920.obj : error LNK2005: "public: __thiscall CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(class CThingCreatureBase *,class CThing *)" (??0CCreatureAction_IceTrollIcicleAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z) already defined in 009621f0.obj

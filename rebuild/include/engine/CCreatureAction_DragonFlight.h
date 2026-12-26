@@ -33,6 +33,9 @@ public:
     bool          FaceTarget;                                // +0x114
     unsigned char _pad_0x115[0x3];                           // +0x115
     float         TurnRate;                                  // +0x118
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONFLIGHT_TARGETCTOR   // opt-in (account C, 2026-12-26; row 0x008F4D00); Ego_r.pdb + FableWin.pdb
+    CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& anim_name);   // 0x008F4D00
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonFlight) == 0x11c);

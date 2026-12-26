@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13852 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 25971 landed candidate objects
+orphan check: preprocessor cache 23507 hits, 3838 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25925 hits (1374 of them thin rows read from their unit), 46 compiled ($S/orphan_cache)
+  ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureActionBase@@QAE@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureActionBase@@QAE@JPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_IceTrollIcicleAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerFlameSlice@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CConstIntelligentPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_GenericResponseToDrain_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericResponseToDrain@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_KickThingOnGround_scalar_deleting_destructor@@YIPAXPAVCCombatAction_KickThingOnGround@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StabThing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StabThing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericResponseToDrain@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseStrikeState@CCombatActionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResetCombatState@CCombatActionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResetStrikeState@CCombatActionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAnimation@CCreatureActionBase@@QAEXPBVCAnimationEntry@@MM@Z: 0 landed objects define or reference it, 0 not cleared

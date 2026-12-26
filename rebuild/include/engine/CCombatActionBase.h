@@ -403,6 +403,10 @@ CCombatActionBase(const CCombatActionBase& other);
 #endif
                // 0x0062F3B0
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
+    // Opt-in (0x008561C0 itself, the constructors 0x00857E40, 0x00857F30, 0x00858030 and Initialise 0x00857520), off by default: Ego_r.pdb 0x00836320, FableWin.pdb 0x02823F10, protected. Declaration only.
+protected: void ClearCombatActionVariables();                            // 0x008561C0
+#endif
 #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
     // NF257 opt-in (2026-11-22, q12722, row 0x008B83C0 CCreatureAction_SummonCreatures::CCreatureAction_SummonCreatures()): Ego_r.pdb 0x00838AC0
     // + FableWin.pdb 0x02823960 ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40 (the third branch's PRIORITYCTOR

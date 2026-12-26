@@ -1,0 +1,3 @@
+# leaf ??_GCCombatAction_StabThing@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0087fdf0	b,c	strong	95	95	n	n	??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

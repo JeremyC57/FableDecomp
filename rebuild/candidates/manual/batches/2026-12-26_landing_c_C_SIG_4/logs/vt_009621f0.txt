@@ -1,0 +1,19 @@
+009621f0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009621f0.obj ??_7CCreatureAction_IceTrollIcicleAttack@@6B@ retail 012960c4 slots 13 BAD notes 1
+  0 BAD 009629f0 ?v00@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ want ??_GCCreatureAction_IceTrollIcicleAttack@@UAEPAXI@Z
+  1 BAD 0099a400 ?v01@CCreatureActionBase@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+  2 BAD 00692db0 ?v02@CCreatureActionBase@@UAEXXZ want ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+  3 BAD 008c6db0 ?v03@CCreatureActionBase@@UAEXXZ want ?PerformAction@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ
+  4 BAD 00859a20 ?v04@CCreatureActionBase@@UAEXXZ want ?FinishAction@CCombatActionBase@@MAEXXZ;?dv_h2_00859a20@@YIXPAX@Z
+  5 BAD 00692850 ?v05@CCreatureActionBase@@UAEXXZ want ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+  6 BAD 0062ea00 ?v06@CCreatureActionBase@@UAEXXZ want ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+  7 BAD 008565b0 ?v07@CCreatureActionBase@@UAEXXZ want ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+  8 BAD 008571a0 ?v08@CCreatureActionBase@@UAEXXZ want ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ
+  9 BAD 006924c0 ?v09@CCreatureActionBase@@UAEXXZ want ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ
+  10 BAD 0062ea20 ?v10@CCreatureActionBase@@UAEXXZ want ?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ
+  11 BAD 00962a30 ?Clone@CCreatureActionBase@@UBEPAV1@XZ want ?Clone@CCreatureAction_IceTrollIcicleAttack@@UBEPAVCCreatureActionBase@@XZ
+  12 BAD 008c60b0 ??_ECCreatureAction_IceTrollIcicleAttack@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00856f80 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 73, 13 emitted (our table is short)
+GATE2 BAD

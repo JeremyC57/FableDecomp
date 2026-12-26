@@ -1,4 +1,4 @@
-// Behaviour test for 0x008561c0: CCombatActionBase::ResetStrikeState: timings, flags and stage reset
+// Behaviour test for 0x008561c0: CCombatActionBase::ClearCombatActionVariables: timings, flags and stage reset
 // The reconstructed logic runs over a host model of the retail classes and callees.
 #include <cstdio>
 #include <cstring>

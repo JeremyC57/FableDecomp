@@ -1,0 +1,3 @@
+# leaf ??0CCombatAction_KickThingOnGround@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00880080	b,c	pickany	30	30	n	y	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z

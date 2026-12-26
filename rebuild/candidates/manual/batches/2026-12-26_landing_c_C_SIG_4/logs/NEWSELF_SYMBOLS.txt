@@ -1,0 +1,13 @@
+??0CCombatActionBase@@IAE@J@Z
+??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+??0CCreatureActionBase@@IAE@JJ@Z
+??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+??_GCCombatAction_StabThing@@UAEPAXI@Z
+?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ
+?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ
+?Initialise@CCombatActionBase@@UAEXXZ

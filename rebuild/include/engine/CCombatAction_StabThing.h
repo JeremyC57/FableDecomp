@@ -27,6 +27,10 @@ public:
     // ??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z, out of line in retail at 0x0087FDF0. Declaration only.
     CCombatAction_StabThing(CThingCreatureBase& creature, CThing& thing);   // 0x0087FDF0
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTION_STABTHING_COPY_CTOR
+    // Opt-in (account C, 2026-12-26), off by default: the copy constructor (Ego_r.pdb, FableWin.pdb), out of line in Fable.exe. Declaration only.
+    CCombatAction_StabThing(const CCombatAction_StabThing& other);   // 0x008801C0
+#endif
     virtual void PerformAction();                                         // slot 3 0x0087EE70 ?PerformAction@CCombatAction_StabThing@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00880190 ?Clone@CCombatAction_StabThing@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x0087ECB0 ?Initialise@CCombatAction_StabThing@@UAEXXZ

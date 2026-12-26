@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0066a760 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+SELECTION_CHANGE 00880080 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+SELECTION_CHANGE 008800a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_StabThing@@UAEPAXI@Z
+SELECTION_CHANGE 00962920 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+SELECTION_CHANGE summary: 25 rows measured, 21 unchanged, 4 changed, 0 not measured
