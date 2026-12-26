@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	??0CVillageTask@@QAE@XZ	0099a380	0065ee66	respell_batch C_VTASKTAB_1: every binder of this spelling is respelt (0065ee66)
+rewitness	??_7CIntelligentPointerConstThing@@6B@	01237f1c	007c21a0	respell_batch C_VTASKTAB_1: the witness is respelt; 11 binders remain
+delete	?CVillageTaskBase_Destruct@@YIXPAX@Z	0099a430	006582df	respell_batch C_VTASKTAB_1: every binder of this spelling is respelt (006582df)
+delete	?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df	respell_batch C_VTASKTAB_1: every binder of this spelling is respelt (006582df)
+add	??_GCVillageTaskBase@@UAEPAXI@Z	006582df	006582df	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 006582df
+add	??_GCVillageTaskSecuritySweep@@UAEPAXI@Z	0065dd4a	0065dd4a	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065dd4a
+add	??_GCVillageTaskTorch@@UAEPAXI@Z	0065ed3d	0065ed3d	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065ed3d
+add	?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ	0065ed8e	0065ed8e	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065ed8e
+add	?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ	0065edac	0065edac	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065edac
+add	??_GCVillageTaskHorn@@UAEPAXI@Z	0065edf0	0065edf0	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065edf0
+add	??_GCVillageTaskPatrol@@UAEPAXI@Z	0065eea0	0065eea0	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065eea0
+add	?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ	0065eef1	0065eef1	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065eef1
+add	??_GCVillageTaskPickCrops@@UAEPAXI@Z	0065ef35	0065ef35	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065ef35
+add	?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ	0065ef86	0065ef86	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065ef86
+add	??_GCVillageTaskCarryCrate@@UAEPAXI@Z	0065efd8	0065efd8	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 0065efd8
+add	?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z	00860560	00860560	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 00860560
+add	?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z	00860750	00860750	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 00860750
+add	?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z	00860c00	00860c00	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 00860c00
+add	?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z	00860e20	00860e20	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 00860e20
+add	?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ	00860fc0	00860fc0	respell_batch C_VTASKTAB_1: the PDB spelling, bound by 00860fc0

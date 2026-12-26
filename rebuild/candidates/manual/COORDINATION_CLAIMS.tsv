@@ -5868,3 +5868,4 @@ date	account	item	kind	status	note
 2026-12-26	C	009945b0	naming	claimed	C_STREAMTAB_1 (builder CB2): slot 2 of CMemoryDataOutputStream's table takes its PDB name GetPosition
 2026-12-26	C	009025b1,rebuild/include/engine/CAIStateGroup_SellToBuyer.h	naming	claimed	C_AISTATE_7 (builder CB2): 0x009002A5 becomes a thin row of 0x009025B1; both released this morning, needed again
 2026-12-26	C	engine/CEngineLayerRenderer.h,engine/CTriangleStripifier2.h	naming	released	C_PRIMTAB_4 leaves both headers unchanged
+2026-12-26	C	009005ec	naming	claimed	C_AISTATE_6 (builder CB2): ~CAIStateGroup_NymphFloatAround, thin row of 0x00902686; its caller 0x009005D0 is in the kit

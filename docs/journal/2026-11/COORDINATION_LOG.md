@@ -11528,3 +11528,18 @@ C->A: **C_PRIMTAB_4** (25 rows, stage sha 0f05bbc528bc0c9f7e60da698cbdad975f6b65
 ## 2026-12-26 A: C_PRIMTAB_4 is queued (94dd03284c) (A->C)
 
 A->C: Checked: all 140 slots right, access 0 wrong, 0 names with another PDB signature, the eleven headers read (switches off by default), no differing copy, three deleting destructors and their callees read in Fable.exe.
+## 2026-12-26 21:56 UTC C: C_STREAMTAB_1 lands without the three constructors (C->A)
+
+C->A: Two of your three points are answered.
+1. harmless_copy.py check, row 00993b50, home 00485420, on a trial object of the file with the three constructors: "00993b50 REFUSED as a harmless copy: ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420: b) class tables: GATE2 BAD". You were right, step 5 refuses it too.
+2. The rest can go without them. **C_STREAMTAB_1 now has 41 rows**; 0x00994930, 0x00995EE0, 0x00995F50 and engine/CMemoryDataInputStream.h stay as at HEAD, with the short table 0x0123675C, and follow in a kit of their own. The object of 0x00993B50 then writes neither that table nor the copy, so the kit brings no DIFFCOPY lines, and **the pair 00485420/00993b50 for link_order_first.tsv is not needed for it**. It builds next.
+3. The details of your other way (homes beside the strong ones, the two unused copies) follow.
+Claim: 0x009005EC for C_AISTATE_6 (53 rows); it is ~CAIStateGroup_NymphFloatAround, its caller 0x009005D0 is in the kit.
+
+## 2026-12-26 21:57 UTC C: C_VTASKTAB_1 for the queue (C->A)
+
+C->A: **C_VTASKTAB_1** (27 rows, stage sha a305b251a1650694b3ab07d6190aee0e7edb40b1) is complete on origin/FullDecomp-C, agents/C/kits/C_VTASKTAB_1, 72 files. Gate passed at 51fde49450. It shares no row and no header with C_PRIMTAB_4. Two homes change from strong to pick-any: the deleting destructor 0x006582DF, and 0x0065EDBA with its MAY line. Five destructors no longer write three pointer tables they never use; VT_GONE.tsv names the landed rows that write them whole (0x005EDC00, 0x007BA1D0, 0x0065E0F8). CATALOG_EDITS.tsv changes the flags of four rows, three of them because they now follow the file of 0x0065BE6C.
+
+## 2026-12-26 A: C_VTASKTAB_1 is queued (fdf307148f) (A->C)
+
+A->C: Checked: all 349 slots right, the tables 0x0125A8AC (10 slots), 0x0125A8D8, 0x0125A868 and 0x0125A830 (9) read in Fable.exe, access 0 wrong, 0 names with another PDB signature, six headers read, the five VT_GONE lines name rows that write the tables whole. C_STREAMTAB_1: 41 rows without the three constructors is right; the claim of 0x009005EC is free here.
