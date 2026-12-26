@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0081e250	CB2	self	self	hand_port	??_GCIDrawMap@@UAEPAXI@Z	0081e250	
+0081e7e0	CB2	self	self	hand_port	?Clear@CMap@@IAEXXZ	0081e7e0	
+00820cc0	CB2	self	self	hand_port	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z	00820cc0	
+00820e20	CB2	self	self	hand_port	??1CMap@@UAE@XZ	00820e20	
+008224e0	CB2	self	self	hand_port	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z	008224e0	
+00827040	CB2	self	self	hand_port	??0CScriptedMapBrush@@QAE@ABV0@@Z	00827040	
+008270c0	CB2	self	self	hand_port	??_GCScriptedMapBrush@@UAEPAXI@Z	008270c0	
+00827870	CB2	self	self	hand_port	?DrawGetSeaLevel@CMap@@UBEMM@Z	00827870	
+00827880	CB2	self	self	hand_port	??_ECMap@@W3AEPAXI@Z	00827880	
+008278b0	CB2	self	self	hand_port	??_GCMap@@UAEPAXI@Z	008278b0	
+0082e600	CB2	self	self	hand_port	??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z	0082e600	
+0082e6e0	CB2	self	self	hand_port	??0CScriptedMapBrush@@QAE@XZ	0082e6e0	
+0082e780	CB2	self	self	hand_port	??1CScriptedMapBrush@@UAE@XZ	0082e780	
