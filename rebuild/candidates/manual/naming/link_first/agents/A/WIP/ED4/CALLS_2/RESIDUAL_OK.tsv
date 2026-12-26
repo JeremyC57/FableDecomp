@@ -1,2 +1,3 @@
 symbol	reason
 ?CreateSymbolMap@CParticleEmitterDatabase@@QAEXXZ	the text census finds the name in a comment of 0x009E5C30 (its caller) and in the test of the row; the object of 0x009E5C30 at HEAD does not have the symbol
+?GenerateHeaderFile@CParticleEmitterDatabase@@QAEXABVCCharString@@ABVCEmitterDatabaseSerialiseInfo@NParticleEngine@@@Z	the text census greps the short name, which is the right name of another function, 0x00AE8680 (Ego_r.pdb ?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ); no object binds the old spelling

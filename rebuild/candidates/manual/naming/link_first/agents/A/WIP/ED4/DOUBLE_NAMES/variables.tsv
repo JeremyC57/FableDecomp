@@ -1,0 +1,448 @@
+address	what	right_name	basis	other_name	kind	rows_total	rows	holders
+0122e638	variable	??_7CConsoleCommandBase@@6B@	PDB	??_7CConsoleCommandBase_Retail@@6B@	stand-in	1	00414f30	C:1
+0122f598	variable	??_7CEnginePrimitiveHandle@@6B@	PDB	?C3DAnimationBlendState_vtable@@3QAXA	wrong name	1	0043f450	free:1
+0122f84c	variable	??_7CSurface@@6B@	PDB	?g_CSurfaceVtable@@3PAPAXA	wrong name	2	00b27ee0 00f37390	free:2
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?WaypointDestroyVtbl_01230ba0@@3QBQAXB	stand-in	1	00472b63	A:1
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?g_CCarriedReadableDef_vftable@@3QAXA	wrong name	1	004d92c6	C:1
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?g_CInterestingToVillagersDef_vftable@@3QAXA	wrong name	1	004d89ca	C:1
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?g_CLandscapeBackgroundPatch_vftable@@3PAXA	wrong name	2	0045470e 0046642a	C:2
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?g_vtable@@3PAPAXA	wrong name	6	0044f71b 0044f753 0044f78b 0044f7c3 0044f98d 0044feeb	C:6
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?g_vtbl@@3HB	wrong name	3	004e281f 004e5eec 004eba84	C:3
+01230ba0	variable	??_7CDefPointeeBase@@6B@	PDB	?g_vtbl@@3QBQAXB	wrong name	1	00453e51	C:1
+01231710	variable	??_7CBaseClass@@6B@	PDB	??_7CBaseClassNative@@6B@	other class or namespace	1	00d408b0	C:1
+01231c4c	variable	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	00487b80	C:1
+01231c4c	variable	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	0094ef90	C:1
+0123543c	variable	??_7CDialogueLayerDef@NSpeechGainManager@@6B@	PDB	?WaypointApplyVtbl_0123543c@@3QBQAXB	stand-in	1	00472b63	A:1
+01237f14	variable	??_7?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	00935530	C:1
+01237f1c	variable	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	PDB	??_7CConstIntelligentPointer@@6B@	wrong name	3	00857e40 00857f30 00858030	C:3
+01237f1c	variable	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	005ed440	C:1
+01237f1c	variable	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	PDB	??_7CIntelligentPointerConstThing@@6B@	wrong name	1	0065ee66	C:1
+01237f1c	variable	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	PDB	??_7CIntelligentPointerOfThing@@6B@	wrong name	1	009009ea	C:1
+01237f1c	variable	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	009812c0	C:1
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	004ab270	C:1
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CIntelligentPointerCreature@@6B@	wrong name	1	0096f770	C:1
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CIntelligentPointerTarget@@6B@	wrong name	1	00954690	C:1
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	007c25a0	C:1
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CIntelligentPointer_CThing@@6B@	wrong name	4	005ed070 00692f30 00693b30 00693dc0	A:1 C:3
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CIntelligentThingPointer@@6B@	wrong name	4	008448e0 00845350 008455c0 008c4cb0	C:4
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7CThingPointer@@6B@	wrong name	3	00666090 00693c70 00977820	C:3
+01238c6c	variable	??_7?$CIntelligentPointer@VCThing@@@@6B@	PDB	??_7IntelligentPointer@@6B@	wrong name	1	008cffe0	C-plan:1
+01238c8c	variable	??_7CScriptThing@@6B@	PDB	??_7CScriptThingConstructorView@@6B@	other class or namespace	1	00ed76e0	C:1
+01238c8c	variable	??_7CScriptThing@@6B@	PDB	??_7CScriptThingInline@@6B@	other class or namespace	5	00d907b0 00d90b30 00ef3f00 00efc500 00efeb60	C:5
+01238c8c	variable	??_7CScriptThing@@6B@	PDB	??_7CScriptThingRuntime@@6B@	other class or namespace	6	00d167c0 00d16bb0 00d16dc0 00e38f80 00f08a30 00f08c30	C:6
+01238c8c	variable	??_7CScriptThing@@6B@	PDB	??_7ScriptMethods@@6B@	other class or namespace	7	0089f910 0089f9e0 0089fbb0 00d1e310 00d408b0 00d9c2b0 00f00ae0	A:2 C:1 free:4
+0123e7d8	variable	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	PDB	??_7CCreaturePointer@@6B@	wrong name	1	00666090	C:1
+0123e7d8	variable	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	0079fe90	C:1
+0123e7d8	variable	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	PDB	??_7CIntelligentPointerConstThing@@6B@	wrong name	1	00793d20	C:1
+0123e7d8	variable	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	PDB	??_7CIntelligentPointerCreature@@6B@	wrong name	1	009352c0	C:1
+0123e7d8	variable	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	PDB	??_7CIntelligentPointer_CThingCreatureBase@@6B@	wrong name	2	00693b30 00693dc0	C:2
+0123e7e0	variable	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	PDB	??_7CAICreaturePointer@@6B@	wrong name	1	00831f80	C:1
+0123e7e0	variable	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	00933280	C:1
+0123e7e0	variable	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	PDB	??_7CIntelligentPointerAICreature@@6B@	wrong name	2	006d50c0 00843790	C:2
+0123e7e0	variable	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	PDB	??_7CIntelligentPointerCreature@@6B@	wrong name	1	009683a0	C:1
+01241064	variable	??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@	PDB	??_7CTCShotDefinitionFireballSpell@@6B@	other class or namespace	1	004dcae9	C:1
+012439dc	variable	??_7CCardPositionsDef@@6B@	PDB	??_7CCardPositionsDef@N004ebdf1@@6B@	stand-in	1	004ebdf1	C:1
+01244344	variable	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	PDB	??_7CBuildingPointer@@6B@	wrong name	3	00830360 00831f80 0094d020	C:3
+01244344	variable	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	009432c0	C:1
+01245974	variable	??_7CCompressorZlib@@6B@	PDB	??_7CCompressorZlib_Retail@@6B@	stand-in	1	009c7060	C:1
+01246044	variable	??_7CUIInterface@NUISystem@@6B@	PDB	??_7CUIInterface@@6B@	other class or namespace	1	0052e360	C:1
+0124f2b8	variable	?TWO_PI@@3NB	most used, no proof	_TWO_PI	wrong name	25	005e1420 0062f590 00669bb0 006977f0 006a7150 007d7f10 00816410 008185b0 00875120 00878a80 00878be0 0087aa10 0087aff0 0087d590 0087de50 008ea3f0 008ebb50 008ebc90 008f06f0 0096e830 00a14040 00a14260 00baa870 00cbe693 00e64210	C:4 free:21
+0125a830	variable	??_7CVillageTaskBase@@6B@	PDB	?g_CVillageTaskBase_vftable@@3QAXA	wrong name	1	006582df	C:1
+0125a858	variable	??_7?$CIntelligentPointer@VCThingObject@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	007b85f0	C:1
+0125aaec	variable	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	PDB	??_7CCreaturePointer@@6B@	wrong name	1	00835c20	C:1
+0125aaec	variable	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	00669230	C:1
+0125b97c	variable	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	PDB	??_7CPhysicalPrimitiveBase@@6B@	other class or namespace	3	0067f710 0067f770 0067f7b0	C:3
+0125c29c	variable	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@	PDB	??_7CIntelligentPointerTarget@@6B@	wrong name	1	00911630	C:1
+0125c818	variable	??_7CTCParamsPhysicsBase@@6B@	PDB	??_7CPhysicsSnapshot@@6B@	other class or namespace	1	00715710	C:1
+0125d640	variable	_kLevelScale	most used, no proof	?g_dayStart_0125d640@@3MB	stand-in	2	006bb1e0 006bb790	free:2
+0125fee4	variable	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	PDB	??_7?$CParticleUpdateParamDesc@KK@@6B@	other class or namespace	1	0076bb70	free:1
+0125fee4	variable	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	PDB	??_7CParticleUpdateParamDesc@@6B@	other class or namespace	2	00b0f310 00b0f670	C:2
+0125ffdc	variable	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	PDB	??_7CParticleUpdateParameters@NParticleEngine@@6B@	other class or namespace	2	00af0380 00af4e10	C:1 free:1
+0126008c	variable	??_7CScriptGameResourceObjectBase@@6B@	PDB	??_7CScriptGameResourceObjectBaseDtor@@6B@	other class or namespace	21	00ce15e0 00d22880 00d29db0 00d2a180 00d732f0 00ddd030 00deb000 00df4be0 00e1bc70 00e292c0 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00ef3f00 00efc500 00efeb60 00f14770	C:21
+01264bac	variable	??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	00812890	C:1
+01265520	variable	??_7CScriptConversation@NTCScriptedControl@@6B@	PDB	??_7CScriptConversation@@6B@	other class or namespace	1	00717e60	C:1
+0126552c	variable	??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@	PDB	??_7CIntelligentPointer@@6B@	wrong name	1	00712c20	C:1
+0126653c	variable	??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@	PDB	??_7CTCRandomAppearanceMorph@@6BCTCBase@@@	other type or parameter list	1	00728000	C:1
+01267bbc	variable	??_7CModeSitFloor@NCreatureMode@@6B@	PDB	??_7CModeSitListen@@6B@	other class or namespace	1	0090f830	C:1
+0126cb54	variable	??_7CMessageOnMeshReplaced@NTCMessages@@6B@	PDB	??_7CMessageOnMeshReplaced@@6B@	other class or namespace	1	007a6650	free:1
+0126deac	variable	?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	PDB	?g_BeerDrunkennessUnit@@3MA	wrong name	1	007ed2c0	A:1
+012723d8	variable	??_7CEventShownItem@NEntityEvents@@6B@	PDB	??_7CEventShownItem@@6B@	other class or namespace	1	008116d0	C:1
+01272494	variable	??_7CIDrawMap@@6B@	PDB	?CIDrawMap_vftable_01272494@NManager00820e20@@3PAHA	stand-in	1	00820e20	C:1
+01272524	variable	??_7CMap@@6BCBaseClassNonCopyable@@@	PDB	?CMap_vftable_CBaseClassNonCopyable_01272524@NManager00820e20@@3PAHA	stand-in	1	00820e20	C:1
+0127252c	variable	??_7CMap@@6BCIDrawMap@@@	PDB	?CMap_vftable_CIDrawMap_0127252c@NManager00820e20@@3PAHA	stand-in	1	00820e20	C:1
+0127261c	variable	??_7CAnimFilterAnyGroup@@6B@	PDB	??_7CAnimFilterSit@@6B@	other class or namespace	1	0090f830	C:1
+0128a1dc	variable	??_7CAIStateGroup_HoverMovementBase@@6B@	PDB	?g_CAIStateGroup_HoverAttackArea_vftable@@3QAXA	wrong name	1	00900d41	C:1
+0128a1dc	variable	??_7CAIStateGroup_HoverMovementBase@@6B@	PDB	?g_CAIStateGroup_HoverAttackUnlessTargetIsFleeing_vftable@@3QAXA	wrong name	1	00900c8f	C:1
+0128a1dc	variable	??_7CAIStateGroup_HoverMovementBase@@6B@	PDB	?g_CAIStateGroup_HoverAttack_vftable@@3QAXA	wrong name	1	00900c54	C:1
+0128a1dc	variable	??_7CAIStateGroup_HoverMovementBase@@6B@	PDB	?g_CAIStateGroup_HoverHornetQueenTakeDamage_vftable@@3QAXA	wrong name	1	00900d7c	C:1
+0128a1dc	variable	??_7CAIStateGroup_HoverMovementBase@@6B@	PDB	?g_CAIStateGroup_HoverKeepInArea_vftable@@3QAXA	wrong name	1	00900d06	C:1
+0128a1dc	variable	??_7CAIStateGroup_HoverMovementBase@@6B@	PDB	?g_CAIStateGroup_HoverWander_vftable@@3QAXA	wrong name	1	00900c19	C:1
+0128b098	variable	??_7?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	0093fbc0	C:1
+0128b0a0	variable	??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	00940180	C:1
+0128b0a8	variable	??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@	PDB	??_7CIntelligentPointerThing@@6B@	wrong name	1	00940820	C:1
+0128b0b8	variable	??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	PDB	??_7CIntelligentPointerOfCrowd@@6B@	wrong name	1	009009ea	C:1
+0128d7bc	variable	??_7CActionDropGenericBox@NTCScriptedControl@@6B@	PDB	??_7CActionDropGenericBox@@6B@	other class or namespace	1	009036a0	C:1
+0128f604	variable	_kPi	most used, no proof	?kPi@CRampedParam@@2MB	wrong name	1	00c2d520	free:1
+0128f608	variable	_kTwoPi	most used, no proof	?g_TwoPi@@3MB	wrong name	1	00b314e0	A:1
+0129a758	variable	??_7CCompressedMemoryDataInputStream@@6B@	PDB	??_7CCompressedMemoryDataInputStream_Retail@@6B@	stand-in	1	00996990	C:1
+0129a8e0	variable	?g_FableEmptyWideString_0129A8E0@@3PAGA	most used, no proof	?g_emptyWideString@@3PAGA	wrong name	1	0099b070	C:1
+0129a8e0	variable	?g_FableEmptyWideString_0129A8E0@@3PAGA	most used, no proof	_g_emptyWideStringData	wrong name	1	0099bdb0	C:1
+0129aaf4	variable	?NullChar@CCharString@@1DB	PDB	?Empty@NErase005dcf70@@3QBDB	stand-in	1	005dcf70	C:1
+0129aaf4	variable	?NullChar@CCharString@@1DB	PDB	?EmptyString@@3PADA	wrong name	2	00a63db0 00a64230	free:2
+0129aaf4	variable	?NullChar@CCharString@@1DB	PDB	?EmptyString@X_009eb590@@3QBDB	stand-in	1	009eb590	C:1
+0129aaf4	variable	?NullChar@CCharString@@1DB	PDB	?g_emptyLiteral_0129aaf4@@3PADA	stand-in	1	00404720	C:1
+0129aaf4	variable	?NullChar@CCharString@@1DB	PDB	?g_emptyLiteral_0129aaf4@@3QBDB	stand-in	8	00402130 004b7980 0076d640 00995f50 00997bb0 00998010 00aaf5b0 00cd5170	C:1 free:7
+0129aaf4	variable	?NullChar@CCharString@@1DB	PDB	?g_emptyText_0129aaf4@@3QBDB	stand-in	1	009eb2c0	C:1
+0129b3d0	variable	??_7CVertexShader@@6B@	PDB	??_7CVertexShaderConstructorView@@6B@	other class or namespace	1	00a63020	C:1
+0129b424	variable	??_7CACompressor@@6B@	PDB	??_7CACompressor_Retail@@6B@	stand-in	1	009c7060	C:1
+0129b528	variable	??_7CDataBank@NGameText@@6BCResourceBank@@@	PDB	??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	other type or parameter list	2	009c87c0 009cb730	C:2
+0129ba40	variable	?GD3DFormats@@3QBVCD3DFormatInfo@@B	PDB	?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A	wrong name	1	009e3820	C:1
+0129ba40	variable	?GD3DFormats@@3QBVCD3DFormatInfo@@B	PDB	?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A	wrong name	2	009c02d0 009c05c0	A:1 C:1
+0129ba40	variable	?GD3DFormats@@3QBVCD3DFormatInfo@@B	PDB	?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	wrong name	1	009bfb30	C:1
+0129ba40	variable	?GD3DFormats@@3QBVCD3DFormatInfo@@B	PDB	?g_texFormatTable@@3PAIA	wrong name	1	009be8f0	A:1
+0129ba48	variable	?g_bitDepthTable@@3PAHA	most used, no proof	?g_formatCursor@@3PAHA	wrong name	1	009e3620	C:1
+0129c75c	variable	??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@	PDB	??_7CTBaseSingleton@@6B@	wrong name	1	009f1560	free:1
+0129c82c	variable	??_7CBankStateBlock@@6B@	PDB	??_7BankState@@6B@	other class or namespace	2	009febc0 00a013d0	C:1 free:1
+0129c880	variable	??_7CManagedTexture@@6B@	PDB	?g_ManagedTextureVtable@@3PAPAXA	wrong name	1	009fe380	C:1
+0129c89c	variable	??_7CFrameData@CGraphicInfoFrame@@6B@	PDB	?g_FrameDataVtable@@3PAPAXA	wrong name	1	009fe380	C:1
+0129cb44	variable	?NAVIGATOR_TYPE_FLYER@@3KB	PDB	?g_NavigatorTypeHover@@3JA	wrong name	2	004a6e30 004a9260	C:2
+0129d25c	variable	?g_InvalidSoundHandle@@3KA	most used, no proof	?INVALID_SAMPLE_ID@@3KB	wrong name	8	0064a9c8 006cf040 006d0830 006d1e30 006ddcd0 0088f570 008df680 008ef400	A:1 C:6 free:1
+0129d25c	variable	?g_InvalidSoundHandle@@3KA	most used, no proof	?g_InvalidSoundHandle@@3KB	other type or parameter list	3	0066a9e0 0066b370 008ef200	C:3
+0129d568	variable	??_7CMemoryBlock@CSimpleMemoryPool@@6B@	PDB	??_7CMemoryBlock@@6B@	other class or namespace	2	00a5c7e0 00a5c890	C:2
+0129dea4	variable	??_7CPhysicsFacesSegmentLeaf@@6B@	PDB	??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	stand-in	1	00a87140	C:1
+0129dfb0	variable	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@	PDB	??_7CVertexShaderInputAnimated@@6B@	other class or namespace	2	00a98680 00a986b0	C:1 free:1
+0129dfb0	variable	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@	PDB	??_7CVertexShaderInputAnimated@ExternalRetry_00a90fc0@@6B@	stand-in	1	00a90fc0	C:1
+0129dfb8	variable	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@	PDB	??_7CVertexShaderInputStatic@@6B@	other class or namespace	2	00a98710 00a98740	C:2
+0129dfb8	variable	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@	PDB	??_7CVertexShaderInputStatic@ExternalRetry_00a91390@@6B@	stand-in	1	00a91390	C:1
+0129f380	variable	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	PDB	??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	other type or parameter list	2	00af1600 00af2160	C:2
+0129f38c	variable	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	most used, no proof	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	stand-in	1	00af1670	C:1
+012a69dc	variable	??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@6B@	PDB	?CEngineDynamic3DResourceManagerNativeVTable@@3PADA	wrong name	2	00bca770 00bcc5f0	C:2
+012a69ec	variable	??_7CEngineVertexBufferPool@@6B@	PDB	?CEngineVertexBufferPoolNativeVTable@@3PADA	wrong name	2	00bca770 00bcc5f0	C:2
+012a835c	variable	??_7CLandscapeLayerMesh@@6B@	PDB	?CLandscapeLayerMesh_vtbl@@3PAXA	wrong name	1	00bfddd0	free:1
+012b1a64	variable	??_7CSystem@LHA@@6B@	most used, no proof	??_7CActionBase_00c09380@@6B@	stand-in	1	00c09380	C:1
+012b1aa0	variable	??_7T@@6B@	most used, no proof	??_7CRequest_00c09110@@6B@	stand-in	1	00c09110	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CBase_012b1ab0@@6B@	stand-in	38	00c09f30 00c0a160 00c0f580 00c0f780 00c0f980 00c0fe40 00c154f0 00c15950 00c22ef0 00c23120 00c23280 00c24520 00c24680 00c247e0 00c249e0 00c25280 00c25320 00c253c0 00c2b220 00c2b380 00c2b4e0 00c2b940 00c2c170 00c2c4d0 00c302b0 00c30300 00c30350 00c30e20 00c36b00 00c37470 00c382b0 00c3b040 00c3b5d0 00c456b0 00c45750 00c46d30 00c47d60 00c47e00	C:38
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CContainerBase_00c2be10@@6B@	stand-in	1	00c2be10	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CContainerBase_00c30940@@6B@	stand-in	1	00c30940	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CContainerBase_00c3ac40@@6B@	stand-in	1	00c3ac40	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CContainerRoot@@6B@	other class or namespace	1	00c2cc60	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CContainerRoot_00c36590@@6B@	stand-in	1	00c36590	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CContainerRoot_00c37da0@@6B@	stand-in	1	00c37da0	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CDiceRuleHolderBase@@6B@	other class or namespace	2	00c14e40 00c14f90	C:2
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CPKList@@6B@	other class or namespace	1	00c46860	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CRoot_00c09380@@6B@	stand-in	1	00c09380	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CRoot_00c2a9b0@@6B@	stand-in	1	00c2a9b0	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CRoot_00c30550@@6B@	stand-in	1	00c30550	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CRoot_00c37130@@6B@	stand-in	1	00c37130	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CRoot_00c44f80@@6B@	stand-in	1	00c44f80	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7CRoot_00c473f0@@6B@	stand-in	1	00c473f0	C:1
+012b1ab0	variable	??_7CTypedListBase@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c098d0	C:1
+012b1c98	variable	??_7CVtable_012b1c98@@6B@	most used, no proof	??_7CContainer_00c09380@@6B@	stand-in	1	00c09380	C:1
+012b1c98	variable	??_7CVtable_012b1c98@@6B@	most used, no proof	??_7CSteeringTree@@6B@	other class or namespace	1	00c094a0	C:1
+012b1eb8	variable	_kMinusPi	most used, no proof	?kMinusPi@CRampedParam@@2MB	wrong name	1	00c2d520	free:1
+012b221c	variable	??_7CBank@LHA@@6B@	most used, no proof	??_7CDefBase_00c0ece0@@6B@	stand-in	1	00c0ece0	C:1
+012b2238	variable	??_7CVtable_012b2238@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c0f000	C:1
+012b25a8	variable	??_7CCombatAbilityStrafeDef_00c0ece0@@6B@	most used, no proof	??_7CCombatAbilityStrafeDef_00c0edf0@@6B@	stand-in	1	00c0edf0	C:1
+012b27e0	variable	??_7CAtmosSystem@LHA@@6B@	most used, no proof	??_7CTCBaseShell@@6B@	other class or namespace	2	00c14e40 00c14f90	C:2
+012b2828	variable	??_7CFlagOverrideBase@@6B@	most used, no proof	??_7CConstraintSlot_00c38470@@6B@	stand-in	1	00c38470	C:1
+012b2828	variable	??_7CFlagOverrideBase@@6B@	most used, no proof	??_7CDiceQuadBase@@6B@	other class or namespace	1	00c14f90	C:1
+012b2828	variable	??_7CFlagOverrideBase@@6B@	most used, no proof	??_7CVtable_012b2828@@6B@	stand-in	1	00c147b0	C:1
+012b2834	variable	??_7CVtable_012b2834@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c15100	C:1
+012b28d8	variable	??_7CDiceRuleHolderB@@6B@	most used, no proof	??_7CVtable_012b28d8@@6B@	stand-in	2	00c154f0 00c159a0	C:2
+012b29b0	variable	??_7CVtable_012b29b0@@6B@	most used, no proof	??_7CDiceRuleHolderA@@6B@	other class or namespace	2	00c14e40 00c14f90	C:2
+012b2a40	variable	??_7CMusicSystem@LHA@@6B@	most used, no proof	??_7CAInputProcessBase_00c16130@@6B@	stand-in	1	00c16130	C:1
+012b2a74	variable	??_7CAInputProcess_00c16130@@6B@	most used, no proof	??_7C3DMeshObject_00c16050@@6B@	stand-in	1	00c16050	C:1
+012b2f60	variable	??_7PKCTRAllocator@@6B@	most used, no proof	??_7CNodeAllocator@@6B@	other class or namespace	1	00c467d0	C:1
+012b32a0	variable	??_7CVtable_012b32a0@@6B@	most used, no proof	??_7CDisplayElement_00c1d880@@6B@	stand-in	1	00c1d880	C:1
+012b32cc	variable	??_7CDispatch_00c1df70@@6B@	most used, no proof	??_7CUserMailboxCallback@@6B@	other class or namespace	1	00c32060	free:1
+012b33c0	variable	??_7CUIComponent_00c1e110@@6B@	most used, no proof	??_7CUIComponent_00c1e180@@6B@	stand-in	1	00c1e180	C:1
+012b3420	variable	??_7CItem@@6B@	most used, no proof	??_7CVtable_012b3420@@6B@	stand-in	6	00c1f550 00c1f5a0 00c1f5f0 00c1ff20 00c1ff90 00c20000	C:6
+012b3498	variable	??_7CVtable_012b3498@@6B@	most used, no proof	??_7CKeyedItem@@6B@	other class or namespace	1	00c1fed0	C:1
+012b3528	variable	??_7CPointerBase_00c1fcc0@@6B@	most used, no proof	??_7CVtable_012b3528@@6B@	stand-in	1	00c1fa20	C:1
+012b354c	variable	??_7CVtable_012b354c@@6B@	most used, no proof	??_7CPointerBase_00c1fd60@@6B@	stand-in	1	00c1fd60	C:1
+012b3570	variable	??_7CVtable_012b3570@@6B@	most used, no proof	??_7CPointerBase_00c1fe00@@6B@	stand-in	1	00c1fe00	C:1
+012b4150	variable	??_7CVtable_012b4150@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c45070	A:1
+012b4160	variable	??_7CGridCursorVisitor@@6B@	most used, no proof	??_7CResourceWorldVisitor@@6B@	other class or namespace	7	00c2a7f0 00c2a840 00c2ac20 00c2ac30 00c2ac50 00c2ac70 00c2ac80	free:7
+012b4160	variable	??_7CGridCursorVisitor@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c37360	C:1
+012b4268	variable	??_7CVtable_012b4268@@6B@	most used, no proof	??_7CContainerB_00c2a8c0@@6B@	stand-in	1	00c2a8c0	C:1
+012b4268	variable	??_7CVtable_012b4268@@6B@	most used, no proof	??_7CContainerB_00c2a9b0@@6B@	stand-in	1	00c2a9b0	C:1
+012b42b0	variable	??_7CVtable_012b42b0@@6B@	most used, no proof	??_7CContainerC_00c2a8c0@@6B@	stand-in	1	00c2a8c0	C:1
+012b42b0	variable	??_7CVtable_012b42b0@@6B@	most used, no proof	??_7CContainerC_00c2a9b0@@6B@	stand-in	1	00c2a9b0	C:1
+012b42f8	variable	??_7CVtable_012b42f8@@6B@	most used, no proof	??_7CContainerD_00c2a8c0@@6B@	stand-in	1	00c2a8c0	C:1
+012b42f8	variable	??_7CVtable_012b42f8@@6B@	most used, no proof	??_7CContainerD_00c2a9b0@@6B@	stand-in	1	00c2a9b0	C:1
+012b4460	variable	??_7CVtable_012b4460@@6B@	most used, no proof	??_7CContainerA_00c2a8c0@@6B@	stand-in	1	00c2a8c0	C:1
+012b4460	variable	??_7CVtable_012b4460@@6B@	most used, no proof	??_7CContainerA_00c2a9b0@@6B@	stand-in	1	00c2a9b0	C:1
+012b44a8	variable	??_7CEmitterVisitor@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c2bee0	C:1
+012b4510	variable	??_7CVtable_012b4510@@6B@	most used, no proof	??_7CContainerB_00c2bd90@@6B@	stand-in	1	00c2bd90	C:1
+012b4510	variable	??_7CVtable_012b4510@@6B@	most used, no proof	??_7CContainerB_00c2be10@@6B@	stand-in	1	00c2be10	C:1
+012b45e8	variable	??_7CVtable_012b45e8@@6B@	most used, no proof	??_7CContainerA_00c2bd90@@6B@	stand-in	1	00c2bd90	C:1
+012b45e8	variable	??_7CVtable_012b45e8@@6B@	most used, no proof	??_7CContainerA_00c2be10@@6B@	stand-in	1	00c2be10	C:1
+012b463c	variable	??_7CScriptRoot@@6B@	most used, no proof	??_7CVtable_012b463c@@6B@	stand-in	1	00c2c710	C:1
+012b465c	variable	??_7CVtable_012b465c@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c2cd40	C:1
+012b46b8	variable	??_7CEventContainer@@6B@	most used, no proof	??_7CVtable_012b46b8@@6B@	stand-in	1	00c2cfe0	C:1
+012b4964	variable	??_7CVtable_012b4964@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c2f3b0	C:1
+012b496c	variable	??_7CVtable_012b496c@@6B@	most used, no proof	??_7T@@6B@	other class or namespace	1	00c2f3e0	C:1
+012b4974	variable	??_7T@@6B@	most used, no proof	??_7CVtable_012b4974@@6B@	stand-in	1	00c2f480	C:1
+012b4b48	variable	??_7CVtable_012b4b48@@6B@	most used, no proof	??_7CContainer_00c304f0@@6B@	stand-in	1	00c304f0	C:1
+012b4b48	variable	??_7CVtable_012b4b48@@6B@	most used, no proof	??_7CContainer_00c30550@@6B@	stand-in	1	00c30550	C:1
+012b4cc0	variable	??_7CVtable_012b4cc0@@6B@	most used, no proof	??_7CContainer_00c30940@@6B@	stand-in	1	00c30940	C:1
+012b4cc0	variable	??_7CVtable_012b4cc0@@6B@	most used, no proof	??_7CThingGraphicByPassFlagState@@6B@	other class or namespace	1	00c308f0	C:1
+012b5180	variable	??_7CVtable_012b5180@@6B@	most used, no proof	??_7CContainer_00c364a0@@6B@	stand-in	1	00c364a0	C:1
+012b5180	variable	??_7CVtable_012b5180@@6B@	most used, no proof	??_7CContainer_00c36590@@6B@	stand-in	1	00c36590	C:1
+012b51f0	variable	??_7CVtable_012b51f0@@6B@	most used, no proof	??_7CContainer_00c37130@@6B@	stand-in	1	00c37130	C:1
+012b51f0	variable	??_7CVtable_012b51f0@@6B@	most used, no proof	??_7CContainer_00c372c0@@6B@	stand-in	1	00c372c0	C:1
+012b5328	variable	??_7CVtable_012b5328@@6B@	most used, no proof	??_7CContainer_00c37c90@@6B@	stand-in	1	00c37c90	C:1
+012b5328	variable	??_7CVtable_012b5328@@6B@	most used, no proof	??_7CContainer_00c37da0@@6B@	stand-in	1	00c37da0	C:1
+012b5370	variable	??_7CTCActivationTrigger_00c37da0@@6B@	most used, no proof	??_7COpinionState_00c37c90@@6B@	stand-in	1	00c37c90	C:1
+012b53a0	variable	??_7CChannel@LHA@@6B@	most used, no proof	??_7CConstraintBase_00c38470@@6B@	stand-in	1	00c38470	C:1
+012b5578	variable	??_7CVtable_012b5578@@6B@	most used, no proof	??_7CContainer_00c3ac40@@6B@	stand-in	1	00c3ac40	C:1
+012b5578	variable	??_7CVtable_012b5578@@6B@	most used, no proof	??_7CSubPrimitiveList_00c3abf0@@6B@	stand-in	1	00c3abf0	C:1
+012b5868	variable	??_7CCodaObjectBase@@6B@	most used, no proof	??_7CActionBase_00c5d790@@6B@	stand-in	1	00c5d790	C:1
+012b5868	variable	??_7CCodaObjectBase@@6B@	most used, no proof	??_7CActionParamBase_00c577b0@@6B@	stand-in	1	00c577b0	C:1
+012b5868	variable	??_7CCodaObjectBase@@6B@	most used, no proof	??_7CActionParamBase_00c5eef0@@6B@	stand-in	1	00c5eef0	C:1
+012b5a84	variable	??_7CCodaEnvironment@@6B@	most used, no proof	??_7CVtable_012b5a84@@6B@	stand-in	1	00c3cea0	free:1
+012b5ab0	variable	??_7CCoda3DSource@@6B@	most used, no proof	??_7C3DAnimationUtil@@6B@	other class or namespace	1	00c3d970	C-plan:1
+012b5d40	variable	??_7C3DAnimationUtil@@6B@	most used, no proof	??_7CSalMixerLimiterMMX@@6B@	other class or namespace	1	00c3f9d0	C:1
+012b5de0	variable	??_7CSalMixerLimiterSSE2@@6B@	most used, no proof	??_7C3DAnimationUtil@@6B@	other class or namespace	1	00c3f7b0	C:1
+012b7ca0	variable	??_7CVtable_012b7ca0@@6B@	most used, no proof	??_7CContainerA_00c44f80@@6B@	stand-in	1	00c44f80	C:1
+012b7ce8	variable	??_7CVtable_012b7ce8@@6B@	most used, no proof	??_7CContainerB_00c44f80@@6B@	stand-in	1	00c44f80	C:1
+012b7ce8	variable	??_7CVtable_012b7ce8@@6B@	most used, no proof	??_7CContainer_00c44eb0@@6B@	stand-in	1	00c44eb0	C:1
+012b7df8	variable	??_7CVtable_012b7df8@@6B@	most used, no proof	??_7?$PKCTRList@USRegionNode@@@@6B@	wrong name	1	00c46860	C:1
+012b7f88	variable	??_7CVtable_012b7f88@@6B@	most used, no proof	??_7CContainerA_00c47340@@6B@	stand-in	1	00c47340	C:1
+012b7f88	variable	??_7CVtable_012b7f88@@6B@	most used, no proof	??_7CContainerA_00c473f0@@6B@	stand-in	1	00c473f0	C:1
+012b7fd0	variable	??_7CVtable_012b7fd0@@6B@	most used, no proof	??_7CContainerB_00c47340@@6B@	stand-in	1	00c47340	C:1
+012b7fd0	variable	??_7CVtable_012b7fd0@@6B@	most used, no proof	??_7CContainerB_00c473f0@@6B@	stand-in	1	00c473f0	C:1
+012b8034	variable	??_7CScriptDefinitionManager_00c48220@@6B@	most used, no proof	??_7CScriptDefinitionManager_00c485e0@@6B@	stand-in	1	00c485e0	free:1
+012b8dc0	variable	__GUID_00000001_0000_0010_8000_00aa00389b71	most used, no proof	?KSDATAFORMAT_SUBTYPE_PCM@@3UGUID@@B	wrong name	1	00c56ec0	free:1
+012b8e20	variable	??_7C3DAnimationUtil@@6B@	most used, no proof	??_7CVtable_012b8e20@@6B@	stand-in	1	00c57410	C:1
+012b8ed4	variable	??_7CVtable_012b8ed4@@6B@	most used, no proof	??_7CActionParamCountedPointer_00c577b0@@6B@	stand-in	1	00c577b0	C:1
+012b8f64	variable	??_7CLimiter@@6B@	most used, no proof	??_7CVtable_012b8f64@@6B@	stand-in	1	00c595a0	C:1
+012b8fc8	variable	??_7CSalMutex@@6B@	most used, no proof	??_7CCriticalSectionObject_012b8fc8@@6B@	stand-in	1	00c5d750	C:1
+012b8fcc	variable	??_7CCreatureAction_SummonerFlameSlice@@6B@	PDB	??_7CLockedHandler_00c5d750@@6B@	stand-in	1	00c5d750	C:1
+012b90d4	variable	??_7CSalFile@@6B@	most used, no proof	??_7CKsObject@@6B@	other class or namespace	1	00c5dfd0	free:1
+012b90d8	variable	?KSPROPSETID_Connection@@3UGUID@@B	most used, no proof	__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000	stand-in	1	00c5e0c0	free:1
+012b9174	variable	??_7CActionParamCountedPointer_00c5eef0@@6B@	most used, no proof	??_7CVtable_012b9174@@6B@	stand-in	1	00c5eec0	C:1
+012c2fe8	variable	??_7CIsThingConscious@NScript@@6B@	PDB	??_7CIsThing@NScript@@6B@	other class or namespace	1	00ef7800	free:1
+012c3224	variable	??_7CEntityScriptBase@@6B@	PDB	??_7CVtable_012c3224@@6B@	stand-in	2	00def6a0 00eb2000	C:2
+012ca5e0	variable	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	PDB	??_7CSpawnedFuncBounty@@6B@	wrong name	1	00d16dc0	C:1
+012ca5e0	variable	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	PDB	??_7CSpawnedFuncPhase3@@6B@	wrong name	1	00d167c0	C:1
+012ccba4	variable	??_7?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@6B@	PDB	??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	other type or parameter list	1	00d3ad60	C:1
+012e0088	variable	??_7?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@6B@	PDB	??_7CSpawnedFunc1@@6B@	wrong name	1	00e0e2e0	C:1
+012e15d0	variable	??_7?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@6B@	PDB	??_7CSpawnedFuncPhase3@@6B@	wrong name	1	00e1f3e0	A:1
+012e35c4	variable	??_7?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@6B@	PDB	??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@	other type or parameter list	1	00e39540	C:1
+012e96e0	variable	??_7?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@6B@	PDB	??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@	other type or parameter list	1	00e76920	C:1
+012ea48c	variable	??_7?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@6B@	PDB	??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@	other type or parameter list	1	00e7f030	C:1
+012f59ac	variable	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@	PDB	??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	other type or parameter list	1	00eeed20	C:1
+012f59ac	variable	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@	PDB	??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	other type or parameter list	1	00eeea90	C:1
+012f6818	variable	??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@	PDB	??_7CPredicate_And@NScript@@6B@	wrong name	1	00ef7800	free:1
+012f7ebc	variable	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	PDB	??_7CSpawnedFuncAmbush@@6B@	wrong name	2	00f08a30 00f08c30	C:2
+012fb778	variable	??_7CFeatDef@@6B@	PDB	??_7CVtable_012fb778@@6B@	stand-in	1	00f344c0	C:1
+01301cd4	variable	??_7CDynamicObjectHeapBase@@6B@	PDB	??_7T@@6B@	other class or namespace	1	00f36c90	C:1
+01375550	variable	?ConstantFPS@CMainGameComponent@@1JA	PDB	?g_FramesPerSecond@@3JA	wrong name	1	006d8580	A:1
+01375550	variable	?ConstantFPS@CMainGameComponent@@1JA	PDB	?g_framesPerSecond@@3JA	wrong name	3	0057cb7e 0075aec0 008c6db0	free:3
+0137e974	variable	?g_bSoundEnabled@@3_NA	most used, no proof	?g_soundsEnabledFlag@@3EA	wrong name	1	0088f620	free:1
+0137ea24	variable	?g_spiritOffScreenSeconds@@3MA	most used, no proof	_ScaleGlobalIntToInt64_0066fab0_Scale	stand-in	1	0066fab0	A:1
+01380104	variable	?g_IdentityRHSet@@3VCRightHandedSet@@B	most used, no proof	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	stand-in	1	006e11f0	C:1
+01380c30	variable	?g_movieSeqCameraFixed@@3EA	most used, no proof	?g_UseConversationCameraTags@@3_NA	wrong name	1	00712e40	C:1
+01380c34	variable	?CurrentCameraTagIndex@CActionTalkBase@NTCScriptedControl@@1JA	most used, no proof	?g_MovieCameraID@@3JA	wrong name	1	0089b110	C:1
+01382998	variable	?g_TradeSkillAttitudeScale@@3MA	most used, no proof	?g_TradeSkillAttitudeScale@@3MB	other type or parameter list	1	00773790	free:1
+0138306c	variable	?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA	PDB	?CurrentCreatureGlobalDefNum@CTCSpecialAbilities@@2JA	other class or namespace	1	0072ab40	A:1
+013893ac	variable	?UnitSet@@3QBVC3DVector@@B	most used, no proof	?g_EvasionSampleOffsets@@3QBVC3DVector@@B	wrong name	2	008faa80 008fadb0	A:1 C:1
+0138c694	variable	?g_cmp_138c694@@3HA	most used, no proof	?g_minSecondsBetweenBuys@@3KA	wrong name	1	0091a390	free:1
+0138cba8	variable	?g_LookAtTurnSpeed@@3MA	most used, no proof	_g_LookAtTurnSpeed	wrong name	1	0092ace0	free:1
+0138e189	variable	?g_bCheckDefDependencies@@3_NA	most used, no proof	?g_bDefsCompiling@@3_NA	wrong name	1	009b0ac0	C:1
+01396dc8	variable	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	PDB	?g_renderStateValue_01396dc8@@3KA	stand-in	1	00b76bc0	free:1
+01396dd0	variable	?g_renderStateDefault_01396dd0@@3KA	most used, no proof	?g_renderStateValue_01396dd0@@3KA	stand-in	1	00b76bc0	free:1
+01396f9c	variable	?D3DPolyShadeModeTable@CRenderStateManager@@0PAKA	PDB	?g_renderStateDefault_01396f9c@@3KA	stand-in	1	00bb8090	A:1
+0139c960	variable	?g_mgr@@3PAUMgr@@A	most used, no proof	?g_pSoundAllocator_0139c960@@3PAVCAllocator@LHA@@A	stand-in	1	00c16690	C:1
+0139c974	variable	?g_alphaFalloffExponent@@3MA	most used, no proof	?g_falloffExponent@@3MA	wrong name	1	00c1bda0	free:1
+013a3948	variable	_FLOOR1_fromdB_INV_LOOKUP	most used, no proof	?FLOOR1_fromdB_INV_LOOKUP@@3QBMB	wrong name	1	00c942b0	C:1
+013ac74c	variable	?g_aszIndicator@@3PAPBGA	most used, no proof	?g_013ac74c@@3JA	stand-in	1	01224c40	C:1
+013b7ce4	variable	_g_FableImeSymbolColour_013B7CE4	most used, no proof	?DefaultAppearance@CIME@NUISystem@@2UIMEUI_APPEARANCE@@A	wrong name	1	00404a90	free:1
+013b7d60	variable	?g_MaxGraphicHeight@@3KA	most used, no proof	?g_FableDisplayHeight_013B7D60@@3IA	stand-in	1	004022b0	C:1
+013b7d60	variable	?g_MaxGraphicHeight@@3KA	most used, no proof	?g_MaxTextureWidth@@3KA	wrong name	1	004179ee	C:1
+013b7d64	variable	?g_FableDisplayWidth_013B7D64@@3IA	most used, no proof	?g_MaxGraphicWidth@@3KA	wrong name	1	00416c8a	C:1
+013b7d64	variable	?g_FableDisplayWidth_013B7D64@@3IA	most used, no proof	?g_MaxTextureHeight@@3KA	wrong name	1	004179ee	C:1
+013b7d68	variable	?g_TextureColourDepth@@3JA	most used, no proof	?g_FableTextureBitDepth_013B7D68@@3IA	stand-in	1	004022b0	C:1
+013b7d68	variable	?g_TextureColourDepth@@3JA	most used, no proof	?g_TextureBitDepth@@3KA	wrong name	1	00416c8a	C:1
+013b8384	variable	?GPRenderManager@@3PAVCRenderManager@@A	PDB	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A	stand-in	1	004022b0	C:1
+013b8384	variable	?GPRenderManager@@3PAVCRenderManager@@A	PDB	?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A	stand-in	1	0069e980	C:1
+013b8384	variable	?GPRenderManager@@3PAVCRenderManager@@A	PDB	?g_pDisplayCaps@@3PAUCDisplayCaps@@A	wrong name	1	004179ee	C:1
+013b8384	variable	?GPRenderManager@@3PAVCRenderManager@@A	PDB	?g_pRenderManager2D@@3PAVCRenderManager2D@@A	wrong name	2	005bcafe 00637c80	A:2
+013b8388	variable	?GPInputManager@@3PAVCInputManager@@A	PDB	?PInputManager@@3PAVCInputManager@@A	wrong name	3	0062b070 00651b04 006ab0e0	A:2 C:1
+013b860c	variable	?g_RenderThrottleEnabled_013b860c@@3EA	most used, no proof	?g_b13B860C@@3_NA	stand-in	1	0041674a	C:1
+013b861b	variable	?GLeftAlignText@@3_NA	PDB	?g_bLeftAlignText@@3_NA	wrong name	2	00402510 00491ad2	C:2
+013b8629	variable	?g_RenderThrottlePaused_013b8629@@3EA	most used, no proof	?g_b13B8629@@3_NA	stand-in	1	0041674a	C:1
+013b8636	variable	?g_bResetUIDsOnLoad@@3_NA	most used, no proof	?g_bResetThingUIDsOnMapLoad@@3_NA	wrong name	1	00821a80	C:1
+013b8648	variable	?GOnlyBuildStaticMaps@@3_NA	PDB	?g_bCompileFrontendDefinitions@@3_NA	wrong name	7	00402510 004138d0 00416953 0042f70b 00499aa0 006e0730 006e0970	A:3 C:2 free:2
+013b864f	variable	?GDisableCapsLock@@3_NA	PDB	?g_KeyRedefinerFlag@@3EA	wrong name	1	00408820	free:1
+013b864f	variable	?GDisableCapsLock@@3_NA	PDB	?g_KeyRedefinerFlag@NUISystem@@3EA	wrong name	2	00557960 00557eb0	A:1 free:1
+013b86a0	variable	?PMainGameComponent@CMainGameComponent@@1PAV1@A	PDB	?Game_013b86a0@@3PAUGame@@A	stand-in	1	00542140	C:1
+013b86a0	variable	?PMainGameComponent@CMainGameComponent@@1PAV1@A	PDB	?g_pApplication@@3PAUCApplication@@A	wrong name	2	005dc230 0073a690	A:2
+013b86a0	variable	?PMainGameComponent@CMainGameComponent@@1PAV1@A	PDB	?g_pWorld@@3PAVCWorld@@A	wrong name	1	0095f9a0	C:1
+013b878c	variable	?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A	most used, no proof	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	wrong name	5	00438570 00439070 0043a570 0043b570 00444f20	A:2 C:2 free:1
+013b878c	variable	?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A	most used, no proof	?PGuiDef@CPlayerGui@@2V?$CDefPointer@VCPlayerGuiDef@@@@A	wrong name	1	01228b70	A:1
+013b8790	variable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	PDB	?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A	wrong name	1	004175e5	C:1
+013b8790	variable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	PDB	?g_MovieTransitionState@@3PAUMovieTransitionState@@A	wrong name	1	0089b110	C:1
+013b8790	variable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	PDB	?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	stand-in	2	00891ad0 00891fa0	C:1 free:1
+013b8790	variable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	PDB	?g_pPlayerGui@@3PAVCPlayerGui@@A	wrong name	1	00636e90	C:1
+013b89bc	variable	?Frame@CWorld@@0JA	most used, no proof	?g_WorldChecksumSalt@@3KA	wrong name	1	0049e200	A:1
+013b89bc	variable	?Frame@CWorld@@0JA	most used, no proof	?g_WorldFrame@@3JA	wrong name	1	0049f180	A:1
+013b89c1	variable	?g_bAutoSaveProgressShown@@3_NA	most used, no proof	?g_ProgressBlackScreenA@@3_NA	wrong name	1	00499d90	A:1
+013b8a04	variable	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A	PDB	?g_pMeshDataBank@@3PAVCMeshDataBank@@A	wrong name	3	004bd160 004be170 004be2c0	C:2 free:1
+013b8a1c	variable	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	PDB	?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	stand-in	1	006e11f0	C:1
+013b8a54	variable	?g_MiscDefTypesSymbolMap@@3VCCRCSymbolMap@@A	most used, no proof	?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A	stand-in	1	01228dd0	A:1
+013b8a54	variable	?g_MiscDefTypesSymbolMap@@3VCCRCSymbolMap@@A	most used, no proof	?g_CStatic_00a38500_013b8a54@@3UCStatic_00a38500@@A	stand-in	1	0121a630	A:1
+013b8a80	variable	?DrawPerceptionDebug@CThingManager@@0_NA	PDB	?g_DebugDrawStealth@@3_NA	wrong name	1	006aa2e0	A:1
+013b8a98	variable	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	most used, no proof	?g_BoastList@@3PAUSListNode@@A	wrong name	1	0056be00	C-plan:1
+013b8a98	variable	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	most used, no proof	?g_QuickAccessList@@3UCNodeList@@A	wrong name	1	00625ed0	C:1
+013b8ac8	variable	?g_pSelectedKeyRedefiner@NUISystem@@3PAVCKeyRedefiner@1@A	most used, no proof	?s_pSelected@CKeyRedefiner@NUISystem@@2PAV12@A	wrong name	4	00557960 00557eb0 00558b30 00689df0	A:1 C:2 free:1
+013b8ad4	variable	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	most used, no proof	?GAlreadyHovered@CHoverable@NUISystem@@2V?$CRetailList@PAVCHoverable@NUISystem@@@2@A	stand-in	1	0055bb40	A:1
+013b8ad4	variable	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	most used, no proof	?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A	wrong name	1	0055bbf0	A:1
+013b8ad4	variable	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	most used, no proof	?HoveredComponents_013b8ad4@NUISystem@@3UCHoveredList@1@A	stand-in	1	0053d970	A:1
+013b8ad4	variable	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	most used, no proof	?g_list_013b8ad4@@3UCRetailList_node0xc@@A	stand-in	1	0121a6d0	A:1
+013b8b04	variable	?g_pUndoYesNoDialog@@3PAVCComponent@NUISystem@@A	most used, no proof	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	other class or namespace	2	0056e866 0056e974	C:1 free:1
+013b8b40	variable	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	most used, no proof	?ContextSensitivePreferredItems@CTCInventory@@2UCContextSensitiveItemVector@@A	other type or parameter list	1	0058502d	free:1
+013b8b40	variable	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	most used, no proof	?ContextSensitivePreferredItems@CTCInventory@@2UCPreferredItemVector@@A	other type or parameter list	1	005829cd	free:1
+013b8b40	variable	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	most used, no proof	?g_itemButtonBegin@@3PAUItemButtonEntry@@A	wrong name	1	00581bfe	free:1
+013b8b40	variable	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	most used, no proof	?g_itemButtonTable_first@@3PAUEntry@@A	wrong name	1	00581bde	free:1
+013b8b44	variable	?g_itemButtonEnd@@3PAUItemButtonEntry@@A	most used, no proof	?g_itemButtonTable_last@@3PAUEntry@@A	wrong name	1	00581bde	free:1
+013b8c14	variable	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	PDB	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A	wrong name	1	01229030	A:1
+013b8c1c	variable	?RegisteredComponentsByToken@CAnimationEntry@@2V?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@A	most used, no proof	?g_tree_013b8c1c@@3UCRetailTree_node0x18@@A	stand-in	1	0121ae40	A:1
+013b8c1c	variable	?RegisteredComponentsByToken@CAnimationEntry@@2V?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@A	most used, no proof	_g_BinaryTree_RefcountedNode_Deleter_012290c0	stand-in	1	012290c0	A:1
+013ba888	variable	?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@A	most used, no proof	?g_PrimitivePrototypes@@3UCPrototypeVector@@A	wrong name	1	0067f810	A:1
+013ba89c	variable	?RegisteredTCs@CTCBase@@0V?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@A	most used, no proof	?g_AutoTinyThunkObject_013ba89c@@3UAutoTinyThunkTarget@@A	stand-in	1	01229270	A:1
+013ba8b4	variable	?StaticCurrentActionID@CCreatureActionBase@@0JA	PDB	?NextActionID@CCreatureActionBase@@2JA	wrong name	1	00693c70	C:1
+013ba8b4	variable	?StaticCurrentActionID@CCreatureActionBase@@0JA	PDB	?g_NextCreatureActionID@@3JA	wrong name	2	00693b30 00693dc0	C:2
+013ba8c8	variable	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A	most used, no proof	?g_tree_013ba8c8@@3UCRetailTree_node0x1c@@A	stand-in	1	0121e070	A:1
+013ba8c8	variable	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A	most used, no proof	_g_CSoundPair_Tree_Deleter_012292e0	stand-in	1	012292e0	A:1
+013bab40	variable	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	most used, no proof	?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A	wrong name	1	00985f40	free:1
+013babb4	variable	?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	PDB	?g_pointer_013babb4@@3UCCountedPointerStatic@@A	stand-in	1	01229560	A:1
+013babbc	variable	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	PDB	?g_pointer_013babbc@@3UCCountedPointerStatic@@A	stand-in	1	012295a0	A:1
+013bac20	variable	?sorted_combination_anims@?BH@??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	most used, no proof	?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	other class or namespace	1	01229630	C:1
+013bad00	variable	?ConversationCameraSide@CActionTalkBase@NTCScriptedControl@@1JA	most used, no proof	?g_ConversationCameraSide@@3JA	wrong name	1	00712e40	C:1
+013bad00	variable	?ConversationCameraSide@CActionTalkBase@NTCScriptedControl@@1JA	most used, no proof	?g_MovieState@@3JA	wrong name	1	0089b110	C:1
+013bad18	variable	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	most used, no proof	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@2V?$vector@VCCameraTag@CSubtitledMessage@@@std@@A	other type or parameter list	2	00712e40 007167e0	C:2
+013bad80	variable	?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A	most used, no proof	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A	wrong name	1	0121ee20	free:1
+013badb4	variable	?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	most used, no proof	?g_AutoTinyThunkObject_013badb4@@3UAutoTinyThunkTarget@@A	stand-in	1	01229b20	A:1
+013badb4	variable	?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	most used, no proof	?g_DoorTypeSymbolMap@@3VCSymbolMap@@A	wrong name	1	0077f510	A:1
+013bae50	variable	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	most used, no proof	?g_tree_013bae50@@3UCRetailTree_node0x20@@A	stand-in	1	0121f1a0	A:1
+013bae50	variable	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	most used, no proof	_g_List_RecursiveDestroy_Deleter2_01229d00	stand-in	1	01229d00	A:1
+013bae5c	variable	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	most used, no proof	?g_tree_013bae5c@@3UCRetailTree_node0x20@@A	stand-in	1	0121f1e0	A:1
+013bae5c	variable	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	most used, no proof	_g_List_RecursiveDestroy_Deleter3_01229d60	stand-in	1	01229d60	A:1
+013bae68	variable	?g_OverheadValueExpiryFrames@@3MA	most used, no proof	_VALUE_DISPLAY_DURATION	wrong name	1	0121f220	free:1
+013baef8	variable	?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	most used, no proof	?g_ScriptedHookThings@@3UCThingList@@A	wrong name	1	007e92d0	free:1
+013baefc	variable	?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	most used, no proof	?g_AvoidRegionThings@@3UCThingList@@A	wrong name	1	007e92d0	free:1
+013baf00	variable	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A	most used, no proof	?DistMap@CTCAvoidRegionExit@@2UCDistMap@@A	other type or parameter list	1	007e9250	A:1
+013baf00	variable	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A	most used, no proof	?g_tree_013baf00@@3UCRetailTree_node0x18@@A	stand-in	1	0121f430	A:1
+013baf00	variable	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A	most used, no proof	_g_Cleanup_LTextTreeWalker_0_01229e80	stand-in	1	01229e80	A:1
+013baf20	variable	?PlayerTargetingLineOfSightTest@CTCTargetingPlayer@@0_NA	PDB	?g_TargetingFlag_013baf20@@3_NA	stand-in	1	00802370	A:1
+013baf21	variable	?PlayerTargetingBuildingVolumeTest@CTCTargetingPlayer@@0_NA	PDB	?g_TargetingFlag_013baf21@@3_NA	stand-in	1	00802370	A:1
+013baf38	variable	?minimapFilePathArtist@@3VCWideString@@A	most used, no proof	_minimapFilePathArtist	wrong name	1	0121f530	C:1
+013baf3c	variable	_minimapFilePathProgmr	most used, no proof	?minimapFilePathProgmr@@3VCWideString@@A	wrong name	1	00829d90	C-plan:1
+013baf94	variable	?COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD@NCreatureAI@@3MB	most used, no proof	_COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD	wrong name	1	0121f630	free:1
+013baff4	variable	?WeaponPosLeftFootHelperName@NCombatActionHelpers@@3VCCharString@@A	most used, no proof	_WeaponPosLeftFootHelperName	wrong name	1	0121f810	free:1
+013baff8	variable	?WeaponPosRightFootHelperName@NCombatActionHelpers@@3VCCharString@@A	most used, no proof	_WeaponPosRightFootHelperName	wrong name	1	0121f830	free:1
+013bb664	variable	?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A	most used, no proof	?g_AutoTinyThunkObject_013bb664@@3UAutoTinyThunkTarget@@A	stand-in	1	0122a230	A:1
+013bb664	variable	?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A	most used, no proof	?g_list_013bb664@@3UCRetailList_node0xc@@A	stand-in	1	01221840	A:1
+013bb768	variable	?g_dbgtable@@3PAUElem40@@A	most used, no proof	?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	stand-in	1	0122a460	A:1
+013bc870	variable	?Manager@CThreadedFile@@0VCThreadedFileManager@@A	PDB	?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A	stand-in	3	0098f0e0 0098f370 0122a4d0	A:1 C:2
+013bc870	variable	?Manager@CThreadedFile@@0VCThreadedFileManager@@A	PDB	?g_CThreadedFileManager_013bc870@@3VCThreadedFileManager@@A	stand-in	1	01223d20	A:1
+013bca04	variable	?g_tree_013bca04@@3UCRetailTree_node0x14@@A	most used, no proof	_g_Cleanup_LTextTreeWalker_5_0122a4f0	stand-in	1	0122a4f0	A:1
+013bd800	variable	?NoStrings@CCharString@@1JA	PDB	?g_CCharStringInstanceCount@@3JA	wrong name	3	0099ed10 01223ec0 0122a5e0	A:2 C:1
+013bd800	variable	?NoStrings@CCharString@@1JA	PDB	?g_CCharStringInstanceCount_013BD800@@3HA	stand-in	2	00859040 0099ebf0	C:1 free:1
+013bd804	variable	?NullString@CCharString@@2V1@A	PDB	?g_defaultQuestName@@3VCCharString@@A	wrong name	1	004b0540	A:1
+013ca618	variable	?GSystemManager@@3VCSystemManager@@A	most used, no proof	?g_AutoTinyThunkObject_013ca618@@3UAutoTinyThunkTarget@@A	stand-in	1	0122a680	A:1
+013ca79c	variable	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A	PDB	?g_AutoTinyThunkObject_013ca79c@@3UAutoTinyThunkTarget@@A	stand-in	1	0122a6a0	A:1
+013ca824	variable	?g_pStringTableData@@3PAXA	most used, no proof	?g_pDefStringTableData@@3PAEA	wrong name	1	009d4f90	free:1
+013ca828	variable	?GDefStringTable@@3VCDefStringTable@@A	PDB	?g_AutoTinyThunkObject_013ca828@@3UAutoTinyThunkTarget@@A	stand-in	1	0122a780	A:1
+013ca828	variable	?GDefStringTable@@3VCDefStringTable@@A	PDB	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A	stand-in	1	005dcf70	C:1
+013ca868	variable	?g_GlobalMemoryFlags@@3KA	most used, no proof	?s_allocationFlags@CBankFileAsync@@2KA	wrong name	1	009d5240	C:1
+013ca86c	variable	?g_tree_013ca86c@@3UCRetailTree_node0x28@@A	most used, no proof	_g_Cleanup_LTextTreeWalker_6_0122a7c0	stand-in	1	0122a7c0	A:1
+013ca8a0	variable	?StackTop@MicroThread@@3PAEA	most used, no proof	?g_pStackTop@MicroThread@@3PAEA	wrong name	1	009d86b0	free:1
+013ca8a8	variable	_GVertexShaderConstantLayoutEmpty	most used, no proof	?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A	stand-in	1	01224140	A:1
+013ca8a8	variable	_GVertexShaderConstantLayoutEmpty	most used, no proof	?g_AutoTinyThunkObject_013ca8a8@@3UAutoTinyThunkTarget@@A	stand-in	1	0122a820	A:1
+013ca9f8	variable	?g_FrameStartCycleCount@@3_KA	most used, no proof	?g_FastTimerBase@@3_JA	wrong name	1	009e1c70	A:1
+013caa28	variable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	PDB	?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A	wrong name	1	009a60d0	A:1
+013caa30	variable	?GNullName@@3VCCharString@@A	most used, no proof	?g_AutoTinyThunkObject_013caa30@@3UAutoTinyThunkTarget@@A	stand-in	1	0122a870	C:1
+013caa30	variable	?GNullName@@3VCCharString@@A	most used, no proof	_GNullName	wrong name	1	01224170	free:1
+013caa40	variable	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	PDB	?g_pConsole@@3UCCountedPointer_CConsole@@A	wrong name	1	00687fd0	free:1
+013cb508	variable	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	PDB	?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A	wrong name	2	00bad2e0 00bcb800	free:2
+013cb508	variable	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	PDB	?g_pRenderStateManager@@3PAVCRenderStateManager@@A	wrong name	8	00b25c00 00b2e6c0 00b6b0b0 00b76bc0 00b89140 00b898d0 00b89a20 00f38930	A:2 C:2 free:4
+013cb508	variable	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	PDB	?g_pRenderStateManager_013cb508@@3PAUCRenderStateManagerCaptureView@@A	stand-in	1	00b870a0	C:1
+013cb508	variable	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	PDB	?g_pRenderStateManager_013cb508@@3PAVCRenderStateManager@@A	stand-in	1	00b25950	A:1
+013cb530	variable	?GFastArcCosTable@@3PAMA	PDB	?g_ArcCosTable@@3PAMA	wrong name	1	00b03ca0	free:1
+013d27e4	variable	?g_AutoTinyThunkObject_013d27e4@@3UAutoTinyThunkTarget@@A	most used, no proof	_GNullName	wrong name	1	012242d0	free:1
+013d2834	variable	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	most used, no proof	?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	stand-in	2	006ce670 01224320	A:1 C:1
+013d2834	variable	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	most used, no proof	?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A	stand-in	1	0122aaa0	A:1
+013d2834	variable	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	most used, no proof	?g_registeredObstacles@@3UCObstaclesList@@A	wrong name	1	006cdd50	C:1
+013d2838	variable	?PActiveProcess@CASuspendableProcess@@1PAV1@A	PDB	?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	wrong name	2	00a44660 00cbfb7d	C:1 free:1
+013d2880	variable	?GEnableSIMD@@3_NA	PDB	?g_SSEAvailable@@3_NA	wrong name	3	00a9d750 00aa0fa0 00aa2110	C:3
+013d2d44	variable	?g_PhysicsFacesQueryStamp@@3KA	most used, no proof	?g_collisionStamp_013d2d44@@3JA	stand-in	1	00a86ea0	C:1
+013d2d48	variable	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	PDB	?g_PhysicsFacesTriangleStamps@@3PAKA	wrong name	1	00a86e20	free:1
+013d2d48	variable	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	PDB	?g_mapStamps_013d2d48@@3UCRetailVector_long@@A	stand-in	1	00a86ea0	C:1
+013d2e0c	variable	_g_GFPreMainMemoryUsed	most used, no proof	?g_value_013d2e0c@@3PAXA	stand-in	1	00aeaa90	C:1
+013d2e2c	variable	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A	PDB	?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A	stand-in	1	0122ac30	A:1
+01436e18	variable	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	PDB	?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A	wrong name	2	00b87680 00b89a20	free:2
+01436e18	variable	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	PDB	?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A	wrong name	3	00bad2e0 00bb8090 00bcb800	A:1 free:2
+01436e18	variable	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	PDB	?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A	wrong name	1	00b76bc0	free:1
+01436e20	variable	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	PDB	?g_pEngineDef_01436e20@@3PBVCEngineDef@@B	stand-in	3	00b26360 00b33b50 00b4ac10	C:3
+01436e20	variable	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	PDB	?g_pRenderSettings@@3PAUSRenderSettings@@A	wrong name	1	00b8ff00	C:1
+01436e20	variable	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	PDB	?g_pRenderSettings_01436e20@@3PAUSRenderSettings_01436e20@@A	stand-in	3	00b23d00 00b8fd40 00bdd2f0	C:1 free:2
+01436e40	variable	?g_pColourFilter@@3PAVCEngineScreenEffectColourFilter@@A	most used, no proof	?g_pScreenEffectColourFilter@@3PAVCEngineScreenEffectColourFilter@@A	wrong name	1	00b25c00	C:1
+01436e40	variable	?g_pColourFilter@@3PAVCEngineScreenEffectColourFilter@@A	most used, no proof	?g_pScreenEffectState_01436e40@@3PAUSScreenEffectState_01436e40@@A	stand-in	1	00b23ec0	C:1
+01436e44	variable	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A	most used, no proof	?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A	wrong name	1	00b24690	C:1
+01436e54	variable	?g_pEngineWaterRenderer@@3PAVCEngineWaterRenderer@@A	most used, no proof	?gWaterRenderer@@3PAUCWaterRendererNative@@A	wrong name	1	00bfd290	C:1
+01436e54	variable	?g_pEngineWaterRenderer@@3PAVCEngineWaterRenderer@@A	most used, no proof	?g_pSeaBodyManager_01436e54@@3PAUCSeaBodyManager_01436e54@@A	stand-in	1	00b23f00	C:1
+01436e54	variable	?g_pEngineWaterRenderer@@3PAVCEngineWaterRenderer@@A	most used, no proof	?g_pVideoOptionsListener@@3PAUCEngineVideoOptionsListener@@A	wrong name	1	00b24690	C:1
+01436e68	variable	?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A	most used, no proof	?g_SimulationManager@@3PAUCEngineSimulationManager_Methods@@A	wrong name	3	00b9de90 00bcfcb0 00bcfde0	C:1 free:2
+01436e68	variable	?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A	most used, no proof	?g_object_01436e68@@3PAUCGlobalObject@@A	stand-in	1	00b806c0	free:1
+01436e68	variable	?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A	most used, no proof	?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A	wrong name	1	00b81ad0	C:1
+01436e68	variable	?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A	most used, no proof	?g_pPhysicsSettings_01436e68@@3PAUSPhysicsSettings_01436e68@@A	stand-in	1	00b80900	C:1
+01436e84	variable	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A	PDB	?g_pPrimitiveManagers@@3PAUCEnginePrimitiveManagerTable@@A	wrong name	1	00bad2e0	free:1
+01436e98	variable	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	PDB	?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A	stand-in	1	00bcb800	free:1
+01436ea8	variable	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	PDB	?g_pEngine@@3PAUCEngineGlobal@@A	wrong name	4	00be61b0 00be79d0 00bf8030 00bf84c0	C:3 free:1
+01436eac	variable	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	PDB	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A	wrong name	2	00b23ce0 00b26360	C:1 free:1
+01436ec4	variable	_SeaStaticMapBankFileName	most used, no proof	?SeaStaticMapBankFileName@@3VCCharString@@A	wrong name	1	00b42750	C:1
+01436ec8	variable	_WaterStaticMapBankFileName	most used, no proof	?WaterStaticMapBankFileName@@3VCCharString@@A	wrong name	1	00b41fa0	C:1
+01436ecc	variable	_CommonStaticMapHeaderEntryName	most used, no proof	?CommonStaticMapHeaderEntryName@@3VCCharString@@A	wrong name	1	00b42750	C:1
+0143782c	variable	_CLOUD_MAX_XY_DIAMETER	most used, no proof	?g_CUnprovenCosThreshold_0143782c@@3MA	stand-in	1	01224830	A:1
+01437884	variable	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56	PDB	?$S1@?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	wrong name	1	00b7c510	A:1
+01437888	variable	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	most used, no proof	?lowEndColour@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VCRGBFloatColour@@A	other class or namespace	1	00b76bc0	free:1
+01437898	variable	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	most used, no proof	?lowEndConstant@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VC4DVector@@A	other class or namespace	1	00b76bc0	free:1
+014378a8	variable	?$S1@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA	most used, no proof	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	wrong name	1	00b7f0f0	free:1
+014378b8	variable	?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A	most used, no proof	?g_PendingReleaseParticleSims@@3U?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@A	wrong name	1	00b81d60	A:1
+0143b8e0	variable	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	PDB	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A	other access letter	11	00b9e950 00bafa00 00bb0970 00bcf040 00bd1f70 00bd2d90 00bd5c90 00bd7110 00bd71b0 00bf18b0 01224900	A:10 free:1
+0143b8e0	variable	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	PDB	?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A	wrong name	2	00b32660 00b812f0	A:1 free:1
+0143b8e0	variable	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	PDB	?g_block_0143b8e0@@3USBlock112@@A	stand-in	1	00b31d10	A:1
+0143bac4	variable	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A	PDB	?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A	stand-in	1	00b84470	C:1
+0143baf8	variable	?g_SteeringActive@@3_NA	most used, no proof	?g_bJumping_0143baf8@@3EA	stand-in	1	00c09380	C:1
+0143bafc	variable	?g_soundLock@@3VPKCCriticalSection@@A	most used, no proof	?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A	stand-in	1	0122add0	A:1
+0143bb14	variable	?g_lock_0143bb14@@3VPKCCriticalSection@@A	most used, no proof	?g_AtmosProfileSection_0143bb14@@3PAEA	stand-in	3	00c14820 00c14930 00c1e570	C:3
+0143bb14	variable	?g_lock_0143bb14@@3VPKCCriticalSection@@A	most used, no proof	?g_AudioProfileSection_0143bb14@@3PAEA	stand-in	5	00c0aa10 00c0ac00 00c11150 00c15f10 00c1e4d0	C:3 free:2
+0143bb14	variable	?g_lock_0143bb14@@3VPKCCriticalSection@@A	most used, no proof	?g_AutoTinyThunkObject_0143bb14@@3UAutoTinyThunkTarget@@A	stand-in	1	0122ade0	A:1
+0143bb14	variable	?g_lock_0143bb14@@3VPKCCriticalSection@@A	most used, no proof	?g_lock_0143bb14@@3UCGlobalLockTarget@@A	stand-in	1	00c12300	C-plan:1
+0143bb14	variable	?g_lock_0143bb14@@3VPKCCriticalSection@@A	most used, no proof	?g_settingsLock@@3VPKCCriticalSection@@A	wrong name	7	00c0af90 00c0b060 00c10a90 00c10d40 00c12e50 00c14b50 00c14bc0	C:5 free:2
+0143bb2c	variable	?g_pfnAssertHook@@3P6IXPBD@ZA	most used, no proof	?g_pfnErrorReport@@3P6IXPBD@ZA	wrong name	47	00c09920 00c0a250 00c0a300 00c15740 00c157f0 00c16ce0 00c174a0 00c17740 00c17e60 00c17f30 00c18000 00c180d0 00c18270 00c18340 00c18410 00c187a0 00c18870 00c19340 00c1a370 00c1a510 00c1a9c0 00c1de50 00c23370 00c23420 00c29fc0 00c2a090 00c2a150 00c2ce60 00c2cf10 00c31db0 00c322e0 00c325f0 00c326d0 00c392f0 00c394b0 00c39670 00c39830 00c399f0 00c3a330 00c3a420 00c48e00 00c49010 00c4ab90 00c4b060 00c62a50 00c62e60 00c73d90	C:15 C-plan:2 free:30
+0143bb2c	variable	?g_pfnAssertHook@@3P6IXPBD@ZA	most used, no proof	?g_pfnLogSink@@3P6IXPBD@ZA	wrong name	3	00c25a50 00c31a70 00c31b90	free:3
+0143bb2c	variable	?g_pfnAssertHook@@3P6IXPBD@ZA	most used, no proof	?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	stand-in	4	00c191b0 00c328b0 00c35510 00c4c370	free:4
+0143bb2c	variable	?g_pfnAssertHook@@3P6IXPBD@ZA	most used, no proof	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	stand-in	31	00c169d0 00c16b10 00c1db60 00c2ebc0 00c312c0 00c31560 00c31710 00c31810 00c324f0 00c327b0 00c32950 00c355e0 00c388a0 00c38d60 00c48640 00c48860 00c491e0 00c4a1a0 00c4aa40 00c4ac70 00c4b300 00c4b890 00c4c1d0 00c4c440 00c4c6c0 00c4c7a0 00c4c8b0 00c4cab0 00c4cc90 00c4cd80 00c62c70	A:3 C:4 C-plan:1 free:23
+0143bb44	variable	?g_nextMessageSerial@@3JA	most used, no proof	?g_nextInstanceId@@3KA	wrong name	1	00c30840	free:1
+0143bb48	variable	?CODA_Error@@3HA	most used, no proof	?g_lastError_0143bb48@@3JA	stand-in	1	00c3d090	free:1
+0143bc28	variable	?m_ffSourceCommit@CCodaEnvironment@@0IA	most used, no proof	?g_flags_0143bc28@@3KA	stand-in	3	00c40c70 00c40cc0 00c40cf0	C:3
+0143bc2c	variable	?g_pAudioMaster@@3PAUCAudioMaster@@A	most used, no proof	?g_pAudioMaster@@3PAVCAudioMaster@@A	other class or namespace	4	00c705b0 00c708a0 00c70f80 00c71270	A:2 free:2
+0143bc2c	variable	?g_pAudioMaster@@3PAUCAudioMaster@@A	most used, no proof	?g_pCodaSystem@@3PAUCCodaSystem@@A	wrong name	2	00c5b0f0 00c5c360	free:2
+0143bc2c	variable	?g_pAudioMaster@@3PAUCAudioMaster@@A	most used, no proof	?g_pSal@@3PAVCSalPlatform@@A	wrong name	14	00c3c750 00c4d1f0 00c4d340 00c54c10 00c54ea0 00c59960 00c599c0 00c5acb0 00c5b7c0 00c5c800 00c5c880 00c6dba0 00c6e050 00c6e8f0	free:14
+0143bc78	variable	?g_cpuDetected@@3_NA	most used, no proof	?m_bInitialized@CSalCpuInfo@@0_NA	wrong name	1	00c3f9d0	C:1
+0143bc7a	variable	?g_cpuHasMMX@@3_NA	most used, no proof	?m_bHasMMX@CSalCpuInfo@@0_NA	wrong name	1	00c3f9d0	C:1
+0143bc7c	variable	?g_cpuHasSSE@@3_NA	most used, no proof	?g_bUseSimd@@3_NA	wrong name	1	00c74360	free:1
+0143bc7d	variable	?g_cpuHasSSE2@@3_NA	most used, no proof	?m_bHasSSE2@CSalCpuInfo@@0_NA	wrong name	1	00c3f9d0	C:1
+0143bdb0	variable	?g_OpenAL@@3VCSalOpenAL@@A	most used, no proof	?g_AudioContext@@3UCAudioContext@@A	wrong name	1	00c57460	C:1
+0143cd68	variable	?g_osi@@3U_OSVERSIONINFOA@@A	most used, no proof	?g_osi@@3UOSVERSIONINFOA@@A	other class or namespace	1	00cb5180	A:1
+0143e8c0	variable	?g_pszIndicatior@@3PBGB	most used, no proof	?g_scaled_0143e8c0@@3JA	stand-in	1	01224c40	C:1
+0143e8c4	variable	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA	most used, no proof	?g_scaled_0143e8c4@@3JA	stand-in	1	01224c30	C:1
+0143e8e0	variable	?NullCoord@CScriptThing@@1VC3DVector@@A	PDB	?g_ZeroVector@@3VC3DVector@@A	wrong name	4	00d6b240 00d701c0 00d7f880 00e0f4e0	C:4
+0143e8f8	variable	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	PDB	?g_pGameScriptInterface@@3PAUGameCalls@@A	wrong name	2	00d907b0 00d90b30	C:2
+0143e8f8	variable	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	PDB	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	wrong name	4	00daabd0 00e5d110 00e9fba0 00ed76e0	C:1 free:3
+0143e8f8	variable	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	PDB	?g_pScriptTimerManager@@3PAUCTimerManager@@A	wrong name	1	00d9e9e0	A:1
+0143e920	variable	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	PDB	?g_value_0143e920@@3HA	stand-in	1	00cd3ef0	free:1

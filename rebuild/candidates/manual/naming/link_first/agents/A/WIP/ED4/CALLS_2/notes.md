@@ -8,6 +8,10 @@
 
 **Other names.** The names of `g_EmptyCString` 0x0143BB3C, `CODA_Buffers` 0x0143BC00 and `CODA` 0x0143BB58 are the landed names of their initializer rows; the kit does not judge them.
 
+**Tracker moves.** The seven `_$E2` rows go from "split_unknown" to "standin". `_$E2` is the name the compiler gives to every exit destructor; the tracker counts such a name as a stand-in because no PDB has it as the name of one address. The 55 rows of C_ATEXIT_1 were booked the same way. There is no better name, and each of them has one name now instead of two.
+
+**Old table lines that stay.** The builder keeps five lines of old spellings because the text census finds the short name in another file: `CCharString::SaveToFile`, `g_CCharStringInstanceCount`, `CreateSymbolMap`, and `GenerateHeaderFile`, which is also the right name of another function (0x00AE8680). `LEFT.tsv` has them.
+
 ## Left out
 - 0x00AE8810 still calls 0x00998570 by the helper name `GetRelativePathName`; the PDBs have `CAFile::GetRelativeFilePath`. That needs a new line in `CAFile.h`; it goes into the next kit, which changes this header anyway.
 - 0x0122AAA0 (exit destructor of `CNavigatorExternalInterface::AgentLists`): its initializer 0x01224320 defines the list with a stand-in type. Both go together with the right type into a later kit.

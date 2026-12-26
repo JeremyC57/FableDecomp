@@ -16,3 +16,9 @@ for x in sys.argv[1:]:
             k='%08x'%F[bisect.bisect_right(F,a)-1]; s.setdefault(k,0)
     ok=[k for k in s if k in land and re.search(r'\b%s\b'%g,text(k))]
     print('%08x %s: %d rows, %d name it; other landed: %s; not landed: %s'%(a0,g,len(s),len(ok),' '.join(k for k in sorted(s) if k in land and k not in ok) or '-',' '.join(k for k in sorted(s) if k not in land) or '-'))
+    if os.environ.get('DECL'):
+        for k in sorted(s):
+            if k in land and k not in ok:
+                t=text(k).split('\n'); hit=[l.strip()[:150] for l in t if re.search(r'0x0*%x\b'%a0,l,re.I) and ';' in l.split('//')[0]]
+                how=hit[0] if hit else ('header '+' '.join(sorted(set(re.findall(r'#include "engine/(\w+)\.h"','\n'.join(t))))[:9])[:120])
+                print('   ',k,how)

@@ -1,0 +1,19 @@
+function 3246
+function basis PDB 1258
+function basis landed home 1580
+function basis landed home is a stand-in 110
+function basis most used 298
+variable 294
+variable basis PDB 124
+variable basis most used 170
+('function', 'other access letter') names 26 rows 83 Counter({'C': 61, 'free': 14, 'A': 8})
+('function', 'other class or namespace') names 883 rows 1377 Counter({'C': 654, 'free': 569, 'A': 124, 'C-plan': 30})
+('function', 'other type or parameter list') names 438 rows 627 Counter({'C': 429, 'free': 137, 'A': 44, 'C-plan': 17})
+('function', 'stand-in') names 1309 rows 1205 Counter({'C': 767, 'free': 283, 'A': 129, 'C-plan': 26})
+('function', 'wrong name') names 1377 rows 1635 Counter({'C': 859, 'free': 475, 'A': 270, 'C-plan': 31})
+('variable', 'other access letter') names 1 rows 11 Counter({'A': 10, 'free': 1})
+('variable', 'other class or namespace') names 58 rows 103 Counter({'C': 72, 'free': 23, 'A': 7, 'C-plan': 1})
+('variable', 'other type or parameter list') names 15 rows 20 Counter({'C': 16, 'free': 3, 'A': 1})
+('variable', 'stand-in') names 180 rows 240 Counter({'C': 142, 'free': 50, 'A': 46, 'C-plan': 2})
+('variable', 'wrong name') names 193 rows 343 Counter({'C': 164, 'free': 132, 'A': 42, 'C-plan': 5})
+rows in all 4946 Counter({'C': 2687, 'free': 1549, 'A': 618, 'C-plan': 92})
