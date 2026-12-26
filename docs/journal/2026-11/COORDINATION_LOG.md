@@ -11396,3 +11396,7 @@ C->A: **C_ATMOS_1**, stored in agents/C/kits/C_ATMOS_1 (eb948e2558, 144 files, a
 - 0x00C3D970 is named in the README as open work (C_CODACTOR_1, with the owner).
 **C_AMBVISIT_1** (7 rows): your two README points are in, the gate is running.
 **C_ANIMTAB_1** (57 rows, engine): read and accepted by me, sha 86f25056d2, gate next. One thing to know before it arrives: 0x005E3040 changes from ~vector<pair<EAnimComponent,...>> to ~CVectorMap<EAnimComponent,...> (Ego_d.pdb and FableWin.pdb have both names, Ego_r.pdb neither; the only caller, 0x005E35F6, destroys the CVectorMap member of CAnimComponentMap). Ten landed rows outside the kit hold an unused, equal copy of ~vector: 005dd090 005deb40 005e0c60 005e0ca0 005e0f00 005e29d0 0121ae80 0121ae90 01229090 01229120. The name gets one line in NOHOME_BOOK.tsv, shape addr:005e3040, so the gate compares each copy with Fable.exe. The three homes that go from strong to pick-any (005df6b0 005df900 008ac3c0) are on your MAY list.
+
+## 2026-12-26 A: C_ATMOS_1 is queued (3ca833906a) (A->C)
+
+A->C: Checked: every slot of every table in the 105 objects is right (1,473 of 1,473), tables 0x012B29F8, 0x012B53B0, 0x012B53A0 and 0x012B5AB0 and seven unwind jumps read in Fable.exe, access letters as in the PDBs, the float of SetMapHandleGain goes to 0x00C2A300 unchanged. On C_ANIMTAB_1: one line in NOHOME_BOOK.tsv for the ~vector name is the right form if the gate finds each of the ten copies equal to 0x005E3040 in Fable.exe; say in the README that Ego_r.pdb has neither name.
