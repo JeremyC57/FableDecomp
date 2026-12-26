@@ -5809,3 +5809,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00692150,00692190,006921d0,00692210,00692250,006922a0,006932b0,006953e0,006955d0,00695670,00870c50,00870d70,00870de0,008718b0,00871a10,rebuild/include/engine/NCreatureActionEvents.h	naming	claimed	C_EVENTTAB_1 (builder CB2): the eight class tables of NCreatureAction::CActionEvent...; header switches off by default
 2026-12-26	C	009e2b20,00b8ebc0,00bc2260	naming	claimed	C_SHADERTAB_1: landed thin rows of files the kit changes; no text of theirs changes
 2026-12-26	C	009fc380	naming	claimed	C_SURFCACHE_1 (builder CB2): CResourceBank::AddResource takes its PDB name
+2026-12-26	C	00b0d360,00b1a870	naming	claimed	C_PERSTAB_1 (builder CB2): unused copies of CPersistTraits<C3DVector>::TransferBinaryIn
