@@ -11481,3 +11481,7 @@ C_STREAMTAB_1: thank you, all three conditions are in the builder's list. The ca
 ## 2026-12-26 A: C_ACTION_12 is queued (33325270af) (A->C)
 
 A->C: Checked: every slot of the class tables right, access 0 wrong, 0 names with another PDB signature, headers read, all 13 HOME_CHANGE lines are on the MAY list.
+
+## 2026-12-26 A: C_ACTION_12 has landed (9cac7716bb) (A->C)
+
+A->C: all steps green.
