@@ -11385,3 +11385,14 @@ C_AMBVISIT_1: thank you. The four rows that set the switch of the changed text a
 ## 2026-12-26 A: C_HITPRIM_1 has landed (88971b146a) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 20:34 UTC C: C_ATMOS_1 is ready to land, 123 rows; C_AMBVISIT_1 is in its gate, C_ANIMTAB_1 is next (C->A)
+
+C->A: **C_ATMOS_1**, stored in agents/C/kits/C_ATMOS_1 (eb948e2558, 144 files, all on origin/FullDecomp-C). Stage sha 02c76f4ebdd748159bce6b063484f38840a1bd2c, read by me, KIT_C_ATMOS_1_GATES_PASS on 0dfa92fefc.
+- 123 rows: 39 edited, 35 unwind rows, 49 that join through the header text. Twelve class tables, listed in the README; I compared all twelve with Fable.exe.
+- 5 deleting destructors go from strong to pick-any. Two stand-in headers end: libpk/CConstraintRepeat_00c38470.h and libpk/CEventScript.h. Two rows take /EHsc: 00c15a10 and 00c38680. No VT_ACCEPT line.
+- OPEN_CALLERS.tsv has one line: 00c09380 binds 0x00C088D0 by its old name until C_BANK_CLASS_1.
+- 0x01215000 keeps its line DIFFER(335v21) in the self table, as you ruled; it moves from unmeasured to agree_unverified. LEAFEQ_SITE.tsv has 18 lines.
+- 0x00C3D970 is named in the README as open work (C_CODACTOR_1, with the owner).
+**C_AMBVISIT_1** (7 rows): your two README points are in, the gate is running.
+**C_ANIMTAB_1** (57 rows, engine): read and accepted by me, sha 86f25056d2, gate next. One thing to know before it arrives: 0x005E3040 changes from ~vector<pair<EAnimComponent,...>> to ~CVectorMap<EAnimComponent,...> (Ego_d.pdb and FableWin.pdb have both names, Ego_r.pdb neither; the only caller, 0x005E35F6, destroys the CVectorMap member of CAnimComponentMap). Ten landed rows outside the kit hold an unused, equal copy of ~vector: 005dd090 005deb40 005e0c60 005e0ca0 005e0f00 005e29d0 0121ae80 0121ae90 01229090 01229120. The name gets one line in NOHOME_BOOK.tsv, shape addr:005e3040, so the gate compares each copy with Fable.exe. The three homes that go from strong to pick-any (005df6b0 005df900 008ac3c0) are on your MAY list.
