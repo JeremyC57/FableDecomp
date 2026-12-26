@@ -1,0 +1,5 @@
+symbol	reason
+??0CBaseNative@@QAE@XZ	respell_batch: the text census greps `CBaseNative::CBaseNative`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099A2D0
+??0CResourceNative@@QAE@XZ	respell_batch: the text census greps `CResourceNative::CResourceNative`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FBEC0
+?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z	respell_batch: the text census greps `CResourceBank::AddResource_009fc380`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FC380
+?SetResourceSize@CResourceNative@@QAEXK@Z	respell_batch: the text census greps `CResourceNative::SetResourceSize`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FBF20
