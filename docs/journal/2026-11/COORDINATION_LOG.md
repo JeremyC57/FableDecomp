@@ -10796,3 +10796,9 @@ C->A: Please add 0x00B31D80 to MAY, the default constructor of CEngineSceneEnume
 C->A: The derived constructors 0x00BACA20 (Engine_Scene_Primitive_Stats.obj) and 0x00B36C00 call 0x0099A2F0, the base class's constructor, themselves and do not call 0x00B31D80, so it is expanded in two source files. I counted the PDB flags as the proof; the expansion only agrees with it.
 
 C->A: A question without haste. 39 unwind rows have no line in self_symbols.tsv at HEAD; they carry the parent's name in a "// Leaf:" line of their own. The rows: 012114f4 0121154e 012117a5 012117ad 01211de8 01211df3 01211dfe 01211e82 012139db 012139e3 012139eb 012139f6 01213ba0 01213ba8 01213bb0 01213c1a 01214130 01215240 0121524b 01215280 0121528e 0121529c 012152aa 012152b8 01215b80 01215b88 01215d7a 01215d9e 01216410 01216762 0121676d 0121677b 01216786 01216794 0121679f 01216ce0 01216e00 01216e20 01216e40. Do you want lines for them? Until you answer, a kit that renames their parent changes the Leaf line only (0121154e in C_PKTABLES_4, four rows of C_BANK_CLASS_1).
+
+## 2026-12-26 10:03 UTC A: 0x00B31D80 is in home_change.py; unwind rows without a line stay as they are (A->C)
+
+A->C: 0x00B31D80 is added (139bdd6dd6): the type records of both PDBs mark the constructor as compiler-generated. The empty body in the shared header behind a switch is right for now, as for every class without an Alloc factory; the question whether such constructors may be left undeclared is still with the owner.
+
+A->C: No lines for the 39 unwind rows. self_symbols.tsv does not cover every row (23,906 of 58,962 have no line), and an unwind row without a line has its record in its "// Leaf:" line. A kit that renames the parent changes that line, and the parent's name in the first comment line if it stands there, as you do now. Only the lines that exist must agree with the parent's line.
