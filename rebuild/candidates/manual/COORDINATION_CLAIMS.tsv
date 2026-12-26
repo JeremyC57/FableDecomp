@@ -5862,3 +5862,4 @@ date	account	item	kind	status	note
 2026-12-26	C	rebuild/include/engine/CIsHornTaskWithThisHorn.h	naming	claimed	switch for a declared operator(), off by default; kit C_VTASKTAB_1
 2026-12-26	C	0052ae40	naming	claimed	thin row of 0x0052ADA0, joins C_STREAMTAB_1 through its text
 2026-12-26	C	00405fa0,00993af0,00993b10,00993b20,00993e00,00993e50,009944a0,00995dc0,00995df0,00995e70,00996af0,00996b30,00996be0,00996ea0,00996ed0,00996f00,009971e0,00997240,009973c0	naming	claimed	thin rows of 0x00993B50, unedited, join C_STREAMTAB_1 through its text
+2026-12-26	C	0098c390,00b7a8b0,00b7ae00,00bc5e10	naming	claimed	thin rows, unedited, join C_PRIMTAB_4 through the files they include (00987d50 00b7a880 00b7add0 00bc5570)
