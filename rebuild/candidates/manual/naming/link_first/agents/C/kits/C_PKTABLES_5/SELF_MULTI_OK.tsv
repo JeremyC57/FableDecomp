@@ -1,0 +1,52 @@
+symbol	address	reason
+??1CHashedRowItem@@UAE@XZ	01212680	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F550.
+??1CHashedRowItem@@UAE@XZ	00c1f550	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F550.
+??1CHashedListItem@@UAE@XZ	012126a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F5A0.
+??1CHashedListItem@@UAE@XZ	00c1f5a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F5A0.
+??1CHashedTableItem@@UAE@XZ	012126c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F5F0.
+??1CHashedTableItem@@UAE@XZ	00c1f5f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F5F0.
+??0CKeyedItem@@QAE@J@Z	01212700	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F720.
+??0CKeyedItem@@QAE@J@Z	00c1f720	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F720.
+??0CKeyedRowItem@@QAE@J@Z	01212720	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F7E0.
+??0CKeyedRowItem@@QAE@J@Z	00c1f7e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F7E0.
+??0CKeyedListItem@@QAE@J@Z	01212740	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F8A0.
+??0CKeyedListItem@@QAE@J@Z	00c1f8a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F8A0.
+??0CKeyedTableItem@@QAE@J@Z	01212760	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F960.
+??0CKeyedTableItem@@QAE@J@Z	00c1f960	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F960.
+??0CHashedRowItem@@QAE@K@Z	01212780	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FA20.
+??0CHashedRowItem@@QAE@K@Z	00c1fa20	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FA20.
+??0CHashedListItem@@QAE@K@Z	012127a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FB00.
+??0CHashedListItem@@QAE@K@Z	00c1fb00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FB00.
+??0CHashedTableItem@@QAE@K@Z	012127c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FBE0.
+??0CHashedTableItem@@QAE@K@Z	00c1fbe0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FBE0.
+??0CNamedRowItem@@QAE@ABVCString@@K@Z	012127e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FCC0.
+??0CNamedRowItem@@QAE@ABVCString@@K@Z	00c1fcc0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FCC0.
+??0CNamedRowItem@@QAE@ABVCString@@K@Z	012127e8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FCC0.
+??0CNamedListItem@@QAE@ABVCString@@K@Z	01212800	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FD60.
+??0CNamedListItem@@QAE@ABVCString@@K@Z	00c1fd60	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FD60.
+??0CNamedListItem@@QAE@ABVCString@@K@Z	01212808	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FD60.
+??0CNamedTableItem@@QAE@ABVCString@@K@Z	01212820	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FE00.
+??0CNamedTableItem@@QAE@ABVCString@@K@Z	00c1fe00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FE00.
+??0CNamedTableItem@@QAE@ABVCString@@K@Z	01212828	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FE00.
+??1CKeyedRowItem@@UAE@XZ	01212840	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FF20.
+??1CKeyedRowItem@@UAE@XZ	00c1ff20	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FF20.
+??1CKeyedListItem@@UAE@XZ	01212860	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FF90.
+??1CKeyedListItem@@UAE@XZ	00c1ff90	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1FF90.
+??1CKeyedTableItem@@UAE@XZ	01212880	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20000.
+??1CKeyedTableItem@@UAE@XZ	00c20000	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20000.
+??1CNamedRowItem@@UAE@XZ	012128a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C200D0.
+??1CNamedRowItem@@UAE@XZ	00c200d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C200D0.
+??1CNamedRowItem@@UAE@XZ	012128a8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C200D0.
+??1CNamedListItem@@UAE@XZ	012128c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20150.
+??1CNamedListItem@@UAE@XZ	00c20150	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20150.
+??1CNamedListItem@@UAE@XZ	012128c8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20150.
+??1CNamedTableItem@@UAE@XZ	012128e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C201D0.
+??1CNamedTableItem@@UAE@XZ	00c201d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C201D0.
+??1CNamedTableItem@@UAE@XZ	012128e8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C201D0.
+?Update@CInstanceRegistry@@QAEXXZ	012137ed	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2BCA0.
+?Update@CInstanceRegistry@@QAEXXZ	00c2bca0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2BCA0.
+??0CHashedItem@@QAE@K@Z	00c1f640	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F640; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CHashedItem@@QAE@K@Z	012126e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1F640; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CNamedItem@@QAE@ABVCString@@K@Z	00c20230	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20230; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CNamedItem@@QAE@ABVCString@@K@Z	012129d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20230; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CNamedItem@@QAE@ABVCString@@K@Z	012129d8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C20230; its name does not change, the row had no line in self_symbols.tsv at HEAD.
