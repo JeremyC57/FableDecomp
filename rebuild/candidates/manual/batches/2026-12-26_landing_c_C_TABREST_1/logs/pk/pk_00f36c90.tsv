@@ -1,0 +1,5 @@
+# leaf ??1CDynamicObjectHeapBase@@UAE@XZ  source_a=yes  
+EQ	EQ	00f36c60	b,c	strong	34	34	n	n	??0CDynamicObjectHeapBase@@QAE@XZ
+EQ	EQ	00f36ca0	b,c	strong	17	17	n	n	?RefCountedRelease@CDynamicObjectHeapBase@@QAEXXZ
+EQ	EQ	00f36cc0	b,c	strong	43	43	n	n	?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ
+EQ	EQ	00f36cf0	b,c	pickany	31	31	n	y	??_GCDynamicObjectHeapBase@@UAEPAXI@Z

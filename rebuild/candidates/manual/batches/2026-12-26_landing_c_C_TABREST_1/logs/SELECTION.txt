@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00458b9d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHeroCombatDef@@UAE@XZ
+SELECTION_CHANGE 006768d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureDef@@UAEPAXI@Z
+SELECTION_CHANGE summary: 15 rows measured, 13 unchanged, 2 changed, 0 not measured

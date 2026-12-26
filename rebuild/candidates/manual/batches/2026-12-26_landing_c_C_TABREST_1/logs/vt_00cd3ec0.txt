@@ -1,0 +1,5 @@
+00cd3ec0.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 3 OK notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  END next dword 00630073 is in .text but no manifest function start (A4.1)
+GATE2 OK

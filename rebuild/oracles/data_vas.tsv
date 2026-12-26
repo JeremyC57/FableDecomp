@@ -6170,7 +6170,7 @@ va	section	kind	evidence
 0x0143E958	.data	bound	?healthHigh@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B (witness 00e99470)
 0x0143E95C	.data	bound	?$S1@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4IA (witness 00e99470)
 0x0143E960	.data	bound	?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA (witness 00eee8b0)
-0x0143E964	.data	bound	?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A (witness 00f36c60)
+0x0143E964	.data	bound	?HeapList@CDynamicObjectHeapBase@@1PAV1@A (witness 00f36c60)
 0x0143E968	.data	bound	?g_HeadlessRendering@@3DA (witness 00f37390)
 0x0143E970	.data	bound	?TotalDecompressTime@CRangeCompressor@@0NA (witness 00f39ed0)
 0x0143E978	.data	bound	?TotalDecompressData@CRangeCompressor@@0JA (witness 00f39ed0)

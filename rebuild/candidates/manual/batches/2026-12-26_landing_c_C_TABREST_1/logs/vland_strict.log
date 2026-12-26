@@ -1,0 +1,27 @@
+addr       parity           behav  name
+006768c0   MATCH            PASS   GetSizeofClass
+00f36c60   RELOCATION_MATCH PASS   CDynamicObjectHeapBase
+00f36cc0   RELOCATION_MATCH PASS   RefCountedReleaseAllHeaps
+
+WINS: 3
+  006768c0 MATCH CCreatureDef::?GetSizeofClass@CCreatureDef@@UAEKXZ
+  00f36c60 RELOCATION_MATCH CDynamicObjectHeapBase::??0CDynamicObjectHeapBase@@QAE@XZ
+  00f36cc0 RELOCATION_MATCH CDynamicObjectHeapBase::?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ
+addr       parity           behav  name
+00cd3ec0   RELOCATION_MATCH PASS   ~CScriptDefinitionManager
+00f36c90   RELOCATION_MATCH PASS   ~CDynamicObjectHeapBase
+00f36cf0   WARN STANDIN_LEAF ??_GCDynamicObjectHeapBase@@UAEPAXI@Z (catalog CDynamicObjectHeapBase::~CDynamicObjectHeapBase; names another function)
+00f36cf0   RELOCATION_MATCH PASS   ~CDynamicObjectHeapBase
+
+WINS: 3
+  00cd3ec0 RELOCATION_MATCH CScriptDefinitionManager::??1CScriptDefinitionManager@@UAE@XZ
+  00f36c90 RELOCATION_MATCH CDynamicObjectHeapBase::??1CDynamicObjectHeapBase@@UAE@XZ
+  00f36cf0 RELOCATION_MATCH CDynamicObjectHeapBase::??_GCDynamicObjectHeapBase@@UAEPAXI@Z
+addr       parity           behav  name
+00cd3ee0   WARN STANDIN_LEAF ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z (catalog NullFunction; names another function)
+00cd3ee0   MATCH            PASS   NullFunction
+00f36ca0   MATCH            PASS   RefCountedRelease
+
+WINS: 2
+  00cd3ee0 MATCH NullFunction::?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z
+  00f36ca0 MATCH CDynamicObjectHeapBase::?RefCountedRelease@CDynamicObjectHeapBase@@QAEXXZ

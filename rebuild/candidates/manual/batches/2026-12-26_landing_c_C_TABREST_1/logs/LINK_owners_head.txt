@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00cd4330.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager::CScriptDefinitionManager(void)" (??0CScriptDefinitionManager@@QAE@XZ) already defined in 00cd3f00.obj
+00f36cc0.obj : error LNK2005: "public: void __thiscall CDynamicObjectHeapBase::RefCountedRelease(void)" (?RefCountedRelease@CDynamicObjectHeapBase@@QAEXXZ) already defined in 00f36ca0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_TABREST_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

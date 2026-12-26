@@ -1,0 +1,19 @@
+# leaf ??0CCreatureDef@@QAE@XZ  source_a=yes  
+NEQ	NEQ	0042d9e0	b	pickany	23	29	n	n	??0CDefClassBase@@QAE@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NEQ	NEQ	0044c32d	c	pickany	29	18	n	n	??0CCreatureStatsDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailMap@UCStatWeightNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCWoundMorphs@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCWoundMorphs@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCRandomAppearanceMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCRandomAppearanceMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCExpressionSet@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCExpressionSet@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCCreatureStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailMap@UCPhonemeAnimNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCDefString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CWoundMorphs@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CExpressionSet@@QAE@XZ
+NEQ	NEQ	0045326d	b	pickany	54	25	n	n	??0CHeroAbilityStatWeight@@QAE@XZ

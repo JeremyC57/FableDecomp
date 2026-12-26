@@ -1,0 +1,6 @@
+??1CHeroAbilityStatWeight@@QAE@XZ	004517a4
+?CCreatureDef_GetSizeofClass@@YIHXZ	006768c0
+?CCreatureDef_dtor@@YIXPAVCCreatureDef@@@Z	006768f0
+?CCreatureDef_scalar_deleting_destructor@@YIPAXPAVCCreatureDef@@HI@Z	006768d0
+?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SAXXZ	00f36cc0
+?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A	0143e964

@@ -1,40 +1,37 @@
-// CScriptDefinitionManager::CScriptDefinitionManager() -- base CDefinitionManager(CWideString(L"script.bin"), callback) then this class's vtable
+// CScriptDefinitionManager::CScriptDefinitionManager() -- the definition manager of the script definitions: compiled file "script.bin" and an empty error callback
+// Leaf: ??0CScriptDefinitionManager@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3F00, length 55 bytes.
-// Leaf: ??0CScriptDefinitionManager
 // Retail bytes: push ecx ; push esi ; mov esi,ecx ; push offset L"script.bin" ; lea ecx,[esp+8] ; call CWideString::CWideString ; push offset callback ;
 //               lea eax,[esp+8] ; push eax ; mov ecx,esi ; call CDefinitionManager::CDefinitionManager ; lea ecx,[esp+4] ; call CWideString::~CWideString ;
 //               mov dword ptr [esi],offset vftable(0x012C2648) ; mov eax,esi ; pop esi ; pop ecx ; ret
-// Callees: CWideString::CWideString(const wchar_t*) @ 0x0099B6B0, CDefinitionManager::CDefinitionManager(const CWideString&,
-// void (__fastcall*)(const CCharString&)) @ 0x009B0470, CWideString::~CWideString @ 0x0099B510; the callback @ 0x00CD3EE0 is an empty
-// function (`ret`); the literal at 0x012C2654 is L"script.bin". The vtable 0x012C2648 belongs to the no-RTTI script module.
-// Shape: the file name comes from an inline helper returning the CWideString by value, so it is built in the one-word
-// frame before the callback is pushed and its address re-derived for the call (a bare temporary pushes the trailing
-// argument first); the temporary dies right after the base constructor, before the derived vtable store.
-#include <stddef.h>
-// Header debt: engine/CDefinitionManager.h declares no constructor, so the base is modelled locally as this constructor sees it.
+// Callees: CWideString::CWideString 0x0099B6B0, CDefinitionManager::CDefinitionManager 0x009B0470, CWideString::~CWideString 0x0099B510. The callback is
+//   ErrorCallback 0x00CD3EE0, an empty function; the text at 0x012C2654 is L"script.bin". The table 0x012C2648 has three slots and no RTTI.
+// One file: the destructor 0x00CD3EC0, ErrorCallback 0x00CD3EE0, this constructor and the deleting destructor 0x00CD4330 (which has the destructor
+//   expanded) belong to one class; the three others are thin rows of this file. VC7.1 writes the class table and the deleting destructor here.
+// Shape: the file name comes from an inline helper that returns the CWideString by value, so it is built in the one-word
+//   frame before the callback is pushed (a bare temporary pushes the last argument first); it dies right after the base constructor.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CTOR
+#include "fable_string.h"
+#include "engine/CScriptDefinitionManager.h"
 
-class CCharString;
-class CWideString { public:
-    wchar_t* m_pData;
-    CWideString(const wchar_t* text);          // 0x0099B6B0
-    ~CWideString();                            // 0x0099B510
-};
+void __fastcall ResetGlobalScriptDef();                     // 0x00CBEEB0
 
-class CDefinitionManager {                     // CDefinitionManager as this constructor sees it
-public:
-    virtual void v00();
-    CDefinitionManager(const CWideString& fileName, void (__fastcall* callback)(const CCharString&));   // 0x009B0470
-};
+CScriptDefinitionManager::~CScriptDefinitionManager()       // 0x00CD3EC0
+{
+    ResetGlobalScriptDef();
+}
+
+void __fastcall CScriptDefinitionManager::ErrorCallback(const CCharString&)   // 0x00CD3EE0
+{
+}
 
 static inline CWideString ScriptDefinitionFileName() { return CWideString(L"script.bin"); }
-
-class CScriptDefinitionManager : public CDefinitionManager { public:   // vtable 0x012C2648
-    virtual void v00();
-protected:
-    static void __fastcall ErrorCallback(const CCharString& message);   // 0x00CD3EE0 (empty; Ego_r ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z)
-public:
-    CScriptDefinitionManager();
-};
 
 CScriptDefinitionManager::CScriptDefinitionManager()
     : CDefinitionManager(ScriptDefinitionFileName(), &ErrorCallback)

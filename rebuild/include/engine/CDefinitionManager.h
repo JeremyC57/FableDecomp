@@ -98,6 +98,9 @@ public:
     static void __fastcall SetCompiledDefDirectory(const CWideString& directory) { CompiledDefDirectory = directory; }
     static void __fastcall SetUsingCompiledDefs(bool value) { g_bLoadBinaryDefinitions = value; }
 #endif
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CTOR   // opt-in (kit C_TABREST_1, row 0x00CD3F00): declaration only; the spelling of Ego_r.pdb and FableWin.pdb
+    CDefinitionManager(const CWideString& compiledFileName, void (__fastcall* errorCallback)(const CCharString&));   // 0x009B0470
+#endif
     virtual ~CDefinitionManager();
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23
     // Both original complete records/PUBLICs; select existing INSTANTIATEDEF for its genuine nested records.

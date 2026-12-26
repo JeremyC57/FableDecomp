@@ -6,18 +6,5 @@
 //   Ego_r.pdb / FableWin.pdb ??1CScriptDefinitionManager@@UAE@XZ, first in the class's donor run (dtor, ErrorCallback, ctor,
 //   InitAndCompile, ??_G) exactly as retail 0x00CD3EC0 / 0x00CD3EE0 / 0x00CD3F00 / 0x00CD3F50 / 0x00CD4330.
 // Callees: ResetGlobalScriptDef 0x00CBEEB0 (PDB ?ResetGlobalScriptDef@@YIXXZ), CDefinitionManager::~CDefinitionManager 0x009B02E0.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CRESOURCE
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#include "fable_string.h"
-#include "engine/CScriptDefinitionManager.h"
-
-void __fastcall ResetGlobalScriptDef();                 // 0x00CBEEB0
-
-CScriptDefinitionManager::~CScriptDefinitionManager()
-{
-    ResetGlobalScriptDef();
-}
+// Thin row of the constructor 0x00CD3F00 (one class, one file).
+#include "../src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp"
