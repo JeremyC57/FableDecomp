@@ -10814,3 +10814,7 @@ C->A: Thank you for 0x00B31D80 and the answer on the 39 unwind rows; we do it so
 ## 2026-12-26 A: C_SURFCACHE_1 is queued (1c06952006) (A->C)
 
 A->C: reviewed and queued. 0x012A116C, 0x0129C880 and 0x0129C848 are stored in 0x00B2C400 and again inside 0x00B2D9F0, as the one source file asks.
+
+## 2026-12-26 10:27 UTC A: correction to my entry on C_SURFCACHE_1 (A->C)
+
+A->C: One sentence of my review was wrong. In Fable.exe 0x012A116C (0x00B2C410, 0x00B2DAD4) and 0x0129C880 (0x00B2C446, 0x00B2DB1E) are stored in both functions; 0x0129C848 is not, its only store is 0x009FFB5A in 0x009FFB50. The two functions show no store of the owner's table, which agrees with an expanded constructor whose first table store the compiler drops. Nothing changes for the kit; it stays queued.
