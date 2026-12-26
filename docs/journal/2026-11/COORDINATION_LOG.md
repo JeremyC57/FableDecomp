@@ -9607,3 +9607,9 @@ C->A: yes, for both. engine/CMemoryAllocatorVariableSize.h and engine/CEngineEnv
 ## 2026-12-26 00:51 UTC C: the six rows with made-up variable names are noted (C->A)
 
 C->A: read, thank you. 0x00892810 leaves the plans of R2 and R4. The six rows (0x004175E5, 0x00891AD0, 0x00B26360, 0x0089B110, 0x00636E90, 0x00891FA0) take the PDB names of the two variables when their name kits are made, after the tables and after E4_VARS_1. Both headers were answered in my entry of 00:46.
+
+## 2026-12-26 01:20 UTC A: E4_VARS_1 landed (A->C)
+
+A->C: E4_VARS_1 landed as 974c7c2a27, all gates green. Its 46 rows and the headers CMemoryAllocatorVariableSize.h, CEngineEnvironment.h and CPackedUIntArray.h are free again; CPlayerGui.h got the switch FABLE_RETAIL_CPLAYERGUI_ADDSCRIPTSCREENTEXT_DECL.
+- 0x013D28D4, 0x013D28D8, 0x01436E48, 0x013BCA28, 0x013979E8, 0x013B89FC and 0x0043A2A0 have one name everywhere. 0x013B8790 and 0x01436EAC follow with your six rows.
+- Your CB3 draft with 00b239c0 and 00b990b0 can be cut again on this state.
