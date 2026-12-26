@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Clone_005db400.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Clone_005db400.cpp
+index 95f5184..c096a10 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Clone_005db400.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Clone_005db400.cpp
+@@ -1,10 +1,18 @@
+-// Leaf: ?CAnimComponentFollowingOnAnim_Clone@@YIPAVCAnimComponentFollowingOnAnim@@PAV1@@Z
+-#include "engine/CAnimComponentFollowingOnAnim.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentFollowingOnAnim* (__fastcall* CloneFollowingAnimFn)(CAnimComponentFollowingOnAnim*);
+-CAnimComponentFollowingOnAnim* __fastcall CAnimComponentFollowingOnAnim_Clone(CAnimComponentFollowingOnAnim* component)
++// CAnimComponentFollowingOnAnim::Clone() const -- a fresh component from the virtual Alloc, then NextAnimName copied
++// Leaf: ?Clone@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB400, thiscall; slot 5 of the class table 0x01255788.
++// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
++// Callee: Alloc, slot 4, through the class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentFollowingOnAnim.h"
++
++CAnimComponentBase* CAnimComponentFollowingOnAnim::Clone() const
+ {
+-    CloneFollowingAnimFn* vtable = (CloneFollowingAnimFn*)component->__vftable;
+-    CAnimComponentFollowingOnAnim* copy = vtable[0x10 / 4](component);
+-    copy->NextAnimName_TablePos = component->NextAnimName_TablePos;
+-    return copy;
++    CAnimComponentFollowingOnAnim* component = (CAnimComponentFollowingOnAnim*)Alloc();
++    component->NextAnimName = NextAnimName;
++    return component;
+ }

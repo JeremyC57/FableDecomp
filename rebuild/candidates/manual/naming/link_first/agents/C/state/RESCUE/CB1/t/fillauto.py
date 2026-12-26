@@ -36,7 +36,7 @@ if re.search(r'NONAME lines 0',ap): A['NONAMEX']='none.'
 if len(rd(kd+'/LEFT.tsv').splitlines())<=1: A['LEFTX']='No line: all %d rows proved.'%n
 if re.search(r'gained 0',(re.search(r'7b: .*',rd(L+'/pm/chain_%s.out'%K)) or [''])[0]): A['STEP7B']='No unresolved name and no double definition is gained.'
 v=rd(L+'/pm/vtown_%s.out'%K); m=re.search(r'step6 \S+: (\d+) objects with class tables, exit 0',s5)
-if m and v and not re.search(r'\bBAD\b',v): A['TABLES']='%s objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.'%m[1]
+if m and v and not re.search(r'\bBAD\b',v): A['TABLES']='%s objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).'%m[1]+(' Each table that leaves a row has its line in VT_GONE.tsv.' if os.path.exists(os.environ['KITS']+'/'+sys.argv[1]+'/VT_GONE.tsv') else '')
 al=set(open(L+'/v12/%s.lst'%K).read().split()); jn=[a for a in own if a not in al and not a.startswith('01')]
 A['THINJOIN']=('%d of the rows (%s) are not edited: they include a file that is.'%(len(jn),J(jn))) if jn else ''
 for a in sys.argv[2:]:

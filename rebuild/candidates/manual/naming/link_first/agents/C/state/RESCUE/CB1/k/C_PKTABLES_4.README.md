@@ -1,6 +1,6 @@
 # C_PKTABLES_4: the sound event manager, its event triggers and its stream queues write whole class tables
 
-Account C link-first kit, 105 rows. 52 are edited. 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 109 rows. 52 are edited. 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -130,6 +130,8 @@ The kit needs no kit that waits: the shared headers it uses are landed (C_PKLIST
 
 Headers that another kit of account C changes too, with the order: libpk/CSoundEventManager.h (before C_PKTABLES_7, C_BANK_CLASS_1).
 
+**The table of the interface.** The object of 0x00C19E40 also holds the table of `LHA::CEventTriggers`, the base class: 0x012B2F68, eight pure slots, stored at 0x00C19E62 by its constructor 0x00C19E60, which has no row. No row bound it at HEAD. TABLE_CHANGES.tsv binds `??_7CEventTriggers@LHA@@6B@` to it, and VT_ACCEPT.tsv has the record for the row: no landed row binds the address, there is no type descriptor, and every slot was read and is equal.
+
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
@@ -176,10 +178,11 @@ These rows include the file that emits their function, and have no code of their
 **Open work.** - The class table 0x012B1AA0 keeps its name with an address here; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1.
 - An entry that `PKCEventTriggers::Find` returns has two landed names: `CNamedEntry` with `CSoundDriverList` here, `CItem` with `CItemTable` in libpk/CItem.h. The second pair is the one held to be right, because the entries are built by the constructors of these classes; that is naming work for a later kit.
 - 0x00C094A0 (the constructor of the sound system) and the unwind rows of its file keep local models of two classes whose tables are wrong at HEAD too: 0x012B1E24 (1 slot of 15, slot 0 is `CSoundSystem::Process` 0x00C09270, not a deleting destructor) and 0x012B1C98 (1 slot of 17, slot 0 is the list's `IsEqual` 0x00C0A220). The kit only changes the types of two members in this row. C_BANK_CLASS_1 cures both, the first with the shared class of libpk/CSoundSystemOwner.h; until then both have a line in VT_ACCEPT.tsv, and the two tables do not count as finished.
+- `CRequestWorker` and `CStreamRequestWorker` have no shared header. 0x00C26CD0 and 0x00C27130 keep a class of their own for them, and so do the landed constructors 0x00C26C10 and 0x00C27070. Here the rows only take the name of the class. The four rows go together into a later names kit, which gives the two classes a shared header.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the sound event manager, its event triggers and its stream queues write whole class tables, 105 rows
-- Body: 105 rows, 52 of them edited. The sound event manager, the event triggers, the pooled resource and the two stream queues of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the manager and of the event triggers have the names of LHA::CEngine and LHA::CEventTriggers from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the sound event manager, its event triggers and its stream queues write whole class tables, 109 rows
+- Body: 109 rows, 52 of them edited. The sound event manager, the event triggers, the pooled resource and the two stream queues of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the manager and of the event triggers have the names of LHA::CEngine and LHA::CEventTriggers from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

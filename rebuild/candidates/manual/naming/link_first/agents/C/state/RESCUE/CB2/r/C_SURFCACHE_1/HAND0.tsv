@@ -4,3 +4,5 @@
 00b2c400	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z	00b2c400
 00b2d9f0	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b2d9f0
 00b2ee00	?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z	??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00
+009fc380	?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fc380
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380

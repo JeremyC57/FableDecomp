@@ -1,0 +1,160 @@
+diff --git a/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h b/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h
+index 408d668..ec3c6b1 100644
+--- a/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h
++++ b/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h
+@@ -1,6 +1,30 @@
+ #ifndef FABLE_ENGINE_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_H
+ #define FABLE_ENGINE_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_H
+-#ifdef FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
++#if defined(FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_CLASS_BODIES)
++// Opt-in (row 0x00667450 CThingCreatureBase::ReactToGenericStrike, off by default): the class as both PDBs have it, with the bodies that stand
++// in the class: Ego_r.pdb and FableWin.pdb have them in thing_creature_base.obj, while Initialise and FinishAction stand in
++// combat_action_generic_response.obj. The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++// Class table 0x0125AEDC (81 slots); 0x138 bytes in Fable.exe.
++#include "engine/CIntelligentPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/CCombatActionBase.h"
++class CCombatAction_GenericResponseToExplosion : public CCombatActionBase {
++public:
++    CCombatAction_GenericResponseToExplosion(CThingCreatureBase& creature, CThing& explosion, const C3DVector& point_of_hit, const C3DVector& hit_dir)
++        : CCombatActionBase(creature, 250, CSoundPair()), PExplosion(&explosion), PointOfHit(point_of_hit), HitDir(hit_dir), FlipFacing(false) { }   // 0x0066A5B0
++    virtual void Initialise();                                 // slot 12 0x00867200
++    virtual void FinishAction();                               // slot 4 0x00867D20
++    virtual bool IsUsingAnimationMovement() const { return true; }              // slot 57 0x0066A650
++    virtual bool IsOverrideableByActionOfSamePriority() const { return true; }  // slot 24 0x0066A660
++private:
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericResponseToExplosion(*this); }   // slot 11 0x0066A7B0
++    CIntelligentPointer<CThing> PExplosion;                    // +0x114
++    C3DVector PointOfHit;                                      // +0x11C
++    C3DVector HitDir;                                          // +0x128
++    bool FlipFacing;                                           // +0x134
++};
++FABLE_STATIC_ASSERT_AT(1, sizeof(CCombatAction_GenericResponseToExplosion) == 0x138);
++#elif defined(FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION)
+ // Retail opt-in (Codex pass 11 consolidation 2): the retail CCombatAction_GenericResponseToExplosion model (row 0x00667450 CThingCreatureBase::ReactToGenericStrike); see below.
+ #include "engine/CCombatActionBase.h"
+ // Original TPI0x3c03e, native size138: PExplosion114, PointOfHit11c, HitDir128, FlipFacing134.
+diff --git a/b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h
+new file mode 100644
+index 0000000..c9d4cf1
+--- /dev/null
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h
+@@ -0,0 +1,20 @@
++#ifndef FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVER_H
++#define FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVER_H
++// CCombatAction_GenericStrikeResponseKnockdownRecover : CCombatAction_GenericStrikeResponseKnockdownRecoverBase. Class table 0x0127191C (81 slots), 0x118 bytes; Ego_r.pdb 0x130.
++// Names and signatures: Ego_r.pdb and FableWin.pdb. The bodies stand in the class: both PDBs have them in the objects of the users
++// (tc_resurrection_item), while the class's own source file is combat_action_generic_response.
++// The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++#ifndef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#endif
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
++class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
++public:
++    CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(creature, flip) { }   // 0x007F05C0
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericStrikeResponseKnockdownRecover(*this); }   // slot 11 0x007F0660
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecover) == 0x118);
++
++#endif // FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVER_H
+diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+index 91e18e2..98bb13f 100644
+--- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+@@ -15,6 +15,17 @@
+ class CCombatAction_GenericStrikeResponseKnockdownRecoverBase:public CCombatActionBase {
+ public:
+     virtual void Initialise();
++#ifdef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++    // Opt-in: the other own virtual functions (Ego_r.pdb and FableWin.pdb, class table 0x01271BAC) and the constructor. No layout change.
++    virtual void FinishAction();                               // slot 4 0x00866E80
++    virtual void FrameUpdate();                                // slot 56 0x00866D80
++    virtual long GetAnimationTransitionInTime() const { return 0; }   // slot 8 0x007F05E0
++    virtual bool IsActionReadyForInterruption() const;         // slot 27 0x00865DD0
++    virtual bool IsToEvadeAllHits() const;                     // slot 45 0x00865B30
++    virtual bool IsOverrideableByActionOfSamePriority() const; // slot 24 0x00865B40
++    virtual void OnAnimationLoaded();                          // slot 68 0x00865D40
++    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& creature, bool flip);   // 0x00867AF0
++#endif
+ private:
+     bool CanBeHit;
+     bool Flip;
+diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h
+index c250451..6e4eec0 100644
+--- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h
+@@ -9,6 +9,21 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
++#ifdef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVERFROMDEATH_CLASS
++// Opt-in: the class with its base and its virtual functions; class table 0x01271A64 (81 slots). Names and signatures: Ego_r.pdb and
++// FableWin.pdb. The bodies stand in the class: both PDBs have them in tc_resurrection_item.obj, while FinishAction stands in
++// combat_action_generic_response.obj. The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h"
++class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath : public CCombatAction_GenericStrikeResponseKnockdownRecover {
++public:
++    CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecover(creature, flip) { }
++    virtual void FinishAction();                               // slot 4 0x00866FB0
++    virtual bool IsPreventingQuickAccessItemUsage() const { return true; }   // slot 39 0x007F0630
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(*this); }   // slot 11 0x007F06D0
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
++#else
++
+ #pragma pack(push, 1)
+ class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath {
+ public:
+@@ -30,5 +45,6 @@ public:
+ 
+ FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
+ FABLE_STATIC_ASSERT(offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath, __vftable) == 0x0);
++#endif
+ 
+ #endif // FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERFROMDEATH_H
+diff --git a/b/rebuild/include/engine/CCombatAction_RecoverFromStunned.h b/rebuild/include/engine/CCombatAction_RecoverFromStunned.h
+new file mode 100644
+index 0000000..71a1dae
+--- /dev/null
++++ b/rebuild/include/engine/CCombatAction_RecoverFromStunned.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_ENGINE_CCOMBATACTION_RECOVERFROMSTUNNED_H
++#define FABLE_ENGINE_CCOMBATACTION_RECOVERFROMSTUNNED_H
++// CCombatAction_RecoverFromStunned : CCombatAction_GenericStrikeResponseKnockdownRecoverBase. Class table 0x0127851C (81 slots), 0x118 bytes; Ego_r.pdb 0x130.
++// Names and signatures: Ego_r.pdb and FableWin.pdb. The bodies stand in the class: both PDBs have them in the objects of the users
++// (creature_modes), while the class's own source file is combat_action_generic_response.
++// The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++#ifndef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#endif
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
++class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
++public:
++    CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(creature, flip) { }   // 0x008AE1B0
++    virtual void Initialise();                                 // slot 12 0x00866CE0
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_RecoverFromStunned(*this); }   // slot 11 0x008AE330
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_RecoverFromStunned) == 0x118);
++
++#endif // FABLE_ENGINE_CCOMBATACTION_RECOVERFROMSTUNNED_H
+diff --git a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+index d785d94..6a2fd04 100644
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -220,6 +220,11 @@ public:float GetDazedHealthThreshold()const;                              // 0x0
+ public:
+  void SetHealth(float health){Health=health;}
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISABLETORECOVERFROMSTUNNED
++public:
++ // Opt-in (row 0x008DE650): Ego_r.pdb / FableWin.pdb ?IsAbleToRecoverFromStunned@CThingCreatureBase@@QBE_NXZ. Declaration only.
++ bool IsAbleToRecoverFromStunned() const;   // 0x00664C60
++#endif
+ #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+ public:
+  // Retail opt-in (Codex pass19): both PDB names; native00662000.

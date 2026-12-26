@@ -18,6 +18,8 @@ if [ "$3" = build ]; then
   python3 $T/alignchk.py $K > $R/alignchk.txt 2>&1; grep -v "^NOT READ" $R/alignchk.txt; grep -q "to look at 0$" $R/alignchk.txt || [ -f $R/align.ok ] || { echo "GO STOP alignchk: the alignment of an own function changes without need"; exit 1; }   # C_ACTION_11 0x008CF8F0, 2026-12-25 21:02
   python3 $T/pairhome.py $K > $R/pairhome.txt 2>&1; tail -1 $R/pairhome.txt; grep -q "right name: 0$" $R/pairhome.txt || { echo "GO STOP pairhome: a call loses the right name of its target"; exit 1; }   # C_IPTR_1, 2026-12-25 19:30
   [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
+  ! grep -h REVIEW $R/lmod.txt || [ -f $R/review.ok ] || { echo "GO STOP local models REVIEW: a question to answer before the sha"; exit 1; }   # main, 2026-12-26 08:36
+  (cd $S/wt_cb2_h; L=$L python3 $T/desccheck.py $K) | tee $R/desc.txt | tail -2; grep -q "open 0$" $R/desc.txt || { echo "GO STOP desccheck: an old line of descriptive_names.tsv"; exit 1; }   # C_PERSTAB_2, 2026-12-26
   grep -q "^OUTCLASH.* clashes 0$" $R/outclash.txt || { echo "GO STOP outclash"; exit 1; }
   grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
   ! grep -q "^unused" $R/outclash.txt || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11

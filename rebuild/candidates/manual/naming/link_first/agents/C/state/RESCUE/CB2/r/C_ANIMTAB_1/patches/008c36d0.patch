@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c36d0.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c36d0.cpp
+index c51c26b..8c0bf6a 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c36d0.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c36d0.cpp
+@@ -18,31 +18,19 @@
+ // Layout: local -- engine/CModeStandBase.h flattens the vptr into a data member; the base is sized to Ego_r's 0x68.
+ class CThing;
+ class CThingCreatureBase;
+-class CCharStringData;
+ 
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    ~CCharString();                               // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+ #pragma pack(push, 1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ #pragma pack(pop)
+ 
+-class CAnimFilterBase {                           // vtable 0x0122FFCC
+-public:
+-    CAnimFilterBase();
+-    virtual ~CAnimFilterBase() { }
+-};
+ 
+-class CAnimFilterOfGroup : public CAnimFilterBase {
+-public:
+-    CAnimFilterOfGroup();
+-    CCharString   Group;                          // +0x04
+-    unsigned long GroupCRC;                       // +0x08
+-};
+ 
+ class CModeStandBase {                            // RTTI .?AVCModeStandBase@@ : CTCCreatureModeManager::CModeBase; Ego_r 0x68 bytes
+ public:

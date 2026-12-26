@@ -1,0 +1,7 @@
+009fe380	??0CResourceNative@@QAE@XZ	??0CResource@@QAE@XZ	009fbec0
+009fe380	?g_FrameDataVtable@@3PAPAXA	??_7CFrameData@CGraphicInfoFrame@@6B@	0129c89c
+009fe380	??0CBaseNative@@QAE@XZ	??0CBaseClass@@QAE@XZ	0099a2d0
+009fe380	?g_ManagedTextureVtable@@3PAPAXA	??_7CManagedTexture@@6B@	0129c880
+009fe380	?SetResourceSize@CResourceNative@@QAEXK@Z	?SetResourceSize@CResource@@QAEXK@Z	009fbf20
+009fe380	?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fc380
+00b2ee00	?Dtor@CCompositeSurfaceCache@@QAEXXZ	??1CCompositeSurfaceCache@@UAE@XZ	00b2b910

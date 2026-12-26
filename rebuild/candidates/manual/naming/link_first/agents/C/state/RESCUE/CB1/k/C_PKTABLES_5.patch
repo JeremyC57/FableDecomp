@@ -39,19 +39,20 @@ index 4e986343c4..acdde63a19 100644
  struct CEmitterAddCellVisitor : public CAmbientEmitterVisitor {        // table 0x012B50E4
      unsigned long Index;                                     // +0x04
 diff --git a/rebuild/include/libpk/CAmbientEvent.h b/rebuild/include/libpk/CAmbientEvent.h
+index 78f01e8f32..891f3171e2 100644
 --- a/rebuild/include/libpk/CAmbientEvent.h
 +++ b/rebuild/include/libpk/CAmbientEvent.h
-@@ -14,6 +14,9 @@
-     unsigned long GetRandom();
+@@ -15,6 +15,9 @@ public:
  #ifdef FABLE_RETAIL_AMBIENT_EMITTER_ADDCELL
      void Add(unsigned long key);                      // 00C61BE0
-+#endif
+ #endif
 +#ifdef FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS   // opt-in (kit C_PKTABLES_5)
 +    void RemoveAll();                                 // 00C61C50
- #endif
++#endif
  };
  
-@@ -158,6 +161,9 @@
+ #include "libpk/CFloatPair.h"
+@@ -158,6 +161,9 @@ public:
  #ifdef FABLE_RETAIL_AMBIENT_EMITTER_ADDCELL
      void AddCell(unsigned long index);                // 00C44B50
  #endif
@@ -78,9 +79,10 @@ index c42019cb5c..5d7336ae65 100644
  struct CEmitterCreateEntryVisitor : public CEmitterVisitor {    // table 0x012B44B8
      SEmitterSourceItem* m_pItem;                             // +0x04
 diff --git a/rebuild/include/libpk/CGridCursor.h b/rebuild/include/libpk/CGridCursor.h
+index d568c6afeb..6acf3a53cc 100644
 --- a/rebuild/include/libpk/CGridCursor.h
 +++ b/rebuild/include/libpk/CGridCursor.h
-@@ -30,10 +30,15 @@
+@@ -30,10 +30,15 @@ public:
      const C2DVector* GetCellOffset(unsigned long index) const;
      long GetCellFlag(unsigned long index) const;
  };
@@ -97,166 +99,114 @@ diff --git a/rebuild/include/libpk/CGridCursor.h b/rebuild/include/libpk/CGridCu
      virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
      virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
 diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
-index dfc26dafd7..fa2a81e01d 100644
+index dfc26dafd7..935d314f70 100644
 --- a/rebuild/include/libpk/CItem.h
 +++ b/rebuild/include/libpk/CItem.h
-@@ -384,6 +384,12 @@ struct CNamedItem : public CHashedItem {                      // vtable 0x012B36
- #ifdef FABLE_RETAIL_CITEM_TABLES
-     virtual const CString& GetName();               // slot 2: 0x00C202B0
-     virtual unsigned long GetKeyType();             // slot 4: 0x00C202A0
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CNamedItem();                          // as the item classes below
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CNamedItem(CItemEmitVftable* p) : CHashedItem(p) { }    // scaffolding, not retail
-+#endif
-+#endif
-                                                     // slot 8: 0x00C202D0; no declared destructor, the compiler writes 0x00C202F0
- #endif
- #ifdef FABLE_RETAIL_CNAMEDITEM_CTOR
-@@ -413,6 +419,15 @@ struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable
+@@ -413,6 +413,9 @@ struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable
  // The nine item classes over the other three tables. Descriptive: the kind of key (long id, name hash, name) and the table class of the item. A named item
  // derives from the hashed one with the same table, so it keeps slots 0, 1, 5, 6 and 7. Slot 8, the deleting destructor, is not named here yet.
  struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 bytes; key kind 1
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CKeyedRowItem(long key);                             // 0x00C1F7E0
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CKeyedRowItem();                       // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CKeyedRowItem(CItemEmitVftable*) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F830
      virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F840
      virtual void Validate();                                // slot 3: 0x00C1F870
-@@ -425,6 +440,15 @@ struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 b
+@@ -425,6 +428,9 @@ struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 b
  };
  
  struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 bytes; key kind 1
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CKeyedListItem(long key);                            // 0x00C1F8A0
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CKeyedListItem();                      // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CKeyedListItem(CItemEmitVftable*) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F8F0
      virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F900
      virtual void Validate();                                // slot 3: 0x00C1F930
-@@ -437,6 +461,15 @@ struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 b
+@@ -437,6 +443,9 @@ struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 b
  };
  
  struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 bytes; key kind 1
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CKeyedTableItem(long key);                           // 0x00C1F960
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CKeyedTableItem();                     // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CKeyedTableItem(CItemEmitVftable*) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F9B0
      virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F9C0
      virtual void Validate();                                // slot 3: 0x00C1F9F0
-@@ -449,6 +482,15 @@ struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 b
+@@ -449,6 +458,9 @@ struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 b
  };
  
  struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 bytes; key kind 2
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CHashedRowItem(unsigned long hash);                  // 0x00C1FA20
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CHashedRowItem();                      // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CHashedRowItem(CItemEmitVftable*) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FA70
      virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FA80
      virtual void Validate();                                // slot 3: 0x00C1FAB0
-@@ -461,6 +503,15 @@ struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 b
+@@ -461,6 +473,9 @@ struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 b
  };
  
  struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 bytes; key kind 2
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CHashedListItem(unsigned long hash);                 // 0x00C1FB00
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CHashedListItem();                     // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CHashedListItem(CItemEmitVftable*) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FB50
      virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FB60
      virtual void Validate();                                // slot 3: 0x00C1FB90
-@@ -473,6 +524,15 @@ struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 b
+@@ -473,6 +488,9 @@ struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 b
  };
  
  struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 bytes; key kind 2
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CHashedTableItem(unsigned long hash);                // 0x00C1FBE0
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CHashedTableItem();                    // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CHashedTableItem(CItemEmitVftable*) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FC30
      virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FC40
      virtual void Validate();                                // slot 3: 0x00C1FC70
-@@ -485,6 +545,15 @@ struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 b
+@@ -485,6 +503,9 @@ struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 b
  };
  
  struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c bytes; key kind 3
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CNamedRowItem(const CString& name, unsigned long hash); // 0x00C1FCC0
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CNamedRowItem();                       // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CNamedRowItem(CItemEmitVftable* p) : CHashedRowItem(p) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const CString& GetName();                       // slot 2: 0x00C1FD40
      virtual void Validate();                                // slot 3: 0x00C1FD50
      virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FD30
-@@ -492,6 +561,15 @@ struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c b
+@@ -492,6 +513,9 @@ struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c b
  };
  
  struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c bytes; key kind 3
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CNamedListItem(const CString& name, unsigned long hash); // 0x00C1FD60
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CNamedListItem();                      // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CNamedListItem(CItemEmitVftable* p) : CHashedListItem(p) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const CString& GetName();                       // slot 2: 0x00C1FDE0
      virtual void Validate();                                // slot 3: 0x00C1FDF0
      virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FDD0
-@@ -499,6 +577,15 @@ struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c b
+@@ -499,6 +523,9 @@ struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c b
  };
  
  struct CNamedTableItem : public CHashedTableItem {  // vtable 0x012B35DC, 0x1c bytes; key kind 3
 +#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
 +    CNamedTableItem(const CString& name, unsigned long hash); // 0x00C1FE00
 +#endif
-+#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
-+    virtual ~CNamedTableItem();                     // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
-+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+    CNamedTableItem(CItemEmitVftable* p) : CHashedTableItem(p) { }    // scaffolding, not retail
-+#endif
-+#endif
      virtual const CString& GetName();                       // slot 2: 0x00C1FE80
      virtual void Validate();                                // slot 3: 0x00C1FE90
      virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FE70
+diff --git a/rebuild/include/libpk/CResourceLists.h b/rebuild/include/libpk/CResourceLists.h
+index 6469cc4e12..3f3aa93216 100644
+--- a/rebuild/include/libpk/CResourceLists.h
++++ b/rebuild/include/libpk/CResourceLists.h
+@@ -43,6 +43,10 @@ struct CResourceWorld {
+     CResourceWorld(CGridCursor* cursor, void* owner, unsigned long handle, float gain, float c, long d, long e);   // 0x00C364A0
+     ~CResourceWorld();                                                  // 0x00C36590
+     void AllocateForAll();                                              // 0x00C362F0
++#ifdef FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN   // opt-in (kit C_PKTABLES_5)
++    void SetOrigin(const C3DVector& origin);                            // 0x00C361F0
++    void ApplyFalloff();                                                // 0x00C36210
++#endif
+     void FreeAllocation(void* definition);                              // 0x00C36290
+     CGridCursor* m_pCursor;                                             // +0x00
+ #else
 diff --git a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
 index 486dc09444..5b1c7e6d92 100644
 --- a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
@@ -311,10 +261,10 @@ index 486dc09444..5b1c7e6d92 100644
 +// TU: included below with no code of its own (Option S).
 +#include "../src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp
-index 4ffa30cf5b..8103c7cd24 100644
+index 4ffa30cf5b..b2198da3e1 100644
 --- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp
 +++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c1ff00@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c1ff00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -327,31 +277,21 @@ index 4ffa30cf5b..8103c7cd24 100644
 -    this->Dtor_00c1ff20();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CKeyedRowItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CKeyedRowItem deleting destructor (slot 8 of 0x012B34BC)
 +// Leaf: ??_GCKeyedRowItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ff00@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FF00.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CKeyedRowItem* EmitCKeyedRowItem()
-+{
-+    return new CKeyedRowItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1F7E0 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp
-index 3241d616b7..7866777688 100644
+index 3241d616b7..63f5706acd 100644
 --- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp
 +++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c1ff70 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -364,31 +304,21 @@ index 3241d616b7..7866777688 100644
 -    this->Dtor_00c1ff90();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CKeyedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CKeyedListItem deleting destructor (slot 8 of 0x012B34E0)
 +// Leaf: ??_GCKeyedListItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FF70.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CKeyedListItem* EmitCKeyedListItem()
-+{
-+    return new CKeyedListItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1F8A0 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp
-index 9d6c8dbc9b..221852bbcf 100644
+index 9d6c8dbc9b..66817125e8 100644
 --- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp
 +++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c1ffe0@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c1ffe0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -401,26 +331,16 @@ index 9d6c8dbc9b..221852bbcf 100644
 -    this->Dtor_00c20000();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CKeyedTableItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CKeyedTableItem deleting destructor (slot 8 of 0x012B3504)
 +// Leaf: ??_GCKeyedTableItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ffe0@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FFE0.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CKeyedTableItem* EmitCKeyedTableItem()
-+{
-+    return new CKeyedTableItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1F960 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp"
 diff --git a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
 index 525421b84a..e8abf74876 100644
 --- a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
@@ -1196,10 +1116,10 @@ index 0193c2d991..7f871fe117 100644
 +// Option S thin row: the unit of 0x00C2BCA0 emits this function.
 +#include "../src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp
-index 5492404038..a5a0c70483 100644
+index 5492404038..6666d6936e 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c20050@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c20050 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -1212,31 +1132,21 @@ index 5492404038..a5a0c70483 100644
 -    this->Dtor_00c1f550();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CHashedRowItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CHashedRowItem deleting destructor (slot 8 of 0x012B3528)
 +// Leaf: ??_GCHashedRowItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20050@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20050.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CHashedRowItem* EmitCHashedRowItem()
-+{
-+    return new CHashedRowItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1FCC0 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp
-index cc373383c2..3dc8d810a7 100644
+index cc373383c2..c8b79fc442 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c20070@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c20070 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -1249,31 +1159,21 @@ index cc373383c2..3dc8d810a7 100644
 -    this->Dtor_00c1f5a0();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CHashedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CHashedListItem deleting destructor (slot 8 of 0x012B354C)
 +// Leaf: ??_GCHashedListItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20070@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20070.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CHashedListItem* EmitCHashedListItem()
-+{
-+    return new CHashedListItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1FD60 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
-index 6c02c70d11..288596d1d4 100644
+index 6c02c70d11..df67997e21 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c20090 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -1286,31 +1186,21 @@ index 6c02c70d11..288596d1d4 100644
 -    this->Dtor_00c1f5f0();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CHashedTableItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CHashedTableItem deleting destructor (slot 8 of 0x012B3570)
 +// Leaf: ??_GCHashedTableItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20090.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CHashedTableItem* EmitCHashedTableItem()
-+{
-+    return new CHashedTableItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1FE00 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
-index 6c99634905..4849a11d2d 100644
+index 6c99634905..fdb196722b 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c200b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -1323,31 +1213,21 @@ index 6c99634905..4849a11d2d 100644
 -    this->Dtor_00c200d0();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CNamedRowItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CNamedRowItem deleting destructor (slot 8 of 0x012B3594)
 +// Leaf: ??_GCNamedRowItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C200B0.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CNamedRowItem* EmitCNamedRowItem()
-+{
-+    return new CNamedRowItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1FCC0 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
-index d06b416622..9e4859c524 100644
+index d06b416622..51204a2a31 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c20130 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -1360,31 +1240,21 @@ index d06b416622..9e4859c524 100644
 -    this->Dtor_00c20150();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CNamedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CNamedListItem deleting destructor (slot 8 of 0x012B35B8)
 +// Leaf: ??_GCNamedListItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20130.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CNamedListItem* EmitCNamedListItem()
-+{
-+    return new CNamedListItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1FD60 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
-index 2ebaf208d4..7749055e76 100644
+index 2ebaf208d4..7612f50442 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,9 @@
 -// Leaf: ?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z
 -// Name: ScalarDeletingDestructor_00c201b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 -//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
@@ -1397,65 +1267,46 @@ index 2ebaf208d4..7749055e76 100644
 -    this->Dtor_00c201d0();
 -    if (flags & 1) ::operator delete(this);
 -    return this;
+-}
 +// CNamedTableItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
 +// CNamedTableItem deleting destructor (slot 8 of 0x012B35DC)
 +// Leaf: ??_GCNamedTableItem@@UAEPAXI@Z
 +// Name: compiler-generated; the class is that of libpk/CItem.h.
 +// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C201B0.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
-+
-+namespace {   // Fidelity: scaffolding, not retail
-+CNamedTableItem* EmitCNamedTableItem()
-+{
-+    return new CNamedTableItem(static_cast<CItemEmitVftable*>(0));
-+}
- }
++// TU: the file of the constructor 0x00C1FE00 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
-index cc4df6b6e6..496b36d18e 100644
+index cc4df6b6e6..92706e35a8 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
 +++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
-@@ -1,15 +1,20 @@
+@@ -1,15 +1,9 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
 -    void* vftable;
 -};
-+// CNamedItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
-+// CNamedItem deleting destructor (slot 8 of 0x012B3600)
-+// Leaf: ??_GCNamedItem@@UAEPAXI@Z
-+// Name: compiler-generated; the class is that of libpk/CItem.h.
-+// Naming (kit C_PKTABLES_5): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C202D0.
-+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-+#define FABLE_RETAIL_CNAMEDITEM_CTOR
-+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
-+#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
-+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
-+#include "libpk/CItem.h"
- 
+-
 -void __fastcall CLandscapeBackgroundPatch_dtor_00c202f0(CLandscapeBackgroundPatch* self);
 -void operator delete(void*);
 -
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-+namespace {   // Fidelity: scaffolding, not retail
-+CNamedItem* EmitCNamedItem()
- {
+-{
 -    CLandscapeBackgroundPatch_dtor_00c202f0(self);
 -    if (flags & 1)
 -        operator delete(self);
 -    return self;
 -}
 \ No newline at end of file
-+    return new CNamedItem(static_cast<CItemEmitVftable*>(0));
-+}
-+}
++// CNamedItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CNamedItem deleting destructor (slot 8 of 0x012B3600)
++// Leaf: ??_GCNamedItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C202D0.
++// TU: the file of the constructor 0x00C20230 stores the class table, so VC7.1 writes this function there; it is included below with no code of its own (Option S).
++// Flags: /EHsc
++#include "../src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp
 index f513b0fa7e..63cba142d0 100644
 --- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp
@@ -2435,18 +2286,22 @@ index 591472d549..b6e8163c31 100644
 +    reinterpret_cast<CAmbientZone*>(item)->Restart();
  }
 diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
-index 6b612d952c..b0376f8429 100644
+index 6b612d952c..8e7e39bc3d 100644
 --- a/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
 +++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
-@@ -1,12 +1,11 @@
+@@ -1,12 +1,15 @@
 -// Leaf: ?Visit@CGridEndVisitor@@UAEXPAX@Z
 +// CGridEndVisitor::Visit(CResourceWorld*) -- applies the distance range of each resource world to its cube (0x00C36210)
 +// Leaf: ?Visit@CGridEndVisitor@@UAEXPAUCResourceWorld@@@Z
 +// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?Visit@CGridEndVisitor@@UAEXPAX@Z.
  // 0x00C36CA0. Slot 0 at 012b51d8 is followed by the deleting destructor. CGridCursor::End at 00c36e50 dispatches this through Items. It forwards to 00c36210, applying the distance range at +0x44 to the cube at +0x4c.
 -struct CObject_00c36210 { void Method_00c36210(); }; // 00C36210 link spelling
++#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN
++#include "libpk/CResourceRegistry.h"
 +#include "libpk/CGridCursorVisitors.h"
-+struct CResourceWorld { void ApplyFalloff(); };                   // 0x00C36210 // 00C36210 link spelling
  
 -struct CGridEndVisitor {
 -    virtual void Visit(void* item);
@@ -2885,16 +2740,3 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/include/libpk/CResourceLists.h b/rebuild/include/libpk/CResourceLists.h
---- a/rebuild/include/libpk/CResourceLists.h
-+++ b/rebuild/include/libpk/CResourceLists.h
-@@ -43,6 +43,9 @@
-     CResourceWorld(CGridCursor* cursor, void* owner, unsigned long handle, float gain, float c, long d, long e);   // 0x00C364A0
-     ~CResourceWorld();                                                  // 0x00C36590
-     void AllocateForAll();                                              // 0x00C362F0
-+#ifdef FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN   // opt-in (kit C_PKTABLES_5)
-+    void SetOrigin(const C3DVector& origin);                            // 0x00C361F0
-+#endif
-     void FreeAllocation(void* definition);                              // 0x00C36290
-     CGridCursor* m_pCursor;                                             // +0x00
- #else

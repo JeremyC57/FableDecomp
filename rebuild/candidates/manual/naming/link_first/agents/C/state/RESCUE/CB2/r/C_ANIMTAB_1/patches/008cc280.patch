@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp b/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp
+index d5537f6..56a6244 100644
+--- a/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp
++++ b/rebuild/src/compiled/00/8c/CModeStandNamed008cc280_CModeStandNamed008cc280_008cc280.cpp
+@@ -16,20 +16,13 @@ struct CBaseIntelligentPointer {         // 8 bytes: vptr + the pointee link
+ struct CIntelligentPointer : CBaseIntelligentPointer {
+ };
+ 
+-class CCharString { public:
+-    char* m_pData;
+-    ~CCharString();                         // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CAnimFilterBase { public:                    // vtable 0x0122FFCC
+-    virtual void v00();
+-    ~CAnimFilterBase() { }
+-};
+ 
+-class CAnimFilterOfGroup : public CAnimFilterBase { public:   // 12 bytes
+-    CCharString m_group;                    // +4
+-    long        m_groupIndex;               // +8
+-};
+ 
+ struct CModeStandBase {
+     virtual void v00();

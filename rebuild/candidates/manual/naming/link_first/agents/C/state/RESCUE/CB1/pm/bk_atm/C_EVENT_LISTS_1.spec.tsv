@@ -1,0 +1,41 @@
+00c15150	PKCTRList<CSoundAtmosChannel>	~PKCTRList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C15270; the compiled name of the row is ??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ
+00c15170	=flags	-	/O2 /Oy /W3 /EHsc
+00c15170	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	~PKCTRMultiKeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C158E0; the compiled name of the row is ??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ
+00c151a0	PKCTRList<CSoundAtmosChannel>	MorphToArray	descriptive (libpk, no PDB or RTTI): slot 5 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8; the compiled name of the row is ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+00c151b0	PKCTRList<CSoundAtmosChannel>	MorphToTree	descriptive (libpk, no PDB or RTTI): slot 6 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8; the compiled name of the row is ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+00c151c0	PKCTRList<CSoundAtmosChannel>	Find	descriptive (libpk, no PDB or RTTI): slot 7 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8; the compiled name of the row is ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z
+00c15200	PKCTRList<CSoundAtmosChannel>	Add	descriptive (libpk, no PDB or RTTI): slot 9 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8; the compiled name of the row is ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+00c15270	PKCTRList<CSoundAtmosChannel>	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2848; the compiled name of the row is ??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+00c15440	=flags	-	/O2 /Oy /W3 /EHsc
+00c15440	PKCTRUnkeyedList<CSoundAtmos>	~PKCTRUnkeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C158A0; the compiled name of the row is ??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ
+00c154f0	CSoundAtmosBankChannelList	~CSoundAtmosBankChannelList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C15660; the compiled name of the row is ??1CSoundAtmosBankChannelList@@UAE@XZ
+00c155b0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	FindByKey	descriptive (libpk, no PDB or RTTI): slot 17 of tables 0x012B2968, 0x012B28D8; the compiled name of the row is ?FindByKey@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAVCSoundAtmosChannel@@ABQAVCBank@LHA@@@Z
+00c155d0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B2968, 0x012B28D8; the compiled name of the row is ?IsEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+00c155f0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B2968, 0x012B28D8; the compiled name of the row is ?IsLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+00c15620	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B2968, 0x012B28D8; the compiled name of the row is ?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+00c15640	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B2968, 0x012B28D8; the compiled name of the row is ?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+00c15660	=flags	-	/O2 /Oy /W3 /EHsc
+00c15660	CSoundAtmosBankChannelList	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B28D8; the compiled name of the row is ??_GCSoundAtmosBankChannelList@@UAEPAXI@Z
+00c156a0	PKCTRUnkeyedList<CSoundAtmos>	TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of tables 0x012B2920, 0x012B29B0; the compiled name of the row is ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEXPAV?$PKCTRList@VCSoundAtmos@@@@@Z
+00c15710	PKCTRUnkeyedList<CSoundAtmos>	IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B2920, 0x012B29B0; the compiled name of the row is ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+00c15730	PKCTRUnkeyedList<CSoundAtmos>	IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B2920, 0x012B29B0; the compiled name of the row is ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+00c15740	PKCTRUnkeyedList<CSoundAtmos>	IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B2920, 0x012B29B0; the compiled name of the row is ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+00c157f0	PKCTRUnkeyedList<CSoundAtmos>	IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B2920, 0x012B29B0; the compiled name of the row is ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+00c158a0	=flags	-	/O2 /Oy /W3 /EHsc
+00c158a0	PKCTRUnkeyedList<CSoundAtmos>	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2920; the compiled name of the row is ??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z
+00c158e0	=flags	-	/O2 /Oy /W3 /EHsc
+00c158e0	=pattern	CLandscapeBackgroundPatch_00c158e0_TEST PASS	00c158e0_TEST PASS
+00c158e0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2968; the compiled name of the row is ??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z
+00c15900	CSoundAtmosList	CSoundAtmosList	descriptive (libpk, no PDB or RTTI): stores table 0x012B29B0; the compiled name of the row is ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+00c15950	CSoundAtmosList	~CSoundAtmosList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C159F0; the compiled name of the row is ??1CSoundAtmosList@@UAE@XZ
+00c159a0	CSoundAtmosBankChannelList	CSoundAtmosBankChannelList	descriptive (libpk, no PDB or RTTI): stores table 0x012B28D8; the compiled name of the row is ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+00c159f0	=flags	-	/O2 /Oy /W3 /EHsc
+00c159f0	=pattern	CLandscapeBackgroundPatch_00c159f0_TEST PASS	00c159f0_TEST PASS
+00c159f0	CSoundAtmosList	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B29B0; the compiled name of the row is ??_GCSoundAtmosList@@UAEPAXI@Z
+00c2ce30	PKCTRUnkeyedList<CSoundAtmosChannel>	IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B4670, 0x012B46B8; the compiled name of the row is ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+00c2ce50	PKCTRUnkeyedList<CSoundAtmosChannel>	IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B4670, 0x012B46B8; the compiled name of the row is ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+00c2ce60	PKCTRUnkeyedList<CSoundAtmosChannel>	IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B4670, 0x012B46B8; the compiled name of the row is ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+00c2cf10	PKCTRUnkeyedList<CSoundAtmosChannel>	IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B4670, 0x012B46B8; the compiled name of the row is ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+00c2cfc0	=flags	-	/O2 /Oy /W3 /EHsc
+00c2cfc0	=pattern	CLandscapeBackgroundPatch_00c2cfc0_TEST PASS	00c2cfc0_TEST PASS
+00c2cfc0	PKCTRUnkeyedList<CSoundAtmosChannel>	`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B4670; the compiled name of the row is ??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z

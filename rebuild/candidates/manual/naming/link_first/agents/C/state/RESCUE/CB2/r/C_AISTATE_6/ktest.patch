@@ -970,33 +970,6 @@ index c9c1829..55c63be 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0090105E; slot 0 of the class table 0x0128A634 (RTTI .?AVCAIStateGroup_CreatureIdleUnderground@@).
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_CreatureIdleUnderground::Alloc 0x0090103A, whose object writes this function (no code of its own).
  #include "../src/compiled/00/90/CAIStateGroupCreatureIdleUnderground_Alloc_0090103a.cpp"
-diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp
-index 3e582a8..22499fd 100644
---- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp
-+++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp
-@@ -10,6 +10,7 @@
- // Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
- // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
- //   PDB classes in naming wave 32 (family aisg).
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
- #define FABLE_RETAIL_CAISTATEGROUPBASE
- #include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
- 
-@@ -17,13 +18,10 @@ class CBaseObjectPointer;
- #pragma pack(push, 1)
- #define FABLE_RETAIL_CINTELLIGENTPOINTER
- #include "engine/CIntelligentPointer.h"
-+#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
- #pragma pack(pop)
- class CThing;
- 
--class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {                    // RTTI CAIStateGroup_CreatureIdleUnderground : CAIStateGroupBase
--public:                                  // ctor FableWin.pdb only (??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ): inlined into this row
--};
--
- class CAIStateGroup_CreatureSeekEnemyUnderground : public CAIStateGroup_CreatureIdleUnderground {      // vtable 0x0128C90C
- public:
-     CIntelligentPointer<const CThing> PEnemy;                     // +0x14
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupButterflyWander_Alloc_00902318.cpp b/rebuild/src/compiled/00/90/CAIStateGroupButterflyWander_Alloc_00902318.cpp
 index 350bc0f..ca8dca7 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupButterflyWander_Alloc_00902318.cpp
@@ -2826,7 +2799,7 @@ index 0000000..d080189
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_CreatureIdleUnderground) == 0x14);
 +#endif // FABLE_ENGINE_CAISTATEGROUP_CREATUREIDLEUNDERGROUND_H
 diff --git a/rebuild/include/engine/CAIStateGroup_CreatureSeekEnemyUnderground.h b/rebuild/include/engine/CAIStateGroup_CreatureSeekEnemyUnderground.h
-index 4200d5b..4ca69bf 100644
+index b6deab0..4ca69bf 100644
 --- a/rebuild/include/engine/CAIStateGroup_CreatureSeekEnemyUnderground.h
 +++ b/rebuild/include/engine/CAIStateGroup_CreatureSeekEnemyUnderground.h
 @@ -4,7 +4,12 @@
@@ -2842,24 +2815,6 @@ index 4200d5b..4ca69bf 100644
  protected:
   virtual void Update();
   bool IsStillRunnable(){if(IsStopping())return false;return true;}
-@@ -18,7 +23,17 @@ private:
-     // Declarations only, no layout change.
- public:
-     // R1: compiler-generated in Ego_r + FableWin
-+#ifndef FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090107A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
-     CAIStateGroup_CreatureSeekEnemyUnderground();                         // 0x0090107A
-+#endif
-+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
-+public:
-+    virtual void OnActivate();                                                   // slot 2  0x00920990
-+    virtual void OnReplace();                                                    // slot 10 0x00920DC0
-+protected:
-+    virtual bool IsRunnable();                                                   // slot 11 0x009207A0
-+public:
-+#endif
-     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
- #endif
- };
 diff --git a/b/rebuild/include/engine/CAIStateGroup_FireflyWander.h b/rebuild/include/engine/CAIStateGroup_FireflyWander.h
 new file mode 100644
 index 0000000..284113c
@@ -2945,60 +2900,6 @@ index 0000000..6a51c99
 +};
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SmallBirdWander) == 0x24);
 +#endif // FABLE_ENGINE_CAISTATEGROUP_SMALLBIRDWANDER_H
-diff --git a/b/rebuild/include/engine/CAIStateGroup_StayNearSchool.h b/rebuild/include/engine/CAIStateGroup_StayNearSchool.h
-new file mode 100644
-index 0000000..5a82147
---- /dev/null
-+++ b/rebuild/include/engine/CAIStateGroup_StayNearSchool.h
-@@ -0,0 +1,18 @@
-+#ifndef FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
-+#define FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
-+// CAIStateGroup_StayNearSchool : CAIStateGroup_WorkBase<CAIStateGroupBase>. Class table 0x01289970 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
-+// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
-+// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
-+#include "fable_compiler.h"
-+#include "rebuild_abi.h"
-+#include "engine/CAIStateGroup_WorkBase.h"
-+class CCharString;
-+class CAIStateGroup_StayNearSchool : public CAIStateGroup_WorkBase<CAIStateGroupBase> {
-+public:
-+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x008FFE18
-+    static CCharString FABLE_FASTCALL GetName();                         // 0x008FDAB5
-+    virtual bool IsRunnable();                                           // slot 11 0x009167F0
-+    virtual void Update();                                               // slot 12 0x00916910
-+};
-+FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_StayNearSchool) == 0x14);
-+#endif // FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
-diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-new file mode 100644
-index 0000000..ef88941
---- /dev/null
-+++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-@@ -0,0 +1,24 @@
-+// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
-+// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
-+// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
-+// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
-+// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
-+// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
-+#error define FABLE_SPEED_DELETING_DTOR_ITEM first
-+#endif
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
-+class FABLE_SPEED_DELETING_DTOR_ITEM;
-+#endif
-+#ifdef _MSC_VER
-+#pragma optimize("",on)
-+#endif
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
-+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
-+#ifdef _MSC_VER
-+#pragma optimize("s",on)
-+#endif
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
 diff --git a/rebuild/include/engine/CTCNymph.h b/rebuild/include/engine/CTCNymph.h
 index 2c90667..0e69b7b 100644
 --- a/rebuild/include/engine/CTCNymph.h

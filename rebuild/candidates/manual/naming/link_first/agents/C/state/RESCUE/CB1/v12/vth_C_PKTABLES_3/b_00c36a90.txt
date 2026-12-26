@@ -1,5 +1,0 @@
-  NEW_OK ??_7CAllocationRegistry@@6B@ 012b5180
-  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
-  STOP NEW_WRONG ??_7?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@6B@ retail 012b5138 slots 18 BAD notes 0 | BINDING_BY_KIT 012b5138: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b5138 from the landed bindings; stored by the instruction at 00c36969 | B
-  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEmitter@@@@6B@: ??_7?$PKCTRList@VCAmbientEmitter@@@@6B@ retail 012b50f0 slots 16 BAD notes 0 | BINDING_BY_KIT 012b50f0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b50f0 from the landed bindings; stored by the instruction at 00c367a6 | BAD the address 012b50f0 is no landed class table: on
-VTBETTER 00c36a90 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2

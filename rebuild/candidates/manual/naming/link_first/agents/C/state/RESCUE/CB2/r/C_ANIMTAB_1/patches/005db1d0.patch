@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp
+index edffa92..e2d0d4e 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFlags_Clone_005db1d0.cpp
+@@ -1,10 +1,17 @@
+-// Leaf: ?CAnimComponentFlags_Clone@@YIPAVCAnimComponentFlags@@PAV1@@Z
+-#include "engine/CAnimComponentFlags.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentFlags* (__fastcall* CloneFlagsFn)(CAnimComponentFlags*);
+-CAnimComponentFlags* __fastcall CAnimComponentFlags_Clone(CAnimComponentFlags* component)
++// CAnimComponentFlags::Clone() const -- a fresh component from the virtual Alloc, then Flags copied
++// Leaf: ?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB1D0, thiscall; slot 5 of the class table 0x01255850.
++// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
++// Callee: Alloc, slot 4, through the class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentFlags.h"
++
++CAnimComponentBase* CAnimComponentFlags::Clone() const
+ {
+-    CloneFlagsFn* vtable = (CloneFlagsFn*)component->__vftable;
+-    CAnimComponentFlags* copy = vtable[0x10 / 4](component);
+-    copy->Flags = component->Flags;
+-    return copy;
++    CAnimComponentFlags* component = (CAnimComponentFlags*)Alloc();
++    component->Flags = Flags;
++    return component;
+ }

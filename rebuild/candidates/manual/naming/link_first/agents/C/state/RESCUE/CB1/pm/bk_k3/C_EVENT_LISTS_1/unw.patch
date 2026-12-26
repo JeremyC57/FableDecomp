@@ -1,0 +1,198 @@
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012119d3_012119d3.cpp b/rebuild/src/compiled/01/21/global_Unwind012119d3_012119d3.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012119d3_012119d3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012119d3_012119d3.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012119D3 of _unattributed::unattributed_OnActivate00c14d80_00c14d80 (parent @ 0x00C14D80): VC7.1 emits the
++// EH unwind funclet @ 0x012119D3 of PKCDeferredBank::UpdateAtmospheres (parent @ 0x00C14D80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ad0_01211ad0.cpp b/rebuild/src/compiled/01/21/global_Unwind01211ad0_01211ad0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211ad0_01211ad0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211ad0_01211ad0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211AD0 of _unattributed::unattributed_Call00c153a0_00c153a0 (parent @ 0x00C153A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211AD0 of PKCTRList<CSoundAtmosChannel>::ForEach (parent @ 0x00C153A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211af0_01211af0.cpp b/rebuild/src/compiled/01/21/global_Unwind01211af0_01211af0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211af0_01211af0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211af0_01211af0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211AF0 of _unattributed::unattributed_Call00c15450_00c15450 (parent @ 0x00C15450): VC7.1 emits the
++// EH unwind funclet @ 0x01211AF0 of PKCTRList<CSoundAtmos>::ForEach (parent @ 0x00C15450): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211b10_01211b10.cpp b/rebuild/src/compiled/01/21/global_Unwind01211b10_01211b10.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211b10_01211b10.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211b10_01211b10.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211B10 of CVtable_012b28d8::CVtable012b28d8_CVtable012b28d8_00c154f0 (parent @ 0x00C154F0): VC7.1 emits the
++// EH unwind funclet @ 0x01211B10 of CSoundAtmosBankChannelList::~CSoundAtmosBankChannelList (parent @ 0x00C154F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211b30_01211b30.cpp b/rebuild/src/compiled/01/21/global_Unwind01211b30_01211b30.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211b30_01211b30.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211b30_01211b30.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211B30 of _global::global_NScriptCreatePredicateChain00c15740_00c15740 (parent @ 0x00C15740): VC7.1 emits the
++// EH unwind funclet @ 0x01211B30 of PKCTRUnkeyedList<CSoundAtmos>::IsKeyEqual (parent @ 0x00C15740): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211b50_01211b50.cpp b/rebuild/src/compiled/01/21/global_Unwind01211b50_01211b50.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211b50_01211b50.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211b50_01211b50.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211B50 of _global::global_NScriptBuildFilterPredicate00c157f0_00c157f0 (parent @ 0x00C157F0): VC7.1 emits the
++// EH unwind funclet @ 0x01211B50 of PKCTRUnkeyedList<CSoundAtmos>::IsKeyLess (parent @ 0x00C157F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211b70_01211b70.cpp b/rebuild/src/compiled/01/21/global_Unwind01211b70_01211b70.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211b70_01211b70.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211b70_01211b70.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211B70 of CVtable_012b29b0::CVtable012b29b0_CVtable012b29b0_00c15900 (parent @ 0x00C15900): VC7.1 emits the
++// EH unwind funclet @ 0x01211B70 of CSoundAtmosList::CSoundAtmosList (parent @ 0x00C15900): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211b90_01211b90.cpp b/rebuild/src/compiled/01/21/global_Unwind01211b90_01211b90.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211b90_01211b90.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211b90_01211b90.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211B90 of CVtable_012b29b0::CVtable012b29b0_CVtable012b29b0_00c15950 (parent @ 0x00C15950): VC7.1 emits the
++// EH unwind funclet @ 0x01211B90 of CSoundAtmosList::~CSoundAtmosList (parent @ 0x00C15950): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211bb0_01211bb0.cpp b/rebuild/src/compiled/01/21/global_Unwind01211bb0_01211bb0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211bb0_01211bb0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211bb0_01211bb0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211BB0 of CVtable_012b28d8::CVtable012b28d8_CVtable012b28d8_00c159a0 (parent @ 0x00C159A0): VC7.1 emits the
++// EH unwind funclet @ 0x01211BB0 of CSoundAtmosBankChannelList::CSoundAtmosBankChannelList (parent @ 0x00C159A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012139c9_012139c9.cpp b/rebuild/src/compiled/01/21/global_Unwind012139c9_012139c9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012139c9_012139c9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012139c9_012139c9.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012139C9 of _unattributed::unattributed_OnActivate00c2cb80_00c2cb80 (parent @ 0x00C2CB80): VC7.1 emits the
++// EH unwind funclet @ 0x012139C9 of CSoundAtmos::UpdateChannels (parent @ 0x00C2CB80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp b/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012139DB of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
++// EH unwind funclet @ 0x012139DB of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp b/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012139E3 of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
++// EH unwind funclet @ 0x012139E3 of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp b/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012139EB of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
++// EH unwind funclet @ 0x012139EB of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x10 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp b/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012139F6 of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
++// EH unwind funclet @ 0x012139F6 of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1b of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A0B of _unattributed::unattributed_CCombatScript00c2cc60dtor_00c2cc60 (parent @ 0x00C2CC60): VC7.1 emits the
++// EH unwind funclet @ 0x01213A0B of CSoundAtmos::~CSoundAtmos (parent @ 0x00C2CC60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a13_01213a13.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a13_01213a13.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a13_01213a13.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a13_01213a13.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A13 of _unattributed::unattributed_CCombatScript00c2cc60dtor_00c2cc60 (parent @ 0x00C2CC60): VC7.1 emits the
++// EH unwind funclet @ 0x01213A13 of CSoundAtmos::~CSoundAtmos (parent @ 0x00C2CC60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a1e_01213a1e.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a1e_01213a1e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a1e_01213a1e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a1e_01213a1e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A1E of _unattributed::unattributed_CCombatScript00c2cc60dtor_00c2cc60 (parent @ 0x00C2CC60): VC7.1 emits the
++// EH unwind funclet @ 0x01213A1E of CSoundAtmos::~CSoundAtmos (parent @ 0x00C2CC60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a29_01213a29.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a29_01213a29.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a29_01213a29.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a29_01213a29.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A29 of _unattributed::unattributed_CCombatScript00c2cc60dtor_00c2cc60 (parent @ 0x00C2CC60): VC7.1 emits the
++// EH unwind funclet @ 0x01213A29 of CSoundAtmos::~CSoundAtmos (parent @ 0x00C2CC60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a40_01213a40.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a40_01213a40.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a40_01213a40.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a40_01213a40.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A40 of _global::global_PKCTRListKeyErrorHandler00c2ce60_00c2ce60 (parent @ 0x00C2CE60): VC7.1 emits the
++// EH unwind funclet @ 0x01213A40 of PKCTRUnkeyedList<CSoundAtmosChannel>::IsKeyEqual (parent @ 0x00C2CE60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a60_01213a60.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a60_01213a60.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a60_01213a60.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a60_01213a60.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A60 of _global::global_PKCTRListKeyErrorHandler00c2cf10_00c2cf10 (parent @ 0x00C2CF10): VC7.1 emits the
++// EH unwind funclet @ 0x01213A60 of PKCTRUnkeyedList<CSoundAtmosChannel>::IsKeyLess (parent @ 0x00C2CF10): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a80_01213a80.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a80_01213a80.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213a80_01213a80.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213a80_01213a80.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213A80 of CVtable_012b46b8::CVtable012b46b8_CVtable012b46b8_00c2cfe0 (parent @ 0x00C2CFE0): VC7.1 emits the
++// EH unwind funclet @ 0x01213A80 of CSoundAtmosChannelList::CSoundAtmosChannelList (parent @ 0x00C2CFE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213aa0_01213aa0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213aa0_01213aa0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213aa0_01213aa0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213aa0_01213aa0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213AA0 of CVtable_012b46b8::CVtable012b46b8_CVtable012b46b8_00c2d030 (parent @ 0x00C2D030): VC7.1 emits the
++// EH unwind funclet @ 0x01213AA0 of CSoundAtmosChannelList::~CSoundAtmosChannelList (parent @ 0x00C2D030): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

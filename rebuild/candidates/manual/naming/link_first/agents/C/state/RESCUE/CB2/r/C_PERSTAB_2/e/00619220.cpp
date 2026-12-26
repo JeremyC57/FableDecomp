@@ -1,5 +1,5 @@
 // std::vector<CTCInventoryMap::CUIMiniMapMarker>::resize(size_type) -- the one-argument form: new markers default-constructed
-// Leaf: ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@@QAEXI@Z
+// Leaf: ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00619220, 103 bytes, `ret 4`.
 // Identity: STLport's `resize(n) { resize(n, T()); }`: `this` is the vector, the two-argument form 0x00619050 takes the count and the default marker by address. Its caller 0x006194A0 reads
 //   the vector MiniMapMarkers of CTCInventoryMap; both PDBs have vector<CTCInventoryMap::CUIMiniMapMarker>::resize(unsigned int).

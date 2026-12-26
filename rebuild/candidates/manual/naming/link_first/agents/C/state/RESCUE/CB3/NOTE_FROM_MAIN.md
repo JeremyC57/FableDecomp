@@ -38,3 +38,4 @@ main, 2026-12-26 01:40 UTC: rows of A's kit E4_CALLS_1 (see the claims file) lea
 2026-12-26T02:47Z 0070fe30 goes to A (E4_VARS_2) as well.
 - ED4 (A) took 26 Dec: rows of /tmp/claude-0/s/912842151751/scratchpad/research/ed4q.txt incl. engine/CEngineInternalPrimitiveBase.h switch; leave them out of name kits
 E4_CALLS_2 (in A's gate 26 Dec 05:08) has 00904030 0094b740 009bf160 009bf220 00ae8810 00bafa00 00bd5c90 00bd71b0 00bf18b0 00f1a990 0122ae00 of CB3's drafts (nv/nn/union.rows): compare these with the head before any name kit is built.
+C_TABFN_4 loses 005db1d0 005db200 005db260 005db2c0 005db320 005db350 005db400 005db430 005db460 005dbda0 005dbe30 005df610 005df650 005df6d0 005df710 005df840 (C_ANIMTAB_1 of CB2 has them)

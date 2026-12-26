@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Alloc_005df7f0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Alloc_005df7f0.cpp
+index b695d68..980b78f 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Alloc_005df7f0.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_Alloc_005df7f0.cpp
+@@ -7,33 +7,16 @@
+ // store is dead and dropped; the intermediate CAnimComponentBase adds only virtuals.
+ // Member from engine/CAnimComponentFollowingOnAnim.h (PDB name); the -1 store after the vtable is the
+ // CDefString member default constructor.
+-class CDefString { public: long TablePos; CDefString() : TablePos(-1) { } };
+-class CPersistContext; class CCharString; class CDataInputStream; class CDataOutputStream;
+-
+-class CIVCountedPointeeBase { public:                  // root: vptr + intrusive ref count
+-    virtual void v0();
+-    long m_refCount;                            // +0x04
+-    CIVCountedPointeeBase() : m_refCount(1) { }
+-};
+-
+-class CAnimComponentBase : public CIVCountedPointeeBase { public:
+-    virtual void v1();
+-    virtual long GetType() const;                                                // slot 2
+-    virtual bool Initialise(CPersistContext& context, const CCharString& name);  // slot 3
+-    virtual CAnimComponentBase* Alloc() const;                                   // slot 4
+-    virtual CAnimComponentBase* Clone() const;                                   // slot 5
+-    virtual void TransferBinaryIn(CDataInputStream& stream);                     // slot 6
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;             // slot 7
+-    virtual void SetDefaultValue();                                              // slot 8
+-};
+-
+-class CAnimComponentFollowingOnAnim : public CAnimComponentBase { public:                // vtable 0x01255788
+-    CDefString NextAnimName;                    // +0x08 TablePos = -1 (CDefString default constructor, inlined)
+-    CAnimComponentFollowingOnAnim() { }
+-    virtual CAnimComponentBase* Alloc() const;
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "engine/CAnimComponentFollowingOnAnim.h"
+ 
+ CAnimComponentBase* CAnimComponentFollowingOnAnim::Alloc() const
+ {
+     return new CAnimComponentFollowingOnAnim;
+-}
+\ No newline at end of file
++}

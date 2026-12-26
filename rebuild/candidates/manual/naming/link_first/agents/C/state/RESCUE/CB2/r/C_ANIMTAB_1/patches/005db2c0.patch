@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Clone_005db2c0.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Clone_005db2c0.cpp
+index 06c6e3e..90e7ccd 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Clone_005db2c0.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_Clone_005db2c0.cpp
+@@ -1,25 +1,18 @@
+-// Leaf: ?CAnimComponentCombatComboChain_Clone@@YIPAVCAnimComponentCombatComboChain@@PAV1@@Z
+-class CAnimComponentCombatComboChain { public:
+-    void* vtbl_slot0;
+-    void* f4;
+-    void* f8;
+-    void* fc;
+-    // vtable is at *(void***)this ; slot at +0x10 = index 4
+-};
++// CAnimComponentCombatComboChain::Clone() const -- a fresh component from the virtual Alloc, then ComboID and ComboStage copied
++// Leaf: ?Clone@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB2C0, thiscall; slot 5 of the class table 0x012556E8.
++// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
++// Callee: Alloc, slot 4, through the class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentCombatComboChain.h"
+ 
+-struct VT {
+-    void* s0;
+-    void* s1;
+-    void* s2;
+-    void* s3;
+-    CAnimComponentCombatComboChain* (__fastcall* clone)(void* component); // slot 4, [eax+0x10]
+-};
+-
+-CAnimComponentCombatComboChain* __fastcall CAnimComponentCombatComboChain_Clone(CAnimComponentCombatComboChain* component)
++CAnimComponentBase* CAnimComponentCombatComboChain::Clone() const
+ {
+-    VT* vt = *(VT**)component;
+-    CAnimComponentCombatComboChain* n = vt->clone(component);
+-    n->fc = component->fc;
+-    n->f8 = component->f8;
+-    return n;
+-}
+\ No newline at end of file
++    CAnimComponentCombatComboChain* component = (CAnimComponentCombatComboChain*)Alloc();
++    component->ComboID = ComboID;
++    component->ComboStage = ComboStage;
++    return component;
++}

@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeThunderLightningStorm_CModeThunderLightningStorm_00742930.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeThunderLightningStorm_CModeThunderLightningStorm_00742930.cpp
+index 6eab4cf..ecaed03 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeThunderLightningStorm_CModeThunderLightningStorm_00742930.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeThunderLightningStorm_CModeThunderLightningStorm_00742930.cpp
+@@ -27,23 +27,13 @@ class CThing;
+ #include "engine/CIntelligentPointer.h"
+ 
+ 
+-class CCharString {
+-public:
+-    void* PStringData;
+-    ~CCharString();                                         // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CAnimFilterBase {                                     // vtable 0x0122FFCC
+-public:
+-    virtual void v00();
+-    ~CAnimFilterBase() { }
+-};
+ 
+-class CAnimFilterOfGroup : public CAnimFilterBase {         // 12 bytes; its own vtable is not re-stored
+-public:
+-    CCharString   Group;                                    // +0x04
+-    unsigned long GroupCRC;                                 // +0x08
+-};
+ 
+ class CDefPointeeBase {
+ public:

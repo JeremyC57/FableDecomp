@@ -16,6 +16,7 @@
 #include "engine/CQuestManager.h"
 #include "engine/CPersistContext.h"
 #define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the copy of CPersistTraits<int>::TransferBinaryIn is its home 0x004B85D0
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #include "engine/CDataOutputStream.h"

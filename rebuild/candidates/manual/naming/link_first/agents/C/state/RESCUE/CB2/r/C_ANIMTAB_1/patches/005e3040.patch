@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/5e/stdvector_vector_005e3040.cpp b/rebuild/src/compiled/00/5e/stdvector_vector_005e3040.cpp
+index 0f22f1c..ed9f888 100644
+--- a/rebuild/src/compiled/00/5e/stdvector_vector_005e3040.cpp
++++ b/rebuild/src/compiled/00/5e/stdvector_vector_005e3040.cpp
+@@ -1,15 +1,6 @@
+-// Leaf: ??1?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAE@XZ
+-#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+-#define FABLE_RETAIL_ANIMCOMPONENT
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+-#define FABLE_RETAIL_STLP_VECTOR
+-#include "engine/CAnimationEntry.h"
+-
+-typedef std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> > ComponentItem;
+-typedef std::vector<ComponentItem> ComponentVector;
+-template ComponentVector::~vector();
++// CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase>, ...>::~CVectorMap() -- destroy the pairs, then free the storage
++// Leaf: ??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E3040, 37 bytes; its only caller is the deleting destructor of CAnimComponentMap, 0x005E35F0.
++// Name: Ego_d.pdb and FableWin.pdb. The compiler expands the destructors of CArray and std::vector in it; the row bore the vector's name, whose bytes are the same.
++// Body: written by the compiler with the deleting destructor of CAnimComponentMap; the row is thin on that file.
++#include "../src/compiled/00/5e/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_005e35f0.cpp"

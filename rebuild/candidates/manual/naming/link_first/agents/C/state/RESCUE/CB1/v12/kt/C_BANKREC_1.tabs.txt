@@ -104,7 +104,7 @@ GATE2 OK
 ## 00c2f2b0 obj
 GATE2 OK
 ## 00c2f3b0 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2f3b0 obj
 00c2f3b0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
@@ -125,7 +125,7 @@ GATE2 OK
   END next table 012b4984 starts here, stored by the instruction at 00c2ee46
 GATE2 OK
 ## 00c2f3e0 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2f3e0 obj
 00c2f3e0.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
@@ -146,7 +146,7 @@ GATE2 OK
   END next table 012b498c starts here, stored by the instruction at 00c2ee66
 GATE2 OK
 ## 00c2f410 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2f410 obj
 00c2f410.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0

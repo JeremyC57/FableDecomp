@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentCombatHandedness_Clone_005db260.cpp b/rebuild/src/compiled/00/5d/CAnimComponentCombatHandedness_Clone_005db260.cpp
+index 8132a20..fe315a8 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentCombatHandedness_Clone_005db260.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatHandedness_Clone_005db260.cpp
+@@ -1,11 +1,18 @@
+-// Leaf: ?CAnimComponentCombatHandedness_Clone@@YIPAVCAnimComponentCombatHandedness@@PAV1@@Z
+-#include "engine/CAnimComponentCombatHandedness.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentCombatHandedness* (__fastcall* CloneHandednessFn)(CAnimComponentCombatHandedness*);
+-CAnimComponentCombatHandedness* __fastcall CAnimComponentCombatHandedness_Clone(CAnimComponentCombatHandedness* component)
++// CAnimComponentCombatHandedness::Clone() const -- a fresh component from the virtual Alloc, then StartHandedness and EndHandedness copied
++// Leaf: ?Clone@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB260, thiscall; slot 5 of the class table 0x012556C0.
++// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
++// Callee: Alloc, slot 4, through the class table.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CAnimComponentCombatHandedness.h"
++
++CAnimComponentBase* CAnimComponentCombatHandedness::Clone() const
+ {
+-    CloneHandednessFn* vtable = (CloneHandednessFn*)component->__vftable;
+-    CAnimComponentCombatHandedness* copy = vtable[0x10 / 4](component);
+-    *(long*)copy->StartHandedness = *(long*)component->StartHandedness;
+-    *(long*)copy->EndHandedness = *(long*)component->EndHandedness;
+-    return copy;
++    CAnimComponentCombatHandedness* component = (CAnimComponentCombatHandedness*)Alloc();
++    component->StartHandedness = StartHandedness;
++    component->EndHandedness = EndHandedness;
++    return component;
+ }

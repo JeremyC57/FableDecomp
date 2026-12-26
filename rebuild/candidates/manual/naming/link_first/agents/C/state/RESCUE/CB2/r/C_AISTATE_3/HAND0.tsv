@@ -29,4 +29,3 @@
 00944d10	?OnActivate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ	?OnActivate@CAIStateGroup_WorkHammerAnvil@@MAEXXZ	00944d10
 008fd29b	?CAIStateGroupBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroupBase@@UAEPAXI@Z	008fd29b
 008fda12	??0CAIStateGroup_WorkBase@@QAE@XZ	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ	008fda12
-008fda2e	?CAIStateGroup_WorkBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z	008fda2e

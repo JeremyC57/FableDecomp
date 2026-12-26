@@ -1,0 +1,1648 @@
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
+index 0d9238c..f7e078a 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
+@@ -16,10 +16,14 @@
+ #define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+ #define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETODECAPITATION
+-#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_CLASS_BODIES
+ #define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+ #define FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
+ #define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_TYPED
+ #define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_IMPLICIT_DTOR
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a5b0.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a5b0.cpp
+index 0b336ce..5a89796 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a5b0.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a5b0.cpp
+@@ -1,72 +1,5 @@
+-// CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase&, CThing&, const C3DVector&, const C3DVector&) -- constructor
++// CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase& creature, CThing& explosion, const C3DVector& point_of_hit, const C3DVector& hit_dir) -- the base with action code 250, then the members
+ // Leaf: ??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A5B0, 160-byte slot (157 bytes of code).
+-// Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
+-//          CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
+-// Shape: the base constructor takes the owner, action code 250 (0xfa) and a zeroed two-dword CSoundPair
+-// temporary in the 8-byte frame; then this class's vtable 0x0125AEDC; the PExplosion member
+-// (CIntelligentPointer<CThing>, vtable 0x01238C6C) is built inline (base ctor, vtable, SetPItem(explosion));
+-// PointOfHit and HitDir are copied word by word from the two vector references; FlipFacing is cleared
+-// last. Retail offsets = PDB header offsets - 0x18 (the retail CCombatActionBase is 0x114 bytes, the PDB
+-// build 0x12c), so a local model replaces engine/CCombatAction_GenericResponseToExplosion.h.
+-class CThingCreatureBase;
+-class CThing;
+-class CBaseObject;
+-
+-#include "engine/C3DVector.h"
+-
+-class CSoundPair { public:
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-public:
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
+-
+-class CCombatAction_GenericResponseToExplosion : public CCombatActionBase { public:   // vtable 0x0125AEDC
+-    CIntelligentPointer<CThing> PExplosion;  // +0x114
+-    float PointOfHit_X;                     // +0x11c
+-    float PointOfHit_Y;                     // +0x120
+-    float PointOfHit_Z;                     // +0x124
+-    float HitDir_X;                         // +0x128
+-    float HitDir_Y;                         // +0x12c
+-    float HitDir_Z;                         // +0x130
+-    bool FlipFacing;                        // +0x134
+-    virtual void v00();
+-    CCombatAction_GenericResponseToExplosion(CThingCreatureBase& owner, CThing& explosion,
+-                                             const C3DVector& pointOfHit, const C3DVector& hitDir);
+-};
+-
+-CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase& owner, CThing& explosion,
+-                                                                                   const C3DVector& pointOfHit, const C3DVector& hitDir)
+-    : CCombatActionBase(owner, 250, CSoundPair()),
+-      PExplosion(&explosion),
+-      PointOfHit_X(pointOfHit.X), PointOfHit_Y(pointOfHit.Y), PointOfHit_Z(pointOfHit.Z),
+-      HitDir_X(hitDir.X), HitDir_Y(hitDir.Y), HitDir_Z(hitDir.Z),
+-      FlipFacing(false)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A5B0, class table 0x0125AEDC.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsUsingAnimationMovement_0066a650.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsUsingAnimationMovement_0066a650.cpp
+index 39cfa54..839c745 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsUsingAnimationMovement_0066a650.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsUsingAnimationMovement_0066a650.cpp
+@@ -1,14 +1,5 @@
++// CCombatAction_GenericResponseToExplosion::IsUsingAnimationMovement() const -- true
+ // Leaf: ?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+-#define FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CCombatAction_GenericResponseToExplosion.h"
+-bool CCombatAction_GenericResponseToExplosion::IsUsingAnimationMovement() const
+-{
+-    return true;
+-}
+-// Flatten route (flatten_pilot v4, NF324): CCombatAction_GenericResponseToExplosion_IsUsingAnimationMovement -> CCombatAction_GenericResponseToExplosion::IsUsingAnimationMovement, the RTTI-placed PDB member; class model: engine/CCombatAction_GenericResponseToExplosion.h opt-in FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION, FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS (preamble of CThingCreatureBase_ReactToGenericStrike_00667450.cpp).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A650, class table 0x0125AEDC, slot 57.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp
+index c4f15a3..8589b00 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_IsOverrideableByActionOfSamePriority_0066a660.cpp
+@@ -1,14 +1,5 @@
++// CCombatAction_GenericResponseToExplosion::IsOverrideableByActionOfSamePriority() const -- true
+ // Leaf: ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+-#define FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CCombatAction_GenericResponseToExplosion.h"
+-bool CCombatAction_GenericResponseToExplosion::IsOverrideableByActionOfSamePriority() const
+-{
+-    return true;
+-}
+-// Flatten route (flatten_pilot v4, NF324): CCombatAction_GenericResponseToExplosion_IsOverrideableByActionOfSamePriority -> CCombatAction_GenericResponseToExplosion::IsOverrideableByActionOfSamePriority, the RTTI-placed PDB member; class model: engine/CCombatAction_GenericResponseToExplosion.h opt-in FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION, FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS (preamble of CThingCreatureBase_ReactToGenericStrike_00667450.cpp).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A660, class table 0x0125AEDC, slot 24.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+index b502c5e..c0857fe 100644
+--- a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
++++ b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+@@ -1,21 +1,5 @@
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-struct Sub { char b; };
+-// Leaf: ?DestVal_Music_C@@YIXPAUOwner@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// call target at 0xa01c10: __fastcall method (ecx = this+0x114)
+-// tail-call target at 0x62e900: __fastcall method (ecx = this)
+-struct Owner;
+-
+-void __fastcall DestVal_Music_C(Owner* self)
+-{
+-    ((CBaseIntelligentPointer*)((Sub*)((char*)self + 0x114)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();
+-}
+\ No newline at end of file
++// CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion() -- the compiler's destructor: PExplosion, then the base
++// Leaf: ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A670, called by 0x00667450.
++// Name: Ego_d.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_scalardeletingdestructor_0066a730.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_scalardeletingdestructor_0066a730.cpp
+index f1ec252..c10167f 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_scalardeletingdestructor_0066a730.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_scalardeletingdestructor_0066a730.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-void* __fastcall CCombatAction_GenericResponseToExplosion_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCombatAction_GenericResponseToExplosion::`scalar deleting destructor'(unsigned int flags) -- the compiler's destructor expanded, then operator delete for flag bit 0
++// Leaf: ??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A730, class table 0x0125AEDC, slot 0.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0.cpp
+index a30b4db..b321402 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0.cpp
+@@ -1,60 +1,5 @@
+-// CCombatAction_GenericResponseToExplosion::Clone() const -- `return new CCombatAction_GenericResponseToExplosion(*this);` through the out-of-line copy constructor
++// CCombatAction_GenericResponseToExplosion::Clone() const -- a copy of this action
+ // Leaf: ?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A7B0, 34 bytes: operator new(0x138) 0x00BFEA1A, null test, then the copy constructor 0x0066A7E0 on `*this`;
+-//   a private const virtual __thiscall returning CCreatureActionBase* (0 when the allocation fails).
+-// Identity (NF425, 2026-11-25): self ?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ: RTTI placement +
+-//   Ego_r/FableWin; callee ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z: Ego_r/FableWin name set; retail 0x0066A7E0 stores
+-//   CCombatAction_GenericResponseToExplosion's vftable 0x0125AEDC first; the landed row at 0x0066A7E0 defines it.
+-// Respell (NF425): was the stand-in self ?Clone@CCombatAction_GenericResponseToExplosion@@QAEPAVCCreatureActionBase@@XZ (non-virtual,
+-//   non-const); now the real virtual member, so the RTTI-placed name is defined.
+-// Header: engine header engine/CCombatAction_GenericResponseToExplosion.h does not give the class at sizeof 0x138 with Clone declared
+-//   in the prelude tried (header debt); a local class over its RTTI direct base CCombatActionBase engine/CCombatActionBase.h.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C3DVECTOR_PACKED
+-#define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+-#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+-#include "fable_string.h"
+-#include "engine/fable_ai_action_enums.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CCountedPointer.h"
+-#include "stlport/fable_containers.h"
+-#include "engine/CCreatureActionBase.h"
+-#include "engine/CCombatActionBase.h"
+-#include "engine/CSoundPair.h"
+-#include "engine/CTCPhysicsBase.h"
+-
+-class CCombatAction_GenericResponseToExplosion : public CCombatActionBase
+-{
+-public:
+-    CCombatAction_GenericResponseToExplosion(const CCombatAction_GenericResponseToExplosion& other);   // 0x0066A7E0
+-private:
+-    virtual CCreatureActionBase* Clone() const;
+-public:
+-    unsigned char _body[0x138 - sizeof(CCombatActionBase)];   // CCombatAction_GenericResponseToExplosion's own members (not modelled: the copy constructor is out of line); sizeof 0x138
+-};
+-
+-CCreatureActionBase* CCombatAction_GenericResponseToExplosion::Clone() const
+-{
+-    return new CCombatAction_GenericResponseToExplosion(*this);
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A7B0, class table 0x0125AEDC, slot 11.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a7e0.cpp b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a7e0.cpp
+index 3b5c292..9f44757 100644
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a7e0.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToExplosion_CCombatActionGenericResponseToExplosion_0066a7e0.cpp
+@@ -1,60 +1,5 @@
+-// CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(const CCombatAction_GenericResponseToExplosion&) -- copy constructor
+-// Leaf: ??0CCombatAction_GenericResponseToExplosion
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A7E0, 160-byte slot (151 bytes of code).
+-// Callees: CCombatActionBase::CCombatActionBase(const CCombatActionBase&) @ 0x0062F3B0,
+-//          CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
+-//          CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
+-// Shape: the base copy constructor runs out of line, this class's vtable 0x0125AEDC is stored, then the
+-// PExplosion member is copy-constructed through CIntelligentPointer<CThing>'s inline copy constructor
+-// (base ctor, vtable 0x01238C6C, SetPItem(other.GetPItem())) with the member address held in ebx; the two
+-// vectors and FlipFacing follow word by word (separate scalar members). Retail offsets = PDB header
+-// offsets - 0x18 (the retail CCombatActionBase is 0x114 bytes), so a local model is used.
+-class CThing;
+-class CBaseObject;
+-
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(const CCombatActionBase& other);  // 0x0062F3B0
+-};
+-
+-class CCombatAction_GenericResponseToExplosion : public CCombatActionBase { public:   // vtable 0x0125AEDC
+-    CIntelligentPointer<CThing> PExplosion;  // +0x114
+-    float PointOfHit_X;                     // +0x11c
+-    float PointOfHit_Y;                     // +0x120
+-    float PointOfHit_Z;                     // +0x124
+-    float HitDir_X;                         // +0x128
+-    float HitDir_Y;                         // +0x12c
+-    float HitDir_Z;                         // +0x130
+-    bool FlipFacing;                        // +0x134
+-    virtual void v00();
+-    CCombatAction_GenericResponseToExplosion(const CCombatAction_GenericResponseToExplosion& other);
+-};
+-
+-CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(const CCombatAction_GenericResponseToExplosion& other)
+-    : CCombatActionBase(other),
+-      PExplosion(other.PExplosion),
+-      PointOfHit_X(other.PointOfHit_X), PointOfHit_Y(other.PointOfHit_Y), PointOfHit_Z(other.PointOfHit_Z),
+-      HitDir_X(other.HitDir_X), HitDir_Y(other.HitDir_Y), HitDir_Z(other.HitDir_Z),
+-      FlipFacing(other.FlipFacing)
+-{
+-}
+\ No newline at end of file
++// CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(const CCombatAction_GenericResponseToExplosion&) -- the compiler's copy constructor
++// Leaf: ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A7E0, called by Clone 0x0066A7B0.
++// Name: the three PDBs. The class is in engine/CCombatAction_GenericResponseToExplosion.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp b/rebuild/src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp
+index b4b0b89..954a694 100644
+--- a/rebuild/src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp
+@@ -13,67 +13,39 @@
+ //   destructor (only the base destructor call remains); the def is read into a named local (kept in edi for both tests); the
+ //   emitter is `T* p = 0; if (HasTC(k)) p = member;`; the "" helper name is an implicit conversion built before the pushes.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
++#define FABLE_RETAIL_CTHINGPHYSICAL_MAXHEALTH
++#define FABLE_RETAIL_CTHINGCREATUREBASE_SETHEALTH
++#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVERFROMDEATH_CLASS
++#include "engine/ETCInterfaceType.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-class CTCDParticleEmitter;
+-class CThing {
+-public:
+-    unsigned char  _pad00[0x20];
+-    unsigned long  m_presentBits[9];                   // +0x20 std::bitset of interface types
+-    unsigned char  _pad44[0x5c - 0x44];
+-    CTCDParticleEmitter* PTCDriver;                    // +0x5c (PDB +0x6c, the cached interface-0x4b component)
+-    unsigned char  _pad60[0x91 - 0x60];
+-    unsigned char  m_flags91;                          // +0x91 bit 0: dead
+-    unsigned char  _pad92[0xb0 - 0x92];
+-    float          MaxHealth;                          // +0xb0 CThingPhysical (PDB +0xc8)
+-    float          Health;                             // +0xb4
+-    const C3DVector& GetPos() const;              // 0x004C73D0
+-    void Kill(bool immediately);                       // 0x004C9B80
+-    FABLE_FORCEINLINE bool HasTC(long type) const
+-    {
+-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
+-            return true;
+-        return false;
+-    }
+-};
+-class CTCDParticleEmitter {
+-public:
+-    static CThing* __fastcall Create(long a0, C3DVector const&a1, bool a2);   // 0x006E0880 (Ego_r.pdb ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z)
+-private:
+-public:
+-    void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
+-};
+-class CCombatActionBase { public:                             // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _pad04[0x114 - 0x04];
+-    virtual ~CCombatActionBase();                              // 0x0062E900
+-};
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x006644F0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (was ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z)
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing {
+-public:
+-    void FinishCurrentAction();                        // 0x00662650
+-    bool SetCurrentAction(CCreatureActionBase const&);   // 0x006644F0
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:
+-    unsigned char _body[4];
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip);   // 0x00867AF0 (Ego_r + FableWin AAV)
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:   // vtable 0x01271A64
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(CThingCreatureBase* owner)
+-        : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(*owner, false) { }
+-    virtual void v00();
+-};
+-class CResurrectionItemDef { public:
+-    unsigned char _pad00[0x28];
+-    long          OnUseParticleEffect;                 // +0x28
+-};
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CTCBase.h"
++#include "engine/CTCDParticleEmitter.h"
++#include "engine/CResurrectionItemDef.h"
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h"
+ class CTCResurrectionItem { public:
+     virtual void v00();
+     CThing*       ParentThing;                         // +0x04 (CTCBase)
+@@ -86,18 +58,17 @@ class CTCResurrectionItem { public:
+ 
+ void CTCResurrectionItem::OnItemUsed(CThingCreatureBase& creature)
+ {
+-    creature.Health = creature.MaxHealth;
++    creature.SetHealth(creature.GetMaxHealth());
+     creature.FinishCurrentAction();
+-    creature.SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(&creature))));
++    creature.SetCurrentAction(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(creature, false));
+     const CResurrectionItemDef* def = PDef;
+     if (def && def->OnUseParticleEffect > 0) {
+-        CThing* effect = CTCDParticleEmitter::Create(def->OnUseParticleEffect, *(&creature.GetPos()), false);
+-        if (effect && !(effect->m_flags91 & 1)) {
++        CThing* effect = CTCDParticleEmitter::Create(def->OnUseParticleEffect, creature.GetPos(), false);
++        if (effect && !effect->IsDead()) {
+             CTCDParticleEmitter* emitter = 0;
+-            if (effect->HasTC(0x4b))
+-                emitter = effect->PTCDriver;
++            effect->PeekTCDriver(&emitter);
+             emitter->AttachToThing(creature, 8, "", 0, 0.0f);
+         }
+     }
+     ParentThing->Kill(true);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_CCombatActionGenericStrikeResponseKnockdownRecov_007f05c0.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_CCombatActionGenericStrikeResponseKnockdownRecov_007f05c0.cpp
+index 61cea54..bf0c93d 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_CCombatActionGenericStrikeResponseKnockdownRecov_007f05c0.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_CCombatActionGenericStrikeResponseKnockdownRecov_007f05c0.cpp
+@@ -1,33 +1,5 @@
+-// CCombatAction_GenericStrikeResponseKnockdownRecover::CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip) -- the base constructor with both arguments, then this class's vtable
++// CCombatAction_GenericStrikeResponseKnockdownRecover::CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip) -- the base constructor with both arguments, then the class table
+ // Leaf: ??0CCombatAction_GenericStrikeResponseKnockdownRecover@@QAE@AAVCThingCreatureBase@@_N@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F05C0, 32 bytes (+ int3 padding), thiscall, `ret 8`. Vtable 0x0127191C.
+-// Identity (proven): CCombatAction_GenericStrikeResponseKnockdownRecover::CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip); evidence: the stored vtable 0x0127191C's RTTI is CCombatAction_GenericStrikeResponseKnockdownRecover (<- ...RecoverBase <- CCombatActionBase <- CCreatureActionBase); the base call 0x00867AF0 stores ...RecoverBase's vtable 0x01271BAC; built by the FinishAction of CCombatAction_GenericStrikeResponseKnockdown 0x00867B40 and of CCombatAction_GenericResponseToExplosion 0x00867D20; FableWin.pdb ??0CCombatAction_GenericStrikeResponseKnockdownRecover@@QAE@AAVCThingCreatureBase@@_N@Z.
+-// Label: the manifest's "CDrawAutoPickups" is propagated (family J100: five byte-identical two-argument forwarding constructors;
+-//   retail has no identical-code folding).
+-// Callees: CCombatAction_GenericStrikeResponseKnockdownRecoverBase::CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase&, bool) 0x00867AF0.
+-// Layout: the base 0x00867AF0 builds the CCombatActionBase part, stores its own vtable 0x01271BAC, clears CanBeHit (+0x114) and stores the bool as Flip (+0x115; Ego_r.pdb CanBeHit +0x12C / Flip +0x12D, retail's CCombatActionBase is 0x18 smaller). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
+-//   with the vptr as a data word); the class adds no members.
+-class CThingCreatureBase;
+-class CCreatureActionBase {                               // partial view: polymorphic root (RTTI CCreatureActionBase <- CBaseObject <- CBaseClass)
+-public:
+-    virtual ~CCreatureActionBase();
+-};
+-class CCombatActionBase : public CCreatureActionBase {     // partial view
+-public:
+-    virtual ~CCombatActionBase();
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase {   // partial view (retail CanBeHit +0x114, Flip +0x115)
+-public:
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& creature, bool flip);   // 0x00867AF0
+-    virtual ~CCombatAction_GenericStrikeResponseKnockdownRecoverBase();
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
+-public:
+-    CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip);
+-    virtual ~CCombatAction_GenericStrikeResponseKnockdownRecover();
+-};
+-
+-CCombatAction_GenericStrikeResponseKnockdownRecover::CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip)
+-    : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(creature, flip)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F05C0, class table 0x0127191C (RTTI).
++// Name: Ego_d.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_GetAnimationTransitionInTime_007f05e0.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_GetAnimationTransitionInTime_007f05e0.cpp
+index 4e8b26d..63957d7 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_GetAnimationTransitionInTime_007f05e0.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_GetAnimationTransitionInTime_007f05e0.cpp
+@@ -1,11 +1,5 @@
++// CCombatAction_GenericStrikeResponseKnockdownRecoverBase::GetAnimationTransitionInTime() const -- 0
+ // Leaf: ?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ
+-#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERBASE_RTTI_DECLS
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
+-#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
+-long CCombatAction_GenericStrikeResponseKnockdownRecoverBase::GetAnimationTransitionInTime() const
+-{
+-    return 0;
+-}
+-// Flatten route (flatten_pilot v4, NF324): CCombatAction_GenericStrikeResponseKnockdownRecoverBase_GetAnimationTransitionInTime -> CCombatAction_GenericStrikeResponseKnockdownRecoverBase::GetAnimationTransitionInTime, the RTTI-placed PDB member; class model: engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h opt-in FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER, FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERBASE_RTTI_DECLS (preamble of CCombatActionGenericStrikeResponseKnockdownRecoverBase_Initialise_00865eb0.cpp).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F05E0, class table 0x01271BAC, slot 8 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_scalardeletingdestructor_007f05f0.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_scalardeletingdestructor_007f05f0.cpp
+index 517b02e..838167f 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_scalardeletingdestructor_007f05f0.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_scalardeletingdestructor_007f05f0.cpp
+@@ -1,43 +1,5 @@
+-// CCombatAction_GenericStrikeResponseKnockdownRecover::`scalar deleting destructor' @ 0x007F05F0 -- the implicit destructor (a direct call to
+-// ~CCombatActionBase 0x0062E900, no own vtable store), then free the object when bit 0 of the flags is set.
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor@CCombatAction_GenericStrikeResponseKnockdownRecover@@QAEPAXI@Z
+-// Naming (NF191, 2026-11-20, q4411 / q6405): the base destructor call binds the PDB ??1CCombatActionBase@@UAE@XZ (Ego_r.pdb
+-//   0x00545CE0 + FableWin.pdb 0x01D8EF00, virtual) through the shared engine/CCombatActionBase.h; was the stand-in member
+-//   ?Dtor@CCombatAction_GenericStrikeResponseKnockdownRecover@@QAEXXZ. CCombatAction_GenericStrikeResponseKnockdownRecover has no
+-//   header under rebuild/include: the row keeps its local class token and now sits on the shared base
+-//   CCombatAction_GenericStrikeResponseKnockdownRecoverBase (engine/, FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER; ghidra_out/rtti_bases.tsv:
+-//   .?AVCCombatAction_GenericStrikeResponseKnockdownRecover@@ direct base CCombatAction_GenericStrikeResponseKnockdownRecoverBase@0).
+-//   Retail's implicit destructor chain reaches ~CCombatActionBase directly (the RecoverBase destructor is implicit and empty). The member
+-//   name ScalarDeletingDestructor stays the landed stand-in for the compiler-emitted ??_G (not renamed here).
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+-#include "fable_string.h"
+-#include "engine/fable_ai_action_enums.h"
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CCountedPointer.h"
+-#include "stlport/fable_containers.h"
+-#include "engine/CCreatureActionBase.h"
+-#include "engine/CCombatActionBase.h"
+-#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
+-#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
+-
+-void __cdecl operator delete(void* p);
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public: void* ScalarDeletingDestructor(unsigned flags); };
+-
+-void* CCombatAction_GenericStrikeResponseKnockdownRecover::ScalarDeletingDestructor(unsigned flags) {
+-    this->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
++// CCombatAction_GenericStrikeResponseKnockdownRecover::`scalar deleting destructor'(unsigned int flags) -- the compiler's destructor, then operator delete for flag bit 0
++// Leaf: ??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F05F0, class table 0x0127191C, slot 0 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp
+index 5aa12eb..eed6de0 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage_007f0630.cpp
+@@ -1,4 +1,5 @@
+-bool __fastcall CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath_IsPreventingQuickAccessItemUsage()
+-{
+-    return true;
+-}
+\ No newline at end of file
++// CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::IsPreventingQuickAccessItemUsage() const -- true
++// Leaf: ?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F0630, class table 0x01271A64, slot 39 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_scalardeletingdestructor_007f0640.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_scalardeletingdestructor_007f0640.cpp
+index 7f8486c..4489543 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_scalardeletingdestructor_007f0640.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_scalardeletingdestructor_007f0640.cpp
+@@ -1,10 +1,5 @@
+-// CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::`scalar deleting destructor'(unsigned int flags) -- the compiler's destructor, then operator delete for flag bit 0
+ // Leaf: ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x007F0640, 30 bytes, thiscall, `ret 4`; vftable 0x01271A64 slot 0.
+-// Identity (NF424, S1x identity): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@HI@Z.
+-// TU: VC7.1 emits ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x007F04C0
+-//   ?OnItemUsed@CTCResurrectionItem@@QAEXAAVCThingCreatureBase@@@Z stores vftable 0x01271A64, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F0640, class table 0x01271A64, slot 0 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h; the row is thin on the file whose object gives it.
+ #include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_Clone_007f0660.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_Clone_007f0660.cpp
+index 3779e0c..8b7dd0c 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_Clone_007f0660.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecover_Clone_007f0660.cpp
+@@ -1,27 +1,5 @@
+-// CCombatAction_GenericStrikeResponseKnockdownRecover::Clone() -- Allocate a copy of this creature action.
++// CCombatAction_GenericStrikeResponseKnockdownRecover::Clone() const -- a copy of this action
+ // Leaf: ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecover@@UBEPAVCCreatureActionBase@@XZ
+-// Layout: retail CCombatActionBase copy0062f3b0 covers0x114 bytes; fields begin+0x114. Generated headers flatten the vptr and omit the real polymorphic base chain. RTTI proves both base classes; local polymorphic model is required.
+-class CCreatureActionBase {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10();
+-    virtual CCreatureActionBase* Clone() const = 0;
+-    unsigned char _state[0xa0-sizeof(void*)];
+-};
+-class CCombatActionBase : public CCreatureActionBase {
+-public:
+-    unsigned char _combat_state[0x114-0xa0];
+-    CCombatActionBase();
+-    CCombatActionBase(const CCombatActionBase&);
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase {
+-public:
+-    bool CanBeHit; bool Flip;
+-    virtual CCreatureActionBase* Clone() const;
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
+-public:
+-    virtual CCreatureActionBase* Clone() const;
+-};
+-CCreatureActionBase* CCombatAction_GenericStrikeResponseKnockdownRecover::Clone() const { return new CCombatAction_GenericStrikeResponseKnockdownRecover(*this); }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F0660, class table 0x0127191C, slot 11 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_scalardeletingdestructor_007f06b0.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_scalardeletingdestructor_007f06b0.cpp
+index e4bd116..d58cfab 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_scalardeletingdestructor_007f06b0.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverBase_scalardeletingdestructor_007f06b0.cpp
+@@ -1,17 +1,5 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCombatAction_GenericStrikeResponseKnockdownRecoverBase_scalar_deleting_destructor(CCombatAction_GenericStrikeResponseKnockdownRecoverBase* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCombatAction_GenericStrikeResponseKnockdownRecoverBase::`scalar deleting destructor'(unsigned int flags) -- the compiler's destructor, then operator delete for flag bit 0
++// Leaf: ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F06B0, class table 0x01271BAC, slot 0 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_Clone_007f06d0.cpp b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_Clone_007f06d0.cpp
+index 35436cd..ccc8fef 100644
+--- a/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_Clone_007f06d0.cpp
++++ b/rebuild/src/compiled/00/7f/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_Clone_007f06d0.cpp
+@@ -1,29 +1,5 @@
+-// CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::Clone() -- new CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(*this) with both implicit copy constructors inlined
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F06D0, length 77 bytes.
+-// Callees: operator new @ 0x00BFEA1A (0x118 bytes, __cdecl), CCombatActionBase::CCombatActionBase(const
+-// CCombatActionBase&) @ 0x0062F3B0.
+-// The implicit copy constructor of the intermediate CCombatAction_GenericStrikeResponseKnockdownRecoverBase is
+-// inlined (base copy, its vtable 0x01271BAC, CanBeHit +0x114 and Flip +0x115 copied byte-wise), then this
+-// class's vtable 0x01271A64 (both named in rtti-vtables.tsv). sizeof = 0x118 (retail base 0x114 + 2 bools,
+-// padded); the engine header describes the PDB build (0x130), so the layout is modelled locally with its names.
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(const CCombatActionBase& other);     // 0x0062F3B0
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:
+-    bool CanBeHit;                              // +0x114
+-    bool Flip;                                  // +0x115
+-    virtual void v00();                         // vtable 0x01271BAC; copy constructor implicit
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:
+-    virtual void v00();                         // own vtable 0x01271A64; copy constructor implicit
+-    CCombatActionBase* Clone() const;
+-};
+-
+-CCombatActionBase* CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::Clone() const
+-{
+-    return new CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(*this);
+-}
+\ No newline at end of file
++// CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::Clone() const -- a copy of this action
++// Leaf: ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F06D0, class table 0x01271A64, slot 11 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/7f/CTCResurrectionItem_OnItemUsed_007f04c0.cpp"
+diff --git a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_CCombatActionGenericStrikeResponseKnockdownRecov_00867af0.cpp b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_CCombatActionGenericStrikeResponseKnockdownRecov_00867af0.cpp
+index 1e6429b..05ffacf 100644
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_CCombatActionGenericStrikeResponseKnockdownRecov_00867af0.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_CCombatActionGenericStrikeResponseKnockdownRecov_00867af0.cpp
+@@ -5,27 +5,31 @@
+ // Members: CanBeHit (+0x114) and Flip (+0x115) carry the Ego_r.pdb names (there at +0x12c/+0x12d: the PDB
+ // build's CCombatActionBase is 0x12c bytes, retail's is 0x114, so engine/<Class>.h disagrees with the bytes
+ // and the layout is modelled locally). The second argument is read after the base call (`mov dl,[esp+14h]`).
+-class CThingCreatureBase;
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:
+-    bool CanBeHit;                              // +0x114
+-    bool Flip;                                  // +0x115
+-    virtual void v00();                         // own vtable 0x01271BAC
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip);   // Ego_r + FableWin AAV
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
+ 
+ CCombatAction_GenericStrikeResponseKnockdownRecoverBase::CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip)
+     : CCombatActionBase(owner, 250, CSoundPair()), CanBeHit(false), Flip(flip)
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp
+index f50dff3..6761bdc 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp
+@@ -14,40 +14,32 @@
+ // RecoverFromStunned its 4 extra bytes. CScriptThing is declared locally with its virtuals (engine/CScriptThing.h
+ // flattens the vptr).
+ // Shape: /O2 (16-aligned entry).
+-class CCharString;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+ #define FABLE_RETAIL_NSCRIPT
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_RecoverFromStunned.h"
++#include "engine/CCombatAction_FallStunned.h"
+ #include "engine/CScriptThing.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();
+-};
+-class CThingCreatureBase;
+-class CCombatActionBase : public CCreatureActionBase {
+-public:
+-    CCombatActionBase(CThingCreatureBase& creature, CThingCreatureBase* other);
+-    virtual ~CCombatActionBase();                        // 0x0062E900
+-    unsigned char _pad04[0x114 - 4];
+-};
+-class CCombatAction_RecoverFromStunned : public CCombatActionBase {
+-public:
+-    CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip);   // 0x008AE1B0 (Ego_r + FableWin _N)
+-    unsigned long _pad114;
+-};
+-class CCombatAction_FallStunned : public CCombatActionBase {
+-public:
+-    CCombatAction_FallStunned(CThingCreatureBase& creature, CThingCreatureBase* other, const CCharString& anim); // 0x008EDA90
+-};
+-class CThingCreatureBase : public CThing {
+-public:
+-    bool SetCurrentAction(const CCreatureActionBase& action);    // 0x006644F0
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+ void CGameScriptInterface::SetThingAsConscious(const CScriptThing& thing, bool conscious, const CCharString& anim) const
+diff --git a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp
+index 26e2747..804bcee 100644
+--- a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp
++++ b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_CCombatActionRecoverFromStunned_008ae1b0.cpp
+@@ -1,33 +1,5 @@
+-// CCombatAction_RecoverFromStunned::CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip) -- the base constructor with both arguments, then this class's vtable
++// CCombatAction_RecoverFromStunned::CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip) -- the base constructor with both arguments, then the class table
+ // Leaf: ??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AE1B0, 32 bytes (+ int3 padding), thiscall, `ret 8`. Vtable 0x0127851C.
+-// Identity (proven): CCombatAction_RecoverFromStunned::CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip); evidence: the stored vtable 0x0127851C's RTTI is CCombatAction_RecoverFromStunned (<- CCombatAction_GenericStrikeResponseKnockdownRecoverBase <- CCombatActionBase <- CCreatureActionBase); the base call is ...RecoverBase(CThingCreatureBase&, bool) 0x00867AF0; built by CGameScriptInterface::SetThingAsConscious 0x008A9610; FableWin.pdb ??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z.
+-// Label: the manifest's "CDrawAutoPickups" is propagated (family J100: five byte-identical two-argument forwarding constructors;
+-//   retail has no identical-code folding).
+-// Callees: CCombatAction_GenericStrikeResponseKnockdownRecoverBase::CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase&, bool) 0x00867AF0.
+-// Layout: the base 0x00867AF0 builds the CCombatActionBase part, stores its own vtable 0x01271BAC, clears CanBeHit (+0x114) and stores the bool as Flip (+0x115; Ego_r.pdb CanBeHit +0x12C / Flip +0x12D, retail's CCombatActionBase is 0x18 smaller). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
+-//   with the vptr as a data word); the class adds no members.
+-class CThingCreatureBase;
+-class CCreatureActionBase {                               // partial view: polymorphic root (RTTI CCreatureActionBase <- CBaseObject <- CBaseClass)
+-public:
+-    virtual ~CCreatureActionBase();
+-};
+-class CCombatActionBase : public CCreatureActionBase {     // partial view
+-public:
+-    virtual ~CCombatActionBase();
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase {   // partial view (retail CanBeHit +0x114, Flip +0x115)
+-public:
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& creature, bool flip);   // 0x00867AF0
+-    virtual ~CCombatAction_GenericStrikeResponseKnockdownRecoverBase();
+-};
+-class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
+-public:
+-    CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip);
+-    virtual ~CCombatAction_RecoverFromStunned();
+-};
+-
+-CCombatAction_RecoverFromStunned::CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip)
+-    : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(creature, flip)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008AE1B0, class table 0x0127851C (RTTI).
++// Name: Ego_d.pdb and FableWin.pdb. The class is in engine/CCombatAction_RecoverFromStunned.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp"
+diff --git a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_scalardeletingdestructor_008ae280.cpp b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_scalardeletingdestructor_008ae280.cpp
+index 27ce1ce..ca015d0 100644
+--- a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_scalardeletingdestructor_008ae280.cpp
++++ b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_scalardeletingdestructor_008ae280.cpp
+@@ -1,17 +1,5 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCombatAction_RecoverFromStunned { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCombatAction_RecoverFromStunned_scalar_deleting_destructor(CCombatAction_RecoverFromStunned* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCombatAction_RecoverFromStunned::`scalar deleting destructor'(unsigned int flags) -- the compiler's destructor, then operator delete for flag bit 0
++// Leaf: ??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008AE280, class table 0x0127851C, slot 0 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_RecoverFromStunned.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp"
+diff --git a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_Clone_008ae330.cpp b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_Clone_008ae330.cpp
+index 73f9063..77abd98 100644
+--- a/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_Clone_008ae330.cpp
++++ b/rebuild/src/compiled/00/8a/CCombatActionRecoverFromStunned_Clone_008ae330.cpp
+@@ -1,27 +1,5 @@
+-// CCombatAction_RecoverFromStunned::Clone() -- Allocate a copy of this creature action.
++// CCombatAction_RecoverFromStunned::Clone() const -- a copy of this action
+ // Leaf: ?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ
+-// Layout: retail CCombatActionBase copy0062f3b0 covers0x114 bytes; fields begin+0x114. Generated headers flatten the vptr and omit the real polymorphic base chain. RTTI proves both base classes; local polymorphic model is required.
+-class CCreatureActionBase {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10();
+-    virtual CCreatureActionBase* Clone() const = 0;
+-    unsigned char _state[0xa0-sizeof(void*)];
+-};
+-class CCombatActionBase : public CCreatureActionBase {
+-public:
+-    unsigned char _combat_state[0x114-0xa0];
+-    CCombatActionBase();
+-    CCombatActionBase(const CCombatActionBase&);
+-};
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase {
+-public:
+-    bool CanBeHit; bool Flip;
+-    virtual CCreatureActionBase* Clone() const;
+-};
+-class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
+-public:
+-    virtual CCreatureActionBase* Clone() const;
+-};
+-CCreatureActionBase* CCombatAction_RecoverFromStunned::Clone() const { return new CCombatAction_RecoverFromStunned(*this); }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008AE330, class table 0x0127851C, slot 11 (RTTI).
++// Name: Ego_r.pdb and FableWin.pdb. The class is in engine/CCombatAction_RecoverFromStunned.h; the row is thin on the file whose object gives it.
++#include "../src/compiled/00/8a/CGameScriptInterface_SetThingAsConscious_008a9610.cpp"
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp
+index 99234ff..2ace193 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeStunned_Recover_008de650.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?Recover@CModeStunned@NCreatureMode@@EAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008DE650, 70 bytes (+10 int3 padding).
+ // Name: FableWin.pdb ?Recover@CModeStunned@NCreatureMode@@EAEXXZ; slot 15 of the vtable 0x01267C74 (rtti-vtables.tsv;
+-// slots 13/14 are the landed GetOutOfActionRecoveryFrames/GetOutOfActionTimeSeconds).
++// slots 13/14 are the landed GetParticleEffectIndex/GetModeDurationSeconds).
+ // Callees: CThingCreatureBase::IsAbleToRecoverFromStunned() const @ 0x00664C60,
+ // CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase*, bool) @ 0x00867AF0 (then the derived
+ // CCombatAction_RecoverFromStunned vtable 0x0127851C, rtti-vtables.tsv, from its inline constructor),
+@@ -11,35 +11,30 @@
+ // plus the CanBeHit/Flip bytes), as the landed CModeCreatureIsProjectile::Recover 0x008E08C0.
+ // Shape: the creature is read once into esi (a named local); the action is an unnamed temporary passed by
+ // reference, destroyed by the implicit derived destructor (= the out-of-line base destructor). Plain `ret`.
+-class CThingCreatureBase;
+-
+-class CCreatureActionBase { public:
+-    virtual void v00();
+-};
+-
+-class CCombatActionBase : public CCreatureActionBase { public:   // retail sizeof 0x114
+-    unsigned char _body[0x110];
+-    virtual ~CCombatActionBase();                  // 0x0062E900
+-};
+-
+-class CThingCreatureBase { public:
+-    bool IsAbleToRecoverFromStunned() const;                    // 0x00664C60
+-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:
+-    bool CanBeHit;                         // +0x114
+-    bool Flip;                             // +0x115
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip);   // 0x00867AF0 (Ego_r + FableWin AAV)
+-};
+-
+-class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:   // vtable 0x0127851C
+-    virtual void v00();
+-    CCombatAction_RecoverFromStunned(CThingCreatureBase* owner)
+-        : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(*owner, false)
+-    {
+-    }
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ISABLETORECOVERFROMSTUNNED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_RecoverFromStunned.h"
+ 
+ namespace NCreatureMode {
+ 
+@@ -58,7 +53,7 @@ void CModeStunned::Recover()
+ {
+     CThingCreatureBase* creature = m_pThing;
+     if (creature->IsAbleToRecoverFromStunned())
+-        creature->SetCurrentAction(CCombatAction_RecoverFromStunned(creature));
++        creature->SetCurrentAction(CCombatAction_RecoverFromStunned(*creature, false));
+ }
+ 
+ } // namespace NCreatureMode
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp
+index 207934e..ff10d60 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_Recover_008e08c0.cpp
+@@ -7,124 +7,64 @@
+ // (+0xa0, enable) and 44 (+0xb0, wake); CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase*, bool)
+ // 0x00867AF0 (then the derived CCombatAction_GenericStrikeResponseKnockdownRecover vtable 0x0127191C from its inline ctor);
+ // Name fix (agentNF7 2026-11-10): SetCurrentAction 0x006644F0 takes const CCreatureActionBase& (Ego_r.pdb); the local CCombatActionBase stand-in (no base) replaced by the shared engine/CCombatActionBase.h, so the temporary's dtor binds ??1CCombatActionBase@@UAE@XZ 0x0062E900.
+-class CCreatureActionBase;
+-// CThingCreatureBase::SetCurrentAction(const CCreatureActionBase&) 0x006644F0; ~CCombatActionBase 0x0062E900;
+-// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inlined GetInterface, CTCCreatureModeManager = type 0x31,
+-// bit 17 of +0x24); CTCCreatureModeManager::RemoveMode(unsigned long) 0x0073ABA0.
+-// Layout (PDB CModeCreatureIsProjectile 0x88, matches retail): CModeStandBase 0x68, StartThrow +0x68, Filter +0x74,
+-// OldTargetFlags +0x80, PCreature +0x84. Creature: state byte +0x10, physics object +0x60. The recover action is a 0x118-byte
+-// frame temporary (retail CCombatActionBase is 0x114 bytes; CanBeHit/Flip follow).
+-// Shape: the action is an unnamed temporary passed by reference (built, used, destroyed by the implicit derived dtor = the
+-// out-of-line base dtor); VC duplicates the RemoveMode tail for the GetInterface miss arm.
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
+-#include "fable_compiler.h"
+-class CTCBase;
+-
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-struct CPhysicsObject {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void SetEnabled(bool enabled);   // slot 40 (+0xa0)
+-    virtual void v041(); virtual void v042(); virtual void v043();
+-    virtual void Wake();   // slot 44 (+0xb0)
+-};
+-
+-class CCombatActionBase;
+-
+-class CThingAICreature { public:
+-    void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+-};
+-struct CThingAnimatable {                  // empty here: only its member is called (thing base at offset 0)
+-};
+-
+-class CThingCreatureBase : public CThingAnimatable { public:
+-    unsigned char   _pad00[0x10];
+-    unsigned char   m_state;               // +0x10 creature state byte (compared with 1)
+-    unsigned char   _pad11[0x0f];
+-    unsigned long   m_presentBits[9];      // +0x20 std::bitset of interface types
+-    CInterfaceMap   m_interfaces;          // +0x44
+-    unsigned char   _pad54[0xc];
+-    CPhysicsObject* PPhysics;              // +0x60
+-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCCreatureModeManager { public:            // interface type 0x31
+-    void RemoveMode(unsigned long mode);   // 0x0073ABA0
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CANIMFILTER
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+-#include "engine/CCombatActionBase.h"   // ~CCombatActionBase 0x0062E900 (virtual), base CCreatureActionBase (Ego_r.pdb)
+-class CCombatAction_GenericStrikeResponseKnockdownRecoverBase : public CCombatActionBase { public:   // vtable 0x01271BAC
+-    bool CanBeHit;                         // +0x114
+-    bool Flip;                             // +0x115
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& owner, bool flip);   // 0x00867AF0 (Ego_r + FableWin AAV)
+-};
+-
+-class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase { public:   // vtable 0x0127191C
+-    virtual void v00();
+-    CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase* owner, bool flip)
+-        : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(*owner, flip)
+-    {
+-    }
+-};
+-
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    void*         Group;                   // +4 (CCharString)
+-    unsigned long GroupCRC;                // +8
+-};
+-
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-};
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h"
+ 
+ namespace NCreatureMode {
+-
+-struct CModeCreatureIsProjectile : CModeStandBase {
+-    C3DVector           StartThrow;        // +0x68
+-    CAnimFilterOfGroup  Filter;            // +0x74
+-    unsigned long       OldTargetFlags;    // +0x80
+-    CThingCreatureBase* PCreature;         // +0x84
+-    private:
++class CModeCreatureIsProjectile : public CModeStandBase {   // Ego_r.pdb and FableWin.pdb; 0x88 bytes in Fable.exe
++private:
+     void Recover();
+-    public:
++    C3DVector StartThrow;            // +0x68
++    CAnimFilterOfGroup Filter;       // +0x74
++    unsigned long OldTargetFlags;    // +0x80
++    CThingCreatureBase* PCreature;   // +0x84
+ };
+ 
+ void CModeCreatureIsProjectile::Recover()
+ {
+     CThingCreatureBase* creature = PCreature;
+-    if (creature->m_state == 1) {
+-        ((CThingAICreature*)creature)->SuspendAI(false, 0);
+-        creature->PPhysics->SetEnabled(true);
+-        creature->PPhysics->Wake();
++    if (creature->GetType() == 1) {
++        static_cast<CThingAICreature*>(creature)->SuspendAI(false, 0);
++        creature->GetPhysicsTC()->EnableNavigator(true);
++        creature->GetPhysicsTC()->ReturnToDefaultInteractionFlags();
+     }
+-    PCreature->SetCurrentAction(CCombatAction_GenericStrikeResponseKnockdownRecover(PCreature, false));
++    PCreature->SetCurrentAction(CCombatAction_GenericStrikeResponseKnockdownRecover(*PCreature, false));
+     CTCCreatureModeManager* modes;
+-    PCreature->GetInterface(&modes, 0x31);
++    PCreature->GetTC(&modes);
+     modes->RemoveMode(0x39);
+ }
+-
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0_test.cpp b/rebuild/tests/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0_test.cpp
+index 25206a1..abd09e4 100644
+--- a/rebuild/tests/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0_test.cpp
++++ b/rebuild/tests/00/66/CCombatActionGenericResponseToExplosion_Clone_0066a7b0_test.cpp
+@@ -1,5 +1,5 @@
+-// Behaviour test for 0x0066A7B0 CCombatAction_GenericResponseToExplosion::Clone (NF425): links the row object; operator new and the copy constructor are defined here and
+-// record their arguments: one allocation of 0x138 bytes, one copy construction into that block from `*this`, the block returned;
++// Behaviour test for 0x0066A7B0 CCombatAction_GenericResponseToExplosion::Clone (NF425): links the row object; operator new and the callees of the copy constructor are defined here and
++// record their arguments: one allocation of 0x138 bytes, one copy construction into that block from `*this` with all members, the block returned;
+ // and 0 with no construction when the allocation fails.
+ // Ported (NF427 round 2, 2026-11-25): no class body is defined here; the classes come from the shared headers (the row's
+ //   prelude below, verbatim, plus engine/CCombatAction_GenericResponseToExplosion.h). Removed local bodies: CCombatAction_GenericResponseToExplosion. The members the test supplies (??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z) and the row's CCombatAction_GenericResponseToExplosion::Clone are
+@@ -51,19 +51,248 @@ static const void* g_this = 0;
+ static const void* g_other = 0;
+ static long g_block[0x138 / 4 + 4];
+ void* operator new(size_t n) { g_size = (unsigned int)n; ++g_news; return g_fail ? 0 : (void*)g_block; }
+-extern "C" void* __fastcall nf427_copy_ctor(void* self, int edx_unused, const void* other) { g_this = self; g_other = other; ++g_ctors; return self; }   // CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion
+-#pragma comment(linker, "/alternatename:??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z=@nf427_copy_ctor@12")
++// The row object holds the compiler's copy constructor 0x0066A7E0 now, so Clone runs it. Recorded here are the functions it calls: the copy constructor of the base
++// and the two calls that copy the pointer PExplosion (+0x114).
++extern "C" void* __fastcall nf427_base_copy(void* self, int edx_unused, const void* other) { g_this = self; g_other = other; ++g_ctors; return self; }   // CCombatActionBase(const CCombatActionBase&)
++#pragma comment(linker, "/alternatename:??0CCombatActionBase@@QAE@ABV0@@Z=@nf427_base_copy@12")
++static const void* g_get = 0; static void* g_setThis = 0; static void* g_setItem = 0; static long g_item;
++extern "C" void* __fastcall nf427_ptr_ctor(void* self) { return self; }   // CBaseIntelligentPointer()
++#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@nf427_ptr_ctor@4")
++extern "C" void* __fastcall nf427_ptr_get(const void* self) { g_get = self; return &g_item; }   // CBaseIntelligentPointer::GetPItem() const
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@nf427_ptr_get@4")
++extern "C" void __fastcall nf427_ptr_set(void* self, int edx_unused, void* item) { g_setThis = self; g_setItem = item; }   // CBaseIntelligentPointer::SetPItem(CBaseObject*)
++#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@nf427_ptr_set@12")
++// The object also holds other functions and the whole class table; none of their callees may run here.
++#include <stdlib.h>
++extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
++extern "C" void __cdecl NF420Trap0() { NF420TrapHit("??0CCharString@@QAE@PBDJ@Z"); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NF420Trap0")
++extern "C" void __cdecl NF420Trap1() { NF420TrapHit("??1CBaseIntelligentPointer@@UAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=_NF420Trap1")
++extern "C" void __cdecl NF420Trap2() { NF420TrapHit("??1CCombatActionBase@@UAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CCombatActionBase@@UAE@XZ=_NF420Trap2")
++extern "C" void __cdecl NF420Trap3() { NF420TrapHit("?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z"); }
++#pragma comment(linker, "/alternatename:?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z=_NF420Trap3")
++extern "C" void __cdecl NF420Trap4() { NF420TrapHit("?NullChar@CCharString@@1DB"); }
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_NF420Trap4")
++extern "C" void __cdecl NF420Trap5() { NF420TrapHit("??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z"); }
++#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_NF420Trap5")
++extern "C" void __cdecl NF420Trap6() { NF420TrapHit("?GetDamageMultiplier@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetDamageMultiplier@CCombatActionBase@@UBEMXZ=_NF420Trap6")
++extern "C" void __cdecl NF420Trap7() { NF420TrapHit("?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ=_NF420Trap7")
++extern "C" void __cdecl NF420Trap8() { NF420TrapHit("?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ=_NF420Trap8")
++extern "C" void __cdecl NF420Trap9() { NF420TrapHit("?IsToHitProneThings@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToHitProneThings@CCombatActionBase@@UBE_NXZ=_NF420Trap9")
++extern "C" void __cdecl NF420Trap10() { NF420TrapHit("?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ=_NF420Trap10")
++extern "C" void __cdecl NF420Trap11() { NF420TrapHit("?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ=_NF420Trap11")
++extern "C" void __cdecl NF420Trap12() { NF420TrapHit("?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ=_NF420Trap12")
++extern "C" void __cdecl NF420Trap13() { NF420TrapHit("?IsToFaceTarget@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToFaceTarget@CCombatActionBase@@UBE_NXZ=_NF420Trap13")
++extern "C" void __cdecl NF420Trap14() { NF420TrapHit("?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ=_NF420Trap14")
++extern "C" void __cdecl NF420Trap15() { NF420TrapHit("?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ=_NF420Trap15")
++extern "C" void __cdecl NF420Trap16() { NF420TrapHit("?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ=_NF420Trap16")
++extern "C" void __cdecl NF420Trap17() { NF420TrapHit("?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ=_NF420Trap17")
++extern "C" void __cdecl NF420Trap18() { NF420TrapHit("?OnAnimationLoaded@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?OnAnimationLoaded@CCombatActionBase@@MAEXXZ=_NF420Trap18")
++extern "C" void __cdecl NF420Trap19() { NF420TrapHit("?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ=_NF420Trap19")
++extern "C" void __cdecl NF420Trap20() { NF420TrapHit("?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ=_NF420Trap20")
++extern "C" void __cdecl NF420Trap21() { NF420TrapHit("?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ=_NF420Trap21")
++extern "C" void __cdecl NF420Trap22() { NF420TrapHit("?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ=_NF420Trap22")
++extern "C" void __cdecl NF420Trap23() { NF420TrapHit("?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ=_NF420Trap23")
++extern "C" void __cdecl NF420Trap24() { NF420TrapHit("?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ=_NF420Trap24")
++extern "C" void __cdecl NF420Trap25() { NF420TrapHit("?InitialiseActionMovement@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?InitialiseActionMovement@CCombatActionBase@@MAEXXZ=_NF420Trap25")
++extern "C" void __cdecl NF420Trap26() { NF420TrapHit("?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ=_NF420Trap26")
++extern "C" void __cdecl NF420Trap27() { NF420TrapHit("?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ=_NF420Trap27")
++extern "C" void __cdecl NF420Trap28() { NF420TrapHit("?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ=_NF420Trap28")
++extern "C" void __cdecl NF420Trap29() { NF420TrapHit("?FrameUpdate@CCombatActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?FrameUpdate@CCombatActionBase@@UAEXXZ=_NF420Trap29")
++extern "C" void __cdecl NF420Trap30() { NF420TrapHit("?PreventSneaking@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?PreventSneaking@CCreatureActionBase@@UBE_NXZ=_NF420Trap30")
++extern "C" void __cdecl NF420Trap31() { NF420TrapHit("?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ=_NF420Trap31")
++extern "C" void __cdecl NF420Trap32() { NF420TrapHit("?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ=_NF420Trap32")
++extern "C" void __cdecl NF420Trap33() { NF420TrapHit("?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ=_NF420Trap33")
++extern "C" void __cdecl NF420Trap34() { NF420TrapHit("?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z"); }
++#pragma comment(linker, "/alternatename:?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z=_NF420Trap34")
++extern "C" void __cdecl NF420Trap35() { NF420TrapHit("?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ=_NF420Trap35")
++extern "C" void __cdecl NF420Trap36() { NF420TrapHit("?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ=_NF420Trap36")
++extern "C" void __cdecl NF420Trap37() { NF420TrapHit("?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ=_NF420Trap37")
++extern "C" void __cdecl NF420Trap38() { NF420TrapHit("?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ=_NF420Trap38")
++extern "C" void __cdecl NF420Trap39() { NF420TrapHit("?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ=_NF420Trap39")
++extern "C" void __cdecl NF420Trap40() { NF420TrapHit("?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ=_NF420Trap40")
++extern "C" void __cdecl NF420Trap41() { NF420TrapHit("?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ=_NF420Trap41")
++extern "C" void __cdecl NF420Trap42() { NF420TrapHit("?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z"); }
++#pragma comment(linker, "/alternatename:?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z=_NF420Trap42")
++extern "C" void __cdecl NF420Trap43() { NF420TrapHit("?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z=_NF420Trap43")
++extern "C" void __cdecl NF420Trap44() { NF420TrapHit("?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z=_NF420Trap44")
++extern "C" void __cdecl NF420Trap45() { NF420TrapHit("?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z=_NF420Trap45")
++extern "C" void __cdecl NF420Trap46() { NF420TrapHit("?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ=_NF420Trap46")
++extern "C" void __cdecl NF420Trap47() { NF420TrapHit("?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ=_NF420Trap47")
++extern "C" void __cdecl NF420Trap48() { NF420TrapHit("?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ=_NF420Trap48")
++extern "C" void __cdecl NF420Trap49() { NF420TrapHit("?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ=_NF420Trap49")
++extern "C" void __cdecl NF420Trap50() { NF420TrapHit("?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ=_NF420Trap50")
++extern "C" void __cdecl NF420Trap51() { NF420TrapHit("?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ=_NF420Trap51")
++extern "C" void __cdecl NF420Trap52() { NF420TrapHit("?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ=_NF420Trap52")
++extern "C" void __cdecl NF420Trap53() { NF420TrapHit("?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ=_NF420Trap53")
++extern "C" void __cdecl NF420Trap54() { NF420TrapHit("?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ=_NF420Trap54")
++extern "C" void __cdecl NF420Trap55() { NF420TrapHit("?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ=_NF420Trap55")
++extern "C" void __cdecl NF420Trap56() { NF420TrapHit("?IsBlockable@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsBlockable@CCombatActionBase@@MBE_NXZ=_NF420Trap56")
++extern "C" void __cdecl NF420Trap57() { NF420TrapHit("?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z"); }
++#pragma comment(linker, "/alternatename:?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z=_NF420Trap57")
++extern "C" void __cdecl NF420Trap58() { NF420TrapHit("?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ=_NF420Trap58")
++extern "C" void __cdecl NF420Trap59() { NF420TrapHit("?IsQueuable@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsQueuable@CCreatureActionBase@@UBE_NXZ=_NF420Trap59")
++extern "C" void __cdecl NF420Trap60() { NF420TrapHit("?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z"); }
++#pragma comment(linker, "/alternatename:?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z=_NF420Trap60")
++extern "C" void __cdecl NF420Trap61() { NF420TrapHit("?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ=_NF420Trap61")
++extern "C" void __cdecl NF420Trap62() { NF420TrapHit("?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ=_NF420Trap62")
++extern "C" void __cdecl NF420Trap63() { NF420TrapHit("?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ=_NF420Trap63")
++extern "C" void __cdecl NF420Trap64() { NF420TrapHit("?IsBlockCounter@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsBlockCounter@CCombatActionBase@@MBE_NXZ=_NF420Trap64")
++extern "C" void __cdecl NF420Trap65() { NF420TrapHit("?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ=_NF420Trap65")
++extern "C" void __cdecl NF420Trap66() { NF420TrapHit("?IsVitalStrike@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsVitalStrike@CCombatActionBase@@MBE_NXZ=_NF420Trap66")
++extern "C" void __cdecl NF420Trap67() { NF420TrapHit("?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ=_NF420Trap67")
++extern "C" void __cdecl NF420Trap68() { NF420TrapHit("?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ=_NF420Trap68")
++extern "C" void __cdecl NF420Trap69() { NF420TrapHit("?IsStrikeAction@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsStrikeAction@CCombatActionBase@@UBE_NXZ=_NF420Trap69")
++extern "C" void __cdecl NF420Trap70() { NF420TrapHit("?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ=_NF420Trap70")
++extern "C" void __cdecl NF420Trap71() { NF420TrapHit("?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z"); }
++#pragma comment(linker, "/alternatename:?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z=_NF420Trap71")
++extern "C" void __cdecl NF420Trap72() { NF420TrapHit("?Initialise@CCombatAction_GenericResponseToExplosion@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?Initialise@CCombatAction_GenericResponseToExplosion@@UAEXXZ=_NF420Trap72")
++extern "C" void __cdecl NF420Trap73() { NF420TrapHit("?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ=_NF420Trap73")
++extern "C" void __cdecl NF420Trap74() { NF420TrapHit("?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ=_NF420Trap74")
++extern "C" void __cdecl NF420Trap75() { NF420TrapHit("?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ=_NF420Trap75")
++extern "C" void __cdecl NF420Trap76() { NF420TrapHit("?GetAnimationIndex@CCombatActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimationIndex@CCombatActionBase@@UBEJXZ=_NF420Trap76")
++extern "C" void __cdecl NF420Trap77() { NF420TrapHit("?GetAnimDelayTime@CCombatActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimDelayTime@CCombatActionBase@@UBEJXZ=_NF420Trap77")
++extern "C" void __cdecl NF420Trap78() { NF420TrapHit("?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ=_NF420Trap78")
++extern "C" void __cdecl NF420Trap79() { NF420TrapHit("?FinishAction@CCombatAction_GenericResponseToExplosion@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?FinishAction@CCombatAction_GenericResponseToExplosion@@UAEXXZ=_NF420Trap79")
++extern "C" void __cdecl NF420Trap80() { NF420TrapHit("?PerformAction@CCombatActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?PerformAction@CCombatActionBase@@UAEXXZ=_NF420Trap80")
++extern "C" void __cdecl NF420Trap81() { NF420TrapHit("?EditUpdate@CCreatureActionBase@@UAEXM@Z"); }
++#pragma comment(linker, "/alternatename:?EditUpdate@CCreatureActionBase@@UAEXM@Z=_NF420Trap81")
++extern "C" void __cdecl NF420Trap82() { NF420TrapHit("?Validate@CBaseObject@@UBEXXZ"); }
++#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_NF420Trap82")
++extern "C" void __cdecl NF420Trap83() { NF420TrapHit("??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z"); }
++#pragma comment(linker, "/alternatename:??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z=_NF420Trap83")
++extern "C" void __cdecl NF420Trap84() { NF420TrapHit("??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z"); }
++#pragma comment(linker, "/alternatename:??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z=_NF420Trap84")
++extern "C" void __cdecl NF420Trap85() { NF420TrapHit("?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z"); }
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=_NF420Trap85")
++extern "C" void __cdecl NF420Trap86() { NF420TrapHit("??1CCharString@@QAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NF420Trap86")
++extern "C" void __cdecl NF420Trap87() { NF420TrapHit("?Calc@CCRC@@SIKKPBXK@Z"); }
++#pragma comment(linker, "/alternatename:?Calc@CCRC@@SIKKPBXK@Z=_NF420Trap87")
++extern "C" void __cdecl NF420Trap88() { NF420TrapHit("??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z"); }
++#pragma comment(linker, "/alternatename:??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z=_NF420Trap88")
++extern "C" void __cdecl NF420Trap89() { NF420TrapHit("??1CCombatAction_GenericStrikeResponseKnockdown@@UAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CCombatAction_GenericStrikeResponseKnockdown@@UAE@XZ=_NF420Trap89")
++extern "C" void __cdecl NF420Trap90() { NF420TrapHit("??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z"); }
++#pragma comment(linker, "/alternatename:??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z=_NF420Trap90")
++extern "C" void __cdecl NF420Trap91() { NF420TrapHit("?Kill@CThing@@QAEX_N@Z"); }
++#pragma comment(linker, "/alternatename:?Kill@CThing@@QAEX_N@Z=_NF420Trap91")
++extern "C" void __cdecl NF420Trap92() { NF420TrapHit("??0CCombatAction_GenericResponseToDecapitation@@QAE@AAVCThingCreatureBase@@@Z"); }
++#pragma comment(linker, "/alternatename:??0CCombatAction_GenericResponseToDecapitation@@QAE@AAVCThingCreatureBase@@@Z=_NF420Trap92")
++extern "C" void __cdecl NF420Trap93() { NF420TrapHit("?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ=_NF420Trap93")
++extern "C" void __cdecl NF420Trap94() { NF420TrapHit("?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ=_NF420Trap94")
++extern "C" void __cdecl NF420Trap95() { NF420TrapHit("?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z=_NF420Trap95")
++extern "C" void __cdecl NF420Trap96() { NF420TrapHit("?GetPActionFromEnum@CCreatureActionBase@@SI?AV?$CCountedPointer@VCCreatureActionBase@@@@W4EActionRegisteredType@@AAVCThingCreatureBase@@@Z"); }
++#pragma comment(linker, "/alternatename:?GetPActionFromEnum@CCreatureActionBase@@SI?AV?$CCountedPointer@VCCreatureActionBase@@@@W4EActionRegisteredType@@AAVCThingCreatureBase@@@Z=_NF420Trap96")
++extern "C" void __cdecl NF420Trap97() { NF420TrapHit("?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ=_NF420Trap97")
++extern "C" void __cdecl NF420Trap98() { NF420TrapHit("??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z"); }
++#pragma comment(linker, "/alternatename:??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z=_NF420Trap98")
++extern "C" void __cdecl NF420Trap99() { NF420TrapHit("?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ"); }
++#pragma comment(linker, "/alternatename:?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ=_NF420Trap99")
++extern "C" void __cdecl NF420Trap100() { NF420TrapHit("?IsDrainStrike@CHitParameters@@QBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsDrainStrike@CHitParameters@@QBE_NXZ=_NF420Trap100")
++extern "C" void __cdecl NF420Trap101() { NF420TrapHit("?IsExplosionStrike@CHitParameters@@QBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsExplosionStrike@CHitParameters@@QBE_NXZ=_NF420Trap101")
++extern "C" void __cdecl NF420Trap102() { NF420TrapHit("?DELTA_NOTIONAL_ZERO@@3MB"); }
++#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_NF420Trap102")
++extern "C" void __cdecl NF420Trap103() { NF420TrapHit("?GetPos@CThing@@QBEABVC3DVector@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NF420Trap103")
++extern "C" void __cdecl NF420Trap104() { NF420TrapHit("?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z"); }
++#pragma comment(linker, "/alternatename:?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z=_NF420Trap104")
+ 
+-static long g_src[64];
++static long g_src[0x138 / 4 + 4];
+ 
+ extern "C" CCreatureActionBase* __fastcall nf427_clone(const void* self);   // the row's CCombatAction_GenericResponseToExplosion::Clone
+ #pragma comment(linker, "/alternatename:@nf427_clone@4=?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ")
+ 
+ int main(void)
+ {
++    for (int i = 0; i < 0x138 / 4 + 4; ++i) g_src[i] = 0;
++    for (int j = 0x11c / 4; j < 0x134 / 4; ++j) g_src[j] = 0x3f800000 + j;   // PointOfHit, HitDir
++    ((char*)g_src)[0x134] = 1;                                              // FlipFacing
++    for (int k = 0; k < 0x138 / 4 + 4; ++k) g_block[k] = 0;
+     const void* src = g_src;
+     CCreatureActionBase* r = nf427_clone(src);
+     int ok = r == (CCreatureActionBase*)(void*)g_block && g_news == 1 && g_size == 0x138 && g_ctors == 1 && g_this == (void*)g_block && g_other == (const void*)g_src;
++    ok = ok && g_get == (const void*)((char*)g_src + 0x114) && g_setThis == (void*)((char*)g_block + 0x114) && g_setItem == (void*)&g_item;
++    for (int m = 0x11c / 4; m < 0x134 / 4; ++m) ok = ok && g_block[m] == 0x3f800000 + m;
++    ok = ok && ((char*)g_block)[0x134] == 1;
+     g_fail = 1;
+     r = nf427_clone(src);
+     ok = ok && r == 0 && g_news == 2 && g_ctors == 1;
+diff --git a/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h b/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h
+index 408d668..ec3c6b1 100644
+--- a/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h
++++ b/rebuild/include/engine/CCombatAction_GenericResponseToExplosion.h
+@@ -1,6 +1,30 @@
+ #ifndef FABLE_ENGINE_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_H
+ #define FABLE_ENGINE_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_H
+-#ifdef FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
++#if defined(FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_CLASS_BODIES)
++// Opt-in (row 0x00667450 CThingCreatureBase::ReactToGenericStrike, off by default): the class as both PDBs have it, with the bodies that stand
++// in the class: Ego_r.pdb and FableWin.pdb have them in thing_creature_base.obj, while Initialise and FinishAction stand in
++// combat_action_generic_response.obj. The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++// Class table 0x0125AEDC (81 slots); 0x138 bytes in Fable.exe.
++#include "engine/CIntelligentPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/CCombatActionBase.h"
++class CCombatAction_GenericResponseToExplosion : public CCombatActionBase {
++public:
++    CCombatAction_GenericResponseToExplosion(CThingCreatureBase& creature, CThing& explosion, const C3DVector& point_of_hit, const C3DVector& hit_dir)
++        : CCombatActionBase(creature, 250, CSoundPair()), PExplosion(&explosion), PointOfHit(point_of_hit), HitDir(hit_dir), FlipFacing(false) { }   // 0x0066A5B0
++    virtual void Initialise();                                 // slot 12 0x00867200
++    virtual void FinishAction();                               // slot 4 0x00867D20
++    virtual bool IsUsingAnimationMovement() const { return true; }              // slot 57 0x0066A650
++    virtual bool IsOverrideableByActionOfSamePriority() const { return true; }  // slot 24 0x0066A660
++private:
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericResponseToExplosion(*this); }   // slot 11 0x0066A7B0
++    CIntelligentPointer<CThing> PExplosion;                    // +0x114
++    C3DVector PointOfHit;                                      // +0x11C
++    C3DVector HitDir;                                          // +0x128
++    bool FlipFacing;                                           // +0x134
++};
++FABLE_STATIC_ASSERT_AT(1, sizeof(CCombatAction_GenericResponseToExplosion) == 0x138);
++#elif defined(FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION)
+ // Retail opt-in (Codex pass 11 consolidation 2): the retail CCombatAction_GenericResponseToExplosion model (row 0x00667450 CThingCreatureBase::ReactToGenericStrike); see below.
+ #include "engine/CCombatActionBase.h"
+ // Original TPI0x3c03e, native size138: PExplosion114, PointOfHit11c, HitDir128, FlipFacing134.
+diff --git a/b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h
+new file mode 100644
+index 0000000..c9d4cf1
+--- /dev/null
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h
+@@ -0,0 +1,20 @@
++#ifndef FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVER_H
++#define FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVER_H
++// CCombatAction_GenericStrikeResponseKnockdownRecover : CCombatAction_GenericStrikeResponseKnockdownRecoverBase. Class table 0x0127191C (81 slots), 0x118 bytes; Ego_r.pdb 0x130.
++// Names and signatures: Ego_r.pdb and FableWin.pdb. The bodies stand in the class: both PDBs have them in the objects of the users
++// (tc_resurrection_item), while the class's own source file is combat_action_generic_response.
++// The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++#ifndef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#endif
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
++class CCombatAction_GenericStrikeResponseKnockdownRecover : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
++public:
++    CCombatAction_GenericStrikeResponseKnockdownRecover(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(creature, flip) { }   // 0x007F05C0
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericStrikeResponseKnockdownRecover(*this); }   // slot 11 0x007F0660
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecover) == 0x118);
++
++#endif // FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVER_H
+diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+index 91e18e2..98bb13f 100644
+--- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+@@ -15,6 +15,17 @@
+ class CCombatAction_GenericStrikeResponseKnockdownRecoverBase:public CCombatActionBase {
+ public:
+     virtual void Initialise();
++#ifdef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++    // Opt-in: the other own virtual functions (Ego_r.pdb and FableWin.pdb, class table 0x01271BAC) and the constructor. No layout change.
++    virtual void FinishAction();                               // slot 4 0x00866E80
++    virtual void FrameUpdate();                                // slot 56 0x00866D80
++    virtual long GetAnimationTransitionInTime() const { return 0; }   // slot 8 0x007F05E0
++    virtual bool IsActionReadyForInterruption() const;         // slot 27 0x00865DD0
++    virtual bool IsToEvadeAllHits() const;                     // slot 45 0x00865B30
++    virtual bool IsOverrideableByActionOfSamePriority() const; // slot 24 0x00865B40
++    virtual void OnAnimationLoaded();                          // slot 68 0x00865D40
++    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& creature, bool flip);   // 0x00867AF0
++#endif
+ private:
+     bool CanBeHit;
+     bool Flip;
+diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h
+index c250451..6e4eec0 100644
+--- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h
+@@ -9,6 +9,21 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
++#ifdef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVERFROMDEATH_CLASS
++// Opt-in: the class with its base and its virtual functions; class table 0x01271A64 (81 slots). Names and signatures: Ego_r.pdb and
++// FableWin.pdb. The bodies stand in the class: both PDBs have them in tc_resurrection_item.obj, while FinishAction stands in
++// combat_action_generic_response.obj. The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h"
++class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath : public CCombatAction_GenericStrikeResponseKnockdownRecover {
++public:
++    CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecover(creature, flip) { }
++    virtual void FinishAction();                               // slot 4 0x00866FB0
++    virtual bool IsPreventingQuickAccessItemUsage() const { return true; }   // slot 39 0x007F0630
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(*this); }   // slot 11 0x007F06D0
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
++#else
++
+ #pragma pack(push, 1)
+ class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath {
+ public:
+@@ -30,5 +45,6 @@ public:
+ 
+ FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
+ FABLE_STATIC_ASSERT(offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath, __vftable) == 0x0);
++#endif
+ 
+ #endif // FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERFROMDEATH_H
+diff --git a/b/rebuild/include/engine/CCombatAction_RecoverFromStunned.h b/rebuild/include/engine/CCombatAction_RecoverFromStunned.h
+new file mode 100644
+index 0000000..71a1dae
+--- /dev/null
++++ b/rebuild/include/engine/CCombatAction_RecoverFromStunned.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_ENGINE_CCOMBATACTION_RECOVERFROMSTUNNED_H
++#define FABLE_ENGINE_CCOMBATACTION_RECOVERFROMSTUNNED_H
++// CCombatAction_RecoverFromStunned : CCombatAction_GenericStrikeResponseKnockdownRecoverBase. Class table 0x0127851C (81 slots), 0x118 bytes; Ego_r.pdb 0x130.
++// Names and signatures: Ego_r.pdb and FableWin.pdb. The bodies stand in the class: both PDBs have them in the objects of the users
++// (creature_modes), while the class's own source file is combat_action_generic_response.
++// The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
++#ifndef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#define FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER
++#endif
++#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"
++class CCombatAction_RecoverFromStunned : public CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
++public:
++    CCombatAction_RecoverFromStunned(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecoverBase(creature, flip) { }   // 0x008AE1B0
++    virtual void Initialise();                                 // slot 12 0x00866CE0
++    virtual CCreatureActionBase* Clone() const { return new CCombatAction_RecoverFromStunned(*this); }   // slot 11 0x008AE330
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_RecoverFromStunned) == 0x118);
++
++#endif // FABLE_ENGINE_CCOMBATACTION_RECOVERFROMSTUNNED_H
+diff --git a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+index d785d94..6a2fd04 100644
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -220,6 +220,11 @@ public:float GetDazedHealthThreshold()const;                              // 0x0
+ public:
+  void SetHealth(float health){Health=health;}
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISABLETORECOVERFROMSTUNNED
++public:
++ // Opt-in (row 0x008DE650): Ego_r.pdb / FableWin.pdb ?IsAbleToRecoverFromStunned@CThingCreatureBase@@QBE_NXZ. Declaration only.
++ bool IsAbleToRecoverFromStunned() const;   // 0x00664C60
++#endif
+ #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+ public:
+  // Retail opt-in (Codex pass19): both PDB names; native00662000.

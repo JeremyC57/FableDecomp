@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentFlags_Alloc_005dfe90.cpp b/rebuild/src/compiled/00/5d/CAnimComponentFlags_Alloc_005dfe90.cpp
+index 6ed6a11..e2dd2ae 100644
+--- a/rebuild/src/compiled/00/5d/CAnimComponentFlags_Alloc_005dfe90.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentFlags_Alloc_005dfe90.cpp
+@@ -6,32 +6,16 @@
+ // derived vtable store because it belongs to the root base CIVCountedPointeeBase, whose own vtable
+ // store is dead and dropped; the intermediate CAnimComponentBase adds only virtuals.
+ // Member from engine/CAnimComponentFlags.h (PDB name); modelled here with the real vtable layout.
+-class CPersistContext; class CCharString; class CDataInputStream; class CDataOutputStream;
+-
+-class CIVCountedPointeeBase { public:                  // root: vptr + intrusive ref count
+-    virtual void v0();
+-    long m_refCount;                            // +0x04
+-    CIVCountedPointeeBase() : m_refCount(1) { }
+-};
+-
+-class CAnimComponentBase : public CIVCountedPointeeBase { public:
+-    virtual void v1();
+-    virtual long GetType() const;                                                // slot 2
+-    virtual bool Initialise(CPersistContext& context, const CCharString& name);  // slot 3
+-    virtual CAnimComponentBase* Alloc() const;                                   // slot 4
+-    virtual CAnimComponentBase* Clone() const;                                   // slot 5
+-    virtual void TransferBinaryIn(CDataInputStream& stream);                     // slot 6
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;             // slot 7
+-    virtual void SetDefaultValue();                                              // slot 8
+-};
+-
+-class CAnimComponentFlags : public CAnimComponentBase { public:                // vtable 0x01255850
+-    long Flags;                                 // +0x08 (left uninitialised)
+-    CAnimComponentFlags() { }
+-    virtual CAnimComponentBase* Alloc() const;
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_ANIMCOMPONENT
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "engine/CAnimComponentFlags.h"
+ 
+ CAnimComponentBase* CAnimComponentFlags::Alloc() const
+ {
+     return new CAnimComponentFlags;
+-}
+\ No newline at end of file
++}

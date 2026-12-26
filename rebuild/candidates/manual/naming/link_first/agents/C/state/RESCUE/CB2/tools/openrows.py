@@ -4,8 +4,8 @@ S='/tmp/claude-0/s/912842151751/scratchpad/'; T=S+'wt_cb2_h'; H='origin/FullDeco
 g=lambda *a: subprocess.run(['git','-C',T]+list(a),capture_output=True,text=True,errors='replace').stdout
 ch={p[-12:-4] for p in g('diff','--name-only','17bd819faf',H,'--','rebuild/src/compiled').split('\n') if p}
 mine=collections.defaultdict(list)
-for k in 'C_ACTION_10 C_SIG_4 C_PRIMTAB_2 C_PRIMTAB_3 C_PRIMTAB_4 C_OTHTAB_1 C_OTHTAB_2 C_SHADERTAB_1'.split():
-    for a in open(L+'r/'+k+'/in.txt').read().split(): mine[a].append(k)
+for k in 'C_ACTION_10 C_SIG_4 C_PRIMTAB_2 C_PRIMTAB_3 C_PRIMTAB_4 C_OTHTAB_1 C_OTHTAB_2 C_SHADERTAB_1 C_SHADERBASE_1 C_AISTATE_1 C_AISTATE_2 C_AISTATE_3 C_AISTATE_4 C_AISTATE_5 C_AISTATE_6 C_AISTATE_7 C_PERSTAB_1 C_PERSTAB_2 C_SURFCACHE_1 C_ANIMTAB_1 C_EVENTTAB_1'.split():
+    for a in (open(L+'r/'+k+'/in.txt').read().split() if os.path.exists(L+'r/'+k+'/in.txt') else re.findall(r'(?m)^(0[01][0-9a-f]{6})',open(L+'r/'+k+'/hit.txt').read())): mine[a].append(k)
 oth=collections.defaultdict(set)
 for f in glob.glob(S+'lanes/CB1/*/*/in.txt')+glob.glob(S+'lanes/CB1/*/C_*/rows.txt')+glob.glob(S+'codex_review/kits/C_*/rows.txt')+glob.glob(S+'lanes/CB1/kits/*/rows.txt')+glob.glob(S+'lanes/CB4/in/*/rows.txt'):
     for a in re.findall(r'\b0[01][0-9a-f]{6}\b',open(f,errors='replace').read()): oth[a].add(('CB1:' if 'CB1' in f else 'CB4:' if 'CB4' in f else 'kit:')+os.path.basename(os.path.dirname(f)))

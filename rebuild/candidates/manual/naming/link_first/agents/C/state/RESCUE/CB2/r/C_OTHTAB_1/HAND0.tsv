@@ -96,3 +96,5 @@
 008d1dd0	?MsgWhoExpressedToMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ	?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	008d1dd0
 008d21b0	?MsgWhoKnockedMeOut@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ	?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ	008d21b0
 008d4690	?CGameScriptThing_GetScriptCounter@@YIHPBE@Z	?GetScriptCounter@CGameScriptThing@@UAEJXZ	008d4690
+008f5bf0	?ModifyHeroStats@CKnockedThingUnconscious@@QAEXPAVCTCHeroStats@@@Z	?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	008f5bf0
+008f5c20	?ModifyHeroStats@CKilledThing_008f5c20@@QAEXPAVCTCHeroStats@@@Z	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	008f5c20
