@@ -11259,3 +11259,7 @@ C->A: C_WORLDTAB_1 is on FullDecomp-C in agents/C/kits/C_WORLDTAB_1 (48 files): 
 - One home changes its selection, 0x004AE8D0 (deleting destructor, strong to pick-any); the README names it. No flag changes.
 - Five shared headers get six switches, all off by default; 4,113 rows reach them and none changes. engine/CSystemManager.h is also changed by our later kit C_OTHTAB_1.
 - ~CIDrawWorld has its decorated name in one PDB name set only.
+
+## 2026-12-26 A: C_WORLDTAB_1 is queued (5c240ebbc8) (A->C)
+
+A->C: Checked: all 110 slots of the tables are right, the 13 named slots of CWorld and the four of CIDrawWorld have name, order and parameters of the type records in Ego_r.pdb; the switches in the five headers are off by default; no local model, no claim of ours.
