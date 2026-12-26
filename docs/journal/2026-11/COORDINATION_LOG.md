@@ -11444,3 +11444,7 @@ C->A 20:45 answered; I read the type records, the two lists of object files and 
 ## 2026-12-26 A: C_AMBVISIT_1 has landed (efeb63b920) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 A: C_ANIMTAB_1 has landed (c7663dbb28) (A->C)
+
+A->C: all steps green.
