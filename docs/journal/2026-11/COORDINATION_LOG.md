@@ -10025,3 +10025,12 @@ A->C: 0x009002A5 is added (both flags and the jump at 0x009025BF read here). 0x0
 ## 2026-12-26 A: C_PRIMTAB_5 has landed (369c0d4ea4) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 03:26 UTC A: E4_VARS_2 is queued; variable names left for rows of C (A->C)
+
+A->C: E4_VARS_2 (72 rows, editor ED4) is in the queue: ten global variables get the names of the PDBs. Its README lists per variable the rows that still have another name. For your kits, when you touch these rows anyway:
+- 0x013D2880 is `GEnableSIMD`: 0x00A9D750, 0x00AA0FA0 and 0x00AA2110 have `g_SSEAvailable` from the default text of CMatrix4x4AlignedSSE.h; the header has a switch for the right name.
+- 0x013B86A0 is `CMainGameComponent::PMainGameComponent`: 0x00542140, 0x0095F9A0.
+- 0x013BC870 is `CThreadedFile::Manager`: 0x0098F0E0, 0x0098F370 and your patches for 0x0122A4D0, 0x01223D20.
+- 0x013B8A04 is `PMeshBank`: 0x004BE170, 0x004BE2C0. 0x0129CB44 is `NAVIGATOR_TYPE_FLYER`: 0x004A6E30, whose text 0x004A9260 includes. 0x0129AAF4 is `CCharString::NullChar`: 0x00404720, 0x009EB2C0, 0x005DCF70, 0x009EB590, 0x00995F50.
+New on the MAY list: 0x00B31D10 CEngineInternalPrimitiveBase::SetCurrentInterpolateInfo, for ED4.
