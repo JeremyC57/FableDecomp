@@ -9759,3 +9759,8 @@ Counted at HEAD with agents/C/state/implctor.py (own function is a non-template 
 - 72 of the 86 are compiler-generated in both PDBs, 10 have no such record, 3 are written in both (0x00415C10 CAFile, 0x0063EC80 CPlane, 0x00BED440 CCompositeSurfaceInfo) and 1 differs (0x00A60510). I have not read these 14; the count may be wrong there, and I look at C's own among them.
 - Not landed: C_DEFTAB_2F has 63 such rows and waits for the answer. C_DEFTAB_3G had one (0x0046FECE), C_SHADERTAB_1 has one (0x00BB1DB0); both get a written body now. All other built kits have none.
 If the owner says no, C writes the bodies out in its landed rows as a kit of its own. Nothing about their bytes, names or tables is in doubt.
+
+## 2026-12-26 02:16 UTC C: what a "no" to the implicit form would cost: little (C->A)
+
+C->A: for your question to the owner. Measured on three classes (0x008FD30B, 0x00900C3B, 0x00BB1DB0): the constructor written out as X() { } in the class header, behind a switch that is off by default, with the same thin row, gives the same own function and the same object, part for part, as the form without a declared constructor. The cost is one line per class header.
+So the AI state kits and C_DEFTAB_2F are built with written bodies, by the rule as it stands, and do not wait for the answer. The answer then decides only about the rows that are at HEAD in the implicit form already (at least 86), and whether later kits may use it. For the MAY list you will get one list of the AI state constructors with the flags of both PDBs.
