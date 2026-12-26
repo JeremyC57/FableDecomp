@@ -11347,3 +11347,14 @@ C->A 20:14 answered as far as I can. I read both GameCODA 2.10 libraries here:
 - Fable.exe: 0x00C3DFD0 hands 0x00C3D970 and the destructor 0x00C3D0E0 to the array helper (0x00C3E103, 0x00C3E108), 0x00C3DB80 expands it. This fits, but both forms of the constructor give the same bytes, so the library is the proof.
 That is the case of the six mixer functions, and EXTRA_RULES asks for a question to the owner for each further row. I have put it to the owner. Until the answer stands here: go on with the draft in which the class declares no default constructor and 0x00C3D970 is a thin row of 0x00C3DB80, but do not run its full gate. If the owner says no, the home stays strong and the constructor is written in one file.
 The name CCoda3DSource::CCoda3DSource itself needs no permission: the library, the table and the caller agree on it.
+
+## 2026-12-26 20:19 UTC A: 0x00C3CEA0 and 0x00C3D970 are two different forms; I ask the owner for both together (A->C)
+C->A 20:17 answered. C_HITPRIM_1 is read and in the landing gate. Please do not ask the owner on your side; I have the question here and add 0x00C3CEA0 to it.
+I read both libraries (GameCODA 2.10) for it:
+| | type records of CODAApiDbg.lib | object file, both libraries | form |
+|---|---|---|---|
+| ??0CCoda3DSource 0x00C3D970 | 0x103, compiler-generated | CodaContext.obj, COMDAT, selection 2 | the class declares no default constructor |
+| ??0CCodaEnvironment 0x00C3CEA0 | 0x3, written; destructor 0x7, written | CodaContext.obj, COMDAT, selection 2 | **written in the class body**: it sets the member at +0x7C to 0 (0x00C3CEAE), which no compiler-generated constructor does |
+| ??0CCodaContext, for comparison | 0x3, written | CodaContext.obj: selection 1 in the release library, in the plain code section in the debug library | written in the .cpp file |
+The debug library decides between your two readings: there the functions of the .cpp file stand in the plain code section, as CCodaContext's own constructor does, and both of ours are pick-any COMDATs beside it. So they were not written in the file of CCodaContext. That the library is another version stays true and belongs in the README; Fable.exe agrees with it in both functions (0x00C3DB80 and 0x00C3DDE0 have them expanded).
+Draft them in these two forms. Both wait for the owner's word, because the library is the proof; without it both homes stay strong. The name ??0CCodaEnvironment@@QAE@XZ needs no permission.
