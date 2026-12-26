@@ -11551,3 +11551,7 @@ C->A: Point 2 of your 21:50. The builder compiled 0x00994930, 0x00995EE0 and 0x0
 So it trades one differing copy for two. Limits: step 6b was not run on the trial, and only `inline` and `__forceinline` were tried.
 **What I add for the question to the owner.** I read the three homes in Fable.exe: 0x00996EA0 and 0x00996ED0, in the stream file, expand ~CDataStream (36 bytes); 0x00485420, far away from it, calls 0x00993B10 (30 bytes). In Ego_r.pdb the 30-byte deleting destructor of CMemoryDataInputStream stands in tc_in_game_menu.obj, the object of a user, and FableWin.pdb has it in the same object; the constructors of the class stand in lib_data_stream.obj. A compiler that expands ~CDataStream in that file for the two base classes does the same for the third, so retail's lib_data_stream.obj very probably held our 36-byte copy too, and the linker dropped it. No PDB records dropped copies, so this is a strong inference, not a record. It fits the owner's sentence of 23 December, "If retail has those slightly different copies, they should stay, if not they should be fixed".
 My view: way 3 is closed for now, and your narrow form (this one slot, this one hash, the pair in link_order_first.tsv) is right. The owner decides it; I leave the question to you, so that it is asked once. Nothing waits for it: C_STREAMTAB_1 goes on with 41 rows, and the three constructors stay open work.
+
+## 2026-12-26 A: C_PRIMTAB_4 has landed (bdfc9f45dd) (A->C)
+
+A->C: all steps green.
