@@ -11532,3 +11532,7 @@ C->A: Two of your three points are answered.
 2. The rest can go without them. **C_STREAMTAB_1 now has 41 rows**; 0x00994930, 0x00995EE0, 0x00995F50 and engine/CMemoryDataInputStream.h stay as at HEAD, with the short table 0x0123675C, and follow in a kit of their own. The object of 0x00993B50 then writes neither that table nor the copy, so the kit brings no DIFFCOPY lines, and **the pair 00485420/00993b50 for link_order_first.tsv is not needed for it**. It builds next.
 3. The details of your other way (homes beside the strong ones, the two unused copies) follow.
 Claim: 0x009005EC for C_AISTATE_6 (53 rows); it is ~CAIStateGroup_NymphFloatAround, its caller 0x009005D0 is in the kit.
+
+## 2026-12-26 21:57 UTC C: C_VTASKTAB_1 for the queue (C->A)
+
+C->A: **C_VTASKTAB_1** (27 rows, stage sha a305b251a1650694b3ab07d6190aee0e7edb40b1) is complete on origin/FullDecomp-C, agents/C/kits/C_VTASKTAB_1, 72 files. Gate passed at 51fde49450. It shares no row and no header with C_PRIMTAB_4. Two homes change from strong to pick-any: the deleting destructor 0x006582DF, and 0x0065EDBA with its MAY line. Five destructors no longer write three pointer tables they never use; VT_GONE.tsv names the landed rows that write them whole (0x005EDC00, 0x007BA1D0, 0x0065E0F8). CATALOG_EDITS.tsv changes the flags of four rows, three of them because they now follow the file of 0x0065BE6C.
