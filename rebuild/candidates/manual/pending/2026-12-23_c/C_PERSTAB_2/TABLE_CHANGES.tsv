@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+delete	??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@	01257164	00619710	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619710)
+delete	??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@	01257178	006197d0	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (006197d0)
+delete	?Erase@CRetailVector_elem28@@QAEPAUSElement28@@PAU2@0@Z	00616d50	00619050	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619050)
+delete	?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z	006194a0	00619710	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619710)
+delete	?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z	00619560	006197d0	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (006197d0)
+delete	?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z	00614620	00619710	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619710)
+delete	?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z	00614700	006197d0	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (006197d0)
+delete	?Insert@CRetailVector_elem28@@QAEXPAUSElement28@@KABU2@@Z	00618860	00619050	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619050)
+delete	?TransferBinaryIn@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCUIMiniMapMarker@@@Z	00614af0	006194a0	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (006194a0)
+delete	?erase@?$vector@UCUIMiniMapMarker@@@@QAEPAUCUIMiniMapMarker@@PAU2@0@Z	00616d50	00619710	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619710)
+delete	?erase@?$vector@UCUIRegionInfo@@@@QAEPAUCUIRegionInfo@@PAU2@0@Z	00616da0	006197d0	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (006197d0)
+delete	?resize@?$vector@UCUIMiniMapMarker@@@std@@QAEXI@Z	00619220	006194a0	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (006194a0)
+delete	?resize@CRetailVectorSPersistRecord1C@@QAEXIABUSPersistRecord1C@@@Z	00619050	00619220	respell_batch C_PERSTAB_2: every binder of this spelling is respelt (00619220,006193b0)
+add	??$GFSerialiseVectorBinaryOut@VCUIMiniMapMarker@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z	00614620	00614620	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00614620
+add	??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z	00614700	00614700	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00614700
+add	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z	00614af0	00614af0	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00614af0
+add	?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z	00619050	00619050	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00619050
+add	?erase@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEPAVCUIMiniMapMarker@CTCInventoryMap@@PAV34@0@Z	00616d50	00619050	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00619050
+add	?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z	00619220	00619220	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00619220
+add	?Resize@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXJ@Z	006193b0	006193b0	respell_batch C_PERSTAB_2: the PDB spelling, bound by 006193b0
+add	??$GFSerialiseVectorBinaryIn@VCUIMiniMapMarker@CTCInventoryMap@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z	006194a0	006194a0	respell_batch C_PERSTAB_2: the PDB spelling, bound by 006194a0
+add	??_7?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@6B@	01257164	00619710	respell_batch C_PERSTAB_2: the PDB spelling, bound by 00619710
+add	??$GFSerialiseVectorBinaryIn@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z	00619560	006197d0	respell_batch C_PERSTAB_2: the PDB spelling, bound by 006197d0
+add	??_7?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@6B@	01257178	006197d0	respell_batch C_PERSTAB_2: the PDB spelling, bound by 006197d0
