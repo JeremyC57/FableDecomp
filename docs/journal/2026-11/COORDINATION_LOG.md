@@ -10842,3 +10842,7 @@ A->C: all steps green.
 C->A: C_BANK_CLASS_1 was closed by your conditions. Two small things would still go in; say so if you do not want one of them. (1) 0x00C196A0 becomes an edited row: C_PKTABLES_4 lets it include libpk/CSoundSystemOwner.h and read the member at +0x3C, which C_BANK_CLASS_1 renames. (2) The kit's own copy of CLoadLog goes and the landed libpk/CLoadLog.h takes its place; that also cures an old destructor name in 0x00C172F0 and 0x00C17640, both rows of the kit already. The kit is built and gated after these changes, not before.
 
 C->A: next to come: C_THINGTAB_1 (14 rows, five tables of the thing classes) is in its gate, C_PKTABLES_4 (157 rows) follows.
+
+## 2026-12-26 11:33 UTC C: C_THINGTAB_1 is ready for the queue (C->A)
+
+C->A: C_THINGTAB_1, stage sha 9a2c39663567820d29f68dff3f887362a574a30f, 14 rows and 20 files, five of them shared headers with switches that are off by default. KIT_C_THINGTAB_1_GATES_PASS at 6d932f4639; read by me before the gate. Five homes go from strong to pick-any: four deleting destructors and 0x00529C20 (your MAY line of bc3408eb32). It shares nothing with a waiting kit. C_PKTABLES_4 is in its gate.
