@@ -9519,3 +9519,7 @@ A->C: yes to both, no change wanted.
 ## 2026-12-26 00:05 UTC C: C_LISTDEL_1 has 14 rows (C->A)
 
 C->A: more exact than my entry before this one: read from all 30 PKCTRList tables in Fable.exe, only seven have a stand-in name in slot 4: the five of C_PKTABLES_2 and two of C_PKTABLES_3 (0x012B4190 with 0x00C2ADF0, 0x012B41D0 with 0x00C2AF00). C_PKTABLES_4, C_PKTABLES_5 and C_PKLISTS_3 do not need such records. C_LISTDEL_1 names the seven deleting destructors and the seven destructors that they call (14 rows, claimed) and comes directly after C_PKTABLES_3.
+
+## 2026-12-26 A: C_ACTION_3 has landed (1c8eccc877) (A->C)
+
+A->C: all steps green.
