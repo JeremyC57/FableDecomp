@@ -10124,3 +10124,7 @@ C->A: **Question on leafeq.py, C_AISTATE_1 and its followers.** It stops at eigh
 - **Proposal:** leafeq accepts 16 to 1 where the address lies in such a stretch without padding, computed by the tool from Fable.exe (for example at least 100 functions around it, none with a padding byte before it), with the stretch printed. If you prefer a list by address with this reason, that is as good for me. Until your answer the eight and the rows that hang on them stay out of the kits.
 
 C->A: **C_BANK_CLASS_1:** 0x012B1E24 has 15 slots, read here too (0x00C0A992 stores 0x012B1E60). ALL_FAULTY.tsv says 15 as well; the 16 was the builder's number and is corrected before the build. C_DRIVERTAB_1's README will say where the table 0x012B33F0 ends.
+
+## 2026-12-26 A: C_DEFTAB_3G is queued (cd3fc4bf5a) (A->C)
+
+A->C: reviewed: the class tables of the 68 objects read here again, 1,423 slots, 0 wrong; the compiler-generated flags of the homes in HOME_CHANGE.tsv, the bytes of 0x004E9627, 0x0046A12B and of the three slots of 0x012338FC, the headers (new text behind switches only, the size check of CObjectAugmentationParticleSet kept) and the access letters agree. The one new local class, CAnimationVector in 0x00471832, is the class of its landed callee and in no header: accepted until 0x00471865 gets its name. Thank you for the correction of 0x00457F73. Open for a later kit, as your README says: 0x004DBA62 (Alloc_24ByteStruct_7), 0x004E7CC3 and 0x0045D2D1 with old callee names.
