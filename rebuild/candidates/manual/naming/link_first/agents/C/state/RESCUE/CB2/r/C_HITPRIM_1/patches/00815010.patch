@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp
+index 3595724..b517aaf 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp
+@@ -1,33 +1,24 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream*) -- writes the base-name def index, the radius and the height to the binary stream
+-// Leaf: TransferBinaryOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815010, 46 bytes.
+-// Callees: 0x00993EB0 CDataOutputStream 4-byte writer (long), 0x00993EE0 CDataOutputStream 4-byte
+-// writer (float), both `this->Write(&value, 4)` through vtable +0x10.
+-//
+-// PDB layout: CPhysicalPrimitiveCylinder (16 bytes) = { vptr; CDefString BaseName (+0x4, one long
+-// TablePos); float Radius (+0x8); float Height (+0xC) }. No engine header exists for the class, so
+-// it is modelled locally with those names. The stream (argument) is kept in edi, `this` in esi; the
+-// two floats are pushed as dwords (plain copies). Same shape as the landed sibling 0x00814C10.
+-class CDataOutputStream { public:
+-    void WriteFloat(float value);          // 0x00993EE0
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
++// NHitLocations::CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream&) const -- write the name of the dummy object, then the sizes
++// Leaf: ?TransferBinaryOut@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815010, 46 bytes, slot 6 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: CDataOutputStream::WriteSLONG 0x00993EB0, WriteFloat 0x00993EE0.
++// CDefString::TransferBinaryOut is expanded here.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+-class CDefString { public:
+-    long TablePos;
+-};
+-
+-struct CPhysicalPrimitiveCylinder {
+-    virtual void TransferBinaryOut(CDataOutputStream* stream);
+-    CDefString BaseName;                   // +0x4
+-    float      Radius;                     // +0x8
+-    float      Height;                     // +0xC
+-};
+-
+-void CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream* stream)
++namespace NHitLocations {
++void CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream& stream) const
+ {
+-    stream->WriteSLONG(BaseName.TablePos);
+-    stream->WriteFloat(Radius);
+-    stream->WriteFloat(Height);
+-}
+\ No newline at end of file
++    BaseName.TransferBinaryOut(stream);
++    stream.WriteFloat(Radius);
++    stream.WriteFloat(Height);
++}
++}

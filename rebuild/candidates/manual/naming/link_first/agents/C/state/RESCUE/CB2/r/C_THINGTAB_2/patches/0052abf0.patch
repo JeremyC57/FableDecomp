@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/52/CThingPlayerCreature_scalardeletingdestructor_0052abf0.cpp b/rebuild/src/compiled/00/52/CThingPlayerCreature_scalardeletingdestructor_0052abf0.cpp
+index 97be377..d73526a 100644
+--- a/rebuild/src/compiled/00/52/CThingPlayerCreature_scalardeletingdestructor_0052abf0.cpp
++++ b/rebuild/src/compiled/00/52/CThingPlayerCreature_scalardeletingdestructor_0052abf0.cpp
+@@ -1,20 +1,5 @@
+-// CThingPlayerCreature::`vector deleting destructor' @ 0052abf0
+-// Standard MSVC scalar/vector deleting destructor thunk.
+-
+-class CThingPlayerCreature
+-{ public:
+-    void destroy();               // the real (non-virtual-call) destructor body @ 0x6aa230
+-    void* vec_deleting_destructor(unsigned int flags);
+-};
+-
+-// operator delete equivalent (@ 0x4c73b0) modeled as __fastcall-ish free fn so the
+-// compiler emits a direct call with 'this' in ecx.
+-void __fastcall mesh_free(void* creature);
+-
+-void* CThingPlayerCreature::vec_deleting_destructor(unsigned int flags)
+-{
+-    this->destroy();
+-    if (flags & 1)
+-        mesh_free(this);
+-    return this;
+-}
+\ No newline at end of file
++// CThingPlayerCreature::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCThingPlayerCreature@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052ABF0, 28 bytes, slot 0 of the class table.
++// Thin row: the compiler writes it beside the class table; the file of 0x006AA230 does.
++#include "../src/compiled/00/6a/CThingPlayerCreature_CThingPlayerCreature_006aa230.cpp"

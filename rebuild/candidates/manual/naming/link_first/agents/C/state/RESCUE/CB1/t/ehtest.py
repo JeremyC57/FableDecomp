@@ -10,6 +10,13 @@ Q=[l.rstrip('\n').split('\t') for l in open(K+'/HAND.tsv')][1:]
 hand={}
 for q in Q: hand.setdefault(q[0],[]).append(q)
 self_={q[0]:q[1] for q in (l.split('\t') for l in open(H+'oracles/self_symbols.tsv',encoding='utf-8')) if len(q)>1}
+# obj_old may stand on a base kit's text (the base renamed the row): then the base kit's own name is the old one
+for x in (open(K+'/base.lst').read().split() if os.path.exists(K+'/base.lst') else []):
+    for q in (l.rstrip('\n').split('\t') for l in open(L+'/k/%s/HAND.tsv'%x)):
+        o=P+'/obj_old/%s.obj'%q[0]
+        if len(q)>3 and q[0]==q[3] and q[1]!=q[2] and os.path.exists(o):
+            B=open(o,'rb').read()
+            if q[1].encode() not in B and q[2].encode() in B: self_[q[0]]=q[2]
 U=[u for u in (l.split('\t')[0].strip() for l in open(K+'/model.tsv')) if re.match('01[0-9a-f]{6}$',u)]
 D=L+'/pm/eht_'+k; os.makedirs(D,exist_ok=True)
 rows=open(P+'/all.lst').read().split()+U; open(D+'/rows.txt','w').write('\n'.join(rows)+'\n')

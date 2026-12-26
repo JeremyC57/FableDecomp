@@ -12,7 +12,7 @@ struct CGridRestartVisitor : public CResourceWorldVisitor {           // table 0
 };
 struct CGridBeginVisitor : public CResourceWorldVisitor {             // table 0x012B51D0
     CVector3* Origin;                                        // +0x04
-    CGridBeginVisitor(void* origin);            // 0x00C36D60
+    CGridBeginVisitor(CVector3* origin);         // 0x00C36D60
     virtual void Visit(CResourceWorld* world);                      // 0x00C36C90
     virtual ~CGridBeginVisitor();                            // 0x00C37390
 };

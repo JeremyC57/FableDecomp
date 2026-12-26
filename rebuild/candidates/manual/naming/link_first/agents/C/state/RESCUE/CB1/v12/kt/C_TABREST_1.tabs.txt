@@ -1,0 +1,155 @@
+## 006765a0 obj_old
+006765a0.obj ??_7CCreatureDef@@6B@ retail 0125b43c slots 1 BAD notes 0
+  0 BAD 006768d0 ?v00@CResource@@UAEXXZ want ?CCreatureDef_scalar_deleting_destructor@@YIPAXPAVCCreatureDef@@HI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+006765a0.obj ??_7CCreatureStatsDef@@6B@ retail 012321ac slots 1 BAD notes 0
+  0 BAD 0044f90f ?v00@CResource@@UAEXXZ want ??_GCCreatureStatsDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD
+## 006765a0 obj
+006765a0.obj ??_7CCreatureDef@@6B@ retail 0125b43c slots 25 OK notes 0
+  0 OK 006768d0 ??_ECCreatureDef@@UAEPAXI@Z ??_G bytes EQ (30)
+006765a0.obj ??_7CCreatureStatsDef@@6B@ retail 012321ac slots 25 OK notes 0
+  0 OK 0044f90f ??_ECCreatureStatsDef@@UAEPAXI@Z ??_G bytes EQ (34)
+006765a0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006765a0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006765a0.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 25 OK notes 0
+  0 OK 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 006768c0 obj_old
+GATE2 OK
+## 006768c0 obj
+GATE2 OK
+## 006768d0 obj_old
+GATE2 OK
+## 006768d0 obj
+006768d0.obj ??_7CCreatureDef@@6B@ retail 0125b43c slots 25 OK notes 0
+  0 OK 006768d0 ??_ECCreatureDef@@UAEPAXI@Z ??_G bytes EQ (30)
+006768d0.obj ??_7CCreatureStatsDef@@6B@ retail 012321ac slots 25 OK notes 0
+  0 OK 0044f90f ??_ECCreatureStatsDef@@UAEPAXI@Z ??_G bytes EQ (34)
+006768d0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006768d0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006768d0.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 25 OK notes 0
+  0 OK 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 006768f0 obj_old
+006768f0.obj ??_7CCreatureDef@@6B@ retail 0125b43c slots 1 BAD notes 0
+  0 OK 006768d0 ??_ECCreatureDef@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CCreatureDef_scalar_deleting_destructor@@YIPAXPAVCCreatureDef@@HI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+006768f0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 1 BAD notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+GATE2 BAD
+## 006768f0 obj
+006768f0.obj ??_7CCreatureDef@@6B@ retail 0125b43c slots 25 OK notes 0
+  0 OK 006768d0 ??_ECCreatureDef@@UAEPAXI@Z ??_G bytes EQ (30)
+006768f0.obj ??_7CCreatureStatsDef@@6B@ retail 012321ac slots 25 OK notes 0
+  0 OK 0044f90f ??_ECCreatureStatsDef@@UAEPAXI@Z ??_G bytes EQ (34)
+006768f0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006768f0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006768f0.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 25 OK notes 0
+  0 OK 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00a0bdf0 obj_old
+00a0bdf0.obj ??_7CSoundBankLH@@6B@ retail 0129c9dc slots 1 BAD notes 0
+  0 OK 00a0bdf0 ??_ECSoundBankLH@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00a0b630 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+GATE2 BAD
+## 00a0bdf0 obj
+00a0bdf0.obj ??_7CASoundBank@@6B@ retail 0129c9ac slots 11 OK notes 0
+  0 OK 00a0bd80 ??_ECASoundBank@@UAEPAXI@Z ??_G bytes EQ (81)
+00a0bdf0.obj ??_7CSoundBankLH@@6B@ retail 0129c9dc slots 12 OK notes 0
+  0 OK 00a0bdf0 ??_ECSoundBankLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00cd3ec0 obj_old
+00cd3ec0.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 3 OK notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  END next dword 00630073 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00cd3ec0 obj
+00cd3ec0.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 3 OK notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  END next dword 00630073 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00cd3ee0 obj_old
+GATE2 OK
+## 00cd3ee0 obj
+00cd3ee0.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 3 OK notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  END next dword 00630073 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00cd3f00 obj_old
+00cd3f00.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 1 BAD notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 BAD 00cd4330 ?v00@CScriptDefinitionManager@@UAEXXZ want ??_GCScriptDefinitionManager@@UAEPAXI@Z
+  RETAIL_LONGER next dword 009fc540 is a manifest function start
+GATE2 BAD
+## 00cd3f00 obj
+00cd3f00.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 3 OK notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  END next dword 00630073 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00cd4330 obj_old
+00cd4330.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 1 BAD notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 009fc540 is a manifest function start
+GATE2 BAD
+## 00cd4330 obj
+00cd4330.obj ??_7CScriptDefinitionManager@@6B@ retail 012c2648 slots 3 OK notes 0
+  BOUND 012c2648 from the landed bindings; stored by the instruction at 00cd3ec3, 00cd3f2c, 00cd4333
+  0 OK 00cd4330 ??_ECScriptDefinitionManager@@UAEPAXI@Z ??_G by name
+  END next dword 00630073 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00f36c60 obj_old
+00f36c60.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 1 BAD notes 0
+  0 BAD 00f36cf0 ?v00@CDynamicObjectHeapBase@@UAEXXZ want ??_GCDynamicObjectHeapBase;??_GCDynamicObjectHeapBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00f36c60 obj
+00f36c60.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 2 OK notes 0
+  0 OK 00f36cf0 ??_ECDynamicObjectHeapBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+## 00f36c90 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b50c4,01301cd4
+GATE2 BAD
+## 00f36c90 obj
+00f36c90.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 2 OK notes 0
+  0 OK 00f36cf0 ??_ECDynamicObjectHeapBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+## 00f36ca0 obj_old
+GATE2 OK
+## 00f36ca0 obj
+00f36ca0.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 2 OK notes 0
+  0 OK 00f36cf0 ??_ECDynamicObjectHeapBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+## 00f36cc0 obj_old
+GATE2 OK
+## 00f36cc0 obj
+00f36cc0.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 2 OK notes 0
+  0 OK 00f36cf0 ??_ECDynamicObjectHeapBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+## 00f36cf0 obj_old
+00f36cf0.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 2 BAD notes 0
+  0 OK 00f36cf0 ??_ECDynamicObjectHeapBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00bfea08 ?FreeAllBlocks@CDynamicObjectHeapBase@@UAEXXZ want ;__purecall
+GATE2 BAD
+## 00f36cf0 obj
+00f36cf0.obj ??_7CDynamicObjectHeapBase@@6B@ retail 01301cd4 slots 2 OK notes 0
+  0 OK 00f36cf0 ??_ECDynamicObjectHeapBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

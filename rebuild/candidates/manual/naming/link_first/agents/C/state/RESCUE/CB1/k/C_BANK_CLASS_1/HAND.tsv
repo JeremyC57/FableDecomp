@@ -232,6 +232,9 @@ owner	old	new	target
 00c0a660	??0CVtable_012b1c98@@QAE@PAX@Z	??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z	00c0a660
 00c0a660	??_7CVtable_012b1c98@@6B@	??_7CSoundSystemList@@6B@	012b1c98
 00c0a660	??0CMember_00c194f0@@QAE@PAX@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	00c194f0
+00c196a0	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0
+00c172f0	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	00c30940
+00c17640	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	00c30940
 01210a12	__ehhandler$?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z	__ehhandler$?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z	-
 01210a24	__ehhandler$?ProcessAll@CEventQueue_00c08a00@@QAEXXZ	__ehhandler$?DeleteAllBanks@CSoundSystem@@QAEXXZ	-
 01210a24	?Process@CEventQueue_00c08a00@@QAEXPAX@Z	?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z	-
@@ -499,8 +502,10 @@ owner	old	new	target
 01211e13	?SerialiseBankMetaData@@YI_NPAUCBankData@@PAUCRequest_00c09110@@@Z	?SerialiseBankMetaData@@YI_NPAUCBankData@@PAVPKSerialiseCWriter@@@Z	-
 01211e25	__ehhandler$?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z	__ehhandler$?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	-
 01211e25	?LoadBank@@YGXPAVCLoadLog@@PAXPAUCRequest_00c09110@@@Z	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z	-
+01211e25	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	-
 01211e30	__ehhandler$?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z	__ehhandler$?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	-
 01211e30	?LoadBank@@YGXPAVCLoadLog@@PAXPAUCRequest_00c09110@@@Z	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z	-
+01211e30	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	-
 01211e45	__ehhandler$?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	__ehhandler$?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
 01211e45	?RunBankProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z	?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z	-
 01211e57	__ehhandler$?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z	__ehhandler$?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	-
@@ -523,6 +528,7 @@ owner	old	new	target
 01211e6d	?DeleteTrackNodeCommand@@YGXPAVCLoadLog@@PAUCScriptContext@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
 01211e82	__ehhandler$?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z	__ehhandler$?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z	-
 01211e82	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCScriptHost@@PBGPBUSBankRequest@@@Z	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	-
+01211e82	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	-
 012125d0	__ehhandler$??0CUIComponent_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX111@Z	__ehhandler$??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z	-
 012125d0	??0CUIComponentBase_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX@Z	??0CSample@@QAE@PAVCStreamSoundBank@@ABUCAudioFormat@@@Z	-
 012125d0	??_7CUIComponent_00c1e110@@6B@	??_7CBufferedSample@@6B@	-

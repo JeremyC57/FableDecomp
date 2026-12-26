@@ -1,4 +1,3 @@
-+// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
 +// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a6f0@T@@QAEHXZ.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6F0.
 +#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
@@ -666,15 +665,15 @@ index 1f5f56abde..015303db03 100644
 +    return 2;
 +}
 diff --git a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
-index 52d13a503e..62610c1497 100644
+index 52d13a503e..3e733b81f0 100644
 --- a/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
 +++ b/rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp
-@@ -92,15 +92,15 @@ struct Writer : LHA::CBinaryDataWriter {
+@@ -92,15 +92,15 @@
  static Writer output;
  static unsigned short fileName[3];
  static bool result;
 -inline CVtable_012b1b40::CVtable_012b1b40(void* p) : Writer(static_cast<LHA::CBinaryDataWriter*>(p))
-+inline PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(void* p) : m_pWriter(static_cast<LHA::CBinaryDataWriter*>(p))
++inline PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* p) : m_pWriter(p)
  {
      if (current) { assert(entered && p==&output); ++made; }
  }
@@ -688,7 +687,7 @@ index 52d13a503e..62610c1497 100644
      ++made;
      return result;
  }
-@@ -109,7 +109,7 @@ int main()
+@@ -109,7 +109,7 @@
  {
      { PKCProtectionInstance guard(&g_lock_0143bb14); }
      require(&Process_00c172f0);

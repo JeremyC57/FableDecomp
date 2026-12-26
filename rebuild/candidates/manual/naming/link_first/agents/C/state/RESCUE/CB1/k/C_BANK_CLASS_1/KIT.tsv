@@ -130,6 +130,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c0a470	C_BANK_CLASS_1	self	self	hand_port	??_GCSoundSystemList@@UAEPAXI@Z	00c0a470	
 00c0a530	C_BANK_CLASS_1	self	self	hand_port	??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z	00c0a530	
 00c0a660	C_BANK_CLASS_1	self	self	hand_port	??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z	00c0a660	
+00c196a0	C_BANK_CLASS_1	self	self	hand_port	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0	
 00c088d0	C_BANK_CLASS_1	binder	binder	hand_port	?DeleteAtmosSystem@CSoundSystem@@QAEXXZ	00c09380	
 00c08940	C_BANK_CLASS_1	binder	binder	hand_port	?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z	00c08a00,00c0e970	
 00c08a00	C_BANK_CLASS_1	binder	binder	hand_port	?DeleteAllBanks@CSoundSystem@@QAEXXZ	00c09380	
@@ -186,6 +187,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c1eb10	C_BANK_CLASS_1	binder	binder	hand_port	??1CSample@@UAE@XZ	00c1d8b0,00c1e180,00c1ec40	
 00c2e0c0	C_BANK_CLASS_1	binder	binder	hand_port	??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z	00c16ce0	
 00c2ee80	C_BANK_CLASS_1	binder	binder	hand_port	?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z	00c17820	
+00c30940	C_BANK_CLASS_1	binder	binder	hand_port	??1CLoadLog@@QAE@XZ	00c172f0,00c17640	
 00c31990	C_BANK_CLASS_1	binder	binder	hand_port	??0PKSerialiseCParser@@QAE@PAVPKSerialiseCWriter@@@Z	00c17820	
 00c31d80	C_BANK_CLASS_1	binder	binder	hand_port	??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z	00c174a0	
 00c31db0	C_BANK_CLASS_1	binder	binder	hand_port	?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ	00c174a0	
@@ -223,6 +225,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 01211cc0	C_BANK_CLASS_1	self	self	hand_port	?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z	01211cc0	
 01211cd2	C_BANK_CLASS_1	self	self	hand_port	?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z	01211cd2	
 01211ce4	C_BANK_CLASS_1	self	self	hand_port	??0PKCCustomDrivers@@QAE@PAX@Z	01211ce4	
+01212100	C_BANK_CLASS_1	self	self	hand_port	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	01212100	
 01212660	C_BANK_CLASS_1	self	self	hand_port	??1CDriverGroup@@QAE@XZ	01212660	
 0121266b	C_BANK_CLASS_1	self	self	hand_port	??1CDriverGroup@@QAE@XZ	0121266b	
 01213952	C_BANK_CLASS_1	self	self	hand_port	?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z	01213952	

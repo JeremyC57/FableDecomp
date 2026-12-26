@@ -111,7 +111,7 @@ void CStreamSoundBank::AddDeferredTrigger(unsigned long key,unsigned long offset
  assert((fable_u32)key==(fable_u32)entry.Key&&(fable_u32)length==(fable_u32)entry.Length);
  assert((fable_u32)offset==(fable_u32)((fable_u32)entry.Offset+Composite));
 }
-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
+CLoadLog::CLoadLog():m_messages(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
 CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;}}
 #define COMPARATORS(K) \
  int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
@@ -123,10 +123,11 @@ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;
  template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
  template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
  template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
-COMPARATORS(CLoadLog)
+typedef PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence> CMessageKeyedList;
+KEYED_COMPARATORS(CMessageKeyedList)
 KEYED_COMPARATORS(CSegmentKeyedList)
-void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
-CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
+template<> void CMessageKeyedList::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
+template<> CLoadMessage* CMessageKeyedList::FindByKey(const unsigned long&){assert(false);return 0;}
 template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
 template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
 template<class T> void PKCTRList<T>::Add(T*){assert(false);}

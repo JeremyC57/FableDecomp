@@ -26,7 +26,7 @@ HDRTEXT='''New: libpk/CInstance.h (the instance, its five channels, `CASyncDecod
 
 Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, libpk/CSoundEventManager.h FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
 
-Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers.
+Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers. It also changes the text that 0x00C196A0 (with its thin row 0x00C19680 and its unwind row 0x01212100) compiles, since that file includes the header; the three rows stay as they are and are built with the kit.
 
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_SOUNDMGR_1 and C_PKTABLES_4, which land before it.
 

@@ -62,35 +62,10 @@ public:
 #ifdef FABLE_RETAIL_BANK_LOAD_LOG
 #define FABLE_RETAIL_CSEGMENTFILE_PASS23
 #include "libpk/CSegmentFile.h"
+#include "libpk/CLoadLog.h"
 #include "rebuild_abi.h"
-// What the bank's load chain (0x00C17640 and the functions below it) works with: the log, the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
+// What the bank's load chain (0x00C17640 and the functions below it) works with: the log (libpk/CLoadLog.h), the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
 // this header replaces (kit C_BANK_CLASS_1, 2026-12-23). Descriptive names (no PDB or RTTI for libpk).
-struct CLoadMessage {
- bool Error;
- CString Text;
- unsigned long Sequence;
-};
-class CLoadLog:public PKCTRList<CLoadMessage> {
-public:
- CLoadLog();
- virtual ~CLoadLog();
- virtual int IsEqual(const void*,const void*)const;
- virtual int IsLess(const void*,const void*)const;
- virtual int IsKeyEqual(const void*,const void*)const;
- virtual int IsKeyLess(const void*,const void*)const;
- virtual void TransferAllFrom(PKCTRList<CLoadMessage>*);
- virtual CLoadMessage* FindByKey(const unsigned long&);
- CString& AddError();
-#ifdef FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
- CString& AddMessage(); // NativeC307E0 non-error message; same actual record/list family.
-#endif
- bool IsOk()const;
-#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
- void SetSourceName(const char*); // Native direct C308A0 binding.
-#endif
- PKCTRRedblackTree Tree;
- bool Valid;
-};
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 struct CItemDispatcher;
 struct SBankRequest {

@@ -92,7 +92,7 @@ struct Writer : LHA::CBinaryDataWriter {
 static Writer output;
 static unsigned short fileName[3];
 static bool result;
-inline PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(void* p) : m_pWriter(static_cast<LHA::CBinaryDataWriter*>(p))
+inline PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* p) : m_pWriter(p)
 {
     if (current) { assert(entered && p==&output); ++made; }
 }

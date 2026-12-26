@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp
+index 8d5dddb..b0899a2 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp
+@@ -1,25 +1,18 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::Alloc() const -- vtable slot 1: returns a freshly constructed (empty) mesh primitive
++// NHitLocations::CPhysicalPrimitiveMesh::Alloc() const -- a new, empty primitive of the same class
+ // Leaf: ?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F790, 24 bytes (+8 int3 padding).
+-// Name: FableWin.pdb ?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ; slot 1 of the
+-// vtable 0x0125B9B0 (rtti-vtables.tsv: slot 0 the deleting dtor 0x0067F7B0, slot 2 GetToken, slot 3 GetType).
+-// Callees: operator new @ 0x00BFEA1A (`push 4 ; call ; add esp,4`).
+-// Shape: `new CPhysicalPrimitiveMesh` with the inline default constructor -- the mesh primitive has no data
+-// members (Ego_r.pdb: 4 bytes, the vptr only), so the null-checked construction is one vtable store.
+-namespace NHitLocations {
+-
+-class CPhysicalPrimitiveBase { public:
+-    virtual ~CPhysicalPrimitiveBase() {}
+-    virtual CPhysicalPrimitiveBase* Alloc() const = 0;   // slot 1
+-};
+-
+-struct CPhysicalPrimitiveMesh : CPhysicalPrimitiveBase {
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F790, 24 bytes, slot 1 of the class table 0x0125B9B0.
++// Name and access: both PDBs. Callee: operator new 0x00BFEA1A (4 bytes).
++// The default constructor is made by the compiler (both PDBs) and is expanded here: it only stores the class table.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
+ 
++namespace NHitLocations {
+ CPhysicalPrimitiveBase* CPhysicalPrimitiveMesh::Alloc() const
+ {
+     return new CPhysicalPrimitiveMesh;
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
++}

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp
+index 95cfd45..1dd7f49 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp
+@@ -1,15 +1,16 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::Init(CPersistContext&, CCharString const &) -- returns true
++// NHitLocations::CPhysicalPrimitiveMesh::Init(CPersistContext&, const CCharString&) -- a mesh primitive has no parameters: returns true
+ // Leaf: ?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00814B80, thiscall, `ret 8`.
+-// Identity: slot 4 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveMesh or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts Init(CPersistContext &, CCharString const &) at this slot; Ego_r/FableWin name set: ?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z; `ret` matches the signature.
+-class CPersistContext;
+-class CCharString;
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814B80, 5 bytes, slot 4 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh {
+-public:
+-    virtual bool Init(CPersistContext&, CCharString const &);
+-};
+-bool CPhysicalPrimitiveMesh::Init(CPersistContext&, CCharString const &)
++bool CPhysicalPrimitiveMesh::Init(CPersistContext&, const CCharString&)
+ {
+     return true;
+ }

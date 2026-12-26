@@ -1,6 +1,6 @@
 # C_PKTABLES_7: the mixer, the sound player and the stream instance of the audio library write whole class tables
 
-Account C link-first kit, 132 rows. 81 are edited. 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 135 rows. 80 are edited. 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. 0x00C09860, 0x00C19680, 0x00C196A0 and the unwind row 0x01212100 are not edited: a changed header or file reaches them, so they are built and compared with the kit.
 
 ## Why
 
@@ -155,7 +155,7 @@ New: libpk/CInstance.h (the instance, its five channels, `CASyncDecoder` and `CI
 
 Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, libpk/CSoundEventManager.h FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
 
-Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers.
+Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers. It also changes the text that 0x00C196A0 (with its thin row 0x00C19680 and its unwind row 0x01212100) compiles, since that file includes the header; the three rows stay as they are and are built with the kit.
 
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_SOUNDMGR_1 and C_PKTABLES_4, which land before it.
 
@@ -218,5 +218,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 132 rows
-- Body: 132 rows, 81 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 135 rows
+- Body: 135 rows, 80 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

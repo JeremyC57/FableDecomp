@@ -1,6 +1,6 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00c088b0	C_PKTABLES_7	self	self	hand_port	?Write@PKCBinaryDataWriterStream@@UAE_NPAXI@Z	00c088b0	
-00c08d20	C_PKTABLES_7	self	self	hand_port	??0PKCBinaryDataWriterStream@@QAE@PAX@Z	00c08d20	
+00c08d20	C_PKTABLES_7	self	self	hand_port	??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z	00c08d20	
 00c09110	C_PKTABLES_7	self	self	hand_port	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	00c09110	
 00c09860	C_PKTABLES_7	self	self	hand_port	??_GCRequest_00c09110@@UAEPAXI@Z	00c09860	
 00c09ad0	C_PKTABLES_7	self	self	hand_port	??1PKCBinaryDataWriterStream@@UAE@XZ	00c09ad0	
@@ -80,7 +80,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c73f10	C_PKTABLES_7	self	self	hand_port	?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z	00c73f10	
 00c73f80	C_PKTABLES_7	self	self	hand_port	??_GCTestToneAudioStream@@UAEPAXI@Z	00c73f80	
 00c162a0	C_PKTABLES_7	self	self	hand_port	??1SThemeRequest@@QAE@XZ	00c162a0	
-00c08d20	C_PKTABLES_7	binder	binder	hand_port	??0PKCBinaryDataWriterStream@@QAE@PAX@Z	00c09110	
+00c08d20	C_PKTABLES_7	binder	binder	hand_port	??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z	00c09110	
 00c09ad0	C_PKTABLES_7	binder	binder	hand_port	??1PKCBinaryDataWriterStream@@UAE@XZ	00c09ae0	
 00c0b130	C_PKTABLES_7	binder	binder	hand_port	?GetPitch@CAudioParamBlock@@QBEMMG@Z	00c15c00	
 00c0b420	C_PKTABLES_7	binder	binder	hand_port	?GetGain@CAudioParamBlock@@QBEMMG@Z	00c15a70	

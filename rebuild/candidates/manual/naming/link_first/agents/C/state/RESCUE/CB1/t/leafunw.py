@@ -22,7 +22,7 @@ for k in [a for a in A if a!='write']:
             print(k,r,'HAND line missing'+(', added' if wr else ''))
             if wr: open(L+'/k/%s/HAND.tsv'%k,'a').write('\t'.join(h)+'\n')
         if '// Leaf: '+m[1] not in s: print(k,r,'new already'); continue
-        s=s.replace('// Leaf: '+m[1],'// Leaf: '+ren[m[1]],1); x='diff --git a/%s b/%s\n'%(f,f)+''.join(difflib.unified_diff(b.splitlines(1),s.splitlines(1),'a/'+f,'b/'+f))
+        s=s.replace('// Leaf: '+m[1],'// Leaf: '+ren[m[1]],1); x='diff --git a/%s b/%s\n'%(f,f)+''.join(q if q.endswith('\n') else q+'\n\\ No newline at end of file\n' for q in difflib.unified_diff(b.splitlines(1),s.splitlines(1),'a/'+f,'b/'+f))
         print(k,r,m[1],'->',ren[m[1]]); n+=1
         if i: P[i[0]]=x
         else: P.append(x)

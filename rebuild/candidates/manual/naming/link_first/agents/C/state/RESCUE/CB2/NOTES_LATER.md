@@ -70,3 +70,16 @@ C_R4NAMES_08: leaves for C_LANDTAB_1: 00b6c980
 - 009c87c0, 00af1600 (data banks) call 0x009FC690 as ??1CBankSecondaryBase; PDB name ??1CResourceBank. For the bank kit (CB1).
 - 008954a0 calls 0x0084B010 with a local counted pointer; 00b3b240 calls 0x00A62E20 as ??0CMemoryPool: name kit.
 - unwind rows (A, 26 Dec 10:03): a row without a line in self_symbols.tsv gets no new line; a kit that renames the parent changes only their // Leaf: line and first comment line
+- C_THINGTAB_2: r/C_THINGTAB_1/later/*.cpp (00835b10, 00835c20 EQUAL) and laterinc/CThingDeadCreature.h; creatures 00666090 006661b0 00831f80 008320c0 0052ab20 006aa230, 00830360 0094d020; after C_ACTION_12 and C_AISTATE_6 (CThingCreatureBase.h)
+- tools/ovslots.py TABLE LEN BASETABLE BASELEN CLASS: overrides of a class table with home names and PDB spellings
+- 0094d020 (CAIStateGroup_GameMaster::Update): table 01244344 held as ??_7CBuildingPointer with two slots; wants the shared AI headers (engine/CAIStateGroup_GameMaster.h, _GoToPub.h); after C_AISTATE_3, not in C_THINGTAB_2
+- C_THINGTAB_2 README (main 10:52): Ego_r.pdb has DrawGetThingDisplayInformation at +0x90 and OnNonKillingLevelUnload at +0xB0, two slots later than Fable.exe (0x88, 0xA8): say so and what proves the retail slot (neighbours, body, FableWin); for the two ForceAnim say which has long / CCharString and the instruction (006635d0 calls GetAnimFromName, then call [edx+110h] = slot 68; 00663e90 compares the long with the main anim index). Rests until C_THINGTAB_1, C_SHADERBASE_1 are out.
+- Missing rows (later kit): 0x0067F590 0x0067F5A0 0x0067F6D0 0x0067F730, default constructors of NHitLocations::CPhysicalPrimitive{Base,Mesh,Sphere,Cylinder}; thin rows on 0067f790 / 0067fdb0 / 0067fdd0 (copies EQ there); listed in manifest/function_partition/UNREFERENCED_INCOMPLETE_01.tsv
+- Missing row: 0x00761B90 ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z (copy EQ in 00761bd0 of C_SHAPETAB_1)
+- 0x00449910 (no row): PDB name ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z; old names in 006a9d10, 0083c690, 00449d20 (C_THINGTAB_2 / name kit)
+
+- 0x00B37410: home of slot 0 of 0x012A1300 has the made-up name ?CEnginePrimitiveRendererSharedData_scalar_deleting_destructor@@YI...; PDB name ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z, thin row of 00b36ec0 (found with C_SHADERBASE_1).
+
+- 00bc14e0 (NONAME at HEAD): ~CEnginePrimitiveManager is COMPGEN in both PDBs; switch FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS; about ten rows refer to ??1CEnginePrimitiveManager@@UAE@XZ (00b47b50 00b482a0 00b4ac10 00b4b6c0 00b90270 00b99d90 00bacf70 00bb6a30 00bba480 00bbbbc0).
+
+- 0x00B5A1D0: landed name ??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z, both PDBs have @ABVCEngineInit@@@Z (name kit; found with C_SHADERBASE_1).

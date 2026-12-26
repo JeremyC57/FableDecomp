@@ -1,0 +1,160 @@
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromParams_00830360.cpp b/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromParams_00830360.cpp
+index bae2904..d7d1775 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromParams_00830360.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromParams_00830360.cpp
+@@ -1,6 +1,5 @@
+ // CThingAICreature::ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init) -- creature-base construction, then the owner (for creation type 5), full health from the def, drawable flag, overriding brain name, home and work buildings and auto-placing flag from the init block
+ // Leaf: ?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00830360, 305 bytes (+15 int3), `ret 10h`, bool in al.
+ // Callees: CThingCreatureBase::ConstructFromParams(long, const C3DVector&, long, CThingPhysical*, CThingPhysical*,
+ //   const CCharString&, bool) @ 0x00662880 (landed), CCharString::operator=(const CCharString&) @ 0x0099EFB0,
+@@ -14,75 +13,69 @@
+ //   +0x190, EnableCreatureAutoPlacing bit 7 of +0x1C8.
+ // Shape: `MaxHealth = Health = def->Health` (`fst` then `fstp`); bit fields merged from the init bools; each building is
+ //   the intelligent pointer's inline operator= from a temporary built from the raw pointer (the landed 0x00836A50 model).
+-class C3DVector;
+-class CThing;
+-class CThingPhysical;
+-class CThingBuilding;
+-class CCharString { public:
+-    void* PData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-class CBaseObject;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS_CTOR
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CBuildingPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+-    CBuildingPointer& operator=(const CBuildingPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+-class CThingAICreatureInit { public:
+-    CThingPhysical* OriginalThing;              // +0x00
+-    CThingPhysical* PreviousThing;              // +0x04
+-    CCharString     ScriptName;                 // +0x08
+-    CCharString     OverridingBrainName;        // +0x0c
+-    bool            PlayerCharacter;            // +0x10
+-    bool            Drawable;                   // +0x11
+-    bool            PlaceAtEndOfList;           // +0x12
+-    bool            EnableCreatureAutoPlacing;  // +0x13
+-    CThingBuilding* HomeBuilding;               // +0x14
+-    CThingBuilding* WorkBuilding;               // +0x18
+-};
+-class CThingCreatureDef { public:
+-    unsigned char _pad00[0x50];
+-    float Health;                               // +0x50
+-    unsigned char _pad54[0x11c - 0x54];
+-    long  DefaultOwner;                         // +0x11c
+-};
+-class CThingCreatureBase { public:
+-    void*         __vftable;
+-    unsigned char _pad04[0x90 - 0x04];
+-    signed char   PlayerNumber;                 // +0x90
+-    unsigned char _pad91;                       // +0x91
+-    unsigned char DeletedOnOwnerLevelOutOfScope : 1;   // +0x92
+-    unsigned char Drawable : 1;
+-    unsigned char _pad93[0xb0 - 0x93];
+-    float         MaxHealth;                    // +0xb0
+-    float         Health;                       // +0xb4
+-    unsigned char _padb8[0xe0 - 0xb8];
+-    CThingCreatureDef* PDef;                    // +0xe0 CDefPointer<CThingCreatureDef const>::Object
+-    unsigned char _pade4[0x160 - 0xe4];
+-    protected: bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, CThingPhysical* originalThing,
+-                             CThingPhysical* previousThing, const CCharString& scriptName, bool placeAtEndOfList); public:   // 0x00662880
+-};
+-class CThingAICreature : public CThingCreatureBase { public:
+-    unsigned char    _pad160[0x168 - 0x160];
+-    CBuildingPointer HomeBuilding;              // +0x168
+-    CBuildingPointer WorkBuilding;              // +0x170
+-    unsigned char    _pad178[0x190 - 0x178];
+-    CCharString      OverridingBrainName;       // +0x190
+-    unsigned char    _pad194[0x1c8 - 0x194];
+-    bool PerformingVillageTaskFlag : 1;         // +0x1c8
+-    bool AISuspended : 1;
+-    bool HasInformation : 1;
+-    bool WanderWithInformation : 1;
+-    bool WaveWithInformation : 1;
+-    bool ContinueAIWithInformation : 1;
+-    bool ImmuneToAttack : 1;
+-    bool EnableCreatureAutoPlacing : 1;         // bit 7
+-    protected:
+-    bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);
+-    public:
+-};
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONDIE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONKILL
++#define FABLE_RETAIL_CTHINGCREATUREBASE_SAVE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_WORLDUPDATE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CONSTRUCT
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
++#define FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_SET_EMPTY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_CTOR
++#define FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
++#define FABLE_RETAIL_CTHINGAICREATURE_SUSPENDERS
++#define FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION
++#define FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES
++#define FABLE_RETAIL_CTHINGAICREATURE_CONSTRUCT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingAICreatureInit.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CThingCreatureDef.h"
+ 
+ bool CThingAICreature::ConstructFromParams(long defIndex, const C3DVector& position, long creationType,
+                                            const CThingAICreatureInit& init)
+@@ -94,8 +87,8 @@ bool CThingAICreature::ConstructFromParams(long defIndex, const C3DVector& posit
+         MaxHealth = Health = PDef->Health;
+         Drawable = init.Drawable;
+         OverridingBrainName = init.OverridingBrainName;
+-        HomeBuilding = init.HomeBuilding;
+-        WorkBuilding = init.WorkBuilding;
++        HomeBuilding = CIntelligentPointer<CThingBuilding>(init.HomeBuilding);
++        WorkBuilding = CIntelligentPointer<CThingBuilding>(init.WorkBuilding);
+         EnableCreatureAutoPlacing = init.EnableCreatureAutoPlacing;
+         return true;
+     }

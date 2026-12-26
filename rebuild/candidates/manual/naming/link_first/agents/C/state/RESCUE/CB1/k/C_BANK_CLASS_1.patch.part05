@@ -1,3 +1,7 @@
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
 +PKCTRMorphable::PKCTRMorphable(long mode) { Implementation = reinterpret_cast<PKCContainer_00c17b70*>(std::calloc(1, 0x80)); g_mode[g_nMode++ & 3] = mode; }
 +struct SBox { void* items[16]; long count; };
 +#define THEBOX (reinterpret_cast<SBox*>(Implementation))
@@ -1136,7 +1140,7 @@ index 7ab43bc6f7..3e1f32eb16 100644
      return 0;
  }
 diff --git a/rebuild/tests/00/c1/global_OpenBankFile_00c17640_test.cpp b/rebuild/tests/00/c1/global_OpenBankFile_00c17640_test.cpp
-index 58e63b6a01..5c223484fd 100644
+index 58e63b6a01..ad16d676b2 100644
 --- a/rebuild/tests/00/c1/global_OpenBankFile_00c17640_test.cpp
 +++ b/rebuild/tests/00/c1/global_OpenBankFile_00c17640_test.cpp
 @@ -1,4 +1,4 @@
@@ -1290,7 +1294,7 @@ index 58e63b6a01..5c223484fd 100644
  static bool WActive,WInsideRight,WLogAlive,WFileOpen,WCanOpen,WParseFail,WProcessFail,WMetadataNull,WAllocating;
  static unsigned WDataAlive,WProcessorAlive,WFileDtors,WConversions,WLoads,WNormal,WThrows;
  static const unsigned short* WPath;static char WName[256];
-@@ -159,7 +29,7 @@ PFNASSERTHOOK g_pfnAssertHook=0;CDebugBreak::CDebugBreak(){assert(false);}
+@@ -159,7 +29,7 @@
  static CString ErrorText;
  static char ErrorBuffer[256];
  static unsigned char SourceToken;
@@ -1299,7 +1303,7 @@ index 58e63b6a01..5c223484fd 100644
  static unsigned Mode,Count,OpenCalls,ReadCalls,Queued,ReaderDtors,LiveTemps;
  static unsigned FaultAt,FaultCalls,ExpectedFaults,NormalCases,ExceptionCases;
  static long Version,Priority;
-@@ -186,7 +56,7 @@ void* __cdecl operator new[](size_t n) throw(std::bad_alloc){
+@@ -186,7 +56,7 @@
  void __cdecl operator delete[](void* p) throw(){
   assert(Active&&p==Array&&Array);Record(17);++Deletions;free(p);Array=0;
  }
@@ -1308,7 +1312,7 @@ index 58e63b6a01..5c223484fd 100644
  PKCCriticalSection::~PKCCriticalSection(){}
  void PKCCriticalSection::Enter(){}void PKCCriticalSection::Leave(){}
  PKCSemaphore::PKCSemaphore(long,long):m_hSemaphore(0){}
-@@ -195,7 +65,7 @@ PKCMailbox::PKCMailbox(void*q,long n):m_pQueue(q),m_semaphore(0,n){}
+@@ -195,7 +65,7 @@
  PKCBufferedReader::PKCBufferedReader(void* source,const PKCBufferedReaderParams&p)
   :m_mailbox(0,(long)(p.ExtraBuffers+p.BaseBuffers)),m_outstanding(0),m_completedReadOffset(0){
   assert(source==(WActive?(void*)WFileAddress:(void*)&SourceToken)&&p.Granularity==ExpectedChunk&&p.ExtraBuffers==0&&p.BaseBuffers==2);
@@ -1317,7 +1321,7 @@ index 58e63b6a01..5c223484fd 100644
  }
  CBufferedRangeReader::CBufferedRangeReader(void* source,unsigned long chunk)
   :Reader(source,PKCBufferedReaderParams(chunk,0,2)),RangeStart(0),RangeLength(0),ReadOffset(0){}
-@@ -235,19 +105,12 @@ bool CLoadLog::IsOk()const{if(WActive)Record(97);return Valid;}
+@@ -235,20 +105,13 @@
  CString& CLoadLog::AddError(){assert(this==Log);Boundary(18);Valid=false;return ErrorText;}
  CString& __fastcall CString::operator<<(const char* t){assert(this==&ErrorText);Boundary(19);strcat(ErrorBuffer,t);return *this;}
  CString& __fastcall CString::operator<<(long n){assert(this==&ErrorText);Boundary(20);char b[32];sprintf(b,"%ld",n);strcat(ErrorBuffer,b);return *this;}
@@ -1336,10 +1340,27 @@ index 58e63b6a01..5c223484fd 100644
 -void CScriptHost::ClearEvents(){assert(false);}
 -long CScriptHost::GetQueuedEvent(long,long*,long*){assert(false);return 0;}
 -bool CScriptHost::TryActivate(void*){assert(false);return false;}
- CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
+-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
++CLoadLog::CLoadLog():m_messages(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
  CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;}}
  #define COMPARATORS(K) \
-@@ -313,9 +176,9 @@ static Plan Oracle(){
+  int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
+@@ -260,10 +123,11 @@
+  template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
+-COMPARATORS(CLoadLog)
++typedef PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence> CMessageKeyedList;
++KEYED_COMPARATORS(CMessageKeyedList)
+ KEYED_COMPARATORS(CSegmentKeyedList)
+-void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
+-CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
++template<> void CMessageKeyedList::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
++template<> CLoadMessage* CMessageKeyedList::FindByKey(const unsigned long&){assert(false);return 0;}
+ template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
+ template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
+ template<class T> void PKCTRList<T>::Add(T*){assert(false);}
+@@ -313,9 +177,9 @@
   for(unsigned n=0;n<Count;++n)Add(p,16);
   Add(p,17);Add(p,40);p.Success=true;return p;
  }
@@ -1351,7 +1372,7 @@ index 58e63b6a01..5c223484fd 100644
  #ifdef TEST_UNWIND
   try{ReadDeferredBank(Log,&SourceToken,Host,&request);}catch(const std::bad_alloc&){caught=true;}
  #else
-@@ -327,7 +190,7 @@ static void Run(const Plan& p,unsigned fault){
+@@ -327,7 +191,7 @@
    assert(FaultCalls==p.Boundaries&&strcmp(ErrorBuffer,p.Error)==0);
    assert(Log->IsOk()==(p.Error[0]==0));
    assert(Queued==(p.Success?Count:0));
@@ -1360,7 +1381,7 @@ index 58e63b6a01..5c223484fd 100644
    assert(!Array&&Allocations==Deletions);++NormalCases;
   }else{
    assert(caught&&FaultCalls==fault);
-@@ -336,12 +199,11 @@ static void Run(const Plan& p,unsigned fault){
+@@ -336,12 +200,11 @@
    if(Array){assert(Allocations==1&&Deletions==0);free(Array);Array=0;}
    ++ExceptionCases;
   }
@@ -1375,7 +1396,7 @@ index 58e63b6a01..5c223484fd 100644
   const long versions[]={-1,3,4,5},priorities[]={-7,11};const unsigned counts[]={0,1,3};
   const fable_u32 positions[]={0,64,0xfffffff0U};const unsigned long chunks[]={1,2048,8192};
   for(Mode=0;Mode<9;++Mode)for(unsigned v=0;v<4;++v)for(unsigned c=0;c<3;++c)for(unsigned z=0;z<2;++z)for(unsigned b=0;b<3;++b){
-@@ -377,7 +239,7 @@ int CString::CompareNoCase(const char* text)const{
+@@ -377,7 +240,7 @@
   Boundary(!strcmp(text,".lug")?87:!strcmp(text,".lut")?88:89);const unsigned char*a=(const unsigned char*)m_pchData,*b=(const unsigned char*)text;
   while(*a&&WLower(*a)==WLower(*b)){++a;++b;}return WLower(*a)-WLower(*b);
  }
@@ -1384,7 +1405,7 @@ index 58e63b6a01..5c223484fd 100644
  void __fastcall WideToMultiByte(const unsigned short* path,char* out,int size){
   assert(WActive&&path==WPath&&size==256);Boundary(82);++WConversions;unsigned i=0;for(;path[i]&&i<255;++i)out[i]=path[i]<128?(char)path[i]:'?';out[i]=0;assert(!strcmp(out,WName));
  }
-@@ -398,7 +260,6 @@ class FixtureFileManager:public PKCFileManager {public:
+@@ -398,7 +261,6 @@
  PKCAutoFile::PKCAutoFile(CAudioFile* p):m_pFile(p){}
  PKCAutoFile::~PKCAutoFile(){assert(WActive);Record(194);++WFileDtors;if(m_pFile)m_pFile->Close();}
  CAudioFile* PKCAutoFile::GetChecked(){assert(WActive&&m_pFile==WFileAddress&&WFileOpen);return m_pFile;}
@@ -1392,7 +1413,7 @@ index 58e63b6a01..5c223484fd 100644
  void* __cdecl operator new(size_t n)throw(std::bad_alloc){void*p=malloc(n);assert(p);if(WActive&&WAllocating){assert(!WHeap&&n==sizeof(CBankData));WHeap=p;}return p;}
  void __cdecl operator delete(void* p)throw(){if(p&&p==WHeap){Record(195);WHeap=0;}free(p);}
  CONTAINER(PKCTRMorphable)
-@@ -423,20 +284,20 @@ SIndexNode_00c3abd0* CIndexMap_00c3abd0::FindByKey(const unsigned long&){assert(
+@@ -423,20 +285,20 @@
  void* CIndexMap_00c3abd0::Get(unsigned long){assert(false);return 0;}
  void CSampleIndexMap::TransferAllFrom(PKCTRList<SSampleIndexNode>*){assert(false);}
  SSampleIndexNode* CSampleIndexMap::FindByKey(const unsigned long&){assert(false);return 0;}
@@ -1416,7 +1437,7 @@ index 58e63b6a01..5c223484fd 100644
  CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
  COMPARATORS(CNamedIndex)
  void CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){assert(false);}
-@@ -464,7 +325,7 @@ static WPlan WOracle(unsigned codec){
+@@ -464,7 +326,7 @@
  }
  static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned fault){
   WLogAlive=WFileOpen=WInsideRight=WAllocating=false;WDataAlive=WProcessorAlive=WFileDtors=WConversions=WLoads=WStringCount=0;WHeap=0;
@@ -1425,7 +1446,7 @@ index 58e63b6a01..5c223484fd 100644
   bool caught=false,result=false;WActive=Active=true;
  #ifdef TEST_UNWIND
   try{result=OpenBankFile(&manager,WPath,Host,WSettings);}catch(const std::bad_alloc&){caught=true;}
-@@ -480,13 +341,13 @@ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned faul
+@@ -480,13 +342,13 @@
  }
  int main(){
   assert(TestDeferredBody()==0);
@@ -1452,7 +1473,7 @@ index 101860c553..30444da284 100644
  // the file wrapper releases the file on every exit.
  #include <cstdio>
 diff --git a/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp b/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp
-index b7b4d56cf5..53e8c7f3ab 100644
+index b7b4d56cf5..104c77221b 100644
 --- a/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp
 +++ b/rebuild/tests/00/c1/global_ReadDeferredBank_00c16f00_test.cpp
 @@ -1,4 +1,4 @@
@@ -1606,7 +1627,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  static bool WActive,WInsideRight,WLogAlive,WFileOpen,WCanOpen,WParseFail,WProcessFail,WMetadataNull,WAllocating;
  static unsigned WDataAlive,WProcessorAlive,WFileDtors,WConversions,WLoads,WNormal,WThrows;
  static const unsigned short* WPath;static char WName[256];
-@@ -159,7 +29,7 @@ PFNASSERTHOOK g_pfnAssertHook=0;CDebugBreak::CDebugBreak(){assert(false);}
+@@ -159,7 +29,7 @@
  static CString ErrorText;
  static char ErrorBuffer[256];
  static unsigned char SourceToken;
@@ -1615,7 +1636,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  static unsigned Mode,Count,OpenCalls,ReadCalls,Queued,ReaderDtors,LiveTemps;
  static unsigned FaultAt,FaultCalls,ExpectedFaults,NormalCases,ExceptionCases;
  static long Version,Priority;
-@@ -186,7 +56,7 @@ void* __cdecl operator new[](size_t n) throw(std::bad_alloc){
+@@ -186,7 +56,7 @@
  void __cdecl operator delete[](void* p) throw(){
   assert(Active&&p==Array&&Array);Record(17);++Deletions;free(p);Array=0;
  }
@@ -1624,7 +1645,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  PKCCriticalSection::~PKCCriticalSection(){}
  void PKCCriticalSection::Enter(){}void PKCCriticalSection::Leave(){}
  PKCSemaphore::PKCSemaphore(long,long):m_hSemaphore(0){}
-@@ -195,7 +65,7 @@ PKCMailbox::PKCMailbox(void*q,long n):m_pQueue(q),m_semaphore(0,n){}
+@@ -195,7 +65,7 @@
  PKCBufferedReader::PKCBufferedReader(void* source,const PKCBufferedReaderParams&p)
   :m_mailbox(0,(long)(p.ExtraBuffers+p.BaseBuffers)),m_outstanding(0),m_completedReadOffset(0){
   assert(source==(WActive?(void*)WFileAddress:(void*)&SourceToken)&&p.Granularity==ExpectedChunk&&p.ExtraBuffers==0&&p.BaseBuffers==2);
@@ -1633,7 +1654,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  }
  CBufferedRangeReader::CBufferedRangeReader(void* source,unsigned long chunk)
   :Reader(source,PKCBufferedReaderParams(chunk,0,2)),RangeStart(0),RangeLength(0),ReadOffset(0){}
-@@ -235,19 +105,12 @@ bool CLoadLog::IsOk()const{if(WActive)Record(97);return Valid;}
+@@ -235,20 +105,13 @@
  CString& CLoadLog::AddError(){assert(this==Log);Boundary(18);Valid=false;return ErrorText;}
  CString& __fastcall CString::operator<<(const char* t){assert(this==&ErrorText);Boundary(19);strcat(ErrorBuffer,t);return *this;}
  CString& __fastcall CString::operator<<(long n){assert(this==&ErrorText);Boundary(20);char b[32];sprintf(b,"%ld",n);strcat(ErrorBuffer,b);return *this;}
@@ -1652,10 +1673,27 @@ index b7b4d56cf5..53e8c7f3ab 100644
 -void CScriptHost::ClearEvents(){assert(false);}
 -long CScriptHost::GetQueuedEvent(long,long*,long*){assert(false);return 0;}
 -bool CScriptHost::TryActivate(void*){assert(false);return false;}
- CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
+-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
++CLoadLog::CLoadLog():m_messages(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
  CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;}}
  #define COMPARATORS(K) \
-@@ -313,9 +176,9 @@ static Plan Oracle(){
+  int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
+@@ -260,10 +123,11 @@
+  template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
+  template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
+-COMPARATORS(CLoadLog)
++typedef PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence> CMessageKeyedList;
++KEYED_COMPARATORS(CMessageKeyedList)
+ KEYED_COMPARATORS(CSegmentKeyedList)
+-void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
+-CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
++template<> void CMessageKeyedList::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
++template<> CLoadMessage* CMessageKeyedList::FindByKey(const unsigned long&){assert(false);return 0;}
+ template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
+ template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
+ template<class T> void PKCTRList<T>::Add(T*){assert(false);}
+@@ -313,9 +177,9 @@
   for(unsigned n=0;n<Count;++n)Add(p,16);
   Add(p,17);Add(p,40);p.Success=true;return p;
  }
@@ -1667,7 +1705,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  #ifdef TEST_UNWIND
   try{ReadDeferredBank(Log,&SourceToken,Host,&request);}catch(const std::bad_alloc&){caught=true;}
  #else
-@@ -327,7 +190,7 @@ static void Run(const Plan& p,unsigned fault){
+@@ -327,7 +191,7 @@
    assert(FaultCalls==p.Boundaries&&strcmp(ErrorBuffer,p.Error)==0);
    assert(Log->IsOk()==(p.Error[0]==0));
    assert(Queued==(p.Success?Count:0));
@@ -1676,7 +1714,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
    assert(!Array&&Allocations==Deletions);++NormalCases;
   }else{
    assert(caught&&FaultCalls==fault);
-@@ -336,12 +199,11 @@ static void Run(const Plan& p,unsigned fault){
+@@ -336,12 +200,11 @@
    if(Array){assert(Allocations==1&&Deletions==0);free(Array);Array=0;}
    ++ExceptionCases;
   }
@@ -1691,7 +1729,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
   const long versions[]={-1,3,4,5},priorities[]={-7,11};const unsigned counts[]={0,1,3};
   const fable_u32 positions[]={0,64,0xfffffff0U};const unsigned long chunks[]={1,2048,8192};
   for(Mode=0;Mode<9;++Mode)for(unsigned v=0;v<4;++v)for(unsigned c=0;c<3;++c)for(unsigned z=0;z<2;++z)for(unsigned b=0;b<3;++b){
-@@ -377,7 +239,7 @@ int CString::CompareNoCase(const char* text)const{
+@@ -377,7 +240,7 @@
   Boundary(!strcmp(text,".lug")?87:!strcmp(text,".lut")?88:89);const unsigned char*a=(const unsigned char*)m_pchData,*b=(const unsigned char*)text;
   while(*a&&WLower(*a)==WLower(*b)){++a;++b;}return WLower(*a)-WLower(*b);
  }
@@ -1700,7 +1738,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  void __fastcall WideToMultiByte(const unsigned short* path,char* out,int size){
   assert(WActive&&path==WPath&&size==256);Boundary(82);++WConversions;unsigned i=0;for(;path[i]&&i<255;++i)out[i]=path[i]<128?(char)path[i]:'?';out[i]=0;assert(!strcmp(out,WName));
  }
-@@ -398,7 +260,6 @@ class FixtureFileManager:public PKCFileManager {public:
+@@ -398,7 +261,6 @@
  PKCAutoFile::PKCAutoFile(CAudioFile* p):m_pFile(p){}
  PKCAutoFile::~PKCAutoFile(){assert(WActive);Record(194);++WFileDtors;if(m_pFile)m_pFile->Close();}
  CAudioFile* PKCAutoFile::GetChecked(){assert(WActive&&m_pFile==WFileAddress&&WFileOpen);return m_pFile;}
@@ -1708,7 +1746,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  void* __cdecl operator new(size_t n)throw(std::bad_alloc){void*p=malloc(n);assert(p);if(WActive&&WAllocating){assert(!WHeap&&n==sizeof(CBankData));WHeap=p;}return p;}
  void __cdecl operator delete(void* p)throw(){if(p&&p==WHeap){Record(195);WHeap=0;}free(p);}
  CONTAINER(PKCTRMorphable)
-@@ -423,20 +284,20 @@ SIndexNode_00c3abd0* CIndexMap_00c3abd0::FindByKey(const unsigned long&){assert(
+@@ -423,20 +285,20 @@
  void* CIndexMap_00c3abd0::Get(unsigned long){assert(false);return 0;}
  void CSampleIndexMap::TransferAllFrom(PKCTRList<SSampleIndexNode>*){assert(false);}
  SSampleIndexNode* CSampleIndexMap::FindByKey(const unsigned long&){assert(false);return 0;}
@@ -1732,7 +1770,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
  CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
  COMPARATORS(CNamedIndex)
  void CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){assert(false);}
-@@ -464,7 +325,7 @@ static WPlan WOracle(unsigned codec){
+@@ -464,7 +326,7 @@
  }
  static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned fault){
   WLogAlive=WFileOpen=WInsideRight=WAllocating=false;WDataAlive=WProcessorAlive=WFileDtors=WConversions=WLoads=WStringCount=0;WHeap=0;
@@ -1741,7 +1779,7 @@ index b7b4d56cf5..53e8c7f3ab 100644
   bool caught=false,result=false;WActive=Active=true;
  #ifdef TEST_UNWIND
   try{result=OpenBankFile(&manager,WPath,Host,WSettings);}catch(const std::bad_alloc&){caught=true;}
-@@ -480,13 +341,13 @@ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned faul
+@@ -480,13 +342,13 @@
  }
  int main(){
   assert(TestDeferredBody()==0);
@@ -2438,24 +2476,3 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp b/reb
 @@ -1,7 +1,7 @@
  // EH unwind funclet @ 0x01211E13 of LoadBank (parent @ 0x00C17260): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
--// block and is produced by the parent's translation unit, included below (no code of its own).
-+// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CBankData (0x00C2EF30).
- // Parent evidence: retail FuncInfo 0x0136B208 lists 0x01211E13 in its unwind map; its __ehhandler thunk
- // 0x01211E1B (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C17260.
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211E13, oracle length 8 bytes.
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e25_01211e25.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E25 of _global::Process_00c172f0 (parent @ 0x00C172F0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E25 of ExtractBankMetaData (parent @ 0x00C172F0): VC7.1 emits the
- // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
- // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
- // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211e30_01211e30.cpp
-@@ -1,4 +1,4 @@
--// EH unwind funclet @ 0x01211E30 of _global::Process_00c172f0 (parent @ 0x00C172F0): VC7.1 emits the
-+// EH unwind funclet @ 0x01211E30 of ExtractBankMetaData (parent @ 0x00C172F0): VC7.1 emits the

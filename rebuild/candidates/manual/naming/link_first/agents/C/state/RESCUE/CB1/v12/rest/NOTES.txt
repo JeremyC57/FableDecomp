@@ -1,0 +1,3 @@
+C_TABREST_1 (draft, 26 Dec): the last wrong tables of the UI/LIBPK/DEF rest. Done and EQUAL: 01301cd4 heap base (00f36c60 file; thin 00f36c90 00f36ca0 00f36cc0 00f36cf0), 012c2648 (00cd3f00 file; thin 00cd3ec0 00cd3ee0 00cd4330; opt-in FABLE_RETAIL_CDEFINITIONMANAGER_CTOR in engine/CDefinitionManager.h), 0129c9dc (00a0bdf0 thin of 00a0bac0). To do: 0125b43c/012321ac (006765a0 006768f0). 01246020 in 0052d9e0 stays out (main: CObserver open).
+Names: 0143e964 -> ?HeapList@CDynamicObjectHeapBase@@1PAV1@A (all three PDBs); 00f36cc0 SAXXZ -> SIXXZ; 00f36c90 ??1T -> ??1CDynamicObjectHeapBase@@UAE@XZ.
+Claims to ask: 00f36ca0 00f36cc0 00cd3ee0, engine/CDefinitionManager.h.

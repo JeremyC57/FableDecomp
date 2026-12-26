@@ -16,8 +16,10 @@
 00c266e0.obj ??_7CPooledResource@@6B@ retail 012b3fdc slots 12 OK notes 0
 00c26a30.obj ??_7CStreamLoadHandler@@6B@ retail 012b4018 slots 1 OK notes 0
 00c26a30.obj ??_7CStreamLoadQueue@@6B@ retail 012b401c slots 1 OK notes 0
+00c26c10.obj ??_7PKCWorkerThread@@6B@ retail 012b4010 slots 2 OK notes 0
 00c26e90.obj ??_7CStreamCompletionHandler@@6B@ retail 012b402c slots 1 OK notes 0
 00c26e90.obj ??_7CStreamCompletionQueue@@6B@ retail 012b4030 slots 1 OK notes 0
+00c27070.obj ??_7PKCStreamWorkerThread@@6B@ retail 012b4024 slots 2 OK notes 0
 01210bae.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
 01210bae.obj ??_7CSteeringTree@@6B@ retail 012b1c98 slots 1 BAD notes 0
 01210bb6.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
@@ -60,3 +62,11 @@
 012121c4.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
 01212a58.obj ??_7CSoundEvent@@6B@ retail 012b3674 slots 12 OK notes 0
 01212a58.obj ??_7CVirtualPlayer@@6B@ retail 012b37dc slots 8 OK notes 0
+012132c0.obj ??_7PKCWorkerThread@@6B@ retail 012b4010 slots 2 OK notes 0
+012132c8.obj ??_7PKCWorkerThread@@6B@ retail 012b4010 slots 2 OK notes 0
+012132d3.obj ??_7PKCWorkerThread@@6B@ retail 012b4010 slots 2 OK notes 0
+012132de.obj ??_7PKCWorkerThread@@6B@ retail 012b4010 slots 2 OK notes 0
+01213360.obj ??_7PKCStreamWorkerThread@@6B@ retail 012b4024 slots 2 OK notes 0
+01213368.obj ??_7PKCStreamWorkerThread@@6B@ retail 012b4024 slots 2 OK notes 0
+01213373.obj ??_7PKCStreamWorkerThread@@6B@ retail 012b4024 slots 2 OK notes 0
+0121337e.obj ??_7PKCStreamWorkerThread@@6B@ retail 012b4024 slots 2 OK notes 0

@@ -258,15 +258,19 @@ diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDrive
 diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
 --- a/rebuild/include/libpk/CItem.h
 +++ b/rebuild/include/libpk/CItem.h
-@@ -238,6 +238,8 @@
+@@ -238,7 +238,12 @@
      ~CItemDispatcher();                             // 0x00C10320: detaches and deletes every item
      void ValidateAllItems();                        // 0x00C102B0
      void RunAllItems();                             // 0x00C10400
 +    void Lock();                                    // 0x00C10100: before a bank is loaded, the lists become trees
 +    void Unlock();                                  // 0x00C100F0: after it
      void ReleaseBank(class CStreamSoundBank* bank); // 0x00C104F0: takes a bank's entries out of every item and deletes the items this leaves empty
++#ifdef FABLE_RETAIL_CITEMDISPATCHER_FINDITEM
++    CItem* FindItem(long key);                      // 0x00C10140
++#endif
      CItemKeyList m_items;                           // +0x00
      CItemList m_names;                              // +0x10
+ };
 diff --git a/rebuild/include/libpk/CSoundAtmos.h b/rebuild/include/libpk/CSoundAtmos.h
 --- a/rebuild/include/libpk/CSoundAtmos.h
 +++ b/rebuild/include/libpk/CSoundAtmos.h
@@ -353,9 +357,9 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
  };
  
  namespace LHA { class CMixer; class CEventTriggers; }
-@@ -66,22 +65,14 @@
- 
- 
+@@ -54,22 +53,14 @@
+ // The write stream of ExtractMetaData and its interface (0x012B1B40, 0x012B1AA0) stand in a header of their own (kit C_PKTABLES_7).
+ #include "libpk/PKCBinaryDataWriterStream.h"
  
 -class CLockPair_00c10100 {
 -public:
@@ -379,7 +383,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
      int    LimitB;          // +0x0c
      int    LimitA;          // +0x10
      int    AgentCount;      // +0x14
-@@ -103,10 +94,10 @@
+@@ -91,10 +82,7 @@
      CSBDefaultAgents(int n);
      unsigned char Data[0x84];
  };
@@ -388,13 +392,10 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
 -    unsigned char Data[8];
 -};
 +#include "libpk/PKCEventTriggers.h"
-+
-+
-+
  
  struct CSoundSystem : LHA::CSystem {
      virtual void Process();
-@@ -127,7 +118,8 @@
+@@ -115,7 +103,8 @@
      CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*);
      void FrameUpdate();
      void WaitForSprite();
@@ -404,7 +405,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
      void DeleteAtmosSystem();                                        // 0x00C088D0 (descriptive, libpk has no PDB)
      void Update();
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
-@@ -136,14 +128,14 @@
+@@ -124,14 +113,14 @@
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
      void PurgeUnreferencedOwners();                                  // 0x00C091A0 (NE3, 2026-12-22; descriptive, declaration only)
  #endif
@@ -422,7 +423,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
      PKCCustomDrivers* CustomDrivers;
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
      float UpdateRate;                                                // +0x70 updates per second
-@@ -157,6 +149,6 @@
+@@ -145,6 +134,6 @@
  };
  FABLE_STATIC_ASSERT_AT(132, sizeof(CSoundSystem)==0x84);
  FABLE_STATIC_ASSERT_AT(133, offsetof(CSoundSystem,CustomDrivers)==0x6c);
@@ -468,7 +469,7 @@ index df71aa0863..21ad65d4c6 100644
  };
  #endif // FABLE_LIBPK_CSOUNDSYSTEMVISITORS_H
 diff --git a/rebuild/include/libpk/CStreamSoundBank.h b/rebuild/include/libpk/CStreamSoundBank.h
-index 08d58b2500..075c142bb9 100644
+index 08d58b2500..f51f850b6c 100644
 --- a/rebuild/include/libpk/CStreamSoundBank.h
 +++ b/rebuild/include/libpk/CStreamSoundBank.h
 @@ -2,6 +2,10 @@
@@ -494,42 +495,17 @@ index 08d58b2500..075c142bb9 100644
  struct CDeferredTrigger {                                               // 12 bytes, made by the bank's member 0x00C0E9E0 from a key, an offset and a length of the bank's lookup table
      const unsigned long& GetKey() const { return m_key; }
      unsigned long m_key;                                                // +0x00
-@@ -60,6 +59,106 @@ public:
+@@ -60,6 +59,81 @@ public:
      PKCTRRedblackTree m_container;                                      // +0x08: always a tree
  };
  #endif
 +#ifdef FABLE_RETAIL_BANK_LOAD_LOG
 +#define FABLE_RETAIL_CSEGMENTFILE_PASS23
 +#include "libpk/CSegmentFile.h"
++#include "libpk/CLoadLog.h"
 +#include "rebuild_abi.h"
-+// What the bank's load chain (0x00C17640 and the functions below it) works with: the log, the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
++// What the bank's load chain (0x00C17640 and the functions below it) works with: the log (libpk/CLoadLog.h), the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
 +// this header replaces (kit C_BANK_CLASS_1, 2026-12-23). Descriptive names (no PDB or RTTI for libpk).
-+struct CLoadMessage {
-+ bool Error;
-+ CString Text;
-+ unsigned long Sequence;
-+};
-+class CLoadLog:public PKCTRList<CLoadMessage> {
-+public:
-+ CLoadLog();
-+ virtual ~CLoadLog();
-+ virtual int IsEqual(const void*,const void*)const;
-+ virtual int IsLess(const void*,const void*)const;
-+ virtual int IsKeyEqual(const void*,const void*)const;
-+ virtual int IsKeyLess(const void*,const void*)const;
-+ virtual void TransferAllFrom(PKCTRList<CLoadMessage>*);
-+ virtual CLoadMessage* FindByKey(const unsigned long&);
-+ CString& AddError();
-+#ifdef FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
-+ CString& AddMessage(); // NativeC307E0 non-error message; same actual record/list family.
-+#endif
-+ bool IsOk()const;
-+#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-+ void SetSourceName(const char*); // Native direct C308A0 binding.
-+#endif
-+ PKCTRRedblackTree Tree;
-+ bool Valid;
-+};
 +#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 +struct CItemDispatcher;
 +struct SBankRequest {
@@ -601,7 +577,7 @@ index 08d58b2500..075c142bb9 100644
  // Descriptive keyed lookup, native FindByKey slot17,20-byte native prefix.
  class CStreamBankLookup:public PKCTRList<void> {
  public:
-@@ -106,4 +205,5 @@ public:
+@@ -106,4 +180,5 @@ public:
   long m_padding;
   CStreamBankLookup m_drivers;
  };
@@ -3144,3 +3120,12 @@ index d29a09c07b..5ff8826c84 100644
 -template class PKCAutoDelete<CUnprovenPKObject_00c099f0>;
 \ No newline at end of file
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C099F0, 192 bytes.
++// Identity: the assertion's text names libpk's PKCAutoDelete.h, line 42; the only caller is CSoundSystem::LoadBank 0x00C08D40. Descriptive.
++// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ.
++#define FABLE_RETAIL_BANK_CLASS
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#include "libpk/CStreamSoundBank.h"
++#include "libpk/PKCAutoDelete.h"
++

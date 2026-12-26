@@ -103,12 +103,12 @@ owner	old	new	target
 00c36c90	?Receive@CTarget@@QAEXJ@Z	?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z	00c361f0
 00c36ca0	?Visit@CGridEndVisitor@@UAEXPAX@Z	?Visit@CGridEndVisitor@@UAEXPAUCResourceWorld@@@Z	00c36ca0
 00c36ca0	?Method_00c36210@CObject_00c36210@@QAEXXZ	?ApplyFalloff@CResourceWorld@@QAEXXZ	00c36210
-00c36d60	??0CVtable_012b51d0@@QAE@PAX@Z	??0CGridBeginVisitor@@QAE@PAX@Z	00c36d60
+00c36d60	??0CVtable_012b51d0@@QAE@PAX@Z	??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z	00c36d60
 00c36d60	??_7CVtable_012b51d0@@6B@	??_7CGridBeginVisitor@@6B@	012b51d0
 00c36db0	?Restart@CGridCursor@@QAEXXZ	?Restart@CGridCursor@@QAEXXZ	00c36db0
 00c36db0	??_7CParam_012b51c8@@6B@	??_7CGridRestartVisitor@@6B@	012b51c8
 00c36e00	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z	00c36e00
-00c36e00	??0CVtable_012b51d0@@QAE@PAX@Z	??0CGridBeginVisitor@@QAE@PAX@Z	00c36d60
+00c36e00	??0CVtable_012b51d0@@QAE@PAX@Z	??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z	00c36d60
 00c36e50	?End@CGridCursor@@QAEXXZ	?End@CGridCursor@@QAEXXZ	00c36e50
 00c36e50	??_7CParam_012b51d8@@6B@	??_7CGridEndVisitor@@6B@	012b51d8
 00c37360	??1T@@QAE@XZ	??1CGridRestartVisitor@@UAE@XZ	00c37360
@@ -210,7 +210,7 @@ owner	old	new	target
 012137ed	??_7CParam_012b44b0@@6B@	??_7CEmitterDeactivateVisitor@@6B@	-
 01214449	??_7CParam_012b50dc@@6B@	??_7CEmitterClearCellsVisitor@@6B@	-
 01214522	??_7CParam_012b51c8@@6B@	??_7CGridRestartVisitor@@6B@	-
-01214534	??0CVtable_012b51d0@@QAE@PAX@Z	??0CGridBeginVisitor@@QAE@PAX@Z	-
+01214534	??0CVtable_012b51d0@@QAE@PAX@Z	??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z	-
 01214546	??_7CParam_012b51d8@@6B@	??_7CGridEndVisitor@@6B@	-
 00c1f550	__ehhandler$??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ	__ehhandler$??1CHashedRowItem@@UAE@XZ	-
 00c1f5a0	__ehhandler$??1CVtable_012b3420_Derived_00c1f5a0@@QAE@XZ	__ehhandler$??1CHashedListItem@@UAE@XZ	-
@@ -304,3 +304,9 @@ owner	old	new	target
 01214522	??1CParam_012b51c8@@QAE@XZ	??1CGridRestartVisitor@@UAE@XZ	00c37360
 01214534	??1CVtable_012b51d0@@QAE@XZ	??1CGridBeginVisitor@@UAE@XZ	00c37390
 01214546	??1CParam_012b51d8@@QAE@XZ	??1CGridEndVisitor@@UAE@XZ	00c373d0
+012128a0	??1SPair_00c200d0@@QAE@XZ	??1CNamedRowItem@@UAE@XZ	-
+012128a8	??1SPair_00c200d0@@QAE@XZ	??1CNamedRowItem@@UAE@XZ	-
+012128c0	??1SPair_00c20150@@QAE@XZ	??1CNamedListItem@@UAE@XZ	-
+012128c8	??1SPair_00c20150@@QAE@XZ	??1CNamedListItem@@UAE@XZ	-
+012128e0	??1SPair_00c201d0@@QAE@XZ	??1CNamedTableItem@@UAE@XZ	-
+012128e8	??1SPair_00c201d0@@QAE@XZ	??1CNamedTableItem@@UAE@XZ	-

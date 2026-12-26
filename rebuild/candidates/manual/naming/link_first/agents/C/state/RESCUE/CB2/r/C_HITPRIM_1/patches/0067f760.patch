@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp
+index 32e8d7e..3b7baf8 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp
+@@ -1,15 +1,17 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::GetType() const -- returns (EPhysicalPrimitiveType)2
++// NHitLocations::CPhysicalPrimitiveCylinder::GetType() const -- the kind of the primitive
+ // Leaf: ?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F760, thiscall, `ret`.
+-// Identity: slot 3 of NHitLocations::CPhysicalPrimitiveCylinder's vtable 0x0125BA4C (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveCylinder or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 9 TLC-named slots of that vtable puts GetType(void) at this slot; Ego_r/FableWin name set: ?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ; `ret` matches the signature.
+-namespace NHitLocations { enum EPhysicalPrimitiveType { }; }
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F760, 6 bytes, slot 3 of the class table 0x0125BA4C.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveCylinder {
+-public:
+-    virtual NHitLocations::EPhysicalPrimitiveType GetType() const;
+-};
+-NHitLocations::EPhysicalPrimitiveType CPhysicalPrimitiveCylinder::GetType() const
++EPhysicalPrimitiveType CPhysicalPrimitiveCylinder::GetType() const
+ {
+-    return (EPhysicalPrimitiveType)2;
++    return PHYSICAL_PRIMITIVE_TYPE_CYLINDER;
+ }
+ }

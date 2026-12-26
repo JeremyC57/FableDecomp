@@ -2013,7 +2013,7 @@ index e6f251381d..e4a8c2aadb 100644
 +    m_cube.SetCentre(origin);
 +}
 diff --git a/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp b/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
-index 5b65618deb..452171ccaf 100644
+index 5b65618deb..a8e05e6090 100644
 --- a/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
 +++ b/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
 @@ -1,34 +1,35 @@
@@ -2027,7 +2027,7 @@ index 5b65618deb..452171ccaf 100644
  //   (+0x40) after its optional Restart 0x00C36DB0. C32X s4ai: `this` is the shared libpk/CGridCursor.h cursor (was
  //   CSequencePlayer_00c36ea0); the visitor keeps the name its landed constructor 0x00C36D60 carries (vtable 0x012B51D0).
 -// Callees: CVtable_012b51d0::CVtable_012b51d0(void*) 0x00C36D60; the collection's virtual slot 10 (+0x28) taking the visitor by address.
-+// Callees: CGridBeginVisitor::CGridBeginVisitor(void*) 0x00C36D60; the collection's virtual slot 10 (+0x28) taking the visitor by address.
++// Callees: CGridBeginVisitor::CGridBeginVisitor(CVector3*) 0x00C36D60; the collection's virtual slot 10 (+0x28) taking the visitor by address.
  // Shape (family K061, representative 0x00C2BCF0): the landed CNavigatorSwitch::SendState 0x00C2A7A0 -- the visitor
  //   constructor's body is compiled out of line earlier in this TU, so VC7.1 knows it leaves edx alone and parks `this`
  //   there; the visitor's empty inline destructor emits no call.
@@ -2048,8 +2048,8 @@ index 5b65618deb..452171ccaf 100644
  #pragma auto_inline(off)
 -CVtable_012b51d0::CVtable_012b51d0(void* first)
 -    : m_first(first)
-+CGridBeginVisitor::CGridBeginVisitor(void* first)
-+    : Origin(static_cast<CVector3*>(first))
++CGridBeginVisitor::CGridBeginVisitor(CVector3* origin)
++    : Origin(origin)
  {
  }
  #pragma auto_inline(on)
@@ -2065,13 +2065,13 @@ index 5b65618deb..452171ccaf 100644
 +    Items.ForEach(&visitor);
  }
 diff --git a/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp b/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
-index 658c2786f4..8277f7f043 100644
+index 658c2786f4..e7f5912d67 100644
 --- a/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
 +++ b/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
-@@ -1,19 +1,14 @@
+@@ -1,19 +1,13 @@
 -// CVtable_012b51d0::CVtable_012b51d0(void*) -- root polymorphic class: vtable, first argument kept at +0x4
-+// CGridBeginVisitor::CGridBeginVisitor(void*) -- root polymorphic class: vtable, first argument kept at +0x4
-+// Leaf: ??0CGridBeginVisitor@@QAE@PAX@Z
++// CGridBeginVisitor::CGridBeginVisitor(CVector3* origin) -- stores the class table and keeps the address of the cell origin at +0x04
++// Leaf: ??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z
 +// Flags: /EHsc
 +// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b51d0@@QAE@PAX@Z.
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36D60, oracle length 18 bytes.
@@ -2079,10 +2079,9 @@ index 658c2786f4..8277f7f043 100644
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
  //
 -// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b51d0::`vftable' ; mov [eax+0x4],ecx ; ret 4
-+// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CGridBeginVisitor::`vftable' ; mov [eax+0x4],ecx ; ret 4
- // One-argument constructor of a root polymorphic class (no base constructor call): installs the
- // vtable (0x0X12B51D0, rtti-vtables.tsv), stores the first argument at +0x4.
- // Argument types are not recoverable; `void*` models them. One of 19 bodies.
+-// One-argument constructor of a root polymorphic class (no base constructor call): installs the
+-// vtable (0x0X12B51D0, rtti-vtables.tsv), stores the first argument at +0x4.
+-// Argument types are not recoverable; `void*` models them. One of 19 bodies.
 -struct CVtable_012b51d0 {
 -    virtual void v00();
 -    void* m_first;                         // +0x4
@@ -2094,6 +2093,9 @@ index 658c2786f4..8277f7f043 100644
 -{
 -}
 \ No newline at end of file
++// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CGridBeginVisitor::`vftable' ; mov [eax+0x4],ecx ; ret 4
++// The base class has no constructor call here. The table is 0x012B51D0. The argument is a CVector3*: CGridCursor::Begin(CVector3*) 0x00C36E00 is
++//   the only caller (0x00C36E23), and Visit 0x00C36C90 reads the coordinates through the member.
 +// Option S thin row: the unit of 0x00C36E00, which builds the visitor, emits this function.
 +#include "../src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp"
 diff --git a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
@@ -2444,6 +2446,7 @@ index a7b7678fa5..5d2217ee93 100644
 +    Count = 0;
 +}
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp b/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp
+index c4b1109b7a..d87d689707 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp
 @@ -1,4 +1,4 @@
@@ -2453,6 +2456,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp
+index 18fcfd9537..8bc14367e1 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp
 @@ -1,4 +1,4 @@
@@ -2462,6 +2466,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp
+index ca5f2dc20c..449ec74437 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp
 @@ -1,4 +1,4 @@
@@ -2471,6 +2476,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp
+index bc7462a0ed..6aa0f3f5d1 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp
 @@ -1,4 +1,4 @@
@@ -2480,6 +2486,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp b/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp
+index 8d78860992..4ca052a48a 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp
 @@ -1,4 +1,4 @@
@@ -2489,6 +2496,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp b/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp
+index 912efc54c6..a9df4042f5 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp
 @@ -1,4 +1,4 @@
@@ -2498,6 +2506,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp b/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp
+index 68498057e6..6194d37268 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp
 @@ -1,4 +1,4 @@
@@ -2507,6 +2516,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp b/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp
+index 8f56799372..b6f72ca68c 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp
 @@ -1,4 +1,4 @@
@@ -2516,6 +2526,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp b/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp
+index c88405c81a..eca4816b22 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp
 @@ -1,4 +1,4 @@
@@ -2525,6 +2536,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp
+index af17284284..ef2d6dc238 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp
 @@ -1,4 +1,4 @@
@@ -2534,6 +2546,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp
+index fb1a1c9a99..f2b05495ac 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp
 @@ -1,4 +1,4 @@
@@ -2543,6 +2556,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp
+index 2b90968010..be9f84089e 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp
 @@ -1,4 +1,4 @@
@@ -2552,6 +2566,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp b/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp
+index 625596e8f1..87d87368db 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp
 @@ -1,4 +1,4 @@
@@ -2561,6 +2576,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp b/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp
+index 94a41d446b..f2c43300c7 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp
 @@ -1,4 +1,4 @@
@@ -2570,6 +2586,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp b/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp
+index 1068e68309..77dbe42d21 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp
 @@ -1,4 +1,4 @@
@@ -2579,6 +2596,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp b/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp
+index ed63d48022..3170ded2b2 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp
 @@ -1,4 +1,4 @@
@@ -2588,6 +2606,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp b/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp
+index 80d48e2aae..7048e9941f 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp
 @@ -1,4 +1,4 @@
@@ -2597,6 +2616,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp b/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp
+index 66379bed7d..19111c521a 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp
 @@ -1,4 +1,4 @@
@@ -2606,6 +2626,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp b/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp
+index 8b5547741e..57451c7b17 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp
 @@ -1,4 +1,4 @@
@@ -2615,6 +2636,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp b/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp
+index cd8d9c23a8..7fdcb7ae4f 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp
 @@ -1,4 +1,4 @@
@@ -2624,60 +2646,105 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp
+index 4b684b54bd..963f859fc3 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp
-@@ -1,4 +1,4 @@
+@@ -1,9 +1,10 @@
 -// EH unwind funclet @ 0x012128A0 of _unattributed::unattributed_SPair00c200d0_00c200d0 (parent @ 0x00C200D0): VC7.1 emits the
 +// EH unwind funclet @ 0x012128A0 of CNamedRowItem::~CNamedRowItem (parent @ 0x00C200D0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012128A0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CNamedRowItem@@UAE@XZ
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp b/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp
+index 76a98f4214..b1a67359ee 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp
-@@ -1,4 +1,4 @@
+@@ -1,9 +1,10 @@
 -// EH unwind funclet @ 0x012128A8 of _unattributed::unattributed_SPair00c200d0_00c200d0 (parent @ 0x00C200D0): VC7.1 emits the
 +// EH unwind funclet @ 0x012128A8 of CNamedRowItem::~CNamedRowItem (parent @ 0x00C200D0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012128A8, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CNamedRowItem@@UAE@XZ
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp
+index b136854e02..735ddd88fd 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp
-@@ -1,4 +1,4 @@
+@@ -1,8 +1,9 @@
 -// EH unwind funclet @ 0x012128C0 of _unattributed::unattributed_SPair00c20150_00c20150 (parent @ 0x00C20150): VC7.1 emits the
 +// EH unwind funclet @ 0x012128C0 of CNamedListItem::~CNamedListItem (parent @ 0x00C20150): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012128C0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CNamedListItem@@UAE@XZ
+ #include "../src/compiled/00/c2/unattributed_SPair00c20150_00c20150.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp b/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp
+index ba583eacc4..24f4dd1b4b 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp
-@@ -1,4 +1,4 @@
+@@ -1,8 +1,9 @@
 -// EH unwind funclet @ 0x012128C8 of _unattributed::unattributed_SPair00c20150_00c20150 (parent @ 0x00C20150): VC7.1 emits the
 +// EH unwind funclet @ 0x012128C8 of CNamedListItem::~CNamedListItem (parent @ 0x00C20150): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012128C8, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CNamedListItem@@UAE@XZ
+ #include "../src/compiled/00/c2/unattributed_SPair00c20150_00c20150.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp
+index f65649e2bc..7b912e8697 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp
-@@ -1,4 +1,4 @@
+@@ -1,8 +1,9 @@
 -// EH unwind funclet @ 0x012128E0 of _unattributed::unattributed_SPair00c201d0_00c201d0 (parent @ 0x00C201D0): VC7.1 emits the
 +// EH unwind funclet @ 0x012128E0 of CNamedTableItem::~CNamedTableItem (parent @ 0x00C201D0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012128E0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CNamedTableItem@@UAE@XZ
+ #include "../src/compiled/00/c2/unattributed_SPair00c201d0_00c201d0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp b/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp
+index 7a108aa55f..2d8df0e437 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp
-@@ -1,4 +1,4 @@
+@@ -1,8 +1,9 @@
 -// EH unwind funclet @ 0x012128E8 of _unattributed::unattributed_SPair00c201d0_00c201d0 (parent @ 0x00C201D0): VC7.1 emits the
 +// EH unwind funclet @ 0x012128E8 of CNamedTableItem::~CNamedTableItem (parent @ 0x00C201D0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012128E8, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CNamedTableItem@@UAE@XZ
+ #include "../src/compiled/00/c2/unattributed_SPair00c201d0_00c201d0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp
+index 2f79273415..042f6d9153 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp
 @@ -1,4 +1,4 @@
@@ -2687,6 +2754,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp b/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp
+index d1160a9601..d5dd253889 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp
 @@ -1,4 +1,4 @@
@@ -2696,6 +2764,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp b/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp
+index c63fa7fee9..08383ee681 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp
 @@ -1,4 +1,4 @@
@@ -2705,6 +2774,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp b/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp
+index 89cfb72503..c7748e337d 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp
 @@ -1,4 +1,4 @@
@@ -2714,6 +2784,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp b/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp
+index 22babc2d14..e6a4787616 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp
 @@ -1,4 +1,4 @@
@@ -2723,6 +2794,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp b/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp
+index a6d951c51e..c5d5f15f1d 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp
 @@ -1,4 +1,4 @@
@@ -2732,6 +2804,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp b/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp
+index 2d182f918d..6166f43916 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp
 @@ -1,4 +1,4 @@

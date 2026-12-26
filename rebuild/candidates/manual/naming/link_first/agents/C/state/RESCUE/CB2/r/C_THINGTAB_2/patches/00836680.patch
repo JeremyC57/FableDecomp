@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp b/rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp
+index 1190ae0..3098de6 100644
+--- a/rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp
++++ b/rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp
+@@ -1,24 +1,5 @@
+-// CThingDeadCreature::`vector deleting destructor'
+-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+-//
+-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
+-// Both callees are declared but NOT defined in this TU so /O2 cannot
+-// inline them away -- the compiler must emit a real `call`.
+-
+-class CThingDeadCreature
+-{ public:
+-    void Destroy();                 // @0x838a00
+-    void FreeSelf();                // @0x4c73b0
+-    void *ScalarDeletingDestructor(unsigned int flags);
+-};
+-
+-void *CThingDeadCreature::ScalarDeletingDestructor(unsigned int flags)
+-{
+-    Destroy();
+-    if (flags & 1)
+-        FreeSelf();
+-    return this;
+-}
+\ No newline at end of file
++// CThingDeadCreature::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCThingDeadCreature@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00836680, 28 bytes, slot 0 of the class table.
++// Thin row: the compiler writes it beside the class table; the file of 0x00835B10 does.
++#include "../src/compiled/00/83/CThingDeadCreature_CThingDeadCreature_00835b10.cpp"

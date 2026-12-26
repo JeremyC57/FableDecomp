@@ -1,0 +1,11 @@
+00666090	??0CThingCreatureBase@@QAE@K@Z
+00661fc0	?IsIndestructible@CThingCreatureBase@@UBE_NXZ
+006635d0	?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z
+00663e90	?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z
+008337b0	?OnSetInLimbo@CThingAICreature@@MAEX_N@Z
+0082fe00	?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ
+006a9d10	?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z
+0066a6f0	??_GCThingCreatureBase@@UAEPAXI@Z
+008359c0	??_GCThingAICreature@@UAEPAXI@Z
+0052abf0	??_GCThingPlayerCreature@@UAEPAXI@Z
+00836680	??_GCThingDeadCreature@@UAEPAXI@Z

@@ -238,10 +238,10 @@ index 0000000..6a51c99
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SmallBirdWander) == 0x24);
 +#endif // FABLE_ENGINE_CAISTATEGROUP_SMALLBIRDWANDER_H
 diff --git a/rebuild/include/engine/CTCNymph.h b/rebuild/include/engine/CTCNymph.h
-index 2c90667..0e69b7b 100644
+index 2c90667..32cbda1 100644
 --- a/rebuild/include/engine/CTCNymph.h
 +++ b/rebuild/include/engine/CTCNymph.h
-@@ -27,6 +27,20 @@ public:
+@@ -27,6 +27,19 @@ public:
      void SetIsReadyToSummon(bool ready) { ReadyToSummon = ready; }
      const CNymphDef& GetNymphDef() const { return *PDef; }
      void ClearReadyToAttackFlags();
@@ -257,7 +257,6 @@ index 2c90667..0e69b7b 100644
 +    bool IsFlyingAround() const { return FlyingAround; }
 +    bool IsReadyToAttack() const { return ReadyToAttack; }
 +    bool GetHasBeenInLimbo() const { return HasBeenInLimbo; }
-+    void ClearTarget() { PTarget = CIntelligentPointer<CThingCreatureBase>(0); }
 +#endif
  #ifdef FABLE_RETAIL_CTCNYMPH_PICKNEWTARGETPOS
      // Opt-in (agent DEF72, 2026-12-09, row 0x0080F270): declarations only, no layout change, non-virtual. Ego_r.pdb + FableWin.pdb

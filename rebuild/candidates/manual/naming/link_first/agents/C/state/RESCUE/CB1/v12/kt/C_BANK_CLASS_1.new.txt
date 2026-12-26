@@ -118,14 +118,14 @@
 00c1e110.obj ??_7CBufferedSample@@6B@ retail 012b33c0 slots 7 OK notes 0
 00c1e180.obj ??_7CBufferedSample@@6B@ retail 012b33c0 slots 7 OK notes 0
 00c1e230.obj ??_7CBufferedSample@@6B@ retail 012b33c0 slots 7 OK notes 0
-00c1e260.obj ??_7CDriver@@6B@ retail 012b33f0 slots 5 BAD notes 0
-00c1e5a0.obj ??_7CDriver@@6B@ retail 012b33f0 slots 5 BAD notes 0
+00c1e260.obj ??_7CDriver@@6B@ retail 012b33f0 slots 5 OK notes 0
+00c1e5a0.obj ??_7CDriver@@6B@ retail 012b33f0 slots 5 OK notes 0
 00c1eaa0.obj ??_7CSample@@6B@ retail 012b3404 slots 7 OK notes 0
 00c1eb10.obj ??_7CSample@@6B@ retail 012b3404 slots 7 OK notes 0
 00c1ec40.obj ??_7CSample@@6B@ retail 012b3404 slots 7 OK notes 0
 00c30f60.obj ??_7CBankSampleRecordReader@@6B@ retail 012b4d34 slots 1 OK notes 0
 00c30f60.obj ??_7CSampleTableReader_012b4d40@@6B@ retail 012b4d40 slots 1 OK notes 0
-00c30f60.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 BAD notes 0
+00c30f60.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 OK notes 0
 01210b1c.obj ??_7PKSerialiseCWriter@@6B@ retail 012b1aa0 slots 2 OK notes 0
 01210b24.obj ??_7PKSerialiseCWriter@@6B@ retail 012b1aa0 slots 2 OK notes 0
 01210b36.obj ??_7CPurgeOwnersVisitor@@6B@ retail 012b1b70 slots 2 OK notes 0
@@ -533,7 +533,7 @@
 012125e2.obj ??_7CBufferedSample@@6B@ retail 012b33c0 slots 7 OK notes 0
 0121406c.obj ??_7CBankSampleRecordReader@@6B@ retail 012b4d34 slots 1 OK notes 0
 0121406c.obj ??_7CSampleTableReader_012b4d40@@6B@ retail 012b4d40 slots 1 OK notes 0
-0121406c.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 BAD notes 0
+0121406c.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 OK notes 0
 01214077.obj ??_7CBankSampleRecordReader@@6B@ retail 012b4d34 slots 1 OK notes 0
 01214077.obj ??_7CSampleTableReader_012b4d40@@6B@ retail 012b4d40 slots 1 OK notes 0
-01214077.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 BAD notes 0
+01214077.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 OK notes 0

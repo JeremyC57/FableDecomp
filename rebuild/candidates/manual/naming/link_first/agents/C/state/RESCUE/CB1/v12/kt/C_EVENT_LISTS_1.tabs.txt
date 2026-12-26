@@ -612,6 +612,10 @@ GATE2 OK
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
+## 00c26de0 obj_old
+GATE2 OK
+## 00c26de0 obj
+GATE2 OK
 ## 00c2a490 obj_old
 GATE2 OK
 ## 00c2a490 obj
@@ -1394,6 +1398,10 @@ GATE2 BAD
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
+## 01213320 obj_old
+GATE2 OK
+## 01213320 obj
+GATE2 OK
 ## 01213555 obj_old
 GATE2 OK
 ## 01213555 obj

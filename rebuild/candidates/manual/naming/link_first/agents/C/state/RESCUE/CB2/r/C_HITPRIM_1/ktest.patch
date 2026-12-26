@@ -1,0 +1,3190 @@
+diff --git a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
+index 70d9146..122ef21 100644
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
+@@ -19,11 +19,13 @@ public:
+  virtual bool IsPosInside(const CThing & p0, const C3DVector & p1) const = 0;
+  virtual C3DVector GetClosestPointToPos2D(const CThing & p0, const C3DVector & p1, C3DVector & p2) const = 0;
+  virtual void GetBoundingSphere(const CThing & p0, C3DVector & p1, float & p2) const = 0;
++#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS   // both PDBs mark these three as made by the compiler
+  CPhysicalPrimitiveBase(const NHitLocations::CPhysicalPrimitiveBase & p0);
+  CPhysicalPrimitiveBase();
+  NHitLocations::CPhysicalPrimitiveBase & operator=(const NHitLocations::CPhysicalPrimitiveBase & p0);
++#endif
+ };}
+-FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
++FABLE_STATIC_ASSERT_AT(26, sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
+ #ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
+ // Opt-in (CX1 CX1_PPBASE_1, 2026-12-20, row 0x0067F560): the empty virtual destructor defined inline, as retail's header most likely did: retail's
+ // deleting destructors 0x0067F570 (this class) and 0x0067F770 (CPhysicalPrimitiveCylinder) expand it (the vftable store) instead of calling
+diff --git b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h
+new file mode 100644
+index 0000000..da38c32
+--- /dev/null
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h
+@@ -0,0 +1,56 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
++#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
++// Base class, virtual functions, members and names from Ego_r.pdb; the slots as in the class table 0x0125BA4C of Fable.exe (12 slots), the offsets
++// as its functions read them. Both PDBs mark the constructors, the destructor and operator= as made by the compiler: they are not declared.
++#include "engine/CDefString.h"
++#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
++public:
++    virtual CPhysicalPrimitiveBase* Alloc() const;                                   // slot 1 0x0067FDD0
++    virtual CCharString GetToken() const;                                            // slot 2 0x0067F740
++    virtual EPhysicalPrimitiveType GetType() const;                                  // slot 3 0x0067F760
++    virtual bool Init(CPersistContext& context, const CCharString& params);          // slot 4 0x00816150
++    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);                   // slot 5 0x008156A0
++    virtual void TransferBinaryOut(CDataOutputStream& stream) const;                 // slot 6 0x00815010
++    virtual bool GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end,
++                                                    C3DVector& position, C3DVector& normal, float radius) const;   // slot 7 0x00815BA0
++    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
++                                                  C3DVector& position, C3DVector& normal, float radius) const;     // slot 8 0x00815C40
++    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;       // slot 9 0x00815CE0
++    virtual C3DVector GetClosestPointToPos2D(const CThing& thing, const C3DVector& pos, C3DVector& direction) const;   // slot 10 0x00816410
++    virtual void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;   // slot 11 0x00815AA0
++    float GetCylinderRadius(const CThing& thing) const;    // expanded by its callers in Fable.exe
++    float GetCylinderHeight(const CThing& thing) const;    // expanded by its callers in Fable.exe
++    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
++private:
++    CDefString BaseName;    // +0x04
++    float Radius;           // +0x08
++    float Height;           // +0x0C
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveCylinder) == 16);
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS   // needs CThing, CThingCreatureBase and CTCPhysicsBase
++inline float NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderRadius(const CThing& thing) const
++{
++    float radius = Radius;
++    if (radius < DELTA_NOTIONAL_ZERO) {
++        radius = thing.GetPhysicsTC()->GetRadius();
++        if (thing.GetTypeFlags() & 8)
++            radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
++    }
++    return radius;
++}
++#endif
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT   // needs CThing and CThingBaseDef
++inline float NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderHeight(const CThing& thing) const
++{
++    CDefPointer<const CThingBaseDef> def = thing.GetPBaseDef();
++    float height = Height;
++    if (height < DELTA_NOTIONAL_ZERO)
++        height = def->MeshHeight;
++    return height;
++}
++#endif
++#endif
+diff --git b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h
+new file mode 100644
+index 0000000..92ebae9
+--- /dev/null
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h
+@@ -0,0 +1,26 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
++#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
++// Base class, virtual functions, members and names from Ego_r.pdb; the slots as in the class table 0x0125B9B0 of Fable.exe (12 slots), the offsets
++// as its functions read them. Both PDBs mark the constructors, the destructor and operator= as made by the compiler: they are not declared.
++#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveMesh : public CPhysicalPrimitiveBase {
++public:
++    virtual CPhysicalPrimitiveBase* Alloc() const;                                   // slot 1 0x0067F790
++    virtual CCharString GetToken() const;                                            // slot 2 0x0067F5B0
++    virtual EPhysicalPrimitiveType GetType() const;                                  // slot 3 0x0067F5D0
++    virtual bool Init(CPersistContext& context, const CCharString& params);          // slot 4 0x00814B80
++    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);                   // slot 5 0x00814B90
++    virtual void TransferBinaryOut(CDataOutputStream& stream) const;                 // slot 6 0x00814BA0
++    virtual bool GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end,
++                                                    C3DVector& position, C3DVector& normal, float radius) const;   // slot 7 0x00815070
++    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
++                                                  C3DVector& position, C3DVector& normal, float radius) const;     // slot 8 0x00815770
++    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;       // slot 9 0x00814BB0
++    virtual C3DVector GetClosestPointToPos2D(const CThing& thing, const C3DVector& pos, C3DVector& direction) const;   // slot 10 0x00814BC0
++    virtual void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;   // slot 11 0x00815200
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveMesh) == 4);
++#endif
+diff --git a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
+index ae1c524..dcb7376 100644
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
+@@ -8,6 +8,11 @@
+ #include "engine/CThingCreatureBase.h"
+ #include "stlport/fable_containers.h"
+ class CThing; class CPersistContext; class CMemoryDataInputStream; class CDataOutputStream;
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE   // the base class and the enum from their own headers
++#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++#else
+ namespace NHitLocations {
+ enum EPhysicalPrimitiveType { PHYSICAL_PRIMITIVE_TYPE_NULL=0,PHYSICAL_PRIMITIVE_TYPE_SPHERE=1,PHYSICAL_PRIMITIVE_TYPE_CYLINDER=2,PHYSICAL_PRIMITIVE_TYPE_MESH=3 };
+ class CPhysicalPrimitiveBase {
+@@ -25,9 +30,12 @@ public:
+  virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const=0;
+  virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const=0;
+ };
++#endif
+ class CPhysicalPrimitiveSphere:public CPhysicalPrimitiveBase {
+ public:
++#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE   // both PDBs mark the destructor as made by the compiler
+  virtual ~CPhysicalPrimitiveSphere();
++#endif
+  virtual CPhysicalPrimitiveBase* Alloc() const;
+  virtual CCharString GetToken() const;
+  virtual EPhysicalPrimitiveType GetType() const;
+diff --git b/rebuild/include/engine/NHitLocations_EPhysicalPrimitiveType.h b/rebuild/include/engine/NHitLocations_EPhysicalPrimitiveType.h
+new file mode 100644
+index 0000000..a27c8cb
+--- /dev/null
++++ b/rebuild/include/engine/NHitLocations_EPhysicalPrimitiveType.h
+@@ -0,0 +1,12 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_EPHYSICALPRIMITIVETYPE_H
++#define FABLE_ENGINE_NHITLOCATIONS_EPHYSICALPRIMITIVETYPE_H
++// Names and values from Ego_r.pdb; the three GetType functions of Fable.exe return 1, 2 and 3 (0x0067F700, 0x0067F760, 0x0067F5D0).
++namespace NHitLocations {
++enum EPhysicalPrimitiveType {
++    PHYSICAL_PRIMITIVE_TYPE_NULL = 0,
++    PHYSICAL_PRIMITIVE_TYPE_SPHERE = 1,
++    PHYSICAL_PRIMITIVE_TYPE_CYLINDER = 2,
++    PHYSICAL_PRIMITIVE_TYPE_MESH = 3
++};
++}
++#endif
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp
+index e5707a7..16256fe 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp
+@@ -1,26 +1,5 @@
+-// CPhysicalPrimitiveBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F710, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CPhysicalPrimitiveBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CPhysicalPrimitiveBase() {}`: it
+-// restores the class's vtable (0x0125B97C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CPhysicalPrimitiveBase {
+-    virtual ~CPhysicalPrimitiveBase() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CPhysicalPrimitiveBase;
+-}
+-}
+\ No newline at end of file
++// NHitLocations::CPhysicalPrimitiveSphere::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F710, 31 bytes, slot 0 of the class table 0x0125B9FC.
++// Thin row: the compiler writes it beside the class table; the file of 0x0067FDB0 does.
++#include "../src/compiled/00/67/NHitLocationsCPhysicalPrimitiveSphere_Alloc_0067fdb0.cpp"
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp
+index bc7b23f..76b00c7 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp
+@@ -1,26 +1,5 @@
+-// CPhysicalPrimitiveBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F770, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CPhysicalPrimitiveBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CPhysicalPrimitiveBase() {}`: it
+-// restores the class's vtable (0x0125B97C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CPhysicalPrimitiveBase {
+-    virtual ~CPhysicalPrimitiveBase() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CPhysicalPrimitiveBase;
+-}
+-}
+\ No newline at end of file
++// NHitLocations::CPhysicalPrimitiveCylinder::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F770, 31 bytes, slot 0 of the class table 0x0125BA4C.
++// Thin row: the compiler writes it beside the class table; the file of 0x0067FDD0 does.
++#include "../src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_Alloc_0067fdd0.cpp"
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp
+index 8c77be3..fd76d76 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp
+@@ -1,26 +1,5 @@
+-// CPhysicalPrimitiveBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F7B0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CPhysicalPrimitiveBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CPhysicalPrimitiveBase() {}`: it
+-// restores the class's vtable (0x0125B97C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CPhysicalPrimitiveBase {
+-    virtual ~CPhysicalPrimitiveBase() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CPhysicalPrimitiveBase;
+-}
+-}
+\ No newline at end of file
++// NHitLocations::CPhysicalPrimitiveMesh::`scalar deleting destructor'(unsigned int) -- destroy, free when bit 0 is set, return this
++// Leaf: ??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F7B0, 31 bytes, slot 0 of the class table 0x0125B9B0.
++// Thin row: the compiler writes it beside the class table; the file of 0x0067F790 does.
++#include "../src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp"
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp
+index 3a08412..d55e252 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveCylinder_GetTypeAsString_0067f740.cpp
+@@ -1,21 +1,17 @@
+-// CPhysicalPrimitiveCylinder::GetTypeAsString() -- returns "CPhysicalPrimitiveCylinder" as a CCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F740, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+-//
+-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "CPhysicalPrimitiveCylinder" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is a class name, so this is that class's override of the virtual that returns the type as a string
+-// (the same shape as the PDB-named CConsoleVariable::GetTypeAsString @ 0x00413700); the manifest's
+-// `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
++// NHitLocations::CPhysicalPrimitiveCylinder::GetToken() const -- the class name as a CCharString
++// Leaf: ?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F740, 25 bytes, slot 2 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callee: CCharString::CCharString(const char*, long) 0x0099EBF0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
+ #include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+-struct CPhysicalPrimitiveCylinder_Methods {
+-    CCharString GetTypeAsString();
+-};
+-
+-CCharString CPhysicalPrimitiveCylinder_Methods::GetTypeAsString()
++namespace NHitLocations {
++CCharString CPhysicalPrimitiveCylinder::GetToken() const
+ {
+     return CCharString("CPhysicalPrimitiveCylinder", -1);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_StatRegisterClass_0067f9b0.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_StatRegisterClass_0067f9b0.cpp
+index 3bbcafb..a564d1f 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_StatRegisterClass_0067f9b0.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_StatRegisterClass_0067f9b0.cpp
+@@ -1,116 +1,38 @@
+-// CPhysicalPrimitiveInit::StatRegisterClass() -- register the three hit-location primitive prototypes (sphere, cylinder, mesh): each new primitive is wrapped in a counted pointer and pushed onto CPhysicalPrimitiveInit::RegisteredPrimitives
++// CPhysicalPrimitiveInit::StatRegisterClass() -- put one empty sphere, cylinder and mesh primitive into the list of prototypes
+ // Leaf: ?StatRegisterClass@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F9B0, 520 bytes (520 with no padding), static `__fastcall` with no arguments,
+-//   plain `ret`. Ego_r.pdb `?StatRegisterClass@CPhysicalPrimitiveInit@@SIXXZ`; called once from 0x0044E911.
+-// Callees: operator new 0x00BFEA1A (the 0x0c / 0x10 / 0x04 primitives and each 0x0c CCPPointerInfo), the deleter
+-//   CCountedPointer<CPhysicalPrimitiveBase>::DeleteData 0x0067F650 (stored, not called), vector<CCountedPointer<
+-//   CPhysicalPrimitiveBase> >::_M_insert_overflow 0x0067FF30 (the inline push_back's growth path), operator delete
+-//   0x00BFE9BC (the temporary's release); the CCPPointerInfo::DeleteFunc pointer (__fastcall, ecx = Data).
+-// Global: CPhysicalPrimitiveInit::RegisteredPrimitives 0x013BA888 (start; finish 0x013BA88C, end of storage 0x013BA890;
+-//   the landed SetPPrimitiveFromType 0x0067F810 models it as `g_PrimitivePrototypes`).
+-// Vtables: NHitLocations::CPhysicalPrimitiveSphere 0x0125B9FC, CPhysicalPrimitiveCylinder 0x0125BA4C,
+-//   CPhysicalPrimitiveMesh 0x0125B9B0 (rtti-vtables.tsv); the CPhysicalPrimitiveBase store is dead and dropped.
+-// Label: catalog "StatRegisterClass" is the PDB name.
+-// Layout: Ego_r.pdb: CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}, CPhysicalPrimitiveCylinder
+-//   {vptr, BaseName +4, Radius +8, Height +0xc}, CPhysicalPrimitiveMesh {vptr}; CDefString's ctor stores -1.
+-// Shape: three `push_back(CCountedPointer<CPhysicalPrimitiveBase>(new T))` statements: the counted pointer's raw-pointer
+-//   ctor allocates a CCPPointerInfo {1, DeleteData, object} only for a non-null object; push_back copies it with an add-ref
+-//   (placement-new null test) or calls _M_insert_overflow (the empty __false_type tag homed in the frame's spare byte);
+-//   the temporary's destructor releases through Info held in esi (`dec [esi] ; jne`).
+-inline void* operator new(unsigned int, void* __p) throw() { return __p; }
+-
+-class CDefString {
+-public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
+-
+-namespace NHitLocations {
+-class CPhysicalPrimitiveBase {
+-public:
+-    virtual ~CPhysicalPrimitiveBase() { }
+-    virtual CPhysicalPrimitiveBase* Alloc() const = 0;
+-};
+-class CPhysicalPrimitiveSphere : public CPhysicalPrimitiveBase {   // vtable 0x0125B9FC
+-public:
+-    CDefString BaseName;                               // +0x04
+-    float      Radius;                                 // +0x08
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
+-class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase { // vtable 0x0125BA4C
+-public:
+-    CDefString BaseName;                               // +0x04
+-    float      Radius;                                 // +0x08
+-    float      Height;                                 // +0x0c
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
+-class CPhysicalPrimitiveMesh : public CPhysicalPrimitiveBase {     // vtable 0x0125B9B0
+-public:
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
+-}
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> class allocator { };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef __false_type _IsPODType;
+-    protected:
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend = false);
+-    public:
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, _IsPODType(), 1UL, true);
+-    }
+-};
+-}
+-
+-// Same-TU stand-in for vector<CCountedPointer<CPhysicalPrimitiveBase> >::_M_insert_overflow 0x0067FF30 (compiled in this
+-// TU): it only reads through `x` and never touches the tag, so VC7.1 keeps the pushed temporary's words in registers.
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
+-                                                                       unsigned int __fill_len, bool __atend)
+-{
+-    if (__atend && __fill_len == 1)
+-        this->_M_finish = __position + (__x.Data != 0);
+-}
+-#pragma auto_inline(on)
+-
+-class CPhysicalPrimitiveInit {
+-public:
+-    CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> PPrimitive;   // +0x00
+-    static std::vector<CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> > RegisteredPrimitives;   // 0x013BA888
+-    static void __fastcall StatRegisterClass();
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F9B0, 520 bytes.
++// Name and access: both PDBs. Called once, from 0x0044E911.
++// Callees: operator new 0x00BFEA1A, vector<CCountedPointer<CPhysicalPrimitiveBase> >::_M_insert_overflow 0x0067FF30 (the growth path of push_back),
++//   operator delete 0x00BFE9BC; CCountedPointer<CPhysicalPrimitiveBase>::DeleteData 0x0067F650 is stored, not called.
++// Global: CPhysicalPrimitiveInit::RegisteredPrimitives 0x013BA888.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "engine/C3DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++#include "engine/CPhysicalPrimitiveInit.h"
+ 
+ void __fastcall CPhysicalPrimitiveInit::StatRegisterClass()
+ {
+     RegisteredPrimitives.push_back(CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>(new NHitLocations::CPhysicalPrimitiveSphere));
+     RegisteredPrimitives.push_back(CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>(new NHitLocations::CPhysicalPrimitiveCylinder));
+     RegisteredPrimitives.push_back(CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>(new NHitLocations::CPhysicalPrimitiveMesh));
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveMesh_GetTypeAsString_0067f5b0.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveMesh_GetTypeAsString_0067f5b0.cpp
+index 65cb89a..139a444 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveMesh_GetTypeAsString_0067f5b0.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveMesh_GetTypeAsString_0067f5b0.cpp
+@@ -1,21 +1,17 @@
+-// CPhysicalPrimitiveMesh::GetTypeAsString() -- returns "CPhysicalPrimitiveMesh" as a CCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F5B0, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+-//
+-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "CPhysicalPrimitiveMesh" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is a class name, so this is that class's override of the virtual that returns the type as a string
+-// (the same shape as the PDB-named CConsoleVariable::GetTypeAsString @ 0x00413700); the manifest's
+-// `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
++// NHitLocations::CPhysicalPrimitiveMesh::GetToken() const -- the class name as a CCharString
++// Leaf: ?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F5B0, 25 bytes, slot 2 of the class table 0x0125B9B0.
++// Name and access: both PDBs. Callee: CCharString::CCharString(const char*, long) 0x0099EBF0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
+ #include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
+ 
+-struct CPhysicalPrimitiveMesh_Methods {
+-    CCharString GetTypeAsString();
+-};
+-
+-CCharString CPhysicalPrimitiveMesh_Methods::GetTypeAsString()
++namespace NHitLocations {
++CCharString CPhysicalPrimitiveMesh::GetToken() const
+ {
+     return CCharString("CPhysicalPrimitiveMesh", -1);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_Alloc_0067fdd0.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_Alloc_0067fdd0.cpp
+index f394383..6b742c5 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_Alloc_0067fdd0.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_Alloc_0067fdd0.cpp
+@@ -1,34 +1,19 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::Alloc() const -- vtable slot 1: returns a freshly constructed cylinder primitive (BaseName unset)
++// NHitLocations::CPhysicalPrimitiveCylinder::Alloc() const -- a new, empty primitive of the same class
+ // Leaf: ?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067FDD0, 31 bytes.
+-// Name: FableWin.pdb ?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ; slot 1 of the
+-// vtable 0x0125BA4C (rtti-vtables.tsv; slot 0 is the deleting dtor 0x0067F770).
+-// Callees: operator new @ 0x00BFEA1A (`push 10h`).
+-// Layout: Ego_r.pdb CPhysicalPrimitiveCylinder (16 bytes) = { vptr, CDefString BaseName +4, float Radius +8, float Height +0xC }.
+-// Shape: `new CPhysicalPrimitiveCylinder` with the inline default constructor: the vtable store, then the
+-// CDefString member's own constructor (index -1); Radius and Height are left uninitialised (no store), as retail.
+-namespace NHitLocations {
+-
+-struct CDefString {
+-    long Index;
+-    CDefString() : Index(-1) {}
+-};
+-
+-class CPhysicalPrimitiveBase { public:
+-    virtual ~CPhysicalPrimitiveBase() {}
+-    virtual CPhysicalPrimitiveBase* Alloc() const = 0;   // slot 1
+-};
+-
+-struct CPhysicalPrimitiveCylinder : CPhysicalPrimitiveBase {
+-    CDefString BaseName;   // +0x04
+-    float      Radius;     // +0x08
+-    float      Height;     // +0x0C
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067FDD0, 31 bytes, slot 1 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callee: operator new 0x00BFEA1A (16 bytes).
++// The default constructor is made by the compiler (both PDBs) and is expanded here: it stores the class table and
++//   constructs `BaseName` (index -1); the sizes are not set.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
++namespace NHitLocations {
+ CPhysicalPrimitiveBase* CPhysicalPrimitiveCylinder::Alloc() const
+ {
+     return new CPhysicalPrimitiveCylinder;
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp
+index 32e8d7e..3b7baf8 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveCylinder_GetType_0067f760.cpp
+@@ -1,15 +1,17 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::GetType() const -- returns (EPhysicalPrimitiveType)2
++// NHitLocations::CPhysicalPrimitiveCylinder::GetType() const -- the kind of the primitive
+ // Leaf: ?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F760, thiscall, `ret`.
+-// Identity: slot 3 of NHitLocations::CPhysicalPrimitiveCylinder's vtable 0x0125BA4C (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveCylinder or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 9 TLC-named slots of that vtable puts GetType(void) at this slot; Ego_r/FableWin name set: ?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ; `ret` matches the signature.
+-namespace NHitLocations { enum EPhysicalPrimitiveType { }; }
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F760, 6 bytes, slot 3 of the class table 0x0125BA4C.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveCylinder {
+-public:
+-    virtual NHitLocations::EPhysicalPrimitiveType GetType() const;
+-};
+-NHitLocations::EPhysicalPrimitiveType CPhysicalPrimitiveCylinder::GetType() const
++EPhysicalPrimitiveType CPhysicalPrimitiveCylinder::GetType() const
+ {
+-    return (EPhysicalPrimitiveType)2;
++    return PHYSICAL_PRIMITIVE_TYPE_CYLINDER;
+ }
+ }
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp
+index 8d5dddb..b0899a2 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_Alloc_0067f790.cpp
+@@ -1,25 +1,18 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::Alloc() const -- vtable slot 1: returns a freshly constructed (empty) mesh primitive
++// NHitLocations::CPhysicalPrimitiveMesh::Alloc() const -- a new, empty primitive of the same class
+ // Leaf: ?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F790, 24 bytes (+8 int3 padding).
+-// Name: FableWin.pdb ?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ; slot 1 of the
+-// vtable 0x0125B9B0 (rtti-vtables.tsv: slot 0 the deleting dtor 0x0067F7B0, slot 2 GetToken, slot 3 GetType).
+-// Callees: operator new @ 0x00BFEA1A (`push 4 ; call ; add esp,4`).
+-// Shape: `new CPhysicalPrimitiveMesh` with the inline default constructor -- the mesh primitive has no data
+-// members (Ego_r.pdb: 4 bytes, the vptr only), so the null-checked construction is one vtable store.
+-namespace NHitLocations {
+-
+-class CPhysicalPrimitiveBase { public:
+-    virtual ~CPhysicalPrimitiveBase() {}
+-    virtual CPhysicalPrimitiveBase* Alloc() const = 0;   // slot 1
+-};
+-
+-struct CPhysicalPrimitiveMesh : CPhysicalPrimitiveBase {
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F790, 24 bytes, slot 1 of the class table 0x0125B9B0.
++// Name and access: both PDBs. Callee: operator new 0x00BFEA1A (4 bytes).
++// The default constructor is made by the compiler (both PDBs) and is expanded here: it only stores the class table.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
+ 
++namespace NHitLocations {
+ CPhysicalPrimitiveBase* CPhysicalPrimitiveMesh::Alloc() const
+ {
+     return new CPhysicalPrimitiveMesh;
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp
+index ddddb72..5e8f1f9 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp
+@@ -1,15 +1,17 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::GetType() const -- returns (EPhysicalPrimitiveType)3
++// NHitLocations::CPhysicalPrimitiveMesh::GetType() const -- the kind of the primitive
+ // Leaf: ?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F5D0, thiscall, `ret`.
+-// Identity: slot 3 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveMesh or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts GetType(void) at this slot; Ego_r/FableWin name set: ?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ; `ret` matches the signature.
+-namespace NHitLocations { enum EPhysicalPrimitiveType { }; }
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F5D0, 6 bytes, slot 3 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh {
+-public:
+-    virtual NHitLocations::EPhysicalPrimitiveType GetType() const;
+-};
+-NHitLocations::EPhysicalPrimitiveType CPhysicalPrimitiveMesh::GetType() const
++EPhysicalPrimitiveType CPhysicalPrimitiveMesh::GetType() const
+ {
+-    return (EPhysicalPrimitiveType)3;
++    return PHYSICAL_PRIMITIVE_TYPE_MESH;
+ }
+ }
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveSphere_Alloc_0067fdb0.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveSphere_Alloc_0067fdb0.cpp
+index 40ed2b4..ab07b4f 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveSphere_Alloc_0067fdb0.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveSphere_Alloc_0067fdb0.cpp
+@@ -1,33 +1,34 @@
+-// NHitLocations::CPhysicalPrimitiveSphere::Alloc() const -- vtable slot 1: returns a freshly constructed sphere primitive (BaseName unset)
++// NHitLocations::CPhysicalPrimitiveSphere::Alloc() const -- a new, empty primitive of the same class
+ // Leaf: ?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067FDB0, 31 bytes (+1 int3 padding).
+-// Name: FableWin.pdb ?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ; slot 1 of the
+-// vtable 0x0125B9FC (rtti-vtables.tsv; slot 0 is the deleting dtor 0x0067F710).
+-// Callees: operator new @ 0x00BFEA1A (`push 0Ch`).
+-// Layout: Ego_r.pdb CPhysicalPrimitiveSphere (12 bytes) = { vptr, CDefString BaseName +4, float Radius +8 }.
+-// Shape: `new CPhysicalPrimitiveSphere` with the inline default constructor: the vtable store, then the
+-// CDefString member's own constructor (index -1); Radius is left uninitialised (no store), as retail.
+-namespace NHitLocations {
+-
+-struct CDefString {
+-    long Index;
+-    CDefString() : Index(-1) {}
+-};
+-
+-class CPhysicalPrimitiveBase { public:
+-    virtual ~CPhysicalPrimitiveBase() {}
+-    virtual CPhysicalPrimitiveBase* Alloc() const = 0;   // slot 1
+-};
+-
+-struct CPhysicalPrimitiveSphere : CPhysicalPrimitiveBase {
+-    CDefString BaseName;   // +0x04
+-    float      Radius;     // +0x08
+-    virtual CPhysicalPrimitiveBase* Alloc() const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067FDB0, 31 bytes, slot 1 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callee: operator new 0x00BFEA1A (12 bytes).
++// The default constructor is made by the compiler (both PDBs) and is expanded here: it stores the class table and
++//   constructs `BaseName` (index -1); the sizes are not set.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "engine/C3DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
++namespace NHitLocations {
+ CPhysicalPrimitiveBase* CPhysicalPrimitiveSphere::Alloc() const
+ {
+     return new CPhysicalPrimitiveSphere;
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+index fa5be72..6e5d964 100644
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+@@ -1,69 +1,40 @@
+-// CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) -- build the world cylinder (the transformed dummy-object axis, radius or the thing's physics radius when unset) and intersect the segment with it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815BA0, length 158 bytes (+ int3 padding).
+-// Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-// Callees: CPhysicalPrimitiveCylinder::GetDummyObjectOriginTransformed(CThing*, C3DVector&, C3DVector&) @ 0x008158D0,
+-// CThingCreatureBase::GetCombatRadius @ 0x00661F90, CCylinder::GetFirstIntersectionWithFiniteLine @ 0x00A59FD0.
+-// Constant: 0.0001f @ 0x0129BA3C (the "radius unset" threshold).
+-// Layout: Ego_r.pdb CPhysicalPrimitiveCylinder {vptr, CDefString BaseName +4, float Radius +8, float Height +0xc};
+-// CCylinder {Radius, AxisBottom, AxisTop}; the thing as in CPhysicalPrimitiveSphere 0x00814D10 (def +0x60, flags +0x6c).
+-// Shape: as the sphere rows -- the radius kept on the x87 stack (`fcom`, then-arm `fstp st(0)`), the inline physics radius
+-// reading the def radius before the creature-flag test; the CCylinder temporary takes the radius, then both axis points;
+-// the last argument is unused; `ret 18h`.
++// NHitLocations::CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(const CThing&, const C3DVector&, const C3DVector&, C3DVector&, C3DVector&, float) const -- test the cylinder at its place in the world
++// Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815BA0, 158 bytes, slot 7 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: GetCylinderBaseAndTop 0x008158D0, CThingCreatureBase::GetCombatRadius 0x00661F90,
++//   NBBBMaths::CCylinder::GetFirstIntersectionWithFiniteLine 0x00A59FD0. GetCylinderRadius is expanded here; the last parameter is not used.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
+ #include "engine/C3DVector.h"
+-struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+-    unsigned char _pad[0x34];
+-    float         CollisionRadius;                 // +0x34
+-};
+-class CThing { public:
+-    unsigned char      _pad00[0x60];
+-    CThingDef_Physics* m_pDef;                     // +0x60
+-    unsigned char      _pad64[0x08];
+-    unsigned char      m_flags;                    // +0x6c (bit 3: a creature)
+-    float GetPhysicsRadius();
+-};
+-class CThingCreatureBase : public CThing { public:
+-    float GetCombatRadius() const;                       // 0x00661F90   // naming step 3: ?GetCombatRadius@CThingCreatureBase@@QBEMXZ (PDB access/const)
+-};
+-inline float CThing::GetPhysicsRadius()
+-{
+-    float radius = m_pDef->CollisionRadius;
+-    if (m_flags & 8)
+-        radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+-    return radius;
+-}
+-struct CCylinder {
+-    float     Radius;                              // +0x00
+-    C3DVector AxisBottom;                          // +0x04
+-    C3DVector AxisTop;                             // +0x10
+-    CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
+-    bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
+-};
+-class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveCylinder {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    float      Height;                             // +0x0c
+-    void GetDummyObjectOriginTransformed(CThing* thing, C3DVector& bottom, C3DVector& top) const;   // 0x008158D0
+-    float GetRadius(CThing* thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
+-        return radius;
+-    }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
+-};
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CDefString.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
++#include "engine/NBBBMaths_CCylinder.h"
+ 
+-namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
+-bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const
++namespace NHitLocations {
++bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end,
++    C3DVector& position, C3DVector& normal, float) const
+ {
+-    C3DVector bottom;
++    C3DVector base;
+     C3DVector top;
+-    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+-    CCylinder cylinder(GetRadius(thing), bottom, top);
+-    return cylinder.GetFirstIntersectionWithFiniteLine(start, end, point, normal);
+-}
+\ No newline at end of file
++    GetCylinderBaseAndTop(thing, base, top);
++    NBBBMaths::CCylinder cylinder(base, top, GetCylinderRadius(thing));
++    return cylinder.GetFirstIntersectionWithFiniteLine(start, end, position, normal);
++}
++}
+diff --git a/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_GetFirstIntersectionWithFiniteLine_00814d10.cpp b/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_GetFirstIntersectionWithFiniteLine_00814d10.cpp
+index c29d73b..b0175c7 100644
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_GetFirstIntersectionWithFiniteLine_00814d10.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_GetFirstIntersectionWithFiniteLine_00814d10.cpp
+@@ -1,74 +1,39 @@
+-// CPhysicalPrimitiveSphere::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) -- build the world sphere (dummy-object origin, radius or the thing's physics radius when unset) and intersect the segment with it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814D10, length 127 bytes.
+-// Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-// Callees: CPhysicalPrimitiveSphere::GetDummyObjectOrigin(CThing*) @ 0x00814C70 (C3DVector by hidden pointer),
+-// CThingCreatureBase::GetCombatRadius @ 0x00661F90, CSphere::GetFirstIntersectionWithFiniteLine @ 0x00A58790.
+-// Constant: 0.0001f @ 0x0129BA3C (the "radius unset" threshold).
+-// Layout: Ego_r.pdb CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}; CSphere {Radius, Base}.
+-// The thing is modelled locally (retail CThing is smaller than the PDB one): def +0x60 (collision radius at def+0x34),
+-// flags byte +0x6c (bit 3 = creature).
+-// Shape: the radius stays on the x87 stack (`fcom` without pop; the then-arm drops it with `fstp st(0)`); the thing's
+-// radius reads the def radius first and replaces it by the creature's combat radius under the flag (an inline
+-// GetPhysicsRadius); the CSphere temporary takes the radius then the centre; the sixth argument is unused; `ret 18h`.
+-#include "engine/C3DVector.h"
++// NHitLocations::CPhysicalPrimitiveSphere::GetFirstIntersectionWithFiniteLine(const CThing&, const C3DVector&, const C3DVector&, C3DVector&, C3DVector&, float) const -- test the sphere at its place in the world
++// Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814D10, 127 bytes, slot 7 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: GetSphereBase 0x00814C70, CThingCreatureBase::GetCombatRadius 0x00661F90,
++//   NBBBMaths::CSphere::GetFirstIntersectionWithFiniteLine 0x00A58790. GetSphereRadius is expanded here; the last parameter is not used.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
+ #define FABLE_RETAIL_CSPHERE_INLINE_CTOR
++#define FABLE_RETAIL_CSPHERE_TRIANGLE
++#include "engine/C3DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ #include "engine/CSphere.h"
+-struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+-    unsigned char _pad[0x34];
+-    float         CollisionRadius;                 // +0x34
+-};
+-class CThing { public:
+-    unsigned char      _pad00[0x60];
+-    CThingDef_Physics* m_pDef;                     // +0x60
+-    unsigned char      _pad64[0x08];
+-    unsigned char      m_flags;                    // +0x6c (bit 3: a creature)
+-    float GetPhysicsRadius();
+-};
+-class CThingCreatureBase : public CThing { public:
+-public:
+-    float GetCombatRadius() const;   // 0x00661F90
+-};
+-inline float CThing::GetPhysicsRadius()
++
++namespace NHitLocations {
++bool CPhysicalPrimitiveSphere::GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end,
++    C3DVector& position, C3DVector& normal, float) const
+ {
+-    float radius = m_pDef->CollisionRadius;
+-    if (m_flags & 8)
+-        radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+-    return radius;
++    C3DVector centre = GetSphereBase(thing);
++    NBBBMaths::CSphere sphere(centre, GetSphereRadius(thing));
++    return sphere.GetFirstIntersectionWithFiniteLine(start, end, position, normal);
+ }
+-// Naming (NF570, 2026-12-01): callee-only rebind of the two callees to their PDB spellings (T1 tracker; the target self rows' Leaf):
+-//   0x00A58790 ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z (was
+-//     ?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z): the row-local sphere takes engine/CSphere.h's
+-//     namespace and reference parameters (NF544-1); the out pointers are passed as references (never null-tested or reseated here).
+-//   0x00814C70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z (was
+-//     ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z): engine/NHitLocations_CPhysicalPrimitiveSphere.h
+-//     declares it public; bodiless declaration here (the header pulls STLport and the shared CThing), called on the same `this`.
+-// Header port (F570-3, WH3E, 2026-12-01): the row-local NBBBMaths::CSphere view gives way to engine/CSphere.h. Its opt-in
+-//   FABLE_RETAIL_CSPHERE_INLINE_CTOR supplies the inline constructor body in FableWin.pdb's parameter order
+-//   (??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z: base, radius); the members still initialise Radius (+0x00) then Base (+0x04).
+-namespace NHitLocations {
+-class CPhysicalPrimitiveSphere { public: C3DVector GetSphereBase(const CThing& thing) const; };   // 0x00814C70
+ }
+-class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveSphere {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    float GetRadius(CThing* thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
+-        return radius;
+-    }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool IsPosInside(CThing* thing, const C3DVector& pos) const;
+-    void GetBoundingSphere(CThing* thing, C3DVector& centre, float& radius) const;
+-};
+-
+-bool CPhysicalPrimitiveSphere::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const
+-{
+-    C3DVector centre = reinterpret_cast<const NHitLocations::CPhysicalPrimitiveSphere*>(this)->GetSphereBase(*thing);
+-    NBBBMaths::CSphere sphere(centre, GetRadius(thing));
+-    return sphere.GetFirstIntersectionWithFiniteLine(start, end, *point, *normal);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_IsPosInside_00814e10.cpp b/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_IsPosInside_00814e10.cpp
+index b4b2964..de69de4 100644
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_IsPosInside_00814e10.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveSphere_IsPosInside_00814e10.cpp
+@@ -1,74 +1,40 @@
+-// CPhysicalPrimitiveSphere::IsPosInside(CThing* thing, const C3DVector& pos) -- true when `pos` lies strictly inside the world sphere (dummy-object origin, radius or the thing's physics radius when unset)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814E10, length 140 bytes (+ int3 padding).
+-// Leaf: ?IsPosInside@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-// Callees: NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase(const CThing&) @ 0x00814C70, CThingCreatureBase::GetCombatRadius @ 0x00661F90.
+-// Constant: 0.0001f @ 0x0129BA3C.
+-// Layout: Ego_r.pdb CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}; the thing as in 0x00814D10.
+-// Shape: the radius stays on the x87 stack while the offset components are formed (x, y, z order) and squared z first;
+-// the compare `r*r` against the squared length ends in `test ah,41h ; jne` (false) with separate `mov al,1` / `xor al,al`
+-// exits; `ret 8`.
++// NHitLocations::CPhysicalPrimitiveSphere::IsPosInside(const CThing&, const C3DVector&) const -- is the position inside the sphere at its place in the world
++// Leaf: ?IsPosInside@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814E10, 140 bytes, slot 9 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: GetSphereBase 0x00814C70, CThingCreatureBase::GetCombatRadius 0x00661F90.
++// GetSphereRadius is expanded here; true and false have an exit each.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
+ #include "engine/C3DVector.h"
+-struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+-    unsigned char _pad[0x34];
+-    float         CollisionRadius;                 // +0x34
+-};
+-class CThing { public:
+-    unsigned char      _pad00[0x60];
+-    CThingDef_Physics* m_pDef;                     // +0x60
+-    unsigned char      _pad64[0x08];
+-    unsigned char      m_flags;                    // +0x6c (bit 3: a creature)
+-    float GetPhysicsRadius();
+-};
+-class CThingCreatureBase : public CThing { public:
+-public:
+-    float GetCombatRadius() const;   // 0x00661F90
+-};
+-inline float CThing::GetPhysicsRadius()
+-{
+-    float radius = m_pDef->CollisionRadius;
+-    if (m_flags & 8)
+-        radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+-    return radius;
+-}
+-struct CSphere {
+-    float     Radius;                              // +0x00
+-    C3DVector Base;                                // +0x04
+-    CSphere(float radius, const C3DVector& base) : Radius(radius), Base(base) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A58790
+-};
+-// Naming (NF570, 2026-12-01): callee-only rebind (unit with 0x00814D10, T1 tracker; the target self row 0x00814EA0's Leaf):
+-//   0x00814C70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z (was
+-//     ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z): engine/NHitLocations_CPhysicalPrimitiveSphere.h
+-//     declares it public; bodiless declaration here (the header pulls STLport and the shared CThing), called on the same `this`.
+-namespace NHitLocations {
+-class CPhysicalPrimitiveSphere { public: C3DVector GetSphereBase(const CThing& thing) const; };   // 0x00814C70
+-}
+-class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveSphere {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    float GetRadius(CThing* thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
+-        return radius;
+-    }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool IsPosInside(CThing* thing, const C3DVector& pos) const;
+-    void GetBoundingSphere(CThing* thing, C3DVector& centre, float& radius) const;
+-};
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+-bool CPhysicalPrimitiveSphere::IsPosInside(CThing* thing, const C3DVector& pos) const
++namespace NHitLocations {
++bool CPhysicalPrimitiveSphere::IsPosInside(const CThing& thing, const C3DVector& pos) const
+ {
+-    C3DVector centre = reinterpret_cast<const NHitLocations::CPhysicalPrimitiveSphere*>(this)->GetSphereBase(*thing);
+-    float radius = GetRadius(thing);
++    C3DVector centre = GetSphereBase(thing);
++    float radius = GetSphereRadius(thing);
+     float dx = pos.X - centre.X;
+     float dy = pos.Y - centre.Y;
+     float dz = pos.Z - centre.Z;
+     if (dx * dx + dy * dy + dz * dz < radius * radius)
+         return true;
+     return false;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetBoundingSphere_00815aa0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetBoundingSphere_00815aa0.cpp
+index 6703b61..08b1ef0 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetBoundingSphere_00815aa0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetBoundingSphere_00815aa0.cpp
+@@ -1,91 +1,41 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const -- the sphere around the hit cylinder: centred between its base and top, radius = sqrt(cylinderRadius^2 + (height / 2)^2), with the radius and height defaulting to the thing's values when they are not set
++// NHitLocations::CPhysicalPrimitiveCylinder::GetBoundingSphere(const CThing&, C3DVector&, float&) const -- the middle of the axis, and half its diagonal
+ // Leaf: GetBoundingSphere
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00815AA0, 256 bytes, `ret 0Ch`. PDB:
+-//   ?GetBoundingSphere@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z.
+-// Callees: CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(const CThing&, C3DVector&, C3DVector&) const 0x008158D0 (PDB;
+-//   catalogued "GetDummyObjectOriginTransformed"), CThingCreatureBase::GetCombatRadius 0x00661F90, the thing def's virtual
+-//   slot 1 (+4, destroy at refcount 0). Constants: 0x0129BA3C (the 1e-4f epsilon variable), 0x0122F59C = 0.5f.
+-// Layout: Ego_r.pdb CPhysicalPrimitiveCylinder {vptr, BaseName +4, Radius +8, Height +0x0C}; the thing's def pointer at
+-//   +0x70 (refcount at def+4, default cylinder height at def+0x5C), its graphic at +0x60 (radius +0x34), the creature
+-//   flag bit 3 of the byte at +0x6C (descriptive names).
+-// Shape: the PDB's GetCylinderHeight / GetCylinderRadius are inline; the height copies the def pointer (add-ref, short
+-//   `dec [ecx+4] ; jne` release) and lives in the dead `thing` slot; the centre is the inline `(base + top) * 0.5f` with `top` in an inner
+-//   block (its slot then holds the product temporary, retail's 0x24 frame; both outer gives 0x30, both inner 0x18).
+-#include <math.h>
+-#pragma intrinsic(sqrt)
+-
+-extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+-
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815AA0, 256 bytes, slot 11 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: GetCylinderBaseAndTop 0x008158D0, CThingCreatureBase::GetCombatRadius 0x00661F90.
++// GetCylinderHeight and GetCylinderRadius are expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT
++#include "math.h"
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CDefString.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+-class CThingDef {
+-public:
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1 (+0x04)
+-    long          RefCount;                             // +0x04
+-    unsigned char _pad08[0x5c - 0x08];
+-    float         CylinderHeight;                       // +0x5c
+-};
+-struct CDefPointer {
+-    CThingDef* Object;
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->RefCount; }
+-    ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+-    CThingDef* operator->() const { return Object; }
+-};
+-struct CThingGraphic {
+-    unsigned char _pad00[0x34];
+-    float         Radius;                               // +0x34
+-};
+-class CThing {
+-public:
+-    unsigned char  _pad00[0x60];
+-    CThingGraphic* PGraphic;                            // +0x60
+-    unsigned char  _pad64[0x6c - 0x64];
+-    unsigned char  _flag0 : 1, _flag1 : 1, _flag2 : 1, IsCreature : 1;   // +0x6c
+-    unsigned char  _pad6d[0x70 - 0x6d];
+-    CDefPointer    PDef;                                // +0x70
+-};
+-class CThingCreatureBase : public CThing {
+-public:
+-    float GetCombatRadius() const;                      // 0x00661F90
+-};
+-
++#pragma intrinsic(sqrt)
+ namespace NHitLocations {
+-
+-class CPhysicalPrimitiveBase {
+-public:
+-    virtual void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const = 0;
+-};
+-
+-class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
+-public:
+-    void* BaseName;                                     // +0x04 CDefString
+-    float Radius;                                       // +0x08
+-    float Height;                                       // +0x0c
+-    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
+-    float GetCylinderHeight(const CThing& thing) const
+-    {
+-        CDefPointer def = thing.PDef;
+-        float height = Height;
+-        if (height < DELTA_NOTIONAL_ZERO)
+-            height = def->CylinderHeight;
+-        return height;
+-    }
+-    float GetCylinderRadius(const CThing& thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < DELTA_NOTIONAL_ZERO) {
+-            radius = thing.PGraphic->Radius;
+-            if (thing.IsCreature)
+-                radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
+-        }
+-        return radius;
+-    }
+-    virtual void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;
+-};
+-
+ void CPhysicalPrimitiveCylinder::GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const
+ {
+     C3DVector base;
+@@ -98,5 +48,4 @@ void CPhysicalPrimitiveCylinder::GetBoundingSphere(const CThing& thing, C3DVecto
+     float cylinderRadius = GetCylinderRadius(thing);
+     radius = (float)sqrt(cylinderRadius * cylinderRadius + halfHeight * halfHeight);
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp
+index 0aa9c88..b039e85 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp
+@@ -4,19 +4,50 @@
+ // Bracket: `vec_x.Dot(vec_x) - (vec_y.Dot(vec_y))` in the functor arguments -- the no-code PAREN tuple moves VC7.1's 81-tuple scheduling cut so
+ //   `mov edx,[esp+0x60]` lands where retail 0x00816669 has it (EXTRA_RULES 2026-11-19 owner: grouping brackets are an accepted lever).
+ // The same-TU instantiation NMaths::GetRootsNumerically<CVeryRandomFunction...> (retail 0x008185B0, landed row) with its body visible.
+-// The same-source callee GetCylinderBaseAndTop 0x008158D0 (landed row) has its real body ahead of this function (the in-TU copy is
++// The same-source callee GetCylinderBaseAndTop 0x008158D0 (its row is a thin row of this file) has its real body ahead of this function (the in-TU copy is
+ // byte-identical to retail 0x008158D0, 460 bytes): base reaches GetDummyObject, top does not, so top shares a slot (frame 0x60).
+ // IsNonZero: FableWin donor 0x01B4F100 order (C3DVECTOR_ISNONZERO_ORIGINAL_YXZ).
+ // The grouping parentheses round vec_y.Dot(vec_y) leave one no-code PAREN tuple, which puts the end of VC7.1's 81-tuple scheduling
+ // region right after the closest_pos copy (c2 region trace), so roots._M_finish is loaded after the copy's three stores as at 0x00816669.
+-// Pick-any: ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z (bound 0x00450E3A, NEQ, not referenced by the
+-// leaf) comes with the landed 0x008185B0 source this row includes; the landed row's own object holds the identical copy (bytes and
+-// relocations); debt already at HEAD (EXTRA_RULES 2026-11-21).
++// Two copies that come with the included file and that nothing calls: the constructor of _Vector_base<float> 0x00450E3A and the copy
++// constructor of vector<float> 0x00477428. Fable.exe keeps the size form of both, so they are compiled for size here.
++// The bodies are those of STLport 4.6 (_vector.h, _uninitialized.h); the call of __uninitialized_copy goes to 0x0045EFE5.
++#define FABLE_RETAIL_STLP_MALLOC_ALLOC_DEALLOCATE
++#define FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++namespace std {
++template<> FABLE_FORCEINLINE float* allocator<float>::allocate(size_t n, const void*) { return n != 0 ? (float*)malloc(n * sizeof(float)) : 0; }
++template<> float* __uninitialized_copy<const float*, float*>(const float* first, const float* last, float* result, const __true_type&);
++template<class I, class O> inline O uninitialized_copy(I first, I last, O result)
++{
++    return __uninitialized_copy(first, last, result, __true_type());
++}
++template<> inline _Vector_base<float, allocator<float> >::_Vector_base(size_t n, const allocator<float>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
++{
++    _M_start = _M_end_of_storage.allocate(n);
++    _M_finish = _M_start;
++    _M_end_of_storage._M_data = _M_start + n;
++}
++}
++#pragma optimize("y", off)
++namespace std {
++template<> inline vector<float>::vector(const vector<float>& x) : _Vector_base<float, allocator<float> >(x.size(), x.get_allocator())
++{
++    _M_finish = uninitialized_copy((const float*)x._M_start, (const float*)x._M_finish, _M_start);
++}
++}
++#pragma optimize("", on)
+ #include "../src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp"
+ extern "C" { double __cdecl sqrt(double); }
+ #pragma intrinsic(sqrt)
+ extern const float DELTA_NOTIONAL_ZERO;                         // 0x0129BA3C
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CDEFSTRING_EQUALS
+ #define FABLE_RETAIL_CTCBASE
+@@ -43,37 +74,11 @@ extern const float DELTA_NOTIONAL_ZERO;                         // 0x0129BA3C
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CTCPhysicsBase.h"
+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+-#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+ namespace NHitLocations {
+-class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
+-public:
+-    CDefString    BaseName;                                     // +0x04
+-    float         Radius;                                       // +0x08
+-    float         Height;                                       // +0x0c
+-    float GetCylinderHeight(const CThing& thing) const
+-    {
+-        CDefPointer<const CThingBaseDef> def = thing.GetPBaseDef();
+-        float height = Height;
+-        if (height < DELTA_NOTIONAL_ZERO)
+-            height = def->MeshHeight;
+-        return height;
+-    }
+-    float GetCylinderRadius(const CThing& thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < DELTA_NOTIONAL_ZERO) {
+-            radius = thing.GetPhysicsTC()->GetRadius();
+-            if (thing.GetTypeFlags() & 8)
+-                radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
+-        }
+-        return radius;
+-    }
+-    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
+-    virtual C3DVector GetClosestPointToPos2D(const CThing& owner, const C3DVector& pos, C3DVector& line_out) const;
+-};
+ 
+-// The same-source callee 0x008158D0 (landed row; real body, compiled ahead of this function as in retail).
++// The same-source callee 0x008158D0 (its row is a thin row of this file; real body, compiled ahead of this function as in retail).
+ void CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const
+ {
+     const CTCPhysicsBase* physics = thing.GetPhysicsTC();
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0.cpp
+index 1c1358c..eaab74f 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0.cpp
+@@ -1,140 +1,8 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const -- the hit cylinder's end points: with no base dummy object, base = physics position + up * the def's base offset and top = base + up * the def's cylinder height; otherwise base and the up axis come from the named dummy object on the graphic appearance and top = base + up * GetCylinderHeight
++// NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(const CThing&, C3DVector&, C3DVector&) const -- the axis of the cylinder at its place in the world
+ // Leaf: ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x008158D0, 460 bytes + 4 int3, thiscall `ret 0Ch`.
+-// Identity: Ego_r.pdb ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+-//   (debug build 0x0080E140, between GetCylinderHeight and GetBoundingSphere). Callers: the landed GetBoundingSphere
+-//   0x00815AA0, GetFirstIntersectionWithFiniteLine 0x00815BA0, GetFirstIntersectionWithTriangle 0x00815C40,
+-//   IsPosInside 0x00815CE0 and 0x00816428 -- all declare this address as GetCylinderBaseAndTop. The catalog's
+-//   "GetDummyObjectOriginTransformed" is descriptive.
+-// Callees: CDefString::operator==(const char*) 0x005B3440, the physics component's virtual slot 72 (+0x120, GetRHSet,
+-//   as the landed CTCLook 0x00753930), CDefStringTable::GetString(long) 0x009D49B0 on GDefStringTable 0x013CA828,
+-//   CTCGraphicAppearance::GetDummyObject(const CCharString&, long, unsigned long, C3DVector&, CRightHandedSet&, float)
+-//   0x004C08C0, ~CCharString 0x0099EAE0, the def's virtual slot 1 (+4, destroy at refcount 0).
+-// Strings/constants: "" 0x0122D70E, the 1e-4f epsilon 0x0129BA3C.
+-// Layout: Ego_r.pdb CPhysicalPrimitiveCylinder {vptr, CDefString BaseName +4, Radius +8, Height +0x0C}; retail CThing
+-//   PhysicsTC +0x60 (Position +0x0C), PTCGraphicAppearance +0x64, def pointer +0x70 (refcount +4, base offset +0x58,
+-//   cylinder height +0x5C; descriptive names as the landed GetBoundingSphere).
+-// Shape: the physics pointer is read before the def pointer is copied (add-ref) so it is in esi from the prologue;
+-//   the up axis is a named copy through a named `const CRightHandedSet&` (x and y stay on the x87 stack, z is copied
+-//   through ecx; a direct `GetRHSet().Up` copy swaps the first multiply's operands); the dummy-object name lives in its
+-//   own block (constructed before the GetDummyObject arguments, homed on the dead `thing` slot, destroyed right after);
+-//   C3DVector has a member-wise copy constructor; both branches end in the same `top = ...` store, which VC7.1 tail-merges.
+-extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+-
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:                                // 24 bytes (Ego_r.pdb)
+-    C3DVector Up;                                       // +0x00
+-    C3DVector Forward;                                  // +0x0c
+-    CRightHandedSet() {}
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CDefString { public:                                     // Ego_r.pdb: long TablePos
+-    long TablePos;
+-    bool operator==(const char* text) const;            // 0x005B3440
+-};
+-class CDefStringTable {
+-public:
+-    CCharString GetString(long tablePos) const;         // 0x009D49B0
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                // 0x013CA828
+-
+-class CThingDef {
+-public:
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1 (+0x04)
+-    long          RefCount;                             // +0x04
+-    unsigned char _pad08[0x58 - 0x08];
+-    float         CylinderBaseOffset;                   // +0x58 (descriptive)
+-    float         CylinderHeight;                       // +0x5c (descriptive)
+-};
+-struct CDefPointer {
+-    CThingDef* Object;
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->RefCount; }
+-    ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+-    CThingDef* operator->() const { return Object; }
+-};
+-class CTCPhysicsBase {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+-    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
+-    virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
+-    virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+-    virtual const CRightHandedSet& GetRHSet() const;    // slot 72 (+0x120)
+-    unsigned char _pad04[0x0c - 0x04];
+-    C3DVector     Position;                             // +0x0c
+-};
+-namespace NGraphicAppearance {
+-class CTCGraphicAppearance {
+-public:
+-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& pos, CRightHandedSet& rhs,
+-                        float scale) const;              // 0x004C08C0
+-};
+-}
+-class CThing {
+-public:
+-    unsigned char   _pad00[0x60];
+-    CTCPhysicsBase* PhysicsTC;                          // +0x60
+-    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;   // +0x64
+-    unsigned char   _pad68[0x70 - 0x68];
+-    CDefPointer     PDef;                               // +0x70
+-};
+-
+-namespace NHitLocations {
+-
+-class CPhysicalPrimitiveBase {
+-public:
+-    virtual void v00();
+-};
+-
+-class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
+-public:
+-    CDefString BaseName;                                // +0x04
+-    float      Radius;                                  // +0x08
+-    float      Height;                                  // +0x0c
+-    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;
+-    float GetCylinderHeight(const CThing& thing) const
+-    {
+-        CDefPointer def = thing.PDef;
+-        float height = Height;
+-        if (height < DELTA_NOTIONAL_ZERO)
+-            height = def->CylinderHeight;
+-        return height;
+-    }
+-};
+-
+-void CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const
+-{
+-    const CTCPhysicsBase* physics = thing.PhysicsTC;
+-    CDefPointer def = thing.PDef;
+-    if (BaseName == "") {
+-        const CRightHandedSet& rhs = physics->GetRHSet();
+-        C3DVector up = rhs.Up;
+-        base = up * def->CylinderBaseOffset + physics->Position;
+-        top = up * def->CylinderHeight + base;
+-    }
+-    else {
+-        CRightHandedSet rhs;
+-        {
+-            CCharString name = GDefStringTable.GetString(BaseName.TablePos);
+-            thing.PTCGraphicAppearance->GetDummyObject(name, 0, 0, base, rhs, 1.0f);
+-        }
+-        C3DVector up = rhs.Up;
+-        top = up * GetCylinderHeight(thing) + base;
+-    }
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008158D0, 460 bytes.
++// Name and access: both PDBs. Callees: CTCPhysicsBase::GetRHSet through slot 72, CDefString::operator== 0x005B3440,
++//   CDefStringTable::GetString 0x009D49B0, CTCGraphicAppearance::GetDummyObject 0x004C08C0. GetCylinderHeight is expanded here.
++// Without a dummy object the axis goes up from the base of the mesh; with one it goes up from the dummy object.
++// Thin row: the file of 0x00816410 has the body. That function needs it in its own source file, and both stand in one file in retail.
++#include "../src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp"
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+index 6af8217..72c1997 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+@@ -1,69 +1,40 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) -- build the world cylinder (the transformed dummy-object axis, radius or the thing's physics radius when unset) and intersect the triangle with it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815C40, length 153 bytes (+ int3 padding).
+-// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-// Callees: CPhysicalPrimitiveCylinder::GetDummyObjectOriginTransformed(CThing*, C3DVector&, C3DVector&) @ 0x008158D0,
+-// CThingCreatureBase::GetCombatRadius @ 0x00661F90, CCylinder::GetFirstIntersectionWithTriangle @ 0x00A593F0.
+-// Constant: 0.0001f @ 0x0129BA3C (the "radius unset" threshold).
+-// Layout: Ego_r.pdb CPhysicalPrimitiveCylinder {vptr, CDefString BaseName +4, float Radius +8, float Height +0xc};
+-// CCylinder {Radius, AxisBottom, AxisTop}; the thing as in CPhysicalPrimitiveSphere 0x00814D10 (def +0x60, flags +0x6c).
+-// Shape: as the sphere rows -- the radius kept on the x87 stack (`fcom`, then-arm `fstp st(0)`), the inline physics radius
+-// reading the def radius before the creature-flag test; the CCylinder temporary takes the radius, then both axis points;
+-// the last argument is unused; `ret 14h`.
++// NHitLocations::CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(const CThing&, const std::vector<C3DVector>&, C3DVector&, C3DVector&, float) const -- test the cylinder at its place in the world
++// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815C40, 153 bytes, slot 8 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: GetCylinderBaseAndTop 0x008158D0, CThingCreatureBase::GetCombatRadius 0x00661F90,
++//   NBBBMaths::CCylinder::GetFirstIntersectionWithTriangle 0x00A593F0. GetCylinderRadius is expanded here; the last parameter is not used.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
+ #include "engine/C3DVector.h"
+-struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+-    unsigned char _pad[0x34];
+-    float         CollisionRadius;                 // +0x34
+-};
+-class CThing { public:
+-    unsigned char      _pad00[0x60];
+-    CThingDef_Physics* m_pDef;                     // +0x60
+-    unsigned char      _pad64[0x08];
+-    unsigned char      m_flags;                    // +0x6c (bit 3: a creature)
+-    float GetPhysicsRadius();
+-};
+-class CThingCreatureBase : public CThing { public:
+-    float GetCombatRadius() const;                       // 0x00661F90   // naming step 3: ?GetCombatRadius@CThingCreatureBase@@QBEMXZ (PDB access/const)
+-};
+-inline float CThing::GetPhysicsRadius()
+-{
+-    float radius = m_pDef->CollisionRadius;
+-    if (m_flags & 8)
+-        radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+-    return radius;
+-}
+-struct CCylinder {
+-    float     Radius;                              // +0x00
+-    C3DVector AxisBottom;                          // +0x04
+-    C3DVector AxisTop;                             // +0x10
+-    CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
+-    bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
+-};
+-class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveCylinder {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    float      Height;                             // +0x0c
+-    void GetDummyObjectOriginTransformed(CThing* thing, C3DVector& bottom, C3DVector& top) const;   // 0x008158D0
+-    float GetRadius(CThing* thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
+-        return radius;
+-    }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
+-};
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CDefString.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
++#include "engine/NBBBMaths_CCylinder.h"
+ 
+-namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
+-bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const
++namespace NHitLocations {
++bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
++    C3DVector& position, C3DVector& normal, float) const
+ {
+-    C3DVector bottom;
++    C3DVector base;
+     C3DVector top;
+-    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+-    CCylinder cylinder(GetRadius(thing), bottom, top);
+-    return cylinder.GetFirstIntersectionWithTriangle(triangle, point, normal);
+-}
+\ No newline at end of file
++    GetCylinderBaseAndTop(thing, base, top);
++    NBBBMaths::CCylinder cylinder(base, top, GetCylinderRadius(thing));
++    return cylinder.GetFirstIntersectionWithTriangle(triangle, position, normal);
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_Init_00816150.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_Init_00816150.cpp
+index 848dc73..ebf2e92 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_Init_00816150.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_Init_00816150.cpp
+@@ -1,110 +1,32 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::Init(CPersistContext& context, const CCharString& text) -- parse "BaseName,Radius,Height" from the def text; an empty text gives the null base name and -1 radius/height
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00816150, 406 bytes, ret 8.
+-// Callees: CBasicString<char>::operator==(const char*) 0x004115A0, CCharString(const char*, long) 0x0099EBF0, ~CCharString
+-//   0x0099EAE0, CStringParser ctor 0x00404720, CPersistTraits<CDefString>::TransferIn 0x007E3820, CPersistTraits<float>::TransferIn
+-//   0x0040F7E0, CStringParser::SkipPastNextItemIfIs 0x009B9E00, comment-list dtor 0x004046B0, CBaseClass::~CBaseClass 0x0099A2E0.
+-// Shape: CPersistTraits<T> is an EMPTY class (landed 0x005DCA60); its temporaries sit on the dead `text` argument slot together
+-//   with the parsed float. One function-scope `float value` declared after the first ',' test receives both floats, so the
+-//   second ',' marker cannot reuse its word and takes the dead `context` slot as retail. The float TransferIn instantiation is
+-//   given a same-TU noinline body (template instantiation compiled in retail's TU): with it VC7.1 knows &value does not
+-//   escape and lays the traits temporary and the value on the same word (two separate lea's, as retail).
++// NHitLocations::CPhysicalPrimitiveCylinder::Init(CPersistContext&, const CCharString&) -- read the name of the dummy object and the sizes from the definition text; an empty text gives -1
+ // Leaf: ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+-#include <string.h>
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:
+-    char*         PData;
+-    unsigned long StringLength;
+-    unsigned long DataLength : 31;
+-    bool          UseFastExtend : 1;
+-    bool operator==(const char* text) const;    // 0x004115A0
+-};
+-class CCharStringData { public:
+-    CBasicString<char> Data;
+-    long             NoRefs;
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const char* text, long length); // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CStringParserCommentBoundaries;
+-// NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
+-//   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
+-//   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00816150, 406 bytes, slot 4 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: CStringParser::CStringParser 0x00404720, SkipPastNextItemIfIs 0x009B9E00,
++//   CPersistTraits<CDefString>::TransferIn 0x007E3820, CPersistTraits<float>::TransferIn 0x0040F7E0.
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-// HP18 (2026-11-29, RHP17-2): CPersistContext and CSymbolMap from their shared headers (declarations only; the row keeps its local
+-//   CCharString / CStringParser models, whose class names the headers forward-declare).
+-#define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTCONTEXT_PEEKPSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_CDEFSTRING
++#define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
++#define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_TRANSFERIN_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_CDEFSTRING_TRANSFERIN_BODY
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "engine/CStringParser.h"
+ #include "engine/CPersistContext.h"
+-#define FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS
+-#include "engine/CSymbolMap.h"
+-enum EParsedItemType { PARSED_ITEM_STRING = 2 };              // Ego_r / FableWin global enum (engine/CParsedItem.h names 2 PARSED_ITEM_STRING)
+-class CStringParser : public CBaseClass { public:
+-    char* String; unsigned long BaseLineOffset; CCharString Filename; CCharString TempCharString;
+-    std::list<CStringParserCommentBoundaries> Comments; void (*ErrorCallback)(CCharString*); long CursorPos[3];
+-    CStringParser(const CCharString&, void (__fastcall*)(const CCharString&), const CCharString&, long);   // 0x00404720
+-    bool SkipPastNextItemIfIs(const CCharString&);  // 0x009B9E00
+-    CCharString ReadAsString();                                // 0x009BA6F0
+-    EParsedItemType PeekNextItemType();                        // 0x009BA900
+-    float ReadAsFloat();                                       // 0x009BA650
+-};
+-class CDefString { public:
+-    long Index;
+-    CDefString() : Index(-1) {}
+-};
+-template<class T> struct CPersistTraits {
+-    CPersistTraits() {}
+-    void TransferIn(CPersistContext&, CStringParser&, T&);  // CDefString 0x007E3820, float 0x0040F7E0
+-};
+-// HP17 / HP18 (2026-11-29, R502-2 / RHP17-2): the same-TU instantiation carries the genuine body of Ego_r.pdb / FableWin.pdb
+-//   ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z (retail 0x0040F7E0: a symbol item is looked up in
+-//   the context's symbol map, a miss reported through PersistError 0x009BAA90, anything else read as a float), the statements of
+-//   engine/CPersistTraits.h FABLE_RETAIL_CPERSISTTRAITS_FLOAT_TRANSFERIN_BODY over this row's local parser / string models. Pick-any
+-//   (inline, noinline) like every other copy of that name; the visible body tells VC7.1 that the value is only written through.
+-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690 (hidden result in ecx)
+-#pragma auto_inline(off)
+-template<> inline __declspec(noinline) void CPersistTraits<float>::TransferIn(CPersistContext& context, CStringParser& parser, float& value)
+-{
+-    CStringParser& p = parser;
+-    if (p.PeekNextItemType() == PARSED_ITEM_STRING) {
+-        CCharString name = p.ReadAsString();
+-        long symbolValue;
+-        if (!context.PeekPSymbolMap()->FindSymbol(name, symbolValue))
+-            context.PersistError(parser, "Unable to find symbol " + name);
+-        value = (float)symbolValue;
+-    }
+-    else
+-        value = p.ReadAsFloat();
+-}
+-#pragma auto_inline(on)
++#include "engine/CDataOutputStream.h"
++#include "engine/CDefString.h"
++#include "engine/CPersistTraits.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+-template<> struct CPersistTraits<CDefString> {   // DefaultVal not modelled: retail never initialises it here
+-    CPersistTraits() {}
+-    void TransferIn(CPersistContext&, CStringParser&, CDefString&);   // 0x007E3820
+-};
+ namespace NHitLocations {
+-struct CPhysicalPrimitiveCylinder {
+-    virtual ~CPhysicalPrimitiveCylinder();
+-    CDefString BaseName;                        // +0x04
+-    float      Radius;                          // +0x08
+-    float      Height;                          // +0x0c
+-    virtual bool Init(CPersistContext& context, const CCharString& text);
+-};
+-
+ bool CPhysicalPrimitiveCylinder::Init(CPersistContext& context, const CCharString& text)
+ {
+     if (text == "") {
+@@ -126,4 +48,4 @@ bool CPhysicalPrimitiveCylinder::Init(CPersistContext& context, const CCharStrin
+     Height = value;
+     return true;
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp
+index db16188..cf29361 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp
+@@ -1,68 +1,62 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::IsPosInside(const CThing& thing, const C3DVector& pos) -- true when the position lies within the thing's cylinder: its projection on the base-to-top axis is inside the length and its distance from the axis is below the radius (each widened by the epsilon)
++// NHitLocations::CPhysicalPrimitiveCylinder::IsPosInside(const CThing&, const C3DVector&) const -- is the position inside the cylinder at its place in the world
+ // Leaf: ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-#pragma intrinsic(sqrt)
+-extern "C" double __cdecl sqrt(double);
+-extern const float DELTA_NOTIONAL_ZERO; // 0x0129BA3C
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() { }
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
+-    C3DVector operator*(float s) const { return C3DVector(X * s, Y * s, Z * s); }
+-    C3DVector& operator*=(float s) { X *= s; Y *= s; Z *= s; return *this; }
+-    C3DVector& operator-=(const C3DVector& o) { X -= o.X; Y -= o.Y; Z -= o.Z; return *this; }
+-    float operator*(const C3DVector& o) const { return Z * o.Z + Y * o.Y + X * o.X; }
+-    float MagSquared() const { return Z * Z + Y * Y + X * X; }
+-    float Length() const { return (float)sqrt(Z * Z + Y * Y + X * X); }
+-};
+-struct CTCPhysicsBase {
+-    unsigned char _pad00[0x34];
+-    float         Radius;                          // +0x34
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815CE0, 409 bytes, slot 9 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: GetCylinderBaseAndTop 0x008158D0, CThingCreatureBase::GetCombatRadius 0x00661F90.
++// GetCylinderRadius is expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALS
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
++#define FABLE_RETAIL_C3DVECTOR_DOT_ORDERED_ZYX
++#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX
++#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT
++#include "math.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CDefString.h"
+ #include "engine/CThing.h"
+-class CThingCreatureBase : public CThing {
+-public:
+-    float GetCombatRadius() const;                 // 0x00661F90
+-};
+-namespace NHitLocations {
+-struct CPhysicalPrimitiveCylinder {
+-    virtual void v00();
+-    void*         BaseName;                        // +0x04 CDefString
+-    float         Radius;                          // +0x08
+-    float         Height;                          // +0x0c
+-    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
+-    float GetCylinderRadius(const CThing& thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < DELTA_NOTIONAL_ZERO) {
+-            radius = thing.GetPhysicsTC()->Radius;
+-            if (thing.GetTypeFlags() & 8)
+-                radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
+-        }
+-        return radius;
+-    }
+-    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;
+-};
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
++#pragma intrinsic(sqrt)
++namespace NHitLocations {
+ bool CPhysicalPrimitiveCylinder::IsPosInside(const CThing& thing, const C3DVector& pos) const
+ {
+     C3DVector base, top;
+     GetCylinderBaseAndTop(thing, base, top);
+     float radius = GetCylinderRadius(thing);
+     C3DVector axis = top - base;
+-    float length = axis.Length();
++    float length = axis.GetAccurateMagnitude();
+     if (length > DELTA_NOTIONAL_ZERO)
+         axis *= 1.0f / length;
+     C3DVector offset = pos - base;
+-    float along = offset * axis;
++    float along = offset.Dot(axis);
+     if (-DELTA_NOTIONAL_ZERO < along && along < DELTA_NOTIONAL_ZERO + length) {
+         offset -= axis * along;
+         float limit = DELTA_NOTIONAL_ZERO + radius;
+-        if (offset.MagSquared() < limit * limit)
++        if (offset.GetSquaredMagnitude() < limit * limit)
+             return true;
+     }
+     return false;
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryIn_008156a0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryIn_008156a0.cpp
+index 1703e50..c34e281 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryIn_008156a0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryIn_008156a0.cpp
+@@ -1,79 +1,26 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::TransferBinaryIn(CMemoryDataInputStream& stream) -- read the base name, then Radius and Height (two inlined 4-byte stream reads)
++// NHitLocations::CPhysicalPrimitiveCylinder::TransferBinaryIn(CMemoryDataInputStream&) -- read the name of the dummy object, then the sizes
+ // Leaf: ?TransferBinaryIn@CPhysicalPrimitiveCylinder@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008156A0, 203 bytes (+5 int3 padding).
+-// Name: FableWin.pdb ?TransferBinaryIn@CPhysicalPrimitiveCylinder@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z;
+-// slot 5 of the vtable 0x0125BA4C (rtti-vtables.tsv; slot 5 of the sphere is the landed TransferBinaryIn 0x00815620).
+-// Callees: CDefString::TransferBinaryIn(CMemoryDataInputStream*) @ 0x0044FC00 (on BaseName),
+-// CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0.
+-// Layout: Ego_r.pdb CPhysicalPrimitiveCylinder {vptr, CDefString BaseName +4, float Radius +8, float Height +0xC};
+-// the stream model is the landed sphere sibling's (position +4, chunk pointer +0xC, remaining +0x14).
+-// Shape: the sphere sibling's body with a second float: each inlined CMemoryDataInputStream::Read(&v, 4)
+-// (64-bit position range check, chunk copy or overflow read) fills ONE float local (shared by both reads; two locals give a second
+-// frame slot, `push ecx`) homed in the dead
+-// stream-argument slot, then the member is stored; the second read's member store is duplicated
+-// into both exits. `ret 4`.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-
+-class CDataInputStream { friend class CMemoryDataInputStream;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
+-class CMemoryDataInputStream : public CDataInputStream { public:
+-    void* m_pVtable;                       // +0
+-    unsigned long m_position;              // +4
+-    long StreamSize;
+-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
+-    long SourceChunkStreamPos;
+-    long m_remaining;                      // +0x14 bytes left in the current chunk
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (m_remaining >= size) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-};
+-
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x0044FC00 ?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z (was ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z)
+-class CDefString { public:
+-    long TablePos;
+-    void TransferBinaryIn(CDataInputStream&);   // 0x0044FC00
+-};
+-
+-// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared NHitLocations::CPhysicalPrimitiveBase (its engine header under the landed
+-// define block below, copied from the landed includer 00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp). CPhysicalPrimitiveCylinder stays the row's local retail-offset model, now derived
+-// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+-// Ego_r / FableWin U spelling of the self).
+-#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008156A0, 203 bytes, slot 5 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: CDefString::TransferBinaryIn 0x0044FC00, CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0;
++//   CDataInputStream::Read is expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+ namespace NHitLocations {
+-
+-struct CPhysicalPrimitiveCylinder : public NHitLocations::CPhysicalPrimitiveBase  {
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    float      Height;                             // +0x0C
+-    void TransferBinaryIn(CMemoryDataInputStream& stream);
+-};
+-
+ void CPhysicalPrimitiveCylinder::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+-    BaseName.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(&stream));
+-    float value;
+-    stream.Read(&value, sizeof(value));
+-    Radius = value;
+-    stream.Read(&value, sizeof(value));
+-    Height = value;
++    BaseName.TransferBinaryIn(stream);
++    Radius = stream.ReadFloat();
++    Height = stream.ReadFloat();
++}
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp
+index 3595724..b517aaf 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_TransferBinaryOut_00815010.cpp
+@@ -1,33 +1,24 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream*) -- writes the base-name def index, the radius and the height to the binary stream
+-// Leaf: TransferBinaryOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815010, 46 bytes.
+-// Callees: 0x00993EB0 CDataOutputStream 4-byte writer (long), 0x00993EE0 CDataOutputStream 4-byte
+-// writer (float), both `this->Write(&value, 4)` through vtable +0x10.
+-//
+-// PDB layout: CPhysicalPrimitiveCylinder (16 bytes) = { vptr; CDefString BaseName (+0x4, one long
+-// TablePos); float Radius (+0x8); float Height (+0xC) }. No engine header exists for the class, so
+-// it is modelled locally with those names. The stream (argument) is kept in edi, `this` in esi; the
+-// two floats are pushed as dwords (plain copies). Same shape as the landed sibling 0x00814C10.
+-class CDataOutputStream { public:
+-    void WriteFloat(float value);          // 0x00993EE0
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
++// NHitLocations::CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream&) const -- write the name of the dummy object, then the sizes
++// Leaf: ?TransferBinaryOut@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815010, 46 bytes, slot 6 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: CDataOutputStream::WriteSLONG 0x00993EB0, WriteFloat 0x00993EE0.
++// CDefString::TransferBinaryOut is expanded here.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+-class CDefString { public:
+-    long TablePos;
+-};
+-
+-struct CPhysicalPrimitiveCylinder {
+-    virtual void TransferBinaryOut(CDataOutputStream* stream);
+-    CDefString BaseName;                   // +0x4
+-    float      Radius;                     // +0x8
+-    float      Height;                     // +0xC
+-};
+-
+-void CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream* stream)
++namespace NHitLocations {
++void CPhysicalPrimitiveCylinder::TransferBinaryOut(CDataOutputStream& stream) const
+ {
+-    stream->WriteSLONG(BaseName.TablePos);
+-    stream->WriteFloat(Radius);
+-    stream->WriteFloat(Height);
+-}
+\ No newline at end of file
++    BaseName.TransferBinaryOut(stream);
++    stream.WriteFloat(Radius);
++    stream.WriteFloat(Height);
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetBoundingSphere_00815200.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetBoundingSphere_00815200.cpp
+index 5a4c2f8..fc606c7 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetBoundingSphere_00815200.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetBoundingSphere_00815200.cpp
+@@ -1,43 +1,29 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const -- a mesh primitive's bounding sphere is the thing's own physics bounding info
++// NHitLocations::CPhysicalPrimitiveMesh::GetBoundingSphere(const CThing&, C3DVector&, float&) const -- the bounding sphere of the thing's physics
+ // Leaf: ?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z
+-// NF535 (2026-11-30; F533-5, R518-2 / R520-3): the callee GetBoundingInfo 0x006AF640 respelled from the unrecorded pointer stand-in
+-//   ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z to its agree_pdb self (const, references), as engine/CTCPhysicsBase.h declares it.
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815200, 25 bytes.
+-// Name: FableWin.pdb ?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z;
+-// slot 11 of the vtable 0x0125B9B0 (rtti-vtables.tsv; the xref is that vtable slot, 0x0125B9DC).
+-// Callees: CTCPhysicsBase::GetBoundingInfo(C3DVector&, float&) const @ 0x006AF640 (landed, __fastcall, ret 8).
+-// Layout: retail CThing holds the physics component pointer at +0x60 (as the landed
+-// CThingFilter_IsInFOV::operator() 0x006A7390, no null test).
+-// Shape: a straight forward of the two out references to the component; the three argument loads
+-// are all hoisted (radius, centre, thing), the pushes follow right to left, then `this` = thing->PhysicsTC.
+-// `ret 0Ch`.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815200, 25 bytes, slot 11 of the class table 0x0125B9B0.
++// Name and access: both PDBs. Callee: CTCPhysicsBase::GetBoundingInfo 0x006AF640.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
+ #include "engine/C3DVector.h"
+-
+-class CTCPhysicsBase { public:
+-    void GetBoundingInfo(C3DVector& centre, float& radius) const;   // 0x006AF640 Ego_r / FableWin ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z (NF535)
+-};
+-
+-class CThing { public:
+-    unsigned char   _pad00[0x60];
+-    CTCPhysicsBase* PhysicsTC;                      // +0x60
+-};
+-
+-// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared NHitLocations::CPhysicalPrimitiveBase (its engine header under the landed
+-// define block below, copied from the landed includer 00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp). CPhysicalPrimitiveMesh stays the row's local retail-offset model, now derived
+-// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+-// Ego_r / FableWin U spelling of the self).
+-#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
+ 
+ namespace NHitLocations {
+-
+-struct CPhysicalPrimitiveMesh : public NHitLocations::CPhysicalPrimitiveBase  {
+-    void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;
+-};
+-
+ void CPhysicalPrimitiveMesh::GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const
+ {
+-    thing.PhysicsTC->GetBoundingInfo(centre, radius);
++    thing.GetPhysicsTC()->GetBoundingInfo(centre, radius);
++}
+ }
+-
+-} // namespace NHitLocations
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp
+index b5b3a05..e85208a 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp
+@@ -1,16 +1,15 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::GetClosestPointToPos2D(CThing const&, C3DVector const&, C3DVector&) const -- a mesh primitive's closest point in 2D is the position itself (copied out; the thing and the out vector are not used)
++// NHitLocations::CPhysicalPrimitiveMesh::GetClosestPointToPos2D(const CThing&, const C3DVector&, C3DVector&) const -- the position itself
+ // Leaf: ?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00814BC0, thiscall, `ret 16`.
+-// Identity (agentFAM03 proof, re-verified by agentFAM05): slot 10 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (the slot holds this body in 1 vtable(s), owner NHitLocations::CPhysicalPrimitiveMesh); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts GetClosestPointToPos2D(CThing const &, C3DVector const &, C3DVector &) at this slot [gap kind GS]; Ego_r/FableWin name set: ?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z; `ret` matches the signature.
+-// Was: NHitLocations::CPhysicalPrimitiveMesh::vfunc_10 (rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp).
+-// No shared header for NHitLocations::CPhysicalPrimitiveMesh: minimal local definition on its RTTI base
+-// NHitLocations::CPhysicalPrimitiveBase (shared header).
+-#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814BC0, 27 bytes, slot 10 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh : public CPhysicalPrimitiveBase {
+-public:
+-    virtual C3DVector GetClosestPointToPos2D(const CThing&, const C3DVector&, C3DVector&) const;   // slot 10
+-};
+ C3DVector CPhysicalPrimitiveMesh::GetClosestPointToPos2D(const CThing&, const C3DVector& pos, C3DVector&) const
+ {
+     return pos;
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithFiniteLine_00815070.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithFiniteLine_00815070.cpp
+index 44e1476..2f5326f 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithFiniteLine_00815070.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithFiniteLine_00815070.cpp
+@@ -1,179 +1,47 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithFiniteLine(CThing const&, C3DVector const&, C3DVector const&, C3DVector&, C3DVector&, float) const -- body unchanged from the landed source, which already defines the proven leaf (catalog respell only)
++// NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithFiniteLine(const CThing&, const C3DVector&, const C3DVector&, C3DVector&, C3DVector&, float) const -- test the bounding sphere, then the physics mesh of the thing
+ // Leaf: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00815070, thiscall, `ret 24`.
+-// Identity (agentFAM03 proof, re-verified by agentFAM04): slot 7 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (the slot holds this body in 1 vtable(s), owner NHitLocations::CPhysicalPrimitiveMesh); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts GetFirstIntersectionWithFiniteLine(CThing const &, C3DVector const &, C3DVector const &, C3DVector &, C3DVector &, float) at this slot [gap kind GS]; Ego_r/FableWin name set: ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z; `ret` matches the signature.
+-// Was: NHitLocations::CPhysicalPrimitiveMesh::vfunc_7 (rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_vfunc7_00815070.cpp).
+-// NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithFiniteLine,
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-// retail 0x00815070. Isolated main-review fidelity source; author009 remains frozen. PDB identity: egor 19838 / debug 0x0080DF40.
+-#include "fable_compiler.h"
+-extern const float DELTA_NOTIONAL_ZERO;                    // retail 0x0129BA3C
+-extern const float g_NegativeOne_0122dee0;                  // retail 0x0122DEE0
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() {}
+-    C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}
+-    C3DVector(const C3DVector& o):X(o.X),Y(o.Y),Z(o.Z){}
+-    const C3DVector operator-(const C3DVector& other) const {
+-        return C3DVector(X-other.X,Y-other.Y,Z-other.Z);
+-    }
+-    FABLE_FORCEINLINE const C3DVector operator-() const {
+-        return C3DVector(X*-1.0f,Y*-1.0f,Z*-1.0f);
+-    }
+-    float SquaredLength() const { return X * X + (Y * Y + Z * Z); }
+-};
+-class CThing;
+-class CThingPhysicsMeshInfo;
+-class CPhysicsMeshObject;
+-#define CTCPhysicsBase CTCPhysicsBasePdb
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815070, 398 bytes, slot 7 of the class table 0x0125B9B0.
++// Name and access: both PDBs. Callees: GetBoundingSphere through slot 11, NBBBMaths::CSphere::GetFirstIntersectionWithFiniteLine 0x00A58790,
++//   CTCPhysicsBase::GetPhysicsMeshObject 0x006B0850, ~CPhysicsMeshObject 0x00A127D0.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_XYZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CPHYSICSMESHOBJECT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CSPHERE_INLINE_CTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "engine/C3DVector.h"
+ #include "engine/CTCPhysicsBase.h"
+-#undef CTCPhysicsBase
+-// Retail virtual interface overlay; generated donor records data, not virtual methods.
+-class CTCPhysicsBase { public:
+-#define PHYSICS_SLOT(n) virtual void PhysicsSlot##n() {}
+-    virtual ~CTCPhysicsBase() {}
+-    PHYSICS_SLOT(1) PHYSICS_SLOT(2) PHYSICS_SLOT(3)
+-    PHYSICS_SLOT(4) PHYSICS_SLOT(5) PHYSICS_SLOT(6) PHYSICS_SLOT(7)
+-    PHYSICS_SLOT(8) PHYSICS_SLOT(9) PHYSICS_SLOT(10) PHYSICS_SLOT(11)
+-    PHYSICS_SLOT(12) PHYSICS_SLOT(13) PHYSICS_SLOT(14) PHYSICS_SLOT(15)
+-    PHYSICS_SLOT(16) PHYSICS_SLOT(17) PHYSICS_SLOT(18) PHYSICS_SLOT(19)
+-    PHYSICS_SLOT(20) PHYSICS_SLOT(21) PHYSICS_SLOT(22) PHYSICS_SLOT(23)
+-    PHYSICS_SLOT(24) PHYSICS_SLOT(25) PHYSICS_SLOT(26) PHYSICS_SLOT(27)
+-    PHYSICS_SLOT(28) PHYSICS_SLOT(29) PHYSICS_SLOT(30) PHYSICS_SLOT(31)
+-    PHYSICS_SLOT(32) PHYSICS_SLOT(33) PHYSICS_SLOT(34) PHYSICS_SLOT(35)
+-    PHYSICS_SLOT(36) PHYSICS_SLOT(37) PHYSICS_SLOT(38) PHYSICS_SLOT(39)
+-    PHYSICS_SLOT(40) PHYSICS_SLOT(41) PHYSICS_SLOT(42) PHYSICS_SLOT(43)
+-    PHYSICS_SLOT(44) PHYSICS_SLOT(45) PHYSICS_SLOT(46) PHYSICS_SLOT(47)
+-    PHYSICS_SLOT(48) PHYSICS_SLOT(49) PHYSICS_SLOT(50) PHYSICS_SLOT(51)
+-    PHYSICS_SLOT(52) PHYSICS_SLOT(53) PHYSICS_SLOT(54) PHYSICS_SLOT(55)
+-    PHYSICS_SLOT(56) PHYSICS_SLOT(57) PHYSICS_SLOT(58) PHYSICS_SLOT(59)
+-    PHYSICS_SLOT(60) PHYSICS_SLOT(61) PHYSICS_SLOT(62) PHYSICS_SLOT(63)
+-    PHYSICS_SLOT(64) PHYSICS_SLOT(65) PHYSICS_SLOT(66) PHYSICS_SLOT(67)
+-    PHYSICS_SLOT(68) PHYSICS_SLOT(69) PHYSICS_SLOT(70) PHYSICS_SLOT(71)
+-    PHYSICS_SLOT(72) PHYSICS_SLOT(73) PHYSICS_SLOT(74) PHYSICS_SLOT(75)
+-    PHYSICS_SLOT(76) PHYSICS_SLOT(77) PHYSICS_SLOT(78) PHYSICS_SLOT(79)
+-    PHYSICS_SLOT(80) PHYSICS_SLOT(81) PHYSICS_SLOT(82) PHYSICS_SLOT(83)
+-    PHYSICS_SLOT(84) PHYSICS_SLOT(85) PHYSICS_SLOT(86) PHYSICS_SLOT(87)
+-    PHYSICS_SLOT(88) PHYSICS_SLOT(89) PHYSICS_SLOT(90) PHYSICS_SLOT(91)
+-    PHYSICS_SLOT(92)
+-    CPhysicsMeshObject GetPhysicsMeshObject() const; // 006B0850, original no-argument member
+-    virtual const CThingPhysicsMeshInfo* GetPhysicsMeshInfo() const; // slot 93 / +0x174, PDB recovered
+-#undef PHYSICS_SLOT
+-    CThing* ParentThing;
+-    unsigned long Unknown08;
+-    C3DVector Position,OldPosition;
+-    long OldPositionLastFrameSet;
+-    C3DVector Velocity;
+-    float Radius;
+-    CDefPointeeBase* PhysicsDef_Object;
+-    unsigned char OldMoving[4];
+-};
+-FABLE_STATIC_ASSERT(sizeof(CTCPhysicsBase)==sizeof(CTCPhysicsBasePdb));
+-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsBase,Position)==offsetof(CTCPhysicsBasePdb,Position_X));
+-class CThing { public:
+-    unsigned char _pad00[0x60];
+-    CTCPhysicsBase* Physics;                            // +0x60
+-};
+-// Original physics component resource description, distinct from CPhysicsMeshInfo.
+-class CThingPhysicsMeshInfo { public:
+-    unsigned short BankIndex;
+-    float RenderSizeX;
+-    C3DVector ToCentre;
+-    float BoundingRadius,BoundingCircleRadius;
+-};
+-FABLE_STATIC_ASSERT(sizeof(CThingPhysicsMeshInfo)==28);
+-namespace NBBBMaths { struct CSphere {
+-    float Radius;
+-    C3DVector Base;
+-    CSphere(const C3DVector& center,float radius) : Radius(radius),Base(center) {}
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& from,
+-                                            const C3DVector& to,
+-                                            C3DVector& pos,
+-                                            C3DVector& normal) const; // 0x00A58790
+-}; }
+-class CMeshIntersectionData { public:
+-    C3DVector IntersectionPosition;                 // +0x00
+-    C3DVector Normal;                               // +0x0c
+-    float DistanceSquared;                          // +0x18
+-};
+-// RTTI0125d084: CPhysicsMeshObject derives CBaseClass at offset0.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#define CIVCountedPointeeBase CIVCountedPointeeBasePdb
+-#include "engine/CIVCountedPointeeBase.h"
+-#undef CIVCountedPointeeBase
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase() {}
+-    virtual void Delete() const;
+-    mutable unsigned long IVRefCount;
+-    CIVCountedPointeeBase():IVRefCount(1){}
+-    void AddRef()const { ++IVRefCount; }
+-    long Release()const { return (long)--IVRefCount; }
+-    long GetRefCount()const { return (long)IVRefCount; }
+-};
+-FABLE_STATIC_ASSERT(sizeof(CIVCountedPointeeBase)==sizeof(CIVCountedPointeeBasePdb));
+-template<class T> class CIVCountedPointer { public:
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer():Object(0){}
+-    CIVCountedPointer(const CIVCountedPointer& other):Object(other.Object) { if(Object)Object->AddRef(); }
+-    void Unassign() { if(Object){if(Object->Release()==0)Object->Delete();Object=0;} }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other) {
+-        if(Object!=other.Object){Unassign();Object=other.Object;if(Object)Object->AddRef();}return *this;
+-    }
+-    ~CIVCountedPointer(){Unassign();}
+-};
+-class CPhysicsMesh;
+-class CMatrix3x4 { public:
+-    float E11,E12,E13,E21,E22,E23,E31,E32,E33,E41,E42,E43;
+-};
+-class CPhysicsMeshObject : public CBaseClass { public:
+-    CIVCountedPointer<const CPhysicsMesh> Mesh;
+-    CMatrix3x4 PositionMatrix;
+-    float Scale,OO_Scale;
+-    CPhysicsMeshObject();
+-    CPhysicsMeshObject(const CPhysicsMeshObject& other)
+-      :CBaseClass(other),Mesh(other.Mesh),PositionMatrix(other.PositionMatrix),Scale(other.Scale),OO_Scale(other.OO_Scale){}
+-    virtual ~CPhysicsMeshObject(); // originalUAE, retail00a127d0
+-    bool GetPointIntersectionFromTo(const C3DVector& from,const C3DVector& to,
+-                                    CMeshIntersectionData& hit)const;
+-};
+-FABLE_STATIC_ASSERT(sizeof(CMatrix3x4)==48);
+-FABLE_STATIC_ASSERT(sizeof(CPhysicsMeshObject)==64);
+-FABLE_STATIC_ASSERT(offsetof(CPhysicsMeshObject,Mesh)==4);
+-FABLE_STATIC_ASSERT(offsetof(CPhysicsMeshObject,PositionMatrix)==8);
+-FABLE_STATIC_ASSERT(offsetof(CPhysicsMeshObject,Scale)==0x38);
+-FABLE_STATIC_ASSERT(sizeof(CMeshIntersectionData)==28);
+-namespace NHitLocations {
+-class CPhysicalPrimitiveBase : public CBaseClass { public:};
+-struct CPhysicalPrimitiveMesh : CPhysicalPrimitiveBase {
+-    virtual ~CPhysicalPrimitiveMesh() {}
+-    virtual void MeshSlot1() {}
+-    virtual void MeshSlot2() {}
+-    virtual void MeshSlot3() {}
+-    virtual void MeshSlot4() {}
+-    virtual void MeshSlot5() {}
+-    virtual void MeshSlot6() {}
+-    virtual bool GetFirstIntersectionWithFiniteLine(
+-        const CThing& thing, const C3DVector& from, const C3DVector& to,
+-        C3DVector& outPosition, C3DVector& outNormal, float unused) const;
+-    virtual void MeshSlot8() {}
+-    virtual void MeshSlot9() {}
+-    virtual void MeshSlot10() {}
+-    virtual void GetBoundingSphere(const CThing& thing, C3DVector& center,
+-                                   float& radius) const; // slot 11 / +0x2c
+-};
+-}
++#include "engine/CThingCreatureBase.h"
++#include "engine/CSphere.h"
++#include "engine/CPhysicsMeshObject.h"
++#include "engine/CMeshIntersectionData.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
+ 
+-bool NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithFiniteLine(
++namespace NHitLocations {
++bool CPhysicalPrimitiveMesh::GetFirstIntersectionWithFiniteLine(
+     const CThing& thing, const C3DVector& from, const C3DVector& to,
+     C3DVector& outPosition, C3DVector& outNormal, float unused) const
+ {
+     C3DVector line = to - from;
+-    if (!(line.SquaredLength() >
++    if (!(line.GetSquaredMagnitude() >
+           DELTA_NOTIONAL_ZERO *
+           DELTA_NOTIONAL_ZERO))
+         return false;
+ 
+-    CTCPhysicsBase* physics = thing.Physics;
++    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
+     if (!physics || !physics->GetPhysicsMeshInfo())
+         return false;
+ 
+@@ -190,8 +58,9 @@ bool NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithFiniteLine(
+     CMeshIntersectionData hit;
+     if (mesh.GetPointIntersectionFromTo(from, to, hit)) {
+         outPosition = hit.IntersectionPosition;
+-        outNormal = -hit.Normal;
++        outNormal = hit.Normal * -1.0f;
+         return true;
+     }
+     return false;
+ }
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithTriangle_00815770.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithTriangle_00815770.cpp
+index 70cdb07..4fc683f 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithTriangle_00815770.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_GetFirstIntersectionWithTriangle_00815770.cpp
+@@ -1,40 +1,23 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithTriangle(CThing* thing, const std::vector<C3DVector>& triangle, C3DVector& position, C3DVector& normal, float radius) -- sweep the triangle's three edges through the line test and report the first hit
+-// Leaf: GetFirstIntersectionWithTriangle
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00815770, 174 bytes, `ret 14h`; vtable 0x0125B9B0 slot 8.
+-// Callees: the primitive's own virtual GetFirstIntersectionWithLine (slot 7, +0x1C, 0x00815070 for the mesh).
+-// Shape: the edges are taken as (v[(i+2)%3], v[(i+3)%3]) for i = 0..2 -- (2,0), (0,1), (1,2) -- VC strength-reduces the
+-//   index to i+2 in esi (`lea edi,[esi+1]`, two `idiv` by 3, exit test `lea eax,[esi-2] ; cmp eax,3 ; jne`: the loop is written `i != 3`, `i < 3` gives `jl`); the vector's
+-//   start and the vtable are re-read every pass and `this` is spilled across the call. The hit position and normal
+-//   are frame C3DVectors copied out dword by dword only on a hit. CPhysicalPrimitiveMesh is the 4-byte polymorphic
+-//   base only (Ego_r.pdb).
+-class CThing;
+-#include "engine/C3DVector.h"
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    const T& operator[](long index) const { return _M_start[index]; }
+-};
++// NHitLocations::CPhysicalPrimitiveMesh::GetFirstIntersectionWithTriangle(const CThing&, const std::vector<C3DVector>&, C3DVector&, C3DVector&, float) const -- sweep the three edges of the triangle, first hit wins
++// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815770, 174 bytes, slot 8 of the class table 0x0125B9B0.
++// Name and access: both PDBs. Callee: GetFirstIntersectionWithFiniteLine through slot 7 (`call [eax+1Ch]`).
++// The edges are (2,0), (0,1), (1,2); the loop test is `i != 3` (`jne`), and the hit is copied out only when there is one.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
+ 
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06();
+-    virtual bool GetFirstIntersectionWithLine(CThing* thing, const C3DVector& start, const C3DVector& end,
+-                                              C3DVector& position, C3DVector& normal, float radius) const;   // slot 7 (+0x1C)
+-    virtual bool GetFirstIntersectionWithTriangle(CThing* thing, const vector<C3DVector>& triangle,
+-                                                  C3DVector& position, C3DVector& normal, float radius) const;   // slot 8
+-};
+-
+-bool CPhysicalPrimitiveMesh::GetFirstIntersectionWithTriangle(CThing* thing, const vector<C3DVector>& triangle,
++bool CPhysicalPrimitiveMesh::GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
+                                                               C3DVector& position, C3DVector& normal, float radius) const
+ {
+     C3DVector hitPosition;
+     C3DVector hitNormal;
+     for (long i = 0; i != 3; ++i) {
+-        if (GetFirstIntersectionWithLine(thing, triangle[(i + 2) % 3], triangle[(i + 3) % 3], hitPosition, hitNormal, radius)) {
++        if (GetFirstIntersectionWithFiniteLine(thing, triangle[(i + 2) % 3], triangle[(i + 3) % 3], hitPosition, hitNormal, radius)) {
+             position = hitPosition;
+             normal = hitNormal;
+             return true;
+@@ -42,4 +25,4 @@ bool CPhysicalPrimitiveMesh::GetFirstIntersectionWithTriangle(CThing* thing, con
+     }
+     return false;
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp
+index 95cfd45..1dd7f49 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_Init_00814b80.cpp
+@@ -1,15 +1,16 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::Init(CPersistContext&, CCharString const &) -- returns true
++// NHitLocations::CPhysicalPrimitiveMesh::Init(CPersistContext&, const CCharString&) -- a mesh primitive has no parameters: returns true
+ // Leaf: ?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00814B80, thiscall, `ret 8`.
+-// Identity: slot 4 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveMesh or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts Init(CPersistContext &, CCharString const &) at this slot; Ego_r/FableWin name set: ?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z; `ret` matches the signature.
+-class CPersistContext;
+-class CCharString;
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814B80, 5 bytes, slot 4 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh {
+-public:
+-    virtual bool Init(CPersistContext&, CCharString const &);
+-};
+-bool CPhysicalPrimitiveMesh::Init(CPersistContext&, CCharString const &)
++bool CPhysicalPrimitiveMesh::Init(CPersistContext&, const CCharString&)
+ {
+     return true;
+ }
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_IsPosInside_00814bb0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_IsPosInside_00814bb0.cpp
+index e0f4e1b..58f8646 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_IsPosInside_00814bb0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_IsPosInside_00814bb0.cpp
+@@ -1,15 +1,16 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::IsPosInside(CThing const &, C3DVector const &) const -- returns false
++// NHitLocations::CPhysicalPrimitiveMesh::IsPosInside(const CThing&, const C3DVector&) const -- returns false
+ // Leaf: ?IsPosInside@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00814BB0, thiscall, `ret 8`.
+-// Identity: slot 9 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveMesh or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts IsPosInside(CThing const &, C3DVector const &) at this slot; Ego_r/FableWin name set: ?IsPosInside@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z; `ret` matches the signature.
+-class CThing;
+-class C3DVector;
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814BB0, 5 bytes, slot 9 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh {
+-public:
+-    virtual bool IsPosInside(CThing const &, C3DVector const &) const;
+-};
+-bool CPhysicalPrimitiveMesh::IsPosInside(CThing const &, C3DVector const &) const
++bool CPhysicalPrimitiveMesh::IsPosInside(const CThing&, const C3DVector&) const
+ {
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp
+index 0f8257b..a4f2f1a 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryIn_00814b90.cpp
+@@ -1,3 +1,16 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPhysicalPrimitiveMesh { void TransferBinaryIn(int stream); };
+-void CPhysicalPrimitiveMesh::TransferBinaryIn(int stream) {}
+\ No newline at end of file
++// NHitLocations::CPhysicalPrimitiveMesh::TransferBinaryIn(CMemoryDataInputStream&) -- empty: a mesh primitive has no members
++// Leaf: ?TransferBinaryIn@CPhysicalPrimitiveMesh@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814B90, 3 bytes, slot 5 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
++namespace NHitLocations {
++void CPhysicalPrimitiveMesh::TransferBinaryIn(CMemoryDataInputStream&)
++{
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryOut_00814ba0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryOut_00814ba0.cpp
+index 0f65177..68f5f05 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryOut_00814ba0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveMesh_TransferBinaryOut_00814ba0.cpp
+@@ -1,3 +1,16 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPhysicalPrimitiveMesh { void TransferBinaryOut(int stream); };
+-void CPhysicalPrimitiveMesh::TransferBinaryOut(int stream) {}
+\ No newline at end of file
++// NHitLocations::CPhysicalPrimitiveMesh::TransferBinaryOut(CDataOutputStream&) const -- empty: a mesh primitive has no members
++// Leaf: ?TransferBinaryOut@CPhysicalPrimitiveMesh@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814BA0, 3 bytes, slot 6 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
++namespace NHitLocations {
++void CPhysicalPrimitiveMesh::TransferBinaryOut(CDataOutputStream&) const
++{
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetBoundingSphere_00814f90.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetBoundingSphere_00814f90.cpp
+index cc91eff..c573d16 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetBoundingSphere_00814f90.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetBoundingSphere_00814f90.cpp
+@@ -1,78 +1,34 @@
+-// NHitLocations::CPhysicalPrimitiveSphere::GetBoundingSphere(CThing* thing, C3DVector& centre, float& radius) -- the world bounding sphere: the dummy-object origin and the radius (or the thing's physics radius when unset)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814F90, length 124 bytes (+ int3 padding).
+-// Leaf: ?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-// Callees: NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase(const CThing&) @ 0x00814C70, CThingCreatureBase::GetCombatRadius @ 0x00661F90.
+-// Constant: 0.0001f @ 0x0129BA3C.
+-// Layout: Ego_r.pdb CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}; the thing as in 0x00814D10.
+-// Shape: the centre is copied word by word from the returned hidden pointer (eax); the radius store sits in each of the
+-// three arms (`fstp [edx]` / `[eax]` / `[ecx]`), written as per-arm stores with early returns (the inline GetRadius used
+-// by 0x00814D10/0x00814E10 merges two of the exits); `ret 0Ch`.
++// NHitLocations::CPhysicalPrimitiveSphere::GetBoundingSphere(const CThing&, C3DVector&, float&) const -- the sphere at its place in the world
++// Leaf: ?GetBoundingSphere@CPhysicalPrimitiveSphere@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814F90, 124 bytes, slot 11 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: GetSphereBase 0x00814C70, CThingCreatureBase::GetCombatRadius 0x00661F90.
++// GetSphereRadius is expanded here.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
+ #include "engine/C3DVector.h"
+-struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+-    unsigned char _pad[0x34];
+-    float         CollisionRadius;                 // +0x34
+-};
+-class CThing { public:
+-    unsigned char      _pad00[0x60];
+-    CThingDef_Physics* m_pDef;                     // +0x60
+-    unsigned char      _pad64[0x08];
+-    unsigned char      m_flags;                    // +0x6c (bit 3: a creature)
+-    float GetPhysicsRadius();
+-};
+-class CThingCreatureBase : public CThing { public:
+-public:
+-    float GetCombatRadius() const;   // 0x00661F90
+-};
+-inline float CThing::GetPhysicsRadius()
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
++
++namespace NHitLocations {
++void CPhysicalPrimitiveSphere::GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const
+ {
+-    float radius = m_pDef->CollisionRadius;
+-    if (m_flags & 8)
+-        radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+-    return radius;
++    centre = GetSphereBase(thing);
++    radius = GetSphereRadius(thing);
+ }
+-struct CSphere {
+-    float     Radius;                              // +0x00
+-    C3DVector Base;                                // +0x04
+-    CSphere(float radius, const C3DVector& base) : Radius(radius), Base(base) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A58790
+-};
+-// Naming (NF570, 2026-12-01): callee-only rebind (unit with 0x00814D10, T1 tracker; the target self row 0x00814EA0's Leaf):
+-//   0x00814C70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z (was
+-//     ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z): engine/NHitLocations_CPhysicalPrimitiveSphere.h
+-//     declares it public; bodiless declaration here (the header pulls STLport and the shared CThing), called on the same `this`.
+-namespace NHitLocations {
+-class CPhysicalPrimitiveSphere { public: C3DVector GetSphereBase(const CThing& thing) const; };   // 0x00814C70
+ }
+-class CDefString { public: long TablePos; };
+-struct CPhysicalPrimitiveSphere {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    float GetRadius(CThing* thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
+-        return radius;
+-    }
+-    bool GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const;
+-    bool IsPosInside(CThing* thing, const C3DVector& pos) const;
+-    void GetBoundingSphere(CThing* thing, C3DVector& centre, float& radius) const;
+-};
+-
+-void CPhysicalPrimitiveSphere::GetBoundingSphere(CThing* thing, C3DVector& centre, float& radius) const
+-{
+-    centre = reinterpret_cast<const NHitLocations::CPhysicalPrimitiveSphere*>(this)->GetSphereBase(*thing);
+-    float r = Radius;
+-    if (r < 0.0001f) {
+-        float thingRadius = thing->m_pDef->CollisionRadius;
+-        if (thing->m_flags & 8) {
+-            radius = ((CThingCreatureBase*)thing)->GetCombatRadius();
+-            return;
+-        }
+-        radius = thingRadius;
+-        return;
+-    }
+-    radius = r;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetFirstIntersectionWithTriangle_00814d90.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetFirstIntersectionWithTriangle_00814d90.cpp
+index 0923e8e..1f40b9a 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetFirstIntersectionWithTriangle_00814d90.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetFirstIntersectionWithTriangle_00814d90.cpp
+@@ -1,71 +1,39 @@
+-// NHitLocations::CPhysicalPrimitiveSphere::GetFirstIntersectionWithTriangle(const CThing& thing, const vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal, float unused) const -- build the world sphere (dummy-object origin, radius or the thing's physics radius when unset) and intersect the triangle with it
+-// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814D90, 122 bytes (+6 int3 padding), `ret 14h`.
+-// Name: FableWin.pdb ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@...@std@@AAVC3DVector@@2M@Z
+-// (vtable slot 8, catalog vfunc_8); the twin of the landed GetFirstIntersectionWithFiniteLine 0x00814D10 (same model).
+-// Callees: CPhysicalPrimitiveSphere::GetDummyObjectOrigin @ 0x00814C70 (C3DVector by hidden pointer),
+-// CThingCreatureBase::GetCombatRadius @ 0x00661F90, NBBBMaths::CSphere::GetFirstIntersectionWithTriangle @ 0x00A58B50.
+-// Constant: 0.0001f @ 0x0129BA3C (the "radius unset" threshold).
+-// Layout: Ego_r.pdb CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}; CSphere {Radius, Base}.
+-// The thing is modelled as in the landed twin: def +0x60 (collision radius at def+0x34), flags byte +0x6c (bit 3 = creature).
+-// Shape: radius kept on the x87 stack across the test, inline GetPhysicsRadius, the CSphere temporary takes the radius then
+-// the centre; the trailing float argument is unused.
++// NHitLocations::CPhysicalPrimitiveSphere::GetFirstIntersectionWithTriangle(const CThing&, const std::vector<C3DVector>&, C3DVector&, C3DVector&, float) const -- test the sphere at its place in the world
++// Leaf: ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814D90, 122 bytes, slot 8 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: GetSphereBase 0x00814C70, CThingCreatureBase::GetCombatRadius 0x00661F90,
++//   NBBBMaths::CSphere::GetFirstIntersectionWithTriangle 0x00A58B50. GetSphereRadius is expanded here; the last parameter is not used.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_CSPHERE_INLINE_CTOR
++#define FABLE_RETAIL_CSPHERE_TRIANGLE
+ #include "engine/C3DVector.h"
+-template<class T> struct vector {                  // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-};
+-struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+-    unsigned char _pad[0x34];
+-    float         CollisionRadius;                 // +0x34
+-};
+-class CThing { public:
+-    unsigned char      _pad00[0x60];
+-    CThingDef_Physics* m_pDef;                     // +0x60
+-    unsigned char      _pad64[0x08];
+-    unsigned char      m_flags;                    // +0x6c (bit 3: a creature)
+-    float GetPhysicsRadius();
+-};
+-class CThingCreatureBase : public CThing { public:
+-public:
+-    float GetCombatRadius() const;   // 0x00661F90
+-};
+-inline float CThing::GetPhysicsRadius()
+-{
+-    float radius = m_pDef->CollisionRadius;
+-    if (m_flags & 8)
+-        radius = ((CThingCreatureBase*)this)->GetCombatRadius();
+-    return radius;
+-}
+-struct CSphere {
+-    float     Radius;                              // +0x00
+-    C3DVector Base;                                // +0x04
+-    CSphere(float radius, const C3DVector& base) : Radius(radius), Base(base) { }
+-    bool GetFirstIntersectionWithTriangle(const vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal) const;   // 0x00A58B50
+-};
+-namespace NHitLocations {
+-struct CDefString { long TablePos; };
+-struct CPhysicalPrimitiveSphere {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    C3DVector GetSphereBase(const CThing& thing) const;   // 0x00814C70 (NF306: Ego_r + FableWin QBE ?AVC3DVector ABVCThing; was GetDummyObjectOrigin(CThing*) const)
+-    float GetRadius(CThing* thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < 0.0001f)
+-            radius = thing->GetPhysicsRadius();
+-        return radius;
+-    }
+-    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal, float unused) const;
+-};
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
++#include "engine/CSphere.h"
+ 
+-bool CPhysicalPrimitiveSphere::GetFirstIntersectionWithTriangle(const CThing& thing, const vector<C3DVector>& triangle, C3DVector& point, C3DVector& normal, float unused) const
++namespace NHitLocations {
++bool CPhysicalPrimitiveSphere::GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
++    C3DVector& position, C3DVector& normal, float) const
+ {
+     C3DVector centre = GetSphereBase(thing);
+-    CSphere sphere(GetRadius(const_cast<CThing*>(&thing)), centre);
+-    return sphere.GetFirstIntersectionWithTriangle(triangle, point, normal);
++    NBBBMaths::CSphere sphere(centre, GetSphereRadius(thing));
++    return sphere.GetFirstIntersectionWithTriangle(triangle, position, normal);
++}
+ }
+-} // namespace NHitLocations
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetSphereBase_00814c70.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetSphereBase_00814c70.cpp
+index d72d4db..60defac 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetSphereBase_00814c70.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_GetSphereBase_00814c70.cpp
+@@ -1,89 +1,40 @@
+-// Grade: RELOCATION_MATCH (wave 2 sec3 retry: the PDB inline const accessors CThing::GetTCGraphicAppearance() / GetPhysicsTC() give retail's appearance load before the argument pushes and the copy registers)
+-// NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase(const CThing& thing) const -- the sphere primitive's base: the named dummy object on the thing's graphic appearance when the base name is set and the dummy is found, else the thing's physics position
++// NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase(const CThing&) const -- the centre of the sphere in the world
+ // Leaf: ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe @ 0x00814C70, 157 bytes (+ int3 padding), `ret 8`: __fastcall (this -> esi via &BaseName), the
+-//   hidden C3DVector result pointer then the thing reference on the stack; returns the result pointer.
+-// Name: Ego_r.pdb / FableWin.pdb `?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z`
+-//   (name set only). Callers: the sphere primitive's virtuals right after it (GetFirstIntersectionWithFiniteLine
+-//   0x00814D10, vfunc_8 0x00814D90, IsPosInside 0x00814E10, GetClosestPointToPos2D 0x00814EA0, GetBoundingSphere
+-//   0x00814F90), each `call 0x814c70` with this = the sphere.
+-// Callees: CDefString::operator==(const char*) 0x005B3440 (against "" 0x0122D70E); CDefStringTable::GetString(long)
+-//   0x009D49B0 on GDefStringTable 0x013CA828 (the inline CDefString -> CCharString conversion; the temporary lives in
+-//   the thing reference's dead slot); NGraphicAppearance::CTCGraphicAppearance::GetDummyObject(const CCharString&, long,
+-//   unsigned long, C3DVector&, CRightHandedSet&, float) const 0x004C08C0; CCharString::~CCharString 0x0099EAE0.
+-// Layout: CPhysicalPrimitiveSphere BaseName (CDefString) +0x04, Radius +0x08 (Ego_r.pdb); retail CThing PhysicsTC +0x60,
+-//   PTCGraphicAppearance +0x64 (PDB +0x70/+0x74); CTCPhysicsBase Position +0x0c.
+-// Label: catalogued `GetDummyObjectOrigin` (_global, descriptive).
+-// Shape: the physics component is read before the name test (`mov ebp,[edi+60h]`, the `+0Ch` added on the fallback
+-//   path), so the physics component pointer is a local read at entry; the dummy lookup is its own statement (a `found`
+-//   flag) so the CCharString temporary dies unconditionally (no `||` conditional-destruction flag); ebx is saved only
+-//   around the lookup. Tried: `||` in one condition (conditional temp flag, 187v156), an inline CThing::GetDummyObject
+-//   wrapper (identical bytes), named CCharString + appearance locals (173v156).
+-class CCharString {
+-public:
+-    void* PData;
+-    ~CCharString();                                          // 0x0099EAE0
+-};
+-
+-class CDefStringTable {
+-public:
+-    CCharString GetString(long tablePos) const;              // 0x009D49B0
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                     // 0x013CA828
+-
+-class CDefString {
+-public:
+-    long TablePos;                                           // +0x0
+-    bool operator==(const char* text) const;                 // 0x005B3440
+-    operator CCharString() const { return GDefStringTable.GetString(TablePos); }
+-};
+-
+-#pragma pack(push, 1)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814C70, 156 bytes.
++// Name and access: both PDBs. Callees: CDefString::operator== 0x005B3440, CDefStringTable::GetString 0x009D49B0,
++//   CTCGraphicAppearance::GetDummyObject 0x004C08C0. The place of the dummy object, or of the thing when there is none.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-#pragma pack(pop)
+-
+-class CRightHandedSet {
+-public:
+-    C3DVector Up;                                            // +0x00
+-    C3DVector Forward;                                       // +0x0c
+-    CRightHandedSet() { }
+-};
+-
+-class CTCPhysicsBase {
+-public:
+-    unsigned char _pad_0x00[0xc];
+-    C3DVector     Position;                                  // +0x0c
+-    const C3DVector& GetPosition() const { return Position; }
+-};
+-
+-namespace NGraphicAppearance {
+-class CTCGraphicAppearance {
+-public:
+-    bool GetDummyObject(const CCharString& name, long frame, unsigned long flags, C3DVector& pos,
+-                        CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
+-};
+-}
+-
+-class CThing {
+-public:
+-    unsigned char _pad_0x00[0x60];
+-    CTCPhysicsBase*                           PhysicsTC;             // +0x60 (PDB +0x70)
+-    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;  // +0x64 (PDB +0x74)
+-    const C3DVector& GetPos() const { return PhysicsTC->GetPosition(); }
+-    const CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }   // Ego_r ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ (inline)
+-    const NGraphicAppearance::CTCGraphicAppearance* GetTCGraphicAppearance() const { return PTCGraphicAppearance; }   // Ego_r ?GetTCGraphicAppearance@CThing@@QBEPBV..@@XZ (inline)
+-};
++#include "engine/CRightHandedSet.h"
++#include "engine/CDefString.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+ namespace NHitLocations {
+-class CPhysicalPrimitiveSphere {
+-public:
+-    void*      __vftable;                                    // +0x00
+-    CDefString BaseName;                                     // +0x04
+-    float      Radius;                                       // +0x08
+-    C3DVector GetSphereBase(const CThing& thing) const;
+-};
+-
+ C3DVector CPhysicalPrimitiveSphere::GetSphereBase(const CThing& thing) const
+ {
+     const CTCPhysicsBase* physics = thing.GetPhysicsTC();
+@@ -91,9 +42,9 @@ C3DVector CPhysicalPrimitiveSphere::GetSphereBase(const CThing& thing) const
+     CRightHandedSet orientation;
+     bool found = false;
+     if (!(BaseName == ""))
+-        found = thing.GetTCGraphicAppearance()->GetDummyObject(BaseName, 0, 0, pos, orientation, 1.0f);
++        found = thing.GetTCGraphicAppearance()->GetDummyObject(BaseName.GetString(), 0, 0, pos, orientation, 1.0f);
+     if (!found)
+         pos = physics->GetPosition();
+     return pos;
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryIn_00815620.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryIn_00815620.cpp
+index ae36e48..4ed792d 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryIn_00815620.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryIn_00815620.cpp
+@@ -1,63 +1,40 @@
+-// NHitLocations::CPhysicalPrimitiveSphere::TransferBinaryIn(CMemoryDataInputStream* stream) -- read the base name, then the radius (one inlined 4-byte stream read)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815620, length 117 bytes (+ int3 padding).
+-// Leaf: TransferBinaryIn
+-// Callees: CDefString::TransferBinaryIn(CMemoryDataInputStream*) @ 0x0044FC00 (on BaseName),
+-// CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0.
+-// Layout: Ego_r.pdb CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}; the stream as the landed
+-// TransferBinaryIn 0x007AD7F0 (position +4, chunk pointer +0xc, remaining +0x14).
+-// Shape: the inlined CMemoryDataInputStream::Read(&radius, 4) (64-bit position range check, chunk copy or overflow read;
+-// as the landed 0x007AD7F0) fills a local homed in the dead stream-argument slot, then Radius = radius in each exit;
+-// `ret 4`.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
++// NHitLocations::CPhysicalPrimitiveSphere::TransferBinaryIn(CMemoryDataInputStream&) -- read the name of the dummy object, then the size
++// Leaf: ?TransferBinaryIn@CPhysicalPrimitiveSphere@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815620, 117 bytes, slot 5 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: CDefString::TransferBinaryIn 0x0044FC00, CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0;
++//   CDataInputStream::Read is expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+-class CDataInputStream { friend class CMemoryDataInputStream;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
+-class CMemoryDataInputStream : public CDataInputStream { public:
+-    void* m_pVtable;                       // +0
+-    unsigned long m_position;              // +4
+-    long StreamSize;
+-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
+-    long SourceChunkStreamPos;
+-    long m_remaining;                      // +0x14 bytes left in the current chunk
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (m_remaining >= size) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-};
+-
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x0044FC00 ?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z (was ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z)
+-class CDefString { public:
+-    long TablePos;
+-    void TransferBinaryIn(CDataInputStream&);   // 0x0044FC00
+-};
+-
+-struct CPhysicalPrimitiveSphere {
+-    virtual void v00();
+-    CDefString BaseName;                           // +0x04
+-    float      Radius;                             // +0x08
+-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+-};
+-
+-void CPhysicalPrimitiveSphere::TransferBinaryIn(CMemoryDataInputStream* stream)
++namespace NHitLocations {
++void CPhysicalPrimitiveSphere::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+-    BaseName.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(stream));
+-    float radius;
+-    stream->Read(&radius, sizeof(radius));
+-    Radius = radius;
+-}
+\ No newline at end of file
++    BaseName.TransferBinaryIn(stream);
++    Radius = stream.ReadFloat();
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp
+index 016f587..8e44beb 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp
+@@ -1,22 +1,38 @@
+-// CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream* stream) -- write the count at +4 as a byte (0x00993EB0) and the float at +8 (0x00993EE0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814C10, length 35 bytes.
+-// Callees: CDataOutputStream::WriteSLONG @ 0x00993EB0, WriteFloat @ 0x00993EE0 (the float pushed as a word). Shape: the stream kept in edi, `ret 4`.
+-// The chunk label "CGraphicDataBank::ChangeScene" is propagated; named by address.
+-class CDataOutputStream { public:
+-    void WriteFloat(float value);                  // 0x00993EE0
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
++// NHitLocations::CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream&) const -- write the name of the dummy object, then the size
++// Leaf: ?TransferBinaryOut@CPhysicalPrimitiveSphere@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814C10, 35 bytes, slot 6 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: CDataOutputStream::WriteSLONG 0x00993EB0, WriteFloat 0x00993EE0.
++// CDefString::TransferBinaryOut is expanded here.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+-struct CPhysicalPrimitiveSphere {
+-    long  m_0;
+-    long  m_count;                                 // +0x04
+-    float m_value;                                 // +0x08
+-    void TransferBinaryOut(CDataOutputStream* stream);
+-};
+-
+-void CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream* stream)
++namespace NHitLocations {
++void CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream& stream) const
+ {
+-    stream->WriteSLONG(m_count);
+-    stream->WriteFloat(m_value);
+-}
+\ No newline at end of file
++    BaseName.TransferBinaryOut(stream);
++    stream.WriteFloat(Radius);
++}
++}
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_vfunc4_00816000.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_vfunc4_00816000.cpp
+index ea8b7cc..6885ec6 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_vfunc4_00816000.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_vfunc4_00816000.cpp
+@@ -1,101 +1,48 @@
++// NHitLocations::CPhysicalPrimitiveSphere::Init(CPersistContext&, const CCharString&) -- read the name of the dummy object and the size from the definition text; an empty text gives -1
+ // Leaf: ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+-// PDB-recovered CPhysicalPrimitiveSphere::Init. It reads a base-name and a
+-// radius from the persisted text; an empty string resets both fields.
+-#include <string.h>
+-#define CStringParser CStringParserPdb
+-#include "engine/CStringParser.h"
+-#undef CStringParser
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:
+-    char* PData;
+-    unsigned long StringLength;
+-    unsigned long DataLength : 31;
+-    bool UseFastExtend : 1;
+-    bool operator==(const char*) const;
+-};
+-class CCharStringData { public: CBasicString<char> Data; long NoRefs; };
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const char*, long);
+-    ~CCharString();
+-    bool operator==(const char* text) const {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0) return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CStringParserCommentBoundaries;
+-// NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
+-//   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
+-//   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00816000, 324 bytes, slot 4 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: CStringParser::CStringParser 0x00404720, SkipPastNextItemIfIs 0x009B9E00,
++//   CPersistTraits<CDefString>::TransferIn 0x007E3820, CPersistTraits<float>::TransferIn 0x0040F7E0.
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-// HP18 (2026-11-29, RHP17-2): CPersistContext and CSymbolMap from their shared headers (declarations only; the row keeps its local
+-//   CCharString / CStringParser models, whose class names the headers forward-declare).
+-#define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTCONTEXT_PEEKPSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_CDEFSTRING
++#define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
++#define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_TRANSFERIN_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_CDEFSTRING_TRANSFERIN_BODY
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "engine/CStringParser.h"
+ #include "engine/CPersistContext.h"
+-#define FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS
+-#include "engine/CSymbolMap.h"
+-// Layout: donor CStringParser is0x30 with12B Comments; retail list is4B.
+-// Retail parser is0x28: Comments14,ErrorCallback18,CursorPos1c.
+-enum EParsedItemType { PARSED_ITEM_STRING = 2 };              // Ego_r / FableWin global enum (engine/CParsedItem.h names 2 PARSED_ITEM_STRING)
+-class CStringParser : public CBaseClass { public:
+-    char* String; unsigned long BaseLineOffset; CCharString Filename;
+-    CCharString TempCharString; std::list<CStringParserCommentBoundaries> Comments;
+-    void (*ErrorCallback)(CCharString*); long CursorPos[3];
+-    CStringParser(const CCharString&, void (__fastcall*)(const CCharString&), const CCharString&, long);
+-    bool SkipPastNextItemIfIs(const CCharString&);
+-    CCharString ReadAsString();                                // 0x009BA6F0
+-    EParsedItemType PeekNextItemType();                        // 0x009BA900
+-    float ReadAsFloat();                                       // 0x009BA650
+-};
+-class CDefString { public:
+-    long Index;
+-    CDefString() : Index(-1) {}
+-};
+-template<class T> struct CPersistTraits {
+-    CPersistTraits() {}
+-    void TransferIn(CPersistContext&, CStringParser&, T&);
+-};
+-// HP17 / HP18 (2026-11-29, R502-2 / RHP17-2): the same-TU instantiation carries the genuine body of Ego_r.pdb / FableWin.pdb
+-//   ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z (retail 0x0040F7E0: a symbol item is looked up in
+-//   the context's symbol map, a miss reported through PersistError 0x009BAA90, anything else read as a float), the statements of
+-//   engine/CPersistTraits.h FABLE_RETAIL_CPERSISTTRAITS_FLOAT_TRANSFERIN_BODY over this row's local parser / string models. Pick-any
+-//   (inline, noinline) like every other copy of that name; the visible body tells VC7.1 that the value is only written through.
+-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690 (hidden result in ecx)
+-#pragma auto_inline(off)
+-template<> inline __declspec(noinline) void CPersistTraits<float>::TransferIn(CPersistContext& context, CStringParser& parser, float& value)
+-{
+-    CStringParser& p = parser;
+-    if (p.PeekNextItemType() == PARSED_ITEM_STRING) {
+-        CCharString name = p.ReadAsString();
+-        long symbolValue;
+-        if (!context.PeekPSymbolMap()->FindSymbol(name, symbolValue))
+-            context.PersistError(parser, "Unable to find symbol " + name);
+-        value = (float)symbolValue;
+-    }
+-    else
+-        value = p.ReadAsFloat();
+-}
+-#pragma auto_inline(on)
+-template<> struct CPersistTraits<CDefString> {
+-    CPersistTraits() {}
+-    void TransferIn(CPersistContext&, CStringParser&, CDefString&);
+-};
++#include "engine/CDataOutputStream.h"
++#include "engine/CDefString.h"
++#include "engine/CPersistTraits.h"
++#include "engine/C3DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+ namespace NHitLocations {
+-struct CPhysicalPrimitiveSphere {
+-    virtual ~CPhysicalPrimitiveSphere();
+-    CDefString BaseName; // +0x04
+-    float Radius;        // +0x08
+-    virtual bool Init(CPersistContext&, const CCharString&);
+-};
+ bool CPhysicalPrimitiveSphere::Init(CPersistContext& context,
+                                     const CCharString& text)
+ {
+@@ -114,4 +61,4 @@ bool CPhysicalPrimitiveSphere::Init(CPersistContext& context,
+     Radius = value;
+     return true;
+ }
+-}
+\ No newline at end of file
++}

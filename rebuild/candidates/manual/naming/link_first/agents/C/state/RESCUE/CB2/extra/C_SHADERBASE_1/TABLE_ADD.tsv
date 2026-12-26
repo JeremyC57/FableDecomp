@@ -1,2 +1,0 @@
-delete	??_ECShaderBase@@UAEPAXI@Z	00987d10	009d9a30	C_SHADERBASE_1: the destructor is protected in both PDBs, so the slot name has the letter M; every binder is respelt (009d9a30)
-add	??_ECShaderBase@@MAEPAXI@Z	00987d10	009d9a30	C_SHADERBASE_1: the second name of ??_GCShaderBase@@MAEPAXI@Z, bound by 009d9a30

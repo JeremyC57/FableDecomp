@@ -1,0 +1,170 @@
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp b/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
+index 515f9d1..9f1013a 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
+@@ -1,9 +1,7 @@
+ // CThingAICreature::CThingAICreature() -- construct the AI creature: creature base of thing type 1, null relationship/building/family pointers, empty brain name, debug list and suspender set, cleared speeds and flag bits
+-// Leaf: ??0CThingAICreature
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Leaf: ??0CThingAICreature@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00831F80, 319 bytes (+1 int3), `ret`.
+-// Callees: CThingCreatureBase::CThingCreatureBase(long type) @ 0x00666090 (landed), CBaseIntelligentPointer ctor
++// Callees: CThingCreatureBase::CThingCreatureBase(unsigned long type) @ 0x00666090 (landed), CBaseIntelligentPointer ctor
+ //   @ 0x00A01B10 (x5), CCharString::CCharString() @ 0x0099E4B0, malloc @ 0x00BFEA0E (list header node 0x10, set header
+ //   node 0x14; one deferred `add esp,8`).
+ // Vtables: CThingAICreature 0x0127293C; CIntelligentPointer<CThingBuilding> 0x01244344 (x2); CIntelligentPointer
+@@ -19,102 +17,58 @@
+ //   null parent, leftmost/rightmost re-read through the member); the flag bits are mem-initializers in declaration order
+ //   (the landed CThing ctor 0x004C9030 idiom), so they are set before the set's malloc: the first byte folds to one store,
+ //   the second to `and 0E4h ; or 4` with its load hoisted above the speed stores (body assignments land after the set).
+-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+-
+-class CThingCreatureBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x15c];
+-    CThingCreatureBase(long type);               // 0x00666090
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS_CTOR
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CBuildingPointer() { }
+-};
+-struct CAICreaturePointer : CBaseIntelligentPointer {        // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CAICreaturePointer() { }
+-};
+-#include "engine/CCountedPointer.h"
+-class CCharStringData;
+-class CCharString { public:
+-    CCharStringData* PData;
+-    CCharString();                              // 0x0099E4B0
+-};
+-class CEnginePrimitiveHandle { public: unsigned long m_words[2]; };
+-struct SHandleListNode { SHandleListNode* _M_next; SHandleListNode* _M_prev; CEnginePrimitiveHandle _M_data; };
+-struct CHandleList {                            // list<CEnginePrimitiveHandle>: the header-node pointer
+-    SHandleListNode* _M_node;
+-    CHandleList() : _M_node(0)
+-    {
+-        SHandleListNode* node = (SHandleListNode*)malloc(sizeof(SHandleListNode));
+-        node->_M_next = node;
+-        node->_M_prev = node;
+-        _M_node = node;
+-    }
+-};
+-struct _Rb_tree_node_base {
+-    char                 _M_color;              // +0
+-    _Rb_tree_node_base*  _M_parent;             // +4
+-    _Rb_tree_node_base*  _M_left;               // +8
+-    _Rb_tree_node_base*  _M_right;              // +0xc
+-};
+-struct SSuspenderNode : _Rb_tree_node_base { void* _M_value_field; };   // 0x14 bytes
+-struct CSuspenderSet {                          // set<void*>
+-    SSuspenderNode* _M_header;
+-    unsigned long   _M_node_count;
+-    CSuspenderSet() : _M_header(0)
+-    {
+-        _M_header = (SSuspenderNode*)malloc(sizeof(SSuspenderNode));
+-        _M_node_count = 0;
+-        _M_header->_M_color = 0;                // red
+-        _M_header->_M_parent = 0;
+-        _M_header->_M_left = _M_header;
+-        _M_header->_M_right = _M_header;
+-    }
+-};
+-struct CRelationshipsInit;
+-class CBrainOutput;
+-class CAIBrain;
+-struct CVillageTask;
+-
+-class CThingAICreature : public CThingCreatureBase { public:  // vtable 0x0127293C
+-    CCountedPointer<CRelationshipsInit> RelationshipsInit;  // +0x160
+-    CBuildingPointer   HomeBuilding;            // +0x168
+-    CBuildingPointer   WorkBuilding;            // +0x170
+-    CAICreaturePointer FatherCreature;          // +0x178
+-    CAICreaturePointer MotherCreature;          // +0x180
+-    CAICreaturePointer SpouseCreature;          // +0x188
+-    CCharString        OverridingBrainName;     // +0x190
+-    CHandleList        DebugRenderHandles;      // +0x194
+-    unsigned long      MoodSprite;              // +0x198
+-    unsigned long      MoodSpriteCounter;       // +0x19c
+-    CCountedPointer<CBrainOutput> PCurrentBrainOutput;      // +0x1a0
+-    CCountedPointer<CAIBrain>     PBrain;                   // +0x1a8
+-    float              WFTimeLastDamaged;       // +0x1b0
+-    CVillageTask*      VillageTaskPerforming;   // +0x1b4
+-    float              MaxWalkingSpeed;         // +0x1b8
+-    float              MaxJoggingSpeed;         // +0x1bc
+-    float              MaxRunningSpeed;         // +0x1c0
+-    float              MaxFlyingSpeed;          // +0x1c4
+-    bool PerformingVillageTaskFlag : 1;         // +0x1c8
+-    bool AISuspended : 1;
+-    bool HasInformation : 1;
+-    bool WanderWithInformation : 1;
+-    bool WaveWithInformation : 1;
+-    bool ContinueAIWithInformation : 1;
+-    bool ImmuneToAttack : 1;
+-    bool EnableCreatureAutoPlacing : 1;
+-    bool AllowedToFollowHero : 1;               // +0x1c9
+-    bool RegionFollowingOverriddenFromScript : 1;
+-    bool RespondingToFollowAndWait : 1;
+-    bool CanBeCourted : 1;
+-    bool CanBeMarried : 1;
+-    CSuspenderSet      Suspenders;              // +0x1cc
+-    virtual void v00();
+-    CThingAICreature();
+-};
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONDIE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONKILL
++#define FABLE_RETAIL_CTHINGCREATUREBASE_SAVE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_WORLDUPDATE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CONSTRUCT
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
++#define FABLE_RETAIL_CREATURE_ONCREATE_PASS27
++#define FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
++#define FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_SET_EMPTY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_CTOR
++#define FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
++#define FABLE_RETAIL_CTHINGAICREATURE_SUSPENDERS
++#define FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION
++#define FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingAICreature.h"
+ 
+ CThingAICreature::CThingAICreature()
+     : CThingCreatureBase(1)

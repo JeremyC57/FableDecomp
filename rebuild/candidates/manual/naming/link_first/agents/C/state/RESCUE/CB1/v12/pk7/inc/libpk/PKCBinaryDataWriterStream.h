@@ -8,7 +8,7 @@ struct CRequest_00c09110 {
     virtual ~CRequest_00c09110() {}                          // slot 1
 };
 struct PKCBinaryDataWriterStream : CRequest_00c09110 {
-    PKCBinaryDataWriterStream(void* writer);                 // 0x00C08D20
+    PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* writer);   // 0x00C08D20
     virtual bool Write(void* data, unsigned int size);       // slot 0; 0x00C088B0
     LHA::CBinaryDataWriter* m_pWriter;                       // +0x04
 };

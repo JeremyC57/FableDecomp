@@ -1675,3 +1675,48 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01213aa0_01213aa0.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/00/c2/unattributed_EquipItem00c26de0_00c26de0.cpp b/rebuild/src/compiled/00/c2/unattributed_EquipItem00c26de0_00c26de0.cpp
+index 0ffc540c76..94c38a29a0 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_EquipItem00c26de0_00c26de0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_EquipItem00c26de0_00c26de0.cpp
+@@ -3,7 +3,7 @@
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26DE0, oracle length 169 bytes, thiscall `ret 4`, EH-framed.
+ // Retail bytes:  ... mov esi,[item] ; movsx eax,byte ptr [esi+16h] ; mov ecx,[edi+4] ; push eax ; push ecx ; mov ecx,esi ; mov dword ptr [esp+24h],0 ; call FinishLoading ; mov ebx,eax ; mov eax,[esi] ; ...
+-// Identity: slot 0 of the class table 0x012B402C, which the owner of the stream worker (0x00C26E90) stores; libpk/CStreamBuffer.h declares the class with this slot.
++// Identity: slot 0 of the class table 0x012B402C, which the owner of the stream worker (0x00C26E90) stores; the class comes from libpk/PKCRequestHandlers.h (kit C_EVENT_LISTS_1; libpk/CStreamBuffer.h had one without the interface).
+ //   Callees: CStreamBuffer::FinishLoading 0x00C26090, CStreamBuffer::Release 0x00C26390, ~CStreamBuffer 0x00C26400, CSoundEventManager::ResumeWaitingEvents 0x00C11950.
+ //   libpk has no PDB or RTTI; the names are descriptive (was the stand-in CItemManager_00c26de0::EquipItem).
+ // Shape: the signed byte (+0x16, LoadSuccess) is sign-extended for the long parameter; `result >= 0` is widened to the 16-bit state word of the sample (+0x1C).
+@@ -12,6 +12,7 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
++#define FABLE_RETAIL_LIBPK_REQUEST_HANDLERS
+ #include "libpk/PKCProtectionInstance.h"
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/CCustomDriver.h"
+diff --git a/rebuild/include/libpk/CStreamBuffer.h b/rebuild/include/libpk/CStreamBuffer.h
+index e13d331f0e..9dcd20a231 100644
+--- a/rebuild/include/libpk/CStreamBuffer.h
++++ b/rebuild/include/libpk/CStreamBuffer.h
+@@ -70,7 +70,9 @@
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(14, sizeof(CStreamBuffer)==0x2c);
+-#ifdef FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
++#ifdef FABLE_RETAIL_LIBPK_REQUEST_HANDLERS   // opt-in (kit C_EVENT_LISTS_1, row 0x00C26DE0): the handler with its interface, in place of the one below
++#include "libpk/PKCRequestHandlers.h"
++#elif defined(FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33)
+ struct CStreamCompletionHandler {
+     virtual void Process(CStreamBuffer*);
+     CSoundEventManager* Owner;
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp b/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213320 of _unattributed::unattributed_EquipItem00c26de0_00c26de0 (parent @ 0x00C26DE0): VC7.1 emits the
++// EH unwind funclet @ 0x01213320 of CStreamCompletionHandler::Process (parent @ 0x00C26DE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

@@ -149,10 +149,10 @@ diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/
   float Width;                                            // +0x7D0
   float Height;                                           // +0x7D4
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
-index 0abc3106cf..42b0d59bda 100644
+index 0abc3106cf..1add6d4067 100644
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -32,6 +32,9 @@ struct CSoundSystem;
+@@ -32,6 +32,9 @@
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
  struct CInstanceManager;
  #endif
@@ -162,7 +162,7 @@ index 0abc3106cf..42b0d59bda 100644
  class CSoundPlayer {
  public:
      CSoundPlayer(CSoundSystem*, const LHA::CInitialiseMusicOptions&, long);
-@@ -45,6 +48,7 @@ public:
+@@ -45,6 +48,7 @@
      unsigned char State[0x14];
  #endif
  };
@@ -170,7 +170,7 @@ index 0abc3106cf..42b0d59bda 100644
  struct PKCDeferredBank {
      struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
      PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
-@@ -52,15 +56,15 @@ struct PKCDeferredBank {
+@@ -52,15 +56,8 @@
      MapOwner* Owner;
      unsigned char State[0x98];
  };
@@ -185,13 +185,6 @@ index 0abc3106cf..42b0d59bda 100644
 -};
 +// The write stream of ExtractMetaData and its interface (0x012B1B40, 0x012B1AA0) stand in a header of their own (kit C_PKTABLES_7).
 +#include "libpk/PKCBinaryDataWriterStream.h"
-+
-+
-+
-+
-+
-+
-+
  
  class CLockPair_00c10100 {
  public:
@@ -687,13 +680,13 @@ index 2c0dff5ea6..e2bceebc44 100644
      return gain.m_bAngle ?
          (value >= 3.1415927410125732f ? value - 6.2831854820251465f :
 diff --git a/rebuild/src/compiled/00/c0/CVtable012b1b40_CVtable012b1b40_00c08d20.cpp b/rebuild/src/compiled/00/c0/CVtable012b1b40_CVtable012b1b40_00c08d20.cpp
-index 0c16827af2..8e7c38c5b2 100644
+index 0c16827af2..fb0ba08d2c 100644
 --- a/rebuild/src/compiled/00/c0/CVtable012b1b40_CVtable012b1b40_00c08d20.cpp
 +++ b/rebuild/src/compiled/00/c0/CVtable012b1b40_CVtable012b1b40_00c08d20.cpp
 @@ -1,19 +1,12 @@
 -// CVtable_012b1b40::CVtable_012b1b40(void*) -- root polymorphic class: vtable, first argument kept at +0x4
-+// PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(void*) -- keeps the public writer.
-+// Leaf: ??0PKCBinaryDataWriterStream@@QAE@PAX@Z
++// PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(LHA::CBinaryDataWriter*) -- keeps the public writer.
++// Leaf: ??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z
 +// Flags: /EHsc
 +// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CVtable_012b1b40@@QAE@PAX@Z.
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C08D20, oracle length 18 bytes.
@@ -714,8 +707,8 @@ index 0c16827af2..8e7c38c5b2 100644
  
 -CVtable_012b1b40::CVtable_012b1b40(void* first)
 -    : m_first(first)
-+PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(void* writer)
-+    : m_pWriter(static_cast<LHA::CBinaryDataWriter*>(writer))
++PKCBinaryDataWriterStream::PKCBinaryDataWriterStream(LHA::CBinaryDataWriter* writer)
++    : m_pWriter(writer)
  {
 -}
 \ No newline at end of file
@@ -3015,3 +3008,4 @@ index 293e923236..3737df8622 100644
 -int T::GetIntMember_00c3a6f0() { return this->field; }
 \ No newline at end of file
 +// PKCOneShotQueue<CInstanceStopMessage>::Count() -- slot 3.
++// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ

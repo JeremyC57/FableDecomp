@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp b/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
-index d397d8c..90c46ab 100644
+index d397d8c..00857de 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
-@@ -14,103 +14,80 @@
+@@ -14,103 +14,81 @@
  // Shape: C2DBoxI {x-5, y-5, x+5, y+5} in the frame, a one-word filter holding the creature, the out thing; the
  // intelligent-pointer temporary reuses the filter's slot. No engine header for this class; PDeadSpouse is +0x34.
  // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
@@ -40,6 +40,7 @@ index d397d8c..90c46ab 100644
 +#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
 +#define FABLE_RETAIL_C2DBOXI
 +#define FABLE_RETAIL_C2DBOXI_COPY
++#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
 +#define FABLE_RETAIL_C2DBOXI_GETWIDTH
 +#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
 +#define FABLE_RETAIL_CTHINGDEADCREATURE_STATTYPEFLAGS

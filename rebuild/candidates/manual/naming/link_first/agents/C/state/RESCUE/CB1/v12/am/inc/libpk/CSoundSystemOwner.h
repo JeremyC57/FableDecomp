@@ -51,20 +51,8 @@ public:
 #endif
 // PKCDeferredBank, the atmosphere system, stands in libpk/CSoundAtmos.h (kit C_EVENT_LISTS_1).
 
-
-
-
-
-
 // The write stream of ExtractMetaData and its interface (0x012B1B40, 0x012B1AA0) stand in a header of their own (kit C_PKTABLES_7).
 #include "libpk/PKCBinaryDataWriterStream.h"
-
-
-
-
-
-
-
 
 class CLockPair_00c10100 {
 public:

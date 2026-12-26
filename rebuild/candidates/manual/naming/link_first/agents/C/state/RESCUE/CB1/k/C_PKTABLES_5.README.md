@@ -1,6 +1,6 @@
 # C_PKTABLES_5: the item classes and the grid visitors of the audio library write whole class tables
 
-Account C link-first kit, 92 rows. 59 are edited. 33 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 92 rows. 59 are edited. 33 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. Six of them (0x012128A0, 0x012128A8, 0x012128C0, 0x012128C8, 0x012128E0, 0x012128E8) also get a `// Leaf:` line with the parent's name, because the file they include holds two functions with unwind code now, the constructor and the destructor. The code of these rows does not change.
 
 ## Why
 
@@ -246,22 +246,23 @@ LEAFEQ_SITE.tsv has 5 lines for 5 unwind rows of 5 functions. At HEAD each of th
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** 81 objects of the kit hold class tables. In all of them every slot and every length agrees with Fable.exe (vtgate2.py). Slot 0 of each table was read apart (slot0.py, slotself.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 24 homes, 0x00C1F550, 0x00C1F5A0, 0x00C1F5F0, 0x00C1FF00, 0x00C1FF20, 0x00C1FF70, 0x00C1FF90, 0x00C1FFE0, 0x00C20000, 0x00C20050, 0x00C20070, 0x00C20090, 0x00C200B0, 0x00C200D0, 0x00C20130, 0x00C20150, 0x00C201B0, 0x00C201D0, 0x00C202D0, 0x00C2BEF0, 0x00C36740, 0x00C37370, 0x00C373A0, 0x00C373E0, go from strong to pick-any. 15 of them are deleting destructors (0x00C1FF00 0x00C1FF70 0x00C1FFE0 0x00C20050 0x00C20070 0x00C20090 0x00C200B0 0x00C20130 0x00C201B0 0x00C202D0 0x00C2BEF0 0x00C36740 0x00C37370 0x00C373A0 0x00C373E0), which VC7.1 always makes pick-any. 9 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x00C1F550 0x00C1F5A0 0x00C1F5F0 0x00C1FF20 0x00C1FF90 0x00C20000 0x00C200D0 0x00C20150 0x00C201D0). The 12 unwind rows of such a home change with it: 0x01212680 0x012126A0 0x012126C0 0x01212840 0x01212860 0x01212880 0x012128A0 0x012128A8 0x012128C0 0x012128C8 0x012128E0 0x012128E8. No other home changes.
+- **From pick-any to strong (selback.py).** The objects of 0x00C20230 and of its unwind rows 0x012129D0 and 0x012129D8 held a pick-any copy of `CHashedItem::CHashedItem` 0x00C1F640 at HEAD; now they hold it strong. 0x00C20230 is the file of that function; the two unwind rows include it, and 0x00C1F640 itself is a thin row of it and was strong at HEAD too. So the linker takes the home, and step 7b shows no gained double definition.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 92 rows have a test and pass it with the text of the kit (kit_tests.log). The kit changes no test. All of them are host models at HEAD: they check the behaviour of a model and do not link the object of the row. The bytes of every row are proved by the comparison with Fable.exe, not by its test.
+- **Rows that include the headers or a changed source (--headers).** 539 landed rows outside the kit include one of the 7 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 92 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 90 addresses that got a name: 59 end as agree_descriptive, 17 end as agree_unverified, 14 end as agree_std.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): 0 names with another PDB signature.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 92 rows proved.
 
 **Open work.** One object has two landed names: `CResourceWorld` (its constructor 0x00C364A0) and `CAmbientZone` (`Restart` 0x00C36480 and others). 0x00C36C80 casts from the one to the other, as at HEAD; that is naming work for a later kit.
 

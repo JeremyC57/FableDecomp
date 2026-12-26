@@ -1,6 +1,6 @@
 action	address	symbol	basis	note
 add	00c088b0	?Write@PKCBinaryDataWriterStream@@UAE_NPAXI@Z	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 0 of table 0x012B1B40; hands the bytes to the public writer (its slot 0).
-add	00c08d20	??0PKCBinaryDataWriterStream@@QAE@PAX@Z	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; keeps the public writer.
+add	00c08d20	??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; keeps the public writer.
 add	00c09ad0	??1PKCBinaryDataWriterStream@@UAE@XZ	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; compiler-generated: puts the interface's class table 0x012B1AA0 back
 replace	00c09ae0	??_GPKCBinaryDataWriterStream@@UAEPAXI@Z	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 1 of table 0x012B1B40; calls the destructor and frees the object when bit 0 is set; was:?ScalarDeletingDestructor_00c09ae0@T@@QAEPAXI@Z
 add	00c0aa10	?GetGainSendFaderCount@CAudioParamBlock@@UAEIXZ	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 3 of table 0x012B1E84; under the audio lock: the number of gain faders, 16

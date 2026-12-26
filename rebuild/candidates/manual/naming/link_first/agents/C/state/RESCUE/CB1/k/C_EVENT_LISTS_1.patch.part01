@@ -182,7 +182,7 @@ index b74cbe05c5..df0dd16021 100644
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -49,13 +49,13 @@
+@@ -49,13 +49,8 @@
  #endif
  };
  #endif
@@ -194,11 +194,6 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
 -    unsigned char State[0x98];
 -};
 +// PKCDeferredBank, the atmosphere system, stands in libpk/CSoundAtmos.h (kit C_EVENT_LISTS_1).
-+
-+
-+
-+
-+
 +
  // The write stream of ExtractMetaData and its interface (0x012B1B40, 0x012B1AA0) stand in a header of their own (kit C_PKTABLES_7).
  #include "libpk/PKCBinaryDataWriterStream.h"

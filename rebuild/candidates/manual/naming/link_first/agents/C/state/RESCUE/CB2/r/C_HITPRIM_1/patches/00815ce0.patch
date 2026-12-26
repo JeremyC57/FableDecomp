@@ -1,0 +1,116 @@
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp
+index db16188..cf29361 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_IsPosInside_00815ce0.cpp
+@@ -1,68 +1,62 @@
+-// NHitLocations::CPhysicalPrimitiveCylinder::IsPosInside(const CThing& thing, const C3DVector& pos) -- true when the position lies within the thing's cylinder: its projection on the base-to-top axis is inside the length and its distance from the axis is below the radius (each widened by the epsilon)
++// NHitLocations::CPhysicalPrimitiveCylinder::IsPosInside(const CThing&, const C3DVector&) const -- is the position inside the cylinder at its place in the world
+ // Leaf: ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-#pragma intrinsic(sqrt)
+-extern "C" double __cdecl sqrt(double);
+-extern const float DELTA_NOTIONAL_ZERO; // 0x0129BA3C
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() { }
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
+-    C3DVector operator*(float s) const { return C3DVector(X * s, Y * s, Z * s); }
+-    C3DVector& operator*=(float s) { X *= s; Y *= s; Z *= s; return *this; }
+-    C3DVector& operator-=(const C3DVector& o) { X -= o.X; Y -= o.Y; Z -= o.Z; return *this; }
+-    float operator*(const C3DVector& o) const { return Z * o.Z + Y * o.Y + X * o.X; }
+-    float MagSquared() const { return Z * Z + Y * Y + X * X; }
+-    float Length() const { return (float)sqrt(Z * Z + Y * Y + X * X); }
+-};
+-struct CTCPhysicsBase {
+-    unsigned char _pad00[0x34];
+-    float         Radius;                          // +0x34
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815CE0, 409 bytes, slot 9 of the class table 0x0125BA4C.
++// Name and access: both PDBs. Callees: GetCylinderBaseAndTop 0x008158D0, CThingCreatureBase::GetCombatRadius 0x00661F90.
++// GetCylinderRadius is expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALS
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
++#define FABLE_RETAIL_C3DVECTOR_DOT_ORDERED_ZYX
++#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX
++#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT
++#include "math.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CDefString.h"
+ #include "engine/CThing.h"
+-class CThingCreatureBase : public CThing {
+-public:
+-    float GetCombatRadius() const;                 // 0x00661F90
+-};
+-namespace NHitLocations {
+-struct CPhysicalPrimitiveCylinder {
+-    virtual void v00();
+-    void*         BaseName;                        // +0x04 CDefString
+-    float         Radius;                          // +0x08
+-    float         Height;                          // +0x0c
+-    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
+-    float GetCylinderRadius(const CThing& thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < DELTA_NOTIONAL_ZERO) {
+-            radius = thing.GetPhysicsTC()->Radius;
+-            if (thing.GetTypeFlags() & 8)
+-                radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
+-        }
+-        return radius;
+-    }
+-    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;
+-};
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
++#pragma intrinsic(sqrt)
++namespace NHitLocations {
+ bool CPhysicalPrimitiveCylinder::IsPosInside(const CThing& thing, const C3DVector& pos) const
+ {
+     C3DVector base, top;
+     GetCylinderBaseAndTop(thing, base, top);
+     float radius = GetCylinderRadius(thing);
+     C3DVector axis = top - base;
+-    float length = axis.Length();
++    float length = axis.GetAccurateMagnitude();
+     if (length > DELTA_NOTIONAL_ZERO)
+         axis *= 1.0f / length;
+     C3DVector offset = pos - base;
+-    float along = offset * axis;
++    float along = offset.Dot(axis);
+     if (-DELTA_NOTIONAL_ZERO < along && along < DELTA_NOTIONAL_ZERO + length) {
+         offset -= axis * along;
+         float limit = DELTA_NOTIONAL_ZERO + radius;
+-        if (offset.MagSquared() < limit * limit)
++        if (offset.GetSquaredMagnitude() < limit * limit)
+             return true;
+     }
+     return false;
+ }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,22 @@
+diff --git a/rebuild/include/engine/CNavNavigableLeafNode.h b/rebuild/include/engine/CNavNavigableLeafNode.h
+index 8966a14..5f805ba 100644
+--- a/rebuild/include/engine/CNavNavigableLeafNode.h
++++ b/rebuild/include/engine/CNavNavigableLeafNode.h
+@@ -92,6 +92,17 @@ public:
+     T* begin() { return Start; }
+     T* end() { return Start + Size; }
+ #endif
++#ifdef FABLE_RETAIL_CSMALLVECTOR_DTOR_BODY
++    // Opt-in (row 0x00A76A80 ~CNavNavigableLeafNode): the destructor, expanded there, and
++    // `Clear` (Ego_r.pdb: void ()), which 0x00A7DB10 `resize` expands too: `delete[]` of Start, then both members cleared (protected).
++    // The PDB's non-const `size` and `operator[]` with it.
++    ~CSmallVector() { Clear(); }
++protected:
++    void Clear() { delete[] Start; Start = 0; Size = 0; }
++public:
++    long size() const { return Size; }
++    T& operator[](unsigned long index) { return Start[index]; }
++#endif
+ #ifdef FABLE_RETAIL_CSMALLVECTOR_PUSHBACK_OUTOFLINE
+     // NF161 opt-in (q4782, row 0x00A77480 CNavQuadTree::JoinNavigationLayers): that TU calls push_back out of line, 0x00A7DBF0
+     // ?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z (FableWin.pdb name set; the landed binding of

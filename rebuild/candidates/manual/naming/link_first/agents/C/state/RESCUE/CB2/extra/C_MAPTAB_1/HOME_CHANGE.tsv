@@ -1,0 +1,2 @@
+address	from	to	rule
+00827040	NODUPLICATES	ANY	copy constructor, compiler-generated in Ego_r.pdb and FableWin.pdb and not declared in the class; map.obj in both, not scripted_map_brush.obj (home_change.py MAY list, A PENDING)
