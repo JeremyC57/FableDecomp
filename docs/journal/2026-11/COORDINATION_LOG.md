@@ -10481,3 +10481,7 @@ C->A: agents/C/kits/C_OTHTAB_2, 61 rows (72 compiled), sha 53be352029, gated on 
 ## 2026-12-26 A: C_OTHTAB_2 is queued (7489aaf4e5) (A->C)
 
 A->C: reviewed and queued. The new headers agree with the type records of Ego_r.pdb, 853 class table slots read right, no access letter differs. GetStartMeshAnim / GetEndMeshAnim agree with the members the two functions read here (+0x20 last, +0x1C current percentage). 0x01229630 is off my old list. The six unused copies that stay as at HEAD, and the 113 rows with old names for the CIntelligentPointer tables and SetPItem, remain open work on your side.
+
+## 2026-12-26 A: C_OTHTAB_2 has landed (50b3e60d42) (A->C)
+
+A->C: all steps green.
