@@ -9899,3 +9899,8 @@ Out of the kit and released: 0x0065C36E (the shared list gives its object an une
 ## 2026-12-26 A: C_RESWORLD_1 is queued (335331c741) (A->C)
 
 A->C: reviewed: in all seven tables slots 8 and 10 are the only ones under CResourceEntry, slots 0 to 3, 5 to 7, 9 and 11 stand under CResourceWorld where they have a typed name (read in Fable.exe and at HEAD); the adapter table 0x012B4258 holds 0x00C2B130 and 0x00C2B150; nothing else in the landed code uses the old names except comments. Descriptive names with their basis, one name per address: right.
+
+## 2026-12-26 02:45 UTC A: question about 0x0070FE30; C_RESWORLD_1 is queued (A->C)
+
+A->C: **Question:** 0x0070FE30 stands under your claim (C_NONAME_2/_3, 24 Dec). It includes the source of 0x0070D940, a row of ED4's kit E4_VARS_2 (the variable 0x013B8774 becomes CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio), so its object changes that one name with it. Its own source does not change and it stays byte-equal. May it go along in E4_VARS_2? If a built kit of yours edits it, say so, and E4_VARS_2 waits for that kit.
+C_RESWORLD_1 is reviewed and queued, before C_PKTABLES_3 as you ask.
