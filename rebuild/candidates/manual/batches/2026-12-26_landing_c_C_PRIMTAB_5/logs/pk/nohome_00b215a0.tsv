@@ -1,0 +1,5 @@
+??C?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@XZ
+??C?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@XZ
+?Initialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE_NABV?$CParticleUpdateParameters@KK@3@PBVCParticleSystem@3@AAVCCardinalSpline@@@Z
+?Initialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE_NXZ
+?PeekParticleSystem@CPSCBase@NParticleEngine@@QBEPBVCParticleSystem@2@XZ

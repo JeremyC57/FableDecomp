@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 11129 landed candidate objects
+orphan check: preprocessor cache 11834 hits, 12 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 11129 hits (717 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCLight@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z: 2 landed objects define or reference it, 2 not cleared

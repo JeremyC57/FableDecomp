@@ -3139,8 +3139,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?WriteEBOOL@CDataOutputStream@@QAEX_N@Z	00993e30	00b20630
 ?GetClosestParameterisedControlPoints@CSplinePosParamData@NParticleEngine@@QAE_NPAUCParticleUpdateParameters@2@JJPAUC3DVector@2@111@Z	00b20d30	00b21450
 ??_7CPSCSplineBase@NParticleEngine@@6B@	012a0b14	00b21530
-?OffsetSplinePositions@CSplineRandomOffsetData@NParticleEngine@@QAEXXZ	00b206b0	00b215a0
-?Update@CSplinePosParamData@NParticleEngine@@QAEXPAUCParticleUpdateParameters@2@PAUCCardinalSpline@2@@Z	00b20ba0	00b215a0
 ??$GFInterpolateArray@K@NParticleEngine@@YI?AV?$CArray@K@@ABV1@0MABK@Z	00b22f30	00b217d0
 ?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b230e0	00b23170
 ??_7CIEngine@@6B@	012a0d24	00b23750
@@ -10435,7 +10433,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetEmitterCost@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z	00aed020	00b0c7b0
 ??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0074ca20	00b1a640
 ?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b21630	00b1aff0
-?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z	00b21940	00b1b030
 ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	00a56aa0	00b21530
 ?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z	00b20b10	00b21630
 ?WriteBinary@CSplineRandomOffsetData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z	00b20630	00b21630
@@ -38152,13 +38149,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z	00742930	00742910
 ?CMovableResourceMemoryPool_dtor@@YIXPAVCMovableResourceMemoryPool@@@Z	00a02db0	00a62f90
 ?COrbitGame_dtor@@YIXPAUCOrbitGame@@@Z	0056e0e0	0069e770
-?CPSCAttractor_dtor@@YIXPAUCPSCAttractor@@@Z	00b18780	00b18760
 ?CPSCDecalRenderer_dtor@@YIXPAUCPSCDecalRenderer@@@Z	00b1ffc0	00b1ffa0
-?CPSCLight_dtor@@YIXPAUCPSCLight@@@Z	00b1aeb0	00b1ae90
 ?CPSCRenderSprite_dtor@@YIXPAUCPSCRenderSprite@@@Z	00afbbd0	00afe5a0
 ?CPSCSingleSprite_dtor@@YIXPAUCPSCSingleSprite@@@Z	00b0a160	00b0a140
-?CPSCSplineBase_dtor@@YIXPAUCPSCSplineBase@@@Z	00b0a060	00b230c0
-?CPSCSpline_dtor@@YIXPAUCPSCSpline@@@Z	00b0a060	00b1b490
 ?CParticleDataBank_dtor@@YIXPAUCParticleDataBank@@@Z	00af1600	00af21e0
 ?CParticleEmitter_dtor@@YIXPAUCParticleEmitter@@@Z	00af10e0	00af10c0
 ?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z	00a87140	00a87120
@@ -38902,7 +38895,6 @@ _ForwardTarget_00a01c10	00a01c10	0043e0a0
 _ForwardTarget_00a36f90	00a36f90	00a17590
 _ForwardTarget_00a39cc0	00a39cc0	00a39dc0
 _ForwardTarget_00a42ea0	00a42ea0	00a42fb0
-_ForwardTarget_00b202c0	00b202c0	00b1af40
 _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
@@ -48016,3 +48008,14 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ	00c2b120	00c2b120
 ?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z	00c2b130	00c2b130
 ??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z	00c2b150	00c2b150
+??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z	00b18760	00b18760
+??1CPSCAttractor@NParticleEngine@@UAE@XZ	00b18780	00b18760
+?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ae40	00b1ae40
+??_GCPSCLight@NParticleEngine@@UAEPAXI@Z	00b1ae90	00b1ae90
+??1CPSCLight@NParticleEngine@@UAE@XZ	00b1aeb0	00b1ae90
+?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b1af40	00b1af40
+?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z	00b1b030	00b1b030
+?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ	00b1b470	00b1b470
+??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z	00b1b490	00b1b490
+?OffsetSplinePositions@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ	00b206b0	00b215a0
+??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z	00b230c0	00b230c0

@@ -15,6 +15,12 @@ public:
  public:
   CSplineRandomOffsetData(const CCardinalSpline&);
   void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_INITIALISE_PARTS
+  // Opt-in (account C, 2026-12-26; row 0x00B215A0): names of Ego_r.pdb and FableWin.pdb; Initialise (FableWin.pdb 0x02F5CEF0) is inline in Fable.exe,
+  // OffsetSplinePositions stands at 0x00B206B0. No layout change.
+  void OffsetSplinePositions();
+  bool Initialise() { OffsetSplinePositions(); return true; }
+#endif
  private:
   const CCardinalSpline& InitialSpline;
   CCardinalSpline ThisSpline, PreviousSpline;
@@ -36,6 +42,15 @@ public:
 #ifdef FABLE_RETAIL_CPSCSPLINEBASE_UPDATE_PASS26
   // Both original PDBs, donor02f5e230, native00b20ba0.
   void Update(const CParticleUpdateParameters<unsigned long,unsigned long>& params,CCardinalSpline& spline);
+#endif
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_INITIALISE_PARTS
+  // Opt-in (account C, 2026-12-26; row 0x00B215A0): name of Ego_r.pdb and FableWin.pdb (0x02F5E0E0), inline in Fable.exe. No layout change.
+  bool Initialise(const CParticleUpdateParameters<unsigned long,unsigned long>& params,const CParticleSystem* parent_particle_system,CCardinalSpline& spline)
+  {
+   PParentParticleSystem=parent_particle_system;
+   Update(params,spline);
+   return true;
+  }
 #endif
 #ifdef FABLE_RETAIL_CPSCSPLINEBASE_POSPARAM_INTERPOLATETO
   // Opt-in (NF393, row 0x00B217D0): Ego_r.pdb / FableWin.pdb (0x02F5E500)

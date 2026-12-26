@@ -1,0 +1,4 @@
+# leaf ?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetUpdateStarted@CPSCBase@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetControlPointCount@CCardinalSpline@@QBEJXZ

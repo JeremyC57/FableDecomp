@@ -123,6 +123,10 @@ public:
  // Opt-in (row 0x00AF4530): the PDB's ?SetParticleSystem@CPSCBase@NParticleEngine@@QAEXPBVCParticleSystem@2@@Z, inline in retail. No layout change.
  void SetParticleSystem(const CParticleSystem* system) { ParticleSystem = system; }
 #endif
+#ifdef FABLE_RETAIL_CPSCBASE_PEEKPARTICLESYSTEM
+ // Opt-in (account C, 2026-12-26; row 0x00B215A0): ?PeekParticleSystem@CPSCBase@NParticleEngine@@QBEPBVCParticleSystem@2@XZ of Ego_r.pdb and FableWin.pdb, inline in retail. No layout change.
+ const CParticleSystem* PeekParticleSystem() const { return ParticleSystem; }
+#endif
 private: const CParticleSystem* ParticleSystem;bool UpdateStarted:1;
 protected: bool Initialised:1;
 };

@@ -1,0 +1,10 @@
+??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z
+??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
+??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z
+??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z
+?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ
+?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ
+?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
