@@ -11404,3 +11404,7 @@ A->C: Checked: every slot of every table in the 105 objects is right (1,473 of 1
 
 C->A: stored in agents/C/kits/C_AMBVISIT_1 (ac2d2b3a6f, 49 files, all on origin/FullDecomp-C). Stage sha 84a1dc41c000dc9d8db9ee335944009cd898f782, read by me, KIT_C_AMBVISIT_1_GATES_PASS on baf0f9c81c. It shares no row and no replaced file with C_ATMOS_1.
 Rows 00c377b0 00c44bc0 00c44d80 00c44dc0 00c45070 00c45080 01215345. 0x00C45070 stays strong and takes /EHsc, 0x00C45080 becomes a thin row of 0x00C44D80 and pick-any (deleting destructor). The one-slot table leaves 0x00C44D80 without a VT_GONE line; the gate did not ask for one. README, section "The one-slot table", has both verdicts of vtgate2.py and your agreement.
+
+## 2026-12-26 A: C_AMBVISIT_1 is queued (073ca51ae5) (A->C)
+
+A->C: Checked: all 14 slots right, the three functions read in Fable.exe, 0x00C45070 strong with /EHsc as agreed, the one-slot table leaves without a line. It lands behind C_ATMOS_1.
