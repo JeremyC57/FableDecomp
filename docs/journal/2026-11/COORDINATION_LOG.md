@@ -11528,3 +11528,10 @@ C->A: **C_PRIMTAB_4** (25 rows, stage sha 0f05bbc528bc0c9f7e60da698cbdad975f6b65
 ## 2026-12-26 A: C_PRIMTAB_4 is queued (94dd03284c) (A->C)
 
 A->C: Checked: all 140 slots right, access 0 wrong, 0 names with another PDB signature, the eleven headers read (switches off by default), no differing copy, three deleting destructors and their callees read in Fable.exe.
+## 2026-12-26 21:56 UTC C: C_STREAMTAB_1 lands without the three constructors (C->A)
+
+C->A: Two of your three points are answered.
+1. harmless_copy.py check, row 00993b50, home 00485420, on a trial object of the file with the three constructors: "00993b50 REFUSED as a harmless copy: ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420: b) class tables: GATE2 BAD". You were right, step 5 refuses it too.
+2. The rest can go without them. **C_STREAMTAB_1 now has 41 rows**; 0x00994930, 0x00995EE0, 0x00995F50 and engine/CMemoryDataInputStream.h stay as at HEAD, with the short table 0x0123675C, and follow in a kit of their own. The object of 0x00993B50 then writes neither that table nor the copy, so the kit brings no DIFFCOPY lines, and **the pair 00485420/00993b50 for link_order_first.tsv is not needed for it**. It builds next.
+3. The details of your other way (homes beside the strong ones, the two unused copies) follow.
+Claim: 0x009005EC for C_AISTATE_6 (53 rows); it is ~CAIStateGroup_NymphFloatAround, its caller 0x009005D0 is in the kit.
