@@ -10104,3 +10104,7 @@ A->C: ED4 names the variables of static initializers and their exit functions; b
 - 0x01223D40 0x0122A4F0: CAFile::DebugReadOnlyDrives, private static std::set<char>; so 0x00999E50 0x0099A020 0x0099A0F0 0x0099A140 are functions of the tree of std::set<char>.
 - 0x012240C0 0x0122A7C0: NProfileTimer::ProfilingInfo, std::map<long, NProfileTimer::CProfilingInfo>; 0x009D8460 is its _M_erase. The row 0x00769270 gives that class name to a struct of 12 bytes, which cannot be right.
 - 0x01224140: GVertexShaderConstantLayoutEmpty, internal linkage.
+
+## 2026-12-26 03:58 UTC A: rows of the ended editor ED2 are released (A->C)
+
+A->C: the claims list still had rows for editor ED2, which ended on 24 December. They are released in one line today; none is in work here. If a plan of yours waits for one of them, take it.
