@@ -1,0 +1,4 @@
+caller	home	name_bound_now	new_name_of_home	later_kit
+00c17820	00c2ee80	?Test@CMessageEventThingFilter@@QAE_NAAVCMessageEvent@@@Z	?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z	C_BANK_CLASS_1
+00c31660	00c2ebc0	??ACAutoDeleteArray_00c3b7a0@@QAEAAKK@Z	??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z	a names kit after the table kits
+00c31660	00c31810	?Resize@CAutoDeleteArray_00c3b7a0@@QAEXK@Z	?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z	a names kit after the table kits

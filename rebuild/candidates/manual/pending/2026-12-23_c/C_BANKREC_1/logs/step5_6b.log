@@ -1,0 +1,27 @@
+step4 regrade 81 / 81
+CALLTARGETS C_BANKREC_1: 254 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 17 funclet rows left out
+ROWDATA C_BANKREC_1: 61 rows read, 27 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_BANKREC_1 61 objects
+step5 C_BANKREC_1 61 rows done
+new-self definers (N4_TOOLS3): 9 landed objects outside the kit define 3 of the 43 new selves (orphan cache census)
+strong-definition pre-check: 61 row objects, 28 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 58 new selves (0 homes define no copy, 0 anonymous-namespace), 3407 candidate objects read (17 landed compiled, 0 not compilable), 93 define the self: 93 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c2ebc0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+SELECTION_CHANGE 00c2ef90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GSSampleHeader@@QAEPAXI@Z
+SELECTION_CHANGE 00c2efc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GSDriverRecord@@QAEPAXI@Z
+SELECTION_CHANGE 00c2eff0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventRecord@@QAEPAXI@Z
+SELECTION_CHANGE 00c2f3c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSampleHeaderWriter@@UAEPAXI@Z
+SELECTION_CHANGE 00c2f3f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverRecordWriter@@UAEPAXI@Z
+SELECTION_CHANGE 00c2f420 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventRecordWriter@@UAEPAXI@Z
+SELECTION_CHANGE 00c31810 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+SELECTION_CHANGE 00c3b650 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCAutoDeleteArray@K@@QAE@XZ
+SELECTION_CHANGE 01213c60 NODUPLICATES -> ANY NOT STATED (template) ??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+SELECTION_CHANGE 01214110 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+SELECTION_CHANGE summary: 61 rows measured, 50 unchanged, 11 changed, 0 not measured
+ 
+step6 C_BANKREC_1: 24 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

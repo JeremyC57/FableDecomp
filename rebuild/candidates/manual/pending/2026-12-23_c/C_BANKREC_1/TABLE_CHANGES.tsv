@@ -1,0 +1,105 @@
+action	symbol	target	witness	note
+delete	??0CUnprovenTransferRecord_00C3B7A0@@QAE@XZ	00c3b690	00c2fc70	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2fc70)
+delete	??0CUnprovenTransferRecord_00C3B850@@QAE@XZ	00c3b930	00c2f7d0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f7d0)
+delete	??0CUnprovenTransferRecord_00C3B970@@QAE@XZ	00c3baf0	00c2fa20	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2fa20,00c3baf0)
+delete	??0CUnprovenTransferVisitor_00C2ED90@@QAE@PAVPKSerialiseCParser@@@Z	00c2ee20	00c2f7d0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee20,00c2f7d0)
+delete	??0CUnprovenTransferVisitor_00C2EDC0@@QAE@PAVPKSerialiseCParser@@@Z	00c2ee40	00c2fa20	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee40,00c2fa20)
+delete	??0CUnprovenTransferVisitor_00C2EDF0@@QAE@PAVPKSerialiseCParser@@@Z	00c2ee60	00c2fc70	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee60,00c2fc70)
+delete	??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ	00c3b6b0	00c2f270	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f270,00c2fc70,00c3b6b0)
+delete	??1CUnprovenTransferRecord_00C3B850@@QAE@XZ	00c3b840	00c2f030	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f030,00c2f7d0,00c3b840)
+delete	??1CUnprovenTransferRecord_00C3B970@@QAE@XZ	00c3b960	00c2f150	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f150,00c2fa20,00c3b960)
+rewitness	??ACAutoDeleteArray_00c3b7a0@@QAEAAKK@Z	00c2ebc0	00c31660	respell_batch C_BANKREC_1: the witness is respelt; 1 binders remain
+delete	??_7CUnprovenTransferVisitor_00C2ED90@@6B@	012b497c	00c2ee20	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee20)
+delete	??_7CUnprovenTransferVisitor_00C2EDC0@@6B@	012b4984	00c2ee40	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee40)
+delete	??_7CUnprovenTransferVisitor_00C2EDF0@@6B@	012b498c	00c2ee60	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee60)
+delete	??_7CVtable_012b4964@@6B@	012b4964	00c2f440	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f440)
+delete	??_7CVtable_012b496c@@6B@	012b496c	00c2f460	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f460)
+delete	??_7CVtable_012b4974@@6B@	012b4974	00c2f480	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f480)
+delete	??_7T@@6B@	012b4964	00c2f3b0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f3b0)
+delete	??_7T@@6B@	012b496c	00c2f3e0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f3e0)
+delete	??_7T@@6B@	012b4974	00c2f410	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f410)
+delete	?At@CResourceItems_00c3b710@@QAEPAPAXK@Z	00c2ebc0	00c3b710	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b710)
+delete	?CLandscapeBackgroundPatch_dtor_00c2f3b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2f3b0	00c2f3c0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f3c0)
+delete	?CLandscapeBackgroundPatch_dtor_00c2f3e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2f3e0	00c2f3f0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f3f0)
+delete	?Dtor_00c2f410@T@@QAEXXZ	00c2f410	00c2f420	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f420)
+delete	?Dtor_00c3b6b0@T@@QAEXXZ	00c3b6b0	00c2eff0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2eff0)
+delete	?Dtor_00c3b840@T@@QAEXXZ	00c3b840	00c2ef90	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ef90)
+delete	?Dtor_00c3b960@T@@QAEXXZ	00c3b960	00c2efc0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2efc0)
+delete	?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z	00c31b60	00c31b60	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c31b60)
+delete	?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z	00c31b70	00c31b70	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c31b70)
+delete	?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z	00c31b80	00c31b80	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c31b80)
+delete	?IsReading@CPKSerialiseParser_00c3b7a0@@QAE_NXZ	00c31960	00c3b7a0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b7a0)
+delete	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAEPAVCUnprovenTransferRecord_00C3B7A0@@XZ	00c2f2b0	00c2fc70	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2fc70)
+delete	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B850@@@@QAEPAVCUnprovenTransferRecord_00C3B850@@XZ	00c2f070	00c2f7d0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f7d0)
+delete	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B970@@@@QAEPAVCUnprovenTransferRecord_00C3B970@@XZ	00c2f190	00c2fa20	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2fa20)
+rewitness	?Resize@CAutoDeleteArray_00c3b7a0@@QAEXK@Z	00c31810	00c31660	respell_batch C_BANKREC_1: the witness is respelt; 1 binders remain
+delete	?Resize@CResourceItems_00c3b710@@QAEXK@Z	00c31810	00c3b710	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b710)
+delete	?ScalarDeletingDestructor_00c2ef90@T@@QAEPAXI@Z	00c2ef90	00c2ef90	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ef90)
+delete	?ScalarDeletingDestructor_00c2efc0@T@@QAEPAXI@Z	00c2efc0	00c2efc0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2efc0)
+delete	?ScalarDeletingDestructor_00c2eff0@T@@QAEPAXI@Z	00c2eff0	00c2eff0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2eff0)
+delete	?ScalarDeletingDestructor_00c2f420@T@@QAEPAXI@Z	00c2f420	00c2f420	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2f420)
+delete	?Serialise@CPKSerialiseParser_00c3b7a0@@QAE_NAAK@Z	00c31b50	00c3b7a0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b7a0)
+delete	?Serialise@CPKSerialiseParser_00c3b7a0@@QAE_NAAUCString_00c3b7a0@@@Z	00c31b90	00c3b7a0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b7a0)
+delete	?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAG@Z	00c31b70	00c3b850	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b850)
+delete	?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAK@Z	00c31b50	00c3b850	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b850)
+delete	?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAM@Z	00c31b60	00c3b850	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b850)
+delete	?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAUCString_00c3b850@@@Z	00c31b90	00c3b850	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b850)
+delete	?Transfer@CPKSubRecordA@@QAE_NAAUPKSerialiseCParser@@@Z	00c2f7d0	00c2ee80	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee80)
+delete	?Transfer@CPKSubRecordB@@QAE_NAAUPKSerialiseCParser@@@Z	00c2fa20	00c2ee80	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee80)
+delete	?Transfer@CPKSubRecordC@@QAE_NAAUPKSerialiseCParser@@@Z	00c2fc70	00c2ee80	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee80)
+delete	?TransferFloat@CArchive@X_00c3b970@@QAE_NAAM@Z	00c31b80	00c3b970	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b970)
+delete	?TransferInt@CArchive@X_00c3b970@@QAE_NAAJ@Z	00c31b60	00c3b970	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b970)
+delete	?TransferShort@CArchive@X_00c3b970@@QAE_NAAG@Z	00c31b70	00c3b970	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b970)
+delete	?TransferString@CArchive@X_00c3b970@@QAE_NAAUCString@2@@Z	00c31b90	00c3b970	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b970)
+delete	?TransferUInt@CArchive@X_00c3b970@@QAE_NAAK@Z	00c31b50	00c3b970	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c3b970)
+delete	?TransferVersion@PKSerialiseCParser@@QAE_NK@Z	00c31d40	00c2ee80	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ee80)
+delete	?Transfer_00C3B7A0@CUnprovenTransferRecord_00C3B7A0@@QAE_NPAVPKSerialiseCParser@@@Z	00c3b7a0	00c2edf0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2edf0,00c2fc70)
+delete	?Transfer_00C3B850@CUnprovenTransferRecord_00C3B850@@QAE_NPAVPKSerialiseCParser@@@Z	00c3b850	00c2ed90	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2ed90,00c2f7d0)
+delete	?Transfer_00C3B970@CUnprovenTransferRecord_00C3B970@@QAE_NPAVPKSerialiseCParser@@@Z	00c3b970	00c2edc0	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c2edc0,00c2fa20)
+delete	?bil_helper@@YGXPAXH@Z	00c31b30	00c31b60	respell_batch C_BANKREC_1: every binder of this spelling is respelt (00c31b60,00c31b70,00c31b80)
+add	?Visit@CSampleHeaderWriter@@UAEXPAUSSampleHeader@@@Z	00c2ed90	00c2ed90	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ed90
+add	?Serialise@SSampleHeader@@QAE_NAAUPKSerialiseCParser@@@Z	00c3b850	00c2ed90	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ed90
+add	?Visit@CDriverRecordWriter@@UAEXPAUSDriverRecord@@@Z	00c2edc0	00c2edc0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2edc0
+add	?Serialise@SDriverRecord@@QAE_NAAUPKSerialiseCParser@@@Z	00c3b970	00c2edc0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2edc0
+add	?Visit@CEventRecordWriter@@UAEXPAUCEventRecord@@@Z	00c2edf0	00c2edf0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2edf0
+add	?Serialise@CEventRecord@@QAE_NAAUPKSerialiseCParser@@@Z	00c3b7a0	00c2edf0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2edf0
+add	??0CSampleHeaderWriter@@QAE@PAUPKSerialiseCParser@@@Z	00c2ee20	00c2ee20	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee20
+add	??_7CSampleHeaderWriter@@6B@	012b497c	00c2ee20	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee20
+add	??0CDriverRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z	00c2ee40	00c2ee40	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee40
+add	??_7CDriverRecordWriter@@6B@	012b4984	00c2ee40	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee40
+add	??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z	00c2ee60	00c2ee60	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee60
+add	??_7CEventRecordWriter@@6B@	012b498c	00c2ee60	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee60
+add	?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z	00c2f7d0	00c2ee80	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee80
+add	?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	00c2fa20	00c2ee80	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee80
+add	?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	00c2fc70	00c2ee80	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee80
+add	?TransferVersion@PKSerialiseCParser@@QAEEK@Z	00c31d40	00c2ee80	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ee80
+add	??_GSSampleHeader@@QAEPAXI@Z	00c2ef90	00c2ef90	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2ef90
+add	??_GSDriverRecord@@QAEPAXI@Z	00c2efc0	00c2efc0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2efc0
+add	??_GCEventRecord@@QAEPAXI@Z	00c2eff0	00c2eff0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2eff0
+add	??1?$PKCAutoDelete@USSampleHeader@@@@QAE@XZ	00c2f030	00c2f030	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f030
+add	?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ	00c2f070	00c2f070	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f070
+add	??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ	00c2f150	00c2f150	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f150
+add	?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ	00c2f190	00c2f190	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f190
+add	??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ	00c2f270	00c2f270	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f270
+add	?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ	00c2f2b0	00c2f2b0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f2b0
+add	??1CSampleHeaderWriter@@UAE@XZ	00c2f3b0	00c2f3b0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f3b0
+add	??_7CSampleHeaderVisitor@@6B@	012b4964	00c2f3b0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f3b0
+add	??_GCSampleHeaderWriter@@UAEPAXI@Z	00c2f3c0	00c2f3c0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f3c0
+add	??1CDriverRecordWriter@@UAE@XZ	00c2f3e0	00c2f3e0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f3e0
+add	??_7CDriverRecordVisitor@@6B@	012b496c	00c2f3e0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f3e0
+add	??_GCDriverRecordWriter@@UAEPAXI@Z	00c2f3f0	00c2f3f0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f3f0
+add	??1CEventRecordWriter@@UAE@XZ	00c2f410	00c2f410	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f410
+add	??_7CEventRecordVisitor@@6B@	012b4974	00c2f410	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f410
+add	??_GCEventRecordWriter@@UAEPAXI@Z	00c2f420	00c2f420	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f420
+add	??_GCSampleHeaderVisitor@@UAEPAXI@Z	00c2f440	00c2f440	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f440
+add	??_GCDriverRecordVisitor@@UAEPAXI@Z	00c2f460	00c2f460	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f460
+add	??_GCEventRecordVisitor@@UAEPAXI@Z	00c2f480	00c2f480	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f480
+add	??0SSampleHeader@@QAE@XZ	00c3b930	00c2f7d0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2f7d0
+add	??0SDriverRecord@@QAE@XZ	00c3baf0	00c2fa20	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2fa20
+add	??0CEventRecord@@QAE@XZ	00c3b690	00c2fc70	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c2fc70
+add	?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z	00c31810	00c31810	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c31810
+add	?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z	00c31b60	00c31b60	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c31b60
+add	?TransferShort@PKSerialiseCParser@@QAE_NPAG@Z	00c31b70	00c31b70	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c31b70
+add	?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z	00c31b80	00c31b80	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c31b80
+add	??1?$PKCAutoDeleteArray@K@@QAE@XZ	00c3b650	00c3b650	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c3b650
+add	?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z	00c31b90	00c3b7a0	respell_batch C_BANKREC_1: the PDB spelling, bound by 00c3b7a0
