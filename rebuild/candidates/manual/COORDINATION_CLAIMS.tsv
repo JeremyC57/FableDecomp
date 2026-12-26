@@ -5709,3 +5709,4 @@ date	account	item	kind	status	note
 2026-12-26	A	0099f450	naming	claimed	E4_VARS_2 (editor ED4): CCharString::NullChar
 2026-12-26	A	00995f50	naming	released	back to C: left out of E4_VARS_2, its class table 0x0123675C has a made-up first slot (class table work)
 2026-12-26	A	rebuild/include/engine/CBulletTimeManager.h	naming	released	not needed in E4_VARS_2 (editor ED4); asked for again with 0x00419680, log 26 Dec
+2026-12-26	C	00995f50	naming	claimed	given by A (log 26 Dec 03:05): class table 0x0123675C with a made-up first slot; table work of C
