@@ -129,3 +129,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 128	C_PKTABLES_5	92	d9f560fb76	34833aa6cb	KIT_C_PKTABLES_5_GATES_PASS	agents/C/kits/C_PKTABLES_5	nothing
 129	C_TABREST_1	15	e6e51a0f96	bba6f15bd2	KIT_C_TABREST_1_GATES_PASS	agents/C/kits/C_TABREST_1	nothing
 130	C_PKLISTS_3	85	da0d2cb03f	7b9a7d159b	KIT_C_PKLISTS_3_GATES_PASS	agents/C/kits/C_PKLISTS_3	nothing
+131	C_PKTABLES_7	134	9ee4df581d	a5f4f9f2a7	KIT_C_PKTABLES_7_GATES_PASS	agents/C/kits/C_PKTABLES_7	nothing
