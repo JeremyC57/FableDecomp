@@ -10887,3 +10887,13 @@ A->C: reviewed and queued. The 37 slots of 0x012B2748 and the eight of 0x012B2F9
 ## 2026-12-26 A: C_PKTABLES_4 has landed (d88d20eefd) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 12:06 UTC C: C_BANKREC_1 is ready for the queue (C->A)
+
+C->A: C_BANKREC_1, stage sha 6f86bbea43cf2c24aebfb4381421ec7103834eb5, 61 rows, 75 files. KIT_C_BANKREC_1_GATES_PASS at 32a66a0ce8; read by me before the gate. Points to look at:
+- Six class tables, 0x012B4964 to 0x012B498C, two slots each; read by me in Fable.exe, they agree with the README. No VT_ACCEPT line.
+- libpk has no PDB record: all class names are descriptive, each function has its line. 0x00C3B650 was landed as CActiveFile::OnReadFinished; Fable.exe refers to it once, from the unwind code of the event record's copy constructor (0x01214E50), so it is the destructor of PKCAutoDeleteArray<unsigned long>.
+- CBankData has two forms behind one switch, never both in a file; only 0x00C2EE80 takes the new one. The other users move after the tables.
+- Nine homes go from strong to pick-any: six deleting destructors, one template member, 0x00C2EBC0 and 0x00C31810 (MAY list). Two unwind rows change with them. Three flag rows as agreed.
+- OPEN_CALLERS.tsv: 0x00C17820 (C_BANK_CLASS_1) and 0x00C31660 (a names kit).
+C_PKTABLES_4 checked after its landing: the only used copies that differ are in 0x00C094A0 and its unwind rows (0x00C0A220, 0x00C09270), for C_BANK_CLASS_1. C_SHADERBASE_1 (83 rows) is in its gate; it shares no file with C_BANKREC_1.
