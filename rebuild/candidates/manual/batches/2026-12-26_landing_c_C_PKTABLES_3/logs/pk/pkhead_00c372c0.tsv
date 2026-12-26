@@ -1,0 +1,13 @@
+# leaf ??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRoot_00c372c0@@QAE@PAUCNode_00c372c0@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c372c0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CContainer_00c372c0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L407
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CContainer_00c372c0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c372c0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L424
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c372c0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRange_00c372c0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L441
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L439
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z

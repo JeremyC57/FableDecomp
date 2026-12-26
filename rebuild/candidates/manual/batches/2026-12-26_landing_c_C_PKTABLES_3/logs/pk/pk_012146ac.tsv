@@ -1,0 +1,24 @@
+# leaf ??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDefinition@CAmbientSource@@QBEABQAXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetSoundControls@@YAAAVCSoundControlList@@PBVPKCDeferredBank@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSoundControl@@QAE@XZ
+EQ	EQ	00c37f40	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@VCAmbientSource@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@VCAmbientSource@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c38040	b,c	pickany	30	30	n	n	??_G?$PKCTRList@VCAmbientSource@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c38060	a2,b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+EQ	EQ	00c38240	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z
+EQ	EQ	00c38260	b,c	pickany	79	79	n	n	??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4983
+EQ	EQ	01214718	a2	static	10	-	n	n	__ehhandler$??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+EQ	EQ	00c382b0	a,a2,b,c	pickany	73	73	y	y	??1CAmbientSourceList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L5012
+EQ	EQ	01214738	a2	static	10	-	n	y	__ehhandler$??1CAmbientSourceList@@UAE@XZ
+EQ	EQ	00c38300	b,c	pickany	30	30	n	y	??_GCAmbientSourceList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L5040
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L5046
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L5041
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z

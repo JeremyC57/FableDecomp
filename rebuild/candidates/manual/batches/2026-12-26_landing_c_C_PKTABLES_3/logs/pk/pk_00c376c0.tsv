@@ -1,0 +1,20 @@
+# leaf ??_GCResourceWorldList@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c2acb0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c37460	a2,b,c	pickany	7	7	n	n	??1?$PKCTRUnkeyedList@UCResourceWorld@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCResourceWorld@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2af00	t	pickany	30	30	n	n	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+EQ	EQ	00c37470	a,b,c	pickany	73	73	y	y	??1CResourceWorldList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1036
+EQ	EQ	012145e8	a2	static	10	-	n	y	__ehhandler$??1CResourceWorldList@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRUnkeyedList@UCResourceWorld@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c37700	b,c	pickany	30	30	n	n	??_G?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEPAXI@Z
+EQ	EQ	00c37720	b,c	pickany	79	79	n	n	??0CResourceWorldList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1082
+EQ	EQ	01214648	a2	static	10	-	n	n	__ehhandler$??0CResourceWorldList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCResourceWorldList@?A0xa23a1cb6@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1109
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1135
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCResourceWorldList@?A0xa23a1cb6@@YAXXZ

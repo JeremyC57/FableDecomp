@@ -1,0 +1,22 @@
+# leaf ??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c2b170	a	pickany	7	7	y	y	??1CRoot_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerA_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L565
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerA_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerB_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L582
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerB_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerC_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L595
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerC_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerD_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L608
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerD_00c2a9b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L621
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L622
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L623
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L626
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L637
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L648
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L659
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ

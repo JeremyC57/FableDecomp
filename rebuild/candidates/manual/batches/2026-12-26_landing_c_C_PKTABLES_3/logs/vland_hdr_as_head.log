@@ -1,0 +1,99 @@
+addr       parity           behav  name
+00c15090   WARN STANDIN_LEAF ??_GCInstanceRegistry@@QAEPAXI@Z (catalog CInstanceRegistry::`scalar_deleting_destructor'; names another function)
+00c15090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2b8d0   WARN STANDIN_LEAF ??_G?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z (catalog PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::`scalar_deleting_destructor'; names another function)
+00c2b8d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c303a0   WARN STANDIN_LEAF ??_GCSampleHeaderList@@UAEPAXI@Z (catalog CSampleHeaderList::`scalar_deleting_destructor'; names another function)
+00c303a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c30db0   WARN STANDIN_LEAF ??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z (catalog PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::`scalar_deleting_destructor'; names another function)
+00c30db0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c36b50   WARN STANDIN_LEAF ??_GCAllocationRegistry@@UAEPAXI@Z (catalog CAllocationRegistry::`scalar_deleting_destructor'; names another function)
+00c36b50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c37a10   MATCH            PASS   SetUserGain
+00c37a90   RELOCATION_MATCH PASS   GetPosition
+00c38240   WARN STANDIN_LEAF ??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z (catalog PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::`scalar_deleting_destructor'; names another function)
+00c38240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3b090   WARN STANDIN_LEAF ??_GCDriverIndexList@@UAEPAXI@Z (catalog CDriverIndexList::`scalar_deleting_destructor'; names another function)
+00c3b090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c47cf0   WARN STANDIN_LEAF ??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z (catalog PKCTRUnkeyedList<CAmbientChannel>::`scalar_deleting_destructor'; names another function)
+00c47cf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01213fb4   RELOCATION_MATCH PASS   Unwind@01213fb4
+012146a4   RELOCATION_MATCH PASS   Unwind@012146a4
+
+WINS: 12
+  00c15090 RELOCATION_MATCH CInstanceRegistry::??_GCInstanceRegistry@@QAEPAXI@Z
+  00c2b8d0 RELOCATION_MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::??_G?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z
+  00c303a0 RELOCATION_MATCH CSampleHeaderList::??_GCSampleHeaderList@@UAEPAXI@Z
+  00c30db0 RELOCATION_MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z
+  00c36b50 RELOCATION_MATCH CAllocationRegistry::??_GCAllocationRegistry@@UAEPAXI@Z
+  00c37a10 MATCH CSoundEmitter::?SetUserGain@CSoundEmitter@@UAEXPAUCSoundEventManager@@M@Z
+  00c37a90 RELOCATION_MATCH CSoundEmitter::?GetPosition@CSoundEmitter@@UAEMPAUCSoundEventManager@@PAJ@Z
+  00c38240 RELOCATION_MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z
+  00c3b090 RELOCATION_MATCH CDriverIndexList::??_GCDriverIndexList@@UAEPAXI@Z
+  00c47cf0 RELOCATION_MATCH PKCTRUnkeyedList<CAmbientChannel>::??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z
+  01213fb4 RELOCATION_MATCH _global::Unwind@01213fb4
+  012146a4 RELOCATION_MATCH _global::Unwind@012146a4
+addr       parity           behav  name
+00c2b640   WARN STANDIN_LEAF ??_GCResourceSoundList@@UAEPAXI@Z (catalog CResourceSoundList::`scalar_deleting_destructor'; names another function)
+00c2b640   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2c460   WARN STANDIN_LEAF ??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z (catalog PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::`scalar_deleting_destructor'; names another function)
+00c2c460   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c30550   WARN RELOC_NAME: ??1SSampleHeader@@QAE@XZ -> 00c3b840 labelled 'CUnprovenTransferRecord_00C3B850::~CUnprovenTransferRecord_00C3B850'
+00c30550   RELOCATION_MATCH PASS   ~CRecordList
+00c30e70   WARN STANDIN_LEAF ??_GCLoadMessageList@@UAEPAXI@Z (catalog CLoadMessageList::`scalar_deleting_destructor'; names another function)
+00c30e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c37700   WARN STANDIN_LEAF ??_G?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEPAXI@Z (catalog PKCTRUnkeyedList<CResourceWorld>::`scalar_deleting_destructor'; names another function)
+00c37700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c37a30   RELOCATION_MATCH PASS   EventRelease
+00c37c90   RELOCATION_MATCH PASS   CSoundEmitter
+00c38330   MATCH            PASS   CEmitterKey
+00c45640   WARN STANDIN_LEAF ??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z (catalog PKCTRUnkeyedList<CSoundResource>::`scalar_deleting_destructor'; names another function)
+00c45640   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01213eb0   RELOCATION_MATCH PASS   Unwind@01213eb0
+01213fbc   RELOCATION_MATCH PASS   Unwind@01213fbc
+012146ac   RELOCATION_MATCH PASS   Unwind@012146ac
+
+WINS: 12
+  00c2b640 RELOCATION_MATCH CResourceSoundList::??_GCResourceSoundList@@UAEPAXI@Z
+  00c2c460 RELOCATION_MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z
+  00c30550 RELOCATION_MATCH CRecordList<SSampleHeader>::??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+  00c30e70 RELOCATION_MATCH CLoadMessageList::??_GCLoadMessageList@@UAEPAXI@Z
+  00c37700 RELOCATION_MATCH PKCTRUnkeyedList<CResourceWorld>::??_G?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEPAXI@Z
+  00c37a30 RELOCATION_MATCH CSoundEmitter::?EventRelease@CSoundEmitter@@UAEXPAUCSoundEventManager@@@Z
+  00c37c90 RELOCATION_MATCH CSoundEmitter::??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+  00c38330 MATCH CEmitterKey::??0CEmitterKey@@QAE@PAUCEmitterSource@@J@Z
+  00c45640 RELOCATION_MATCH PKCTRUnkeyedList<CSoundResource>::??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z
+  01213eb0 RELOCATION_MATCH _global::Unwind@01213eb0
+  01213fbc RELOCATION_MATCH _global::Unwind@01213fbc
+  012146ac RELOCATION_MATCH _global::Unwind@012146ac
+addr       parity           behav  name
+00c2b660   WARN STANDIN_LEAF ??_GCResourceKeyIndex@@UAEPAXI@Z (catalog CResourceKeyIndex::`scalar_deleting_destructor'; names another function)
+00c2b660   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2c570   WARN STANDIN_LEAF ??_GCEmitterSourceIndex@@UAEPAXI@Z (catalog CEmitterSourceIndex::`scalar_deleting_destructor'; names another function)
+00c2c570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c30940   RELOCATION_MATCH PASS   ~CLoadLog
+00c36a90   WARN STANDIN_LEAF ??_G?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAXI@Z (catalog PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::`scalar_deleting_destructor'; names another function)
+00c36a90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c37a00   RELOCATION_MATCH PASS   EventStop
+00c37a40   MATCH            PASS   Set3DPosition
+00c37f20   WARN STANDIN_LEAF ??_GCCreateEntryVisitor@@UAEPAXI@Z (catalog CCreateEntryVisitor::`scalar_deleting_destructor'; names another function)
+00c37f20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3afd0   WARN STANDIN_LEAF ??_G?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z (catalog PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::`scalar_deleting_destructor'; names another function)
+00c3afd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c457c0   WARN STANDIN_LEAF ??_GCAmbientSoundList@@UAEPAXI@Z (catalog CAmbientSoundList::`scalar_deleting_destructor'; names another function)
+00c457c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01213eb8   RELOCATION_MATCH PASS   Unwind@01213eb8
+01214699   RELOCATION_MATCH PASS   Unwind@01214699
+
+WINS: 11
+  00c2b660 RELOCATION_MATCH CResourceKeyIndex::??_GCResourceKeyIndex@@UAEPAXI@Z
+  00c2c570 RELOCATION_MATCH CEmitterSourceIndex::??_GCEmitterSourceIndex@@UAEPAXI@Z
+  00c30940 RELOCATION_MATCH CLoadLog::??1CLoadLog@@QAE@XZ
+  00c36a90 RELOCATION_MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::??_G?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAXI@Z
+  00c37a00 RELOCATION_MATCH CSoundEmitter::?EventStop@CSoundEmitter@@UAEXPAUCSoundEventManager@@@Z
+  00c37a40 MATCH CSoundEmitter::?Set3DPosition@CSoundEmitter@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+  00c37f20 RELOCATION_MATCH CCreateEntryVisitor::??_GCCreateEntryVisitor@@UAEPAXI@Z
+  00c3afd0 RELOCATION_MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::??_G?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+  00c457c0 RELOCATION_MATCH CAmbientSoundList::??_GCAmbientSoundList@@UAEPAXI@Z
+  01213eb8 RELOCATION_MATCH _global::Unwind@01213eb8
+  01214699 RELOCATION_MATCH _global::Unwind@01214699

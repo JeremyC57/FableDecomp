@@ -1,0 +1,9 @@
+LEAFEQ_EH HOME_CHANGE 00c2c480 NODUPLICATES -> ANY (inline constructor of a list class of libpk (table 0x012B45E8); Fable.exe has it inline in 0x00C2BD90 (MAY list, A 2026-12-25))
+LEAFEQ_EH funclet: label $L340 in HEAD, $L1863 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CMember_00c194f0@@QAE@PAX@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CVtable_012b45e8@@QAE@PAX@Z -> ??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??1CVtable_012b45e8_Base@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CVtable_012b45e8@@6B@ -> ??_7CEmitterSourceIndex@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CVtable_012b45e8@@QAE@PAX@Z -> __ehhandler$??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 16 in new
+LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)

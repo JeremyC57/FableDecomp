@@ -1,0 +1,7 @@
+  NEW_OK ??_7CResourceKeyIndex@@6B@ 012b42b0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c2b380
+  GONE_OK ??_7CVtable_012b42b0@@6B@ -> ??_7CResourceKeyIndex@@6B@ 012b42b0 in 00c2b380
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@6B@ retail 012b43d0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b43d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b43d0 from the landed bindings; stored by the instruction at 00c2b879 | BAD the address 012b43d0 
+  STOP NEW_WRONG ??_7?$PKCTRList@UCResourceWorld@@@@6B@: ??_7?$PKCTRList@UCResourceWorld@@@@6B@ retail 012b41d0 slots 16 BAD notes 0 | BINDING_BY_KIT 012b41d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b41d0 from the landed bindings; stored by the instruction at 00c2ae16 | BAD the address 012b41d0 is no landed class table: onl
+VTBETTER 012136f0 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2

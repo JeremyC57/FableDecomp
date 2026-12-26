@@ -1,0 +1,12 @@
+LEAFEQ_SITE 01213848 section 1 +0x17: ??1CContainerBase_00c2be10@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ, retail 0x00c2c0c0; elsewhere ??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L577 in HEAD, $L2762 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CContainerA_00c2be10@@QAE@XZ -> ??1CEmitterSourceIndex@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerBase_00c2be10@@QAE@XZ -> ??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ -> ??1CInstanceRegistry@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c2be10@@6B@ -> ??_7CEmitterSourceIndex@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c2be10@@6B@ -> ??_7CEmitterKeyIndex@@6B@
+LEAFEQ_EH map line used: ??_7CContainerBase_00c2be10@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ -> __ehhandler$??1CInstanceRegistry@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 11 in new
+LEAFEQ PASS (--eh: leaf 124 bytes, 2 tied and 0 named sections, 89 bytes, 19 relocations, 7 map lines used)

@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L409 in HEAD, $L1532 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z -> ??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z
+LEAFEQ_EH map line used: ??1CCreateEntryVisitor_00c37c40@@UAE@XZ -> ??1CCreateEntryVisitor@@UAE@XZ
+LEAFEQ_EH map line used: ?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ -> ?CreateEntriesForSource@CSoundEmitter@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ -> __ehhandler$?CreateEntriesForSource@CSoundEmitter@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 8 in new
+LEAFEQ PASS (--eh: leaf 75 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 4 map lines used)

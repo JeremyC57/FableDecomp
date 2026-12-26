@@ -1,0 +1,7 @@
+  NEW_OK ??_7?$PKCTRList@USSampleHeader@@@@6B@ 012b4998
+  NEW_OK ??_7CSampleHeaderList@@6B@ 012b4b48
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainer_00c304f0@@6B@ -> ??_7CSampleHeaderList@@6B@ 012b4b48 in 00c304f0
+  GONE_OK ??_7CRoot_00c304f0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c304f0 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b4a70 slots 18 BAD notes 0 | BINDING_BY_KIT 012b4a70: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4a70 from the landed bindings; stored by the instruction at 00c2fec9 | BAD the address 012b4a70 i
+VTBETTER 01213e90 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1

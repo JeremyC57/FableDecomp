@@ -1,0 +1,21 @@
+# leaf ??1CSampleHeaderList@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetNumber@SSampleHeader@@QBEABKXZ
+EQ	EQ	00c2f380	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@USSampleHeader@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c2f970	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+EQ	EQ	00c2f4a0	c	pickany	18	18	n	n	??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2f590	b,c	pickany	30	30	n	n	??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2033
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSampleHeaderList@@UAE@XZ
+EQ	EQ	00c303a0	b,c	pickany	30	30	n	y	??_GCSampleHeaderList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2fff0	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c30400	b,c	pickany	79	79	n	n	??0CSampleHeaderList@@QAE@J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2079
+EQ	EQ	01213e38	a2	static	10	-	n	n	__ehhandler$??0CSampleHeaderList@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCSampleHeaderList@?A0xc95914c9@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2106
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2132
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCSampleHeaderList@?A0xc95914c9@@YAXXZ

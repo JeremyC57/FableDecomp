@@ -12,11 +12,30 @@ struct CAmbientOwnerView {                              // the set that owns the
     unsigned long       Unrecovered10;                  // +0x10
     float               m_position[3];                  // +0x14
 };
+#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME             // opt-in (kit C_PKTABLES_3, row 0x00C37990): constructor, destructor and the lists with their classes
+#include "libpk/CAmbientTriggerLists.h"
+class CSoundEmitter;                                    // the object that CAmbientOwnerView shows a part of (libpk/CSoundEmitter.h)
+#endif
 class CAmbientSource {
 public:
+#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
+    CAmbientSource(CSoundEmitter* owner, void* definition);   // 0x00C47340
+    ~CAmbientSource();                                  // 0x00C473F0
+    void CreateTriggers();                              // 0x00C47050
+    void CreateChannels();                              // 0x00C470E0
+    void ClearTriggers();                               // 0x00C47170
+    void ClearChannels();                               // 0x00C471C0
+    CSoundEmitter* m_pOwner;                            // +0x00
+#else
     CAmbientOwnerView* m_pOwner;                        // +0x00
+#endif
     void*              m_pDefinition;                   // +0x04
+#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
+    CAmbientTriggerList m_triggers;                     // +0x08
+    CAmbientChannelList m_channels;                     // +0x38
+#else
     CDueListView       m_triggers;                      // +0x08 waiting triggers (CAmbientTrigger)
+#endif
     float GetVolume();                                  // 0x00C46F40
 #ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIST_KEY
     void* const& GetDefinition() const { return m_pDefinition; }        // opt-in: the key of CAmbientSourceList (libpk/CAmbientSourceList.h)

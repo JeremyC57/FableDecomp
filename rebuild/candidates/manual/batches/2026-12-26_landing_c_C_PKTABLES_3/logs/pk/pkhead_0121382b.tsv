@@ -1,0 +1,19 @@
+# leaf ??0CTCDiceGame_00c2bd90@@QAE@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRoot_00c2bd90@@QAE@PAUCNode_00c2bd90@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CContainerA_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L380
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CContainerA_00c2bd90@@QAE@XZ
+EQ	EQ	00c2c4d0	a	pickany	73	73	y	y	??1CContainerA_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L397
+EQ	EQ	012138d8	a2	static	10	-	n	y	__ehhandler$??1CContainerA_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CContainerB_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L410
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CContainerB_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerB_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L423
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerB_00c2bd90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L439
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L436
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L450
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CTCDiceGame_00c2bd90@@QAE@PAX@Z

@@ -1,0 +1,14 @@
+# leaf ??1CLoadLog@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CLoadMessage@@QAE@XZ
+EQ	EQ	00c30ab0	b,c	pickany	7	7	n	n	??1?$PKCTRList@UCLoadMessage@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCLoadMessage@@QAEPAXI@Z
+EQ	EQ	00c30bd0	b,c	pickany	7	7	n	n	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ
+EQ	EQ	00c30e20	a2,b,c	pickany	73	73	n	y	??1CLoadMessageList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L786
+EQ	EQ	01214018	a2	static	10	-	n	y	__ehhandler$??1CLoadMessageList@@UAE@XZ
+EQ	EQ	00c30e70	b,c	pickany	30	30	n	y	??_GCLoadMessageList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L822
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L834
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CLoadLog@@QAE@XZ

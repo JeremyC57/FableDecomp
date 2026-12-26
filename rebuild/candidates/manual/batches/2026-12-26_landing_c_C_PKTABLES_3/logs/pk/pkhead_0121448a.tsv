@@ -1,0 +1,8 @@
+# leaf ??1CResourceMapOwner_00c36590@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CContainerRoot_00c36590@@QAE@XZ
+EQ	EQ	00c36b00	a	pickany	73	73	y	y	??1CContainer_00c36590@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L583
+EQ	EQ	012144f8	a2	static	10	-	n	y	__ehhandler$??1CContainer_00c36590@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L600
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L602
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CResourceMapOwner_00c36590@@QAE@XZ

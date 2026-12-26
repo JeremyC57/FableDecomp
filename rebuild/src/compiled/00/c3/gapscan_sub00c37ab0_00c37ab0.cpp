@@ -1,9 +1,11 @@
-// Leaf: ?ReturnTrue_00c37ab0@T@@QAE_NH@Z
-// Name: ReturnTrue_00c37ab0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnTrue) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns true. __fastcall this=ecx.
-struct T { bool ReturnTrue_00c37ab0(int a0); };
-bool T::ReturnTrue_00c37ab0(int a0) { return true; }
+// CSoundEmitter::QueryPlaying(CSoundEventManager* manager) -- always true
+// Leaf: ?QueryPlaying@CSoundEmitter@@UAE_NPAUCSoundEventManager@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37AB0, 5 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 11 of the table 0x012B5370. Class: libpk/CSoundEmitter.h.
+// Naming (kit C_PKTABLES_3, 2026-12-25): the self was ?ReturnTrue_00c37ab0@T@@QAE_NH@Z.
+#include "libpk/CSoundEmitter.h"
+
+bool CSoundEmitter::QueryPlaying(CSoundEventManager* manager)
+{
+    return true;
+}

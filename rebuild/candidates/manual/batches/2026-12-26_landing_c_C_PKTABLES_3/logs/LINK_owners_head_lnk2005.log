@@ -1,0 +1,107 @@
+00c2ace0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c2acf0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c2b170.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c2b640.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c2b660.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c2b8d0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c2bfa0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c2c0c0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c2c460.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c2c570.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c2f970.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c303a0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c30bd0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c30db0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c30e70.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c368b0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c36a90.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c36b50.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c37460.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c37700.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c37f10.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c37f20.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c38060.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c38240.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c3ade0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c3afd0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c3b090.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c452c0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c45640.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c457c0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+00c478d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2acd0.obj
+00c47cf0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15090.obj
+012135cf.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+012135d7.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+012135e2.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+012135ea.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+012135f5.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+012135fd.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+01213608.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a8c0::CTCDPhysicalObstruction_00c2a8c0(void *,void *)" (??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z) already defined in 00c2a8c0.obj
+0121361a.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+01213625.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+01213630.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+0121363b.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+01213643.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+0121364b.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+01213653.obj : error LNK2005: "public: __thiscall CTCDPhysicalObstruction_00c2a9b0::~CTCDPhysicalObstruction_00c2a9b0(void)" (??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ) already defined in 00c2a9b0.obj
+012136d0.obj : error LNK2005: "public: __thiscall CVtable_012b4268::~CVtable_012b4268(void)" (??1CVtable_012b4268@@QAE@XZ) already defined in 00c2b220.obj
+012136f0.obj : error LNK2005: "public: __thiscall CVtable_012b42b0::~CVtable_012b42b0(void)" (??1CVtable_012b42b0@@QAE@XZ) already defined in 00c2b380.obj
+01213710.obj : error LNK2005: "public: __thiscall CVtable_012b42f8::~CVtable_012b42f8(void)" (??1CVtable_012b42f8@@QAE@XZ) already defined in 00c2b4e0.obj
+01213730.obj : error LNK2005: "public: __thiscall CVtable_012b4460::CVtable_012b4460(void *)" (??0CVtable_012b4460@@QAE@PAX@Z) already defined in 00c2b8f0.obj
+01213750.obj : error LNK2005: "public: __thiscall CVtable_012b4460::~CVtable_012b4460(void)" (??1CVtable_012b4460@@QAE@XZ) already defined in 00c2b940.obj
+01213770.obj : error LNK2005: "public: __thiscall CVtable_012b4268::CVtable_012b4268(void *)" (??0CVtable_012b4268@@QAE@PAX@Z) already defined in 00c2b990.obj
+01213790.obj : error LNK2005: "public: __thiscall CVtable_012b42b0::CVtable_012b42b0(void *)" (??0CVtable_012b42b0@@QAE@PAX@Z) already defined in 00c2b9e0.obj
+012137b0.obj : error LNK2005: "public: __thiscall CVtable_012b42f8::CVtable_012b42f8(void *)" (??0CVtable_012b42f8@@QAE@PAX@Z) already defined in 00c2ba30.obj
+01213823.obj : error LNK2005: "public: __thiscall CTCDiceGame_00c2bd90::CTCDiceGame_00c2bd90(void *)" (??0CTCDiceGame_00c2bd90@@QAE@PAX@Z) already defined in 00c2bd90.obj
+0121382b.obj : error LNK2005: "public: __thiscall CTCDiceGame_00c2bd90::CTCDiceGame_00c2bd90(void *)" (??0CTCDiceGame_00c2bd90@@QAE@PAX@Z) already defined in 00c2bd90.obj
+01213836.obj : error LNK2005: "public: __thiscall CTCDiceGame_00c2bd90::CTCDiceGame_00c2bd90(void *)" (??0CTCDiceGame_00c2bd90@@QAE@PAX@Z) already defined in 00c2bd90.obj
+01213848.obj : error LNK2005: "public: __thiscall CLineCountedMemoryDataOutputStream_00c2be10::~CLineCountedMemoryDataOutputStream_00c2be10(void)" (??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ) already defined in 00c2be10.obj
+01213853.obj : error LNK2005: "public: __thiscall CLineCountedMemoryDataOutputStream_00c2be10::~CLineCountedMemoryDataOutputStream_00c2be10(void)" (??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ) already defined in 00c2be10.obj
+0121385b.obj : error LNK2005: "public: __thiscall CLineCountedMemoryDataOutputStream_00c2be10::~CLineCountedMemoryDataOutputStream_00c2be10(void)" (??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ) already defined in 00c2be10.obj
+01213890.obj : error LNK2005: "public: __thiscall CVtable_012b4510::~CVtable_012b4510(void)" (??1CVtable_012b4510@@QAE@XZ) already defined in 00c2c170.obj
+012138b0.obj : error LNK2005: "public: __thiscall CVtable_012b45e8::CVtable_012b45e8(void *)" (??0CVtable_012b45e8@@QAE@PAX@Z) already defined in 00c2c480.obj
+012138d0.obj : error LNK2005: "public: __thiscall CVtable_012b45e8::~CVtable_012b45e8(void)" (??1CVtable_012b45e8@@QAE@XZ) already defined in 00c2c4d0.obj
+012138f0.obj : error LNK2005: "public: __thiscall CVtable_012b4510::CVtable_012b4510(void *)" (??0CVtable_012b4510@@QAE@PAX@Z) already defined in 00c2c520.obj
+01213dd0.obj : error LNK2005: "public: __thiscall CVtable_012b4b48::~CVtable_012b4b48(void)" (??1CVtable_012b4b48@@QAE@XZ) already defined in 00c302b0.obj
+01213e30.obj : error LNK2005: "public: __thiscall CVtable_012b4b48::CVtable_012b4b48(void *)" (??0CVtable_012b4b48@@QAE@PAX@Z) already defined in 00c30400.obj
+01213e90.obj : error LNK2005: "public: __thiscall CTypedContainer_00c304f0::CTypedContainer_00c304f0(void)" (??0CTypedContainer_00c304f0@@QAE@XZ) already defined in 00c304f0.obj
+01213e98.obj : error LNK2005: "public: __thiscall CTypedContainer_00c304f0::CTypedContainer_00c304f0(void)" (??0CTypedContainer_00c304f0@@QAE@XZ) already defined in 00c304f0.obj
+01213eb0.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30550::~CTypedContainer_00c30550(void)" (??1CTypedContainer_00c30550@@QAE@XZ) already defined in 00c30550.obj
+01213eb8.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30550::~CTypedContainer_00c30550(void)" (??1CTypedContainer_00c30550@@QAE@XZ) already defined in 00c30550.obj
+01213fa2.obj : error LNK2005: "public: __thiscall CThingGraphicByPassFlagState::CThingGraphicByPassFlagState(void)" (??0CThingGraphicByPassFlagState@@QAE@XZ) already defined in 00c308f0.obj
+01213fb4.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30940::~CTypedContainer_00c30940(void)" (??1CTypedContainer_00c30940@@QAE@XZ) already defined in 00c30940.obj
+01213fbc.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30940::~CTypedContainer_00c30940(void)" (??1CTypedContainer_00c30940@@QAE@XZ) already defined in 00c30940.obj
+01213ff0.obj : error LNK2005: "public: __thiscall CVtable_012b4cc0::CVtable_012b4cc0(void *)" (??0CVtable_012b4cc0@@QAE@PAX@Z) already defined in 00c30dd0.obj
+01214010.obj : error LNK2005: "public: __thiscall CVtable_012b4cc0::~CVtable_012b4cc0(void)" (??1CVtable_012b4cc0@@QAE@XZ) already defined in 00c30e20.obj
+0121446d.obj : error LNK2005: "public: __thiscall CResourceMapOwner_00c364a0::CResourceMapOwner_00c364a0(struct COwner_00c364a0 *,long,long,long,float,long,long)" (??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z) already defined in 00c364a0.obj
+01214475.obj : error LNK2005: "public: __thiscall CResourceMapOwner_00c364a0::CResourceMapOwner_00c364a0(struct COwner_00c364a0 *,long,long,long,float,long,long)" (??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z) already defined in 00c364a0.obj
+0121448a.obj : error LNK2005: "public: __thiscall CResourceMapOwner_00c36590::~CResourceMapOwner_00c36590(void)" (??1CResourceMapOwner_00c36590@@QAE@XZ) already defined in 00c36590.obj
+01214495.obj : error LNK2005: "public: __thiscall CResourceMapOwner_00c36590::~CResourceMapOwner_00c36590(void)" (??1CResourceMapOwner_00c36590@@QAE@XZ) already defined in 00c36590.obj
+012144d0.obj : error LNK2005: "public: __thiscall CVtable_012b5180::CVtable_012b5180(void *)" (??0CVtable_012b5180@@QAE@PAX@Z) already defined in 00c36ab0.obj
+012144f0.obj : error LNK2005: "public: __thiscall CVtable_012b5180::~CVtable_012b5180(void)" (??1CVtable_012b5180@@QAE@XZ) already defined in 00c36b00.obj
+01214599.obj : error LNK2005: "public: __thiscall CResourceMap_00c37130::~CResourceMap_00c37130(void)" (??1CResourceMap_00c37130@@QAE@XZ) already defined in 00c37130.obj
+012145a4.obj : error LNK2005: "public: __thiscall CResourceMap_00c37130::~CResourceMap_00c37130(void)" (??1CResourceMap_00c37130@@QAE@XZ) already defined in 00c37130.obj
+012145b6.obj : error LNK2005: "public: __thiscall CResourceMap_00c372c0::CResourceMap_00c372c0(struct COwner_00c372c0 *,void *)" (??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z) already defined in 00c372c0.obj
+012145be.obj : error LNK2005: "public: __thiscall CResourceMap_00c372c0::CResourceMap_00c372c0(struct COwner_00c372c0 *,void *)" (??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z) already defined in 00c372c0.obj
+012145e0.obj : error LNK2005: "public: __thiscall CVtable_012b51f0::~CVtable_012b51f0(void)" (??1CVtable_012b51f0@@QAE@XZ) already defined in 00c37470.obj
+01214640.obj : error LNK2005: "public: __thiscall CVtable_012b51f0::CVtable_012b51f0(void *)" (??0CVtable_012b51f0@@QAE@PAX@Z) already defined in 00c37720.obj
+01214660.obj : error LNK2005: "public: void __thiscall CEntryHost_00c37990::CreateEntry(void *)" (?CreateEntry@CEntryHost_00c37990@@QAEXPAX@Z) already defined in 00c37990.obj
+01214687.obj : error LNK2005: "public: __thiscall CCreateEntryVisitor_00c37c40::CCreateEntryVisitor_00c37c40(struct CSoundEmitter_00c37c40 *)" (??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z) already defined in 00c37c40.obj
+01214687.obj : error LNK2005: "public: void __thiscall CSoundEmitter_00c37c40::CreateEntriesForSource(void)" (?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ) already defined in 00c37c40.obj
+01214699.obj : error LNK2005: "public: __thiscall COpinionState_00c37c90::COpinionState_00c37c90(struct COwner_00c37c90 *,void *,void *,void *,void *,struct SBounds_00c37c90 const *,bool,bool)" (??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z) already defined in 00c37c90.obj
+012146a4.obj : error LNK2005: "public: __thiscall COpinionState_00c37c90::COpinionState_00c37c90(struct COwner_00c37c90 *,void *,void *,void *,void *,struct SBounds_00c37c90 const *,bool,bool)" (??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z) already defined in 00c37c90.obj
+012146ac.obj : error LNK2005: "public: __thiscall COpinionState_00c37c90::COpinionState_00c37c90(struct COwner_00c37c90 *,void *,void *,void *,void *,struct SBounds_00c37c90 const *,bool,bool)" (??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z) already defined in 00c37c90.obj
+012146c1.obj : error LNK2005: "public: __thiscall CTCActivationTrigger_00c37da0::~CTCActivationTrigger_00c37da0(void)" (??1CTCActivationTrigger_00c37da0@@QAE@XZ) already defined in 00c37da0.obj
+012146cc.obj : error LNK2005: "public: __thiscall CTCActivationTrigger_00c37da0::~CTCActivationTrigger_00c37da0(void)" (??1CTCActivationTrigger_00c37da0@@QAE@XZ) already defined in 00c37da0.obj
+012146d7.obj : error LNK2005: "public: __thiscall CTCActivationTrigger_00c37da0::~CTCActivationTrigger_00c37da0(void)" (??1CTCActivationTrigger_00c37da0@@QAE@XZ) already defined in 00c37da0.obj
+01214710.obj : error LNK2005: "public: __thiscall CVtable_012b5328::CVtable_012b5328(void *)" (??0CVtable_012b5328@@QAE@PAX@Z) already defined in 00c38260.obj
+01214730.obj : error LNK2005: "public: __thiscall CVtable_012b5328::~CVtable_012b5328(void)" (??1CVtable_012b5328@@QAE@XZ) already defined in 00c382b0.obj
+01214d30.obj : error LNK2005: "public: __thiscall CVtable_012b5578::CVtable_012b5578(void *)" (??0CVtable_012b5578@@QAE@PAX@Z) already defined in 00c3aff0.obj
+01214d50.obj : error LNK2005: "public: __thiscall CVtable_012b5578::~CVtable_012b5578(void)" (??1CVtable_012b5578@@QAE@XZ) already defined in 00c3b040.obj
+01214d70.obj : error LNK2005: "public: __thiscall CSubPrimitiveList_00c3abf0::CSubPrimitiveList_00c3abf0(void)" (??0CSubPrimitiveList_00c3abf0@@QAE@XZ) already defined in 00c3abf0.obj
+01214d82.obj : error LNK2005: "public: __thiscall CTypedContainer_00c3ac40::~CTypedContainer_00c3ac40(void)" (??1CTypedContainer_00c3ac40@@QAE@XZ) already defined in 00c3ac40.obj
+01214d8a.obj : error LNK2005: "public: __thiscall CTypedContainer_00c3ac40::~CTypedContainer_00c3ac40(void)" (??1CTypedContainer_00c3ac40@@QAE@XZ) already defined in 00c3ac40.obj
+012154a0.obj : error LNK2005: "public: __thiscall CVtable_012b7ce8::CVtable_012b7ce8(void *)" (??0CVtable_012b7ce8@@QAE@PAX@Z) already defined in 00c45700.obj
+012154c0.obj : error LNK2005: "public: __thiscall CVtable_012b7ce8::~CVtable_012b7ce8(void)" (??1CVtable_012b7ce8@@QAE@XZ) already defined in 00c45750.obj
+01215790.obj : error LNK2005: "public: __thiscall CVtable_012b7fd0::CVtable_012b7fd0(void *)" (??0CVtable_012b7fd0@@QAE@PAX@Z) already defined in 00c47db0.obj
+012157b0.obj : error LNK2005: "public: __thiscall CVtable_012b7fd0::~CVtable_012b7fd0(void)" (??1CVtable_012b7fd0@@QAE@XZ) already defined in 00c47e00.obj

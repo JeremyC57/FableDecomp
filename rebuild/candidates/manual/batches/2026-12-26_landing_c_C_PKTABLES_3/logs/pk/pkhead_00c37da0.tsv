@@ -1,0 +1,9 @@
+# leaf ??1CTCActivationTrigger_00c37da0@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CContainerRoot_00c37da0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c37da0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L611
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c37da0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L628
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L629
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L631
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CTCActivationTrigger_00c37da0@@QAE@XZ

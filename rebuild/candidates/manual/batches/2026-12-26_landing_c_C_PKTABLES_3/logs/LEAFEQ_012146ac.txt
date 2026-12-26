@@ -1,0 +1,13 @@
+LEAFEQ_EH funclet: label $L487 in HEAD, $L5041 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??0CNode_00c37c90@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z -> ??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+LEAFEQ_EH map line used: ??0CPart_00c37c90@@QAE@PAX0@Z -> ??0CEmitterKey@@QAE@PAUCEmitterSource@@J@Z
+LEAFEQ_EH map line used: ??1CContainerRoot_00c37c90@@QAE@XZ -> ??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c37c90@@QAE@XZ -> ??1CAmbientSourceList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CPart_00c37c90@@QAE@XZ -> ??1CEmitterKey@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainer_00c37c90@@6B@ -> ??_7CAmbientSourceList@@6B@
+LEAFEQ_EH map line used: ??_7COpinionState_00c37c90@@6B@ -> ??_7CSoundEmitter@@6B@
+LEAFEQ_EH map line used: ?Init2@COpinionState_00c37c90@@QAEXXZ -> ?CreateEntriesForSource@CSoundEmitter@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z -> __ehhandler$??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 17 in new
+LEAFEQ PASS (--eh: leaf 263 bytes, 2 tied and 0 named sections, 92 bytes, 19 relocations, 10 map lines used)

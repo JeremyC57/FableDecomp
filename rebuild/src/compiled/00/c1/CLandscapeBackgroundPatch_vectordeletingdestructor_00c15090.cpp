@@ -1,15 +1,13 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CInstanceRegistry deleting destructor: the destructor 0x00C2BE10, then operator delete
+// Leaf: ??_GCInstanceRegistry@@QAEPAXI@Z
+// Name: compiler-generated; the class is that of libpk/CResourceRegistry.h, told by the destructor that this function calls.
+// Naming (kit C_PKTABLES_3): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15090, 30 bytes. No instruction and no table of Fable.exe refers to it.
+#include "libpk/CResourceRegistry.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c2be10(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {   // Fidelity: scaffolding, not retail
+void DeleteCInstanceRegistry(CInstanceRegistry* object)
 {
-    CLandscapeBackgroundPatch_dtor_00c2be10(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    delete object;
+}
 }

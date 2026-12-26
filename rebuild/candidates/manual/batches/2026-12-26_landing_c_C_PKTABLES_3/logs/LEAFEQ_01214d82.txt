@@ -1,0 +1,11 @@
+LEAFEQ_SITE 01214d82 section 1 +0xc: ??1CContainerBase_00c3ac40@@QAE@XZ -> ??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ, retail 0x00c3ade0; elsewhere ??1CDriverIndexList@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L568 in HEAD, $L844 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CContainerBase_00c3ac40@@QAE@XZ -> ??1CDriverIndexList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c3ac40@@QAE@XZ -> ??1CDriverIndexList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTypedContainer_00c3ac40@@QAE@XZ -> ??1CDriverIndexMap@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerBase_00c3ac40@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CContainer_00c3ac40@@6B@ -> ??_7CDriverIndexList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CTypedContainer_00c3ac40@@QAE@XZ -> __ehhandler$??1CDriverIndexMap@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 7 in new
+LEAFEQ PASS (--eh: leaf 124 bytes, 2 tied and 0 named sections, 70 bytes, 15 relocations, 6 map lines used)

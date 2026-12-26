@@ -1,0 +1,9 @@
+# leaf ??1CTCActivationTrigger_00c37da0@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c38060	a	pickany	7	7	y	y	??1CContainerRoot_00c37da0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c37da0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L612
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c37da0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L629
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L630
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L632
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CTCActivationTrigger_00c37da0@@QAE@XZ
