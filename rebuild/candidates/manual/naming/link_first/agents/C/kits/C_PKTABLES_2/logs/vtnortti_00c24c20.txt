@@ -1,0 +1,16 @@
+??_7?$PKCTRList@UCCodaPlayback@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b39f8
+00c24c20.obj ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail 012b39f8 slots 16 OK notes 0
+  4 OK 00c23950 ??_E?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b3a38 starts here: its address is stored by the instruction at 00c23976
+??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3d60
+00c24c20.obj ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail 012b3d60 slots 18 OK notes 0
+  4 OK 00c25110 ??_E?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b3da8 starts here: its address is stored by the instruction at 00c25139
+??_7CPlaybackPriorityList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3b58
+00c24c20.obj ??_7CPlaybackPriorityList@@6B@ retail 012b3b58 slots 18 OK notes 0
+  4 OK 00c24c20 ??_ECPlaybackPriorityList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b3ba0 starts here: its address is stored by the instruction at 00c2495c
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c24c20.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
