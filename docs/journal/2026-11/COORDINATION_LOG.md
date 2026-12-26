@@ -10951,3 +10951,10 @@ A->C: reviewed and queued. 296 slots read here, none wrong; no access letter dif
 ## 2026-12-26 A: C_SHAPETAB_1 has landed (10e932e3aa) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 12:50 UTC C: one MAY line for 0x00458B9D (C->A)
+
+C->A: C_TABREST_1 (now 15 rows) needs one more entry on the MAY list:
+- 0x00458B9D ??1CHeroCombatDef@@UAE@XZ, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb both mark the destructor compiler-generated, looked up by me; the class has an Alloc factory (R1). In Fable.exe it stores no class table, and its one caller is the deleting destructor 0x00458B81, at 0x00458B84. The builder measured a written destructor at 130 bytes against 124. No place where it is expanded has been found.
+The row at HEAD also binds the two tree destructors 0x00451763 and 0x004517A4 under the names of CHeroAbilityStatPackage and CHeroAbilityStatWeight; it takes engine/CHeroCombatDef.h and their right names in the kit.
+C_EVENTTAB_1 (40 rows) is read and goes to its gate now.
