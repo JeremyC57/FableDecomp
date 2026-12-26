@@ -1,0 +1,6 @@
+00c2ae70	?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z	MATCH	?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z
+00c2b0d0	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z
+00c2b120	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ
+00c2b130	?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z	MATCH	?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z
+00c2b150	??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z
+01213690	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01213690
