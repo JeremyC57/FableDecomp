@@ -2156,7 +2156,7 @@ address	symbol	status	leaf_given
 0049bdc0	?GetCameraPos@CParticleEnvironmentInteraction@@UBEXAAVC3DVector@@@Z	MATCH	GetCameraPos
 0049c7a0	??0CThingSearchTools@@QAE@AAVCThingManager@@AAVCWorldMap@@@Z	MATCH	??0CThingSearchTools@
 0049c810	?ClipTo@C2DBoxI@@QAEXABV1@@Z	MATCH	ClipTo
-0049c920	??_GCIDrawWorld@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0049c920	??_GCIDrawWorld@@UAEPAXI@Z	RELOCATION_MATCH	??_GCIDrawWorld@@UAEPAXI@Z
 0049ce00	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	MATCH	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ
 0049cfe0	??0CNamedValue_0049cfe0@@QAE@XZ	RELOCATION_MATCH	CNamedValue_0049cfe0
 0049d000	??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z	MATCH	??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z
@@ -2184,7 +2184,7 @@ address	symbol	status	leaf_given
 0049e1b0	?GetThingManager@CWorld@@UAEAAVCThingManager@@XZ	MATCH	?GetThingManager@CWorld@@UAEAAVCThingManager@@XZ
 0049e1c0	?PeekThingManager@CWorld@@UBEABVCThingManager@@XZ	MATCH	?PeekThingManager@CWorld@@UBEABVCThingManager@@XZ
 0049e200	?GetChecksum@CWorld_Methods@@QAEKXZ	RELOCATION_MATCH	GetChecksum
-0049e220	?LoadWorldFromFile@CWorld_Methods@@QAEXPAVCAFile@@J@Z	RELOCATION_MATCH	LoadWorldFromFile
+0049e220	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	RELOCATION_MATCH	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z
 0049e2c0	?SetAsLoadingRegion@CWorld@@IAEXABVC3DVector@@M_N11@Z	MATCH	?SetAsLoadingRegion@CWorld@@IAEXABVC3DVector@@M_N11@Z
 0049e350	?DrawGetEnvironment@CWorld@@UBEPBVCIDrawEnvironment@@XZ	MATCH	?DrawGetEnvironment@CWorld@@UBEPBVCIDrawEnvironment@@XZ
 0049e370	?UpdateEnvironmentCameraPos@CWorld@@IAEXABVC3DVector@@@Z	RELOCATION_MATCH	?UpdateEnvironmentCameraPos@CWorld@@IAEXABVC3DVector@@@Z
@@ -2210,7 +2210,7 @@ address	symbol	status	leaf_given
 004a2f10	?UpdateSaveGameLoad@CWorld@@IAEXXZ	RELOCATION_MATCH	?UpdateSaveGameLoad@CWorld@@IAEXXZ
 004a3740	?UpdateRegionLoad@CWorld@@IAEXXZ	RELOCATION_MATCH	?UpdateRegionLoad@CWorld@@IAEXXZ
 004a5a40	?UpdateFrame@CWorld@@IAEXXZ	RELOCATION_MATCH	?UpdateFrame@CWorld@@IAEXXZ
-004a67d0	??0CWorld@@QAE@ABVCWorldInit@@@Z	RELOCATION_MATCH	??0CWorld@
+004a67d0	??0CWorld@@QAE@ABVCWorldInit@@@Z	RELOCATION_MATCH	??0CWorld@@QAE@ABVCWorldInit@@@Z
 004a7710	??0CTestQuest@@QAE@XZ	RELOCATION_MATCH	??0CTestQuest
 004a78f0	?StoreMemberReturnThis_004a78f0@T@@QAEAAU1@H@Z	MATCH	?StoreMemberReturnThis_004a78f0@T@@QAEAAU1@H@Z
 004a7ee0	?GetIntMember_004a7ee0@T@@QAEHXZ	MATCH	?GetIntMember_004a7ee0@T@@QAEHXZ
@@ -35232,3 +35232,4 @@ address	symbol	status	leaf_given
 00c2c6e0	??_GCFlagOverride@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFlagOverride@@UAEPAXI@Z
 00c2cbd0	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z	RELOCATION_MATCH	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
 00c2cd40	??1CAtmosChannelUpdateVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAtmosChannelUpdateVisitor@@UAE@XZ
+004ae8d0	??_GCWorld@@UAEPAXI@Z	RELOCATION_MATCH	??_GCWorld@@UAEPAXI@Z

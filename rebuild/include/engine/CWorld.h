@@ -66,6 +66,9 @@ class CWorldMap;
 #include "fable_string.h"                                    // chunk 734: SaveGamePathName / MostRecentManualSaveName' real type
 #include "engine/CArray.h"                                   // chunk 734: InitialActiveQuests
 #include "engine/CTestQuest.h"                               // chunk 734: ActiveTestQuests
+#ifdef FABLE_RETAIL_CWORLD_ATMOSBANKLIST
+#include "engine/CAtmosCopyInfo.h"
+#endif
 #if defined(FABLE_RETAIL_CWORLD_TYPED_SAVE) || defined(FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS)
 #include "engine/C3DVector.h"
 #endif
@@ -881,7 +884,11 @@ public:
     bool                        WeatherMaskingPrimitivesSent; // +0x164
     unsigned char               _pad_0x165[0x3];             // +0x165
     std::vector<CEnginePrimitiveHandle> WeatherMaskingPrimitiveHandles;   // +0x168 (chunk 734: typed; STLport 0xc; resized 0x00443F90)
+#ifdef FABLE_RETAIL_CWORLD_ATMOSBANKLIST
+    std::list<CAtmosCopyInfo>   AtmosBanksWaitingToCopy;     // +0x174, typed as in Ego_r.pdb (rows 0x004A67D0, 0x004A6AB0)
+#else
     unsigned char               AtmosBanksWaitingToCopy[0x4]; // +0x174 list<CAtmosCopyInfo,std::allocator<CAtmosCopyInfo>_>
+#endif
     EPlayerSpawnStatus          PlayerSpawnStatus;           // +0x178 (chunk 734: typed)
     long                        VillagerReactionDebug;       // +0x17c
     double                      StartTime;                   // +0x180

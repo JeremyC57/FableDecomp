@@ -1,0 +1,8 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13766 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 16 landed candidate objects
+orphan check: preprocessor cache 0 hits, 16 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 16 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadWorldFromFile@CWorld_Methods@@QAEXPAVCAFile@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CAtmosCopyList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -24756,9 +24756,7 @@ _Direct3DCreate9@4	00bfefb0	009c0e50
 ?LoadGameState@CThingManager@@QAEXAAVCPersistContext@@@Z	005253f0	004a21f0
 ?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	005079c0	004a21f0
 ?PrepareForLoad@CWorld@@QAEXXZ	004a0220	004a21f0
-?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z	004abd90	004a6ab0
 ?FlushUnusedBanks@CMeshBankManager@@QAEXXZ	00a09e70	004a6ab0
-?clear@CAtmosCopyList@@QAEXXZ	004ac270	004a6ab0
 ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0052cab0	0053beac
 ?push_back@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEXABV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@@Z	0053cfc2	0053beac
 ??_7CTCHeroStats@@6B@	0124f70c	0057cdb5
@@ -48252,3 +48250,7 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@	012b2968	00c158e0
 ??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@	012b2920	00c158a0
 ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@	012b4670	00c2cfc0
+??_GCIDrawWorld@@UAEPAXI@Z	0049c920	0049c920
+?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	0049e220	0049e220
+??_ECWorld@@W3AEPAXI@Z	004ae8a0	004ae8a0
+??_GCWorld@@UAEPAXI@Z	004ae8d0	004ae8d0

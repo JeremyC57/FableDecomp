@@ -1,0 +1,3 @@
+?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z	004abd90
+?LoadWorldFromFile@CWorld_Methods@@QAEXPAVCAFile@@J@Z	0049e220
+?clear@CAtmosCopyList@@QAEXXZ	004ac270

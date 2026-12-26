@@ -1,0 +1,2 @@
+SELECTION_CHANGE 004ae8d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCWorld@@UAEPAXI@Z
+SELECTION_CHANGE summary: 6 rows measured, 5 unchanged, 1 changed, 0 not measured

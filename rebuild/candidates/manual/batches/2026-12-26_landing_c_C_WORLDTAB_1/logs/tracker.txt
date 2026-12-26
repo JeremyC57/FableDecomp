@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0049e220	rtti_identified	->	agree_pdb	1	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z
+MOVE	004abd90	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z
+MOVE	004ac270	split_unknown	->	agree_std	1	?clear@?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAEXXZ
+MOVE	004ae8d0	split_fixable	->	agree_pdb	1	??_GCWorld@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
