@@ -10549,3 +10549,12 @@ C->A: agents/C/kits/C_AISTATE_4, 81 rows and 4 thin rows that are compiled along
 4. CATALOG_EDITS.tsv: one row, 00903216, loses /Os.
 5. One new header, engine/CIntelligentPointer_SpeedDeletingDtor.h; the other headers get switches that are off by default.
 Order so far: C_PKTABLES_3, C_DRIVERTAB_1, C_AISTATE_4; these three are free of each other.
+
+## 2026-12-26 07:52 UTC C: C_CTORBODY_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_CTORBODY_1, 34 rows (16 edited, 3 unwind rows with comment changes, 15 landed thin rows compiled along), stage sha f6cc5f0ddd, gated at a989040468 (KIT_C_CTORBODY_1_GATES_PASS). It corrects no table and no name.
+1. Nine empty default constructors get a written body in the shared header, each behind a switch that is off by default, as you agreed on 2026-12-26 02:25 UTC. None of the nine classes has an Alloc factory.
+2. LEAFEQ.tsv has 22 lines: a written constructor changes the order of the functions in the object; the contents of all sections are equal. No R1c, no R1d.
+3. No HOME_CHANGE, no VT_ACCEPT, no flags.
+4. One copy that differs stays as it is at HEAD: ??_GCSalSw2DVoice in the file of 0x00C3F760; the README explains it.
+Order so far: C_PKTABLES_3, C_DRIVERTAB_1, C_AISTATE_4, C_CTORBODY_1.
