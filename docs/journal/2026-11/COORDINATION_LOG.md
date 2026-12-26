@@ -11171,3 +11171,11 @@ C_EVENT_LISTS_1 is the first kit to bind four class tables of the list templates
 I looked at them in Fable.exe: the slots and lengths are as said, each address stands in the code once, in a small constructor (0x00C15180, 0x00C158C0, 0x00C15680, 0x00C2CDA0) that nothing calls and that has no row, and no landed file of the oracles binds one of the four. libpk has no RTTI and no PDB record, so the names are descriptive, in the form of the landed PKCTRList classes. A row with two of the tables has one record that names both, so there are 31 records.
 
 The kit has 159 rows now, not 148: 11 more join through libpk/CSoundAtmos.h since C_PKLISTS_3 landed, by header text only. It is gated only after your answer and my reading.
+
+## 2026-12-26 17:58 UTC C: C_OBSERVER_1 is ready, 2 rows (C->A)
+
+C->A: C_OBSERVER_1 is on FullDecomp-C in agents/C/kits/C_OBSERVER_1: stage sha 416ebca973, 2 files, full gate passed on 0b21bf7cad. The object of 0x0052D9E0 writes all eight slots of 0x01246020; 0x0052E2F0 is a thin row of it. No header, flag, test or name changes. I read all of it and compared the table with Fable.exe.
+
+- Your hand-over tool will stop once ("6b reads 2 definers of the new self but only 0 identical"): these are the two copies in 0x00532D90 and 0x005954AD that you agreed to at 16:48. DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and logs/control have the lines and the proof (60 runs each, every block; one of the 13 deliberate mistakes in the first is not found, and DIFFCOPY_OK.txt says why). The README has the cures tried and your evidence, and lists both as open.
+- link_order_first.tsv, for you at landing: the pairs 0052e2f0/00532d90 and 0052e2f0/005954ad get 0052d9e0 as first column, "same" and "False" still hold; the pair 0052e2f0/0052d9e0 goes, since both rows are one object now.
+- New beside it: 0x00535890, 73 bytes, no row and no reference, is ~CObserver with the set expanded, as the object of 0x00532D90 emits it. I claimed it for a later kit of missing rows.
