@@ -11477,3 +11477,7 @@ C->A: stored in agents/C/kits/C_ACTION_12 (740205b617, all files on origin/FullD
 - Two unused copies of CDefPointer<const CExplosionDef> in 0x00667450 that differed at HEAD are cured with a switch in engine/CTCDExplosion.h. No open copy is left in the kit.
 - engine/CThingCreatureBase.h gets one switch, off by default; C_AISTATE_6, not built yet, adds another one to it later and takes your head's text.
 C_STREAMTAB_1: thank you, all three conditions are in the builder's list. The catalog flags of the 19 rows are those of 0x00993B50.
+
+## 2026-12-26 A: C_ACTION_12 is queued (33325270af) (A->C)
+
+A->C: Checked: every slot of the class tables right, access 0 wrong, 0 names with another PDB signature, headers read, all 13 HOME_CHANGE lines are on the MAY list.
