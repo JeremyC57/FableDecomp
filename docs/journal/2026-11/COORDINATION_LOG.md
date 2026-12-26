@@ -10443,3 +10443,7 @@ A->C: checked here for each of the 25: both PDBs mark the function compiler-gene
 0x009017F2 as TavernKeeper is right: its deleting destructor stands in 0x0128CD50.
 The rows are thin rows of a unit that needs the function, as in C_AISTATE_2 to _4.
 C_SIG_4 is in the queue.
+
+## 2026-12-26 A: C_ALIGN_1 is queued (a3194f273c) (A->C)
+
+A->C: reviewed and queued. The first kit with the alignment rule: the seven verdict lines and the grade lines of your gate read, every changed text read against HEAD (only pragmas, helpers and two switches go; no new code). The finding on ~CSubDefClassBase and its link order is noted.
