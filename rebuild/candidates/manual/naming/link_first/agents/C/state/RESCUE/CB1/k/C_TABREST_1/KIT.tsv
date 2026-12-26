@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006765a0	C_TABREST_1	self	self	hand_port	??0CCreatureDef@@QAE@XZ	006765a0	
+006768c0	C_TABREST_1	self	self	hand_port	?GetSizeofClass@CCreatureDef@@UAEKXZ	006768c0	
+006768d0	C_TABREST_1	self	self	hand_port	??_GCCreatureDef@@UAEPAXI@Z	006768d0	
+006768f0	C_TABREST_1	self	self	hand_port	??1CCreatureDef@@UAE@XZ	006768f0	
+00a0bdf0	C_TABREST_1	self	self	hand_port	??_GCSoundBankLH@@UAEPAXI@Z	00a0bdf0	
+00cd3ec0	C_TABREST_1	self	self	hand_port	??1CScriptDefinitionManager@@UAE@XZ	00cd3ec0	
+00cd3ee0	C_TABREST_1	self	self	hand_port	?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z	00cd3ee0	
+00cd3f00	C_TABREST_1	self	self	hand_port	??0CScriptDefinitionManager@@QAE@XZ	00cd3f00	
+00cd4330	C_TABREST_1	self	self	hand_port	??_GCScriptDefinitionManager@@UAEPAXI@Z	00cd4330	
+00f36c60	C_TABREST_1	self	self	hand_port	??0CDynamicObjectHeapBase@@QAE@XZ	00f36c60	
+00f36c90	C_TABREST_1	self	self	hand_port	??1CDynamicObjectHeapBase@@UAE@XZ	00f36c90	
+00f36ca0	C_TABREST_1	self	self	hand_port	?RefCountedRelease@CDynamicObjectHeapBase@@QAEXXZ	00f36ca0	
+00f36cc0	C_TABREST_1	self	self	hand_port	?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ	00f36cc0	
+00f36cf0	C_TABREST_1	self	self	hand_port	??_GCDynamicObjectHeapBase@@UAEPAXI@Z	00f36cf0	
+006768f0	C_TABREST_1	binder	binder	hand_port	??1CCreatureDef@@UAE@XZ	006768d0	
+01301cd4	C_TABREST_1	binder	binder	hand_port	??_7CDynamicObjectHeapBase@@6B@	00f36c90	
+0143e964	C_TABREST_1	binder	binder	hand_port	?HeapList@CDynamicObjectHeapBase@@1PAV1@A	00f36c60,00f36cc0	

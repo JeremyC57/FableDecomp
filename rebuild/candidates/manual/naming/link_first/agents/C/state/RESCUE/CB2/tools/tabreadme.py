@@ -45,7 +45,7 @@ lc=[l.rstrip('\n').split('\t') for l in open(M+'lcl.tsv')] if os.path.exists(M+'
 npl='| Row | Local classes at HEAD that are gone | Local classes that stay |\n|---|---|---|\n'+''.join('| %s | %s | %s |\n'%(u(q[0]),' '.join(q[1].split()),q[2] if q[2]!='-' else 'none') for q in lc if q[1]!='-')
 z=lambda t:t.replace('NTAB',str(n)).replace('NROWS',str(len(rows)))
 P=[]
-P.append('**Not a plain rename.** '+z(D['PROBLEM'])+' A call through a missing slot would read the bytes behind the table. The kit has %d rows.'%len(rows))
+P.append('**Not a plain rename.** '+z(D['PROBLEM'])+D.get('SLOTLINE',' A call through a missing slot would read the bytes behind the table.')+' The kit has %d rows.'%len(rows))
 P.append('**Class tables, slots before and after.** The length was read in Fable.exe. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe\'s.\n\n'+out+z(D['NOTE_TABLES']))
 if HN: P.append('**Renamed homes.** %d homes change their name. %s\n\n%s'%(len(HN),pdbset.sentence(HN),ren))
 if not os.path.exists(M+'gthin.tsv'):

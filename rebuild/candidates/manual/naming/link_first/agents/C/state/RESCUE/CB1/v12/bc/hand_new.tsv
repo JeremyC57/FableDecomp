@@ -231,3 +231,6 @@
 00c0a660	??0CVtable_012b1c98@@QAE@PAX@Z	??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z	00c0a660
 00c0a660	??_7CVtable_012b1c98@@6B@	??_7CSoundSystemList@@6B@	012b1c98
 00c0a660	??0CMember_00c194f0@@QAE@PAX@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	00c194f0
+00c196a0	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0
+00c172f0	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	00c30940
+00c17640	??1CLoadLog@@UAE@XZ	??1CLoadLog@@QAE@XZ	00c30940

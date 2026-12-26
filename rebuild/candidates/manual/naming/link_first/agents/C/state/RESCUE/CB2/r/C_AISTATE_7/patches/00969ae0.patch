@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp
-index 3a74664..9ddb6d1 100644
+index 3a74664..9395aa7 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp
-@@ -23,98 +23,70 @@
+@@ -23,98 +23,71 @@
  // Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
  //   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
  //   creature goes by reference as the PDB declares (R489-3).
@@ -36,6 +36,7 @@ index 3a74664..9ddb6d1 100644
 +#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
  #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 +#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 +#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
 +#define FABLE_RETAIL_CAIBRAIN_SETOUTPUT
 +#define FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE

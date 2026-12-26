@@ -340,3 +340,12 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01213aa0_01213aa0.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp b/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213320_01213320.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213320 of _unattributed::unattributed_EquipItem00c26de0_00c26de0 (parent @ 0x00C26DE0): VC7.1 emits the
++// EH unwind funclet @ 0x01213320 of CStreamCompletionHandler::Process (parent @ 0x00C26DE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

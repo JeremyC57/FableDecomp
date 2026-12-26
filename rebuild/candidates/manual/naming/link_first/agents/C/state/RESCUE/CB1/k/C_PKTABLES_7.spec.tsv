@@ -1,6 +1,6 @@
 00c088b0	PKCBinaryDataWriterStream	Write	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 0 of table 0x012B1B40; hands the bytes to the public writer (its slot 0).; the compiled name of the row is ?Write@PKCBinaryDataWriterStream@@UAE_NPAXI@Z
 00c08d20	=flags	-	/O2 /Oy /W3 /EHsc
-00c08d20	PKCBinaryDataWriterStream	PKCBinaryDataWriterStream	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; keeps the public writer.; the compiled name of the row is ??0PKCBinaryDataWriterStream@@QAE@PAX@Z
+00c08d20	PKCBinaryDataWriterStream	PKCBinaryDataWriterStream	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; keeps the public writer.; the compiled name of the row is ??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z
 00c09ad0	=flags	-	/O2 /Oy /W3 /EHsc
 00c09ad0	PKCBinaryDataWriterStream	~PKCBinaryDataWriterStream	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; compiler-generated: puts the interface's class table 0x012B1AA0 back; the compiled name of the row is ??1PKCBinaryDataWriterStream@@UAE@XZ
 00c09ae0	=flags	-	/O2 /Oy /W3 /EHsc

@@ -1,0 +1,296 @@
+diff --git a/rebuild/include/engine/CCombatManager.h b/rebuild/include/engine/CCombatManager.h
+index 06628b7..2c1c6c8 100644
+--- a/rebuild/include/engine/CCombatManager.h
++++ b/rebuild/include/engine/CCombatManager.h
+@@ -31,6 +31,11 @@ public:
+  // ?GetCombatDialogueManager@CCombatManager@@QAEAAVCombatDialogueManager@@XZ (`lea ecx,[eax+38h]`, 0x0093C11B) without the LEADER opt-in.
+  CombatDialogueManager& GetCombatDialogueManager(){return DialogueManager;}
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERDESTROYEDCOMBATANT
++    // Opt-in (account C, 2026-12-26, row 0x006AA230): both PDBs ?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z.
++    // Declaration only.
++    void DeregisterDestroyedCombatant(class CThingCreatureBase& creature);   // 0x006ED9E0
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATMANAGER_ISATTACKING
+  // Retail opt-in (chunk Q17, row 0x008BF500): ?IsCreatureAttacking@CCombatManager@@QAE_NABVCThingCreatureBase@@@Z, out of line at
+  // 0x006E92C0 (the Combatants lookup of the creature's UID, then its AttackerInfo.Attacked). The name is the landed binding's (in neither
+diff --git a/rebuild/include/engine/CThingAICreature.h b/rebuild/include/engine/CThingAICreature.h
+index 31a8fe2..bbbc14c 100644
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -35,6 +35,13 @@ class CMessageEvent;                                                     // chun
+ #ifdef FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+ class CEngineGraphic;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CEnginePrimitiveHandle.h"
++class CThingBuilding; class CBrainOutput; class CAIBrain; class CVillageTask;
++#endif
+ class CThingAICreature : public CThingCreatureBase {
+ #ifdef FABLE_RETAIL_FOOD_HALL_GATHER
+ public:
+@@ -383,7 +390,31 @@ private:
+ #endif
+ #else
+ private:
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
++    // Opt-in (account C, 2026-12-26, rows 0x00831F80 / 0x008320C0): the members of both PDBs with their types, at the retail offsets the
++    // constructor and the destructor read. Same size as the opaque bytes. Not with FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING.
++    class CRelationshipsInit;
++    CCountedPointer<CRelationshipsInit> RelationshipsInit;               // +0x160
++    CIntelligentPointer<CThingBuilding> HomeBuilding;                    // +0x168
++    CIntelligentPointer<CThingBuilding> WorkBuilding;                    // +0x170
++    CIntelligentPointer<CThingAICreature> FatherCreature;                // +0x178
++    CIntelligentPointer<CThingAICreature> MotherCreature;                // +0x180
++    CIntelligentPointer<CThingAICreature> SpouseCreature;                // +0x188
++    CCharString OverridingBrainName;                                     // +0x190
++    std::list<CEnginePrimitiveHandle> DebugRenderHandles;                // +0x194
++    unsigned long MoodSprite;                                            // +0x198
++    unsigned long MoodSpriteCounter;                                     // +0x19C
++    CCountedPointer<CBrainOutput> PCurrentBrainOutput;                   // +0x1A0
++    CCountedPointer<CAIBrain> PBrain;                                    // +0x1A8
++    float WFTimeLastDamaged;                                             // +0x1B0
++    CVillageTask* VillageTaskPerforming;                                 // +0x1B4
++    float MaxWalkingSpeed;                                               // +0x1B8
++    float MaxJoggingSpeed;                                               // +0x1BC
++    float MaxRunningSpeed;                                               // +0x1C0
++    float MaxFlyingSpeed;                                                // +0x1C4
++#else
+     unsigned char _pad_0x160[0x68];                                      // +0x160 RelationshipsInit .. MaxFlyingSpeed (Ego_r.pdb members, opaque)
++#endif
+ #endif
+     bool PerformingVillageTaskFlag:1, AISuspended:1, HasInformation:1, WanderWithInformation:1,
+         WaveWithInformation:1, ContinueAIWithInformation:1, ImmuneToAttack:1, EnableCreatureAutoPlacing:1;   // +0x1C8 (Ego_r 0x1F8)
+@@ -479,6 +510,58 @@ public:
+ public:
+     EAIStateGroupType GetCurrentStateGroupType() const;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES
++    // Opt-in (account C, 2026-12-26, rows 0x00831F80 / 0x008320C0): the whole class table 0x0127293C (93 slots), with
++    // FABLE_RETAIL_CTHING_ORIGINAL_VTABLE (slots 90, 91, 92) and FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION (slot 41). Slots from Fable.exe,
++    // spellings and access from both PDBs. Declarations only, no layout change. Not with _VSLOTS / _VSLOTS2.
++public:
++    virtual ~CThingAICreature();                                         // 0x008320C0 (written in both PDBs, public)
++    virtual void Save(CCharString&);                                                                 // slot 2, 0x008304A0
++    virtual bool SerialiseGameState(class CPersistContext&);                                         // slot 3, 0x00830FE0
++    virtual bool ConstructFromLevelScript(const char*);                                              // slot 4, 0x008315C0
++    virtual void InitialActivate();                                                                  // slot 9, 0x00832260
++    virtual void OnDie();                                                                            // slot 11, 0x00832E60
++    virtual void OnKill();                                                                           // slot 12, 0x00830D80
++    virtual bool WorldUpdate();                                                                      // slot 19, 0x00834760
++    virtual void WorldUpdateBulletTime();                                                            // slot 20, 0x0082FD90
++    virtual bool IsEntitySerialisable() const;                                                       // slot 22, 0x00835900
++    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;                       // slot 25, 0x00830150
++    virtual bool DrawIsDisplayingInformation() const;                                                // slot 33, 0x0082FE90
++    virtual bool DrawGetThingDisplayInformation(class CThingDrawInformation*) const;                 // slot 34, 0x00830CB0
++    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);              // slot 36, 0x00833C00
++    virtual void OnNonKillingLevelUnload();                                                          // slot 42, 0x0082FE00
++    virtual void OnLevelUnload();                                                                    // slot 43, 0x00833BA0
++    virtual void SetPositionUsingBrain();                                                            // slot 45, 0x00830350
++    virtual bool IsAffectedByDamage() const;                                                         // slot 47, 0x00835910
++    virtual unsigned long GetProperties() const;                                                     // slot 48, 0x00830140
++    virtual void OnHit(class CHitParameters&);                                                       // slot 65, 0x008329B0
++    virtual bool IsControlled() const;                                                               // slot 76, 0x00835950
++    virtual bool IsPlayerCharacter() const;                                                          // slot 77, 0x00835940
++    virtual float GetMaxPushingSpeed(const C3DVector&) const;                                        // slot 78, 0x00830310
++    virtual float GetMaxWalkingSpeed(const C3DVector&) const;                                        // slot 79, 0x00830000
++    virtual float GetMaxJoggingSpeed(const C3DVector&) const;                                        // slot 80, 0x0082FF70
++    virtual float GetMaxRunningSpeed(const C3DVector&) const;                                        // slot 81, 0x0082FED0
++    virtual float GetMaxSprintingSpeed(const C3DVector&) const;                                      // slot 82, 0x0082FF60
++    virtual float GetMaxFlyingSpeed(const C3DVector&) const;                                         // slot 83, 0x00830090
++    virtual float GetMaxHoverSpeedSlow(const C3DVector&) const;                                      // slot 84, 0x008300A0
++    virtual float GetMaxHoverSpeedMedium(const C3DVector&) const;                                    // slot 85, 0x008300B0
++    virtual float GetMaxHoverSpeedFast(const C3DVector&) const;                                      // slot 86, 0x008300C0
++    virtual float GetMaxAcceleration() const;                                                        // slot 87, 0x00830300
++    virtual bool IsToUnsheatheItemsAfterCutscenes() const;                                           // slot 88, 0x00835930
++protected:
++    virtual bool OnCreate();                                                                         // slot 8, 0x00833A70
++    virtual void OnSetInLimbo(bool);                                                                 // slot 14, 0x008337B0
++    virtual bool AnimExists(const CCharString&, bool) const;                                         // slot 73, 0x00830F20
++    virtual bool IsNewAttackerGreaterThreat(const CThingCreatureBase&, const CThingCreatureBase&) const; // slot 74, 0x00830110
++public:
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_CONSTRUCT
++    // Opt-in (account C, 2026-12-26, row 0x00830360): both PDBs ?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z,
++    // protected. Declaration only.
++protected:
++    bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);   // 0x00830360
++public:
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_WIFE_QUERIES
+ inline bool CThingAICreature::IsCourtable() const { return CanBeCourted; }
+diff --git a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+index d785d94..ba7f8b2 100644
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -43,6 +43,12 @@ enum ESex;
+ #ifdef FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+ class CCreatureAbilityDef;class CSoundPair;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
++#include "boost/scoped_ptr.h"
++#include "stlport/fable_containers.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CThingBodyReorienter.h"
++#endif
+ class CThingCreatureBase : public CThingGameObject {
+ #if defined(FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29) || defined(FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29)
+ public: const CThingCreatureBase* PeekPLastAttackedByCreature()const{return PLastAttackedByCreature.Get();}
+@@ -300,7 +306,11 @@ private:
+     __attribute__((aligned(8)))
+ #endif
+     unsigned long LastMessageEventICreatedID;
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
++    std::vector<CEnginePrimitiveHandle> CombatCollisionDebugGraphics;    // the types of both PDBs (account C, 2026-12-26, rows 0x00666090 / 0x006661B0)
++#else
+     unsigned char CombatCollisionDebugGraphics[12];
++#endif
+ protected:
+     CDefPointer<const CThingCreatureDef> PDef;
+     long ShotAccuracyPercentage;
+@@ -325,8 +335,13 @@ protected:
+ #endif
+ #endif
+     long PreviousActionHandednessWF;
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
++    boost::scoped_ptr<CThingBodyReorienter> BodyReorienter;
++    std::vector<CEnginePrimitiveHandle> CombatDebugGraphics;
++#else
+     unsigned char BodyReorienter[4];
+     unsigned char CombatDebugGraphics[12];
++#endif
+     CIntelligentPointer<CThing> PItemToUnsheatheAfterCutscene;
+     char* DebugText;
+ public:
+@@ -817,6 +832,31 @@ public:
+ public:
+     CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES
++    // Opt-in (account C, 2026-12-26, rows 0x00666090 / 0x006661B0): the overrides of the class table 0x0125AC0C (90 slots) that have no switch of
++    // their own above; with FABLE_RETAIL_CTHING_ORIGINAL_VTABLE, _ONDIE, _ONKILL, _SAVE, _WORLDUPDATE, _LEVELSCRIPT, _CONSTRUCT and _ONCOLLISION
++    // the table is whole. Slots from Fable.exe, spellings and access from both PDBs. Declarations only, no layout change.
++public:
++    virtual ~CThingCreatureBase();                                       // 0x006661B0 (written in both PDBs, public)
++    virtual void CopyGameState(const CThing&);                           // slot 7, 0x006619D0
++    virtual void DrawUpdate(const CInterpolationInfo*);                  // slot 26, 0x00661A40
++    virtual bool IsHidden() const;                                       // slot 50, 0x0052AB80
++    virtual CDefPointer<const class CMaterialDef> PeekPMaterial() const; // slot 58, 0x00662850
++    virtual bool IsIndestructible() const;                               // slot 67, 0x00661FC0
++    virtual void ForceAnim(long, bool);                                  // slot 68, 0x00663E90
++    virtual void ForceAnim(const CCharString&, bool);                    // slot 69, 0x006635D0
++    virtual long GetMaterialOnHitByMelee() const;                        // slot 70, 0x00661D00
++protected:
++#ifndef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
++    virtual bool OnCreate();                                             // slot 8, 0x00666310
++#endif
++public:
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
++    // Opt-in (rows 0x00666090, 0x00831F80, 0x0052AB20): both PDBs ??0CThingCreatureBase@@QAE@K@Z, written. Declaration only.
++public:
++    CThingCreatureBase(unsigned long type);                              // 0x00666090
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(434, sizeof(CThingCreatureBase)==0x160);
+ #ifdef FABLE_ENGINE_CTHINGCREATUREDEF_H
+diff --git a/rebuild/include/engine/CThingDeadCreature.h b/rebuild/include/engine/CThingDeadCreature.h
+index d48b0c7..040f910 100644
+--- a/rebuild/include/engine/CThingDeadCreature.h
++++ b/rebuild/include/engine/CThingDeadCreature.h
+@@ -8,6 +8,10 @@ class CAnimFilterBase;
+ #ifdef FABLE_RETAIL_CTHINGDEADCREATURE_CREATE
+ #include "engine/CAnimFilterBase.h"
+ #endif
++#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_BODYREORIENTER
++#include "boost/scoped_ptr.h"
++#include "engine/CThingBodyReorienter.h"
++#endif
+ // Retail opt-in (Codex pass 12): original PDB sole base and full native allocation.
+ // PAnimFilter, PKiller, BodyDieTimer, BodyReorienter, StartedDecay; native allocation527300.
+ class CThingDeadCreature:public CThingGameObject {
+@@ -36,7 +40,11 @@ protected:
+     unsigned char PKiller[8]; // +d8 CIntelligentPointer<const CThingCreatureBase>, ctor835c4d/835c66
+ #endif
+     long BodyDieTimer; // +e0, original member between the two known composites
++#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_BODYREORIENTER
++    boost::scoped_ptr<CThingBodyReorienter> BodyReorienter; // +e4, the type of both PDBs (account C, 2026-12-26, rows 0x00835B10 / 0x00835C20)
++#else
+     unsigned char BodyReorienter[4]; // +e4 boost::scoped_ptr<CThingBodyReorienter>, ctor835c6c
++#endif
+     bool StartedDecay; // +e8, ctor835c73
+     unsigned char _pad_0xe9[7];
+ public: static CClass* __fastcall Alloc();
+@@ -108,6 +116,23 @@ public:
+     virtual bool IsEntitySerialisable() const;  // slot 22, 0x00836670
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_OVERRIDES
++    // Opt-in (account C, 2026-12-26, rows 0x00835B10 / 0x00835C20 / 0x00527300): the overrides of the class table 0x01272B04 that have no
++    // switch of their own above. Slots from Fable.exe, spellings and access from both PDBs. Declarations only, no layout change.
++public:
++    virtual ~CThingDeadCreature();                                       // 0x00835B10 (written in both PDBs, public)
++    virtual bool WorldUpdate();                                          // slot 19, 0x00836260
++    virtual void WorldUpdateBulletTime();                                // slot 20, 0x00836240
++protected:
++    virtual bool OnCreate();                                             // slot 8, 0x00835FD0
++    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // slot 36, 0x00835AC0
++public:
++#endif
++#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_CTOR_DECL
++    // Opt-in (row 0x00835C20): both PDBs ??0CThingDeadCreature@@QAE@XZ, for a file without the _CREATE block above. Declaration only.
++public:
++    CThingDeadCreature();                                                // 0x00835C20
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(54, sizeof(CThingDeadCreature)==0xf0);
+ #endif
+diff --git a/rebuild/include/engine/CThingPlayerCreature.h b/rebuild/include/engine/CThingPlayerCreature.h
+index 0129dde..00a4854 100644
+--- a/rebuild/include/engine/CThingPlayerCreature.h
++++ b/rebuild/include/engine/CThingPlayerCreature.h
+@@ -175,6 +175,40 @@ public:
+         FABLE_STATIC_ASSERT_AT(132, offsetof(CThingPlayerCreature, PHeroCombatDef) == 0x1e8);
+         FABLE_STATIC_ASSERT_AT(133, offsetof(CThingPlayerCreature, MovementBandType) == 0x200);
+     }
++#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_OVERRIDES
++    // Opt-in (account C, 2026-12-26, rows 0x0052AB20 / 0x006AA230): the whole class table 0x012457FC (93 slots), with _ONDIE, _PREONKILL,
++    // _ONHIT_PASS26, _ONCOLLISION, _WORLDUPDATE and _WORLDUPDATEBULLETTIME. Slots from Fable.exe, spellings and access from both PDBs.
++    // Declarations only, no layout change. Not with _VSLOTS / _VSLOTS2 (those two together put FeelsGravity in front of GetCurrentGraphic).
++public:
++    virtual ~CThingPlayerCreature();                                     // 0x006AA230 (written in both PDBs, public)
++    virtual bool SerialiseGameState(class CPersistContext&);                                         // slot 3, 0x006A98F0
++    virtual bool ConstructFromLevelScript(const char*);                                              // slot 4, 0x006A9960
++    virtual void CopyGameState(const CThing&);                                                       // slot 7, 0x006A94B0
++    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;                       // slot 25, 0x006A98C0
++    virtual void DrawUpdate(const class CInterpolationInfo*);                                        // slot 26, 0x006A9550
++    virtual bool DrawIsDisplayingInformation() const;                                                // slot 33, 0x006A9560
++    virtual bool DrawGetThingDisplayInformation(class CThingDrawInformation*) const;                 // slot 34, 0x006A9D10
++    virtual bool IsAffectedByDamage() const;                                                         // slot 47, 0x0052ABA0
++    virtual bool IsControlled() const;                                                               // slot 76, 0x0052ABB0
++    virtual bool IsPlayerCharacter() const;                                                          // slot 77, 0x0052ABE0
++    virtual float GetMaxPushingSpeed(const C3DVector&) const;                                        // slot 78, 0x006A9C20
++    virtual float GetMaxWalkingSpeed(const C3DVector&) const;                                        // slot 79, 0x006A98A0
++    virtual float GetMaxJoggingSpeed(const C3DVector&) const;                                        // slot 80, 0x0052ABC0
++    virtual float GetMaxRunningSpeed(const C3DVector&) const;                                        // slot 81, 0x006A9890
++    virtual float GetMaxSprintingSpeed(const C3DVector&) const;                                      // slot 82, 0x006A9880
++    virtual float GetMaxFlyingSpeed(const C3DVector&) const;                                         // slot 83, 0x006A98B0
++    virtual float GetMaxHoverSpeedSlow(const C3DVector&) const;                                      // slot 84, 0x006A9C30
++    virtual float GetMaxHoverSpeedMedium(const C3DVector&) const;                                    // slot 85, 0x006A9C40
++    virtual float GetMaxHoverSpeedFast(const C3DVector&) const;                                      // slot 86, 0x006A9C50
++    virtual float GetMaxAcceleration() const;                                                        // slot 87, 0x006A9C10
++    virtual bool IsToUnsheatheItemsAfterCutscenes() const;                                           // slot 88, 0x0052ABD0
++protected:
++    virtual bool OnCreate();                                                                         // slot 8, 0x006A9EF0
++    virtual const class CEngineGraphic* GetCurrentGraphic() const;                                   // slot 90, 0x006A99C0
++public:
++    virtual bool FeelsGravity() const;                                                               // slot 91, 0x006A9570
++    virtual EControlledMovementType GetControlledMovementType() const;                               // slot 92, 0x006A9870
++#endif
+ #ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_VSLOTS
+     // agentFAM03 (2026-11-11): retail virtuals the declarations above lack, declaration only (no layout change; the
+     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;

@@ -1,0 +1,160 @@
+diff --git a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
+index 70d9146..122ef21 100644
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
+@@ -19,11 +19,13 @@ public:
+  virtual bool IsPosInside(const CThing & p0, const C3DVector & p1) const = 0;
+  virtual C3DVector GetClosestPointToPos2D(const CThing & p0, const C3DVector & p1, C3DVector & p2) const = 0;
+  virtual void GetBoundingSphere(const CThing & p0, C3DVector & p1, float & p2) const = 0;
++#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS   // both PDBs mark these three as made by the compiler
+  CPhysicalPrimitiveBase(const NHitLocations::CPhysicalPrimitiveBase & p0);
+  CPhysicalPrimitiveBase();
+  NHitLocations::CPhysicalPrimitiveBase & operator=(const NHitLocations::CPhysicalPrimitiveBase & p0);
++#endif
+ };}
+-FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
++FABLE_STATIC_ASSERT_AT(26, sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
+ #ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
+ // Opt-in (CX1 CX1_PPBASE_1, 2026-12-20, row 0x0067F560): the empty virtual destructor defined inline, as retail's header most likely did: retail's
+ // deleting destructors 0x0067F570 (this class) and 0x0067F770 (CPhysicalPrimitiveCylinder) expand it (the vftable store) instead of calling
+diff --git a/b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h
+new file mode 100644
+index 0000000..da38c32
+--- /dev/null
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h
+@@ -0,0 +1,56 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
++#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
++// Base class, virtual functions, members and names from Ego_r.pdb; the slots as in the class table 0x0125BA4C of Fable.exe (12 slots), the offsets
++// as its functions read them. Both PDBs mark the constructors, the destructor and operator= as made by the compiler: they are not declared.
++#include "engine/CDefString.h"
++#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
++public:
++    virtual CPhysicalPrimitiveBase* Alloc() const;                                   // slot 1 0x0067FDD0
++    virtual CCharString GetToken() const;                                            // slot 2 0x0067F740
++    virtual EPhysicalPrimitiveType GetType() const;                                  // slot 3 0x0067F760
++    virtual bool Init(CPersistContext& context, const CCharString& params);          // slot 4 0x00816150
++    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);                   // slot 5 0x008156A0
++    virtual void TransferBinaryOut(CDataOutputStream& stream) const;                 // slot 6 0x00815010
++    virtual bool GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end,
++                                                    C3DVector& position, C3DVector& normal, float radius) const;   // slot 7 0x00815BA0
++    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
++                                                  C3DVector& position, C3DVector& normal, float radius) const;     // slot 8 0x00815C40
++    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;       // slot 9 0x00815CE0
++    virtual C3DVector GetClosestPointToPos2D(const CThing& thing, const C3DVector& pos, C3DVector& direction) const;   // slot 10 0x00816410
++    virtual void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;   // slot 11 0x00815AA0
++    float GetCylinderRadius(const CThing& thing) const;    // expanded by its callers in Fable.exe
++    float GetCylinderHeight(const CThing& thing) const;    // expanded by its callers in Fable.exe
++    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
++private:
++    CDefString BaseName;    // +0x04
++    float Radius;           // +0x08
++    float Height;           // +0x0C
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveCylinder) == 16);
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS   // needs CThing, CThingCreatureBase and CTCPhysicsBase
++inline float NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderRadius(const CThing& thing) const
++{
++    float radius = Radius;
++    if (radius < DELTA_NOTIONAL_ZERO) {
++        radius = thing.GetPhysicsTC()->GetRadius();
++        if (thing.GetTypeFlags() & 8)
++            radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
++    }
++    return radius;
++}
++#endif
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT   // needs CThing and CThingBaseDef
++inline float NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderHeight(const CThing& thing) const
++{
++    CDefPointer<const CThingBaseDef> def = thing.GetPBaseDef();
++    float height = Height;
++    if (height < DELTA_NOTIONAL_ZERO)
++        height = def->MeshHeight;
++    return height;
++}
++#endif
++#endif
+diff --git a/b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h
+new file mode 100644
+index 0000000..92ebae9
+--- /dev/null
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h
+@@ -0,0 +1,26 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
++#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
++// Base class, virtual functions, members and names from Ego_r.pdb; the slots as in the class table 0x0125B9B0 of Fable.exe (12 slots), the offsets
++// as its functions read them. Both PDBs mark the constructors, the destructor and operator= as made by the compiler: they are not declared.
++#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveMesh : public CPhysicalPrimitiveBase {
++public:
++    virtual CPhysicalPrimitiveBase* Alloc() const;                                   // slot 1 0x0067F790
++    virtual CCharString GetToken() const;                                            // slot 2 0x0067F5B0
++    virtual EPhysicalPrimitiveType GetType() const;                                  // slot 3 0x0067F5D0
++    virtual bool Init(CPersistContext& context, const CCharString& params);          // slot 4 0x00814B80
++    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);                   // slot 5 0x00814B90
++    virtual void TransferBinaryOut(CDataOutputStream& stream) const;                 // slot 6 0x00814BA0
++    virtual bool GetFirstIntersectionWithFiniteLine(const CThing& thing, const C3DVector& start, const C3DVector& end,
++                                                    C3DVector& position, C3DVector& normal, float radius) const;   // slot 7 0x00815070
++    virtual bool GetFirstIntersectionWithTriangle(const CThing& thing, const std::vector<C3DVector>& triangle,
++                                                  C3DVector& position, C3DVector& normal, float radius) const;     // slot 8 0x00815770
++    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;       // slot 9 0x00814BB0
++    virtual C3DVector GetClosestPointToPos2D(const CThing& thing, const C3DVector& pos, C3DVector& direction) const;   // slot 10 0x00814BC0
++    virtual void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;   // slot 11 0x00815200
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveMesh) == 4);
++#endif
+diff --git a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
+index ae1c524..dcb7376 100644
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
+@@ -8,6 +8,11 @@
+ #include "engine/CThingCreatureBase.h"
+ #include "stlport/fable_containers.h"
+ class CThing; class CPersistContext; class CMemoryDataInputStream; class CDataOutputStream;
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE   // the base class and the enum from their own headers
++#include "engine/NHitLocations_EPhysicalPrimitiveType.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++#else
+ namespace NHitLocations {
+ enum EPhysicalPrimitiveType { PHYSICAL_PRIMITIVE_TYPE_NULL=0,PHYSICAL_PRIMITIVE_TYPE_SPHERE=1,PHYSICAL_PRIMITIVE_TYPE_CYLINDER=2,PHYSICAL_PRIMITIVE_TYPE_MESH=3 };
+ class CPhysicalPrimitiveBase {
+@@ -25,9 +30,12 @@ public:
+  virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const=0;
+  virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const=0;
+ };
++#endif
+ class CPhysicalPrimitiveSphere:public CPhysicalPrimitiveBase {
+ public:
++#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE   // both PDBs mark the destructor as made by the compiler
+  virtual ~CPhysicalPrimitiveSphere();
++#endif
+  virtual CPhysicalPrimitiveBase* Alloc() const;
+  virtual CCharString GetToken() const;
+  virtual EPhysicalPrimitiveType GetType() const;
+diff --git a/b/rebuild/include/engine/NHitLocations_EPhysicalPrimitiveType.h b/rebuild/include/engine/NHitLocations_EPhysicalPrimitiveType.h
+new file mode 100644
+index 0000000..a27c8cb
+--- /dev/null
++++ b/rebuild/include/engine/NHitLocations_EPhysicalPrimitiveType.h
+@@ -0,0 +1,12 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_EPHYSICALPRIMITIVETYPE_H
++#define FABLE_ENGINE_NHITLOCATIONS_EPHYSICALPRIMITIVETYPE_H
++// Names and values from Ego_r.pdb; the three GetType functions of Fable.exe return 1, 2 and 3 (0x0067F700, 0x0067F760, 0x0067F5D0).
++namespace NHitLocations {
++enum EPhysicalPrimitiveType {
++    PHYSICAL_PRIMITIVE_TYPE_NULL = 0,
++    PHYSICAL_PRIMITIVE_TYPE_SPHERE = 1,
++    PHYSICAL_PRIMITIVE_TYPE_CYLINDER = 2,
++    PHYSICAL_PRIMITIVE_TYPE_MESH = 3
++};
++}
++#endif

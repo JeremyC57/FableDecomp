@@ -1,0 +1,137 @@
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_vfunc14_008337b0.cpp b/rebuild/src/compiled/00/83/CThingAICreature_vfunc14_008337b0.cpp
+index ba32d3e..03ac2ce 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_vfunc14_008337b0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_vfunc14_008337b0.cpp
+@@ -1,64 +1,72 @@
+-// CThingAICreature::vfunc_14(bool resuming) -- cutscene hook: when resuming, let the creature's summon-spell component (interface 0x10) resume after the cutscene; otherwise restart the creature's continuous sounds
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x008337B0, 75 bytes.
+-// Header: engine/CThingAICreature.h exists but names nothing at these offsets (all `_pad_*`, PDB offsets that
+-// sit 0x30 above retail at the tail), so the class is modelled locally like the landed 0x00833BA0.
+-// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface lookup),
+-// CTCSummonSpell::ResumeForCutscene @ 0x0066AEB0, CThingCreatureBase::PlayCreatureContinuousSounds @ 0x00665F90.
+-// Shape: the landed GetInterface out-parameter template; interface 0x10 is bit 16 of bitset word 0
+-// (`test dword ptr [ecx+20h],10000h`); the `if (resuming)` arm comes first, the else arm is placed last.
+-// VC7.1 declines to inline the template inside the if-arm here, so it is `__forceinline`.
+-#include "fable_compiler.h"
+-class CTCBase;
++// CThingAICreature::OnSetInLimbo(bool) -- going into limbo stops the sounds attached to the creature, coming out starts its continuous sounds again
++// Leaf: ?OnSetInLimbo@CThingAICreature@@MAEX_N@Z
++// Retail: Fable.exe @ 0x008337B0, 75 bytes: slot 14 of the class table 0x0127293C. Both PDBs, protected.
++// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020, CTCSoundPlayer::StopAllAttachedSounds 0x0066AEB0,
++//   CThingCreatureBase::PlayCreatureContinuousSounds 0x00665F90.
++// Shape: the arm for limbo comes first, the other arm is placed last.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS_CTOR
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
++#define FABLE_RETAIL_CTHING_DTOR
++#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
++#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONDIE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONKILL
++#define FABLE_RETAIL_CTHINGCREATUREBASE_SAVE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_WORLDUPDATE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_LEVELSCRIPT
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CONSTRUCT
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
++#define FABLE_RETAIL_CREATURE_ONCREATE_PASS27
++#define FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
++#define FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_SET_EMPTY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_CTOR
++#define FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
++#define FABLE_RETAIL_CTHINGAICREATURE_SUSPENDERS
++#define FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION
++#define FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES
++#define FABLE_RETAIL_CTCSOUNDPLAYER_STOPALLATTACHED
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCSoundPlayer.h"
+ 
+-class CTCSummonSpell { public:
+-};
+-
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThing { public:
+-    void*               __vftable;                   // +0x00
+-    unsigned char       _pad04[0x20 - 0x04];
+-    unsigned long       UsingComponents[9];          // +0x20 bitset<274>
+-    CInterfaceMap       Components;                  // +0x44
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (UsingComponents[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &Components;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-protected:
+-    void PlayCreatureContinuousSounds();             // 0x00665F90; NF236: Ego_r / FableWin spelling IAE (protected)
+-public:
+-};
+-
+-class CThingAICreature : public CThingCreatureBase { public:
+-    void vfunc_14(bool resuming);
+-};
+-
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x0066AEB0 ?StopAllAttachedSounds@CTCSoundPlayer@@QAEXXZ (was ?ResumeForCutscene_0066aeb0@CTCSummonSpell@@QAEXXZ)
+-class CTCSoundPlayer { public: void StopAllAttachedSounds(); };
+-void CThingAICreature::vfunc_14(bool resuming)
++void CThingAICreature::OnSetInLimbo(bool in_limbo)
+ {
+-    if (resuming) {
+-        CTCSummonSpell* summon;
+-        if (GetInterface(&summon, 0x10))
+-            reinterpret_cast<CTCSoundPlayer*>(summon)->StopAllAttachedSounds();
++    if (in_limbo) {
++        CTCSoundPlayer* sound_player;
++        if (GetTC(TCI_SOUND_PLAYER, &sound_player))
++            sound_player->StopAllAttachedSounds();
+     } else {
+         PlayCreatureContinuousSounds();
+     }
+-}
+\ No newline at end of file
++}

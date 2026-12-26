@@ -1,0 +1,7 @@
+00497850	?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z
+00497860	?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z
+0049b460	?IsActive@CProgressDisplay@@UBE_NXZ
+004df3d4	?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+004df46e	?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+004df47f	?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+00a772d0	??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z

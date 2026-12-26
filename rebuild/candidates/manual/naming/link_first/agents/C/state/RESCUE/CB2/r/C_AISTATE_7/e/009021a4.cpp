@@ -11,6 +11,10 @@
 #define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
+#include "rebuild_abi.h"
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"      // the deleting destructor 0x004A9710 is compiled for speed
 #include "engine/CAIStateGroup_MinionSitAtSchool.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionSitAtSchool::Alloc()

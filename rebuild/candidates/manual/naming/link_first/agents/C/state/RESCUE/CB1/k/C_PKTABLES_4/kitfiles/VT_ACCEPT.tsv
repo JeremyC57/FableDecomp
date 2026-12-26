@@ -1,2 +1,0 @@
-address	verdict
-00c19e40	??_7CEventTriggers@LHA@@6B@ 0x012B2F68, 8 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c19e40.txt)

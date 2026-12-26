@@ -1,3 +1,20 @@
+-__declspec(noinline) CBankData* CBankDataOwner::GetChecked()
+-{
+-    if (Pointer == 0) {
+-        {
+-            CString s;
+-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32L << ") : " << "Should have checked first..." << "\n";
+-            if (g_pfnAssertHook)
+-                g_pfnAssertHook(s.m_pchData);
+-        }
+-        CDebugBreak();
+-    }
+-    return Pointer;
+-}
+-static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CScriptHost* bank,const SBankRequest* settings)
+-{
+- CBankDataOwner data(PKSerialiseLoad<CBankData>(static_cast<IRemoteSource*>(file)));
+- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
 - CBankData* checked=data.GetChecked();   // named: retail calls GetChecked before it pushes the log (0x00C17400)
 - RunBankProcessor(bank,checked,log,settings);
 -}
@@ -2488,11 +2505,3 @@ index 799ef6abc6..68e64d6480 100644
 +void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
 +long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
 +void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
-+template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
-+template <class T> void PKCTRList<T>::MorphToTree() { m_pImpl->MorphToTree(this); }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }

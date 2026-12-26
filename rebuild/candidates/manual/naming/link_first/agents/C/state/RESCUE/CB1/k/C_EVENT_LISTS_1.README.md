@@ -1,6 +1,6 @@
 # C_EVENT_LISTS_1: the lists, the atmosphere class and the visitors of the atmosphere system write whole class tables
 
-Account C link-first kit, 133 rows. 95 are edited. 38 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 135 rows. 96 are edited. 39 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -303,6 +303,8 @@ The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2 and C_PKTABLES_3,
 
 Headers that another kit of account C changes too, with the order: libpk/CSoundSystemOwner.h (after C_PKTABLES_7; before C_ATMOS_1, C_BANK_CLASS_1), libpk/CSoundAtmos.h (before C_BANK_CLASS_1).
 
+libpk/CStreamBuffer.h gets the opt-in FABLE_RETAIL_LIBPK_REQUEST_HANDLERS, which only 0x00C26DE0 sets. With it the header takes `CStreamCompletionHandler` from libpk/PKCRequestHandlers.h (kit C_PKTABLES_4), where the class has its interface as base. HEAD's own text of the class stays in CStreamBuffer.h for the other files that include it: 308 landed rows, 292 of them through libpk/CSoundEventLists.h. None of them defines or calls anything of the class. Taking the old text out would change the text of all of them; that is open work for a kit of its own after the tables.
+
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
@@ -358,5 +360,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the lists, the atmosphere class and the visitors of the atmosphere system write whole class tables, 133 rows
-- Body: 133 rows, 95 of them edited. The three lists of the atmosphere system, the class CSoundAtmos and the visitors that update them each frame stand on shared classes of libpk, so VC7.1 writes all slots of their class tables. The interface names come from both PDBs, the names of the library classes are descriptive. 15 rows get the /EHsc flag of the file they include. Lands before C_ATMOS_1.
+- Queue subject: land: the lists, the atmosphere class and the visitors of the atmosphere system write whole class tables, 135 rows
+- Body: 135 rows, 96 of them edited. The three lists of the atmosphere system, the class CSoundAtmos and the visitors that update them each frame stand on shared classes of libpk, so VC7.1 writes all slots of their class tables. The interface names come from both PDBs, the names of the library classes are descriptive. 15 rows get the /EHsc flag of the file they include. Lands before C_ATMOS_1.

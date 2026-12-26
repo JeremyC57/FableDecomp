@@ -1,0 +1,64 @@
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp
+index 016f587..8e44beb 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_TransferBinaryOut_00814c10.cpp
+@@ -1,22 +1,38 @@
+-// CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream* stream) -- write the count at +4 as a byte (0x00993EB0) and the float at +8 (0x00993EE0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814C10, length 35 bytes.
+-// Callees: CDataOutputStream::WriteSLONG @ 0x00993EB0, WriteFloat @ 0x00993EE0 (the float pushed as a word). Shape: the stream kept in edi, `ret 4`.
+-// The chunk label "CGraphicDataBank::ChangeScene" is propagated; named by address.
+-class CDataOutputStream { public:
+-    void WriteFloat(float value);                  // 0x00993EE0
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
++// NHitLocations::CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream&) const -- write the name of the dummy object, then the size
++// Leaf: ?TransferBinaryOut@CPhysicalPrimitiveSphere@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00814C10, 35 bytes, slot 6 of the class table 0x0125B9FC.
++// Name and access: both PDBs. Callees: CDataOutputStream::WriteSLONG 0x00993EB0, WriteFloat 0x00993EE0.
++// CDefString::TransferBinaryOut is expanded here.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_SHARED_BASE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+-struct CPhysicalPrimitiveSphere {
+-    long  m_0;
+-    long  m_count;                                 // +0x04
+-    float m_value;                                 // +0x08
+-    void TransferBinaryOut(CDataOutputStream* stream);
+-};
+-
+-void CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream* stream)
++namespace NHitLocations {
++void CPhysicalPrimitiveSphere::TransferBinaryOut(CDataOutputStream& stream) const
+ {
+-    stream->WriteSLONG(m_count);
+-    stream->WriteFloat(m_value);
+-}
+\ No newline at end of file
++    BaseName.TransferBinaryOut(stream);
++    stream.WriteFloat(Radius);
++}
++}

@@ -1,0 +1,103 @@
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp
+index 0aa9c88..c0098d2 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp
+@@ -4,19 +4,54 @@
+ // Bracket: `vec_x.Dot(vec_x) - (vec_y.Dot(vec_y))` in the functor arguments -- the no-code PAREN tuple moves VC7.1's 81-tuple scheduling cut so
+ //   `mov edx,[esp+0x60]` lands where retail 0x00816669 has it (EXTRA_RULES 2026-11-19 owner: grouping brackets are an accepted lever).
+ // The same-TU instantiation NMaths::GetRootsNumerically<CVeryRandomFunction...> (retail 0x008185B0, landed row) with its body visible.
+-// The same-source callee GetCylinderBaseAndTop 0x008158D0 (landed row) has its real body ahead of this function (the in-TU copy is
++// The same-source callee GetCylinderBaseAndTop 0x008158D0 (its row is a thin row of this file) has its real body ahead of this function (the in-TU copy is
+ // byte-identical to retail 0x008158D0, 460 bytes): base reaches GetDummyObject, top does not, so top shares a slot (frame 0x60).
+ // IsNonZero: FableWin donor 0x01B4F100 order (C3DVECTOR_ISNONZERO_ORIGINAL_YXZ).
+ // The grouping parentheses round vec_y.Dot(vec_y) leave one no-code PAREN tuple, which puts the end of VC7.1's 81-tuple scheduling
+ // region right after the closest_pos copy (c2 region trace), so roots._M_finish is loaded after the copy's three stores as at 0x00816669.
+-// Pick-any: ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z (bound 0x00450E3A, NEQ, not referenced by the
+-// leaf) comes with the landed 0x008185B0 source this row includes; the landed row's own object holds the identical copy (bytes and
+-// relocations); debt already at HEAD (EXTRA_RULES 2026-11-21).
++// Two copies that come with the included file and that nothing calls: the constructor of _Vector_base<float> 0x00450E3A and the copy
++// constructor of vector<float> 0x00477428. Fable.exe keeps the size form of both, so they are compiled for size here.
++// The bodies are those of STLport 4.6 (_vector.h, _uninitialized.h); __uninitialized_copy<const float*, float*> is 0x0045EFE5.
++// Inline-budget: allocate and the uninitialized_copy dispatch are expanded in the two constructors, as in 0x00450E3A and 0x00477428.
++#define FABLE_RETAIL_STLP_MALLOC_ALLOC_DEALLOCATE
++#define FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++namespace std {
++template<> FABLE_FORCEINLINE float* allocator<float>::allocate(size_t n, const void*) { return n != 0 ? (float*)malloc(n * sizeof(float)) : 0; }
++template<> inline float* __uninitialized_copy<const float*, float*>(const float* first, const float* last, float* result, const __true_type&)
++{
++    return last == first ? result : (float*)((char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first));
++}
++template<class I, class O> FABLE_FORCEINLINE O uninitialized_copy(I first, I last, O result)
++{
++    return __uninitialized_copy(first, last, result, __true_type());
++}
++template<> inline _Vector_base<float, allocator<float> >::_Vector_base(size_t n, const allocator<float>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
++{
++    _M_start = _M_end_of_storage.allocate(n);
++    _M_finish = _M_start;
++    _M_end_of_storage._M_data = _M_start + n;
++}
++}
++#pragma optimize("y", off)
++namespace std {
++template<> inline vector<float>::vector(const vector<float>& x) : _Vector_base<float, allocator<float> >(x.size(), x.get_allocator())
++{
++    _M_finish = uninitialized_copy((const float*)x._M_start, (const float*)x._M_finish, _M_start);
++}
++}
++#pragma optimize("", on)
+ #include "../src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp"
+ extern "C" { double __cdecl sqrt(double); }
+ #pragma intrinsic(sqrt)
+ extern const float DELTA_NOTIONAL_ZERO;                         // 0x0129BA3C
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_RADIUS
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_HEIGHT
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CDEFSTRING_EQUALS
+ #define FABLE_RETAIL_CTCBASE
+@@ -43,37 +78,11 @@ extern const float DELTA_NOTIONAL_ZERO;                         // 0x0129BA3C
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CTCPhysicsBase.h"
+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+-#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveCylinder.h"
+ 
+ namespace NHitLocations {
+-class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
+-public:
+-    CDefString    BaseName;                                     // +0x04
+-    float         Radius;                                       // +0x08
+-    float         Height;                                       // +0x0c
+-    float GetCylinderHeight(const CThing& thing) const
+-    {
+-        CDefPointer<const CThingBaseDef> def = thing.GetPBaseDef();
+-        float height = Height;
+-        if (height < DELTA_NOTIONAL_ZERO)
+-            height = def->MeshHeight;
+-        return height;
+-    }
+-    float GetCylinderRadius(const CThing& thing) const
+-    {
+-        float radius = Radius;
+-        if (radius < DELTA_NOTIONAL_ZERO) {
+-            radius = thing.GetPhysicsTC()->GetRadius();
+-            if (thing.GetTypeFlags() & 8)
+-                radius = static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
+-        }
+-        return radius;
+-    }
+-    void GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const;   // 0x008158D0
+-    virtual C3DVector GetClosestPointToPos2D(const CThing& owner, const C3DVector& pos, C3DVector& line_out) const;
+-};
+ 
+-// The same-source callee 0x008158D0 (landed row; real body, compiled ahead of this function as in retail).
++// The same-source callee 0x008158D0 (its row is a thin row of this file; real body, compiled ahead of this function as in retail).
+ void CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(const CThing& thing, C3DVector& base, C3DVector& top) const
+ {
+     const CTCPhysicsBase* physics = thing.GetPhysicsTC();

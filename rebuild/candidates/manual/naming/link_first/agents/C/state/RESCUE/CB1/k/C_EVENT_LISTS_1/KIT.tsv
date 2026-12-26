@@ -141,3 +141,5 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0143bb2c	C_EVENT_LISTS_1	binder	binder	hand_port	?g_pfnAssertHook@@3P6IXPBD@ZA	00c15740,00c157f0,00c2ce60,00c2cf10	
 01210a5a	C_EVENT_LISTS_1	self	self	hand_port	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z	01210a5a	
 01210a62	C_EVENT_LISTS_1	self	self	hand_port	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z	01210a62	
+00c26de0	C_EVENT_LISTS_1	self	self	hand_port	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z	00c26de0	
+01213320	C_EVENT_LISTS_1	self	self	hand_port	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z	01213320	

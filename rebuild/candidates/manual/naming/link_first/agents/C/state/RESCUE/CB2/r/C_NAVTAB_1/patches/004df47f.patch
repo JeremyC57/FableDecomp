@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp
+index 32902a5..485c554 100644
+--- a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp
++++ b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp
+@@ -1,4 +1,11 @@
+-int __fastcall CObstacleNavigatorExternalInterface_GetPNavigatorObstacles()
++// CObstacleNavigatorExternalInterface::GetPNavigatorObstacles() -- none: a null pointer
++// Leaf: ?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF47F, slot 13 of the class table 0x01241D04.
++// Both PDBs have the name (tc_register.obj).
++#pragma optimize("s", on)
++#include "engine/CObstacleNavigatorExternalInterface.h"
++
++std::vector<const CSteeringAgent*>* CObstacleNavigatorExternalInterface::GetPNavigatorObstacles()
+ {
+     return 0;
+-}
+\ No newline at end of file
++}

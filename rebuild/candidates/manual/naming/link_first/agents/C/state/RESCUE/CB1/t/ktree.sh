@@ -1,7 +1,7 @@
 #!/bin/bash
 # ktree.sh KIT: $L/v12/kt/KIT/{head,new}: rebuild/{src,include} + catalog of origin/FullDecomp-C; new = with k/KIT.patch (src and include) -- plain folders, no git worktree
 source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; N=${1:?}; cd $W; T=$L/v12/kt; H=$(git rev-parse --short=10 ${BASEREF:-origin/FullDecomp-C}); mkdir -p $T
-if [ ! -d "$T/head_$H" ]; then for o in $T/head_*; do [ -d "$o" ] && rm -rf "$o"; done; mkdir -p $T/head_$H; git archive ${BASEREF:-origin/FullDecomp-C} ghidra_out/coverage.tsv tools rebuild/oracles rebuild/src rebuild/include rebuild/build_candidates.ps1 | tar -x -C $T/head_$H; fi
+if [ ! -d "$T/head_$H" ]; then while pgrep -f "CB1/t/ktrial.py" >/dev/null; do sleep 5; done; for o in $T/head_*; do [ -d "$o" ] && rm -rf "$o"; done; mkdir -p $T/head_$H; git archive ${BASEREF:-origin/FullDecomp-C} ghidra_out/coverage.tsv tools rebuild/oracles rebuild/src rebuild/include rebuild/build_candidates.ps1 | tar -x -C $T/head_$H; fi
 rm -rf "${T:?}/$N"; cp -rl $T/head_$H $T/$N; cd $T/$N
 # kits that land before this one (k/KIT/base.lst, in their order) are applied first, with their new headers
 for K in $(cat $L/k/$N/base.lst 2>/dev/null) $N; do

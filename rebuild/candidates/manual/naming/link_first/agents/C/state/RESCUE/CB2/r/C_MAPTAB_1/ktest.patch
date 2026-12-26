@@ -1,0 +1,1718 @@
+diff --git a/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp b/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
+index 0f24411..05bc130 100644
+--- a/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
++++ b/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
+@@ -1,26 +1,4 @@
++// CIDrawMap::`scalar deleting destructor'(unsigned int), slot 0 of the class table 0x01272494 -- Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E250, 31 bytes.
+ // Leaf: ??_GCIDrawMap@@UAEPAXI@Z
+-// CIDrawMap::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E250, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CIDrawMap::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CIDrawMap() {}`: it
+-// restores the class's vtable (0x01272494, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-class CIDrawMap { public:
+-    virtual ~CIDrawMap() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CIDrawMap;
+-}
+-}
+\ No newline at end of file
++// The compiler writes it beside the class table, which ~CMap 0x00820E20 stores.
++#include "../src/compiled/00/82/global_CParticleMorphsDestructor_00820e20.cpp"
+diff --git a/rebuild/src/compiled/00/81/CMap_Clear_0081e7e0.cpp b/rebuild/src/compiled/00/81/CMap_Clear_0081e7e0.cpp
+index 9ed3526..7bb9615 100644
+--- a/rebuild/src/compiled/00/81/CMap_Clear_0081e7e0.cpp
++++ b/rebuild/src/compiled/00/81/CMap_Clear_0081e7e0.cpp
+@@ -1,23 +1,4 @@
+-// CMap::Clear() -- clear the game map grid (+0x1a7c, 0x008F6050) and the three words at +0x1d00..+0x1d08
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E7E0, length 36 bytes.
+-// Callees: 0x008F6050 (on the +0x1a7c grid; the manifest label "CHeightMap::Clear"). Shape: one zero register after the call, `ret`.
+-struct CGameMapGrid {
+-    void Clear();                                  // 0x008F6050
+-};
+-class CMap { public:
+-    unsigned char _pad[0x1a7c];
+-    CGameMapGrid* m_pGameMapGrid;                  // +0x1a7c
+-    unsigned char _pad1a80[0x280];
+-    long          m_1d00;                          // +0x1d00
+-    long          m_1d04;                          // +0x1d04
+-    long          m_1d08;                          // +0x1d08
+-    void Clear();
+-};
+-
+-void CMap::Clear()
+-{
+-    m_pGameMapGrid->Clear();
+-    m_1d00 = 0;
+-    m_1d04 = 0;
+-    m_1d08 = 0;
+-}
+\ No newline at end of file
++// CMap::Clear() -- Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E7E0, 36 bytes.
++// Leaf: ?Clear@CMap@@IAEXXZ
++// The constructor 0x00820CC0 expands it, so both stand in one source file; Ego_r.pdb has it protected.
++#include "../src/compiled/00/82/CMap_CMap_00820cc0.cpp"
+diff --git a/rebuild/src/compiled/00/82/CMap_CMap_00820cc0.cpp b/rebuild/src/compiled/00/82/CMap_CMap_00820cc0.cpp
+index 052e035..d676b16 100644
+--- a/rebuild/src/compiled/00/82/CMap_CMap_00820cc0.cpp
++++ b/rebuild/src/compiled/00/82/CMap_CMap_00820cc0.cpp
+@@ -18,148 +18,46 @@
+ //   cleared again in the body through their out-of-line clear()/erase().
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-
+-class CWorld;
+-class CGameDefinitionManager;
+-class CCachedVolumes;
+-class CGameMap;
+-
+-class C2DCoordI { public:
+-    long X, Y;
+-};
+-
+-class C2DBoxI { public:
+-    C2DCoordI Min, Max;
+-};
+-
+-class CMapInit { public:
+-    long WorldSizeX;
+-    long WorldSizeY;
+-};
+-
+-class CThemePaletteEntry { public:
+-    unsigned long ThemeDefIndex;
+-    bool          ThemePaletteIndexUsed;
+-};
+-
+-class CHeightMap { public:
+-private:
+-    void Clear();                                       // 0x008F6050 (NF35: Ego_r + FableWin private, AAE)
+-    friend class CMap;
+-};
+-
+-template <class T> struct scoped_ptr {
+-    T* ptr;
+-    scoped_ptr() : ptr(0) {}
+-    T* operator->() const { return ptr; }
+-};
+-
+-struct CScriptedMapBrushList {                         // retail STLport list<CScriptedMapBrush>: the sentinel pointer
+-    struct node { node* next; node* prev; unsigned char value[0x54]; };
+-    node* head;
+-    CScriptedMapBrushList() : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-    void clear();                                       // 0x00824580
+-};
+-
+-template <class T> struct CAllocator {              // STLport allocator<T>: empty
+-    CAllocator() {}
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> {   // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) {}
+-};
+-template <class T> struct CVectorBase {             // STLport _Vector_base<T, allocator<T> >
+-    T*             _M_start;
+-    T*             _M_finish;
+-    CAllocProxy<T> _M_end_of_storage;
+-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) {}
+-};
+-template <class T> struct CRetailVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
+-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) {}
+-    T* begin() { return this->_M_start; }
+-    T* end() { return this->_M_finish; }
+-    T* erase(T* first, T* last);
+-    void clear() { erase(begin(), end()); }
+-};
+-
+-struct CScriptedMapBrushUpdateArea {
+-    C2DBoxI Area;
+-};
+-
+-template <> CScriptedMapBrushUpdateArea* CRetailVector<CScriptedMapBrushUpdateArea>::erase(
+-    CScriptedMapBrushUpdateArea* first, CScriptedMapBrushUpdateArea* last);   // 0x00825CF0
+-
+-class CIDrawMap {
+-public:
+-    virtual ~CIDrawMap() {}
+-    virtual long DrawGetHeightMapSizeX() const = 0;
+-    virtual long DrawGetHeightMapSizeY() const = 0;
+-};
+-
+-class CBaseClassNonCopyable {
+-public:
+-    protected: CBaseClassNonCopyable(); public:                            // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-
+-class CMap : public CIDrawMap, public CBaseClassNonCopyable {
+-public:
+-    CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, const C2DCoordI& worldPos, const CMapInit& init);
+-    virtual ~CMap();
+-    virtual long DrawGetHeightMapSizeX() const;
+-    virtual long DrawGetHeightMapSizeY() const;
+-
+-protected:
+-    void InitHeightMap();                               // 0x0081ED90
+-    void InitGameMap();                                 // 0x0081EE00
+-    void InitThemePalette();                            // 0x008F71A0
+-public:
+-    void Clear()
+-    {
+-        HeightMap->Clear();
+-        NoChangedHeightAreas = 0;
+-        NoChangedGameAreas = 0;
+-        SeaLevel = 0;
+-    }
+-
+-    scoped_ptr<CCachedVolumes>                CachedVolumes;                  // +0x08
+-    CScriptedMapBrushList                     ScriptedMapBrushes;             // +0x0c
+-    CRetailVector<CScriptedMapBrushUpdateArea> ScriptedMapBrushUpdateAreas;   // +0x10
+-    const CGameDefinitionManager*             DefinitionManager;              // +0x1c
+-    CWorld*                                   World;                          // +0x20
+-    unsigned long*                            WorldSeed;                      // +0x24
+-    float                                     RippleBuffer[41][41];           // +0x28
+-    CRetailVector<CThemePaletteEntry>         ThemePaletteEntryList;          // +0x1a6c
+-    scoped_ptr<CGameMap>                      GameMap;                        // +0x1a78
+-    scoped_ptr<CHeightMap>                    HeightMap;                      // +0x1a7c
+-    C2DBoxI                                   ChangedHeightAreas[20];         // +0x1a80
+-    C2DBoxI                                   ChangedGameAreas[20];           // +0x1bc0
+-    long                                      NoChangedHeightAreas;           // +0x1d00
+-    long                                      NoChangedGameAreas;             // +0x1d04
+-    long                                      SeaLevel;                       // +0x1d08
+-    long                                      WorldSizeX;                     // +0x1d0c
+-    long                                      WorldSizeY;                     // +0x1d10
+-    long                                      HeightMapSizeX;                 // +0x1d14
+-    long                                      HeightMapSizeY;                 // +0x1d18
+-    long                                      GameMapSizeX;                   // +0x1d1c
+-    long                                      GameMapSizeY;                   // +0x1d20
+-    C2DCoordI                                 WorldPos;                       // +0x1d24
+-    unsigned long                             MapUID;                         // +0x1d2c
+-    unsigned __int64                          ThingUIDCount;                  // +0x1d30
+-    bool                                      InitialisePassabilityFromThemes; // +0x1d38
+-};
+-
+-CMap::CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, const C2DCoordI& worldPos, const CMapInit& init)
+-    : DefinitionManager(&defs),
+-      World(&world),
+-      WorldSeed(worldSeed)
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CIDRAWMAP_INLINE_DTOR
++#define FABLE_RETAIL_CGAMEMAP
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
++
++void CMap::Clear()
++{
++    HeightMap->Clear();
++    NoChangedHeightAreas = 0;
++    NoChangedGameAreas = 0;
++    SeaLevel = 0.0f;
++}
++
++CMap::CMap(const CGameDefinitionManager& definition_manager, CWorld& world, unsigned long* world_seed, const C2DCoordI& world_pos, const CMapInit& init)
++    : DefinitionManager(definition_manager), World(world), WorldSeed(world_seed)
+ {
+     WorldSizeX = init.WorldSizeX;
+     WorldSizeY = init.WorldSizeY;
+@@ -170,11 +68,11 @@ CMap::CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* wor
+     HeightMapSizeY = GameMapSizeY * 4;
+     ScriptedMapBrushes.clear();
+     ScriptedMapBrushUpdateAreas.clear();
+-    WorldPos = worldPos;
++    WorldPos = world_pos;
+     InitHeightMap();
+     InitGameMap();
+     InitThemePalette();
+     Clear();
+     MapUID = 0;
+     ThingUIDCount = 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/global_CParticleMorphsDestructor_00820e20.cpp b/rebuild/src/compiled/00/82/global_CParticleMorphsDestructor_00820e20.cpp
+index efc4dbe..9f2c17b 100644
+--- a/rebuild/src/compiled/00/82/global_CParticleMorphsDestructor_00820e20.cpp
++++ b/rebuild/src/compiled/00/82/global_CParticleMorphsDestructor_00820e20.cpp
+@@ -1,38 +1,40 @@
+-// 00820e20 NManager00820e20::CMap::Destroy (retail ~CMap body; catalog CParticleMorphs_Destructor is wrong)
+-// Flags: /O2 /Oy /W3
+-// Leaf: ?Destroy@CMap@NManager00820e20@@QAEXXZ
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-#include <new>
+-void __cdecl operator delete[](void*);
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+-#include "engine/CIDrawMap.h"
++// CMap::~CMap()
++// Leaf: ??1CMap@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820E20, 346 bytes.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CIDRAWMAP_INLINE_DTOR
++#define FABLE_RETAIL_CGAMEMAP
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_CWORLDMAP_DEREGISTERSCRIPTEDMAPBRUSH
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ #include "stlport/fable_containers.h"
+-#include "engine/CCountedPointer.h"
+-class CContainmentVolume;
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x004FE5B0 ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z (was ?Remove@Target@NManager00820e20@@QAEXPAUObject@2@@Z)
+-class CScriptedMapBrush;
+-class CWorldMap { public: void DeregisterScriptedMapBrush(CScriptedMapBrush const&); };
+-namespace NManager00820e20 {
+-// Layout: retail CMap/CIDrawMap header4, secondary base+4, cached volumes+8, list+0c, strings+10, context+20,storage+1a6c, ownedobjects+1a78/+1a7c.
+-// CMap.h is quarantined; CIDrawMap active header used as authoritative primary base ABI view.
+-extern int CMap_vftable_CIDrawMap_0127252c[],CMap_vftable_CBaseClassNonCopyable_01272524[],CIDrawMap_vftable_01272494[],CBaseClassNonCopyable_vftable[];
+-struct Object{virtual ~Object();};struct Node{Node*next,*prev;};
+-FABLE_FORCEINLINE Object*Value(Node*n){return(Object*)((char*)n+8);}
+-#pragma pack(push,1)
+-struct CCharStringData{char*text;unsigned length,capacity;bool useFastExtend;int refs;};
+-#pragma pack(pop)
+-extern int StringInstances;
+-struct CCharString{CCharStringData*data;CCharString():data(0){++StringInstances;}__declspec(noinline)~CCharString(){if(data&&--data->refs<=0){if(data->text){::operator delete[](data->text);data->text=0;}data->length=0;data->capacity&=0x80000000u;delete data;}data=0;--StringInstances;}};struct Strings{int id;CCharString value;};
+-struct Target{void Remove(Object*);};
+-struct Context{virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;virtual void v4()=0;virtual void v5()=0;virtual void v6()=0;virtual void v7()=0;virtual void v8()=0;virtual void v9()=0;virtual void v10()=0;virtual void v11()=0;virtual Target*Get()=0;};
+-struct CBaseClassNonCopyable{void*table;__declspec(noinline)void Destroy(){table=CBaseClassNonCopyable_vftable;}};
+-struct Control{unsigned refs;void(__fastcall*destroy)(void*);void*object;};
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-typedef std::pair<long,CCountedPointer<CContainmentVolume> > CachedEntry;
+-struct vector{CachedEntry*first,*last,*end;};
+-struct CMap:CIDrawMap{CBaseClassNonCopyable sub;vector*heap;Node*list;Strings*first,*last,*end;int gap;Context*context;char pad[0x1a6c-36];void*storage;char pad2[8];Object*a,*b;void Destroy();FABLE_FORCEINLINE void Clear(){Node*p=list->next;while(p!=list){Node*old=p;p=p->next;Value(old)->~Object();free(old);}list->next=list;list->prev=list;}};
+-void CMap::Destroy(){__vftable=CMap_vftable_CIDrawMap_0127252c;sub.table=CMap_vftable_CBaseClassNonCopyable_01272524;Target*t=context->Get();for(Node*p=list->next;p!=list;p=p->next)reinterpret_cast<CWorldMap*>(t)->DeregisterScriptedMapBrush(*reinterpret_cast<CScriptedMapBrush const*>(Value(p)));Clear();if(b)delete b;if(a)delete a;if(storage)free(storage);Strings*finish=last;for(Strings*s=first;s!=finish;++s)s->~Strings();if(first)free(first);Clear();if(list)free(list);vector*p=heap;if(p){std::__destroy_aux(p->first,p->last,std::__false_type());if(p->first)free(p->first);delete p;}sub.Destroy();__vftable=CIDrawMap_vftable_01272494;}
+-}
+\ No newline at end of file
++CMap::~CMap()
++{
++    CWorldMap& world_map = World.GetWorldMap();
++    for (std::list<CScriptedMapBrush>::iterator it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it)
++        world_map.DeregisterScriptedMapBrush(*it);
++    ScriptedMapBrushes.clear();
++}
+diff --git a/rebuild/src/compiled/00/82/CMap_CMap_008224e0.cpp b/rebuild/src/compiled/00/82/CMap_CMap_008224e0.cpp
+index 05a1f72..b68297c 100644
+--- a/rebuild/src/compiled/00/82/CMap_CMap_008224e0.cpp
++++ b/rebuild/src/compiled/00/82/CMap_CMap_008224e0.cpp
+@@ -14,168 +14,53 @@
+ //   C2DCoordI(x, y) temporary (both words loaded before the stores; a plain struct copy interleaves them).
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-
+-class CWorld;
+-class CGameDefinitionManager;
+-class CCachedVolumes;
+-class CGameMap;
+-class CAFile;
+-class CASuspendableProcess;
+-
+-class C2DCoordI { public:
+-    long X, Y;
+-    C2DCoordI() {}
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-};
+-
+-class C2DBoxI { public:
+-    C2DCoordI Min, Max;
+-};
+-
+-class CMapInit { public:
+-    long WorldSizeX;
+-    long WorldSizeY;
+-};
+-
+-class CThemePaletteEntry { public:
+-    unsigned long ThemeDefIndex;
+-    bool          ThemePaletteIndexUsed;
+-};
+-
+-class CHeightMap { public:
+-    void Clear();                                       // 0x008F6050
+-};
+-
+-template <class T> struct scoped_ptr {
+-    T* ptr;
+-    scoped_ptr() : ptr(0) {}
+-    T* operator->() const { return ptr; }
+-};
+-
+-struct CScriptedMapBrushList {                         // retail STLport list<CScriptedMapBrush>: the sentinel pointer
+-    struct node { node* next; node* prev; unsigned char value[0x54]; };
+-    node* head;
+-    CScriptedMapBrushList() : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-    void clear();                                       // 0x00824580
+-};
+-
+-template <class T> struct CAllocator {              // STLport allocator<T>: empty
+-    CAllocator() {}
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> {   // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) {}
+-};
+-template <class T> struct CVectorBase {             // STLport _Vector_base<T, allocator<T> >
+-    T*             _M_start;
+-    T*             _M_finish;
+-    CAllocProxy<T> _M_end_of_storage;
+-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) {}
+-};
+-template <class T> struct CRetailVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
+-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) {}
+-    T* begin() { return this->_M_start; }
+-    T* end() { return this->_M_finish; }
+-    T* erase(T* first, T* last);
+-    void clear() { erase(begin(), end()); }
+-};
+-
+-struct CScriptedMapBrushUpdateArea {
+-    C2DBoxI Area;
+-};
+-
+-template <> CScriptedMapBrushUpdateArea* CRetailVector<CScriptedMapBrushUpdateArea>::erase(
+-    CScriptedMapBrushUpdateArea* first, CScriptedMapBrushUpdateArea* last);   // 0x00825CF0
+-
+-class CIDrawMap {
+-public:
+-    virtual ~CIDrawMap() {}
+-    virtual long DrawGetHeightMapSizeX() const = 0;
+-    virtual long DrawGetHeightMapSizeY() const = 0;
+-};
+-
+-class CBaseClassNonCopyable {
+-public:
+-    protected: CBaseClassNonCopyable(); public:                            // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-
+-class CMap : public CIDrawMap, public CBaseClassNonCopyable {
+-public:
+-    CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, long, const C2DBoxI& area, CAFile& file,
+-         CASuspendableProcess* process);
+-    virtual ~CMap();
+-    virtual long DrawGetHeightMapSizeX() const;
+-    virtual long DrawGetHeightMapSizeY() const;
+-
+-protected:
+-    void InitHeightMap();                               // 0x0081ED90
+-    void InitGameMap();                                 // 0x0081EE00
+-    void InitThemePalette();                            // 0x008F71A0
+-public:
+-    void LoadFromFile(CAFile& file, CASuspendableProcess* process);   // 0x00821A80
+-    void Clear()
+-    {
+-        HeightMap->Clear();
+-        NoChangedHeightAreas = 0;
+-        NoChangedGameAreas = 0;
+-        SeaLevel = 0;
+-    }
+-
+-    scoped_ptr<CCachedVolumes>                CachedVolumes;                  // +0x08
+-    CScriptedMapBrushList                     ScriptedMapBrushes;             // +0x0c
+-    CRetailVector<CScriptedMapBrushUpdateArea> ScriptedMapBrushUpdateAreas;   // +0x10
+-    const CGameDefinitionManager*             DefinitionManager;              // +0x1c
+-    CWorld*                                   World;                          // +0x20
+-    unsigned long*                            WorldSeed;                      // +0x24
+-    float                                     RippleBuffer[41][41];           // +0x28
+-    CRetailVector<CThemePaletteEntry>         ThemePaletteEntryList;          // +0x1a6c
+-    scoped_ptr<CGameMap>                      GameMap;                        // +0x1a78
+-    scoped_ptr<CHeightMap>                    HeightMap;                      // +0x1a7c
+-    C2DBoxI                                   ChangedHeightAreas[20];         // +0x1a80
+-    C2DBoxI                                   ChangedGameAreas[20];           // +0x1bc0
+-    long                                      NoChangedHeightAreas;           // +0x1d00
+-    long                                      NoChangedGameAreas;             // +0x1d04
+-    long                                      SeaLevel;                       // +0x1d08
+-    long                                      WorldSizeX;                     // +0x1d0c
+-    long                                      WorldSizeY;                     // +0x1d10
+-    long                                      HeightMapSizeX;                 // +0x1d14
+-    long                                      HeightMapSizeY;                 // +0x1d18
+-    long                                      GameMapSizeX;                   // +0x1d1c
+-    long                                      GameMapSizeY;                   // +0x1d20
+-    C2DCoordI                                 WorldPos;                       // +0x1d24
+-    unsigned long                             MapUID;                         // +0x1d2c
+-    unsigned __int64                          ThingUIDCount;                  // +0x1d30
+-    bool                                      InitialisePassabilityFromThemes; // +0x1d38
+-};
+-
+-CMap::CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, long, const C2DBoxI& area, CAFile& file,
+-           CASuspendableProcess* process)
+-    : DefinitionManager(&defs),
+-      World(&world),
+-      WorldSeed(worldSeed)
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CIDRAWMAP_INLINE_DTOR
++#define FABLE_RETAIL_CGAMEMAP
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
++
++CMap::CMap(const CGameDefinitionManager& definition_manager, CWorld& world, unsigned long* world_seed, long world_map_number, const C2DBoxI& area, CAFile& file, CASuspendableProcess* psuspendable_process)
++    : DefinitionManager(definition_manager), World(world), WorldSeed(world_seed)
+ {
+     InitialisePassabilityFromThemes = false;
+     MapUID = 0;
+     ThingUIDCount = 1;
+-    WorldSizeX = area.Max.X - area.Min.X;
+-    WorldSizeY = area.Max.Y - area.Min.Y;
++    WorldSizeX = area.BRX - area.TLX;
++    WorldSizeY = area.BRY - area.TLY;
+     GameMapSizeX = (long)(WorldSizeX * 0.25f);
+     GameMapSizeY = (long)(WorldSizeY * 0.25f);
+     HeightMapSizeX = GameMapSizeX * 4;
+     HeightMapSizeY = GameMapSizeY * 4;
+     ScriptedMapBrushes.clear();
+     ScriptedMapBrushUpdateAreas.clear();
+-    WorldPos = C2DCoordI(area.Min.X, area.Min.Y);
++    WorldPos = C2DCoordI(area.TLX, area.TLY);
+     InitHeightMap();
+     InitGameMap();
+     InitThemePalette();
+-    LoadFromFile(file, process);
+-}
+\ No newline at end of file
++    LoadFromFile(file, psuspendable_process);
++}
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+index 694a444..c0ebc38 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+@@ -13,48 +13,26 @@
+ // BrushName +0x48, CreationTimeSeconds +0x4c, CreationPattern +0x50; sizeof 0x54). Modelled locally with
+ // the header's member names.
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DBOXI_COPY
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_SET_COPY
++#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptedMapBrush.h"
+ 
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);            // 0x0099EC30
+-};
++namespace {
++struct CPlace { };
++}
++inline void* operator new(unsigned int, void* place, CPlace) { return place; }
++inline void operator delete(void*, void*, CPlace) { }
+ 
+-struct CScriptedMapCellVector {                       // vector<CScriptedMapBrush::CScriptedMapCell>
+-    void* m_start; void* m_finish; void* m_end_of_storage;
+-    CScriptedMapCellVector(const CScriptedMapCellVector& other);   // 0x00824DD0
+-};
+-struct CThingIDSet {                                  // set<unsigned __int64>
+-    void* m_header; void* m_node; unsigned long m_count;
+-    CThingIDSet(const CThingIDSet& other);            // 0x00826000
+-};
+-struct CThingPosMap {                                 // map<unsigned __int64, CThingPosAndOrientation>
+-    void* m_header; void* m_node; unsigned long m_count;
+-    CThingPosMap(const CThingPosMap& other);          // 0x008267C0
+-};
+-class C2DBoxI { public:
+-    long TLX, TLY, BRX, BRY;
+-    C2DBoxI(const C2DBoxI& o) : TLX(o.TLX), TLY(o.TLY), BRX(o.BRX), BRY(o.BRY) {}
+-};
+-
+-class CScriptedMapBrush : public CBaseObject { public:             // vtable 0x01272518
+-    CScriptedMapCellVector Cells;                     // +0x08
+-    CThingIDSet            ThingsToDelete;            // +0x14
+-    CThingPosMap           ThingsToMove;              // +0x20
+-    CThingIDSet            ThingsToAdd;               // +0x2c
+-    C2DBoxI                GameArea;                  // +0x38
+-    CCharString            BrushName;                 // +0x48
+-    float                  CreationTimeSeconds;       // +0x4c
+-    long                   CreationPattern;           // +0x50
+-    virtual void v00();
+-    CScriptedMapBrush(const CScriptedMapBrush& other);
+-public:
+-    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
+-};
+-
+-CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrush& other)
+-    : CBaseObject(other), Cells(other.Cells), ThingsToDelete(other.ThingsToDelete), ThingsToMove(other.ThingsToMove),
+-      ThingsToAdd(other.ThingsToAdd), GameArea(other.GameArea), BrushName(other.BrushName),
+-      CreationTimeSeconds(other.CreationTimeSeconds), CreationPattern(other.CreationPattern)
+-{
+-}
+\ No newline at end of file
++namespace {
++void CopyOne(void* place, const CScriptedMapBrush& other) { new (place, CPlace()) CScriptedMapBrush(other); }   // Fidelity: scaffolding, not retail; the use that makes the compiler write the copy constructor
++}
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp
+index 97417f9..5ab597e 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp
+@@ -1,24 +1,4 @@
+-// CScriptedMapBrush scalar deleting destructor -- run ~CScriptedMapBrush, free the object when bit 0 of the flags is set, return it
+-// Leaf: ?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x008270C0 (thiscall, flags on the stack, `ret 4`; modelled as a __fastcall free function with
+-//   the unused edx slot: the same register / stack shape). The compiler's ??_G / ??_E body (slot 0 of vftable 0x01272518); the self
+-//   stays this free stand-in (a hand-written deleting destructor cannot carry the compiler's name).
+-// Callee: CScriptedMapBrush::~CScriptedMapBrush() @ 0x0082E780 (Ego_r.pdb / FableWin.pdb ??1CScriptedMapBrush@@UAE@XZ, public
+-//   virtual), called non-virtually (qualified); operator delete(void*).
+-// wfn2 WN2C (2026-12-01): the destructor callee moved off the free stand-in ?CScriptedMapBrush_dtor@@YIXPAVCScriptedMapBrush@@@Z onto
+-//   the shared engine/CScriptedMapBrush.h (opt-ins as the landed 0x0082E8F0 SetThingToDelete) and its PDB destructor.
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
+-#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
+-#include "stlport/fable_map.h"
+-#include "engine/CScriptedMapBrush.h"
+-
+-void operator delete(void*);
+-
+-void* __fastcall CScriptedMapBrush_scalar_deleting_destructor(CScriptedMapBrush* brush, int edx_unused, unsigned int flags)
+-{
+-    brush->CScriptedMapBrush::~CScriptedMapBrush();
+-    if (flags & 1)
+-        operator delete(brush);
+-    return brush;
+-}
++// CScriptedMapBrush::`scalar deleting destructor'(unsigned int), slot 0 of the class table 0x01272518 -- Retail: Fable.exe (TLC, VC7.1) function @ 0x008270C0.
++// Leaf: ??_GCScriptedMapBrush@@UAEPAXI@Z
++// The compiler writes it beside the class table, which the destructor 0x0082E780 stores.
++#include "../src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp"
+diff --git a/rebuild/src/compiled/00/82/CMap_DrawGetSeaLevel_00827870.cpp b/rebuild/src/compiled/00/82/CMap_DrawGetSeaLevel_00827870.cpp
+index 7592ad4..da43720 100644
+--- a/rebuild/src/compiled/00/82/CMap_DrawGetSeaLevel_00827870.cpp
++++ b/rebuild/src/compiled/00/82/CMap_DrawGetSeaLevel_00827870.cpp
+@@ -1,15 +1,36 @@
+-// CMap::DrawGetSeaLevel @ 00827870
+-// Leaf: ?CMap_DrawGetSeaLevel@@YIMPAVCMap@@HH@Z
+-// retail: fld dword ptr [ecx+0x1d08]; ret 4
+-// float member getter; ret 4 => one unused stack arg cleaned.
++// CMap::DrawGetSeaLevel(float scale) const -- slot 8 of the class table 0x0127252C
++// Leaf: ?DrawGetSeaLevel@CMap@@UBEMM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00827870, 9 bytes: fld [ecx+0x1D08]; ret 4.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CIDRAWMAP_INLINE_DTOR
++#define FABLE_RETAIL_CGAMEMAP
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-class CMap { public:
+-    char pad[0x1d08];
+-    float seaLevel; // +0x1d08
+-};
+-
+-// this in ECX (self), one unused stack arg (occupies caller cleanup -> ret 4).
+-float __fastcall CMap_DrawGetSeaLevel(CMap* self, int /*edx unused*/, int /*unused stack arg*/)
++float CMap::DrawGetSeaLevel(float scale) const
+ {
+-    return self->seaLevel;
+-}
+\ No newline at end of file
++    return SeaLevel;
++}
+diff --git a/rebuild/src/compiled/00/82/CMap_vectordeletingdestructor_00827880.cpp b/rebuild/src/compiled/00/82/CMap_vectordeletingdestructor_00827880.cpp
+index e784580..6ca2629 100644
+--- a/rebuild/src/compiled/00/82/CMap_vectordeletingdestructor_00827880.cpp
++++ b/rebuild/src/compiled/00/82/CMap_vectordeletingdestructor_00827880.cpp
+@@ -1,191 +1,4 @@
+-// CMap::`vector deleting destructor'(unsigned int) `adjustor{4}' -- CBaseClassNonCopyable-subobject vtable entry: this -= 0x4, jump to the deleting destructor 0x008278B0
++// CMap::`vector deleting destructor'(unsigned int) `adjustor{4}', slot 0 of the class table 0x01272524 -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00827880, 8 bytes.
+ // Leaf: ??_ECMap@@W3AEPAXI@Z
+-// Flags: none
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00827880, 3+5 bytes: `sub ecx,0x4 ; jmp 0x008278B0`. Compiler-generated adjustor thunk.
+-// Identity (two sources): (1) slot 0 of the CBaseClassNonCopyable (+4) vtable 0x01272524 (RTTI complete-object locator offset 0x4, class
+-//   .?AVCMap@@; the catalog's "vfunc_0"); (2) its jump target 0x008278B0 is slot 0 of the primary vtable 0x0127252C, the class's
+-//   ??_G. VC7.1 names the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the adjustor in the
+-//   thunk name (??_ECMap@@W3AEPAXI@Z); objdump -t of this object shows the leaf.
+-// TU: the thunk is emitted with the vtable in any TU that defines the class's constructor or destructor (chunk 765 shape). This
+-//   source reuses the landed definer CMap::CMap 0x008224E0 (landed constructor, verbatim) as that TU;
+-//   only the thunk is graded here. Landed definer: rebuild/src/compiled/00/82/CMap_CMap_008224e0.cpp
+-// Callees: ??_GCMap@@UAEPAXI@Z 0x008278B0 (bound as its ??_E alias).
+-// ---- definer TU (verbatim from the landed row, minus its Leaf/Flags lines) ----
+-// CMap::CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, long, const C2DBoxI& area, CAFile& file, CASuspendableProcess* process) -- build a map covering a world area and load its contents from a level file
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008224E0, length 348 bytes (padded to 350), `ret 1Ch`.
+-// Ego_r.pdb: `??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z`; the long
+-//   argument is unused (MapUID is cleared, not taken from it).
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0, malloc @ 0x00BFEA0E (brush-list sentinel), __ftol2 @ 0x00BFEA70,
+-//          list<CScriptedMapBrush>::clear() @ 0x00824580, vector<CScriptedMapBrushUpdateArea>::erase @ 0x00825CF0,
+-//          CMap::InitHeightMap @ 0x0081ED90, CMap::InitGameMap @ 0x0081EE00, CMap::InitThemePalette @ 0x008F71A0 (protected, FableWin/Ego_r.pdb ?InitThemePalette@CMap@@IAEXXZ),
+-//          CMap::LoadFromFile(CAFile&, CASuspendableProcess*) @ 0x00821A80.
+-// Vtables / layout: as the sibling constructor 0x00820CC0 (same TU): CIDrawMap 0x01272494, CMap 0x0127252C / 0x01272524.
+-// Shape: the UID counters and the passability flag are set first; world size = area extents, game-map size = world size / 4,
+-//   height-map size = game-map size * 4, world position = area minimum; then the containers are cleared, the maps built and
+-//   the file loaded. The vectors use the STLport _Vector_base + _STLP_alloc_proxy model. WorldPos is assigned from a
+-//   C2DCoordI(x, y) temporary (both words loaded before the stores; a plain struct copy interleaves them).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-
+-class CWorld;
+-class CGameDefinitionManager;
+-class CCachedVolumes;
+-class CGameMap;
+-class CAFile;
+-class CASuspendableProcess;
+-
+-class C2DCoordI { public:
+-    long X, Y;
+-    C2DCoordI() {}
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-};
+-
+-class C2DBoxI { public:
+-    C2DCoordI Min, Max;
+-};
+-
+-class CMapInit { public:
+-    long WorldSizeX;
+-    long WorldSizeY;
+-};
+-
+-class CThemePaletteEntry { public:
+-    unsigned long ThemeDefIndex;
+-    bool          ThemePaletteIndexUsed;
+-};
+-
+-class CHeightMap { public:
+-    void Clear();                                       // 0x008F6050
+-};
+-
+-template <class T> struct scoped_ptr {
+-    T* ptr;
+-    scoped_ptr() : ptr(0) {}
+-    T* operator->() const { return ptr; }
+-};
+-
+-struct CScriptedMapBrushList {                         // retail STLport list<CScriptedMapBrush>: the sentinel pointer
+-    struct node { node* next; node* prev; unsigned char value[0x54]; };
+-    node* head;
+-    CScriptedMapBrushList() : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-    void clear();                                       // 0x00824580
+-};
+-
+-template <class T> struct CAllocator {              // STLport allocator<T>: empty
+-    CAllocator() {}
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> {   // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) {}
+-};
+-template <class T> struct CVectorBase {             // STLport _Vector_base<T, allocator<T> >
+-    T*             _M_start;
+-    T*             _M_finish;
+-    CAllocProxy<T> _M_end_of_storage;
+-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) {}
+-};
+-template <class T> struct CRetailVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
+-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) {}
+-    T* begin() { return this->_M_start; }
+-    T* end() { return this->_M_finish; }
+-    T* erase(T* first, T* last);
+-    void clear() { erase(begin(), end()); }
+-};
+-
+-struct CScriptedMapBrushUpdateArea {
+-    C2DBoxI Area;
+-};
+-
+-template <> CScriptedMapBrushUpdateArea* CRetailVector<CScriptedMapBrushUpdateArea>::erase(
+-    CScriptedMapBrushUpdateArea* first, CScriptedMapBrushUpdateArea* last);   // 0x00825CF0
+-
+-class CIDrawMap {
+-public:
+-    virtual ~CIDrawMap() {}
+-    virtual long DrawGetHeightMapSizeX() const = 0;
+-    virtual long DrawGetHeightMapSizeY() const = 0;
+-};
+-
+-class CBaseClassNonCopyable {
+-public:
+-    CBaseClassNonCopyable();                            // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-
+-class CMap : public CIDrawMap, public CBaseClassNonCopyable {
+-public:
+-    CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, long, const C2DBoxI& area, CAFile& file,
+-         CASuspendableProcess* process);
+-    virtual ~CMap();
+-    virtual long DrawGetHeightMapSizeX() const;
+-    virtual long DrawGetHeightMapSizeY() const;
+-
+-protected:
+-    void InitHeightMap();                               // 0x0081ED90
+-    void InitGameMap();                                 // 0x0081EE00
+-    void InitThemePalette();                            // 0x008F71A0
+-public:
+-    void LoadFromFile(CAFile& file, CASuspendableProcess* process);   // 0x00821A80
+-    void Clear()
+-    {
+-        HeightMap->Clear();
+-        NoChangedHeightAreas = 0;
+-        NoChangedGameAreas = 0;
+-        SeaLevel = 0;
+-    }
+-
+-    scoped_ptr<CCachedVolumes>                CachedVolumes;                  // +0x08
+-    CScriptedMapBrushList                     ScriptedMapBrushes;             // +0x0c
+-    CRetailVector<CScriptedMapBrushUpdateArea> ScriptedMapBrushUpdateAreas;   // +0x10
+-    const CGameDefinitionManager*             DefinitionManager;              // +0x1c
+-    CWorld*                                   World;                          // +0x20
+-    unsigned long*                            WorldSeed;                      // +0x24
+-    float                                     RippleBuffer[41][41];           // +0x28
+-    CRetailVector<CThemePaletteEntry>         ThemePaletteEntryList;          // +0x1a6c
+-    scoped_ptr<CGameMap>                      GameMap;                        // +0x1a78
+-    scoped_ptr<CHeightMap>                    HeightMap;                      // +0x1a7c
+-    C2DBoxI                                   ChangedHeightAreas[20];         // +0x1a80
+-    C2DBoxI                                   ChangedGameAreas[20];           // +0x1bc0
+-    long                                      NoChangedHeightAreas;           // +0x1d00
+-    long                                      NoChangedGameAreas;             // +0x1d04
+-    long                                      SeaLevel;                       // +0x1d08
+-    long                                      WorldSizeX;                     // +0x1d0c
+-    long                                      WorldSizeY;                     // +0x1d10
+-    long                                      HeightMapSizeX;                 // +0x1d14
+-    long                                      HeightMapSizeY;                 // +0x1d18
+-    long                                      GameMapSizeX;                   // +0x1d1c
+-    long                                      GameMapSizeY;                   // +0x1d20
+-    C2DCoordI                                 WorldPos;                       // +0x1d24
+-    unsigned long                             MapUID;                         // +0x1d2c
+-    unsigned __int64                          ThingUIDCount;                  // +0x1d30
+-    bool                                      InitialisePassabilityFromThemes; // +0x1d38
+-};
+-
+-CMap::CMap(const CGameDefinitionManager& defs, CWorld& world, unsigned long* worldSeed, long, const C2DBoxI& area, CAFile& file,
+-           CASuspendableProcess* process)
+-    : DefinitionManager(&defs),
+-      World(&world),
+-      WorldSeed(worldSeed)
+-{
+-    InitialisePassabilityFromThemes = false;
+-    MapUID = 0;
+-    ThingUIDCount = 1;
+-    WorldSizeX = area.Max.X - area.Min.X;
+-    WorldSizeY = area.Max.Y - area.Min.Y;
+-    GameMapSizeX = (long)(WorldSizeX * 0.25f);
+-    GameMapSizeY = (long)(WorldSizeY * 0.25f);
+-    HeightMapSizeX = GameMapSizeX * 4;
+-    HeightMapSizeY = GameMapSizeY * 4;
+-    ScriptedMapBrushes.clear();
+-    ScriptedMapBrushUpdateAreas.clear();
+-    WorldPos = C2DCoordI(area.Min.X, area.Min.Y);
+-    InitHeightMap();
+-    InitGameMap();
+-    InitThemePalette();
+-    LoadFromFile(file, process);
+-}
+\ No newline at end of file
++// The compiler writes it beside the class table, which the constructor 0x008224E0 stores; it jumps to 0x008278B0.
++#include "../src/compiled/00/82/CMap_CMap_008224e0.cpp"
+diff --git a/rebuild/src/compiled/00/82/CMap_scalardeletingdestructor_008278b0.cpp b/rebuild/src/compiled/00/82/CMap_scalardeletingdestructor_008278b0.cpp
+index 8ea177a..21a9e42 100644
+--- a/rebuild/src/compiled/00/82/CMap_scalardeletingdestructor_008278b0.cpp
++++ b/rebuild/src/compiled/00/82/CMap_scalardeletingdestructor_008278b0.cpp
+@@ -1,8 +1,4 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CMap { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CMap::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CMap::`scalar deleting destructor'(unsigned int), slot 0 of the class table 0x0127252C -- Retail: Fable.exe (TLC, VC7.1) function @ 0x008278B0.
++// Leaf: ??_GCMap@@UAEPAXI@Z
++// The compiler writes it beside the class table, which the constructor 0x008224E0 stores.
++#include "../src/compiled/00/82/CMap_CMap_008224e0.cpp"
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
+index 0889e69..7e7cf54 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
+@@ -15,194 +15,23 @@
+ //   inline constructors (_Rb_tree_base: header zeroed then malloc(node); count 0; _M_empty_initialize: red colour,
+ //   null root, leftmost/rightmost = header, each re-reading the header), the area through C2DBoxI's memberwise copy,
+ //   the name copy constructor, the time and pattern as dword moves.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void  __cdecl free(void* block);                 // 0x00BFEA14
+-
+-#include "engine/C3DVector.h"
+-class C3DAngles {
+-public:
+-    float X, Y, Z;
+-};
+-class C2DBoxI {
+-public:
+-    long TLX, TLY, BRX, BRY;                                // +0x00 .. +0x0c
+-    C2DBoxI() { }
+-    C2DBoxI(const C2DBoxI& o) : TLX(o.TLX), TLY(o.TLY), BRX(o.BRX), BRY(o.BRY) { }
+-    long GetWidth() const { return BRX - TLX; }
+-    long GetHeight() const { return BRY - TLY; }
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString();                                          // 0x0099E4B0
+-    CCharString(const CCharString& other);                  // 0x0099EC30
+-};
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-namespace std {
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-template <class T> struct less { bool operator()(const T& a, const T& b) const { return a < b; } };
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;                                     // +0x00
+-    _Base_ptr _M_parent;                                    // +0x04
+-    _Base_ptr _M_left;                                      // +0x08
+-    _Base_ptr _M_right;                                     // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                  // +0x10
+-};
+-template <class _Dummy> struct _Rb_global {
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+-                                                           _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
+-    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+-    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+-};
+-
+-template <class _Value, class _Node, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _Alloc& a, _Value p) : _Alloc(a), _M_data(p) { }
+-};
+-
+-template <class _Value, class _Alloc> class _Rb_tree_base {
+-public:
+-    typedef _Rb_tree_node<_Value> _Node;
+-    _Rb_tree_base(const _Alloc&) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+-};
+-
+-template <class _Key, class _Value, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_iterator<_Value> iterator;
+-    unsigned int _M_node_count;                             // +0x04
+-    _Compare     _M_key_compare;                            // +0x08
+-    protected:
+-    _Rb_tree_node_base*& _M_root() const { return this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Rb_tree_node_base*& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Rb_tree_node_base*& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
+-    public:
+-    static bool& _S_color(_Link_type x) { return x->_M_color; }
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = false;          // _S_rb_tree_red
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-    public:
+-    _Rb_tree(const _Compare& comp, const _Alloc& a)
+-        : _Rb_tree_base<_Value, _Alloc>(a), _M_node_count(0), _M_key_compare(comp)
+-    {
+-        _M_empty_initialize();
+-    }
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    private:
+-    _Link_type _M_find(const _Key& k) const;                // 0x0082EEB0 (map) / 0x0082EF20 (set): the node in eax
+-    public:
+-    iterator find(const _Key& k) { return iterator(_M_find(k)); }
+-    void erase(iterator position)
+-    {
+-        _Link_type y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(position._M_node,
+-            this->_M_header._M_data->_M_parent, this->_M_header._M_data->_M_left, this->_M_header._M_data->_M_right);
+-        this->_M_header.deallocate(y, 1);
+-        --_M_node_count;
+-    }
+-};
+-
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> > class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    set() : _M_t(_Compare(), _Alloc()) { }
+-    iterator end() { return _M_t.end(); }
+-    iterator find(const _Key& x) { return _M_t.find(x); }
+-    void erase(iterator position) { _M_t.erase(position); }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > > class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    map() : _M_t(_Compare(), _Alloc()) { }
+-    iterator end() { return _M_t.end(); }
+-    iterator find(const _Key& x) { return _M_t.find(x); }
+-    void erase(iterator position) { _M_t.erase(position); }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _Tp* _M_end_of_storage;                                 // +0x08
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    explicit vector(unsigned int n);                        // 0x0082F630
+-};
+-}
+-
+-class CScriptedMapBrushInit {                               // Ego_r.pdb (28 bytes)
+-public:
+-    C2DBoxI     GameArea;                                   // +0x00
+-    CCharString Name;                                       // +0x10
+-    float       CreationTimeSeconds;                        // +0x14
+-    long        CreationPattern;                            // +0x18
+-};
+-
+-class CScriptedMapBrush : public CBaseObject {              // vtable 0x01272518; retail 0x54 bytes (12-byte containers)
+-public:
+-    class CScriptedMapCell {                                // 20 bytes
+-    public:
+-        unsigned long m_words[5];
+-    };
+-    class CThingPosAndOrientation {                         // 24 bytes
+-    public:
+-        C3DVector Position;                                 // +0x00
+-        C3DAngles FacingAngles;                             // +0x0c
+-    };
+-    std::vector<CScriptedMapCell>                                   Cells;                 // +0x08
+-    std::set<unsigned __int64>                                      ThingsToDelete;        // +0x14
+-    std::map<unsigned __int64, CThingPosAndOrientation>             ThingsToMove;          // +0x20
+-    std::set<unsigned __int64>                                      ThingsToAdd;           // +0x2c
+-    C2DBoxI                                                          GameArea;              // +0x38
+-    CCharString                                                      BrushName;             // +0x48
+-    float                                                            CreationTimeSeconds;   // +0x4c
+-    long                                                             CreationPattern;       // +0x50
+-    virtual void v00();
+-    CScriptedMapBrush();
+-    CScriptedMapBrush(const CScriptedMapBrushInit& init);
+-    void RemoveThing(unsigned __int64 uid);
+-public:
+-    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
+-};
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
++#define FABLE_RETAIL_C2DBOXI_GETWIDTH
++#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DBOXI_COPY
++#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptedMapBrush.h"
+ 
+ CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrushInit& init)
+     : Cells(init.GameArea.GetWidth() * init.GameArea.GetHeight()), GameArea(init.GameArea), BrushName(init.Name),
+       CreationTimeSeconds(init.CreationTimeSeconds), CreationPattern(init.CreationPattern)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e6e0.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e6e0.cpp
+index a8284bd..f1741f9 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e6e0.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e6e0.cpp
+@@ -13,190 +13,16 @@
+ // Shape: default member construction in declaration order -- the vector's three null pointers, the three STLport trees'
+ //   inline constructors (as the sibling 0x0082E600), C2DBoxI's empty user constructor, the name's default constructor;
+ //   the time and pattern are left uninitialised.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void  __cdecl free(void* block);                 // 0x00BFEA14
+-
+-#include "engine/C3DVector.h"
+-class C3DAngles {
+-public:
+-    float X, Y, Z;
+-};
+-class C2DBoxI {
+-public:
+-    long TLX, TLY, BRX, BRY;                                // +0x00 .. +0x0c
+-    C2DBoxI() { }
+-    C2DBoxI(const C2DBoxI& o) : TLX(o.TLX), TLY(o.TLY), BRX(o.BRX), BRY(o.BRY) { }
+-    long GetWidth() const { return BRX - TLX; }
+-    long GetHeight() const { return BRY - TLY; }
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString();                                          // 0x0099E4B0
+-    CCharString(const CCharString& other);                  // 0x0099EC30
+-};
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-namespace std {
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-template <class T> struct less { bool operator()(const T& a, const T& b) const { return a < b; } };
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;                                     // +0x00
+-    _Base_ptr _M_parent;                                    // +0x04
+-    _Base_ptr _M_left;                                      // +0x08
+-    _Base_ptr _M_right;                                     // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                  // +0x10
+-};
+-template <class _Dummy> struct _Rb_global {
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+-                                                           _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
+-    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+-    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+-};
+-
+-template <class _Value, class _Node, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _Alloc& a, _Value p) : _Alloc(a), _M_data(p) { }
+-};
+-
+-template <class _Value, class _Alloc> class _Rb_tree_base {
+-public:
+-    typedef _Rb_tree_node<_Value> _Node;
+-    _Rb_tree_base(const _Alloc&) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+-};
+-
+-template <class _Key, class _Value, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_iterator<_Value> iterator;
+-    unsigned int _M_node_count;                             // +0x04
+-    _Compare     _M_key_compare;                            // +0x08
+-    protected:
+-    _Rb_tree_node_base*& _M_root() const { return this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Rb_tree_node_base*& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Rb_tree_node_base*& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
+-    public:
+-    static bool& _S_color(_Link_type x) { return x->_M_color; }
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = false;          // _S_rb_tree_red
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-    public:
+-    _Rb_tree(const _Compare& comp, const _Alloc& a)
+-        : _Rb_tree_base<_Value, _Alloc>(a), _M_node_count(0), _M_key_compare(comp)
+-    {
+-        _M_empty_initialize();
+-    }
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    private:
+-    _Link_type _M_find(const _Key& k) const;                // 0x0082EEB0 (map) / 0x0082EF20 (set): the node in eax
+-    public:
+-    iterator find(const _Key& k) { return iterator(_M_find(k)); }
+-    void erase(iterator position)
+-    {
+-        _Link_type y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(position._M_node,
+-            this->_M_header._M_data->_M_parent, this->_M_header._M_data->_M_left, this->_M_header._M_data->_M_right);
+-        this->_M_header.deallocate(y, 1);
+-        --_M_node_count;
+-    }
+-};
+-
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> > class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    set() : _M_t(_Compare(), _Alloc()) { }
+-    iterator end() { return _M_t.end(); }
+-    iterator find(const _Key& x) { return _M_t.find(x); }
+-    void erase(iterator position) { _M_t.erase(position); }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > > class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    map() : _M_t(_Compare(), _Alloc()) { }
+-    iterator end() { return _M_t.end(); }
+-    iterator find(const _Key& x) { return _M_t.find(x); }
+-    void erase(iterator position) { _M_t.erase(position); }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _Tp* _M_end_of_storage;                                 // +0x08
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    explicit vector(unsigned int n);                        // 0x0082F630
+-};
+-}
+-
+-class CScriptedMapBrushInit {                               // Ego_r.pdb (28 bytes)
+-public:
+-    C2DBoxI     GameArea;                                   // +0x00
+-    CCharString Name;                                       // +0x10
+-    float       CreationTimeSeconds;                        // +0x14
+-    long        CreationPattern;                            // +0x18
+-};
+-
+-class CScriptedMapBrush : public CBaseObject {              // vtable 0x01272518; retail 0x54 bytes (12-byte containers)
+-public:
+-    class CScriptedMapCell {                                // 20 bytes
+-    public:
+-        unsigned long m_words[5];
+-    };
+-    class CThingPosAndOrientation {                         // 24 bytes
+-    public:
+-        C3DVector Position;                                 // +0x00
+-        C3DAngles FacingAngles;                             // +0x0c
+-    };
+-    std::vector<CScriptedMapCell>                                   Cells;                 // +0x08
+-    std::set<unsigned __int64>                                      ThingsToDelete;        // +0x14
+-    std::map<unsigned __int64, CThingPosAndOrientation>             ThingsToMove;          // +0x20
+-    std::set<unsigned __int64>                                      ThingsToAdd;           // +0x2c
+-    C2DBoxI                                                          GameArea;              // +0x38
+-    CCharString                                                      BrushName;             // +0x48
+-    float                                                            CreationTimeSeconds;   // +0x4c
+-    long                                                             CreationPattern;       // +0x50
+-    virtual void v00();
+-    CScriptedMapBrush();
+-    CScriptedMapBrush(const CScriptedMapBrushInit& init);
+-    void RemoveThing(unsigned __int64 uid);
+-};
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptedMapBrush.h"
+ 
+ CScriptedMapBrush::CScriptedMapBrush()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp
+index ad17d98..9f45247 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp
+@@ -17,171 +17,16 @@
+ //   CreationTimeSeconds +0x4c, CreationPattern +0x50 (0x54 bytes); modelled locally with the retail sizes.
+ // Shape: user destructor (vtable store first, empty body); members in reverse order: ~CCharString, three STLport trees
+ //   (clear() with the shared zero register, header free), the trivially destroyed cell vector's storage (free).
+-extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14 (allocator::deallocate)
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                                // +0x00
+-    _Base_ptr   _M_parent;                               // +0x04
+-    _Base_ptr   _M_left;                                 // +0x08
+-    _Base_ptr   _M_right;                                // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                               // +0x10
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-protected:
+-    typedef _Rb_tree_node<_Value> _Node;
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-protected:
+-    size_type _M_node_count;                             // +0x04
+-    _Compare  _M_key_compare;                            // +0x08
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-private:
+-    void _M_erase(_Link_type __x);                       // out of line, one instantiation per tree type
+-public:
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;                                      // +0x00 (12 bytes)
+-};
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+-class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;                                      // +0x00 (12 bytes)
+-};
+-} // namespace std
+-namespace std {
+-struct __true_type { };
+-struct __false_type { };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-template <class _Tp> struct __type_traits<_Tp*> { typedef __true_type has_trivial_destructor; };
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _ForwardIterator> inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+-template <class _ForwardIterator, class _Tp> inline void __destroy(_ForwardIterator __first, _ForwardIterator __last, _Tp*)
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy(__first, __last, &*__first);
+-}
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-protected:
+-    _Tp* _M_start;                                       // +0x00
+-    _Tp* _M_finish;                                      // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-} // namespace std
+-template <class T> class CArray : public std::vector<T> { };   // Fable's CArray over the STLport vector (12 bytes)
+-
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                         // : CBaseClass; ~CBaseObject 0x0099A430 (protected virtual)
+-
+-class CCharStringData;
+-class CCharString {
+-public:
+-    ~CCharString();                                     // 0x0099EAE0
+-    CCharStringData* PStringData;                       // +0x00
+-};
+-#include "engine/C3DVector.h"
+-class C3DAngles { public: float AngleXY; float AngleYZ; float AngleXZ; };
+-class C2DBoxI { public: long TLX; long TLY; long BRX; long BRY; };
+-
+-class CScriptedMapBrush : public CBaseObject {
+-public:
+-    class CScriptedMapCell {                            // Ego_r.pdb, 0x14 bytes
+-    public:
+-        float         Height;                           // +0x00
+-        unsigned long Theme[3];                         // +0x04
+-        unsigned char ThemeBlend[2];                    // +0x10
+-    };
+-    class CThingPosAndOrientation {                     // Ego_r.pdb, 0x18 bytes
+-    public:
+-        C3DVector Position;                             // +0x00
+-        C3DAngles FacingAngles;                         // +0x0c
+-    };
+-    CScriptedMapBrush();
+-    virtual ~CScriptedMapBrush();
+-    std::vector<CScriptedMapCell>                              Cells;            // +0x08
+-    std::set<unsigned __int64>                                 ThingsToDelete;   // +0x14
+-    std::map<unsigned __int64, CThingPosAndOrientation>        ThingsToMove;     // +0x20
+-    std::set<unsigned __int64>                                 ThingsToAdd;      // +0x2c
+-    C2DBoxI                                                    GameArea;         // +0x38
+-    CCharString                                                BrushName;        // +0x48
+-    float                                                      CreationTimeSeconds;   // +0x4c
+-    long                                                       CreationPattern;  // +0x50
+-};
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptedMapBrush.h"
+ 
+ CScriptedMapBrush::~CScriptedMapBrush()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/82/CMap_DrawGetSeaLevel_00827870_test.cpp b/rebuild/tests/00/82/CMap_DrawGetSeaLevel_00827870_test.cpp
+index 2909b95..41084cb 100644
+--- a/rebuild/tests/00/82/CMap_DrawGetSeaLevel_00827870_test.cpp
++++ b/rebuild/tests/00/82/CMap_DrawGetSeaLevel_00827870_test.cpp
+@@ -1,20 +1,22 @@
+ #include <cstdio>
++#include <cstdlib>
+ 
+-class CMap { public:
+-    char pad[0x1d08];
+-    float seaLevel; // +0x1d08
++class CMap {
++public:
++    virtual float DrawGetSeaLevel(float scale) const;
++    char pad[0x1d08 - 4];
++    float seaLevel;                       // +0x1d08
+ };
+ 
+-float __fastcall CMap_DrawGetSeaLevel(CMap* self, int, int);
+-
+ int main()
+ {
+-    CMap m;
+-    m.seaLevel = 42.5f;
+-    float r = CMap_DrawGetSeaLevel(&m, 0, 0);
++    CMap* m = (CMap*)std::calloc(1, sizeof(CMap));
++    m->seaLevel = 42.5f;
++    float r = m->CMap::DrawGetSeaLevel(0.0f);
++    std::free(m);
+     if (r == 42.5f)
+         printf("00827870_TEST PASS\n");
+     else
+         printf("FAIL %f\n", r);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/CIDrawMap.h b/rebuild/include/engine/CIDrawMap.h
+index 9033801..fd1334f 100644
+--- a/rebuild/include/engine/CIDrawMap.h
++++ b/rebuild/include/engine/CIDrawMap.h
+@@ -11,7 +11,12 @@ class C2DExtentsI;
+ #endif
+ class CIDrawMap {
+ public:
++#ifdef FABLE_RETAIL_CIDRAWMAP_INLINE_DTOR
++    // Opt-in (class tables, 0x01272494): written in both PDBs and expanded in ~CMap (0x00820F6F) and in 0x0081E250, so empty and in the class.
++    virtual ~CIDrawMap() { }
++#else
+     virtual ~CIDrawMap();
++#endif
+ #ifdef FABLE_RETAIL_CIDRAWMAP_DRAW
+     // Retail opt-in (chunk 1013b, CEngineMap::PeekThemeId / PeekThemeBlend / PeekLandscapeHeight 0x00B43720 / 0x00B43870 /
+     // 0x00B439C0): the interface's virtual slots 1..9 in retail order. CIDrawMap's own vtable 0x01272494 has bodies in slots 0,
+diff --git a/rebuild/include/engine/CMap.h b/rebuild/include/engine/CMap.h
+index 205bbc8..8b8a724 100644
+--- a/rebuild/include/engine/CMap.h
++++ b/rebuild/include/engine/CMap.h
+@@ -15,6 +15,23 @@
+ #define FABLE_RETAIL_CIDRAWMAP
+ #endif
+ #include "engine/CIDrawMap.h"
++#ifdef FABLE_RETAIL_CMAP_CLASS
++// Opt-in (class tables, 0x0127252C and 0x01272524): the class with its virtual functions, constructors, destructor and typed members, from
++// Ego_r.pdb; the slots are those of Fable.exe and the same. The containers are 4 bytes shorter each than in the PDB, so the offsets differ
++// from ThemePaletteEntryList on (retail +0x1A6C, PDB +0x1A78). With FABLE_RETAIL_CMAP_THEMEPALETTE, FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26,
++// FABLE_RETAIL_CIDRAWMAP_DRAW and FABLE_RETAIL_CSCRIPTEDMAPBRUSH; without FABLE_RETAIL_CMAP_HP31_DECLS.
++#include "engine/C2DExtentsI.h"
++#include "engine/CGameMap.h"
++#include "engine/CHeightMap.h"
++#include "engine/CScriptedMapBrush.h"
++class CASuspendableProcess;
++class CMapInit {
++public:
++    CMapInit();
++    long WorldSizeX;                                                     // +0x00
++    long WorldSizeY;                                                     // +0x04
++};
++#endif
+ class CGameDefinitionManager;class CWorld;
+ #ifdef FABLE_RETAIL_CMAP_THEMEPALETTE
+ // Nested opt-in (chunk 760, row 0x008F70F0 CMap::AddThemeDefIndexToPalette): the theme palette members typed. Ego_r.pdb
+@@ -73,8 +90,47 @@ public:
+     virtual long DrawGetHeightMapSizeX() const;                          // 1 0x00827850
+     virtual long DrawGetHeightMapSizeY() const;                          // 2 0x00827860
+ #endif
++#ifdef FABLE_RETAIL_CMAP_CLASS
++public:
++    CMap(const CGameDefinitionManager& definition_manager, CWorld& world, unsigned long* world_seed, long world_map_number, const C2DBoxI& area,
++         CAFile& file, CASuspendableProcess* psuspendable_process);      // 0x008224E0
++    CMap(const CGameDefinitionManager& definition_manager, CWorld& world, unsigned long* world_seed, const C2DCoordI& world_pos,
++         const CMapInit& init);                                          // 0x00820CC0
++    virtual ~CMap();                                                     // slot 0 0x008278B0, 0x00820E20
++    virtual long DrawGetHeightMapSizeX() const;                          // slot 1 0x00827850
++    virtual long DrawGetHeightMapSizeY() const;                          // slot 2 0x00827860
++    virtual C2DExtentsI DrawGetHeightMapExtents() const;                 // slot 3
++    virtual float DrawGetSizeZAt(const C3DVector* pos, float scale) const;                               // slot 4
++    virtual float DrawBlockGetSizeZAt(unsigned long x, unsigned long y, float scale) const;              // slot 5
++    virtual long DrawGetEngineThemeAt(long x, long y, long layer) const;                                 // slot 6
++    virtual unsigned char DrawGetEngineBlendAt(long x, long y, long layer) const;                        // slot 7
++    virtual float DrawGetSeaLevel(float scale) const;                    // slot 8 0x00827870
++#ifndef FABLE_RETAIL_CMAP_LOADFROMFILE
++    void LoadFromFile(CAFile& file, CASuspendableProcess* psuspendable_process);   // 0x00821A80
++#endif
+ protected:
+-#ifdef FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++    virtual void ScriptedMapBrushAddThings(const CScriptedMapBrush& brush);        // slot 10 0x00820790
++    virtual void ScriptedMapBrushRemoveThings(const CScriptedMapBrush& brush);     // slot 11 0x008209C0
++    virtual void ScriptedMapBrushMoveThings(const CScriptedMapBrush& brush);       // slot 12 0x00820840
++    virtual void Update();                                               // slot 13 0x00820B50
++    void InitHeightMap();                                                // 0x0081ED90
++    void InitGameMap();                                                  // 0x0081EE00
++    void InitThemePalette();                                             // 0x008F71A0
++    void InitCachedVolumes();
++    void Clear();                                                        // 0x0081E7E0
++    class CScriptedMapBrushUpdateArea {
++    public:
++        CScriptedMapBrushUpdateArea(float timer, const CCharString& name);
++        float Timer;                                                     // +0x00
++        CCharString Name;                                                // +0x04
++    };
++#endif
++protected:
++#if defined(FABLE_RETAIL_CMAP_CLASS)
++    boost::scoped_ptr<CCachedVolumes> CachedVolumes;                     // +0x0008
++    std::list<CScriptedMapBrush> ScriptedMapBrushes;                     // +0x000C
++    std::vector<CScriptedMapBrushUpdateArea> ScriptedMapBrushUpdateAreas;   // +0x0010
++#elif defined(FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26)
+     boost::scoped_ptr<CCachedVolumes> CachedVolumes;
+     unsigned char ScriptedMapBrushes[4],ScriptedMapBrushUpdateAreas[12];
+     void InitCachedVolumes();
+diff --git a/rebuild/include/engine/CScriptedMapBrush.h b/rebuild/include/engine/CScriptedMapBrush.h
+index bac717d..9a591ad 100644
+--- a/rebuild/include/engine/CScriptedMapBrush.h
++++ b/rebuild/include/engine/CScriptedMapBrush.h
+@@ -60,6 +60,12 @@ private:
+     float CreationTimeSeconds;                   // +0x4c
+     long CreationPattern;                        // +0x50
+ public:
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
++    // Opt-in (class tables, 0x01272518): the two written constructors of both PDBs, public. The copy constructor 0x00827040 is
++    // compiler-generated in both PDBs and so is not declared.
++    CScriptedMapBrush();                                        // 0x0082E6E0
++    CScriptedMapBrush(const CScriptedMapBrushInit& init);       // 0x0082E600
++#endif
+     virtual ~CScriptedMapBrush();
+     void SetGameHeight(long,long,float);
+     void SetTheme(long,long,unsigned long,unsigned long);
+diff --git a/rebuild/include/engine/CWorldMap.h b/rebuild/include/engine/CWorldMap.h
+index cfb06f2..5b0e2a9 100644
+--- a/rebuild/include/engine/CWorldMap.h
++++ b/rebuild/include/engine/CWorldMap.h
+@@ -46,6 +46,10 @@ public:
+     // 0x00820F80. Declaration only: no layout change.
+     void RegisterScriptedMapBrush(long map, const class CScriptedMapBrush& brush);   // 0x004FF900
+ #endif
++#ifdef FABLE_RETAIL_CWORLDMAP_DEREGISTERSCRIPTEDMAPBRUSH
++    // Opt-in (row 0x00820E20): ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z in Ego_r.pdb, Ego_d.pdb and FableWin.pdb.
++    void DeregisterScriptedMapBrush(const class CScriptedMapBrush& brush);         // 0x004FE5B0
++#endif
+ #ifdef FABLE_RETAIL_CWORLDMAP_SETREGIONSASCONNECTED
+     // Opt-in (NF433, row 0x0088E3D0 CGameScriptInterface::MiniMapAllowRouteBetweenRegions): Ego_r.pdb / FableWin.pdb
+     // ?SetRegionsAsConnectedInGraph@CWorldMap@@QAEXABVCCharString@@0_N@Z, out of line in retail at 0x004FC970 (the row's call on

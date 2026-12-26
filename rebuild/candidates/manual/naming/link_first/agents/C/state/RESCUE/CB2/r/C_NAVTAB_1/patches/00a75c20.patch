@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp
+index 6bdfbfe..a1d8ebc 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp
+@@ -14,37 +14,21 @@
+ //   is flattened too (the landed ~CNavigatorAStar models it the same way).
+ // Shape: `if (p && p != &BlockedNode) delete p; p = 0;` in the order TL, TR, BR, BL (the null test comes first, unlike the
+ //   out-of-line SetTLNode family 0x00A75CA0, which tests the blocked node first -- so the setters are not what the dtor runs).
+-#include "engine/CBaseClassNonCopyable.h"
+-
+-class C2DVector { public: float X; float Y; };
+-
+-class CANavQuadTreeNode : public CBaseClassNonCopyable {   // vtable 0x0129CBBC
+-public:
+-    virtual ~CANavQuadTreeNode() { }
+-    C2DVector     Position;                                 // +0x04
+-    unsigned char QuadTreeLevel;                            // +0x0C
+-    unsigned char NavLayer;                                 // +0x0D
+-    bool          LeafNode;                                 // +0x0E
+-    bool          Blocked;                                  // +0x0F
+-};
+-class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
+-};
+-class CNavQuadTree {
+-public:
+-private:
+-    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+-public:
+-    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
+-};
+-
+-class CNavQuadTreeNode : public CANavQuadTreeNode {         // vtable 0x0129DCD4
+-public:
+-    virtual ~CNavQuadTreeNode();
+-    CANavQuadTreeNode* TLNode;                              // +0x10
+-    CANavQuadTreeNode* TRNode;                              // +0x14
+-    CANavQuadTreeNode* BLNode;                              // +0x18
+-    CANavQuadTreeNode* BRNode;                              // +0x1C
+-};
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREENODE_GETLEAF_PASS26
++#define FABLE_RETAIL_CNAVQUADTREENODE_RTTI_DECLS
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREE
++#include "engine/CNavQuadTreeNode.h"
++#include "engine/CNavBlockedQuadTreeNode.h"
++#include "engine/CNavQuadTree.h"
+ 
+ CNavQuadTreeNode::~CNavQuadTreeNode()
+ {

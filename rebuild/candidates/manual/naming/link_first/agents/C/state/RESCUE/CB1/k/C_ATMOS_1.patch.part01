@@ -15,7 +15,7 @@ index cae0cd1c97..997b89941c 100644
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -128,7 +128,7 @@
+@@ -116,7 +116,7 @@
      void FrameUpdate();
      void WaitForSprite();
      void ProcessAll();

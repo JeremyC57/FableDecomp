@@ -1,0 +1,1489 @@
+diff --git a/rebuild/src/compiled/00/49/CAProgressDisplay_InitialiseTextures_00497850.cpp b/rebuild/src/compiled/00/49/CAProgressDisplay_InitialiseTextures_00497850.cpp
+index 888c44f..c5e1928 100644
+--- a/rebuild/src/compiled/00/49/CAProgressDisplay_InitialiseTextures_00497850.cpp
++++ b/rebuild/src/compiled/00/49/CAProgressDisplay_InitialiseTextures_00497850.cpp
+@@ -1 +1,6 @@
+-void __stdcall CAProgressDisplay_InitialiseTextures(int arg0, int arg1) {}
+\ No newline at end of file
++// CAProgressDisplay::InitialiseTextures(bool, bool) -- empty
++// Leaf: ?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00497850.
++// Slot 4 of the class table 0x012387A0. Both PDBs have the name, beside the deleting destructor of the class (progress_debug_display.obj).
++// Thin row: the body stands in the class; the compiler writes it with the class table, in the file of 0x00499CE0.
++#include "../src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CAProgressDisplay_SetToDisplayText_00497860.cpp b/rebuild/src/compiled/00/49/CAProgressDisplay_SetToDisplayText_00497860.cpp
+index c56b70e..5d35a4b 100644
+--- a/rebuild/src/compiled/00/49/CAProgressDisplay_SetToDisplayText_00497860.cpp
++++ b/rebuild/src/compiled/00/49/CAProgressDisplay_SetToDisplayText_00497860.cpp
+@@ -1 +1,6 @@
+-void __stdcall CAProgressDisplay_SetToDisplayText(int arg0) {}
+\ No newline at end of file
++// CAProgressDisplay::SetToDisplayText(bool) -- empty
++// Leaf: ?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00497860.
++// Slot 5 of the class table 0x012387A0. Both PDBs have the name, beside the deleting destructor of the class (progress_debug_display.obj).
++// Thin row: the body stands in the class; the compiler writes it with the class table, in the file of 0x00499CE0.
++#include "../src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp b/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp
+index 8b08aa2..e1fdee0 100644
+--- a/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp
++++ b/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp
+@@ -1,26 +1,6 @@
++// CAProgressDisplay::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCAProgressDisplay@@UAEPAXI@Z
+-// CAProgressDisplay::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00497870, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAProgressDisplay::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CAProgressDisplay() {}`: it
+-// restores the class's vtable (0x012387A0, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-class CAProgressDisplay { public:
+-    virtual ~CAProgressDisplay() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CAProgressDisplay;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00497870.
++// Slot 0 of the class table 0x012387A0.
++// Thin row: the compiler writes it beside the class table, in the file of the constructor 0x00499CE0.
++#include "../src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp b/rebuild/src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp
+index 23e3848..f22f851 100644
+--- a/rebuild/src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp
++++ b/rebuild/src/compiled/00/49/CProgressDisplay_Constructor_00499ce0.cpp
+@@ -1,5 +1,5 @@
+ // CProgressDisplay::CProgressDisplay() -- loading-screen progress display: empty texture/tag vectors, empty strings, cleared timers and flags
+-// Leaf: ??0CProgressDisplay
++// Leaf: ??0CProgressDisplay@@QAE@XZ
+ // Retail: Fable.exe @ 0x00499CE0, 163 bytes; vtable 0x012388B4 (CProgressDisplay, RTTI), callers 0x00413150 / 0x0049E85A.
+ // The catalog label C3DMeshStats::C3DMeshStats is propagated. The five STLport vectors and the two indices are
+ // initialised (zeroed from one register), then CWideString (0x0099AED0) and two CCharString (0x0099E4B0) default
+@@ -12,65 +12,15 @@
+ //   ctor 0x00B260B0 and 0x00ADF1E0 bind); was the stand-in global ?g_ProgressTimeZero@@3NB.
+ // Layout: Ego_r.pdb CProgressDisplay with 12-byte retail STLport vectors, as the landed destructor 0x00499FB0
+ // (no engine header).
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                                 // 0x0099E4B0
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* m_pStringData;
+-    CWideString();                                 // 0x0099AED0
+-    ~CWideString();                                // 0x0099B510
+-};
+-class CTexture { public:                                  // 8 bytes
+-    void* m_pTexture;
+-    void* m_pHandle;
+-    ~CTexture();                                   // 0x009F9F70
+-};
+-template <class T> struct CVector {                // STLport vector<T> (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    CVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-class CAProgressDisplay { public:                         // vtable 0x012387A0
+-    virtual ~CAProgressDisplay() {}
+-    virtual void v01();
+-    virtual void StopProgress(bool a, bool b) = 0; // slot 2
+-};
+-struct CProgressDisplay : CAProgressDisplay {      // vtable 0x012388B4
+-    CVector<CTexture>    ProgressTextures;         // +0x04
+-    CVector<CTexture>    GuildSealTextures;        // +0x10
+-    CVector<CTexture>    LoadingScreenTextures;    // +0x1c
+-    long                 LoadingScreenIndex;       // +0x28
+-    CVector<CCharString> TextTags;                 // +0x2c
+-    CVector<CCharString> TextTagsPC;               // +0x38
+-    long                 TextTagIndex;             // +0x44
+-    CWideString          Text;                     // +0x48
+-    CCharString          TextTag;                  // +0x4c
+-    CCharString          LastTextDisplayed;        // +0x50
+-    long                 GuildSealFrameIndex;      // +0x54
+-    long                 StageCount;               // +0x58
+-    double               LastUpdateTime;           // +0x60
+-    double               LastScreenUpdate;         // +0x68
+-    double               LastProgressUpdate;       // +0x70
+-    bool                 DebugDisplay;             // +0x78
+-    bool                 Initialised;              // +0x79
+-    bool                 FullScreen;               // +0x7a
+-    bool                 BlackScreen;              // +0x7b
+-    bool                 DisplayText;              // +0x7c
+-    bool                 DisplayResetProgressTipText;   // +0x7d
+-    bool                 ForRelaunch;              // +0x7e
+-    bool                 ForFrontEnd;              // +0x7f
+-    bool                 ForFileInstaller;         // +0x80
+-    bool                 FileInstallerFinished;    // +0x81
+-    bool                 IgnoreNextBeginRenderCall;     // +0x82
+-    bool                 IgnoreNextEndRenderCall;  // +0x83
+-    CProgressDisplay();
+-    virtual ~CProgressDisplay();
+-    virtual void v01();
+-    virtual void StopProgress(bool a, bool b);     // 0x00499D90
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CAPROGRESSDISPLAY
++#include "fable_string.h"
++#include "engine/CProgressDisplay.h"
++
+ CProgressDisplay::CProgressDisplay()
+     : LoadingScreenIndex(0),
+       TextTagIndex(0)
+diff --git a/rebuild/src/compiled/00/49/CProgressDisplay_CProgressDisplay_00499fb0.cpp b/rebuild/src/compiled/00/49/CProgressDisplay_CProgressDisplay_00499fb0.cpp
+index 6fe10c8..f3d369d 100644
+--- a/rebuild/src/compiled/00/49/CProgressDisplay_CProgressDisplay_00499fb0.cpp
++++ b/rebuild/src/compiled/00/49/CProgressDisplay_CProgressDisplay_00499fb0.cpp
+@@ -12,65 +12,17 @@
+ // Shape: each vector destructor is the inline STLport `_Destroy(first, last)` element loop (finish into ebx,
+ // start into edi) followed by `if (_M_start) free(_M_start)`; the base has a user-declared inline virtual
+ // destructor (an implicit one would drop the base vtable store).
+-// Leaf: ??1CProgressDisplay
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-class CCharString { public:
+-    void* m_pStringData;
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* m_pStringData;
+-    ~CWideString();                                // 0x0099B510
+-};
+-class CTexture { public:                                  // 8 bytes
+-    void* m_pTexture;
+-    void* m_pHandle;
+-    void Uninitialise();                           // 0x009F9F70 ?Uninitialise@CTexture@@QAEXXZ
+-    ~CTexture() { Uninitialise(); }
+-};
+-
+-template <class T> inline void _Destroy(T* first, T* last)
+-{
+-    for (; first != last; ++first)
+-        first->~T();
+-}
+-
+-template <class T> struct CVector {                // STLport vector<T> (12 bytes, malloc allocator)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    ~CVector()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-class CAProgressDisplay { public:                         // vtable 0x012387A0
+-    virtual ~CAProgressDisplay() {}
+-    virtual void v01();
+-    virtual void StopProgress(bool a, bool b) = 0; // slot 2
+-};
+-
+-struct CProgressDisplay : CAProgressDisplay {      // vtable 0x012388B4
+-    CVector<CTexture>    ProgressTextures;         // +0x04
+-    CVector<CTexture>    GuildSealTextures;        // +0x10
+-    CVector<CTexture>    LoadingScreenTextures;    // +0x1c
+-    long                 LoadingScreenIndex;       // +0x28
+-    CVector<CCharString> TextTags;                 // +0x2c
+-    CVector<CCharString> TextTagsPC;               // +0x38
+-    long                 TextTagIndex;             // +0x44
+-    CWideString          Text;                     // +0x48
+-    CCharString          TextTag;                  // +0x4c
+-    CCharString          LastTextDisplayed;        // +0x50
+-    virtual ~CProgressDisplay();
+-    virtual void v01();
+-    virtual void StopProgress(bool a, bool b);     // 0x00499D90
+-};
++// Leaf: ??1CProgressDisplay@@UAE@XZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CAPROGRESSDISPLAY
++#include "fable_string.h"
++#include "engine/CProgressDisplay.h"
+ 
+ CProgressDisplay::~CProgressDisplay()
+ {
+     StopProgress(false, false);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/49/CProgressDisplay_IsActive_0049b460.cpp b/rebuild/src/compiled/00/49/CProgressDisplay_IsActive_0049b460.cpp
+index 60e025b..8769d96 100644
+--- a/rebuild/src/compiled/00/49/CProgressDisplay_IsActive_0049b460.cpp
++++ b/rebuild/src/compiled/00/49/CProgressDisplay_IsActive_0049b460.cpp
+@@ -1,6 +1,17 @@
+-#include "fable_boot.h"
++// CProgressDisplay::IsActive() const -- whether the display is initialised
++// Leaf: ?IsActive@CProgressDisplay@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B460, slot 6 of the class table 0x012388B4.
++// Both PDBs have the name (progress_debug_display.obj).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CAPROGRESSDISPLAY
++#include "fable_string.h"
++#include "engine/CProgressDisplay.h"
+ 
+ bool CProgressDisplay::IsActive() const
+ {
+-    return active79;
++    return Initialised;
+ }
+diff --git a/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp b/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp
+index 73e20e2..9fd2acd 100644
+--- a/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp
++++ b/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp
+@@ -1,26 +1,6 @@
+-// CNavigatorManagerExternalInterface::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
++// CNavigatorManagerExternalInterface::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049CDD0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CNavigatorManagerExternalInterface::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CNavigatorManagerExternalInterface() {}`: it
+-// restores the class's vtable (0x01238B8C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-class CNavigatorManagerExternalInterface { public:
+-    virtual ~CNavigatorManagerExternalInterface() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CNavigatorManagerExternalInterface;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049CDD0.
++// Slot 0 of the class table 0x01238B8C.
++// Thin row: the compiler writes it beside the class table; the file of 0x004AB210 holds it.
++#include "../src/compiled/00/4a/CGameNavigatorManagerExternalInterface_Clone_004ab210.cpp"
+diff --git a/rebuild/src/compiled/00/4d/CTCObstacle_OnInitialActivate_004df365.cpp b/rebuild/src/compiled/00/4d/CTCObstacle_OnInitialActivate_004df365.cpp
+index 65dc519..3a08002 100644
+--- a/rebuild/src/compiled/00/4d/CTCObstacle_OnInitialActivate_004df365.cpp
++++ b/rebuild/src/compiled/00/4d/CTCObstacle_OnInitialActivate_004df365.cpp
+@@ -10,10 +10,10 @@
+ // CSteeringAgent: only its constructor ??0CSteeringAgent@@QAE@PBVCNavigatorExternalInterface@@_N@Z (0x00A1C700, Ego_r.pdb) and
+ // its allocation size 0x68 from this body (`push 68h ; call operator new`).
+ #pragma optimize("s", on)
+-// NF399: FABLE_RETAIL_STLP_VECTOR_BASE_DTOR_DECL_ONLY makes this TU's pick-any ~vector<const CSteeringAgent*> copy (emitted, only
+-//   .debug$F refers) the retail 5-byte `jmp ~_Vector_base` of 0x004DF54F (its own row; was the inlined 14-byte body, NEQ there once that
+-//   address carries the name); the leaf and every other section are unchanged (probe p4), and the ~_Vector_base / deallocate copies go.
+-#define FABLE_RETAIL_STLP_VECTOR_BASE_DTOR_DECL_ONLY
++// The deleting destructor 0x004DF507 of the interface stands beside its class table; it calls ~vector<const CSteeringAgent*> 0x004DF54F and
++// has the empty destructors of both interfaces expanded, as in 0x004DF4E7.
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_INLINE_DTOR
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCBase.h"
+@@ -50,7 +50,7 @@ public:
+     virtual bool IsPlayer() const;
+     virtual bool IsDead() const;
+     virtual float GetForwardNavigationWidthExtension() const;
+-    virtual ~CObstacleNavigatorExternalInterface();
++    virtual ~CObstacleNavigatorExternalInterface() { }
+     virtual CNavigatorExternalInterface* Clone() const;
+ private:
+     CThing* Obstacle;                                                        // +0x04
+diff --git a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4.cpp b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4.cpp
+index 8087716..880bbfd 100644
+--- a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4.cpp
++++ b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?CObstacleNavigatorExternalInterface_GetTerrainHeightAt@@YGMPAX@Z
+-// Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: g_terrainHeight (table ?g_terrainHeight@@3MA -> 0x0122DEDC) -> 0.0f. Spelled at the use
+-//   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
++// CObstacleNavigatorExternalInterface::GetTerrainHeightAt(const C3DVector&) const -- returns 0.0f
++// Leaf: ?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF3D4, slot 2 of the class table 0x01241D04.
++// Both PDBs have the name (tc_register.obj).
++#pragma optimize("s", on)
++#include "engine/CObstacleNavigatorExternalInterface.h"
+ 
+-float __stdcall CObstacleNavigatorExternalInterface_GetTerrainHeightAt(void* pos)
++float CObstacleNavigatorExternalInterface::GetTerrainHeightAt(const C3DVector&) const
+ {
+-    (void)pos;
+     return 0.0f;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e.cpp b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e.cpp
+index ebae346..23080c5 100644
+--- a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e.cpp
++++ b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e.cpp
+@@ -1,10 +1,11 @@
+-// Leaf: ?CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed@@YGMPAX@Z
+-// Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: g_terrainHeight (table ?g_terrainHeight@@3MA -> 0x0122DEDC) -> 0.0f. Spelled at the use
+-//   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
++// CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed(const C3DVector&) const -- returns 0.0f
++// Leaf: ?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF46E, slot 10 of the class table 0x01241D04.
++// Both PDBs have the name (tc_register.obj).
++#pragma optimize("s", on)
++#include "engine/CObstacleNavigatorExternalInterface.h"
+ 
+-float __stdcall CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed(void* pos)
++float CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed(const C3DVector&) const
+ {
+-    (void)pos;
+     return 0.0f;
+ }
+-// Stand-in (owner rule 2026-11-05): CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed for CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed; RTTI vtable slot ?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z + PDB name set (fablewin).
+diff --git a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp
+index 32902a5..485c554 100644
+--- a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp
++++ b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_GetPNavigatorObstacles_004df47f.cpp
+@@ -1,4 +1,11 @@
+-int __fastcall CObstacleNavigatorExternalInterface_GetPNavigatorObstacles()
++// CObstacleNavigatorExternalInterface::GetPNavigatorObstacles() -- none: a null pointer
++// Leaf: ?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF47F, slot 13 of the class table 0x01241D04.
++// Both PDBs have the name (tc_register.obj).
++#pragma optimize("s", on)
++#include "engine/CObstacleNavigatorExternalInterface.h"
++
++std::vector<const CSteeringAgent*>* CObstacleNavigatorExternalInterface::GetPNavigatorObstacles()
+ {
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_scalardeletingdestructor_004df507.cpp b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_scalardeletingdestructor_004df507.cpp
+index e705e62..90d9e97 100644
+--- a/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_scalardeletingdestructor_004df507.cpp
++++ b/rebuild/src/compiled/00/4d/CObstacleNavigatorExternalInterface_scalardeletingdestructor_004df507.cpp
+@@ -1,28 +1,6 @@
+-// CObstacleNavigatorExternalInterface::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x01241D04), the member at +8 destroyed (~vector<const CSteeringAgent*> 0x004DF54F), the CNavigatorExternalInterface base's inline destructor stores its vtable (0x01241D74), then free for flag bit 0 (the size-optimised module: `pop ecx`)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF507, length 43 bytes.
++// CObstacleNavigatorExternalInterface::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z
+-// The chunk label is propagated; the vtable (0x01241D04) names the class. Shape: the vtable store, the members, `test byte ptr [esp+8],1`, `ret 4`.
+-// NF399: the member at +8 is Ego_r.pdb DummyAgentList, vector<CSteeringAgent const*> (FableWin ~CObstacleNavigatorExternalInterface,
+-//   tc_register.obj, destroys it through ~vector<CSteeringAgent const*>); it was the stand-in CMember_004df54f, whose destructor bound
+-//   ??1CMember_004df54f@@QAE@XZ at 0x004DF54F. Now the shared stlport/fable_containers.h vector, its destructor declared only
+-//   (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE: retail calls the ~vector COMDAT 0x004DF54F out of line).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class CSteeringAgent;
+-class CNavigatorExternalInterface { public:               // vtable 0x01241D74
+-    virtual void v00();
+-    long m_4;
+-    ~CNavigatorExternalInterface() { }             // inline: the vtable store
+-};
+-class CObstacleNavigatorExternalInterface : public CNavigatorExternalInterface { public:              // vtable 0x01241D04
+-    std::vector<const CSteeringAgent*> DummyAgentList;   // +0x08
+-    FABLE_FORCEINLINE virtual ~CObstacleNavigatorExternalInterface() { }
+-};
+-
+-void* MakeOne_004df507()                                 // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+-{
+-    return new CObstacleNavigatorExternalInterface;
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF507.
++// Slot 23 of the class table 0x01241D04. Callee: ~vector<const CSteeringAgent*> 0x004DF54F (DummyAgentList).
++// Thin row: the compiler writes it beside the class table, in the file of the copy constructor 0x004DF4E7.
++#include "../src/compiled/00/4d/CObstacleNavigatorExternalInterface_CObstacleNavigatorExternalInterface_004df4e7.cpp"
+diff --git a/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp b/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
+index f657059..60299b0 100644
+--- a/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
++++ b/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
+@@ -1,27 +1,6 @@
++// CNavigatorExternalInterface::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCNavigatorExternalInterface@@UAEPAXI@Z
+-#pragma optimize("s",on)
+-// CNavigatorExternalInterface::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF532, oracle length 29 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CNavigatorExternalInterface::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CNavigatorExternalInterface() {}`: it
+-// restores the class's vtable (0x01241D74, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 15
+-// byte-identical copies exist; this file is the copy at this address.
+-class CNavigatorExternalInterface { public:
+-    virtual ~CNavigatorExternalInterface() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CNavigatorExternalInterface;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF532.
++// Slot 23 of the class table 0x01241D74.
++// Thin row: the compiler writes it beside the class table; the file of 0x004DF4E7 holds both.
++#include "../src/compiled/00/4d/CObstacleNavigatorExternalInterface_CObstacleNavigatorExternalInterface_004df4e7.cpp"
+diff --git a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cdd50.cpp b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cdd50.cpp
+index b24c1fb..5797b93 100644
+--- a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cdd50.cpp
++++ b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cdd50.cpp
+@@ -9,117 +9,67 @@
+ // head), and every later match found from that fixed `next` is unlinked and freed (the first match itself stays; the
+ // sentinel is re-read after each free). This is what retail does, odd as it reads.
+ // Model: local polymorphic classes (engine/CGroundNavigatorExternalInterface.h flattens the vptr; Creature +4, Radius +8).
+-// Leaf: ??1CGroundNavigatorExternalInterface
+-#include "fable_compiler.h"
+-extern "C" void* malloc(unsigned int size);        // 0x00BFEA0E
+-extern "C" void free(void* p);                     // 0x00BFEA14
+-struct CTCBase_Retail;
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> STCEntry_Retail;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:                             // the thing's component map at +0x44: a sorted vector of pairs
+-    STCEntry_Retail* m_pFirst;
+-    STCEntry_Retail* m_pLast;
+-    STCEntry_Retail* m_pEnd;
+-    STCEntry_Retail* LowerBound(const ETCInterfaceType& kind);   // 0x0040F020 (the key by address)
+-    FABLE_FORCEINLINE CTCBase_Retail* Find(long kind)
+-    {
+-        STCEntry_Retail* it = LowerBound((ETCInterfaceType)kind);
+-        if (it == m_pLast || kind < it->first)
+-            it = m_pLast;
+-        return ((CTCBase_Retail*)it->second);
+-    }
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CTCMap_Retail;
+-class CThingCreatureBase { public:
+-    unsigned char  _pad00[0x20];
+-    unsigned long  m_tcMask[8];                    // +0x20: which component kinds the thing holds
+-    unsigned char  _pad40[4];
+-    CTCMap_Retail  m_tcs;                          // +0x44
+-    FABLE_FORCEINLINE unsigned long HasTC(long kind) const { return m_tcMask[kind >> 5] & (1UL << (kind & 31)); }
+-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** out, long kind)   // the out-parameter lookup: the component stays in eax
+-    {
+-        if (HasTC(kind)) {
+-            *out = (T*)m_tcs.Find(kind);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-struct CNavigatorObstacles;
+-struct CTCCreatureNavigation_Retail {              // component kind 7
+-    unsigned char _pad[0x40];
+-    unsigned char m_obstacles[4];                  // +0x40 the obstacle record
+-};
+-struct _List_node {
+-    _List_node*          _M_next;
+-    _List_node*          _M_prev;
+-    CNavigatorObstacles* _M_data;
+-};
+-struct _List_iterator {
+-    _List_node* _M_node;
+-    _List_iterator(_List_node* n) : _M_node(n) {}
+-    _List_iterator(const _List_iterator& o) : _M_node(o._M_node) {}
+-    CNavigatorObstacles*& operator*() const { return _M_node->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator==(const _List_iterator& o) const { return _M_node == o._M_node; }
+-    bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
+-};
+-struct CObstaclesList {                            // STLport list<CNavigatorObstacles*>: the sentinel node pointer
+-    _List_node* _M_node;
+-    _List_iterator begin() { return _List_iterator(_M_node->_M_next); }
+-    _List_iterator end() { return _List_iterator(_M_node); }
+-    _List_iterator erase(_List_iterator position)
+-    {
+-        _List_node* after = position._M_node->_M_next;
+-        _List_node* before = position._M_node->_M_prev;
+-        before->_M_next = after;
+-        after->_M_prev = before;
+-        free(position._M_node);
+-        return _List_iterator(after);
+-    }
+-};
+-extern CObstaclesList g_registeredObstacles;       // 0x013D2834 (the obstacle records of every live ground navigator)
+-FABLE_FORCEINLINE _List_iterator Find(_List_iterator first, _List_iterator last, CNavigatorObstacles* const& value)   // std::find over the list
++// Leaf: ??1CGroundNavigatorExternalInterface@@UAE@XZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCCREATURENAVIGATION
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_FRAMEUPDATE
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_ACCESSORS
++#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_DTOR
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_INLINE_DTOR
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
++#include "stlport/fable_containers.h"
++// The base's deleting destructor 0x004DF532 is the size form in Fable.exe; this file writes a copy of it beside the class table.
++#pragma optimize("s", on)
++#include "engine/CNavigatorExternalInterface.h"
++#pragma optimize("", on)
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCreatureNavigation.h"
++#include "engine/CGroundNavigatorExternalInterface.h"
++
++inline std::vector<const CSteeringAgent*>* CGroundNavigatorExternalInterface::GetPNavigatorObstacles()
++{
++    CTCCreatureNavigation* navigation;
++    if (Creature->GetTC(TCI_NAVIGATION, &navigation))
++        return &navigation->GetAgents();
++    return 0;
++}
++
++typedef std::list<std::vector<const CSteeringAgent*>*>::iterator AgentListIterator;
++FABLE_FORCEINLINE AgentListIterator Find(AgentListIterator first, AgentListIterator last, std::vector<const CSteeringAgent*>* const& value)   // std::find over the list
+ {
+     while (first != last && *first != value)
+         ++first;
+     return first;
+ }
+-class CNavigatorExternalInterface { public:               // vtable 0x01241D74
+-    virtual void v00();
+-    virtual ~CNavigatorExternalInterface() {}
+-};
+-class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:   // vtable 0x0125EC9C
+-    CThingCreatureBase* Creature;                  // +0x04
+-    float               Radius;                    // +0x08
+-    FABLE_FORCEINLINE CNavigatorObstacles* GetPNavigatorObstacles()   // inline twin of 0x006CD7B0
+-    {
+-        CTCCreatureNavigation_Retail* navigation;
+-        if (Creature->GetInterface(&navigation, 7))
+-            return (CNavigatorObstacles*)navigation->m_obstacles;
+-        return 0;
+-    }
+-    virtual void v00();
+-    CGroundNavigatorExternalInterface(const CGroundNavigatorExternalInterface& other);
+-    virtual ~CGroundNavigatorExternalInterface();
+-};
+ 
+ CGroundNavigatorExternalInterface::~CGroundNavigatorExternalInterface()
+ {
+-    CNavigatorObstacles* obstacles = GetPNavigatorObstacles();
+-    if (obstacles) {
+-        _List_iterator it = Find(g_registeredObstacles.begin(), g_registeredObstacles.end(), obstacles);
+-        _List_iterator next = it;
++    std::vector<const CSteeringAgent*>* agents = GetPNavigatorObstacles();
++    if (agents) {
++        AgentListIterator it = Find(AgentLists.begin(), AgentLists.end(), agents);
++        AgentListIterator next = it;
+         ++next;
+         for (;;) {
+-            _List_iterator found = Find(next, g_registeredObstacles.end(), obstacles);
+-            if (found == g_registeredObstacles.end())
++            AgentListIterator found = Find(next, AgentLists.end(), agents);
++            if (found == AgentLists.end())
+                 break;
+-            g_registeredObstacles.erase(found);
++            AgentLists.erase(found);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006ce670.cpp b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006ce670.cpp
+index 24cf70e..6733a83 100644
+--- a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006ce670.cpp
++++ b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006ce670.cpp
+@@ -9,97 +9,55 @@
+ // `find` over the list then `push_back` (node from malloc, null-checked placement copy of the value, linked before the
+ // sentinel).
+ // Model: local polymorphic classes (engine/CGroundNavigatorExternalInterface.h flattens the vptr; Creature +4, Radius +8).
+-// Leaf: ??0CGroundNavigatorExternalInterface
+-#include "fable_compiler.h"
+-#include <new>
+-extern "C" void* malloc(unsigned int size);        // 0x00BFEA0E
+-extern "C" void free(void* p);                     // 0x00BFEA14
+-struct CTCBase_Retail;
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> STCEntry_Retail;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:                             // the thing's component map at +0x44: a sorted vector of pairs
+-    STCEntry_Retail* m_pFirst;
+-    STCEntry_Retail* m_pLast;
+-    STCEntry_Retail* m_pEnd;
+-    STCEntry_Retail* LowerBound(const ETCInterfaceType& kind);   // 0x0040F020 (the key by address)
+-    FABLE_FORCEINLINE CTCBase_Retail* Find(long kind)
+-    {
+-        STCEntry_Retail* it = LowerBound((ETCInterfaceType)kind);
+-        if (it == m_pLast || kind < it->first)
+-            it = m_pLast;
+-        return ((CTCBase_Retail*)it->second);
+-    }
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CTCMap_Retail;
+-class CThingCreatureBase { public:
+-    unsigned char  _pad00[0x20];
+-    unsigned long  m_tcMask[8];                    // +0x20: which component kinds the thing holds
+-    unsigned char  _pad40[4];
+-    CTCMap_Retail  m_tcs;                          // +0x44
+-    FABLE_FORCEINLINE unsigned long HasTC(long kind) const { return m_tcMask[kind >> 5] & (1UL << (kind & 31)); }
+-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** out, long kind)   // the out-parameter lookup: the component stays in eax
+-    {
+-        if (HasTC(kind)) {
+-            *out = (T*)m_tcs.Find(kind);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CSteeringAgent;
+-namespace std { template <class T> class allocator; template <class T, class A> class vector; }
+-typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CSteeringAgentVector;
+-struct CTCCreatureNavigation_Retail {              // component kind 7
+-    unsigned char _pad[0x40];
+-    unsigned char Agents[12];                      // +0x40 vector<const CSteeringAgent*> (STLport, 12 bytes; PDB +0x44)
+-};
+-struct _List_node {
+-    _List_node*          _M_next;
+-    _List_node*          _M_prev;
+-    CSteeringAgentVector* _M_data;
+-};
+-struct CAgentLists_Retail {                        // STLport list<vector<const CSteeringAgent*>*>: the sentinel node pointer
+-    _List_node* _M_node;
+-};
+-class CNavigatorExternalInterface { public:               // vtable 0x01241D74
+-    virtual void v00();
+-    virtual ~CNavigatorExternalInterface() {}
+-    static CAgentLists_Retail AgentLists;          // 0x013D2834 (the agent vectors of every live ground navigator)
+-};
+-class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:   // vtable 0x0125EC9C
+-    CThingCreatureBase* Creature;                  // +0x04
+-    float               Radius;                    // +0x08
+-    FABLE_FORCEINLINE CSteeringAgentVector* GetPNavigatorObstacles()   // inline twin of 0x006CD7B0
+-    {
+-        CTCCreatureNavigation_Retail* navigation;
+-        if (Creature->GetInterface(&navigation, 7))
+-            return (CSteeringAgentVector*)navigation->Agents;
+-        return 0;
+-    }
+-    virtual void v00();
+-    CGroundNavigatorExternalInterface(const CGroundNavigatorExternalInterface& other);
+-    virtual ~CGroundNavigatorExternalInterface();
+-};
++// Leaf: ??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCCREATURENAVIGATION
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_FRAMEUPDATE
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_ACCESSORS
++#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_COPY_CTOR
++#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_DTOR
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_INLINE_DTOR
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
++#include "stlport/fable_containers.h"
++// The base's deleting destructor 0x004DF532 is the size form in Fable.exe; this file writes a copy of it beside the class table.
++#pragma optimize("s", on)
++#include "engine/CNavigatorExternalInterface.h"
++#pragma optimize("", on)
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCCreatureNavigation.h"
++#include "engine/CGroundNavigatorExternalInterface.h"
++
++inline std::vector<const CSteeringAgent*>* CGroundNavigatorExternalInterface::GetPNavigatorObstacles()
++{
++    CTCCreatureNavigation* navigation;
++    if (Creature->GetTC(TCI_NAVIGATION, &navigation))
++        return &navigation->GetAgents();
++    return 0;
++}
+ 
+ CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(const CGroundNavigatorExternalInterface& other)
+     : Creature(other.Creature), Radius(other.Radius)
+ {
+-    CSteeringAgentVector* agents = GetPNavigatorObstacles();
+-    _List_node* sentinel = AgentLists._M_node;
+-    _List_node* it = sentinel->_M_next;
+-    while (it != sentinel && it->_M_data != agents)
+-        it = it->_M_next;
+-    if (it == sentinel) {
+-        _List_node* node = (_List_node*)malloc(sizeof(_List_node));
+-        new (&node->_M_data) CSteeringAgentVector*(agents);
+-        _List_node* prev = sentinel->_M_prev;
+-        node->_M_next = sentinel;
+-        node->_M_prev = prev;
+-        prev->_M_next = node;
+-        sentinel->_M_prev = node;
+-    }
+-}
+\ No newline at end of file
++    std::vector<const CSteeringAgent*>* agents = GetPNavigatorObstacles();
++    std::list<std::vector<const CSteeringAgent*>*>::iterator it = AgentLists.begin();
++    while (it != AgentLists.end() && *it != agents)
++        ++it;
++    if (it == AgentLists.end())
++        AgentLists.push_back(agents);
++}
+diff --git a/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp b/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp
+index 86a4167..0ebb22b 100644
+--- a/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp
++++ b/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp
+@@ -1,30 +1,6 @@
++// CANavQuadTreeNode::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCANavQuadTreeNode@@UAEPAXI@Z
+-// CANavQuadTreeNode::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over CBase_0099a300::~CBase_0099a300, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A19C00, oracle length 36 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov dword ptr [esi],offset CANavQuadTreeNode::`vftable' ; call CBase_0099a300::~CBase_0099a300 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Compiler-generated deleting destructor for an empty inline `virtual ~CANavQuadTreeNode() {}`: installs this
+-// class's vtable (0x0129CBBC, rtti-vtables.tsv), runs the base destructor @ 0x0099A300 (its
+-// manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
+-// (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+-// copy at this address. One of 9 bodies of this shape.
+-// Copies (GEN5, 2026-12-22): CBaseClassNonCopyable is the shared header class now. Its constructor is out of line (0x0099A2F0), as in retail, so this unit no longer emits a vftable
+-//   of that base with a copy of its deleting destructor (0x0099A470) that calls the destructor where retail expands it.
+-#include "engine/CBaseClassNonCopyable.h"
+-
+-class CANavQuadTreeNode : public CBaseClassNonCopyable { public:
+-    virtual ~CANavQuadTreeNode() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CANavQuadTreeNode;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A19C00.
++// Slot 0 of the class table 0x0129CBBC.
++// Thin row: the compiler writes it beside the class table, in the file of the constructor 0x00A76370.
++#include "../src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp"
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp
+index 6bdfbfe..a1d8ebc 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp
+@@ -14,37 +14,21 @@
+ //   is flattened too (the landed ~CNavigatorAStar models it the same way).
+ // Shape: `if (p && p != &BlockedNode) delete p; p = 0;` in the order TL, TR, BR, BL (the null test comes first, unlike the
+ //   out-of-line SetTLNode family 0x00A75CA0, which tests the blocked node first -- so the setters are not what the dtor runs).
+-#include "engine/CBaseClassNonCopyable.h"
+-
+-class C2DVector { public: float X; float Y; };
+-
+-class CANavQuadTreeNode : public CBaseClassNonCopyable {   // vtable 0x0129CBBC
+-public:
+-    virtual ~CANavQuadTreeNode() { }
+-    C2DVector     Position;                                 // +0x04
+-    unsigned char QuadTreeLevel;                            // +0x0C
+-    unsigned char NavLayer;                                 // +0x0D
+-    bool          LeafNode;                                 // +0x0E
+-    bool          Blocked;                                  // +0x0F
+-};
+-class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
+-};
+-class CNavQuadTree {
+-public:
+-private:
+-    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+-public:
+-    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
+-};
+-
+-class CNavQuadTreeNode : public CANavQuadTreeNode {         // vtable 0x0129DCD4
+-public:
+-    virtual ~CNavQuadTreeNode();
+-    CANavQuadTreeNode* TLNode;                              // +0x10
+-    CANavQuadTreeNode* TRNode;                              // +0x14
+-    CANavQuadTreeNode* BLNode;                              // +0x18
+-    CANavQuadTreeNode* BRNode;                              // +0x1C
+-};
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREENODE_GETLEAF_PASS26
++#define FABLE_RETAIL_CNAVQUADTREENODE_RTTI_DECLS
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREE
++#include "engine/CNavQuadTreeNode.h"
++#include "engine/CNavBlockedQuadTreeNode.h"
++#include "engine/CNavQuadTree.h"
+ 
+ CNavQuadTreeNode::~CNavQuadTreeNode()
+ {
+diff --git a/rebuild/src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp b/rebuild/src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp
+index 61a9f64..59e11f0 100644
+--- a/rebuild/src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp
++++ b/rebuild/src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp
+@@ -9,29 +9,88 @@
+ // arguments, then LeafNode = true and Blocked = false, all in init-list order. `ret 0Ch`.
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) {}   // memberwise: one register per dword
+-};
++// Leaf: ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CNAVREGION
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CSMALLVECTOR_RESIZE
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_GENERATOR_CTOR
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREENODE_GETLEAF_PASS26
++#define FABLE_RETAIL_CNAVQUADTREENODE_RTTI_DECLS
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_REGION
++#define FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
++#include "engine/CAFile.h"
++#include "engine/CNavRegion.h"
++#include "engine/CNavQuadTreeNode.h"
++#include "engine/CNavBlockedQuadTreeNode.h"
++#include "engine/CNavNavigableLeafNode.h"
+ 
+-struct CBaseClassNonCopyable {
+-    protected:
+-    virtual ~CBaseClassNonCopyable();
+-    public:
+-    protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
+-};
++CANavQuadTreeNode::CANavQuadTreeNode(const C2DVector& pos, unsigned char quad_tree_level, unsigned char nav_layer)
++    : Position(pos), QuadTreeLevel(quad_tree_level), NavLayer(nav_layer), LeafNode(true), Blocked(false)
++{
++}
++
++CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector& pos, unsigned char quad_tree_level, unsigned char nav_layer, CAFile& file)
++    : CANavQuadTreeNode(pos, quad_tree_level, nav_layer), TLNode(0), TRNode(0), BLNode(0), BRNode(0)
++{
++    CANavQuadTreeNode* child0;
++    CANavQuadTreeNode* child1;
++    CANavQuadTreeNode* child2;
++    CANavQuadTreeNode* child3;
++    LeafNode = false;
++    file.Read(&child0, 4, false); TLNode = child0;
++    file.Read(&child1, 4, false); TRNode = child1;
++    file.Read(&child2, 4, false); BLNode = child2;
++    file.Read(&child3, 4, false); BRNode = child3;
++}
+ 
+-class CANavQuadTreeNode : public CBaseClassNonCopyable { public:
+-    C2DVector Position;                         // +0x04
+-    unsigned char QuadTreeLevel;                // +0x0c
+-    unsigned char NavLayer;                     // +0x0d
+-    bool LeafNode;                              // +0x0e
+-    bool Blocked;                               // +0x0f
+-    virtual void v01();                         // own vtable 0x0129CBBC
+-    CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer);
+-};
++inline void advance(std::list<CNavRegion>::const_iterator& it, long n)   // STLport's __advance for a bidirectional iterator
++{
++    if (n > 0)
++        while (n--)
++            ++it;
++    else
++        while (n++)
++            --it;
++}
++
++CNavBlockedQuadTreeNode::CNavBlockedQuadTreeNode(unsigned char quad_tree_level, unsigned char nav_layer)
++    : CANavQuadTreeNode(C2DVector(-1.0f, -1.0f), quad_tree_level, nav_layer)
++{
++    Blocked = true;
++}
+ 
+-CANavQuadTreeNode::CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer)
+-    : CBaseClassNonCopyable(), Position(position), QuadTreeLevel(level), NavLayer(layer), LeafNode(true), Blocked(false)
++CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, CAFile& file, const std::list<CNavRegion>& regions, bool readPreferability)
++    : CANavQuadTreeNode(position, level, layer), PRegion(0)
+ {
+-}
+\ No newline at end of file
++    long regionIndex;
++    file.Read(&regionIndex, 4, 0);
++    if (regionIndex > 0) {
++        std::list<CNavRegion>::const_iterator it = regions.begin();
++        advance(it, regionIndex - 1);
++        PRegion = const_cast<CNavRegion*>(&*it);
++    }
++    if (readPreferability)
++        file.Read(&PreferabilityCost, 1, 0);
++    else
++        PreferabilityCost = 0x40;
++    unsigned long numNeighbours;
++    file.Read(&numNeighbours, 4, 0);
++    Neighbours.resize(numNeighbours, 0);
++    for (unsigned long i = 0; i < numNeighbours; ++i) {
++        long index;
++        file.Read(&index, 4, 0);
++        Neighbours.Start[i] = (const CANavQuadTreeNode*)index;
++    }
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp
+index 9f159a6..bbc1a7c 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp
+@@ -1,48 +1,6 @@
+ // CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector&, unsigned char, unsigned char, CAFile&) -- load four child pointers and initialise a navigation node
+-// Retail: Fable.exe @ 0x00A76580, 177 bytes. The base file reads are virtual slot 3.
+-// Shape: the polymorphic CANavQuadTreeNode base is constructed first, then the derived vtable and four zero children
+-// are installed. Each CAFile::Read call fills one child pointer through its local output slot.
+-// Clean CANavQuadTreeNode/CNavQuadTreeNode headers agree on every field offset, but flatten
+-// the hierarchy and provide no constructors or virtual destructor. This local method model
+-// restores the CBase and CANavQuadTreeNode construction required by the retail vtable writes.
+ // Leaf: ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z
+-class C2DVector { public: float X, Y; C2DVector() {} C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) {} };
+-class CAFile { public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual void Read(void* dst, unsigned long bytes, bool raw); // 0x00A7F880
+-};
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable(); // 0x0099A2F0
+-};
+-class CANavQuadTreeNode : public CBaseClassNonCopyable { public:
+-    C2DVector Position;
+-    unsigned char QuadTreeLevel;
+-    unsigned char NavLayer;
+-    bool LeafNode;
+-    bool Blocked;
+-    CANavQuadTreeNode(const C2DVector& p, unsigned char level, unsigned char layer)
+-        : Position(p), QuadTreeLevel(level), NavLayer(layer), Blocked(false) {}
+-    virtual ~CANavQuadTreeNode();
+-};
+-class CNavQuadTreeNode : public CANavQuadTreeNode { public:
+-    CANavQuadTreeNode* TLNode;
+-    CANavQuadTreeNode* TRNode;
+-    CANavQuadTreeNode* BLNode;
+-    CANavQuadTreeNode* BRNode;
+-    CNavQuadTreeNode(const C2DVector& p, unsigned char level, unsigned char layer, CAFile& file);
+-};
+-CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector& p, unsigned char level, unsigned char layer, CAFile& file)
+-    : CANavQuadTreeNode(p, level, layer), TLNode(0), TRNode(0), BLNode(0), BRNode(0)
+-{
+-    CANavQuadTreeNode* child0;
+-    CANavQuadTreeNode* child1;
+-    CANavQuadTreeNode* child2;
+-    CANavQuadTreeNode* child3;
+-    LeafNode = false;
+-    file.Read(&child0, 4, false); TLNode = child0;
+-    file.Read(&child1, 4, false); TRNode = child1;
+-    file.Read(&child2, 4, false); BLNode = child2;
+-    file.Read(&child3, 4, false); BRNode = child3;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A76580.
++// The file reads are the virtual slot 3 of CAFile, `Read`; each call fills one child pointer through its local.
++// Thin row: the constructors of the node classes stand in one file, where each of them expands the constructor of the base class 0x00A76370.
++#include "../src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp"
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a768c0.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a768c0.cpp
+index 5e9a64f..0ab1821 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a768c0.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a768c0.cpp
+@@ -1,33 +1,6 @@
++// CNavBlockedQuadTreeNode::CNavBlockedQuadTreeNode(unsigned char, unsigned char) -- a blocked node at (-1.0f, -1.0f)
+ // Leaf: ??0CNavBlockedQuadTreeNode@@QAE@EE@Z
+-// CNavBlockedQuadTreeNode::CNavBlockedQuadTreeNode(unsigned char c, unsigned char d) -- the CANavQuadTreeNode base inline (CBaseClassNonCopyable @ 0x0099A2F0; x and y set to -1.0f, the bytes +0xc / +0xd from the arguments, +0xe / +0xf set), then this class's vtable (0x0129DD3C)
+-// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+-//   the self: ??0CNavBlockedQuadTreeNode@@QAE@_N0@Z -> ??0CNavBlockedQuadTreeNode@@QAE@EE@Z (Ego_r + FableWin)
+-//   inline helper (no address, map only): ??0CANavQuadTreeNode@@QAE@MM_N0@Z -> ??0CANavQuadTreeNode@@QAE@MMEE@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A768C0, length 64 bytes.
+-// Vtable 0x0129DD3C names the class. Shape: `this` in esi, -1.0f through one integer register for both stores, the vtable store sunk below the member stores, `ret 8`.
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
+-};
+-class CANavQuadTreeNode : public CBaseClassNonCopyable { public: // vtable 0x0129CBBC
+-    virtual void v00();
+-    float m_x;                                     // +0x04
+-    float m_y;                                     // +0x08
+-    unsigned char QuadTreeLevel;                             // +0x0c
+-    unsigned char NavLayer;                                  // +0x0d
+-    bool  LeafNode;                                     // +0x0e
+-    bool  Blocked;                                     // +0x0f
+-    CANavQuadTreeNode(float x, float y, unsigned char c, unsigned char d) : CBaseClassNonCopyable(), m_x(x), m_y(y), QuadTreeLevel(c), NavLayer(d), LeafNode(true), Blocked(true) { }
+-};
+-
+-class CNavBlockedQuadTreeNode : public CANavQuadTreeNode { public:   // vtable 0x0129DD3C
+-    virtual void v00();
+-    CNavBlockedQuadTreeNode(unsigned char c, unsigned char d);
+-};
+-
+-CNavBlockedQuadTreeNode::CNavBlockedQuadTreeNode(unsigned char c, unsigned char d)
+-    : CANavQuadTreeNode(-1.0f, -1.0f, c, d)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A768C0.
++// Name: Ego_r.pdb and FableWin.pdb. Class table 0x0129DD3C.
++// Thin row: the constructors of the node classes stand in one file, where each of them expands the constructor of the base class 0x00A76370.
++#include "../src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp"
+diff --git a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp
+index d0beb9c..032f28e 100644
+--- a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp
++++ b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp
+@@ -9,74 +9,53 @@
+ // Shape: same-TU stand-ins for find / resize let VC7.1 hoist the loop-invariant temporaries as retail's build did; the find key (`this` as a const node pointer) and resize's zero fill are loop-invariant temporaries stored once
+ //   before the loop; every list access goes through the virtual getter; the CSmallVector dtor is inline.
+ void __cdecl operator delete[](void* p);           // 0x00BFEB1C
++void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
+ #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_CSMALLVECTOR_RESIZE
++#define FABLE_RETAIL_CSMALLVECTOR_DTOR_BODY
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_REGION
++#define FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_algorithm.h"
+-struct CBaseClassNonCopyable {                     // vtable 0x0129A7C4
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-};
+-class CANavQuadTreeNode;
+-template <class T, int N> class CSmallVector { public:
+-    T*          Data;                              // +0
+-    signed char Count;                             // +4
+-    T* begin() const { return Data; }
+-    T* end() const { return Data + Count; }
+-    long size() const { return Count; }
+-    T& operator[](long n) const { return Data[n]; }
+-    void resize(long size, const T& value = T());  // 0x00A7DB10 (same-TU stand-in below)
+-    ~CSmallVector()
+-    {
+-        delete[] Data;
+-        Data = 0;
+-        Count = 0;
+-    }
+-};
+-typedef CSmallVector<const CANavQuadTreeNode*, 8> CNodeNeighbours;
+-void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
+-// Same-TU stand-ins (retail compiled these templates in this TU; VC7.1 uses what it knows of them): the STLport
+-// 4-way unrolled find 0x00A7D050 (as landed) and CSmallVector::resize 0x00A7DB10.
++#include "engine/CNavNavigableLeafNode.h"
++
++// Same file: CSmallVector::resize 0x00A7DB10 with the body of its own row; the compiler uses what it knows of it.
++template <class T> inline const T& Min(const T& a, const T& b) { return a < b ? a : b; }
+ #pragma auto_inline(off)
+-template <class T, int N> void CSmallVector<T, N>::resize(long size, const T& value)
++template <class T, int N> void CSmallVector<T, N>::resize(long n, const T& fill)
+ {
+-    if (size <= 0)
+-        return;
+-    T* data = (T*)operator new[](size * sizeof(T));
+-    long i;
+-    for (i = 0; i < (size < Count ? size : (long)Count); ++i)
+-        data[i] = Data[i];
+-    for (long j = 0; j < size - Count; ++j)
+-        data[Count + j] = value;
+-    delete[] Data;
+-    Data = data;
+-    Count = (signed char)size;
++    if (n > 0)
++    {
++        T* next = new T[n];
++        for (int i = 0; i < Min(n, size()); ++i)
++            next[i] = Start[i];
++        int extra = n - Size;
++        if (extra <= 0x7fffffff)
++        {
++            if (extra > 0)
++                for (int j = 0; j < n - Size; ++j)
++                    next[Size + j] = fill;
++            Clear();
++            Start = next;
++            Size = n;
++        }
++    }
++    else
++        Clear();
+ }
+-template class CSmallVector<const CANavQuadTreeNode*, 8>;
+ #pragma auto_inline(on)
+ template <class T> inline void swap(T& a, T& b) { T tmp = a; a = b; b = tmp; }
+ 
+-class CANavQuadTreeNode : public CBaseClassNonCopyable {   // vtable 0x0129CBBC
+-public:
+-    float         PositionX, PositionY;            // +0x04
+-    unsigned char QuadTreeLevel;                   // +0x0c
+-    unsigned char NavLayer;                        // +0x0d
+-    bool          LeafNode;                        // +0x0e
+-    bool          Blocked;                         // +0x0f
+-    virtual CNodeNeighbours* GetNeighbours();      // slot 1 (+4)
+-    ~CANavQuadTreeNode() { }
+-};
+-class CNavRegion;
+-class CNavNavigableLeafNode : public CANavQuadTreeNode {   // vtable 0x0129DDA4
+-public:
+-    CNavRegion*     PRegion;                       // +0x10
+-    CNodeNeighbours Neighbours;                    // +0x14
+-    unsigned char   PreferabilityCost;             // +0x1c
+-    virtual CNodeNeighbours* GetNeighbours();
+-    ~CNavNavigableLeafNode();
+-};
+-
+ CNavNavigableLeafNode::~CNavNavigableLeafNode()
+ {
+     for (const CANavQuadTreeNode** it = Neighbours.begin(); it != Neighbours.end(); ++it) {
+@@ -84,7 +63,7 @@ CNavNavigableLeafNode::~CNavNavigableLeafNode()
+         const CANavQuadTreeNode** self = std::__find(neighbour->GetNeighbours()->begin(), neighbour->GetNeighbours()->end(), this, std::random_access_iterator_tag());
+         if (self - neighbour->GetNeighbours()->begin() < neighbour->GetNeighbours()->size() - 1)
+             swap(*self, (*neighbour->GetNeighbours())[neighbour->GetNeighbours()->size() - 1]);
+-        CNodeNeighbours* list = neighbour->GetNeighbours();
++        CSmallVector<const CANavQuadTreeNode*, 8>* list = neighbour->GetNeighbours();
+         list->resize(list->size() - 1);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a772d0.cpp b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a772d0.cpp
+index ed3cfc6..f2e790b 100644
+--- a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a772d0.cpp
++++ b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a772d0.cpp
+@@ -1,102 +1,8 @@
+-// CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, CAFile& file, list<CNavRegion>& regions, bool readPreferability) -- load a navigable leaf node: the quad-tree node base (leaf, not blocked), its region (1-based index into the region list, 0 = none), the preferability cost (or the default 0x40) and the neighbour indices
+-// Leaf: ??0CNavNavigableLeafNode
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A772D0, 258 bytes (+ int3 padding), `ret 18h`.
+-// Callees: CBaseClassNonCopyable() 0x0099A2F0 (the root base, out of line), CAFile slot 3 Read(void*, size, flags) (+0x0c),
+-//   CSmallVector<const CANavQuadTreeNode*, 8>::resize(unsigned long, const T&) 0x00A7DB10.
+-// Vtables: 0x0129CBBC CANavQuadTreeNode (inline base ctor), 0x0129DDA4 CNavNavigableLeafNode.
+-// Layout: engine/CNavNavigableLeafNode.h (Ego_r.pdb, retail equal): PRegion +0x10, Neighbours +0x14 (data pointer, signed
+-//   byte count at +0x18), PreferabilityCost +0x1c; CANavQuadTreeNode Position +4, QuadTreeLevel +0xc, NavLayer +0xd,
+-//   LeafNode +0xe, Blocked +0xf. Modelled locally (the header is a flat pad record).
+-// Shape: std::advance over the bidirectional region iterator; the resize fill value and each neighbour index are homed in
+-//   the dead `level` argument slot.
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) { }
+-};
+-class CAFile {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual void Read(void* data, unsigned long size, long flags);   // slot 3 (+0x0c)
+-};
+-struct CBaseClassNonCopyable {                     // vtable 0x0129A7C4
+-    virtual void v00();
+-    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
+-};
+-class CANavQuadTreeNode : public CBaseClassNonCopyable {   // vtable 0x0129CBBC
+-public:
+-    C2DVector     Position;                        // +0x04
+-    unsigned char QuadTreeLevel;                   // +0x0c
+-    unsigned char NavLayer;                        // +0x0d
+-    bool          LeafNode;                        // +0x0e
+-    bool          Blocked;                         // +0x0f
+-    virtual void v00();
+-    CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer, bool leaf, bool blocked)
+-        : Position(position), QuadTreeLevel(level), NavLayer(layer), LeafNode(leaf), Blocked(blocked) { }
+-};
+-template <class T, int N> class CSmallVector { public:
+-    T*          Data;                              // +0
+-    signed char Count;                             // +4
+-    CSmallVector() : Data(0), Count(0) { }
+-    void resize(long size, const T& value);   // 0x00A7DB10
+-};
+-class CNavRegion { public: long RegionID; void* Connections; long MostRecentSearchID; };
+-struct SRegionNode {                               // _List_node<CNavRegion>
+-    SRegionNode* _M_next;
+-    SRegionNode* _M_prev;
+-    CNavRegion   _M_data;
+-};
+-struct CRegionIterator {
+-    SRegionNode* _M_node;
+-    CRegionIterator(SRegionNode* n) : _M_node(n) { }
+-    CNavRegion& operator*() const { return _M_node->_M_data; }
+-    CRegionIterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    CRegionIterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
+-};
+-inline void advance(CRegionIterator& it, long n)   // SGI __advance (bidirectional)
+-{
+-    if (n > 0)
+-        while (n--)
+-            ++it;
+-    else
+-        while (n++)
+-            --it;
+-}
+-struct CRegionList {                               // STLport list<CNavRegion> (retail: the sentinel pointer)
+-    SRegionNode* _M_node;
+-    CRegionIterator begin() const { return CRegionIterator(_M_node->_M_next); }
+-};
+-
+-class CNavNavigableLeafNode : public CANavQuadTreeNode {   // vtable 0x0129DDA4
+-public:
+-    CNavRegion*                                  PRegion;             // +0x10
+-    CSmallVector<const CANavQuadTreeNode*, 8>    Neighbours;          // +0x14
+-    unsigned char                                PreferabilityCost;   // +0x1c
+-    virtual void v00();
+-    CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, CAFile& file, CRegionList& regions, bool readPreferability);
+-};
+-
+-CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, CAFile& file, CRegionList& regions, bool readPreferability)
+-    : CANavQuadTreeNode(position, level, layer, true, false), PRegion(0)
+-{
+-    long regionIndex;
+-    file.Read(&regionIndex, 4, 0);
+-    if (regionIndex > 0) {
+-        CRegionIterator it = regions.begin();
+-        advance(it, regionIndex - 1);
+-        PRegion = &*it;
+-    }
+-    if (readPreferability)
+-        file.Read(&PreferabilityCost, 1, 0);
+-    else
+-        PreferabilityCost = 0x40;
+-    unsigned long numNeighbours;
+-    file.Read(&numNeighbours, 4, 0);
+-    Neighbours.resize(numNeighbours, 0);
+-    for (unsigned long i = 0; i < numNeighbours; ++i) {
+-        long index;
+-        file.Read(&index, 4, 0);
+-        Neighbours.Data[i] = (const CANavQuadTreeNode*)index;
+-    }
+-}
+\ No newline at end of file
++// CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector&, unsigned char, unsigned char, CAFile&, const std::list<CNavRegion>&, bool) -- load a navigable leaf node with its region, cost and neighbours
++// Leaf: ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A772D0.
++// Name: Ego_r.pdb and FableWin.pdb. Class table 0x0129DDA4.
++// Callees: CBaseClassNonCopyable() 0x0099A2F0, CAFile slot 3 `Read`, CSmallVector<const CANavQuadTreeNode*, 8>::resize 0x00A7DB10.
++// Shape: the fill value of the resize and each neighbour index use the stack slot of the dead second argument.
++// Thin row: the constructors of the node classes stand in one file, where each of them expands the constructor of the base class 0x00A76370.
++#include "../src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp"
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_scalardeletingdestructor_00a7d900.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_scalardeletingdestructor_00a7d900.cpp
+index e3c8315..f4895e6 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_scalardeletingdestructor_00a7d900.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_scalardeletingdestructor_00a7d900.cpp
+@@ -1,21 +1,6 @@
+-// CNavQuadTreeNode::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// CNavQuadTreeNode::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCNavQuadTreeNode@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A7D900, 30 bytes, thiscall, `ret 4`.
+-// Identity (proven, chunk c669): slot 0 of vtable 0x0129DCD4 (rtti-vtables.tsv); Ego_r.pdb ??_GCNavQuadTreeNode@@UAEPAXI@Z; calls 0x00A75C20.
+-// Callees: CNavQuadTreeNode::~CNavQuadTreeNode 0x00A75C20 (??1CNavQuadTreeNode@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CNavQuadTreeNode_scalar_deleting_destructor
+-//   calling CNavQuadTreeNode_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class C2DVector;
+-class CAFile;
+-
+-class CNavQuadTreeNode {
+-public:
+-    CNavQuadTreeNode(const C2DVector&, unsigned char, unsigned char, CAFile&);   // ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z
+-    virtual ~CNavQuadTreeNode();                        // 0x00A75C20 (??1CNavQuadTreeNode@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector&, unsigned char, unsigned char, CAFile&) { }
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7D900.
++// Slot 0 of the class table 0x0129DCD4. Callee: the destructor 0x00A75C20.
++// Thin row: the compiler writes it beside the class table, in the file of the destructor.
++#include "../src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp"
+diff --git a/rebuild/src/compiled/00/a8/CNavNavigableLeafNode_scalardeletingdestructor_00a80340.cpp b/rebuild/src/compiled/00/a8/CNavNavigableLeafNode_scalardeletingdestructor_00a80340.cpp
+index b05b492..15c11ff 100644
+--- a/rebuild/src/compiled/00/a8/CNavNavigableLeafNode_scalardeletingdestructor_00a80340.cpp
++++ b/rebuild/src/compiled/00/a8/CNavNavigableLeafNode_scalardeletingdestructor_00a80340.cpp
+@@ -1,20 +1,6 @@
+-// CNavNavigableLeafNode::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// CNavNavigableLeafNode::`scalar deleting destructor'(unsigned int)
+ // Leaf: ??_GCNavNavigableLeafNode@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A80340, 30 bytes, thiscall, `ret 4`.
+-// Identity (proven, chunk c671): slot 0 of vtable 0x0129DDA4; Ego_r.pdb name set.
+-// Callees: CNavNavigableLeafNode::~CNavNavigableLeafNode 0x00A76A80 (??1CNavNavigableLeafNode@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CNavNavigableLeafNode_scalar_deleting_destructor
+-//   calling CNavNavigableLeafNode_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class C2DVector;
+-
+-class CNavNavigableLeafNode {
+-public:
+-    CNavNavigableLeafNode(const C2DVector&, unsigned char, unsigned char, unsigned char);   // ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEE@Z
+-    virtual ~CNavNavigableLeafNode();                   // 0x00A76A80 (??1CNavNavigableLeafNode@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEE@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector&, unsigned char, unsigned char, unsigned char) { }
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A80340.
++// Slot 0 of the class table 0x0129DDA4. Callee: the destructor 0x00A76A80.
++// Thin row: the compiler writes it beside the class table, in the file of the destructor.
++#include "../src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp"
+diff --git a/rebuild/tests/00/49/CProgressDisplay_IsActive_0049b460_test.cpp b/rebuild/tests/00/49/CProgressDisplay_IsActive_0049b460_test.cpp
+index a29f125..7a2e9ba 100644
+--- a/rebuild/tests/00/49/CProgressDisplay_IsActive_0049b460_test.cpp
++++ b/rebuild/tests/00/49/CProgressDisplay_IsActive_0049b460_test.cpp
+@@ -1,16 +1,17 @@
+ #include <stdio.h>
+ 
+-struct CProgressDisplay
++class CProgressDisplay
+ {
+-    unsigned char unknown00[0x79];
++public:
++    virtual bool IsActive() const;
++    unsigned char unknown04[0x75];
+     unsigned char active79;
+-
+-    bool IsActive() const;
+ };
+ 
+ int main()
+ {
+-    CProgressDisplay display = {};
++    CProgressDisplay display;
++    display.active79 = 0;
+     if (display.IsActive())
+         return 1;
+ 
+diff --git a/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4_test.cpp b/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4_test.cpp
+index b69bbd4..95664e1 100644
+--- a/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4_test.cpp
++++ b/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4_test.cpp
+@@ -1,13 +1,19 @@
+-// Behaviour test for 0x004DF3D4 CObstacleNavigatorExternalInterface_GetTerrainHeightAt: returns 0.0f (retail's pooled __real@00000000, 0x0122DEDC), ret 4.
++// Behaviour test for 0x004DF3D4 CObstacleNavigatorExternalInterface::GetTerrainHeightAt: returns 0.0f (retail's pooled __real@00000000, 0x0122DEDC), ret 4.
+ // NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object (and
+ // defines its callees under the row's spellings); it asserts the value of the float literal the row now spells (a mutated literal fails).
+ #include <cstdio>
+-float __stdcall CObstacleNavigatorExternalInterface_GetTerrainHeightAt(void* pos);
++class C3DVector { public: float X, Y, Z; };
++class CObstacleNavigatorExternalInterface {
++public:
++    virtual float GetTerrainHeightAt(const C3DVector& pos) const;
++};
+ int main()
+ {
+-    int dummy = 5;
+-    float r = CObstacleNavigatorExternalInterface_GetTerrainHeightAt(&dummy);
+-    float r2 = CObstacleNavigatorExternalInterface_GetTerrainHeightAt(0);
++    CObstacleNavigatorExternalInterface navigator;
++    C3DVector pos = { 1.0f, 2.0f, 3.0f };
++    C3DVector origin = { 0.0f, 0.0f, 0.0f };
++    float r = navigator.GetTerrainHeightAt(pos);
++    float r2 = navigator.GetTerrainHeightAt(origin);
+     if (r != 0.0f || r2 != 0.0f) { std::printf("BAD %f %f\n", r, r2); return 1; }
+     std::printf("OK_0x004df3d4\n");
+     return 0;
+diff --git a/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e_test.cpp b/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e_test.cpp
+index c181b38..ed00dca 100644
+--- a/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e_test.cpp
++++ b/rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e_test.cpp
+@@ -1,13 +1,19 @@
+-// Behaviour test for 0x004DF46E CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed: returns 0.0f (retail's pooled __real@00000000, 0x0122DEDC), ret 4.
++// Behaviour test for 0x004DF46E CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed: returns 0.0f (retail's pooled __real@00000000, 0x0122DEDC), ret 4.
+ // NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object (and
+ // defines its callees under the row's spellings); it asserts the value of the float literal the row now spells (a mutated literal fails).
+ #include <cstdio>
+-float __stdcall CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed(void* pos);
++class C3DVector { public: float X, Y, Z; };
++class CObstacleNavigatorExternalInterface {
++public:
++    virtual float PeekNavigatorMaxSpeed(const C3DVector& pos) const;
++};
+ int main()
+ {
+-    int dummy = 5;
+-    float r = CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed(&dummy);
+-    float r2 = CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed(0);
++    CObstacleNavigatorExternalInterface navigator;
++    C3DVector pos = { 1.0f, 2.0f, 3.0f };
++    C3DVector origin = { 0.0f, 0.0f, 0.0f };
++    float r = navigator.PeekNavigatorMaxSpeed(pos);
++    float r2 = navigator.PeekNavigatorMaxSpeed(origin);
+     if (r != 0.0f || r2 != 0.0f) { std::printf("BAD %f %f\n", r, r2); return 1; }
+     std::printf("PASS_004df46e\n");
+     return 0;

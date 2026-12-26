@@ -349,3 +349,4 @@ owner	old	new	target
 01213a29	??1CContainerRoot@@QAE@XZ	??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ	00c2cd90
 01213a80	??1CVtable_012b46b8_Base@@QAE@XZ	??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ	00c2cd90
 01213aa0	??1?$PKCTRList@UCEvent@@@@UAE@XZ	??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ	00c2cd90
+00c26de0	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z	00c26de0

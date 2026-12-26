@@ -80,6 +80,8 @@ for s,v in sorted(N.items()):
     if s in st:
         x=[y for y in D[NA(s)] if y not in {a for a,_ in v} and fam(y) not in fams and not (y in K_ and s not in K_[y])]
         hp=any(s in (HD.get(f) if f in HD else coff(comp(f))[0] if comp(f) else {}) for f in fams)
+        h=self_.get(s)
+        if x and not hp and h and comp(h) and coff(comp(h))[0].get(s)=='strong': hp=True   # 2026-12-26: the home itself is strong at HEAD, so the pair stands there already (its file changes, the names do not)
         if x and hp: print('HEADPAIR strong',s[:110],[a for a,_ in v],'also defined in',x)
         elif x: bad+=1; print('NEWCLASH strong',s[:110],[a for a,_ in v],'also defined in',x)
     else:

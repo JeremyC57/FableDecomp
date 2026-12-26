@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp
+index ddddb72..5e8f1f9 100644
+--- a/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp
++++ b/rebuild/src/compiled/00/67/NHitLocationsCPhysicalPrimitiveMesh_GetType_0067f5d0.cpp
+@@ -1,15 +1,17 @@
+-// NHitLocations::CPhysicalPrimitiveMesh::GetType() const -- returns (EPhysicalPrimitiveType)3
++// NHitLocations::CPhysicalPrimitiveMesh::GetType() const -- the kind of the primitive
+ // Leaf: ?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F5D0, thiscall, `ret`.
+-// Identity: slot 3 of NHitLocations::CPhysicalPrimitiveMesh's vtable 0x0125B9B0 (defined here: the slot holds this body in 1 vtable(s), all of NHitLocations::CPhysicalPrimitiveMesh or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 5 TLC-named slots of that vtable puts GetType(void) at this slot; Ego_r/FableWin name set: ?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ; `ret` matches the signature.
+-namespace NHitLocations { enum EPhysicalPrimitiveType { }; }
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F5D0, 6 bytes, slot 3 of the class table 0x0125B9B0.
++// Name and access: both PDBs.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_IMPLICIT_MEMBERS
++#include "fable_string.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveMesh.h"
++
+ namespace NHitLocations {
+-class CPhysicalPrimitiveMesh {
+-public:
+-    virtual NHitLocations::EPhysicalPrimitiveType GetType() const;
+-};
+-NHitLocations::EPhysicalPrimitiveType CPhysicalPrimitiveMesh::GetType() const
++EPhysicalPrimitiveType CPhysicalPrimitiveMesh::GetType() const
+ {
+-    return (EPhysicalPrimitiveType)3;
++    return PHYSICAL_PRIMITIVE_TYPE_MESH;
+ }
+ }

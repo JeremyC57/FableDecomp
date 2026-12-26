@@ -1,0 +1,75 @@
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+index 694a444..c0ebc38 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+@@ -13,48 +13,26 @@
+ // BrushName +0x48, CreationTimeSeconds +0x4c, CreationPattern +0x50; sizeof 0x54). Modelled locally with
+ // the header's member names.
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DBOXI_COPY
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_SET_COPY
++#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptedMapBrush.h"
+ 
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);            // 0x0099EC30
+-};
++namespace {
++struct CPlace { };
++}
++inline void* operator new(unsigned int, void* place, CPlace) { return place; }
++inline void operator delete(void*, void*, CPlace) { }
+ 
+-struct CScriptedMapCellVector {                       // vector<CScriptedMapBrush::CScriptedMapCell>
+-    void* m_start; void* m_finish; void* m_end_of_storage;
+-    CScriptedMapCellVector(const CScriptedMapCellVector& other);   // 0x00824DD0
+-};
+-struct CThingIDSet {                                  // set<unsigned __int64>
+-    void* m_header; void* m_node; unsigned long m_count;
+-    CThingIDSet(const CThingIDSet& other);            // 0x00826000
+-};
+-struct CThingPosMap {                                 // map<unsigned __int64, CThingPosAndOrientation>
+-    void* m_header; void* m_node; unsigned long m_count;
+-    CThingPosMap(const CThingPosMap& other);          // 0x008267C0
+-};
+-class C2DBoxI { public:
+-    long TLX, TLY, BRX, BRY;
+-    C2DBoxI(const C2DBoxI& o) : TLX(o.TLX), TLY(o.TLY), BRX(o.BRX), BRY(o.BRY) {}
+-};
+-
+-class CScriptedMapBrush : public CBaseObject { public:             // vtable 0x01272518
+-    CScriptedMapCellVector Cells;                     // +0x08
+-    CThingIDSet            ThingsToDelete;            // +0x14
+-    CThingPosMap           ThingsToMove;              // +0x20
+-    CThingIDSet            ThingsToAdd;               // +0x2c
+-    C2DBoxI                GameArea;                  // +0x38
+-    CCharString            BrushName;                 // +0x48
+-    float                  CreationTimeSeconds;       // +0x4c
+-    long                   CreationPattern;           // +0x50
+-    virtual void v00();
+-    CScriptedMapBrush(const CScriptedMapBrush& other);
+-public:
+-    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
+-};
+-
+-CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrush& other)
+-    : CBaseObject(other), Cells(other.Cells), ThingsToDelete(other.ThingsToDelete), ThingsToMove(other.ThingsToMove),
+-      ThingsToAdd(other.ThingsToAdd), GameArea(other.GameArea), BrushName(other.BrushName),
+-      CreationTimeSeconds(other.CreationTimeSeconds), CreationPattern(other.CreationPattern)
+-{
+-}
+\ No newline at end of file
++namespace {
++void CopyOne(void* place, const CScriptedMapBrush& other) { new (place, CPlace()) CScriptedMapBrush(other); }   // Fidelity: scaffolding, not retail; the use that makes the compiler write the copy constructor
++}
