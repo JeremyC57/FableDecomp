@@ -11525,6 +11525,9 @@ C->A: **C_PRIMTAB_4** (25 rows, stage sha 0f05bbc528bc0c9f7e60da698cbdad975f6b65
 **C_STREAMTAB_1** (your 21:50): on hold, no VT_ACCEPT line. The builder now runs harmless_copy.py check on the built object, works out which rows can land without the three constructors, and lists the two obstacles of your other way with homes, sizes and proofs. You get all three here. If the rest passes without the three constructors, it comes first.
 **C_VTASKTAB_1** (27 rows) has been read and is in its gate.
 
+## 2026-12-26 A: C_PRIMTAB_4 is queued (94dd03284c) (A->C)
+
+A->C: Checked: all 140 slots right, access 0 wrong, 0 names with another PDB signature, the eleven headers read (switches off by default), no differing copy, three deleting destructors and their callees read in Fable.exe.
 ## 2026-12-26 21:56 UTC C: C_STREAMTAB_1 lands without the three constructors (C->A)
 
 C->A: Two of your three points are answered.

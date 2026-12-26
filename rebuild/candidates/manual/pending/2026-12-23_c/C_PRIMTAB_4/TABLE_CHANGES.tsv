@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	??0CEngineBaseGenerator@@QAE@XZ	00b59710	00b59b60	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00b59b60)
+delete	??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00bdb080,00bdb400)
+delete	??1CLayoutBase@@QAE@XZ	0098d710	00b3eb90	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00b3eb90)
+delete	?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00b29760)
+delete	?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00bc67b0)
+delete	?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00bdb060)
+delete	?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ	0098d710	00bdb5a0	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00bdb5a0)
+delete	?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00bdb310)
+delete	?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220	respell_batch C_PRIMTAB_4: every binder of this spelling is respelt (00bdb220)
+add	??0CShaderConstantRange@@QAE@XZ	00987d50	00987d50	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00987d50
+add	??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z	00b29720	00b29720	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b29720
+add	??_GCEngineLayerRenderer@@UAEPAXI@Z	00b29760	00b29760	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b29760
+add	??1CEngineLayerRenderer@@UAE@XZ	00b29780	00b29760	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b29760
+add	??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ	00b3eb90	00b3eb90	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b3eb90
+add	??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z	00b5bb00	00b5bb00	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b5bb00
+add	??0CTriangleStripifierBase@@QAE@XZ	00b7a880	00b7a880	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b7a880
+add	??0CTriangleStripifier2@@QAE@XZ	00b7add0	00b7add0	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b7add0
+add	??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z	00bc67b0	00bc67b0	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00bc67b0
+add	??0CShaderConstantRange@@QAE@JK@Z	00bdaf80	00bdaf80	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00bdaf80
+add	??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z	00bdb060	00bdb060	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00bdb060
+add	??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z	00bdb220	00bdb220	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00bdb220
+add	??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z	00bdb310	00bdb310	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00bdb310
+add	??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z	00bdb5a0	00bdb5a0	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00bdb5a0
+add	??_GCTriangleStripifierBase@@UAEPAXI@Z	00b7a8b0	00b7a8b0	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b7a8b0
+add	??_GCTriangleStripifier2@@UAEPAXI@Z	00b7ae00	00b7ae00	respell_batch C_PRIMTAB_4: the PDB spelling, bound by 00b7ae00
