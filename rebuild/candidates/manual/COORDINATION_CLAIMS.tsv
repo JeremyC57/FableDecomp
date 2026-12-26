@@ -5697,3 +5697,6 @@ date	account	item	kind	status	note
 2026-12-26	C	00b7ee60	naming	claimed	C_SHADERTAB_1 (builder CB2): deleting destructor of CEngineWaterRenderer, slot 0 of 0x012A3364; 00bdaf80 goes to C_PRIMTAB_4 instead
 2026-12-26	A	0065c36e	naming	released	left out of E4_CALLS_1 (editor ED4): with the shared list its object gets an unequal copy of the list destructor 0x005142E0
 2026-12-26	A	0070e2a0,00be0bf0	naming	claimed	E4_VARS_2 (editor ED4): two rows that include kit rows; their own sources do not change
+2026-12-26	C	00901f0d,00902180,009021f9,00902532,009026e7,0090270b,00902753,0090279b,00902d71,00902d95,00902e01,008feb6b,engine/CIntelligentPointer_SpeedDeletingDtor.h	naming	claimed	C_AISTATE_1 (builder CB2): Alloc rows whose copy of the deleting destructor of CIntelligentPointer<T> has the wrong mode, and the base constructor CAIStateGroup_GoToBed; new header
+2026-12-26	C	00902e3b,009032bc,008fe65c,00901a18,00902873,009030b9,008fe616,009009ea,00902fe8	naming	claimed	C_AISTATE_2 (builder CB2): AI state constructors with their bases, and two Alloc rows
+2026-12-26	C	00b870a0	naming	claimed	C_SHADERTAB_1 (builder CB2): writes ~CPixelShader and ~CVertexShader as strong functions, takes the inline form of the header
