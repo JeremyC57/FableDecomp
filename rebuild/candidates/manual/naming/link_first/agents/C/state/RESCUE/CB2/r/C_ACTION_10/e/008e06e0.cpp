@@ -2,7 +2,7 @@
 // Leaf: ?FrameUpdate@CModeDragonGetHit
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E06E0, 76 bytes (+ int3 padding), `ret`; vtable 0x012683E4 slot 3.
 // Callees: CModeBase::FrameUpdate @ 0x0073AC50 (qualified), CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
-//   CCreatureAction_SnapDragonOutOf::CCreatureAction_SnapDragonOutOf(CThingCreatureBase*, CThing*) @ 0x008E49C0 (landed; the
+//   CCreatureAction_SnapDragonOutOf::CCreatureAction_SnapDragonOutOf(CThingCreatureBase&, CThing&) @ 0x008E49C0 (landed; the
 //   manifest label "CCreatureAction_DragonRoar" is propagated: the ctor stores vtable 0x01286D94 = CCreatureAction_SnapDragonOutOf),
 //   CThingCreatureBase::SetCurrentAction @ 0x006644F0, ~CCombatActionBase @ 0x0062E900.
 // Name: FableWin.pdb `?FrameUpdate@CModeDragonGetHit@NCreatureMode@@UAEXXZ` (slot 3).

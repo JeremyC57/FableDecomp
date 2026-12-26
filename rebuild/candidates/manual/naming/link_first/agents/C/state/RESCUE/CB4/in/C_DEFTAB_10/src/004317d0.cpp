@@ -26,7 +26,7 @@ template<> inline SStringLongTree::_Rb_tree(const less<CCharString>& c, const al
     : _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
 }
 #pragma optimize("", on)
-namespace {
-// Scaffolding, not retail. Never called: destroys an object, which makes the compiler write the implicit destructor above it in this file.
+namespace {   // Fidelity: scaffolding, not retail
+// Never called: destroys an object, which makes the compiler write the implicit destructor above it in this file.
 void KillOne(NUISystem::CUIMiscThingsDef* p) { p->NUISystem::CUIMiscThingsDef::~CUIMiscThingsDef(); }
 }

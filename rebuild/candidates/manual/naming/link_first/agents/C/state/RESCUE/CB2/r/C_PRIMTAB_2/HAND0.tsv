@@ -1,0 +1,12 @@
+00b81e60	??1CEngineClothSimulationStaticMesh@@UAE@XZ	??1CEngineClothSimulationMeshBase@@UAE@XZ	00b81e60
+00b84030	??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	??1CEngineClothSimulationAnimatedMesh@@UAE@XZ	00b84030
+00b8b600	?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	00b8b600
+00b33520	??1CEnginePrimitiveRenderer@@UAE@XZ	??1CEnginePrimitiveRenderer@@UAE@XZ	00b33520
+00b84390		??1CEngineSubPrimitiveRenderer@@UAE@XZ	00b84390
+00b86510	?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ	??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z	00b86510
+00b866a0		??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z	00b866a0
+00bce070		??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bce070
+00bb6710	?CEngineClothRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineClothRenderer@@HI@Z	??_GCEngineClothRenderer@@UAEPAXI@Z	00bb6710
+00bc99e0	?CEnginePrimitiveManagerLines_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerLines@@HI@Z	??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z	00bc99e0
+00b80900	??0CEngineSimulationBase@@QAE@XZ	??0CEngineSimulationBase@@IAE@XZ	00b80900
+00b84470		??0CEngineSubPrimitiveRenderer@@QAE@XZ	00b84470

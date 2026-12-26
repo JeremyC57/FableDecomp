@@ -1,0 +1,6 @@
+address	from	to	rule
+00710900	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+009825c0	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+00a3d460	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+009156c0	NODUPLICATES	ANY	inline member function: in FableWin.pdb and in Fable.exe it stands behind the functions of the .cpp file, between the class-body functions (GetType, StatGetType, IsReadyToDie, the deleting destructor); Ego_r.pdb has no symbol for it; no call and no table entry in Fable.exe
+00982320	NODUPLICATES	ANY	constructor of the class body: in FableWin.pdb directly behind AIAction_InteractWith, in Fable.exe among the functions made on demand (0x00981FB0 to 0x00982390); nothing refers to it; expanded in 0x00981410 at 0x0098165C to 0x009816A7 (home_change.py MAY list, log entry 2026-12-26 00:43)

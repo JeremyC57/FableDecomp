@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp
-index d4e1694..4855a69 100644
+index d4e1694..152824b 100644
 --- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp
 +++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp
 @@ -121,7 +121,7 @@ class CCombatActionBase { public:                      // retail sizeof 0x114
@@ -16,7 +16,7 @@ index d4e1694..4855a69 100644
      }
      PCreature->GetTCIfPresent<CTCBoss>(0xad)->ClearEffects();
 -    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(PCreature, PTarget.GetPItem()))));
-+    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(*PCreature, *reinterpret_cast<CThingCreatureBase*>(PTarget.GetPItem())))));
++    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(*PCreature, *static_cast<CThingCreatureBase*>(PTarget.GetPItem())))));
  }
  }
 \ No newline at end of file

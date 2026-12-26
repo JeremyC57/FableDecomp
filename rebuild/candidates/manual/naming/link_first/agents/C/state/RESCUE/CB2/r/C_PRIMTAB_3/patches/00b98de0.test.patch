@@ -1,0 +1,63 @@
+diff --git a/rebuild/tests/00/b9/CEngineInternalPrimitiveRepeatedStaticMesh_CollectStats_00b98de0_test.cpp b/rebuild/tests/00/b9/CEngineInternalPrimitiveRepeatedStaticMesh_CollectStats_00b98de0_test.cpp
+--- a/rebuild/tests/00/b9/CEngineInternalPrimitiveRepeatedStaticMesh_CollectStats_00b98de0_test.cpp
++++ b/rebuild/tests/00/b9/CEngineInternalPrimitiveRepeatedStaticMesh_CollectStats_00b98de0_test.cpp
+@@ -1,36 +1,34 @@
++// CEngineInternalPrimitiveRepeatedStaticMesh::CollectStats 0x00B98DE0: mesh (+0x50), stats, index and flags go to the static CEngineInternalPrimitiveMeshBase::CollectStats
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_COLLECTSTATS
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDSTATICMESH
++#include <stdio.h>
++#include <string.h>
+ #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
+-#include <cstdio>
+-typedef unsigned long ulong;
++#include "engine/CEngineInternalPrimitiveMeshBase.h"
+ 
+-struct StatMap { void* owner; int idx; ulong n; };
+-class C3DMeshInfo { public: int marker; };
++typedef std::map<unsigned long, unsigned long> CStats;
++static const void* g_mesh;
++static const void* g_stats;
++static int g_index;
++static unsigned long g_flags;
+ 
+-static C3DMeshInfo* g_self;
+-static StatMap* g_map;
+-static int g_idx;
+-static ulong g_n;
+-
+-void __fastcall SubMesh_CollectStats(C3DMeshInfo* self, StatMap& m, int idx, ulong n)
++void FABLE_FASTCALL CEngineInternalPrimitiveMeshBase::CollectStats(const C3DMeshInfo& mesh_info, CStats& stats, EEnginePrimitiveStatIndex stat_index, unsigned long flags)
+ {
+-    g_self = self; g_map = &m; g_idx = idx; g_n = n;
+-    m.owner = self; m.idx = idx; m.n = n;
++    g_mesh = &mesh_info; g_stats = &stats; g_index = (int)stat_index; g_flags = flags;
+ }
+ 
+-struct CEngineInternalPrimitiveRepeatedStaticMesh_Methods : CEngineInternalPrimitiveRepeatedStaticMesh {
+-    void CollectStats(StatMap& m, int idx, ulong n);
+-};
+-
+ int main()
+ {
+-    CEngineInternalPrimitiveRepeatedStaticMesh_Methods obj;
+-    C3DMeshInfo smesh; smesh.marker = 0x1234;
+-    C3DMeshInfo* smp = &smesh; obj.MeshInfo = smp;
+-    StatMap statmap; statmap.owner = 0; statmap.idx = 0; statmap.n = 0;
+-    obj.CollectStats(statmap, 7, 0xABCDu);
+-    bool ok = g_self == smp && g_map == &statmap && g_idx == 7 &&
+-              g_n == 0xABCDu && statmap.owner == smp && statmap.idx == 7 &&
+-              statmap.n == 0xABCDu;
++    static unsigned char primitive[sizeof(CEngineInternalPrimitiveRepeatedStaticMesh)], mesh[16], stats[64];
++    void* m = mesh;
++    memcpy(primitive + 0x50, &m, sizeof(m));
++    ((const CEngineInternalPrimitiveRepeatedStaticMesh*)primitive)->CEngineInternalPrimitiveRepeatedStaticMesh::CollectStats(
++        *(CStats*)stats, (EEnginePrimitiveStatIndex)7, 0xABCD);
++    bool ok = g_mesh == mesh && g_stats == stats && g_index == 7 && g_flags == 0xABCD;
+     if (ok) { printf("COLLECTSTATS_FWD_OK\n"); return 0; }
+-    printf("FAIL self=%p map=%p idx=%d n=%lu\n", (void*)g_self, (void*)g_map, g_idx, g_n);
++    printf("FAIL idx=%d flags=%lx\n", g_index, g_flags);
+     return 1;
+ }

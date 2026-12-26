@@ -157,6 +157,6 @@ void CModeScorpionKingTailPlunge::Recover()
             CTCDParticleEmitter::Create(effectType, *(&TailPos), false);
     }
     PCreature->GetTCIfPresent<CTCBoss>(0xad)->ClearEffects();
-    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(*PCreature, *reinterpret_cast<CThingCreatureBase*>(PTarget.GetPItem())))));
+    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(*PCreature, *static_cast<CThingCreatureBase*>(PTarget.GetPItem())))));
 }
 }

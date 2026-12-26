@@ -1,3 +1,32 @@
+# CB1 STATE, 2026-12-26 00:46 UTC (newest block)
+- C_PKTABLES_2: built; vtall.sh (tree wt_cb4_t) runs vtk write + second vthead; then: kit tests again in a tree on the head (28 new tests in the stage), pre-check again, `python3 $L/t/step6swap.py C_PKTABLES_2` puts the clean vthead run into the step56 log, README (readme_tabs.py + fillauto.py), ready.sh, shaonly.sh, sha + 42 flags to main.
+- C_PKTABLES_3: SECOND build (c995ed6457) running in W since 00:35: 00c37990/00c37b90/01214660 were LEFT (local class CAmbientSource); cured by FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME in libpk/CAmbientSource.h (out of C_PKLISTS_3, both READMEs say so). After CHAIN END: vtall (slot 4 of 012b4190, 012b41d0 -> C_LISTDEL_1).
+- C_DEFTAB_3G: second build done (66 rows proven, 0 left), queue8 goes on; then c4chk.sh, README draft, c4fill.sh, sha. 0x004E088A before C_R4NAMES_08 (main agreed).
+- C_DEFTAB_2F = 96 rows, holds the draft C_DEFTAB_10 (main agreed); pm/c4d.sh runs qk/lm/prep/sdr, then pretest and queue line.
+- C_PKTABLES_7 got 00c11180 00c111c0 + libpk/CSoundEventManager.h (claimed); proof of the two bit names must stay in README, row text, DESCRIPTIVE (written by hand after mkkit). C_PKTABLES_4: 00c196a0 uses a switch of PKCEventTriggers.h.
+- NEW check before each build: `python3 $L/t/hdrgain1.py SRC:INC` (0 gain) and for CB4 kits `python3 $L/t/aligncheck.py KIT` (16 -> 1 = leafeq stop).
+- Not more than two builds at once on the machine, CB2's included.
+
+## 2026-12-26 00:08 UTC
+- PKLISTS_2 landed. PKTABLES_2 built (239 rows), chain.sh running; to add: 28 tests v12/pk2/test/*.cpp into stage+FILES.tsv+patch, 19 table bindings (findtab.py/xtables.py, pm/ft2.txt) + VT_ACCEPT records (slot 4 of 5 PKCTRList tables -> C_LISTDEL_1; main agreed; any other unequal slot = STOP, tell main).
+- PKTABLES_3 base list empty = next build; then C_LISTDEL_1 (14 rows, claims_libpk/C_LISTDEL_1.rows, claims asked), then BANKREC_1 (61), PKTABLES_5 (92), PKLISTS_3, SALTABS_1, PKTABLES_4, _7.
+- CB4 kits: mine DEFTAB_3G (+4 CPERSIST rows = 65), 2F, 10. CB2 has SIG_4 PRIMTAB_2/3/4 SHADERTAB_1 OTHTAB_1/2/3 OPINIONVEC_1.
+### for CB2 (notes on CB4's table kits)
+- PRIMTAB_2 (32): overlap with C_BILLBOARD_1 rows 00b8b5e0 00b8b600 00b8b630 00b8c790 00b8c7a0 00b8c7c0; C_NONAME_4/00bb5040; gone_scan NONE: 00b86510 00b866a0 00b8c7a0.
+- SHADERTAB_1 (55, 11 headers): ??0CVertexBufferBase 009e27e0 must become pick-any (MAY request); pick-any copies in 19 landed rows ($C4/r/C_SHADERTAB_1.6b.txt); gone_scan NONE 00bdaec0; 0x00BDF720 rule in lanes/CB4/NOTE_FROM_MAIN.md.
+- OTHTAB_1 (77 + 009fc550 009fc690 009fc750 00a0b060 after claim): tests 00a44740 00a447d0 need the new text; gone_scan 00a14b40, 00ab6a50 (0129dba8, landed 00a66930 short).
+- OTHTAB_2 (56): outside copy 00a3bf10 ??_GC3DAnimationTransitionState (home 007108e0); gone_scan 008110a0 0084ae00 00982320 0083af30 (01272fa8) 00915290 00b84070; HOME_CHANGE 00a3d460; evidence still to come for 0x00982320.
+- OTHTAB_3 (7): CATALOG_EDITS Module of 0084b690; gone_scan 0084b010; not compared for selection.
+- PRIMTAB_3 (50): two used outside copies of ??_GCEngineInternalPrimitiveStaticMesh in 00b9c6f0 00ba0fc0; nine MAY ctors 004c20d0 004c2110 004c2dd0 004c2e20 00bd92e0 00bd94e0 00bd9710 00bd9830 00bd9940; gone_scan 00b9ab30 (012a3f4c). PRIMTAB_4 overlaps C_IPRIM_3.
+- CB4's chain does not run hdreq/4b, trial6b, access.py, thinflags, kitname, bindfix/residual/ehtest: run lanes/CB1/pm/c4chk.sh KIT before the sha.
+
+## 2026-12-25 23:18 UTC
+- C_SOUNDMGR_1 landed (7a3960a90e). C_PKLISTS_2 GATES_PASS 23:28 (sha 3544ca1198), reported; when landed take it out of the base lists.
+- C_PKTABLES_2 rebuilds in W on 20ec87c716 (A fixed respell_batch site_options). 42 flags to name beside the sha.
+- C_PKTABLES_4/_7: lists sent, all rows and headers claimed, /EHsc agreed (4+4), 0x00C09AD0 asked of A for the MAY list (then HOME_CHANGE.tsv line in k/C_PKTABLES_7).
+- pm/q4.sh: pretrials of pk3 rv pk5 pkl3 sal one after the other with vtgoneunw.py write; q4.out ends Q4END. Then vtgoneunw.py for pk4/pk7 done (0 needed).
+- New tools: t/fillauto.py KIT [KEY=text] (fills README from the logs), t/selfmulti.py (called by build_check.sh), t/ehconf.py (in mkkit.sh), t/vtgoneunw.py, t/moretabs.py.
+
 ## 25 Dec 22:18 UTC (newest)
 - C_PKLISTS_1: GATES_PASS on 1de6ee7892 (sha 6d6fdbf8bd), stored by main, queued by A (195506c5e9). When it has landed: C_PKTABLES_2 may be built.
 - C_SOUNDMGR_1: built, READY, sha ad844d12099f97f561867b5f79eab5f397266aa7 sent 22:14, waits for main's yes, then gatew.sh/gatet.sh. README source v12/sm/readme.tpl + readme_sm.py + pm/fillsm.py.

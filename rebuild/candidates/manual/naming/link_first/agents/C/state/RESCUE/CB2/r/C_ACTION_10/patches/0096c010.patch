@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/96/CCreatureActionWhisperJumpIntoSky_CCreatureActionWhisperJumpIntoSky_0096c010.cpp b/rebuild/src/compiled/00/96/CCreatureActionWhisperJumpIntoSky_CCreatureActionWhisperJumpIntoSky_0096c010.cpp
-index 57a3ab6..62454b1 100644
+index 57a3ab6..c38eade 100644
 --- a/rebuild/src/compiled/00/96/CCreatureActionWhisperJumpIntoSky_CCreatureActionWhisperJumpIntoSky_0096c010.cpp
 +++ b/rebuild/src/compiled/00/96/CCreatureActionWhisperJumpIntoSky_CCreatureActionWhisperJumpIntoSky_0096c010.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_WhisperJumpIntoSky::CCreatureAction_WhisperJumpIntoSky(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "JUMP_INTO_SKY" through the setter @ 0x008574D0
++// CCreatureAction_WhisperJumpIntoSky::CCreatureAction_WhisperJumpIntoSky(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "JUMP_INTO_SKY" through the setter @ 0x008574D0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096C010, oracle length 95 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 @@ -8,34 +8,5 @@
  // the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
  // constructor; then this class's vtable (0x012969E4, rtti-vtables.tsv) and a scoped CCharString passed to the setter @ 0x008574D0 (its manifest label is propagated).

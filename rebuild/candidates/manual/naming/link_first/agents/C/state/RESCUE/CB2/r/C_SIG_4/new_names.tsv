@@ -1,0 +1,9 @@
+00693dc0	??0CCreatureActionBase@@IAE@JJ@Z
+00857e40	??0CCombatActionBase@@IAE@J@Z
+00857f30	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+008cbca0	??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+0066a880	?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ
+0066a760	??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+00880080	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+008800a0	??_GCCombatAction_StabThing@@UAEPAXI@Z
+00962920	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

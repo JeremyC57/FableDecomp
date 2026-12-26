@@ -1,6 +1,6 @@
 # C_PKTABLES_2: the lists, the event pool and the memory stream of the audio library write whole class tables
 
-Account C link-first kit, 211 rows. 97 are edited. The other 114 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 239 rows. 97 are edited. 114 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -56,7 +56,7 @@ Slots:
 
 - 0x012B1AB0: 0x00C473F0
 
-Rows of the audio library outside this kit still write 0x012B1AB0 with one slot. They are rows of C_PKTABLES_3, C_PKTABLES_4, C_BANK_CLASS_1 and C_ATMOS_1: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2A9B0 0x00C2BE10 0x00C2CC60 0x00C2DBE0 0x00C30550 0x00C30940 0x00C36590 0x00C37130 0x00C37DA0 0x00C3AC40 0x00C44F80 0x00C46860 0x00C473F0.
+Rows of the audio library outside this kit still write 0x012B1AB0 with one slot. They are rows of C_PKTABLES_3, C_LISTDEL_1, C_PKTABLES_4, C_BANK_CLASS_1 and C_ATMOS_1: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2A9B0 0x00C2BE10 0x00C2CC60 0x00C2DBE0 0x00C30550 0x00C30940 0x00C36590 0x00C37130 0x00C37DA0 0x00C3AC40 0x00C44F80 0x00C46860 0x00C473F0, and the destructors 0x00C227B0 0x00C227C0 0x00C22E80 0x00C22E90 0x00C22EA0 0x00C2ACA0 0x00C2ACB0 of seven `PKCTRList<T>` classes.
 
 ## What changes in the code
 
@@ -110,6 +110,24 @@ That they are inline functions, and not functions of one source file, shows in t
 ## The constructors and destructors of `CRecordList<T>`
 
 4 homes, 0x00C305E0, 0x00C30640, 0x00C306D0, 0x00C30730, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other two are rows of C_PKTABLES_3.
+
+## Tables of the base templates: slot 4 of five of them is open
+
+The new objects also write the tables of the base templates, 18 in all, which no landed row binds: 13 of the keyed, multi-keyed and unkeyed lists and five of `PKCTRList<T>`. Each stands in Fable.exe and was found by a landed or new function in it: the 13 by the deleting destructor in slot 4, the five by `PKCTRList<T>::MorphToArray` in slot 5. TABLE_CHANGES.tsv binds them. VT_ACCEPT.tsv has a record for each row whose object writes one: no landed row binds the address, the library has no type descriptor, every slot was read.
+
+In the five `PKCTRList<T>` tables slot 4 holds the right function, landed under a stand-in name. **Slot 4 of these tables gets its name in C_LISTDEL_1**, the kit after C_PKTABLES_3, and until then the five do not count as finished. All other slots agree.
+
+| Table | Class | Slot 4 |
+|---|---|---|
+| 0x012B3938 | PKCTRList<CPooledResource> | 0x00C23620 |
+| 0x012B3978 | PKCTRList<CSoundControl> | 0x00C23730 |
+| 0x012B39B8 | PKCTRList<CSoundEvent> | 0x00C23840 |
+| 0x012B39F8 | PKCTRList<CCodaPlayback> | 0x00C23950 |
+| 0x012B3A38 | PKCTRList<CStreamBuffer> | 0x00C23990 |
+
+## Tests that change
+
+30 tests get one line, `#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG`: 0x00C213C0, 0x00C21620 and the 28 thin rows of the file of 0x00C213C0 (0x00C20720 0x00C20750 0x00C207A0 0x00C207C0 0x00C207F0 0x00C20810 0x00C20BE0 0x00C20CB0 0x00C20DF0 0x00C20EE0 0x00C20EF0 0x00C20F20 0x00C20F40 0x00C20F60 0x00C20FD0 0x00C20FE0 0x00C20FF0 0x00C21000 0x00C21010 0x00C212F0 0x00C21310 0x00C21330 0x00C21360 0x00C216D0 0x00C21700 0x00C21750 0x00C21A20 0x00C21A50). The tests define functions that the row calls. `CSoundEvent` is a struct in the kit, so the names of these functions change, and without the line the tests do not link. They check what they checked before.
 
 ## Names
 
@@ -251,7 +269,7 @@ These rows include the file that emits their function, and have no code of their
 
 LEAFEQ_SITE.tsv has 481 lines for 63 unwind rows of 3 functions. At HEAD each of these functions calls several different destructors in its unwind code by one made-up name. Fable.exe calls a different one at each place. A rename has one new name per old name, so the file names each place, and the gate (leafeq_site.py) reads the target of each one in Fable.exe. The unwind rows of one function all hold its whole unwind block, therefore the same places come once per row: the 481 lines are 18 places. The lines were written by a script from the jump targets in Fable.exe. The tables below show the unwind code of each function in the order of Fable.exe, with every jump of its unwind rows; the target can be read at the address of the jump. "No" in the last column: the rename itself gives the name there, or the function called has another old name.
 
-**0x00C222D0, CSoundEventSet::CSoundEventSet.** Name at HEAD: `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`.
+**0x00C222D0, CSoundEventSet::CSoundEventSet.** Name at HEAD: `??1CKeyedTreeBase@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -285,7 +303,7 @@ LEAFEQ_SITE.tsv has 481 lines for 63 unwind rows of 3 functions. At HEAD each of
 | 28 | 0x01212C9D | 0x00C287E0 | `PKCHandleBasedMemoryPool::~PKCHandleBasedMemoryPool` | no |
 | | the unwind rows, each with its number of lines | 0x01212B4A: 4, 0x01212B52: 4, 0x01212B5A: 4, 0x01212B65: 4, 0x01212B70: 4, 0x01212B7B: 4, 0x01212B86: 4, 0x01212B94: 4, 0x01212BA2: 4, 0x01212BB0: 4, 0x01212BBE: 4, 0x01212BCC: 4, 0x01212BDA: 4, 0x01212BE8: 4, 0x01212BF6: 4, 0x01212C04: 4, 0x01212C12: 4, 0x01212C20: 4, 0x01212C2E: 4, 0x01212C36: 4, 0x01212C44: 4, 0x01212C4C: 4, 0x01212C5A: 4, 0x01212C62: 4, 0x01212C70: 4, 0x01212C78: 4, 0x01212C86: 4, 0x01212C94: 4 | | |
 
-**0x00C22520, CSoundEventSet::~CSoundEventSet.** Name at HEAD: `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`.
+**0x00C22520, CSoundEventSet::~CSoundEventSet.** Name at HEAD: `??1CVSConstantBase@@UAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -353,11 +371,11 @@ LEAFEQ_SITE.tsv has 481 lines for 63 unwind rows of 3 functions. At HEAD each of
 
 **LEFT.tsv.** @@LEFTX@@
 
-**Open work.** The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD.
+**Open work.** The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD. The destructor of `CBankProcessor` (0x00C2E140) and its unwind code destroy the driver index with 0x00C3AC40, which they now call by its proper name `CDriverIndexMap::~CDriverIndexMap`; the landed row 0x00C3AC40 still has a made-up name and gets this one in C_PKTABLES_3, the next kit.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the lists and the memory stream of the audio library write whole class tables, 211 rows
-- Body: 211 rows, 97 of them edited. The typed lists of the sound events, buffers and bank records, the pool of the sound events and the memory stream of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the lists and the memory stream of the audio library write whole class tables, 239 rows
+- Body: 239 rows, 97 of them edited. The typed lists of the sound events, buffers and bank records, the pool of the sound events and the memory stream of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.

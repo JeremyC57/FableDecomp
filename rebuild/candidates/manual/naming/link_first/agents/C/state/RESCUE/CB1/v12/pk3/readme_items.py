@@ -19,7 +19,7 @@ The table 0x012B528C holds 0x00C379F0 and 0x00C37F20. It is stored at one place 
 
 At HEAD 0x00C37BD0 (`CVtable_012b528c`) and 0x00C379F0 (`ForwardToMember_00c379f0`) had made-up names. No PDB and no SDK file has a name for them; the new ones are descriptive and have their lines.''']
 NAMETEXT='''libpk has no PDB record and no RTTI, so the names of its classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. The template names come from C_PKLISTS_1 and C_PKLISTS_2, whose READMEs say what they rest on. No address has two names, and no name stands on two addresses.'''
-HDRTEXT='''New: libpk/CLoadLog.h, libpk/CResourceRegistry.h and libpk/CSoundSystemList.h. No landed header changes. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both land before it.'''
+HDRTEXT='''New: libpk/CLoadLog.h, libpk/CResourceRegistry.h and libpk/CSoundSystemList.h. libpk/CAmbientSource.h gets one opt-in, FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME, off by default: the constructor, the destructor and the two lists of an ambient source. 0x00C37990 and 0x00C37B90, which build and destroy one, had local classes for it and for the emitter; they stand on the shared headers now. The constructor 0x00C47340 and the destructor 0x00C473F0 get these names as functions in C_PKLISTS_3, which was to bring the switch and uses it from here. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both land before it.'''
 FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
 - Thirteen destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).

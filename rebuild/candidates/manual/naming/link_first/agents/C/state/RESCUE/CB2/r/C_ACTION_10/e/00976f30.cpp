@@ -1,8 +1,8 @@
-// CCreatureAction_JackShotFloat::CCreatureAction_JackShotFloat(CThingCreatureBase*, CThing*, const CCharString&) -- base CCombatActionBase(owner, thing, 250, GetSoundPair(owner, "SWORD_SWING")), then the given animation name
+// CCreatureAction_JackShotFloat::CCreatureAction_JackShotFloat(CThingCreatureBase&, CThingCreatureBase&, const CCharString&) -- base CCombatActionBase(owner, thing, 250, GetSoundPair(owner, "SWORD_SWING")), then the given animation name
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00976F30, length 99 bytes (+ int3 padding). Vtable 0x012978A4.
 // Layout: CCombatActionBase is 0x12c bytes in the PDB and 0x114 in retail (retail containers are 12 bytes), so the members stand 24 bytes lower than in the PDB.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (`__fastcall`, hidden-pointer CSoundPair),
-// CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30, CCharString::~CCharString
+// CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&) @ 0x00857F30, CCharString::~CCharString
 // @ 0x0099EAE0, CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0.
 // Shape: the landed two-argument combat-action family (0x008C4F50): the literal converts implicitly (re-addressed with `lea`), the
 // string temporary dies after the base constructor, then the vtable store and the name reference forwarded to the setter (`ret 0Ch`).

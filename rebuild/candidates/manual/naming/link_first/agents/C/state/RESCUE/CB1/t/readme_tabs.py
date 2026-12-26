@@ -51,7 +51,7 @@ n=len(A)+len(J); import subprocess
 sys.path.insert(0,L+'/t'); import sitetext; SITE=sitetext.text(K,sys.argv[2]); SITE='\n## Unwind code: LEAFEQ_SITE.tsv\n\n'+SITE+'\n' if SITE else ''
 t=f'''# {K}: {I['TITLE']}
 
-Account C link-first kit, {n} rows. {len(A)} are edited. The other {len(J)} are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, {n} rows. {len(A)} are edited. {len([a for a in J if a.startswith('01')])} are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 

@@ -1,8 +1,15 @@
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_CCreatureActionCastStrengthMultiStrike_008e6a70.cpp b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_CCreatureActionCastStrengthMultiStrike_008e6a70.cpp
-index 57deb39..8376d0f 100644
+index 57deb39..0bc0000 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_CCreatureActionCastStrengthMultiStrike_008e6a70.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_CCreatureActionCastStrengthMultiStrike_008e6a70.cpp
-@@ -8,42 +8,32 @@
+@@ -2,48 +2,38 @@
+ // Leaf: ??0CCreatureAction_CastStrengthMultiStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6A70, length 97 bytes (+ int3 padding).
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (`__fastcall`: ecx hidden result,
+-// edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
++// edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&)
+ // @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0.
+ // Shape: the sound name is an implicit conversion temporary (built first, re-addressed with `lea`); the 8-byte CSoundPair
  // result lands in a frame temporary through the hidden pointer and goes by reference to the base; after the temporary dies
  // the count argument is loaded before `pop edi` and stored after the vtable. `ret 0Ch`: three arguments.
  // Layout: engine/CCreatureAction_CastStrengthMultiStrike.h has NumberOfStrikes at the PDB's +0x12c; retail CCombatActionBase

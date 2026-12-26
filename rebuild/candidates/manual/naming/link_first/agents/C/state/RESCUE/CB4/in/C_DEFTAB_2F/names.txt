@@ -1,4 +1,6 @@
+004317b0=??_GCUIMiscThingsDef@NUISystem@@UAEPAXI@Z
 004340d0=??0CEngineVideoOptionsDef@@QAE@XZ
+0045470e=??_GCTargetingDef@@UAEPAXI@Z
 00455572=??0CInventoryCategoryDef@@QAE@XZ
 0045569c=??_GCInventoryCategoryDef@@UAEPAXI@Z
 004556b8=??0CMessageEventDef@@QAE@XZ
@@ -22,6 +24,9 @@
 00459767=??_GCEngineThemeGroupDef@@UAEPAXI@Z
 00459783=??0CEngineThemeDef@@QAE@XZ
 00459a53=??_GCEngineThemeDef@@UAEPAXI@Z
+004d8072=??_GCChestDef@@UAEPAXI@Z
+004e2869=??_GCFlammableDef@@UAEPAXI@Z
+004e2dcb=??_GCTavernGameCardBaseDef@@UAEPAXI@Z
 004e382c=??0CMazeBattleDef@@QAE@XZ
 004e38b2=??_GCMazeBattleDef@@UAEPAXI@Z
 004e398c=??0CWaspQueenBattleDef@@QAE@XZ
@@ -31,3 +36,5 @@
 004e3aca=??0CScorpionKingBattleDef@@QAE@XZ
 004e3b50=??_GCScorpionKingBattleDef@@UAEPAXI@Z
 004e3b6c=??0CTrollBattleDef@@QAE@XZ
+004e4552=??_GCClockDef@@UAEPAXI@Z
+004e5eec=??_GCTrapDef@@UAEPAXI@Z

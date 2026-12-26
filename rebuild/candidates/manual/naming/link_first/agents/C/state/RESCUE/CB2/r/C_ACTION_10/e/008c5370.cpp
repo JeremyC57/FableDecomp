@@ -2,7 +2,7 @@
 // Leaf: ?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C5370, length 158 bytes.
 // Callees: CCombatActionBase::FinishAction @ 0x00859A20 (direct base call), CBaseIntelligentPointer::GetPItem @ 0x00A01B50
-// (PCreature at +8), CThing::Kill(bool) @ 0x004C9B80, CCombatActionBase::CCombatActionBase(CThingCreatureBase*, long,
+// (PCreature at +8), CThing::Kill(bool) @ 0x004C9B80, CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long,
 // const CSoundPair&) @ 0x00858030 (action code 250), CThingCreatureBase::SetCurrentAction @ 0x006644F0, the action
 // destructor @ 0x0062E900 (manifest "~CTCLightningOrb" is propagated).
 // Shape: the restart builds this very class as a 0x118-byte temporary (inline constructor: base, vtable 0x01280D84, then

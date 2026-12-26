@@ -27,11 +27,8 @@ struct SScopeRecord {                     // the part of the bank read here
     unsigned char _pad[0xc];
     unsigned char m_set[4];                // +0x0c
 };
-struct CSoundSystem {                      // the part of the owner read here
-    unsigned char _pad[0x3c];
-    unsigned char m_defaultSet[4];         // +0x3c
-};
 #include "engine/LHA_CET.h"                // the key
+#define FABLE_RETAIL_PKCEVENTTRIGGERS_DEFAULT_SCOPE
 #include "libpk/PKCEventTriggers.h"
 
 #pragma auto_inline(off)

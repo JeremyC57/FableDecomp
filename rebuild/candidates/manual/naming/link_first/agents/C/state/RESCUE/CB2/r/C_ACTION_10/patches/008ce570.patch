@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008ce570.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008ce570.cpp
-index 0947b4f..01ca339 100644
+index 0947b4f..3309cb2 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008ce570.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008ce570.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase*, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_MISS"
++// CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase&, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_MISS"
+ // Leaf: ??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CE570, length 182 bytes (+ int3 padding), `ret 14h` (owner + two 8-byte by-value pointers).
+ // Vtable 0x012847c4 (own class); CIntelligentPointer<CThing> vtable 0x01238C6C.
 @@ -8,57 +8,30 @@
  // Shape: the two members are copy-constructed from the by-value parameters (inline copy ctor: base ctor, derived vtable, the
  // source's GetPItem, SetPItem); the scoped named animation string; the by-value parameters are destroyed by the callee at the end.

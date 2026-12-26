@@ -1,0 +1,280 @@
+VTG_EXTRA 00c11520 ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
+VTG_EXTRA 00c11950 ?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
+VTG_EXTRA 00c120a0 ?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z
+VTG_EXTRA 00c17940 ??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z
+VTG_EXTRA 00c213c0 ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+VTG_EXTRA 00c21620 ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+VTG_EXTRA 00c21ee0 ?FindWaitingForData@CSoundEventSet@@QAEPAUCSoundEvent@@PAUCSample@@@Z
+VTG_EXTRA 00c21f30 ?ReturnEvent@CSoundEventSet@@QAEXPAUCSoundEvent@@@Z
+VTG_EXTRA 00c222d0 ??0CSoundEventSet@@QAE@JJJ@Z
+VTG_EXTRA 00c22520 ??1CSoundEventSet@@QAE@XZ
+VTG_EXTRA 00c227d0 ??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c227e0 ??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c227f0 ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ
+VTG_EXTRA 00c22820 ?Free@?$PKCFrallocStatic@UCSoundEvent@@@@QAEXAAPAUCSoundEvent@@@Z
+VTG_EXTRA 00c22840 ?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+VTG_EXTRA 00c22eb0 ??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c22ec0 ??1?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAE@XZ
+VTG_EXTRA 00c22ed0 ??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c22ee0 ??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+VTG_EXTRA 00c22ef0 ??1CIdleBufferList@@UAE@XZ
+VTG_EXTRA 00c23120 ??1CBusyBufferList@@UAE@XZ
+VTG_EXTRA 00c23280 ??1CLoadingBufferList@@UAE@XZ
+VTG_EXTRA 00c234d0 ??_GCIdleBufferList@@UAEPAXI@Z
+VTG_EXTRA 00c234f0 ??_GCBusyBufferList@@UAEPAXI@Z
+VTG_EXTRA 00c23510 ??_GCLoadingBufferList@@UAEPAXI@Z
+VTG_EXTRA 00c239b0 ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+VTG_EXTRA 00c23ba0 ??1?$PKCFrallocStatic@UCSoundEvent@@@@QAE@XZ
+VTG_EXTRA 00c23be0 ?Take@?$PKCFrallocStatic@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ
+VTG_EXTRA 00c23c00 ?GetReadIndex@?$PKCFrallocStatic@UCSoundEvent@@@@QBEJXZ
+VTG_EXTRA 00c24310 ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ
+VTG_EXTRA 00c243c0 ??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ
+VTG_EXTRA 00c24470 ??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ
+VTG_EXTRA 00c24520 ??1CEventPriorityList@@UAE@XZ
+VTG_EXTRA 00c24680 ??1CListeningEventList@@UAE@XZ
+VTG_EXTRA 00c247e0 ??1CPlaybackPriorityList@@UAE@XZ
+VTG_EXTRA 00c249e0 ??1CCachedBufferList@@UAE@XZ
+VTG_EXTRA 00c24be0 ??_GCEventPriorityList@@UAEPAXI@Z
+VTG_EXTRA 00c24c00 ??_GCListeningEventList@@UAEPAXI@Z
+VTG_EXTRA 00c24c20 ??_GCPlaybackPriorityList@@UAEPAXI@Z
+VTG_EXTRA 00c24c40 ??_GCCachedBufferList@@UAEPAXI@Z
+VTG_EXTRA 00c24da0 ??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z
+VTG_EXTRA 00c24f00 ??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z
+VTG_EXTRA 00c25050 ??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z
+VTG_EXTRA 00c25090 ??_G?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c250d0 ??_G?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z
+VTG_EXTRA 00c25110 ??_G?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c25150 ??_G?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+VTG_EXTRA 00c25190 ??_G?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c251d0 ??_G?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c25210 ??_G?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z
+VTG_EXTRA 00c25230 ??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c25280 ??1CPooledResourceList@@UAE@XZ
+VTG_EXTRA 00c252d0 ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c25320 ??1CSoundControlList@@UAE@XZ
+VTG_EXTRA 00c25370 ??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c253c0 ??1CEventSampleList@@UAE@XZ
+VTG_EXTRA 00c25410 ??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c25460 ??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c254b0 ??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c25500 ??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c25550 ??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c255a0 ??0CBusyBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c255f0 ??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c25640 ??_GCPooledResourceList@@UAEPAXI@Z
+VTG_EXTRA 00c25660 ??_GCSoundControlList@@UAEPAXI@Z
+VTG_EXTRA 00c25680 ??_GCEventSampleList@@UAEPAXI@Z
+VTG_EXTRA 00c29ee0 ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAUCSoundEvent@@@Z
+VTG_EXTRA 00c2e0c0 ??0CBankProcessor@@QAE@PAUCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z
+VTG_EXTRA 00c2e140 ??1CBankProcessor@@QAE@XZ
+VTG_EXTRA 00c2fbc0 ??1?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c2fe10 ??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+VTG_EXTRA 00c30140 ??_G?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c30290 ??_G?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z
+VTG_EXTRA 00c30300 ??1CDriverRecordList@@UAE@XZ
+VTG_EXTRA 00c30350 ??1CEventRecordList@@UAE@XZ
+VTG_EXTRA 00c303c0 ??_GCDriverRecordList@@UAEPAXI@Z
+VTG_EXTRA 00c303e0 ??_GCEventRecordList@@UAEPAXI@Z
+VTG_EXTRA 00c30450 ??0CDriverRecordList@@QAE@J@Z
+VTG_EXTRA 00c304a0 ??0CEventRecordList@@QAE@J@Z
+VTG_EXTRA 00c305e0 ??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+VTG_EXTRA 00c30640 ??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+VTG_EXTRA 00c306d0 ??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+VTG_EXTRA 00c30730 ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+VTG_EXTRA 00c31e80 ??1IDataStream@@UAE@XZ
+VTG_EXTRA 00c31e90 ??_GIDataStream@@UAEPAXI@Z
+VTG_EXTRA 00c31eb0 ?Read@CMemoryStream@@UAE_NPAXK@Z
+VTG_EXTRA 00c31f00 ??1CMemoryStream@@UAE@XZ
+VTG_EXTRA 00c31f60 ??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z
+VTG_EXTRA 00c32040 ??_GCMemoryStream@@UAEPAXI@Z
+VTG_EXTRA 00c3b180 ??0CSampleIndexMap@@QAE@XZ
+VTG_EXTRA 00c3b1d0 ??1CSampleIndexMap@@QAE@XZ
+VTG_EXTRA 00c3b370 ??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+VTG_EXTRA 00c3b560 ??_G?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+VTG_EXTRA 00c3b580 ??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c3b5d0 ??1CSampleIndexList@@UAE@XZ
+VTG_EXTRA 00c3b620 ??_GCSampleIndexList@@UAEPAXI@Z
+VTG_EXTRA 00c426c0 ?Open@StreamReader@@UAE_NPBXK@Z
+VTG_EXTRA 01212a70 ?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+VTG_EXTRA 01212e40 ??1CIdleBufferList@@UAE@XZ
+VTG_EXTRA 01212e60 ??1CBusyBufferList@@UAE@XZ
+VTG_EXTRA 01212e80 ??1CLoadingBufferList@@UAE@XZ
+VTG_EXTRA 01212ee0 ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+VTG_EXTRA 01212eeb ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+VTG_EXTRA 01212ef3 ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+VTG_EXTRA 01212ff0 ??1CEventPriorityList@@UAE@XZ
+VTG_EXTRA 01213010 ??1CListeningEventList@@UAE@XZ
+VTG_EXTRA 01213030 ??1CPlaybackPriorityList@@UAE@XZ
+VTG_EXTRA 01213070 ??1CCachedBufferList@@UAE@XZ
+VTG_EXTRA 012130b0 ??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 012130d0 ??1CPooledResourceList@@UAE@XZ
+VTG_EXTRA 012130f0 ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213110 ??1CSoundControlList@@UAE@XZ
+VTG_EXTRA 01213130 ??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213150 ??1CEventSampleList@@UAE@XZ
+VTG_EXTRA 01213170 ??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213190 ??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 012131b0 ??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 012131d0 ??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 012131f0 ??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213210 ??0CBusyBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213230 ??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213bf0 ??0CBankProcessor@@QAE@PAUCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z
+VTG_EXTRA 01213df0 ??1CDriverRecordList@@UAE@XZ
+VTG_EXTRA 01213e10 ??1CEventRecordList@@UAE@XZ
+VTG_EXTRA 01213e50 ??0CDriverRecordList@@QAE@J@Z
+VTG_EXTRA 01213e70 ??0CEventRecordList@@QAE@J@Z
+VTG_EXTRA 01213ed0 ??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+VTG_EXTRA 01213ed8 ??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+VTG_EXTRA 01213ef0 ??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+VTG_EXTRA 01213ef8 ??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+VTG_EXTRA 01213f10 ??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+VTG_EXTRA 01213f18 ??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+VTG_EXTRA 01213f30 ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+VTG_EXTRA 01213f38 ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+VTG_EXTRA 01214dc0 ??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01214de0 ??1CSampleIndexList@@UAE@XZ
+VTG_EXTRA 01214e00 ??0CSampleIndexMap@@QAE@XZ
+VTG_EXTRA 01214e12 ??1CSampleIndexMap@@QAE@XZ
+VTG_EXTRA 01214e1a ??1CSampleIndexMap@@QAE@XZ
+01212bf6.obj ??_7?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@6B@ retail 012b3d18 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3d18: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3d18 from the landed bindings; stored by the instruction at 00c250b9
+  BAD the address 012b3d18 is no landed class table: only the kit binds it
+  4 OK 00c250d0 ??_E?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3d60 starts here, stored by the instruction at 00c250f9
+01212bf6.obj ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ retail 012b3df0 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3df0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3df0 from the landed bindings; stored by the instruction at 00c25179
+  BAD the address 012b3df0 is no landed class table: only the kit binds it
+  4 OK 00c25190 ??_E?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3e38 starts here, stored by the instruction at 00c251b9
+01212bf6.obj ??_7?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b3da8 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3da8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3da8 from the landed bindings; stored by the instruction at 00c25139
+  BAD the address 012b3da8 is no landed class table: only the kit binds it
+  4 OK 00c25150 ??_E?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3df0 starts here, stored by the instruction at 00c25179
+01212bf6.obj ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@ retail 012b3bf8 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3bf8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3bf8 from the landed bindings; stored by the instruction at 00c24c69
+  BAD the address 012b3bf8 is no landed class table: only the kit binds it
+  4 OK 00c24da0 ??_E?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z ??_G by name
+  END next table 012b3c40 starts here, stored by the instruction at 00c24dc9
+01212bf6.obj ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@ retail 012b3c40 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3c40: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3c40 from the landed bindings; stored by the instruction at 00c24dc9
+  BAD the address 012b3c40 is no landed class table: only the kit binds it
+  4 OK 00c24f00 ??_E?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z ??_G by name
+  END next table 012b3c88 starts here, stored by the instruction at 00c24f29
+01212bf6.obj ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail 012b39f8 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b39f8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b39f8 from the landed bindings; stored by the instruction at 00c23866
+  BAD the address 012b39f8 is no landed class table: only the kit binds it
+  4 BAD 00c23950 ??_E?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z
+  END next table 012b3a38 starts here, stored by the instruction at 00c23976
+01212bf6.obj ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail 012b39b8 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b39b8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b39b8 from the landed bindings; stored by the instruction at 00c23756
+  BAD the address 012b39b8 is no landed class table: only the kit binds it
+  4 BAD 00c23840 ??_E?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z
+  END next table 012b39f8 starts here, stored by the instruction at 00c23866
+01212bf6.obj ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail 012b3a38 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b3a38: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3a38 from the landed bindings; stored by the instruction at 00c23976
+  BAD the address 012b3a38 is no landed class table: only the kit binds it
+  4 BAD 00c23990 ??_E?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+01212bf6.obj ??_7?$PKCTRList@VCPooledResource@@@@6B@ retail 012b3938 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b3938: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3938 from the landed bindings; stored by the instruction at 00c23536
+  BAD the address 012b3938 is no landed class table: only the kit binds it
+  4 BAD 00c23620 ??_E?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z
+  END next table 012b3978 starts here, stored by the instruction at 00c23646
+01212bf6.obj ??_7?$PKCTRList@VCSoundControl@@@@6B@ retail 012b3978 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b3978: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3978 from the landed bindings; stored by the instruction at 00c23646
+  BAD the address 012b3978 is no landed class table: only the kit binds it
+  4 BAD 00c23730 ??_E?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z
+  END next table 012b39b8 starts here, stored by the instruction at 00c23756
+01212bf6.obj ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail 012b3d60 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3d60: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3d60 from the landed bindings; stored by the instruction at 00c250f9
+  BAD the address 012b3d60 is no landed class table: only the kit binds it
+  4 OK 00c25110 ??_E?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3da8 starts here, stored by the instruction at 00c25139
+01212bf6.obj ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail 012b3cd0 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3cd0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3cd0 from the landed bindings; stored by the instruction at 00c25079
+  BAD the address 012b3cd0 is no landed class table: only the kit binds it
+  4 OK 00c25090 ??_E?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3d18 starts here, stored by the instruction at 00c250b9
+01212bf6.obj ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@6B@ retail 012b3c88 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3c88: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3c88 from the landed bindings; stored by the instruction at 00c24f29
+  BAD the address 012b3c88 is no landed class table: only the kit binds it
+  4 OK 00c25050 ??_E?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3cd0 starts here, stored by the instruction at 00c25079
+01212bf6.obj ??_7?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@6B@ retail 012b3e38 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3e38: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3e38 from the landed bindings; stored by the instruction at 00c251b9
+  BAD the address 012b3e38 is no landed class table: only the kit binds it
+  4 OK 00c251d0 ??_E?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3e80 starts here, stored by the instruction at 00c251f9
+01212bf6.obj ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@ retail 012b3e80 slots 17 BAD notes 0
+  BINDING_BY_KIT 012b3e80: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3e80 from the landed bindings; stored by the instruction at 00c251f9
+  BAD the address 012b3e80 is no landed class table: only the kit binds it
+  4 OK 00c25210 ??_E?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z ??_G by name
+01212bf6.obj ??_7CBusyBufferList@@6B@ retail 012b38a8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b38a8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantColour@@6B@, ??_7CVtable_012b38a8@@6B@
+  BOUND 012b38a8 from the landed bindings; stored by the instruction at 00c22493, 00c22590, 00c2313d
+  4 OK 00c234f0 ??_ECBusyBufferList@@UAEPAXI@Z ??_G by name
+  END next table 012b38f0 starts here, stored by the instruction at 00c224b5
+01212bf6.obj ??_7CCachedBufferList@@6B@ retail 012b3ba8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3ba8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantShadow@@6B@, ??_7CVtable_012b3ba8@@6B@
+  BOUND 012b3ba8 from the landed bindings; stored by the instruction at 00c2244f, 00c225d6, 00c249fd
+  4 OK 00c24c40 ??_ECCachedBufferList@@UAEPAXI@Z ??_G by name
+  END next table 012b3bf0 starts here, stored by the instruction at 00c24b5c
+01212bf6.obj ??_7CEventPriorityList@@6B@ retail 012b3ac8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3ac8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantPointA@@6B@, ??_7CVtable_012b3ac8@@6B@
+  BOUND 012b3ac8 from the landed bindings; stored by the instruction at 00c2265a, 00c2267d, 00c226a0
+  4 OK 00c24be0 ??_ECEventPriorityList@@UAEPAXI@Z ??_G by name
+  END next table 012b3b10 starts here, stored by the instruction at 00c22637
+01212bf6.obj ??_7CEventSampleList@@6B@ retail 012b3f58 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3f58: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantDirectional@@6B@, ??_7CVtable_012b3f58@@6B@
+  BOUND 012b3f58 from the landed bindings; stored by the instruction at 00c226c3, 00c253a0, 00c253dd
+  4 OK 00c25680 ??_ECEventSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b3fa0 starts here, stored by the instruction at 00c25a31
+01212bf6.obj ??_7CIdleBufferList@@6B@ retail 012b3860 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3860: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantFog@@6B@, ??_7CVtable_012b3860@@6B@
+  BOUND 012b3860 from the landed bindings; stored by the instruction at 00c22471, 00c225b3, 00c22f0d
+  4 OK 00c234d0 ??_ECIdleBufferList@@UAEPAXI@Z ??_G by name
+  END next table 012b38a8 starts here, stored by the instruction at 00c22493
+01212bf6.obj ??_7CListeningEventList@@6B@ retail 012b3b10 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3b10: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantPointB@@6B@, ??_7CVtable_012b3b10@@6B@
+  BOUND 012b3b10 from the landed bindings; stored by the instruction at 00c22637, 00c2469d, 00c25490
+  4 OK 00c24c00 ??_ECListeningEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b3b58 starts here, stored by the instruction at 00c225f9
+01212bf6.obj ??_7CLoadingBufferList@@6B@ retail 012b38f0 slots 17 OK notes 0
+  BINDING_BY_KIT 012b38f0: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantBump@@6B@, ??_7CVtable_012b38f0@@6B@
+  BOUND 012b38f0 from the landed bindings; stored by the instruction at 00c224b5, 00c2256d, 00c2329d
+  4 OK 00c23510 ??_ECLoadingBufferList@@UAEPAXI@Z ??_G by name
+01212bf6.obj ??_7CPlaybackPriorityList@@6B@ retail 012b3b58 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3b58: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantSpot@@6B@, ??_7CVtable_012b3b58@@6B@
+  BOUND 012b3b58 from the landed bindings; stored by the instruction at 00c225f9, 00c247fd, 00c254e0
+  4 OK 00c24c20 ??_ECPlaybackPriorityList@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba0 starts here, stored by the instruction at 00c2495c
+01212bf6.obj ??_7CPooledResourceList@@6B@ retail 012b3ec8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3ec8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantMain@@6B@, ??_7CVtable_012b3ec8@@6B@
+  BOUND 012b3ec8 from the landed bindings; stored by the instruction at 00c22300, 00c22745, 00c25260
+  4 OK 00c25640 ??_ECPooledResourceList@@UAEPAXI@Z ??_G by name
+  END next table 012b3f10 starts here, stored by the instruction at 00c226e6
+01212bf6.obj ??_7CSoundControlList@@6B@ retail 012b3f10 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3f10: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantAmbient@@6B@, ??_7CVtable_012b3f10@@6B@
+  BOUND 012b3f10 from the landed bindings; stored by the instruction at 00c226e6, 00c25300, 00c2533d
+  4 OK 00c25660 ??_ECSoundControlList@@UAEPAXI@Z ??_G by name
+  END next table 012b3f58 starts here, stored by the instruction at 00c226c3
+01212bf6.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

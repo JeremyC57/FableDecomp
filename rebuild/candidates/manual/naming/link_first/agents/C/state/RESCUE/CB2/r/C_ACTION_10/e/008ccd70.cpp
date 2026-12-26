@@ -225,7 +225,7 @@ void CCreatureAction_BalverineCorneredJumpIntoSky::FinishAction()
                 time = def->IntangibleTime;
             CCreatureActionBase* next;
             if (IS_THING_ALIVE(PTarget))
-                next = new CCreatureAction_BalverineDropInFromSky(*(CThingCreatureBase*)PCreature, *((CThing*)PTarget.GetPItem()));
+                next = new CCreatureAction_BalverineDropInFromSky(*PCreature.GetPItem(), *((CThing*)PTarget.GetPItem()));
             else
                 next = new CCreatureAction_BalverineDropInFromSky(*PCreature.GetPItem());
             modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeIntangible(*(PCreature.GetPItem()), time, next)));

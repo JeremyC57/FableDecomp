@@ -23,3 +23,5 @@ caller	home	name_bound_now	new_name_of_home	later_kit
 012153c0	00c45750	??1CContainerB_00c44f80@@QAE@XZ	??1CAmbientSoundList@@UAE@XZ	C_PKLISTS_3
 0121568b	00c47e00	??1CContainerB_00c47340@@QAE@XZ	??1CAmbientChannelList@@UAE@XZ	C_PKLISTS_3
 012156ab	00c47e00	??1CContainerB_00c473f0@@QAE@XZ	??1CAmbientChannelList@@UAE@XZ	C_PKLISTS_3
+01215683	00c478d0	??1CRoot_00c47340@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	C_PKLISTS_3
+012156b6	00c478d0	??1CRoot_00c473f0@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	C_PKLISTS_3

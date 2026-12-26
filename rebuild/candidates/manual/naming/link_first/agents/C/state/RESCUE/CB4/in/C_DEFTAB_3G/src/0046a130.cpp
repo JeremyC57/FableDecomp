@@ -24,8 +24,8 @@
 #include "engine/CAppearanceDef.h"
 #pragma optimize("s", on)
 
-namespace {
-// Scaffolding, not retail. Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x0046CDFC, as Fable.exe does.
+namespace {   // Fidelity: scaffolding, not retail
+// Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x0046CDFC, as Fable.exe does.
 typedef CArray<std::pair<unsigned long, CAnimationEntry> > AnimArray;
 typedef CVectorMap<unsigned long, CAnimationEntry> AnimMap;
 void KillArray(AnimArray* p) { p->~CArray(); }

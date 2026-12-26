@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp
+index 35c4c8e..3c98a57 100644
+--- a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp
++++ b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp
+@@ -16,30 +16,10 @@
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_C3DVECTOR
+-#include "engine/CEngineInternalPrimitiveBase.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CRGBColour.h"
+-#include "engine/CEngineRenderEnums.h"
+ 
+ // Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has no shared header yet. The overrides are those of the
+ // retail vftable; the members are the Ego_r.pdb type record (0x7C bytes).
+-class CEngineInternalPrimitiveLine : public CEngineInternalPrimitiveBase {
+-public:
+-    virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BC7F70
+-    virtual bool GetWorldPosition(C3DVector&);   // slot 15 0x00BC7D40
+-    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);   // slot 18 0x00BC7DB0
+-private:
+-    C3DVector                 Start;                       // +0x48
+-    C3DVector                 End;                         // +0x54
+-    CRGBColour                Colour;                      // +0x60
+-    float                     Width;                       // +0x64
+-    unsigned long             BankIndex;                   // +0x68
+-    unsigned long             Frame;                       // +0x6c
+-    EEnginePrimitiveBlendMode BlendMode;                   // +0x70
+-    EEnginePrimitiveBlendOp   BlendOp;                     // +0x74
+-    bool                      UseZBuffer;                  // +0x78
+-};
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveLine) == 0x7c);
++#include "engine/CEngineInternalPrimitiveLine.h"
+ 
+ namespace {
+ // Fidelity: scaffolding, not retail.

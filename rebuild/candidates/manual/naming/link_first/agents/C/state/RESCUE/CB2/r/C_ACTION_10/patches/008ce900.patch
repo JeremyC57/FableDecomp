@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp b/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
-index 541b75e..8bfff54 100644
+index 541b75e..77c1bf3 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingCreatureBase*, long) -- combat action 0x91
++// CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingCreatureBase&, long) -- combat action 0x91
+ // with no sounds and the given Level; animation ST_MULTI_ARROW_CAST; load SPECIAL_ABILITIES_MULTI_ARROW_DEF, play its cast
+ // sound through the creature's sound component (if any) and spawn its CAST_EFFECT particle effect at the creature
+ // Leaf: ??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@J@Z
 @@ -11,6 +11,7 @@
  //   have same-TU stand-ins (their out slots do not escape, so every temporary lands in the dead argument slots); GetInterface
  //   stores the component as ONE ternary `*ppOut = (T*)((it == map->last || type < it->type) ? map->last : it)->component;`

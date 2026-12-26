@@ -22,3 +22,12 @@
 00c2f7d0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
 00c2fa20.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
 00c2fc70.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+01213ce0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+01213ceb.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+01213cf3.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+01213d30.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+01213d3b.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+01213d43.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+01213d80.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+01213d8b.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+01213d93.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0

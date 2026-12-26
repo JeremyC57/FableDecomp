@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccbd0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccbd0.cpp
-index 5bccae5..3775ecc 100644
+index 5bccae5..08f5125 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccbd0.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccbd0.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_BalverineDropInFromSky::CCreatureAction_BalverineDropInFromSky(CThingCreatureBase*) -- base CCombatActionBase(owner, 254, zeroed CSoundPair)
++// CCreatureAction_BalverineDropInFromSky::CCreatureAction_BalverineDropInFromSky(CThingCreatureBase&) -- base CCombatActionBase(owner, 254, zeroed CSoundPair)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CCBD0, oracle length 53 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 @@ -9,27 +9,30 @@
  // stores: an embedded object's inline ctor), then this class's vtable (0x0128390C,
  // rtti-vtables.tsv).

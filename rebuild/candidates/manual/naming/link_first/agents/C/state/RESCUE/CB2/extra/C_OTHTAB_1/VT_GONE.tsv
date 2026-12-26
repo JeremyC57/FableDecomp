@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00a0b590	??_7CInitBaseClass@@6B@	0099a310	??_7CInitBaseClass@@6B@
+00ab7950	??_7CJoystick@@6B@	009e43b0	??_7CJoystick@@6B@
+008116d0	??_7CEventShownItem@@6B@	008116d0	??_7CEventShownItem@NEntityEvents@@6B@

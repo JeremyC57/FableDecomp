@@ -1,4 +1,4 @@
-// CCreatureAction_CastAssassinRush::CCreatureAction_CastAssassinRush(CThingCreatureBase*, long, CCountedPointer<CCreatureActionBase>) -- untargeted form: base CCombatActionBase(owner, 150, zeroed sound), Override and IsZTargetting clear, Level, FinalAction; animation "ST_CAST_ASSASSIN_RUSH"
+// CCreatureAction_CastAssassinRush::CCreatureAction_CastAssassinRush(CThingCreatureBase&, long, CCountedPointer<CCreatureActionBase>) -- untargeted form: base CCombatActionBase(owner, 150, zeroed sound), Override and IsZTargetting clear, Level, FinalAction; animation "ST_CAST_ASSASSIN_RUSH"
 // Leaf: ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z
 // Name fix (PLAN3 S2_08, Ego_r.pdb + FableWin.pdb ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z,
 //   as 0x0072CAA0 binds it): the creature (and target) by reference, the final action as the shared CCountedPointer<CCreatureActionBase>

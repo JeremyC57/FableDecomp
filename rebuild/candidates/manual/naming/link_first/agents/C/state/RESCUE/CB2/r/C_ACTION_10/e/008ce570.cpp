@@ -1,4 +1,4 @@
-// CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase*, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_MISS"
+// CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase&, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_MISS"
 // Leaf: ??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CE570, length 182 bytes (+ int3 padding), `ret 14h` (owner + two 8-byte by-value pointers).
 // Vtable 0x012847c4 (own class); CIntelligentPointer<CThing> vtable 0x01238C6C.

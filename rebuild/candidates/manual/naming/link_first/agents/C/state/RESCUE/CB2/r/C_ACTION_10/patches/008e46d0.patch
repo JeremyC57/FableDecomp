@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_CCreatureActionScorpionSummon_008e46d0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_CCreatureActionScorpionSummon_008e46d0.cpp
-index ecb112b..55f6600 100644
+index ecb112b..46e3a66 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_CCreatureActionScorpionSummon_008e46d0.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_CCreatureActionScorpionSummon_008e46d0.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_ScorpionSummon::CCreatureAction_ScorpionSummon(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, SWORD_SWING)), then the name SUMMON through the setter @ 0x008574D0
++// CCreatureAction_ScorpionSummon::CCreatureAction_ScorpionSummon(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, SWORD_SWING)), then the name SUMMON through the setter @ 0x008574D0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E46D0, oracle length 124 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 @@ -11,43 +11,34 @@
  // @ 0x00857F30 with the action code 150 (0x96); the string temporary dies after the base
  // constructor, then this class's vtable (0x012865DC, rtti-vtables.tsv) is stored and a scoped CCharString passed to the setter @ 0x008574D0 (its manifest label is propagated).

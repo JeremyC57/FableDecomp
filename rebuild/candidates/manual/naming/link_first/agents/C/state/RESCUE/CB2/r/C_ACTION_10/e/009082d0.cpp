@@ -1,4 +1,4 @@
-// CCreatureAction_TrollGetProjectile::CCreatureAction_TrollGetProjectile(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "PROJECTILE_ATTACK_GET_ROCK" through the setter @ 0x008574D0
+// CCreatureAction_TrollGetProjectile::CCreatureAction_TrollGetProjectile(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "PROJECTILE_ATTACK_GET_ROCK" through the setter @ 0x008574D0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009082D0, oracle length 95 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_CEngineInternalAttachedPrimitive_00b3acf0.cpp b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_CEngineInternalAttachedPrimitive_00b3acf0.cpp
+index 32fc306..3039aa7 100644
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_CEngineInternalAttachedPrimitive_00b3acf0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_CEngineInternalAttachedPrimitive_00b3acf0.cpp
+@@ -71,10 +71,9 @@ class CMatrix3x4 { public:
+     float E[12];
+ };
+ 
+-class CIVCountedPointeeBase { public:                         // vtable 0x012354D0
+-    long RefCount;                                     // +0x04
+-    virtual ~CIVCountedPointeeBase() { }
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"                // the root, table 0x012354D0: deleting destructor 0x004664E0, Delete 0x0042D930
+ 
+ struct __declspec(novtable) CEngineInternalPrimitiveBase : CIVCountedPointeeBase {
+     unsigned char _body[0x80 - 8];

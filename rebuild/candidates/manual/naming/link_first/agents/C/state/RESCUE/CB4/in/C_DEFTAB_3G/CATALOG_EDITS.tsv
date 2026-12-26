@@ -1,0 +1,21 @@
+address	field	old	new
+00455fa0	Module	CPersistContext_TransferableSubComponent	CPersistContext_TransferableSubComponent<CTCNoiseDef>
+00455fa8	Module	CPersistContext_TransferableSubComponent	CPersistContext_TransferableSubComponent<CTCNoiseDef>
+00455fb4	Module	CPersistContext_TransferableSubComponent	CPersistContext_TransferableSubComponent<CTCNoiseDef>
+0045645d	Module	_global	CSoundMap
+0045ce22	Module	CAIStateGroup_HoverHornetQueen	CEntitySoundDef
+00471832	Module	_unattributed	CAnimationSet
+004db771	Module	_global	std::_Rb_tree_base<std::pair<EQuestCardPrerequisite const, long>>
+004db7be	Module	_global	std::_Rb_tree_base<std::pair<EClothingSuitPart const, long>>
+004db8d7	Module	_global	std::_Rb_tree_base<std::pair<long const, CComboMultiplierData>>
+004db8fb	Module	_global	std::_Rb_tree_base<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>
+004dd0ee	Module	_global	std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long>>, std::less<EQuestCardPrerequisite>>
+004dd12f	Module	_global	std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>>
+004dd233	Module	_global	std::_Rb_tree<long, std::pair<long const, CComboMultiplierData>, std::_Select1st<std::pair<long const, CComboMultiplierData>>, std::less<long>>
+004dd25d	Module	_global	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>>
+004df7d3	Module	std::map<T_004df7d3>	std::map<EQuestCardPrerequisite, long, std::less<EQuestCardPrerequisite>>
+004df7ff	Module	std::map<T_004df7ff>	std::map<EClothingSuitPart, long, std::less<EClothingSuitPart>>
+004e27e0	Module	CDefPointeeBase_Derived_004e27e0	CExperienceDef
+004e9627	Module	CDateAndTime	CObjectAugmentationParticleSet
+004eb953	Module	std::map<T_004eb953>	std::map<long, CComboMultiplierData, std::less<long>>
+004eb971	Module	std::map<T_004eb971>	std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>>

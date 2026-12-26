@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp
+index 22b2605..9a25802 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp
+@@ -1,26 +1,26 @@
+ // CEnginePrimitiveRenderer::AddRepeatedStaticMesh(const CAddMeshDesc& desc) -- create a repeated static mesh through the renderer's manager and return its handle
+-// Leaf: AddRepeatedStaticMesh
++// Leaf: ?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B32F70, length 28 bytes (__fastcall, hidden result pointer).
+-// Identity: the catalog label GFPredicateAnd<...> is propagated.
+-// Callees: CEnginePrimitiveManagerRepeatedStaticMeshes::CreatePrimitive 0x00B9AB30.
+-// Model: LOCAL CEnginePrimitiveRenderer next to engine/CEnginePrimitiveRenderer.h: the header puts RepeatedStaticMeshManager 4 bytes
+-//   high (its PDB CArray is 0x10 bytes, retail's 0x0c), retail reads it at +0x290.
+-// Shape: the handle has a user copy ctor and dtor, so the result goes straight through the hidden pointer.
+-struct CAddMeshDesc;
+-class CEnginePrimitiveHandle { public:
+-    void* PPrimitive;                                       // the created primitive
+-    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& other);
+-    ~CEnginePrimitiveHandle();
+-};
+-class CEnginePrimitiveManagerRepeatedStaticMeshes { public:
+-    CEnginePrimitiveHandle CreatePrimitive(const CAddMeshDesc& desc);   // 0x00B9AB30
+-};
+-class CEnginePrimitiveRenderer { public:
+-    unsigned char _pad[0x290];
+-    CEnginePrimitiveManagerRepeatedStaticMeshes* RepeatedStaticMeshManager;   // +0x290
+-    CEnginePrimitiveHandle AddRepeatedStaticMesh(const CAddMeshDesc& desc);
+-};
+-CEnginePrimitiveHandle CEnginePrimitiveRenderer::AddRepeatedStaticMesh(const CAddMeshDesc& desc)
++// Name: Ego_r.pdb and FableWin.pdb; the catalog label GFPredicateAnd<...> is propagated. The twin for z sprites is 0x00B32FF0.
++// Callee: CEnginePrimitiveManagerRepeatedStaticMeshes::AddRepeatedStaticMesh 0x00B9AB30 on RepeatedStaticMeshManager (+0x290, hidden result, desc).
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATED
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CEnginePrimitiveRenderer.h"
++#include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
++
++CEnginePrimitiveHandle CEnginePrimitiveRenderer::AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc)
+ {
+-    return RepeatedStaticMeshManager->CreatePrimitive(desc);
+-}
+\ No newline at end of file
++    return RepeatedStaticMeshManager->AddRepeatedStaticMesh(desc);
++}

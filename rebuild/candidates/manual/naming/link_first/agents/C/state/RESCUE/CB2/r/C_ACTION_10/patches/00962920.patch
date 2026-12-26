@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp b/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
-index cfc1f3d..0e15ba4 100644
+index cfc1f3d..d199e8e 100644
 --- a/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
 +++ b/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
++// CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00962920, oracle length 58 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 @@ -8,27 +8,30 @@
  // the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
  // constructor; then this class's vtable (0x012960C4, rtti-vtables.tsv).

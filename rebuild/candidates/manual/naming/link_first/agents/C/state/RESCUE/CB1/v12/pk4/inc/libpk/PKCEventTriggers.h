@@ -7,7 +7,14 @@
 #include "engine/LHA_CEventTriggers.h"
 struct CDriver;                                     // libpk/CCustomDriver.h
 struct CItemDispatcher;                             // libpk/CItemList.h: the named items of a bank, or of the system
+#ifdef FABLE_RETAIL_PKCEVENTTRIGGERS_DEFAULT_SCOPE   // opt-in (row 0x00C196A0): the part of the owner that GetScope reads
+struct CSoundSystem {
+    unsigned char Unrecovered00[0x3c];
+    unsigned char m_defaultSet[4];                                      // +0x3C a CItemDispatcher (0x00C094F9)
+};
+#else
 struct CSoundSystem;                                // libpk/CSoundSystemOwner.h
+#endif
 
 struct CSoundDriverList {                           // the drivers of an event: a row for each sub-event, a column for each variation (the CItemTable of libpk/CItem.h)
     virtual void Slot0() = 0;

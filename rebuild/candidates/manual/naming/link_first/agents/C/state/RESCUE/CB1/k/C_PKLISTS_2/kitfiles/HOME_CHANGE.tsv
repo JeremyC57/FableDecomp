@@ -1,7 +1,0 @@
-address	from	to	rule
-00c37560	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)
-00c37610	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)
-00c454e0	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)
-00c45590	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)
-00c47b90	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)
-00c47c40	NODUPLICATES	ANY	member of the class template PKCTRUnkeyedList of libpk; its own error text in Fable.exe names the header file PKCTRList.h (MAY list, A 2026-12-25)

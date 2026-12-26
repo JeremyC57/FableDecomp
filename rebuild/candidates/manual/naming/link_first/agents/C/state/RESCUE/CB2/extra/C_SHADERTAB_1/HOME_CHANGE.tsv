@@ -1,0 +1,3 @@
+address	from	to	rule
+00bb1db0	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py); no call and no table word in Fable.exe; on the MAY list at f0cee2c959
+009e27e0	NODUPLICATES	ANY	default constructor of the class body: FableWin.pdb has it in Engine_Landscape_Memory_Manager.obj, Fable.exe among the vertex buffer functions of the font manager, so two source files deliver it; nothing refers to it; expanded in 0x009E2830 and 0x00A8E160 (home_change.py MAY list, log entry 2026-12-26 00:32)

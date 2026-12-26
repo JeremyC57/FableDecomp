@@ -1,0 +1,152 @@
+address	field	old	new
+00c15090	Module	_global	CInstanceRegistry
+00c150b0	Module	_global	CResourceRegistry
+00c2a8c0	Module	CTCDPhysicalObstruction	CResourceRegistry
+00c2a9b0	Module	CVtable_012b1ab0	CResourceRegistry
+00c2acd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2acd0	Module	_global	PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>
+00c2ace0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2ace0	Module	_global	PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>
+00c2acf0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2acf0	Module	_global	PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>
+00c2b170	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b170	Module	_global	PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>
+00c2b220	Module	CVtable_012b4268	CResourceSoundList
+00c2b380	Module	CVtable_012b42b0	CResourceKeyIndex
+00c2b4e0	Module	CVtable_012b42f8	CResourceOwnerIndex
+00c2b640	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b640	Module	CVtable_012b4268	CResourceSoundList
+00c2b660	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b660	Module	CVtable_012b42b0	CResourceKeyIndex
+00c2b680	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b680	Module	CVtable_012b42f8	CResourceOwnerIndex
+00c2b810	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b810	Module	CVtable_012b4340	PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>
+00c2b850	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b850	Module	CVtable_012b4388	PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>
+00c2b890	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b890	Module	CVtable_012b43d0	PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>
+00c2b8d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2b8d0	Module	CVtable_012b4418	PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>
+00c2b8f0	Module	CVtable_012b4460	CGridCursorList
+00c2b940	Module	CVtable_012b4460	CGridCursorList
+00c2b990	Module	CVtable_012b4268	CResourceSoundList
+00c2b9e0	Module	CVtable_012b42b0	CResourceKeyIndex
+00c2ba30	Module	CVtable_012b42f8	CResourceOwnerIndex
+00c2ba80	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2ba80	Module	CVtable_012b4460	CGridCursorList
+00c2bd90	Module	CVtable_012b4510	CInstanceRegistry
+00c2be10	Module	_unattributed	CInstanceRegistry
+00c2bfa0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2bfa0	Module	_global	PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>
+00c2c0c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c0c0	Module	_global	PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>
+00c2c170	Module	CVtable_012b4510	CEmitterKeyIndex
+00c2c2d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c2d0	Module	CVtable_012b4510	CEmitterKeyIndex
+00c2c420	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c420	Module	CVtable_012b4558	PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>
+00c2c460	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c460	Module	CVtable_012b45a0	PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>
+00c2c480	Module	CVtable_012b45e8	CEmitterSourceIndex
+00c2c4d0	Module	CVtable_012b45e8	CEmitterSourceIndex
+00c2c520	Module	CVtable_012b4510	CEmitterKeyIndex
+00c2c570	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c570	Module	CVtable_012b45e8	CEmitterSourceIndex
+00c2f970	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2f970	Module	_global	PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>
+00c2fff0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2fff0	Module	CVtable_012b4a70	PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>
+00c302b0	Module	CVtable_012b4b48	CSampleHeaderList
+00c303a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c303a0	Module	CVtable_012b4b48	CSampleHeaderList
+00c30400	Module	CVtable_012b4b48	CSampleHeaderList
+00c304f0	Module	_unattributed	CRecordList<SSampleHeader>
+00c30550	Module	_unattributed	CRecordList<SSampleHeader>
+00c308f0	Module	CThingGraphicByPassFlagState	CLoadLog
+00c30940	Module	_unattributed	CLoadLog
+00c30bd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c30bd0	Module	_global	PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>
+00c30db0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c30db0	Module	CVtable_012b4c78	PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>
+00c30dd0	Module	CVtable_012b4cc0	CLoadMessageList
+00c30e20	Module	CVtable_012b4cc0	CLoadMessageList
+00c30e70	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c30e70	Module	CVtable_012b4cc0	CLoadMessageList
+00c364a0	Module	_unattributed	CResourceWorld
+00c36590	Module	_unattributed	CResourceWorld
+00c368b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c368b0	Module	_global	PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>
+00c36a90	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c36a90	Module	CVtable_012b5138	PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>
+00c36ab0	Module	CVtable_012b5180	CAllocationRegistry
+00c36b00	Module	CVtable_012b5180	CAllocationRegistry
+00c36b50	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c36b50	Module	CVtable_012b5180	CAllocationRegistry
+00c37130	Module	_unattributed	CGridCursor
+00c372c0	Module	CResourceMap_00c372c0	CGridCursor
+00c37460	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37460	Module	_global	PKCTRUnkeyedList<CResourceWorld>
+00c37470	Module	CVtable_012b51f0	CResourceWorldList
+00c376c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c376c0	Module	CVtable_012b51f0	CResourceWorldList
+00c37700	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37700	Module	CVtable_012b5238	PKCTRUnkeyedList<CResourceWorld>
+00c37720	Module	CVtable_012b51f0	CResourceWorldList
+00c37980	Module	_gapscan	CSoundEmitter
+00c37990	Module	CEntryHost_00c37990	CSoundEmitter
+00c379f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c379f0	Module	_gapscan	CCreateEntryVisitor
+00c37a00	Module	CSoundEmitter_00c37ad0	CSoundEmitter
+00c37a10	Module	_unattributed	CSoundEmitter
+00c37a20	Module	_gapscan	CSoundEmitter
+00c37a30	Module	CSoundEmitter_00c37ad0	CSoundEmitter
+00c37a40	Module	CSoundEmitter_00c37ad0	CSoundEmitter
+00c37a70	Module	_gapscan	CSoundEmitter
+00c37a80	Module	_gapscan	CSoundEmitter
+00c37a90	Module	NUnprovenLibraryResponse::CDefaultPositionResponse	CSoundEmitter
+00c37ab0	Module	_gapscan	CSoundEmitter
+00c37ac0	Module	_gapscan	CSoundEmitter
+00c37b90	Module	CEntryHost_00c37b90	CSoundEmitter
+00c37bd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37bd0	Module	CVtable_012b528c	CCreateEntryVisitor
+00c37c40	Module	CSoundEmitter_00c37c40	CSoundEmitter
+00c37c90	Module	CreatureOpinion_State	CSoundEmitter
+00c37da0	Module	_unattributed	CSoundEmitter
+00c37f10	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37f10	Module	_global	CCreateEntryVisitor
+00c37f20	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37f20	Module	CVtable_012b528c	CCreateEntryVisitor
+00c38060	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c38060	Module	_global	PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>
+00c38240	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c38240	Module	CVtable_012b52e0	PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>
+00c38260	Module	CVtable_012b5328	CAmbientSourceList
+00c382b0	Module	CVtable_012b5328	CAmbientSourceList
+00c38300	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c38300	Module	CVtable_012b5328	CAmbientSourceList
+00c38320	Module	_gapscan	CSoundEmitter
+00c38330	Module	CDateAndTime	CEmitterKey
+00c38350	Module	_global	CEmitterKey
+00c3abf0	Module	_unattributed	CDriverIndexMap
+00c3ac40	Module	_unattributed	CDriverIndexMap
+00c3ade0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3ade0	Module	_global	PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>
+00c3afd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3afd0	Module	CVtable_012b5530	PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>
+00c3aff0	Module	CVtable_012b5578	CDriverIndexList
+00c3b040	Module	CVtable_012b5578	CDriverIndexList
+00c3b090	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3b090	Module	CVtable_012b5578	CDriverIndexList
+00c45700	Module	CVtable_012b7ce8	CAmbientSoundList
+00c45750	Module	CVtable_012b7ce8	CAmbientSoundList
+00c457c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c457c0	Module	CVtable_012b7ce8	CAmbientSoundList
+00c478d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c478d0	Module	_global	PKCTRUnkeyedList<CAmbientChannel>
+00c47cf0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c47cf0	Module	CVtable_012b7f40	PKCTRUnkeyedList<CAmbientChannel>
+00c47db0	Module	CVtable_012b7fd0	CAmbientChannelList
+00c47e00	Module	CVtable_012b7fd0	CAmbientChannelList
+00c47e70	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c47e70	Module	CVtable_012b7fd0	CAmbientChannelList

@@ -7,7 +7,7 @@
 //          ctor 0x00A01B10 / SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<const CThing> vtable 0x01237F1C);
 //          STLport find(first, last, value, random_access_iterator_tag) 0x007379D0 and remove_copy 0x00737AD0 (both __fastcall,
 //          as the landed CTCSolidToThing::FrameUpdate 0x00770E80), vector::erase(first, last) 0x00738D70;
-//          CTCShotDefinitionBase::OnCollisionProper(bool*) 0x007C1000; CTCBase::GetWorld 0x00686A70; CWorld::GetWorldFrame 0x0049D870;
+//          CTCShotDefinitionBase::OnCollisionProper(bool&) 0x007C1000; CTCBase::GetWorld 0x00686A70; CWorld::GetWorldFrame 0x0049D870;
 //          CThing::Kill(bool) 0x004C9B80; CTCPhysicsBase::SetAsMoving(bool) 0x006B0130. Global: frames per second 0x01375550.
 // Layout (Ego_r.pdb CTCShotDefinitionBase; retail is PDB - 4 after the 12-byte retail vector): ParentThing +0x04,
 //          HitThingsList +0x14, PShotDef +0x38, StartFrame +0x4c, SubShotsTriggered +0x50, PassedTarget +0x64. The shot

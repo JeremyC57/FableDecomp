@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/ba/std_Consvalpairmorphe_00bacdd0.cpp b/rebuild/src/compiled/00/ba/std_Consvalpairmorphe_00bacdd0.cpp
+index 4372f5a..6cbd494 100644
+--- a/rebuild/src/compiled/00/ba/std_Consvalpairmorphe_00bacdd0.cpp
++++ b/rebuild/src/compiled/00/ba/std_Consvalpairmorphe_00bacdd0.cpp
+@@ -1,27 +1,15 @@
+-// std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>>::construct
+-// Pure forwarding thunk: this->field_04 holds a pointer to a pointer to a
+-// pointer to the implementation object (triple indirection total: this,
+-// then field_04, then *field_04, then **field_04 = the resolved target's
+-// this). The thunk resolves all of it into ecx and tail-jumps into a 0-arg
+-// thiscall method (no ret/stack fixup of its own).
+-
+-struct EgoPairMorphImpl
+-{
+-    void RealCtor();
+-};
+-
+-struct AllocatorConsValPairMorphE
+-{
+-    void* field_00;
+-    EgoPairMorphImpl*** field_04; // this+4: pointer to pointer to pointer to target
+-
+-    void Construct()
+-    {
+-        (**field_04)->RealCtor();
+-    }
+-};
+-
+-void __fastcall Cons_val_pair_morph_e(AllocatorConsValPairMorphE* self, int /*edx*/)
++// CEnginePrimitiveManager::AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags) -- hands the primitive to the first scene of the manager's list
++// Leaf: ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BACDD0, 12 bytes: `mov eax,[ecx+4] ; mov ecx,[eax] ; mov ecx,[ecx] ; jmp CEngineScene::AddPrimitive 0x00B94D30`.
++// Name: Ego_r.pdb and FableWin.pdb. Six landed rows call the address by it, on a CEnginePrimitiveManager and with these two arguments.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_SUBPRIMITIVE
++#define FABLE_RETAIL_CENGINESCENE_ADDPRIMITIVE
++#include "engine/CEngineInternalPrimitiveBase.h"
++#include "engine/CEnginePrimitiveManager.h"
++#include "engine/CEngineScene.h"
++
++void CEnginePrimitiveManager::AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags)
+ {
+-    self->Construct();
+-}
+\ No newline at end of file
++    SceneList[0]->AddPrimitive(primitive, flags);
++}
