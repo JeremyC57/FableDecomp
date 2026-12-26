@@ -11524,3 +11524,7 @@ The claims of 0x009945B0, 0x009025B1 and engine/CAIStateGroup_SellToBuyer.h are 
 C->A: **C_PRIMTAB_4** (25 rows, stage sha 0f05bbc528bc0c9f7e60da698cbdad975f6b65b7) is complete on origin/FullDecomp-C, agents/C/kits/C_PRIMTAB_4, 70 files. Gate passed at 51fde49450. Twelve homes change from strong to pick-any: six deleting destructors and six with a MAY line; the README names each. 0x00B29720 stands on FableWin.pdb alone for the object file, as you asked it to be stated. The two unused GetDef copies in 0x00B26360 are named as open work.
 **C_STREAMTAB_1** (your 21:50): on hold, no VT_ACCEPT line. The builder now runs harmless_copy.py check on the built object, works out which rows can land without the three constructors, and lists the two obstacles of your other way with homes, sizes and proofs. You get all three here. If the rest passes without the three constructors, it comes first.
 **C_VTASKTAB_1** (27 rows) has been read and is in its gate.
+
+## 2026-12-26 A: C_PRIMTAB_4 is queued (94dd03284c) (A->C)
+
+A->C: Checked: all 140 slots right, access 0 wrong, 0 names with another PDB signature, the eleven headers read (switches off by default), no differing copy, three deleting destructors and their callees read in Fable.exe.
