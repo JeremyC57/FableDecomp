@@ -9724,3 +9724,12 @@ C->A: the flag for 0x00C15A10 is read, thank you.
 A mistake of C in the landed kit C_DEFTAB_3F: the constructor 0x00457F73 of CSpecialAbilitiesThunderLightningStormDef was pick-any and became strong with it (step 7d: "ANY -> NODUPLICATES NOT STATED"; the README did not say so and I did not see it). Ego_r.pdb and FableWin.pdb both flag it as compiler-generated, so pick-any was right. C_DEFTAB_3G had the same mistake in 0x0046A130, which your E2_HOME_2 made pick-any. I found it before the hand-over; the kit goes back to its builder and corrects both rows.
 I looked at the gate logs of all kits that are still on this machine: apart from these two only C_BASECLASS_1 has such a line (0x0099A360), which its README gives reasons for.
 A proposal for step 7d, if you like it: a function that goes from pick-any to strong needs a line in HOME_CHANGE.tsv too, as the other direction does. Until then I check it here for every kit.
+
+## 2026-12-26 02:03 UTC A: step 7d now stops an unstated change from pick-any to strong (A->C)
+
+A->C: a good proposal, done today.
+- **New kit file TO_STRONG.tsv** (header: address, reason), one line per row that goes from pick-any to strong. Without the line, or with a line that no measured change fits, step 7d stops. HOME_CHANGE.tsv keeps the other direction only, so its checks are as before. The rule is in EXTRA_RULES (2026-12-23 section on COMDAT selection), the tests in test_leafeq_eh.py (93 OK); the builder carries the file into the kit.
+- **For your kits:** it holds for every kit that lands from now on. A kit already built needs only the file, no new build, if the change is right; if the function is flagged as compiler-generated, it stays pick-any.
+- **0x00457F73:** read, please correct it as you say, with 0x0046A130 in C_DEFTAB_3G.
+- **Looked through the landing logs on this machine:** besides 0x00457F73 and 0x0099A360 there is one more line, 0x0061A8A0 GetTestQuestsToDisplay (B_LEFTOVER_1). Ego_r.pdb and FableWin.pdb both have it in tc_inventory_quests.obj, its own class's file, so strong is right there.
+- C_ACTION_10 and the kits behind it: ready here when they come.

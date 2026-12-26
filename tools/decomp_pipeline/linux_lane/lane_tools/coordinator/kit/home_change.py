@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """home_change.py --report <kit> <measure.tsv> : prints every row whose own COMDAT selection changes, stated or not (measure.tsv: all rows of the kit).
+It stops (exit 1) when a pick-any function becomes strong and the kit file TO_STRONG.tsv (address, reason) has no line for it, or when that file is
+wrong (account C, 2026-12-26: 0x00457F73 landed as strong by mistake in C_DEFTAB_3F, and only a printed line said so). The other direction is
+HOME_CHANGE.tsv's.
 home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
 changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
 The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
@@ -12,6 +15,7 @@ strong-definition check has a CLASH line for the row. leafeq_eh.py reads the sam
 import os, re, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 FILE = 'HOME_CHANGE.tsv'
+STRONG = 'TO_STRONG.tsv'
 MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RULES 2026-12-22, five reverb rows
        '00c1f540', '00c1fea0', '00c1fef0', '00c202f0',   # EXTRA_RULES 2026-12-23, four libpk item destructors
        '00c1ff20', '00c1ff90', '00c20000', '00c1f550', '00c1f5a0', '00c1f5f0', '00c200d0', '00c20150', '00c201d0',   # EXTRA_RULES 2026-12-23, nine more of them
@@ -226,6 +230,20 @@ def read(d):
         if q[0] not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, q[0]))
         out[q[0]] = tuple(q[1:])
     return out, bad
+def read_strong(d):
+    """({address: reason}, errors) of TO_STRONG.tsv in directory d, against the rows.txt beside it; no file is no line"""
+    p = os.path.join(d, STRONG)
+    if not os.path.exists(p): return {}, []
+    L = open(p, encoding='utf-8').read().splitlines(); out, bad = {}, []
+    if not L or L[0].split('\t') != ['address', 'reason']: bad.append('%s: the header is not address, reason' % STRONG)
+    r = os.path.join(d, 'rows.txt'); rows = set(open(r, encoding='utf-8').read().split()) if os.path.exists(r) else set()
+    for l in L[1:]:
+        q = [x.strip() for x in l.split('\t')]
+        if len(q) != 2 or not re.fullmatch(r'[0-9a-f]{8}', q[0]) or not q[1]: bad.append('%s: not a line of two filled columns: %s' % (STRONG, l[:120])); continue
+        if q[0] in out: bad.append('%s: two lines for %s' % (STRONG, q[0]))
+        if q[0] not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (STRONG, q[0]))
+        out[q[0]] = q[1]
+    return out, bad
 def accept(d, row, a, b):
     """(line to print, '') when the selection change a -> b of the row is stated in the kit directory d, else ('', reason); a and b differ"""
     lines, bad = read(d)
@@ -266,21 +284,27 @@ def kind(leaf):
     else: q = q.split('@', 1)[1] if '@' in q else ''
     return 'template' if q.startswith('?$') else ''
 def report(kit, measure):
-    """every selection change of the kit's rows, stated or not; it only reports, a wrong HOME_CHANGE.tsv is stopped by main()"""
-    lines, _ = read(kit); n = same = 0; out = []
+    """every selection change of the kit's rows, stated or not; a wrong HOME_CHANGE.tsv is stopped by main(), an unstated pick-any -> strong here"""
+    lines, _ = read(kit); strong, bad = read_strong(kit); used = set(); n = same = 0; out = []
     for l in open(measure, encoding='utf-8').read().splitlines():
         q = l.split('\t')
         if len(q) != 5: out.append('SELECTION_CHANGE unreadable line: %s' % l[:120]); continue
         try: a, b = (selection(p, x) if os.path.exists(p) else None for p, x in ((q[1], q[3]), (q[2], q[4])))
-        except Exception as e: out.append('SELECTION_CHANGE %s not measured: %s: %s' % (q[0], type(e).__name__, str(e)[:120])); continue      # a report never stops a landing
+        except Exception as e: out.append('SELECTION_CHANGE %s not measured: %s: %s' % (q[0], type(e).__name__, str(e)[:120])); continue      # what cannot be measured never stops a landing
         if a is None or b is None: out.append('SELECTION_CHANGE %s not measured: its function is not found in the %s object' % (q[0], 'HEAD' if a is None else 'new')); continue
         n += 1
         if a == b: same += 1; continue
-        k = kind(q[4])
-        out.append('SELECTION_CHANGE %s %s -> %s %s %s' % (q[0], name(a), name(b), 'stated in ' + FILE if q[0] in lines else 'NOT STATED (%s)' % (k or 'no template and no deleting destructor'), q[4]))
+        k = kind(q[4]); no = 'NOT STATED (%s)' % (k or 'no template and no deleting destructor')
+        if a == 2 and b in (0, 1):      # pick-any -> strong (a function in a section of its own or in the file's .text)
+            if q[0] in strong: used.add(q[0]); said = 'stated in %s (%s)' % (STRONG, strong[q[0]])
+            else: said = no; bad.append('%s: %s goes from pick-any to strong and has no line' % (STRONG, q[0]))
+        else: said = 'stated in ' + FILE if q[0] in lines else no
+        out.append('SELECTION_CHANGE %s %s -> %s %s %s' % (q[0], name(a), name(b), said, q[4]))
+    bad += ['%s: %s: no change from pick-any to strong was measured' % (STRONG, a) for a in sorted(set(strong) - used)]
     for x in out: print(x)
     print('SELECTION_CHANGE summary: %d rows measured, %d unchanged, %d changed, %d not measured' % (n, same, n - same, len(out) - (n - same)))
-    return 0
+    for x in bad: print(x)
+    return 1 if bad else 0
 if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == '--report': sys.exit(report(*sys.argv[2:4]))
     if len(sys.argv) != 4: sys.exit(__doc__)

@@ -298,7 +298,7 @@ def parentless(inc, src2a, ok):
     """the rows of including_rows() that have no changed source left: every row whose source they include went back, so their object is HEAD's again"""
     return sorted(x for x, ps in inc.items() if not any(src2a.get(p) in ok for p in ps))
 
-AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv', 'TEXT_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol; a text constant that becomes a named variable
+AUTHOR_FILES = ('HOME_CHANGE.tsv', 'TO_STRONG.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv', 'TEXT_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol; a text constant that becomes a named variable
 def funclet_kit(d, a, rows, leafeq):
     """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
     far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's files (AUTHOR_FILES)"""

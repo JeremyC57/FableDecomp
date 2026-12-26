@@ -2031,6 +2031,8 @@ Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020
 ## 2026-12-23: every change of a row's COMDAT selection is reported
 Finding of NE4: ten rows of NE3_ITEM_LISTS_1 went from NODUPLICATES to ANY and the gate said nothing, because `home_change.py` measured only the rows that HOME_CHANGE.tsv names. Step 7d now measures every row and prints `SELECTION_CHANGE`
 lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is harmless as long as every other copy is equal, which the new-self check of step 6b has to show.
+- **From pick-any to strong (2026-12-26, proposed by account C):** each such row needs a line in the kit file `TO_STRONG.tsv` (address, reason), else step 7d stops. The reason says why the function was not inline in retail, for example its place among the file's written functions in the PDBs;
+  a function that the type records flag as compiler-generated stays pick-any. 0x00457F73 had landed as strong by mistake (C_DEFTAB_3F).
 - Template functions, members of a class template and deleting destructors (`??_G`, `??_E`) are pick-any by the compiler's own rule: name them in the README, no line in HOME_CHANGE.tsv.
 - Every other row (an inline function of a shared header) is listed in the README with the places where Fable.exe has it inline, and goes into HOME_CHANGE.tsv after the coordinator has put it on the MAY list, as before.
 - To get a row on the MAY list, name the places and run `coordinator/kit/inline_places.py HOME:PLACE,PLACE`. "The place does not call the home" and "the object at the place holds a copy that nothing calls" are no proof: a place that never uses the function looks the same (three rows were accepted by mistake that way on 2026-12-23,
