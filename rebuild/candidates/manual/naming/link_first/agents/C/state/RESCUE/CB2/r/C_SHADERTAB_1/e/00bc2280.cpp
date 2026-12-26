@@ -16,9 +16,9 @@
 //   base; each shader's null-tested `dec ; jne ; call [vt]` release; each CArray's virtual element destructor loop with
 //   `last` in ebx, then `free(start)` behind a null test), and the root destructor is tail-jumped.
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
-#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #define FABLE_RETAIL_CINDEXBUFFER

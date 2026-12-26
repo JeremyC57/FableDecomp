@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionPutOutFires_Alloc_009020b4.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionPutOutFires_Alloc_009020b4.cpp
+index 7be917c..54e5fa6 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionPutOutFires_Alloc_009020b4.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionPutOutFires_Alloc_009020b4.cpp
+@@ -8,6 +8,13 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_MINIONPUTOUTFIRES_PASS27
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_IMPLICIT_CTOR   // R1
++// The deleting destructor of CIntelligentPointer<CThingBuilding> is speed-mode code in Fable.exe (0x0050F3A0), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThingBuilding
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_ISRUNNABLE
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_OVERRIDES
+ #include "engine/CAIStateGroup_MinionPutOutFires.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionPutOutFires::Alloc()

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp b/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
-index 2377920..98c95c2 100644
+index 2377920..d6c9a80 100644
 --- a/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
 +++ b/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
 @@ -10,29 +10,12 @@
@@ -7,7 +7,7 @@ index 2377920..98c95c2 100644
  // CShaderBase vtable store and the `test byte ptr [esp+8],1` free. engine/CVertexShader.h gives the
  // 8-byte {vptr, Data} layout; it is a flat record so the polymorphic model is local.
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
  #include "fable_compiler.h"
 -struct CVertexShaderData {

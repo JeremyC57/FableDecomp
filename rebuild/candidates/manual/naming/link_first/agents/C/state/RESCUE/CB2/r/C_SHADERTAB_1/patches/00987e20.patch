@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp b/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
-index 187bc1e..c32cda3 100644
+index 187bc1e..e68084b 100644
 --- a/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
 +++ b/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
 @@ -7,28 +7,16 @@
@@ -11,7 +11,7 @@ index 187bc1e..c32cda3 100644
 -    void* m_pShader;                               // +0x04
 -    long  m_refCount;                              // +0x08
 -};
-+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 +#include "fable_compiler.h"
 +#include "engine/CPixelShader.h"

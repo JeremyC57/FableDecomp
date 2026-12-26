@@ -3,11 +3,11 @@ TN={'CVtable_012b465c':'the abstract visitor (CVtable_012b465c)'}
 WHY='''The atmosphere system of the audio library (libpk) keeps its sounds, map cells and emitters in typed lists. The list classes derive from `PKCTRKeyedList`, `PKCTRMultiKeyedList` or `PKCTRUnkeyedList`, these from `PKCTRList`, and that from `CTypedListBase`. At HEAD the constructors and destructors stood on small local classes: a table had one slot, or twelve, in place of 17 or 18, and most of the classes had made-up names. C_PKLISTS_2 has landed the names of the functions in the slots and the shared headers. This kit puts the constructors, destructors and deleting destructors on those classes, so VC7.1 writes the tables itself.
 
 The root table 0x012B1AB0 (`CTypedListBase`) is stored by every list destructor: the store is what is left of the base destructors, which are inline and empty.'''
-OUTTEXT='''0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0 0x00C44F80 0x00C46860 0x00C473F0. They are rows of C_PKLISTS_3, C_BANK_CLASS_1, C_SYSTEM_LIST_1 and C_ATMOS_1.
+OUTTEXT='''0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0 0x00C44F80 0x00C46860 0x00C473F0. They are rows of C_PKLISTS_3, C_BANK_CLASS_1 and C_ATMOS_1.
 
 0x012B465C is the table of an abstract visitor. 0x00C37F10 writes both slots of it; its class keeps the landed stand-in name; C_EVENT_LISTS_1 names that as open work.
 
-**Slot 4 of two tables gets its name in C_LISTDEL_1**, which lands directly after this kit: 0x00C2ADF0 in 0x012B4190 and 0x00C2AF00 in 0x012B41D0. These rows write the right function there, but its own row still has a made-up name. VT_ACCEPT.tsv has the lines; account A agreed to them (log, 2026-12-26 00:05 UTC). The two tables do not count as finished before that. Slots 8 and 10 of the lists over `CResourceWorld` have their names since C_RESWORLD_1.'''
+**Slot 4 of two tables gets its name in C_LISTDEL_1**, which lands after this kit: 0x00C2ADF0 in 0x012B4190 and 0x00C2AF00 in 0x012B41D0. These rows write the right function there, but its own row still has a made-up name. VT_ACCEPT.tsv has the lines; account A agreed to them (log, 2026-12-26 00:05 UTC). The two tables do not count as finished before that. Slots 8 and 10 of the lists over `CResourceWorld` have their names since C_RESWORLD_1.'''
 ITEMS=['''## What changes in the code
 
 - **The list classes** are those of the headers of C_PKLISTS_2: libpk/CResourceLists.h, CGridCursorList.h, CEmitterLists.h, CAmbientEmitterList.h, CAmbientSourceList.h, CAmbientTriggerLists.h, CLoadMessageList.h, and libpk/CIndexNodeLists.h and CBankRecordLists.h of C_PKLISTS_1.
@@ -21,7 +21,7 @@ The table 0x012B528C holds 0x00C379F0 and 0x00C37F20. It is stored at one place 
 
 At HEAD 0x00C37BD0 (`CVtable_012b528c`) and 0x00C379F0 (`ForwardToMember_00c379f0`) had made-up names. No PDB and no SDK file has a name for them; the new ones are descriptive and have their lines.''']
 NAMETEXT='''libpk has no PDB record and no RTTI, so the names of its classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. The template names come from C_PKLISTS_1 and C_PKLISTS_2, whose READMEs say what they rest on. No address has two names, and no name stands on two addresses.'''
-HDRTEXT='''New: libpk/CLoadLog.h and libpk/CResourceRegistry.h. libpk/CAmbientSource.h gets one opt-in, FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME, off by default: the constructor, the destructor and the two lists of an ambient source. 0x00C37990 and 0x00C37B90, which build and destroy one, had local classes for it and for the emitter; they stand on the shared headers now. The constructor 0x00C47340 and the destructor 0x00C473F0 get these names as functions in C_PKLISTS_3, which was to bring the switch and uses it from here. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both have landed.'''
+HDRTEXT='''New: libpk/CLoadLog.h and libpk/CResourceRegistry.h. libpk/CAmbientSource.h gets one opt-in, FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME, off by default: the constructor, the destructor and the two lists of an ambient source. 0x00C37990, which builds one, had local classes for it and for the emitter; it stands on the shared headers now. The constructor 0x00C47340 gets this name as a function in C_PKLISTS_3, which was to bring the switch and uses it from here. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both have landed.'''
 FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
 - Fourteen destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
@@ -29,7 +29,7 @@ FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and t
 - Fourteen deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0 0x00C45640 0x00C47CF0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the fourteen by itself, and each is equal to Fable.exe.
 
 0x00C452C0, 0x00C45640 and 0x00C457C0 stood on the list of an editor of account A (ED1); A gave them to account C.'''
-CALLERS='''OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1 and C_PKLISTS_3, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
+CALLERS='''OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1 and C_PKLISTS_3, or unwind rows of them, and those kits rebuild them. Two callers bound the name that a function had at HEAD, 0x00C2BAB0 and 0x00C2BC10; they are rows of this kit and call the new names.
 
 - 0x00C14E40 (C_ATMOS_1): 0x00C2A8C0, 0x00C2BD90
 - 0x00C14F90 (C_ATMOS_1): 0x00C2A9B0, 0x00C2BE10
@@ -54,7 +54,13 @@ CALLERS='''OPEN_CALLERS.tsv names the landed callers that bind another name for 
 - 0x012156B6 (C_PKLISTS_3): 0x00C478D0'''
 OPEN='''0x00C26670 keeps its landed name with the made-up class `T`. At HEAD 0x00C37980 had the same name; it gets its own here, so the name stands on one address now. The table job for the class name `T` renames 0x00C26670.
 
-The tests of 0x00C37990 and 0x00C37B90 are models of the function, as at HEAD.'''
+Three rows call a function by a name that its own row gets in a later kit; at HEAD they called it by another stand-in:
+
+- 0x00C30550 calls 0x00C3B840 as `SSampleHeader::~SSampleHeader`; its row gets the name in C_BANKREC_1.
+- 0x00C37990 calls 0x00C47340 as `CAmbientSource::CAmbientSource`; its row gets the name in C_PKLISTS_3.
+- 0x00C37DA0 calls 0x00C37B90 as `CSoundEmitter::DestroyEntry`; its row gets the name in C_PKLISTS_3, together with its other caller 0x00C2BAD0 and with the destructor 0x00C473F0 that it calls. 0x00C37B90 and 0x00C473F0 have one name each at HEAD, which their callers use, so they change in one kit.
+
+The test of 0x00C37990 is a model of the function, as at HEAD.'''
 SUBJECT='the lists of the atmosphere system and the sound emitter write whole class tables'
 BODY='The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 46 rows get the /EHsc flag of the file they stand in.'
 # MAY54 BEGIN

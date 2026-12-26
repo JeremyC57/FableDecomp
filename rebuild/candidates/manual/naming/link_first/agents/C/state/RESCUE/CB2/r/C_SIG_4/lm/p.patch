@@ -367,8 +367,100 @@ index 665e538..9c783f4 100644
 \ No newline at end of file
 +    FaceTarget = true;
 +}
+diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_ResetStrikeState_008561c0.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_ResetStrikeState_008561c0.cpp
+index fd5d49f..fe9bb05 100644
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_ResetStrikeState_008561c0.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_ResetStrikeState_008561c0.cpp
+@@ -1,38 +1,60 @@
+-// CCombatActionBase::ResetStrikeState() -- clears the strike-event timing, the interrupt/hit flags and the animation stage of a combat action (called at the end of both CCombatActionBase ctors and at the start of CCombatActionBase::Initialise)
+-// Leaf: ResetStrikeState
++// CCombatActionBase::ClearCombatActionVariables() -- clears the strike-event timing, the interrupt/hit flags and the animation stage of a combat action (called at the end of both CCombatActionBase ctors and at the start of CCombatActionBase::Initialise)
++// Leaf: ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008561C0, length 120 bytes (padded to 128), `ret`, no callees.
+ // Catalog label "CV_ChickenKickingScript::Init" is a wrong propagation: the callers are CCombatActionBase::Initialise
+ // (0x00857520) and the CCombatActionBase ctors 0x00857E40 / 0x00857F30 (+ 0x00858030); the stores fit the PDB
+ // CCombatActionBase members 0x14 below their Ego_r.pdb offsets (retail CCreatureActionBase is 0xa8, the retail
+-// StrikeEvents list is the 4-byte sentinel at +0xbc). The real PDB name is not known; "ResetStrikeState" is descriptive.
++// StrikeEvents list is the 4-byte sentinel at +0xbc).
++// Naming (account C, 2026-12-26): Ego_r.pdb 0x00836320 and FableWin.pdb 0x02823F10, protected. In FableWin.exe the constructor 0x02823AE0 (retail
++// 0x00857F30) calls it last, as retail's does; Ego_r.exe has the same stores 0x14 higher, expanded at the end of its constructor. Was ResetStrikeState, a descriptive name.
+ // Layout (retail): LastStrikeEventEndTime +0xc0, StrikeEventInterruptTime +0xc4, StrikeEventResetComboTime +0xc8,
+ // MovementEventInterruptFrame +0xcc (untouched), StrikeSpeedVariationStartTime +0xd0, ...EndTime +0xd4,
+ // nine flags +0xd8..+0xe0, LastAnimStage +0xe4, HitThing +0xe8, HitCreature +0xe9, FrameUpdatePauseFrames +0xec.
+ // Shape: the statements follow retail's store order.
+-class CCombatActionBase { public:
+-    unsigned char _pad00[0xc0];                    // CCreatureActionBase (0xa8) + PTarget/PCameraPoint/PMeleeAbilityDef/StrikeEvents
+-    long  LastStrikeEventEndTime;                  // +0xc0
+-    float StrikeEventInterruptTime;                // +0xc4
+-    float StrikeEventResetComboTime;               // +0xc8
+-    long  MovementEventInterruptFrame;             // +0xcc
+-    float StrikeSpeedVariationStartTime;           // +0xd0
+-    float StrikeSpeedVariationEndTime;             // +0xd4
+-    bool  HasStrikeEventInterrupt;                 // +0xd8
+-    bool  HasStrikeEventResetCombo;                // +0xd9
+-    bool  HasMovementEventInterrupt;               // +0xda
+-    bool  StrikeEventInterruptActive;              // +0xdb
+-    bool  MovementEventInterruptActive;            // +0xdc
+-    bool  PreferredFinalPosSet;                    // +0xdd
+-    bool  HasPerformAction;                        // +0xde
+-    bool  SentMissedEvent;                         // +0xdf
+-    bool  HasResetMeleeCombatAbilityEffects;       // +0xe0
+-    long  LastAnimStage;                           // +0xe4
+-    bool  HitThing;                                // +0xe8
+-    bool  HitCreature;                             // +0xe9
+-    long  FrameUpdatePauseFrames;                  // +0xec
+-    void ResetStrikeState();
+-};
+-void CCombatActionBase::ResetStrikeState()
++// Class (account C, 2026-12-26): the shared headers in place of the local copy.
++#define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++
++void CCombatActionBase::ClearCombatActionVariables()
+ {
+     HasPerformAction = false;
+     StrikeEventInterruptTime = 0.0f;
 diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp
-index 8d0b4b8..776830e 100644
+index 8d0b4b8..6e3df36 100644
 --- a/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp
 +++ b/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp
 @@ -5,10 +5,10 @@
@@ -376,7 +468,7 @@ index 8d0b4b8..776830e 100644
  //   CIntelligentPointer<CThingCreatureBase>.
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00857520, 145 bytes of code (virtual slot 12).
 -// Callees: the combat-state reset @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
-+// Callees: ResetStrikeState @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
++// Callees: ClearCombatActionVariables @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
  //          is propagated), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice through one
  //          `lea ebx,[esi+8]`), CThingCreatureBase::GetAppropriateCombatAnimationFromList(const vector&) @ 0x00666B50,
 -//          CCreatureActionBase::SetAnimation(const CAnimationEntry*, float, float) @ 0x00693030,
@@ -384,7 +476,7 @@ index 8d0b4b8..776830e 100644
  //          CCreatureActionBase::Initialise @ 0x00694D10 (direct base call), virtual IsStrikeAction (slot 15, +0x3c),
  //          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface for type 0x30 = bit 16 of the bitset dword at +0x24),
  //          CTCCombat::SetNextComboChainPos(CCombatActionBase*) @ 0x00734570.
-@@ -46,22 +46,23 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
+@@ -46,22 +46,24 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
      unsigned char _pad04[4];                // +0x04
      CIntelligentPointer<CThingCreatureBase> PCreature;   // +0x08
      unsigned char _pad10[0xa8 - 0x10];
@@ -398,14 +490,15 @@ index 8d0b4b8..776830e 100644
      std::vector<const CAnimationEntry*> CombatAnimations; // +0xf0
      unsigned char _padfc[0x114 - 0xfc];
 -    void ResetCombatState();                // 0x008561C0
-+    void ResetStrikeState();                // 0x008561C0
      virtual void Initialise();
++protected:
++    void ClearCombatActionVariables();      // 0x008561C0
  };
  
  void CCombatActionBase::Initialise()
  {
 -    ResetCombatState();
-+    ResetStrikeState();
++    ClearCombatActionVariables();
      long index = PCreature.Get()->GetAppropriateCombatAnimationFromList(CombatAnimations);
 -    SetAnimation(CombatAnimations[index], -1.0f, 1.0f);
 +    SetAnimation(*CombatAnimations[index], -1.0f, 1.0f);
@@ -413,7 +506,7 @@ index 8d0b4b8..776830e 100644
      if (IsStrikeAction()) {
          CTCCombat* pCombat;
 diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
-index 1a16ed1..e54db6a 100644
+index 1a16ed1..b420089 100644
 --- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
 +++ b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
 @@ -1,106 +1,68 @@
@@ -427,8 +520,8 @@ index 1a16ed1..e54db6a 100644
  //          @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10, malloc @ 0x00BFEA0E
 -//          (the STLport list header node), the strike-state initialiser @ 0x008561C0 (manifest "CV_ChickenKickingScript::Init"
 -//          is propagated; it is a CCombatActionBase member).
-+//          (the STLport list header node), ResetStrikeState @ 0x008561C0 (manifest "CV_ChickenKickingScript::Init"
-+//          is propagated; it is a CCombatActionBase member; its name is descriptive).
++//          (the STLport list header node), ClearCombatActionVariables @ 0x008561C0 (manifest "CV_ChickenKickingScript::Init"
++//          is propagated).
  // Vtables: CIntelligentPointer<CThing> 0x01238C6C, CIntelligentPointer<const CThing> 0x01237F1C.
  // Layout (retail; Ego_r.pdb names, STLport list = 4 bytes and vector = 12): PTarget +0xa8, PCameraPoint +0xb0,
  //          PMeleeAbilityDef +0xb8, StrikeEvents +0xbc, SentMissedEvent +0xdf, HasResetMeleeCombatAbilityEffects +0xe0,
@@ -442,11 +535,11 @@ index 1a16ed1..e54db6a 100644
 -extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 -class CThing;
 -class CThingCreatureBase;
-+//          GetPItem, destroyed) and calls ResetStrikeState.
++//          GetPItem, destroyed) and calls ClearCombatActionVariables.
 +// Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table 0x01259E44 has retail's 81 slots.
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_RESETSTRIKESTATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 +#define FABLE_RETAIL_CCHARSTRING
@@ -576,10 +669,10 @@ index 1a16ed1..e54db6a 100644
 -}
 \ No newline at end of file
 +    PTarget = CIntelligentPointer<CThing>(0);
-+    ResetStrikeState();
++    ClearCombatActionVariables();
 +}
 diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857f30.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857f30.cpp
-index 04faf22..0406392 100644
+index 04faf22..779a122 100644
 --- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857f30.cpp
 +++ b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857f30.cpp
 @@ -1,110 +1,67 @@
@@ -592,7 +685,7 @@ index 04faf22..0406392 100644
 +// Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, const CSoundPair&, long, long) @ 0x00693C70,
  //          CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10,
 -//          malloc @ 0x00BFEA0E (the STLport list header node), the strike-state initialiser @ 0x008561C0.
-+//          malloc @ 0x00BFEA0E (the STLport list header node), ResetStrikeState @ 0x008561C0 (descriptive name).
++//          malloc @ 0x00BFEA0E (the STLport list header node), ClearCombatActionVariables @ 0x008561C0.
  // Vtables: CIntelligentPointer<CThing> 0x01238C6C, CIntelligentPointer<const CThing> 0x01237F1C.
  // Layout (retail 0x114 bytes; Ego_r.pdb names, STLport list = 4 bytes and vector = 12): PTarget +0xa8, PCameraPoint +0xb0,
  //          PMeleeAbilityDef +0xb8, StrikeEvents +0xbc, SentMissedEvent +0xdf, HasResetMeleeCombatAbilityEffects +0xe0,
@@ -608,7 +701,7 @@ index 04faf22..0406392 100644
 +// Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table 0x01259E44 has retail's 81 slots.
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_RESETSTRIKESTATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 +#define FABLE_RETAIL_CCHARSTRING
@@ -744,10 +837,10 @@ index 04faf22..0406392 100644
 -}
 \ No newline at end of file
 +    PTarget = CIntelligentPointer<CThing>(&target);
-+    ResetStrikeState();
++    ClearCombatActionVariables();
 +}
 diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00858030.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00858030.cpp
-index 861c9cb..c73f411 100644
+index 861c9cb..91c9b55 100644
 --- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00858030.cpp
 +++ b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00858030.cpp
 @@ -5,109 +5,66 @@
@@ -758,7 +851,7 @@ index 861c9cb..c73f411 100644
 +// Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, const CSoundPair&, long, long) @ 0x00693C70,
  //          CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10,
 -//          malloc @ 0x00BFEA0E (the STLport list header node), the strike-state initialiser @ 0x008561C0.
-+//          malloc @ 0x00BFEA0E (the STLport list header node), ResetStrikeState @ 0x008561C0 (descriptive name).
++//          malloc @ 0x00BFEA0E (the STLport list header node), ClearCombatActionVariables @ 0x008561C0.
  // Vtables: CIntelligentPointer<CThing> 0x01238C6C, CIntelligentPointer<const CThing> 0x01237F1C.
  // Layout (retail 0x114 bytes; Ego_r.pdb names, STLport list = 4 bytes and vector = 12): PTarget +0xa8, PCameraPoint +0xb0,
  //          PMeleeAbilityDef +0xb8, StrikeEvents +0xbc, SentMissedEvent +0xdf, HasResetMeleeCombatAbilityEffects +0xe0,
@@ -774,7 +867,7 @@ index 861c9cb..c73f411 100644
 +// Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table 0x01259E44 has retail's 81 slots.
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_RESETSTRIKESTATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 +#define FABLE_RETAIL_CCHARSTRING
@@ -909,7 +1002,7 @@ index 861c9cb..c73f411 100644
 -}
 \ No newline at end of file
 +    PTarget = CIntelligentPointer<CThing>(0);
-+    ResetStrikeState();
++    ClearCombatActionVariables();
 +}
 diff --git a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
 index 1032235..5957ae4 100644
@@ -1734,3 +1827,233 @@ index cfc1f3d..7fd69da 100644
 +void* ReferenceConstructor(CThingCreatureBase& owner, CThing& thing) { return new CCreatureAction_IceTrollIcicleAttack(owner, thing); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes it out of line
 +}
 +#pragma inline_depth()
+diff --git a/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp b/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp
+--- a/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp
++++ b/rebuild/tests/00/85/CCombatActionBase_ResetStrikeState_008561c0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x008561c0: CCombatActionBase::ResetStrikeState: timings, flags and stage reset
++// Behaviour test for 0x008561c0: CCombatActionBase::ClearCombatActionVariables: timings, flags and stage reset
+ // The reconstructed logic runs over a host model of the retail classes and callees.
+ #include <cstdio>
+ #include <cstring>
+diff --git a/rebuild/tests/00/85/CCombatActionBase_Initialise_00857520_test.cpp b/rebuild/tests/00/85/CCombatActionBase_Initialise_00857520_test.cpp
+--- a/rebuild/tests/00/85/CCombatActionBase_Initialise_00857520_test.cpp
++++ b/rebuild/tests/00/85/CCombatActionBase_Initialise_00857520_test.cpp
+@@ -10,13 +10,13 @@
+ static int g_reset = 0, g_baseInit = 0;
+ class CCombatActionBase { public:
+     CCreature* creature; const CAnimationEntry* anims[3]; const CAnimationEntry* played; float blend, speed; bool strike;
+-    void ResetCombatState() { ++g_reset; }
++    void ClearCombatActionVariables() { ++g_reset; }
+     void SetAnimation(const CAnimationEntry* e, float b, float s) { played = e; blend = b; speed = s; }
+     void BaseInitialise() { ++g_baseInit; }
+     bool IsStrikeAction() { return strike; }
+     void Initialise()
+     {
+-        ResetCombatState();
++        ClearCombatActionVariables();
+         long index = creature->GetAppropriateCombatAnimationFromList(anims);
+         SetAnimation(*(anims + index), -1.0f, 1.0f);
+         BaseInitialise();
+diff --git a/rebuild/tests/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90_test.cpp b/rebuild/tests/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90_test.cpp
+--- a/rebuild/tests/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90_test.cpp
++++ b/rebuild/tests/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90_test.cpp
+@@ -5,6 +5,8 @@
+ // under the row's own spellings and record what they receive, so the test asserts the literal; a mutated literal fails.
+ // NF541 (2026-11-30): the constructor declaration follows the row's PDB self (owner by reference, the other creature a
+ //   CThingCreatureBase pointer); the asserts are unchanged.
++// Account C (2026-12-26): the base constructor 0x00857F30 takes owner and target by reference, as in the PDBs. The row's class table now names
++//   all 81 virtual functions; those the test does not call are traps at the end of the fixtures. The asserts are unchanged.
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdlib.h>
+@@ -22,7 +24,7 @@
+ class CCombatActionBase { public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);
++    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);
+     void SetCombatAnimation(const CCharString&);
+ };
+ class CCombatAction_FallStunned : public CCombatActionBase { public:
+@@ -35,12 +37,177 @@
+ CCharString::~CCharString() { }
+ void CCombatActionBase::v00() { }
+ void CCombatAction_FallStunned::v00() { }
+-CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing* target, long actionCode, const CSoundPair& sound)
+-{ g_target = target; g_code = actionCode; if (sound.FirstSound || sound.LastSound) g_bad = 1; }
++CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing& target, long actionCode, const CSoundPair& sound)
++{ g_target = &target; g_code = actionCode; if (sound.FirstSound || sound.LastSound) g_bad = 1; }
+ void CCombatActionBase::SetCombatAnimation(const CCharString& name) { strcpy(g_anim, name.PStringData->Data.PData); }
+ // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
+ // symbol reads a zeroed buffer.
+-// (none)
++extern "C" void __cdecl NF420Trap0() { NF420TrapHit("?GetDamageMultiplier@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetDamageMultiplier@CCombatActionBase@@UBEMXZ=_NF420Trap0")
++extern "C" void __cdecl NF420Trap1() { NF420TrapHit("?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ=_NF420Trap1")
++extern "C" void __cdecl NF420Trap2() { NF420TrapHit("?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ=_NF420Trap2")
++extern "C" void __cdecl NF420Trap3() { NF420TrapHit("?IsToHitProneThings@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToHitProneThings@CCombatActionBase@@UBE_NXZ=_NF420Trap3")
++extern "C" void __cdecl NF420Trap4() { NF420TrapHit("?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ=_NF420Trap4")
++extern "C" void __cdecl NF420Trap5() { NF420TrapHit("?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ=_NF420Trap5")
++extern "C" void __cdecl NF420Trap6() { NF420TrapHit("?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ=_NF420Trap6")
++extern "C" void __cdecl NF420Trap7() { NF420TrapHit("?IsToFaceTarget@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToFaceTarget@CCombatActionBase@@UBE_NXZ=_NF420Trap7")
++extern "C" void __cdecl NF420Trap8() { NF420TrapHit("?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ=_NF420Trap8")
++extern "C" void __cdecl NF420Trap9() { NF420TrapHit("?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ=_NF420Trap9")
++extern "C" void __cdecl NF420Trap10() { NF420TrapHit("?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ=_NF420Trap10")
++extern "C" void __cdecl NF420Trap11() { NF420TrapHit("?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ=_NF420Trap11")
++extern "C" void __cdecl NF420Trap12() { NF420TrapHit("?OnAnimationLoaded@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?OnAnimationLoaded@CCombatActionBase@@MAEXXZ=_NF420Trap12")
++extern "C" void __cdecl NF420Trap13() { NF420TrapHit("?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ=_NF420Trap13")
++extern "C" void __cdecl NF420Trap14() { NF420TrapHit("?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ=_NF420Trap14")
++extern "C" void __cdecl NF420Trap15() { NF420TrapHit("?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ=_NF420Trap15")
++extern "C" void __cdecl NF420Trap16() { NF420TrapHit("?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ=_NF420Trap16")
++extern "C" void __cdecl NF420Trap17() { NF420TrapHit("?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ=_NF420Trap17")
++extern "C" void __cdecl NF420Trap18() { NF420TrapHit("?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ=_NF420Trap18")
++extern "C" void __cdecl NF420Trap19() { NF420TrapHit("?InitialiseActionMovement@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?InitialiseActionMovement@CCombatActionBase@@MAEXXZ=_NF420Trap19")
++extern "C" void __cdecl NF420Trap20() { NF420TrapHit("?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ=_NF420Trap20")
++extern "C" void __cdecl NF420Trap21() { NF420TrapHit("?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ=_NF420Trap21")
++extern "C" void __cdecl NF420Trap22() { NF420TrapHit("?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ=_NF420Trap22")
++extern "C" void __cdecl NF420Trap23() { NF420TrapHit("?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ=_NF420Trap23")
++extern "C" void __cdecl NF420Trap24() { NF420TrapHit("?FrameUpdate@CCombatActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?FrameUpdate@CCombatActionBase@@UAEXXZ=_NF420Trap24")
++extern "C" void __cdecl NF420Trap25() { NF420TrapHit("?PreventSneaking@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?PreventSneaking@CCreatureActionBase@@UBE_NXZ=_NF420Trap25")
++extern "C" void __cdecl NF420Trap26() { NF420TrapHit("?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ=_NF420Trap26")
++extern "C" void __cdecl NF420Trap27() { NF420TrapHit("?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ=_NF420Trap27")
++extern "C" void __cdecl NF420Trap28() { NF420TrapHit("?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ=_NF420Trap28")
++extern "C" void __cdecl NF420Trap29() { NF420TrapHit("?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z"); }
++#pragma comment(linker, "/alternatename:?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z=_NF420Trap29")
++extern "C" void __cdecl NF420Trap30() { NF420TrapHit("?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ=_NF420Trap30")
++extern "C" void __cdecl NF420Trap31() { NF420TrapHit("?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ=_NF420Trap31")
++extern "C" void __cdecl NF420Trap32() { NF420TrapHit("?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ=_NF420Trap32")
++extern "C" void __cdecl NF420Trap33() { NF420TrapHit("?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ=_NF420Trap33")
++extern "C" void __cdecl NF420Trap34() { NF420TrapHit("?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ=_NF420Trap34")
++extern "C" void __cdecl NF420Trap35() { NF420TrapHit("?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ=_NF420Trap35")
++extern "C" void __cdecl NF420Trap36() { NF420TrapHit("?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ"); }
++#pragma comment(linker, "/alternatename:?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ=_NF420Trap36")
++extern "C" void __cdecl NF420Trap37() { NF420TrapHit("?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z"); }
++#pragma comment(linker, "/alternatename:?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z=_NF420Trap37")
++extern "C" void __cdecl NF420Trap38() { NF420TrapHit("?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z=_NF420Trap38")
++extern "C" void __cdecl NF420Trap39() { NF420TrapHit("?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z=_NF420Trap39")
++extern "C" void __cdecl NF420Trap40() { NF420TrapHit("?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z"); }
++#pragma comment(linker, "/alternatename:?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z=_NF420Trap40")
++extern "C" void __cdecl NF420Trap41() { NF420TrapHit("?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ=_NF420Trap41")
++extern "C" void __cdecl NF420Trap42() { NF420TrapHit("?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ=_NF420Trap42")
++extern "C" void __cdecl NF420Trap43() { NF420TrapHit("?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ=_NF420Trap43")
++extern "C" void __cdecl NF420Trap44() { NF420TrapHit("?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ=_NF420Trap44")
++extern "C" void __cdecl NF420Trap45() { NF420TrapHit("?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ=_NF420Trap45")
++extern "C" void __cdecl NF420Trap46() { NF420TrapHit("?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ=_NF420Trap46")
++extern "C" void __cdecl NF420Trap47() { NF420TrapHit("?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ=_NF420Trap47")
++extern "C" void __cdecl NF420Trap48() { NF420TrapHit("?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ=_NF420Trap48")
++extern "C" void __cdecl NF420Trap49() { NF420TrapHit("?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ=_NF420Trap49")
++extern "C" void __cdecl NF420Trap50() { NF420TrapHit("?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ=_NF420Trap50")
++extern "C" void __cdecl NF420Trap51() { NF420TrapHit("?IsBlockable@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsBlockable@CCombatActionBase@@MBE_NXZ=_NF420Trap51")
++extern "C" void __cdecl NF420Trap52() { NF420TrapHit("?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z"); }
++#pragma comment(linker, "/alternatename:?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z=_NF420Trap52")
++extern "C" void __cdecl NF420Trap53() { NF420TrapHit("?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ=_NF420Trap53")
++extern "C" void __cdecl NF420Trap54() { NF420TrapHit("?IsQueuable@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsQueuable@CCreatureActionBase@@UBE_NXZ=_NF420Trap54")
++extern "C" void __cdecl NF420Trap55() { NF420TrapHit("?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z"); }
++#pragma comment(linker, "/alternatename:?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z=_NF420Trap55")
++extern "C" void __cdecl NF420Trap56() { NF420TrapHit("?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ=_NF420Trap56")
++extern "C" void __cdecl NF420Trap57() { NF420TrapHit("?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ"); }
++#pragma comment(linker, "/alternatename:?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ=_NF420Trap57")
++extern "C" void __cdecl NF420Trap58() { NF420TrapHit("?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ=_NF420Trap58")
++extern "C" void __cdecl NF420Trap59() { NF420TrapHit("?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ=_NF420Trap59")
++extern "C" void __cdecl NF420Trap60() { NF420TrapHit("?IsBlockCounter@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsBlockCounter@CCombatActionBase@@MBE_NXZ=_NF420Trap60")
++extern "C" void __cdecl NF420Trap61() { NF420TrapHit("?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ=_NF420Trap61")
++extern "C" void __cdecl NF420Trap62() { NF420TrapHit("?IsVitalStrike@CCombatActionBase@@MBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsVitalStrike@CCombatActionBase@@MBE_NXZ=_NF420Trap62")
++extern "C" void __cdecl NF420Trap63() { NF420TrapHit("?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ=_NF420Trap63")
++extern "C" void __cdecl NF420Trap64() { NF420TrapHit("?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ=_NF420Trap64")
++extern "C" void __cdecl NF420Trap65() { NF420TrapHit("?IsStrikeAction@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsStrikeAction@CCombatActionBase@@UBE_NXZ=_NF420Trap65")
++extern "C" void __cdecl NF420Trap66() { NF420TrapHit("?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ=_NF420Trap66")
++extern "C" void __cdecl NF420Trap67() { NF420TrapHit("?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z"); }
++#pragma comment(linker, "/alternatename:?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z=_NF420Trap67")
++extern "C" void __cdecl NF420Trap68() { NF420TrapHit("?Initialise@CCombatAction_FallStunned@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?Initialise@CCombatAction_FallStunned@@UAEXXZ=_NF420Trap68")
++extern "C" void __cdecl NF420Trap69() { NF420TrapHit("?Clone@CCombatAction_FallStunned@@UBEPAVCCreatureActionBase@@XZ"); }
++#pragma comment(linker, "/alternatename:?Clone@CCombatAction_FallStunned@@UBEPAVCCreatureActionBase@@XZ=_NF420Trap69")
++extern "C" void __cdecl NF420Trap70() { NF420TrapHit("?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ=_NF420Trap70")
++extern "C" void __cdecl NF420Trap71() { NF420TrapHit("?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ=_NF420Trap71")
++extern "C" void __cdecl NF420Trap72() { NF420TrapHit("?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ=_NF420Trap72")
++extern "C" void __cdecl NF420Trap73() { NF420TrapHit("?GetAnimationIndex@CCombatActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimationIndex@CCombatActionBase@@UBEJXZ=_NF420Trap73")
++extern "C" void __cdecl NF420Trap74() { NF420TrapHit("?GetAnimDelayTime@CCombatActionBase@@UBEJXZ"); }
++#pragma comment(linker, "/alternatename:?GetAnimDelayTime@CCombatActionBase@@UBEJXZ=_NF420Trap74")
++extern "C" void __cdecl NF420Trap75() { NF420TrapHit("?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ"); }
++#pragma comment(linker, "/alternatename:?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ=_NF420Trap75")
++extern "C" void __cdecl NF420Trap76() { NF420TrapHit("?FinishAction@CCombatActionBase@@MAEXXZ"); }
++#pragma comment(linker, "/alternatename:?FinishAction@CCombatActionBase@@MAEXXZ=_NF420Trap76")
++extern "C" void __cdecl NF420Trap77() { NF420TrapHit("?PerformAction@CCombatActionBase@@UAEXXZ"); }
++#pragma comment(linker, "/alternatename:?PerformAction@CCombatActionBase@@UAEXXZ=_NF420Trap77")
++extern "C" void __cdecl NF420Trap78() { NF420TrapHit("?EditUpdate@CCreatureActionBase@@UAEXM@Z"); }
++#pragma comment(linker, "/alternatename:?EditUpdate@CCreatureActionBase@@UAEXM@Z=_NF420Trap78")
++extern "C" void __cdecl NF420Trap79() { NF420TrapHit("?Validate@CBaseObject@@UBEXXZ"); }
++#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_NF420Trap79")
++extern "C" void __cdecl NF420Trap80() { NF420TrapHit("??_GCCombatAction_FallStunned@@UAEPAXI@Z"); }
++#pragma comment(linker, "/alternatename:??_GCCombatAction_FallStunned@@UAEPAXI@Z=_NF420Trap80")
++extern "C" void __cdecl NF420Trap81() { NF420TrapHit("??_ECCombatAction_FallStunned@@UAEPAXI@Z"); }
++#pragma comment(linker, "/alternatename:??_ECCombatAction_FallStunned@@UAEPAXI@Z=_NF420Trap81")
++extern "C" void __cdecl NF420Trap82() { NF420TrapHit("??1CCombatActionBase@@UAE@XZ"); }
++#pragma comment(linker, "/alternatename:??1CCombatActionBase@@UAE@XZ=_NF420Trap82")
+ int main()
+ {
+     static double raw[0x118 / 8]; CThingCreatureBase owner; CThingCreatureBase other;

@@ -11,7 +11,7 @@
 // CShaderBase vtable store and the `test byte ptr [esp+8],1` free. engine/CVertexShader.h gives the
 // 8-byte {vptr, Data} layout; it is a flat record so the polymorphic model is local.
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_compiler.h"
 #include "engine/CVertexShader.h"

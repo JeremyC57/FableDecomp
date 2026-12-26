@@ -6,7 +6,7 @@
 // destructor is inlined (`mov ecx,[esi+10h] ; test ; mov [esi+0Ch],CVertexShader ; je ; dec [ecx+10h] ; jne ; call [eax]`), then the base destructor.
 // The chunk label "vector deleting destructor" is wrong: there is no flag test; this is the plain destructor.
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_compiler.h"
 #include "engine/CShaderBase.h"

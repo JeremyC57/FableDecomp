@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSummonerSummon_Alloc_00902d5b.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSummonerSummon_Alloc_00902d5b.cpp
+index 78b6d1b..4837e02 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupSummonerSummon_Alloc_00902d5b.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupSummonerSummon_Alloc_00902d5b.cpp
+@@ -9,6 +9,11 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_SUMMONERSUMMON_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_SUMMONERSUMMON_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_SUMMONERSUMMON_IMPLICIT_CTOR   // R1
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_SummonerSummon.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_SummonerSummon::Alloc()

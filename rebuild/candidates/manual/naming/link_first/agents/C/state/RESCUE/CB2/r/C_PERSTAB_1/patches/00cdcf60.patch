@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/cd/unattributed_TransferOutCTransferableLong009e2560_00cdcf60.cpp b/rebuild/src/compiled/00/cd/unattributed_TransferOutCTransferableLong009e2560_00cdcf60.cpp
+index dfe5cb9..5ff3647 100644
+--- a/rebuild/src/compiled/00/cd/unattributed_TransferOutCTransferableLong009e2560_00cdcf60.cpp
++++ b/rebuild/src/compiled/00/cd/unattributed_TransferOutCTransferableLong009e2560_00cdcf60.cpp
+@@ -1,29 +1,24 @@
+-// CTransferableLong_009e2560::vfunc_0(CPersistContext*, long) -- copies the target dword into a local and hands it to the __fastcall helper 0x009E2560
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDCF60, oracle length 30 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov eax,[ecx+0x4] ; mov ecx,[eax] ; lea edx,[esp] ; mov [esp],ecx ; mov ecx,[esp+8] ; push edx ; mov edx,[esp+10h] ; call TransferOut ; pop ecx ; ret 8
+-// Persist write hook of a four-byte transferable component: the dword behind the target
+-// pointer at +0x4 is copied into a stack local whose address goes to the __fastcall helper
+-// @ 0x009E2560 (context in ecx, the dword second parameter in edx, &local on the stack).
+-// The manifest label (`CPersistContext_TransferableComponent::vfunc_0`) is propagated; the
+-// class is named by the helper. One of 15 bodies of this shape.
+-class CPersistContext;
+-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+-//   the value pushed by reference). Was the free stand-in `TransferOut_009e2560`; bytes unchanged.
+-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
++// CPersistContext_TransferableComponent<EPlaceInHeroSouls>::TransferOut(CPersistContext& context, CCharString& out) -- writes *Object as a long through CPersistTraitsSLONG::TransferOut
++// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CDCF60, 30 bytes, thiscall, `ret 8`.
++// Identity: slot 0 of the component table that the landed CPersistContext::Transfer<EPlaceInHeroSouls> 0x00CDCDD0 stores. The row had a made-up class before.
++// Callee: CPersistTraitsSLONG::TransferOut 0x009E2560 (__fastcall: context ecx, out edx, the value by reference).
++// Class (account C, 2026-12-26): the shared engine/CPersistContext_TransferableComponent.h in place of a local copy; TransferOut and TransferIn are private there, as in the PDBs.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
+ #include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableComponent.h"
++#include "engine/CQ_SunnyvaleMasterData.h"
+ 
+-struct CTransferableLong_009e2560 {
+-    virtual void v00();
+-    long* m_pValue;                        // +0x4
+-    virtual void TransferOut(CPersistContext* context, long name);
+-};
+-
+-void CTransferableLong_009e2560::TransferOut(CPersistContext* context, long name)
++template <class T>
++void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
+ {
+-    long value = *m_pValue;
+-    CPersistTraitsSLONG::TransferOut(*context, *(CCharString*)name, value);
+-}
+\ No newline at end of file
++    long value = (long)*Object;
++    CPersistTraitsSLONG::TransferOut(context, out, value);
++}
++
++template void CPersistContext_TransferableComponent<EPlaceInHeroSouls>::TransferOut(CPersistContext& context, CCharString& out);

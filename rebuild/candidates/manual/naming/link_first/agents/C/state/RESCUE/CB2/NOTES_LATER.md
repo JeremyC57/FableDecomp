@@ -30,3 +30,11 @@ OTHER group (main 03:08): 0x00995F50, class table 0x0123675C: first slot made up
 - (A, 26 Dec, E4_VARS_2) PDB names of variables, to be used when a kit touches one of these rows anyway: 0x013D2880 GEnableSIMD (00a9d750 00aa0fa0 00aa2110; switch in CMatrix4x4AlignedSSE.h); 0x013B86A0 CMainGameComponent::PMainGameComponent (00542140 0095f9a0); 0x013BC870 CThreadedFile::Manager (0098f0e0 0098f370, tables 0x0122A4D0 0x01223D20); 0x013B8A04 CTCGraphicAppearance::PMeshBank (004be170 004be2c0); 0x0129CB44 NAVIGATOR_TYPE_FLYER (004a6e30, with 004a9260); 0x0129AAF4 CCharString::NullChar (00404720 009eb2c0 005dcf70 009eb590 00995f50).
 C_SHADERBASE_1: must_rows.txt = 4 rows that main wants in its row list (03:3x, C_PRIMTAB_2 access stop)
 C_SHADERBASE_1 (A's condition, 26 Dec 03:4x): its README row list names 00b8b630 as 'protected before' (it had the PDBs' letter until C_PRIMTAB_2).
+
+- 2026-12-26: landed rows 00b898d0 00b90270 00b99d90 00babb50 00bba480 00bc5420 (C_PRIMTAB_1/_5) define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY / ..CPIXELSHADER.. , which no header knows. Harmless; never use these two names for a new switch (own functions of 00babb50 and 00bba480 change with it). Take the dead lines out when the rows are touched.
+
+- C_AISTATE_2 after the move of 00902fe8 to C_AISTATE_4 (2026-12-26): take the constructor out of BODY, table lines and counts in rd.py, and the header edit of engine/CAIStateGroup_JackOfBladesBase.h out of inc once C_AISTATE_4 has landed (16 rows).
+engine/CEngineInternalPrimitiveBase.h changes with E4_CALLS_2 (A's gate, 26 Dec): take the head's text before in/O_PT3 is used (C_OTHTAB_3).
+00995f50: 0x0129AAF4 is CCharString::NullChar (landed name since E4_CALLS_2); use it when you build that row.
+00903265	C_R3PLAIN_3: now a row of C_AISTATE_4 (its real name is ~CAIStateGroup_JackOfBladesStage1); take it out of all lists before the kit is cut again
+009621f0	C_SIG_4 left it: table 0x012960C4 has 13 slots with wrong slots 0-3 and an own ??_G that differs; lower address than 00962920, so link.exe may keep it. main 2026-12-26: cure with C_AISTATE_1/_2: unit way (Update and constructor in one source, FableWin order). Four forms on the shared header failed (register order at the distance test; output object of the brain)

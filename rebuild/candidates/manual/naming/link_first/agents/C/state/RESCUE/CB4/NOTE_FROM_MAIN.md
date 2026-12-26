@@ -27,3 +27,4 @@ Scripted controls are one group (main, 2026-12-25): tables 012659c8 0128d760 012
 main, 23:58 UTC 25 Dec: CB2 takes over your table kits (C_SIG_4, C_PRIMTAB_2/3/4, C_DEFTAB_3F/3G/10, C_SHADERTAB_1, C_OTHTAB_1/2/3, C_OPINIONVEC_1, C_CPERSIST_1) from copies of your drafts; your in/ folder stays as it is. Before you build anything again, ask main which are left.
 main, 00:04 UTC: correction: CB1 has the C_DEFTAB kits and C_CPERSIST_1; CB2 has the rest of the list above.
 main, 2026-12-26 00:33 UTC: C_ALLOC_2 must be cut again: A's editor ED4 may change 0046c294 004e9caa 004e9cba 004eb02f.
+engine/CEngineInternalPrimitiveBase.h changes with E4_CALLS_2 (A's gate, 26 Dec): take the head's text before in/O_PT3 is used (C_OTHTAB_3).

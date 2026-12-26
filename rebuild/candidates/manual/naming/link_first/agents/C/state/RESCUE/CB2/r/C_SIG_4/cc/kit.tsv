@@ -3,6 +3,7 @@
 0066a880	?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ
 00693dc0	??0CCreatureActionBase@@IAE@JJ@Z
 0074dac0	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008561c0	?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ
 00857520	?Initialise@CCombatActionBase@@UAEXXZ
 00857e40	??0CCombatActionBase@@IAE@J@Z
 00857f30	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z

@@ -75,3 +75,7 @@
 0091e970	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 0094b730	?IsPubTime@CAIStateGroup_SitInPub@@ABE_NXZ
 00958720	?IsRunnable@CAIStateGroup_MinionReactToTrespassing@@UAE_NXZ
+00902fe8	??0CAIStateGroup_JackOfBladesBase@@QAE@XZ
+0090190f	??1CAIStateGroup_Thunder@@UAE@XZ
+00903265	??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ
+00903456	??1CAIStateGroup_ScorpionKing@@UAE@XZ

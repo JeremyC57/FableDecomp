@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00858030, 244 bytes (`ret 0Ch`). Own vtable 0x01259E44.
 // Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, const CSoundPair&, long, long) @ 0x00693C70,
 //          CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10,
-//          malloc @ 0x00BFEA0E (the STLport list header node), ResetStrikeState @ 0x008561C0 (descriptive name).
+//          malloc @ 0x00BFEA0E (the STLport list header node), ClearCombatActionVariables @ 0x008561C0.
 // Vtables: CIntelligentPointer<CThing> 0x01238C6C, CIntelligentPointer<const CThing> 0x01237F1C.
 // Layout (retail 0x114 bytes; Ego_r.pdb names, STLport list = 4 bytes and vector = 12): PTarget +0xa8, PCameraPoint +0xb0,
 //          PMeleeAbilityDef +0xb8, StrikeEvents +0xbc, SentMissedEvent +0xdf, HasResetMeleeCombatAbilityEffects +0xe0,
@@ -19,7 +19,7 @@
 // Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table 0x01259E44 has retail's 81 slots.
 #define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_RESETSTRIKESTATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 #define FABLE_RETAIL_CCHARSTRING
@@ -66,5 +66,5 @@ CCombatActionBase::CCombatActionBase(CThingCreatureBase& creature, long priority
     , LastWeaponUsedInStrike(0)
 {
     PTarget = CIntelligentPointer<CThing>(0);
-    ResetStrikeState();
+    ClearCombatActionVariables();
 }

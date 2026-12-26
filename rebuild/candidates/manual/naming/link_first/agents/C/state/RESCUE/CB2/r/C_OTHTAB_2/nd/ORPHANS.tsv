@@ -29,7 +29,10 @@ symbol	row	use	verdict
 ?CalcCachedAnims@CAnimateThing@@ABEXXZ	0070fe30	defines	ORPHAN
 ?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	0070e2a0	defines	ORPHAN
 ?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	0070fe30	defines	ORPHAN
-?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	01229630	defines	ORPHAN
+?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z	0070e2a0	defines	ORPHAN
+?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z	0070fe30	defines	ORPHAN
+?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z	0070e2a0	defines	ORPHAN
+?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z	0070fe30	defines	ORPHAN
 ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	007ee7e0	references	ORPHAN
 ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	007ee870	references	ORPHAN
 ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	007eea80	references	ORPHAN

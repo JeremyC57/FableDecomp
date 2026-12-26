@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
-index 2cdfbfc..be72871 100644
+index 2cdfbfc..abbbf2c 100644
 --- a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
 +++ b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
 @@ -8,30 +8,17 @@
@@ -14,7 +14,7 @@ index 2cdfbfc..be72871 100644
 -    long  m_refCount;                              // +0x10
 -};
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 +#include "fable_compiler.h"
 +#include "engine/CVertexShader.h"

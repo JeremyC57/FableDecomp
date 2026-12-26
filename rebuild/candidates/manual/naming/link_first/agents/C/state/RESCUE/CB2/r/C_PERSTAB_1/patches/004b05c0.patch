@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp
+index a35ad37..16ee3d3 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_INT_BINARYIN   // the copy of Transfer<int> stores nothing into the traits object, as its home 0x004B8D70
+ #include "fable_string.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/CPersistContext.h"

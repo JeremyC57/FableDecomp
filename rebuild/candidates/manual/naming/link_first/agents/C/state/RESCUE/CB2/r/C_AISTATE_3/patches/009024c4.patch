@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp
+index 07ac015..c011c0b 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp
+@@ -9,6 +9,8 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_CLASS
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_IMPLICIT_CTOR   // R1
++#define FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_OVERRIDES
+ #include "engine/CAIStateGroup_WorkSawingWood.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_WorkSawingWood::Alloc()

@@ -12,7 +12,6 @@
 // its own vtable store through the member's address register edi). PDB layout (sizeof 0xA8): the five
 // pointers at +0x14..+0x34, then SeatIndex, Pos, RHSet and the bar state (C3DVector / CRightHandedSet have
 // no constructor code). The engine has no CAIStateGroup_GoToPub header: local model from the PDB layout.
-#pragma optimize("s", on)
 
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_GoToPub::Alloc 0x00902582 writes it, together with
 //   the class table, so this row includes that file and has no code of its own.

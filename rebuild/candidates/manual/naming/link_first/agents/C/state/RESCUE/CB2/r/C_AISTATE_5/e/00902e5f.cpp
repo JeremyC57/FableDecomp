@@ -12,6 +12,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
 #define FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING_ALLOC_DECLS
 #define FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING_IMPLICIT_CTOR   // R1
+#define FABLE_RETAIL_CAISTATEGROUP_HOVERMOVEMENTBASE_INLINE_DTOR
+// The deleting destructor of CIntelligentPointer<const CThingGameObject> is speed-mode code in Fable.exe (0x0069BAF0), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#include "rebuild_abi.h"
+class CThingGameObject;
+#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
+#define FABLE_SPEED_DELETING_DTOR_ITEM const CThingGameObject
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_HoverWanderAroundThing.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_HoverWanderAroundThing::Alloc()

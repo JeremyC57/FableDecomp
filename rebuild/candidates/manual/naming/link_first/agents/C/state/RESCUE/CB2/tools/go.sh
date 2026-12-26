@@ -4,6 +4,7 @@ S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; R=$L/r/$K; T=$L
 bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO bad rows, once more: $(tail -1 $R/rk1.txt)"; bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO STOP bad rows: $(tail -1 $R/rk1.txt)"; exit 1; }; }   # 2026-12-25: a build ran with a row left over
 bash $T/rk2.sh $K; python3 $T/hp.py $K | tee $R/hp.txt; (. $L/e.sh; python3 $T/rkfix.py $K)
 bash $T/lmod.sh $K $2; grep -q ", OK$" $R/lmod.txt || lm=1        # A's shipping check on the texts
+exec 5> $L/G.lock; flock 5   # main, 2026-12-26: no gate of mine changes wt_cb2_g while the checks below read it (orphan_check keeps names under the key of the text it read first: wrong entry of 0096af60 in $S/orphan_cache)
 (. $L/e.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/outclash.py $K 40 > $R/outclash.txt 2>&1); grep "^CLASH\|^OUTCLASH\|census failed" $R/outclash.txt | cut -c1-300        # gate step 6b ahead of the build
 (. $L/e_g.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/newdef.py $K > $R/newdef.txt 2>&1); grep "CLASH\|^HEADPAIR\|^SELECTION\|^NEWDEF\|failed" $R/newdef.txt | cut -c1-300        # 2026-12-25: the same for thin rows inside the kit
 bash $L/r/copychk.sh $K > $R/copychk.txt 2>&1; grep -v "THROUGH" $R/copychk.txt | cut -c1-300        # main, 2026-12-25: every copy of the new objects, thin rows through their new parents, against Fable.exe
@@ -27,6 +28,9 @@ if [ "$3" = build ]; then
   bash $L/r/prekit.sh $K > $R/prekit.txt 2>&1; grep -q "^RETIRE.* other names 0 " $R/prekit.txt && grep -q "to look at 0$" $R/prekit.txt || { [ -f $R/prekit.ok ] && [ "$(grep -c '<-' $R/prekit.txt)" = "$(cat $R/prekit.ok)" ] || { echo "GO STOP a row outside the kit uses another name for a home of the kit"; grep -B1 '<-' $R/prekit.txt | cut -c1-250; exit 1; }; }   # main, 2026-12-25; prekit.ok holds the number of lines read and accepted
   grep -q "^$K new selves .* strong homes beside another definer 0 no name \[\]$" $R/prekit.txt || { echo "GO STOP selfdef: 6b would read a strong new self beside another definer"; grep '\*\*\|CENSUS\|no name' $R/prekit.txt | cut -c1-250; exit 1; }   # main, 2026-12-25
   (. $L/e_g.sh; export L; cd $S/wt_cb2_g; mkdir -p $L/extra/$K; python3 $T/thinmodel.py $K)   # 2026-12-25: thin rows outside the kit whose parent the kit changes (respell_batch --model)
+  flock -u 5; exec 5>&-
+  (. $L/e_g.sh; python3 $T/oraadd.py $K)
   CB2_ENV=$L/e.sh bash $T/bk.sh $K $R/b_all.txt $R/b_ren.txt $R/b_pairs.tsv $R/b.patch > $L/bk_$K.out 2>&1
 fi
+[ "$3" = build ] || { flock -u 5; exec 5>&-; }
 bash $T/rk3.sh $K; echo "GO done $K $(date +%T)"

@@ -6,12 +6,8 @@
 00c44f80.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
 00c45210.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
 00c45210.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
-00c452c0.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 BAD notes 0
-00c452c0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
 00c45400.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
 00c45400.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
-00c45640.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 BAD notes 0
-00c45640.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
 00c45660.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
 00c45660.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
 00c456b0.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0

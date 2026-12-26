@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp
-index f006703..4201449 100644
+index f006703..af25831 100644
 --- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp
 +++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp
 @@ -10,50 +10,19 @@
@@ -7,8 +7,8 @@ index f006703..4201449 100644
  // stores the base vtable (kept in edi). The manager is `__declspec(novtable)` (no vtable store of its own) over the
  // out-of-line CBase destructor.
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
-+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
  class CBaseClassNonCopyable {
  protected:

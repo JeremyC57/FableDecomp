@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocateVertexBuffer_00bda3d0.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocateVertexBuffer_00bda3d0.cpp
+index b699b33..35fef1f 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocateVertexBuffer_00bda3d0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocateVertexBuffer_00bda3d0.cpp
+@@ -10,6 +10,7 @@
+ // Port (NF149, q4552 / q6203 family): was the stand-in CVertexBufferWin32_Retail (class operator new) on local CBaseClassNonCopyable /
+ //   CVertexCompressionParams / CVertexBufferBase models with the self leaf ?AllocateVertexBuffer@CEngineLandscapeMemoryManager@@QAEPAUCVertexBufferWin32_Retail@@JJJJK@Z;
+ //   now on engine/CVertexBufferWin32.h + CEngineLandscapeMemoryManager.h (overlay opt-in ..._PROCESSDISPOSALLIST), the allocation a placement new.
++#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL   // the copy of the base constructor in this object equals its home 0x009E27E0
+ #include <new>
+ #include "engine/CMemoryAllocator.h"
+ #define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER

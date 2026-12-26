@@ -1,6 +1,6 @@
 # C_PKTABLES_7: the mixer, the sound player and the stream instance of the audio library write whole class tables
 
-Account C link-first kit, 129 rows. 78 are edited. The other 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 132 rows. 81 are edited. 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -57,12 +57,20 @@ No landed row outside the kit holds one of these tables with a wrong slot.
 ## What changes in the code
 
 - **The mixer.** The eight functions of 0x012B1E84 that had other names take name, order and prototype from the class record of `LHA::CMixer` in both PDBs; the ninth, `SetPitchSendFader`, was at HEAD a function of a game class.
+- **Two functions of the event manager.** `SetPitchSendFader`, `SetGainSendFader` and `Update` 0x00C0AF20 of the mixer call 0x00C111C0 and 0x00C11180, which only set one bit of the word at +0x7C8 of the event manager; both stood on a class with an address in its name. They are members of `CSoundEventManager` now, `MarkPitchChanged` (bit 0) and `MarkGainChanged` (bit 1). The names are descriptive. What the bits mean is read in Fable.exe: `CSoundEventManager::Update` 0x00C12880 loads the word at 0x00C128D5 and passes it to `CSoundEvent::Update` 0x00C21A50; there 0x00C21A94 tests mask 2 and sends the gain (0x00C34440) to the player, and 0x00C21AAF tests mask 1 and sends the pitch (0x00C34410).
 - **The sound player.** Constructor 0x00C16050, destructor 0x00C16130, `Play` 0x00C161A0 and `Stop` 0x00C15CD0 stand on the class of the new header libpk/CSoundPlayer.h. The names of the slots are those of `LHA::CMusicSystem`. The helpers `GetGain`, `UpdateGain` and `UpdatePitch` had names of game classes at HEAD. The deleting destructor 0x00C162C0 is a thin row of the destructor's file.
 - **The two streams of the player.** The player owns a `CInstanceManager` (the name stands in libpk's trace text), and that holds two `CInstance`. Constructor and destructor of both classes (0x00C2D2F0, 0x00C2D3B0, 0x00C39130, 0x00C38B20) use the new headers libpk/CInstanceManager.h and libpk/CInstance.h.
 - **The five channels of a stream instance.** Each channel is a queue of one message with a mailbox. The constructors of the queues, their four virtual functions and the constructors of the mailboxes and channels stand on two shared templates and classes, so that the five tables have all four slots.
 - **The frame that a stream instance holds** is a `CCodaFrame` of the landed header libpk/CCodaFrameStreamer.h; the destructor of the instance no longer casts itself to a local class.
 - **`CCoda3DSource`.** Its slots 1 and 5 take the names that the sister class `CCoda2DSource` has: `Is3D` 0x00C3D990 and `GetEffectiveGain` 0x00C412D0.
 - **The test tone.** The stream that plays a tone of 440 Hz takes the six slots of the interface `IAudioStream`.
+
+## Two ordinary destructors that become pick-any
+
+HOME_CHANGE.tsv has a line for each; both stand on the MAY list of home_change.py.
+
+- **0x00C09AD0, `~PKCBinaryDataWriterStream`**, is an inline function of the shared header. It stands behind the members of the class template `PKCAutoDelete` (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, and 0x00C09110 has it expanded at 0x00C09173.
+- **0x00C162A0, `~SThemeRequest`**, is compiler-generated: the class has no destructor of its own, and VC7.1 makes one that adjusts to the file name at +0x04 and jumps to its destructor 0x00C167C0 (8 bytes). It is expanded in `CSoundPlayer::Play` 0x00C161A0 at 0x00C1624B and in `~CInstanceManager` 0x00C2D3B0 at 0x00C2D3E7. Only the unwind rows 0x01211CA9, 0x01213AD9 and 0x01213B0A call 0x00C162A0 itself. The two functions stand about 94 KB apart and belong to two classes; that they come from two source files is inferred from this, not proven. At HEAD the row had the made-up name `_Cons_val_fwd@AllocOuter`.
 
 ## Names
 
@@ -85,6 +93,8 @@ Renamed functions of the kit:
 - 0x00C0AF90 `CAudioParamBlock::GetGainSendFader` (at HEAD `?GetGainTarget@CAudioParamBlock@@UAEMK@Z`)
 - 0x00C0B060 `CAudioParamBlock::GetInstantaneousGainSendFader` (at HEAD `?GetGainValue@CAudioParamBlock@@UAEMK@Z`)
 - 0x00C0B380 `CAudioParamBlock::SetGainSendFader` (at HEAD `?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z`)
+- 0x00C11180 `CSoundEventManager::MarkGainChanged` (at HEAD `?SetFlagBit1@CLockedFlagOwner_00c11180@@QAEXXZ`)
+- 0x00C111C0 `CSoundEventManager::MarkPitchChanged` (at HEAD `?SetFlagBit0@CLockedFlagOwner_00c111c0@@QAEXXZ`)
 - 0x00C15A70 `CSoundPlayer::GetGain` (at HEAD `?ApplyScaledOwnerValue@CUnattributed_00c15a70@@QAEXXZ`)
 - 0x00C15B90 `CSoundPlayer::UpdateGain` (at HEAD `?Update@CTCGraphicAppearanceSprite_00c15b90@@QAEXXZ`)
 - 0x00C15C00 `CSoundPlayer::UpdatePitch` (at HEAD `?Update@CTCGraphicAppearanceSprite_00c15c00@@QAEXXZ`)
@@ -92,6 +102,7 @@ Renamed functions of the kit:
 - 0x00C16130 `CSoundPlayer::~CSoundPlayer` (at HEAD `??1CAInputProcess_00c16130@@QAE@XZ`)
 - 0x00C161A0 `CSoundPlayer::Play` (at HEAD `?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z`)
 - 0x00C16280 `CInstanceManager's scalar::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C162A0 `SThemeRequest::~SThemeRequest` (at HEAD `?_Cons_val_fwd@AllocOuter@@QAEXPAUPair@@0@Z`)
 - 0x00C162C0 `CSoundPlayer's scalar::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z`)
 - 0x00C167C0 `PKCWideString::~PKCWideString` (at HEAD `?ReleaseAndFreeBuffer_00c167c0@@YIXPAUCActiveFile@@@Z`)
 - 0x00C2D1A0 `SThemeRequest::SThemeRequest` (at HEAD `??0SPKVoiceSettings@@QAE@XZ`)
@@ -142,7 +153,7 @@ Renamed functions of the kit:
 
 New: libpk/CInstance.h (the instance, its five channels, `CASyncDecoder` and `CInterpolatedFloat`), libpk/CInstanceManager.h (with `SThemeRequest`), libpk/CSoundPlayer.h, libpk/PKCBinaryDataWriterStream.h (moved out of libpk/CSoundSystemOwner.h, with the interface), libpk/PKCOneShotQueue.h and libpk/PKCWideString.h.
 
-Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
+Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, libpk/CSoundEventManager.h FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
 
 Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers.
 
@@ -200,5 +211,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 129 rows
-- Body: 129 rows, 78 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 132 rows
+- Body: 132 rows, 81 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

@@ -30,8 +30,6 @@
 0090129c	??_GCAIStateGroup_BanditKingLunge@@UAEPAXI@Z
 009012c2	??0CAIStateGroup_BanditKingThrowWeapons@@QAE@XZ
 009012ea	??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z
-00901310	??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ
-00901338	??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
 0090135e	??0CAIStateGroup_IceTrollPoundGroundAttack@@QAE@XZ
 00901386	??_GCAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z
 009013ac	??0CAIStateGroup_IceTrollIcicleAssault@@QAE@XZ
@@ -59,7 +57,6 @@
 00902af0	?Alloc@CAIStateGroup_BanditKingCharge@@SIPAVCAIStateGroupBase@@XZ
 00902b06	?Alloc@CAIStateGroup_BanditKingLunge@@SIPAVCAIStateGroupBase@@XZ
 00902b1c	?Alloc@CAIStateGroup_BanditKingThrowWeapons@@SIPAVCAIStateGroupBase@@XZ
-00902b32	?Alloc@CAIStateGroup_IceTrollIcicleAttack@@SIPAVCAIStateGroupBase@@XZ
 00902b48	?Alloc@CAIStateGroup_IceTrollPoundGroundAttack@@SIPAVCAIStateGroupBase@@XZ
 00902b5e	?Alloc@CAIStateGroup_IceTrollIcicleAssault@@SIPAVCAIStateGroupBase@@XZ
 00902bb8	?Alloc@CAIStateGroup_MinionFollowThing@@SIPAVCAIStateGroupBase@@XZ

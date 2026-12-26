@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_CAIStateGroupWorkSawingWood_008ffd84.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_CAIStateGroupWorkSawingWood_008ffd84.cpp
+index de07bec..bde1c3e 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_CAIStateGroupWorkSawingWood_008ffd84.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWorkSawingWood_CAIStateGroupWorkSawingWood_008ffd84.cpp
+@@ -9,24 +9,6 @@
+ //   ??0CAIStateGroup_WorkSawingWood@@QAE@XZ. Sole caller: the factory thunk 0x009024D2 (`operator new(0x48)` then `jmp` here; 0x48 = the Ego_r.pdb class size).
+ // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255 (??0CAIStateGroupBase@@QAE@XZ), CBaseIntelligentPointer::CBaseIntelligentPointer
+ //   0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_WorkSawingWood: TookActionPoint bool
+-//   +0x14, PSawhorse +0x15 (the retail `lea edi,[esi+15h]'): engine/CIntelligentPointer.h's retail branch packs the pointer classes
+-//   (alignment 1), so the member follows the bool directly; the members after it are not touched by the ctor and are left unmodelled.
+-// Shape: user default ctor, empty (the landed 0x008FFBA4 KidWatchHopscotch model); CIntelligentPointer's inline ctor expands to the base
+-//   call and its vtable store after this class's own vtable store.
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"                // CBaseIntelligentPointer (packed), ctor 0x00A01B10; CIntelligentPointer<T>
+-class CThingObject;
+-
+-class CAIStateGroup_WorkSawingWood : public CAIStateGroupBase {      // vtable 0x0128BCBC
+-public:
+-    bool TookActionPoint;                                              // +0x14
+-    CIntelligentPointer<CThingObject> PSawhorse;                                // +0x15
+-    CAIStateGroup_WorkSawingWood();
+-};
+-
+-CAIStateGroup_WorkSawingWood::CAIStateGroup_WorkSawingWood()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_WorkSawingWood::Alloc 0x009024C4 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp"

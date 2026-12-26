@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionKidAnnoy_Alloc_00901fe7.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionKidAnnoy_Alloc_00901fe7.cpp
+index 1b1ec3a..eab9699 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionKidAnnoy_Alloc_00901fe7.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionKidAnnoy_Alloc_00901fe7.cpp
+@@ -9,6 +9,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDANNOY_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDANNOY_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDANNOY_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_MinionKidAnnoy.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionKidAnnoy::Alloc()

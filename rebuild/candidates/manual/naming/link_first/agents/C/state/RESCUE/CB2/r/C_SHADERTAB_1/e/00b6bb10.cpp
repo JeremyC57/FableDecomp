@@ -13,7 +13,7 @@
 //   `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);` inline (unsigned count: `test edx,edx ; jbe`); VC7.1
 //   keeps the inner helper out of line unless it is __forceinline (it then emits a 23-byte forwarder).
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_compiler.h"

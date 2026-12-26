@@ -7,3 +7,4 @@
 00880080	?CCombatAction_KickThingOnGround_scalar_deleting_destructor@@YIPAXPAVCCombatAction_KickThingOnGround@@HI@Z	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z	00880080
 008800a0	?CCombatAction_StabThing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StabThing@@HI@Z	??_GCCombatAction_StabThing@@UAEPAXI@Z	008800a0
 00962920	??0CCreatureAction_IceTrollIcicleAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00962920
+008561c0	?ResetStrikeState@CCombatActionBase@@QAEXXZ	?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ	008561c0

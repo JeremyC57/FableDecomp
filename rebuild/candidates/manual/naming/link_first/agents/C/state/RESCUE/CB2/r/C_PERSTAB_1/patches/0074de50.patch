@@ -1,0 +1,79 @@
+diff --git a/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp b/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp
+index a872f15..dc19ec4 100644
+--- a/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp
++++ b/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp
+@@ -13,68 +13,12 @@
+ //   order. The 8-byte frame is the {vtable, vector*} wrapper shared by the two text arms; the key stays in edi from the
+ //   CheckCRC push. CPersistContext layout from Ego_r.pdb (0x2C bytes): UseDefaults +0x14, Mode +0x18, PLoadStream +0x24,
+ //   PSaveStream +0x28. The element type comes from the PDB member that owns the key where one exists.
+-class CDataOutputStream;
+-class CMemoryDataInputStream;
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY
+ #include "rebuild_abi.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CDefIndex.h"
+-template <> void std::vector<CDefIndex, std::allocator<CDefIndex> >::clear();   // 0x0074D5D0: out of line in this module (declared, not defined)
+-
+-template <class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x004E89F7 for T = CDefIndex
+-template <> void __fastcall GFSerialiseVectorBinaryIn<CDefIndex>(CMemoryDataInputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);
+-template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);       // 0x004E89C5 for T = CDefIndex
+-template <> void __fastcall GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);
+-
+-class CPersistContext_TransferableVectorGenericType { public:
+-    virtual long GetCount();
+-};
+-template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {   // vtable 0x01268AF0
+-    std::vector<T>* TransVector;
+-    CPersistContext_TransferableVector(std::vector<T>& v) : TransVector(&v) {}
+-    virtual long GetCount();
+-};
++#include "engine/CPersistContext.h"
+ 
+-class CPersistContext { public:
+-    unsigned char           _pad00[0x14];
+-    bool                    UseDefaults;          // +0x14
+-    unsigned char           _pad15[3];
+-    long                    Mode;                 // +0x18
+-    unsigned char           _pad1c[8];
+-    CMemoryDataInputStream* PLoadStream;           // +0x24
+-    CDataOutputStream*      PSaveStream;           // +0x28
+-    protected: void CheckCRC(const char* name); public:              protected: // 0x00404500
+-    void TransferVectorSaveText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   protected: // 0x009BAC80
+-    void TransferVectorLoadText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   // 0x009BB110
+-    template <class T> void TransferVector(const char* name, std::vector<T>& value);
+-};
+-
+-template <class T>
+-void CPersistContext::TransferVector(const char* name, std::vector<T>& value)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case 4:
+-        value.clear();
+-        break;
+-    case 3:
+-        GFSerialiseVectorBinaryOut<T>(*PSaveStream, value);
+-        break;
+-    case 2:
+-        GFSerialiseVectorBinaryIn<T>(*PLoadStream, value);
+-        break;
+-    case 1: {
+-        CPersistContext_TransferableVector<T> item(value);
+-        TransferVectorSaveText(name, item);
+-        break;
+-    }
+-    case 0: {
+-        CPersistContext_TransferableVector<T> item(value);
+-        TransferVectorLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-
+-template void CPersistContext::TransferVector<CDefIndex>(const char* name, std::vector<CDefIndex>& value);
+\ No newline at end of file
++template <> void std::vector<CDefIndex, std::allocator<CDefIndex> >::clear();   // 0x0074D5D0: out of line in this module (declared, not defined)
++template void CPersistContext::TransferVector<CDefIndex>(const char* name, std::vector<CDefIndex>& value);

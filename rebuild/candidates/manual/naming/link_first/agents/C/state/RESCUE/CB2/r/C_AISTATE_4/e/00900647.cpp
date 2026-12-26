@@ -12,7 +12,6 @@
 // in ebx/edi). PDB layout: PEnemy +0x14, PLandedMarker +0x1c, PHoverMarker1/2 +0x24/+0x2c,
 // PStrafeMarker1/2 +0x34/+0x3c, PInvisibleBodgeCreature +0x44, then frames/state and the dragon position
 // table (no constructor code). No engine header for CAIStateGroup_JackDragon: local model.
-#pragma optimize("s", on)
 
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_JackDragon::Alloc 0x0090269C writes it, together with
 //   the class table, so this row includes that file and has no code of its own.

@@ -12,7 +12,7 @@ struct CAmbientOwnerView {                              // the set that owns the
     unsigned long       Unrecovered10;                  // +0x10
     float               m_position[3];                  // +0x14
 };
-#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME             // opt-in (kit C_PKTABLES_3, rows 0x00C37990 and 0x00C37B90): constructor, destructor and the lists with their classes
+#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME             // opt-in (kit C_PKTABLES_3, row 0x00C37990): constructor, destructor and the lists with their classes
 #include "libpk/CAmbientTriggerLists.h"
 class CSoundEmitter;                                    // the object that CAmbientOwnerView shows a part of (libpk/CSoundEmitter.h)
 #endif

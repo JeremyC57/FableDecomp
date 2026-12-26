@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_scalardeletingdestructor_00900adb.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_scalardeletingdestructor_00900adb.cpp
+index 2426851..1b8fe60 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_scalardeletingdestructor_00900adb.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_scalardeletingdestructor_00900adb.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_MinionReactToTrespassing_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionReactToTrespassing::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00900ADB, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C51C (RTTI .?AVCAIStateGroup_MinionReactToTrespassing@@). Name: the class name of the RTTI.
++// Unit (account C, 2026-12-25): the file of CAIStateGroup_MinionReactToTrespassing::Alloc 0x009028B7, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToTrespassing_Alloc_009028b7.cpp"

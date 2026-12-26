@@ -1,0 +1,5 @@
+  NEW_OK ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ 012b7ea8
+  NEW_OK ??_7CAmbientChannelList@@6B@ 012b7fd0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@: ??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ retail 012b7f40 slots 17 BAD notes 0 | BINDING_BY_KIT 012b7f40: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7f40 from the landed bindings; stored by the instruction at 00c47ad9 | BAD the address 012b7f40 is no landed class ta
+VTBETTER 00c47cf0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1

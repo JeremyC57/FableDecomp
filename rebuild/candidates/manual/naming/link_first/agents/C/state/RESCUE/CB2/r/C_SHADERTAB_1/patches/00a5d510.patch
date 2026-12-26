@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp b/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp
-index fa657cf..f7fba24 100644
+index fa657cf..15285da 100644
 --- a/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp
 +++ b/rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp
 @@ -15,13 +15,16 @@
@@ -14,7 +14,7 @@ index fa657cf..f7fba24 100644
 -};
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
 +#define FABLE_RETAIL_CVERTEXSHADER_CREATE_CTOR
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE

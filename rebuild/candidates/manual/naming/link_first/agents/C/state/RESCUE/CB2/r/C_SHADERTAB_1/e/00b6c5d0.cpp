@@ -16,7 +16,7 @@
 //   same-TU helpers fully visible the destructor's own-vtable store becomes dead and Release() keeps Data in ecx for the
 //   in-memory `dec [ecx+10h]` (a declared-only operator= leaves the store and splits the decrement).
 #define FABLE_RETAIL_CVERTEXSHADER
-#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E

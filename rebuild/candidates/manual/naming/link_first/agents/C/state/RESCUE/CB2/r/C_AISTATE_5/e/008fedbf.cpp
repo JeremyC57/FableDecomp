@@ -1,0 +1,5 @@
+// CAIStateGroup_MinionGuardFollowPlayer::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FEDBF, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01288DCC (RTTI .?AVCAIStateGroup_MinionGuardFollowPlayer@@). Name: the class name of the RTTI.
+// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionGuardFollowPlayer::Alloc 0x008FED9B, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/8f/CAIStateGroupMinionGuardFollowPlayer_Alloc_008fed9b.cpp"

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCorpse_Alloc_009020e0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCorpse_Alloc_009020e0.cpp
+index 5562201..1c0d942 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCorpse_Alloc_009020e0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCorpse_Alloc_009020e0.cpp
+@@ -7,6 +7,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCORPSE_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCORPSE_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_MinionReactToCorpse.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionReactToCorpse::Alloc()

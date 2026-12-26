@@ -153,3 +153,5 @@
 00c73f10	?Read@CVtable_012bf014@@UAEJPAUSAudioBuffer@@K@Z	?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z	00c73f10
 00c73f80	?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z	??_GCTestToneAudioStream@@UAEPAXI@Z	00c73f80
 00c73f80	?Dtor_00c73ea0@T@@QAEXXZ	??1CTestToneAudioStream@@UAE@XZ	00c73ea0
+00c162a0	?_Cons_val_fwd@AllocOuter@@QAEXPAUPair@@0@Z	??1SThemeRequest@@QAE@XZ	00c162a0
+00c162a0	?Cons_val_worker@AllocSub@@QAEXPAUPair@@0@Z	??1PKCWideString@@QAE@XZ	00c167c0

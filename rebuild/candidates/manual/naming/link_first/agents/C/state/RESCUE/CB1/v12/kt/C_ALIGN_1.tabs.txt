@@ -1,0 +1,124 @@
+## 004799a0 obj_old
+004799a0.obj ??_7CEngineLocalDetailLayerDef@@6B@ retail 012362e4 slots 25 OK notes 0
+  0 OK 00477460 ??_ECEngineLocalDetailLayerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004799a0 obj
+004799a0.obj ??_7CEngineLocalDetailLayerDef@@6B@ retail 012362e4 slots 25 OK notes 0
+  0 OK 00477460 ??_ECEngineLocalDetailLayerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0860 obj_old
+004e0860.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e0860.obj ??_7CExperienceDef@@6B@ retail 01242104 slots 25 OK notes 0
+  0 OK 004e27c4 ??_ECExperienceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0860 obj
+004e0860.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e0860.obj ??_7CExperienceDef@@6B@ retail 01242104 slots 25 OK notes 0
+  0 OK 004e27c4 ??_ECExperienceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0900 obj_old
+004e0900.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e0900.obj ??_7CHeroSuitDef@@6B@ retail 0124216c slots 25 OK notes 0
+  0 OK 004e281f ??_ECHeroSuitDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+## 004e0900 obj
+004e0900.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e0900.obj ??_7CHeroSuitDef@@6B@ retail 0124216c slots 25 OK notes 0
+  0 OK 004e281f ??_ECHeroSuitDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+## 004ea1f0 obj_old
+004ea1f0.obj ??_7CAnimatingObjectDef@@6B@ retail 0124376c slots 25 OK notes 0
+  0 OK 004eba84 ??_ECAnimatingObjectDef@@UAEPAXI@Z ??_G bytes EQ (44)
+004ea1f0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 004ea1f0 obj
+004ea1f0.obj ??_7CAnimatingObjectDef@@6B@ retail 0124376c slots 25 OK notes 0
+  0 OK 004eba84 ??_ECAnimatingObjectDef@@UAEPAXI@Z ??_G bytes EQ (44)
+004ea1f0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 004e27e0 obj_old
+004e27e0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e27e0.obj ??_7CExperienceDef@@6B@ retail 01242104 slots 25 OK notes 0
+  0 OK 004e27c4 ??_ECExperienceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e27e0 obj
+004e27e0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e27e0.obj ??_7CExperienceDef@@6B@ retail 01242104 slots 25 OK notes 0
+  0 OK 004e27c4 ??_ECExperienceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d33b0 obj_old
+004d33b0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d33b0.obj ??_7CKickableDef@@6B@ retail 0123a7ac slots 25 OK notes 0
+  0 OK 004d7c51 ??_ECKickableDef@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK
+## 004d33b0 obj
+004d33b0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d33b0.obj ??_7CKickableDef@@6B@ retail 0123a7ac slots 25 OK notes 0
+  0 OK 004d7c51 ??_ECKickableDef@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK
+## 004d50a0 obj_old
+004d50a0.obj ??_7CCrateStackDef@@6B@ retail 0123c86c slots 25 OK notes 0
+  0 OK 004d8a8e ??_ECCrateStackDef@@UAEPAXI@Z ??_G bytes EQ (34)
+004d50a0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 004d50a0 obj
+004d50a0.obj ??_7CCrateStackDef@@6B@ retail 0123c86c slots 25 OK notes 0
+  0 OK 004d8a8e ??_ECCrateStackDef@@UAEPAXI@Z ??_G bytes EQ (34)
+004d50a0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00477460 obj_old
+00477460.obj ??_7CEngineLocalDetailLayerDef@@6B@ retail 012362e4 slots 25 OK notes 0
+  0 OK 00477460 ??_ECEngineLocalDetailLayerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00477460 obj
+00477460.obj ??_7CEngineLocalDetailLayerDef@@6B@ retail 012362e4 slots 25 OK notes 0
+  0 OK 00477460 ??_ECEngineLocalDetailLayerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004eba84 obj_old
+004eba84.obj ??_7CAnimatingObjectDef@@6B@ retail 0124376c slots 25 OK notes 0
+  0 OK 004eba84 ??_ECAnimatingObjectDef@@UAEPAXI@Z ??_G bytes EQ (44)
+004eba84.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 004eba84 obj
+004eba84.obj ??_7CAnimatingObjectDef@@6B@ retail 0124376c slots 25 OK notes 0
+  0 OK 004eba84 ??_ECAnimatingObjectDef@@UAEPAXI@Z ??_G bytes EQ (44)
+004eba84.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 004e281f obj_old
+004e281f.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e281f.obj ??_7CHeroSuitDef@@6B@ retail 0124216c slots 25 OK notes 0
+  0 OK 004e281f ??_ECHeroSuitDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+## 004e281f obj
+004e281f.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e281f.obj ??_7CHeroSuitDef@@6B@ retail 0124216c slots 25 OK notes 0
+  0 OK 004e281f ??_ECHeroSuitDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+## 004e27c4 obj_old
+004e27c4.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e27c4.obj ??_7CExperienceDef@@6B@ retail 01242104 slots 25 OK notes 0
+  0 OK 004e27c4 ??_ECExperienceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e27c4 obj
+004e27c4.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e27c4.obj ??_7CExperienceDef@@6B@ retail 01242104 slots 25 OK notes 0
+  0 OK 004e27c4 ??_ECExperienceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

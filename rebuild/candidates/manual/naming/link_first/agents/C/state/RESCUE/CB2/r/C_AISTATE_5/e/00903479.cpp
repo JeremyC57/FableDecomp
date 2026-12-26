@@ -1,5 +1,6 @@
 // CAIStateGroup_WhisperPotionCombat::Alloc() -- the AI state-group factory: new CAIStateGroup_WhisperPotionCombat (operator new 0x00BFEA1A, 0x38 bytes), then a tail jump to the out-of-line default constructor 0x009031BA when the block is not null
 // Leaf: ?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // ~vector<CIntelligentPointer<CThing> > is a call of its home 0x004406D0
 #pragma optimize("s",on)
 // Retail: Fable.exe @ 0x00903479, 22 bytes. Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ; push 0x38 = sizeof(CAIStateGroup_WhisperPotionCombat) (Ego_r.pdb, header assert);
 //   ctor ??0CAIStateGroup_WhisperPotionCombat@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x009031BA.

@@ -1,0 +1,85 @@
+diff --git a/rebuild/src/compiled/00/f2/CPersistContext_Transfer_00f2d4d0.cpp b/rebuild/src/compiled/00/f2/CPersistContext_Transfer_00f2d4d0.cpp
+index d9e0d44..7509ee8 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContext_Transfer_00f2d4d0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_Transfer_00f2d4d0.cpp
+@@ -11,44 +11,17 @@
+ //   The enum is a 4-byte enum written with WriteLong.
+ // Naming (NF170, q11759, 2026-11-20): T is the global EFeatAttackType (Ego_r.pdb + FableWin.pdb ??$Transfer@W4EFeatAttackType@@@CPersistContext@@QAEXPBDAAW4EFeatAttackType@@ABW41@@Z; FableWin also its
+ //   CPersistTraits / GetDefaultVal instances; the landed caller CFeatDef::Transfer 0x00F2D330 transfers KN_AttackType (EFeatAttackType, engine/CFeatDef.h) and already binds this spelling). Was the descriptive EKNAttackType.
+-class CDataOutputStream { public:
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-class CMemoryDataInputStream;
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CFeatDef.h"                             // the global enum EFeatAttackType (Ego_r.pdb; CFeatDef::KN_AttackType +0x48)
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00F2D5B0 for this T
+-};
+-
+-class CPersistContext_TransferableComponentGenericType { public:
+-    virtual void TransferIn();
+-};
+-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {   // vtable 0x012FB898
+-    T* Value;
+-    CPersistContext_TransferableComponent(T& value) : Value(&value) {}
+-    virtual void TransferIn();
+-};
+-
+-class CPersistContext { public:
+-    unsigned char           _pad00[0x14];
+-    bool                    UseDefaults;          // +0x14
+-    unsigned char           _pad15[3];
+-    long                    Mode;                 // +0x18
+-    unsigned char           _pad1c[8];
+-    CMemoryDataInputStream* PLoadStream;           // +0x24
+-    CDataOutputStream*      PSaveStream;           // +0x28
+-    protected: void CheckCRC(const char* name); public:              // 0x00404500
+-    protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
+-    protected: void TransferObjectLoadText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BBA40
+-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);
+-};
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableComponent.h"
++#include "engine/CFeatDef.h"
+ 
+ template <class T>
+ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)
+@@ -56,21 +29,21 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
+     CheckCRC(name);
+     CPersistTraits<T> traits;
+     switch (Mode) {
+-    case 4:
++    case MODE_CLEAR:
+         value = defaultValue;
+         break;
+-    case 3:
++    case MODE_SAVE_BINARY:
+         PSaveStream->WriteSLONG(value);
+         break;
+-    case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++    case MODE_LOAD_BINARY:
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+-    case 1: {
++    case MODE_SAVE_TEXT: {
+         CPersistContext_TransferableComponent<T> item(value);
+         TransferObjectSaveText(name, item);
+         break;
+     }
+-    case 0: {
++    case MODE_LOAD_TEXT: {
+         if (UseDefaults)
+             value = defaultValue;
+         CPersistContext_TransferableComponent<T> item(value);

@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp b/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp
+index 61df228..7333490 100644
+--- a/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp
++++ b/rebuild/src/compiled/00/4b/unattributed_TransferBinaryIn004b85d0_004b85d0.cpp
+@@ -20,10 +20,8 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #include "engine/CMemoryDataInputStream.h"
+ #include "engine/CDataOutputStream.h"
++#define FABLE_RETAIL_CPERSISTTRAITS_INT_BINARYIN   // the body
+ #include "engine/CPersistTraits.h"
+-template <> void CPersistTraits<int>::TransferBinaryIn(CMemoryDataInputStream& stream, int& value)
+-{
+-    long read;
+-    stream.Read(&read, sizeof(read));
+-    value = read;
+-}
++#pragma inline_depth(0)
++void ReferenceReader(CPersistTraits<int>& traits, CMemoryDataInputStream& stream, int& value) { traits.TransferBinaryIn(stream, value); }   // Fidelity: scaffolding, not retail; unused: a call of it, so that the compiler writes it out of line
++#pragma inline_depth()

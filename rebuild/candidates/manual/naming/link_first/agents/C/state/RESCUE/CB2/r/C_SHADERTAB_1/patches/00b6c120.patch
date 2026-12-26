@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp b/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
-index 68848d6..634086f 100644
+index 68848d6..9e11c69 100644
 --- a/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
 +++ b/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
 @@ -10,36 +10,17 @@
@@ -7,7 +7,7 @@ index 68848d6..634086f 100644
  // Shape: this chunk's CActiveSoundInfo row 0x00AACDA0 (the landed 0x007B6EF0 recipe) with CVertexShader's user copy
  //   constructor (vtable store, Data, `if (Data) ++Data->ReferenceCount`) inline for the fill_len == 1 copy.
 +#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
  extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E

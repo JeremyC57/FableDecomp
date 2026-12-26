@@ -1,10 +1,11 @@
 008fe477	@FableDestVal_008fe477@4	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ	008fe477
 008fe616		??0CAIStateGroup_ServeFood@@QAE@XZ	008fe616
 008fe65c		??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ	008fe65c
+008ffaf4	?CAIStateGroup_VillageTaskPickCrops_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z	008ffaf4
+00901338	?CAIStateGroup_IceTrollIcicleAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z	00901338
 00901422	?CAIStateGroup_VersusEnemyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z	00901422
 00901466	?CAIStateGroup_VersusScorpionKing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z	00901466
 00901a18		??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ	00901a18
 00902873		??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ	00902873
 00902b86	?CAIStateGroup_VersusRockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z	00902b86
-00902fe8		??0CAIStateGroup_JackOfBladesBase@@QAE@XZ	00902fe8
 009030b9		??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ	009030b9

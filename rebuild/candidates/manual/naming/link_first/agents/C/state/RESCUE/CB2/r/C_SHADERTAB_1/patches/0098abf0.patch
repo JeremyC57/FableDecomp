@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp b/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp
-index c38f71b..4a67172 100644
+index c38f71b..fcb6175 100644
 --- a/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp
 +++ b/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp
 @@ -14,11 +14,14 @@
@@ -12,7 +12,7 @@ index c38f71b..4a67172 100644
  // Shape: POD arrays free their storage only; the resource-manager array destroys its range with an allocator temporary (top
  //   byte of the `push ecx` word); the pixel shader's inline destructor releases its data through a local copy (`dec [ecx+8] ;
  //   jne ; push 1 ; call [vtable]`) between its own and the CShaderBase vtable stores.
-+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 +#define FABLE_RETAIL_CPIXELSHADER_CTOR_INLINE
 +#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
  extern "C" void __cdecl free(void* block);              // 0x00BFEA14

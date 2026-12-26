@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackDragon_scalardeletingdestructor_009006c1.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackDragon_scalardeletingdestructor_009006c1.cpp
+index e375f7c..5513f0c 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupJackDragon_scalardeletingdestructor_009006c1.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupJackDragon_scalardeletingdestructor_009006c1.cpp
+@@ -1,29 +1,5 @@
+-// CAIStateGroup_JackDragon::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_JackDragon, then
+-//   operator delete when bit 0 of flags is set; returns this.
+-// Leaf: ?CAIStateGroup_JackDragon_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// NF471 (T3 nf303 0x008FD288, callee-only respell, ruling r470a): the call at +3 (retail 0x009006C4 -> 0x009006DD) now names the real implicit
+-//   destructor ??1CAIStateGroup_JackDragon@@UAE@XZ on the shared retail class (engine/CAIStateGroup_JackDragon.h, its add-only members view
+-//   FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY (r470d), which leaves the destructor implicit as both PDBs have it and skips the full
+-//   view's STLport include (/DEFAULTLIB:"libcp"); Ego_r / FableWin type records flag
+-//   ~CAIStateGroup_JackDragon compiler-generated), not the free stand-in CAIStateGroup_JackDragon_Destruct. VC7.1 emits that destructor here as a
+-//   pick-any COMDAT byte- and relocation-equal to retail 0x009006DD (seven CIntelligentPointer members +0x44 down to +0x14, then ~CAIStateGroupBase 0x008FD288).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY
+-class CThing; class CWorld; class CThingAICreature; class CThingObject; class CThingCreatureBase; class CCreatureActionBase;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_JackDragon.h"
+-void* __fastcall CAIStateGroup_JackDragon_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    static_cast<CAIStateGroup_JackDragon*>(stateGroup)->CAIStateGroup_JackDragon::~CAIStateGroup_JackDragon();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
++// CAIStateGroup_JackDragon::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_JackDragon@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009006C1, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128C170 (RTTI .?AVCAIStateGroup_JackDragon@@). Name: FableWin.pdb, Ego_r.pdb.
++// Unit (account C, 2026-12-25): the file of CAIStateGroup_JackDragon::Alloc 0x0090269C, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupJackDragon_Alloc_0090269c.cpp"
