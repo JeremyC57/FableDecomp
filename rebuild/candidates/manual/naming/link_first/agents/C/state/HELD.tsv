@@ -135,3 +135,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 134	C_WORLDTAB_1	6	0d7d835d7c	d5351ad5c3	KIT_C_WORLDTAB_1_GATES_PASS	agents/C/kits/C_WORLDTAB_1	nothing
 135	C_MAPTAB_1	13	69f1fe93c8	44682288f9	KIT_C_MAPTAB_1_GATES_PASS	agents/C/kits/C_MAPTAB_1	nothing
 136	C_HITPRIM_1	36	8f5d06b86b	b0f24fed06	KIT_C_HITPRIM_1_GATES_PASS	agents/C/kits/C_HITPRIM_1	nothing
+137	C_ATMOS_1	123	02c76f4ebd	0dfa92fefc	KIT_C_ATMOS_1_GATES_PASS	agents/C/kits/C_ATMOS_1	nothing
