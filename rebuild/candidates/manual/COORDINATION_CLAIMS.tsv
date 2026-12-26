@@ -5712,3 +5712,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00995f50	naming	claimed	given by A (log 26 Dec 03:05): class table 0x0123675C with a made-up first slot; table work of C
 2026-12-26	C	009013fa,00902b74	naming	claimed	taken from ED2 (draft E2_HOME_4, a hint only): C_AISTATE_2 (builder CB2)
 2026-12-26	C	engine/CAIStateGroup_ServeFood.h,engine/CAIStateGroup_MinionBehaviourCrowdBase.h,engine/CAIStateGroup_JackOfBladesBase.h,engine/CAIStateGroup_VersusEnemyBase.h	naming	claimed	C_AISTATE_2 (builder CB2): one add-only switch each, off by default
+2026-12-26	C	00419680	naming	released	given to A for editor ED4 (log 26 Dec): becomes pick-any with its users 005dc230 and 0073a690; no kit of C holds it
