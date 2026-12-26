@@ -1,0 +1,8 @@
+# leaf ??0CHeroExperienceDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@J@@QAE@ABUSAllocator@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@VCAttackHistoryCombo@@@@QAE@ABUSAllocator@@PAVCAttackHistoryCombo@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@J@@QAE@ABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCAttackHistoryCombo@@@@QAE@ABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCAttackHistoryCombo@@@@QAE@XZ

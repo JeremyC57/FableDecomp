@@ -1,0 +1,7 @@
+??0?$CPersistTraits@VCAnimationSet@@@@QAE@XZ
+??1?$CArray@U?$pair@KVCAnimationEntry@@@std@@@@QAE@XZ
+??1?$CPersistTraits@VCAnimationSet@@@@QAE@XZ
+??1?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAE@XZ
+??1CAnimationSet@@QAE@XZ
+?TransferBinaryIn@?$CPersistTraits@VCAnimationSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCAnimationSet@@@Z
+?TransferBinaryOut@?$CPersistTraits@VCAnimationSet@@@@QAEXAAVCDataOutputStream@@ABVCAnimationSet@@@Z

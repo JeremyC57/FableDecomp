@@ -1,0 +1,9 @@
+# leaf ??_GCAnimatingObjectDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@U?$pair@KVCAnimationEntry@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAnimationSet@@QAE@XZ
+EQ	EQ	004ea1f0	b,c	strong	26	26	n	n	??0CAnimatingObjectDef@@QAE@XZ

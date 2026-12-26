@@ -1,0 +1,4 @@
+# leaf ??0CAbilityButtonGuiDef@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	14	-	n	n	?ReferenceConstructor@?A0xca3a8d48@@YAXPAVCAbilityButtonGuiDef@@ABV2@@Z
+EQ	EQ	0046f483	c	pickany	28	28	n	y	??_GCAbilityButtonGuiDef@@UAEPAXI@Z

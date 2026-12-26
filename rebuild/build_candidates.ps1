@@ -4869,7 +4869,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045645d'
-        Module = '_global'
+        Module = 'CSoundMap'
         Source = '00/45/CSystemRegistry_CSystemRegistry_0045645d.cpp'
         TestSource = '00/45/CSystemRegistry_CSystemRegistry_0045645d_test.cpp'
         PassPattern = 'CSystemRegistry_0045645d_TEST PASS'
@@ -31091,7 +31091,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e9627'
-        Module = 'CDateAndTime'
+        Module = 'CObjectAugmentationParticleSet'
         Source = '00/4e/CDateAndTime_CDateAndTime_004e9627.cpp'
         TestSource = '00/4e/CDateAndTime_CDateAndTime_004e9627_test.cpp'
         PassPattern = 'OK_0x004e9627'
@@ -62158,7 +62158,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df7ff'
-        Module = 'std::map<T_004df7ff>'
+        Module = 'std::map<EClothingSuitPart, long, std::less<EClothingSuitPart>>'
         Source = '00/4d/std_map_T_004df7ff_map_004df7ff.cpp'
         TestSource = '00/4d/std_map_T_004df7ff_map_004df7ff_test.cpp'
         PassPattern = '004df7ff_TEST PASS'
@@ -64425,7 +64425,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045ce22'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'CEntitySoundDef'
         Source = '00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22.cpp'
         TestSource = '00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22_test.cpp'
         PassPattern = 'HHQDTOR_OK'
@@ -94308,7 +94308,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df7d3'
-        Module = 'std::map<T_004df7d3>'
+        Module = 'std::map<EQuestCardPrerequisite, long, std::less<EQuestCardPrerequisite>>'
         Source = '00/4d/std_map_T_004df7d3_map_004df7d3.cpp'
         TestSource = '00/4d/std_map_T_004df7d3_map_004df7d3_test.cpp'
         PassPattern = '004df7d3_TEST PASS'
@@ -94393,14 +94393,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004eb953'
-        Module = 'std::map<T_004eb953>'
+        Module = 'std::map<long, CComboMultiplierData, std::less<long>>'
         Source = '00/4e/std_map_T_004eb953_map_004eb953.cpp'
         TestSource = '00/4e/std_map_T_004eb953_map_004eb953_test.cpp'
         PassPattern = '004eb953_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004eb971'
-        Module = 'std::map<T_004eb971>'
+        Module = 'std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>>'
         Source = '00/4e/std_map_T_004eb971_map_004eb971.cpp'
         TestSource = '00/4e/std_map_T_004eb971_map_004eb971_test.cpp'
         PassPattern = '004eb971_TEST PASS'
@@ -124877,14 +124877,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db771'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EQuestCardPrerequisite const, long>>'
         Source = '00/4d/global_Alloc24ByteStruct_004db771.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct_004db771_test.cpp'
         PassPattern = 'ALLOC22_004db771_PASS'
     }
     [pscustomobject]@{
         Address = '004db7be'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EClothingSuitPart const, long>>'
         Source = '00/4d/global_Alloc24ByteStruct2_004db7be.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct2_004db7be_test.cpp'
         PassPattern = 'ALLOC22_004db7be_PASS'
@@ -124913,14 +124913,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db8d7'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const, CComboMultiplierData>>'
         Source = '00/4d/global_Alloc40ByteStruct_004db8d7.cpp'
         TestSource = '00/4d/global_Alloc40ByteStruct_004db8d7_test.cpp'
         PassPattern = 'ALLOC22_004db8d7_PASS'
     }
     [pscustomobject]@{
         Address = '004db8fb'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>'
         Source = '00/4d/global_Alloc32ByteStruct_004db8fb.cpp'
         TestSource = '00/4d/global_Alloc32ByteStruct_004db8fb_test.cpp'
         PassPattern = 'ALLOC22_004db8fb_PASS'
@@ -125375,14 +125375,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd0ee'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long>>, std::less<EQuestCardPrerequisite>>'
         Source = '00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee.cpp'
         TestSource = '00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee_test.cpp'
         PassPattern = 'LISTINIT_004dd0ee_PASS'
     }
     [pscustomobject]@{
         Address = '004dd12f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>>'
         Source = '00/4d/global_CopyBackBufferToTextureInitSurface2_004dd12f.cpp'
         TestSource = '00/4d/global_CopyBackBufferToTextureInitSurface2_004dd12f_test.cpp'
         PassPattern = 'LISTINIT_004dd12f_PASS'
@@ -125410,14 +125410,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd233'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CComboMultiplierData>, std::_Select1st<std::pair<long const, CComboMultiplierData>>, std::less<long>>'
         Source = '00/4d/global_TextureFormatHandler04_004dd233.cpp'
         TestSource = '00/4d/global_TextureFormatHandler04_004dd233_test.cpp'
         PassPattern = 'LISTINIT_004dd233_PASS'
     }
     [pscustomobject]@{
         Address = '004dd25d'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>>'
         Source = '00/4d/global_TextureFormatHandler05_004dd25d.cpp'
         TestSource = '00/4d/global_TextureFormatHandler05_004dd25d_test.cpp'
         PassPattern = 'LISTINIT_004dd25d_PASS'
@@ -173412,7 +173412,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471832'
-        Module = '_unattributed'
+        Module = 'CAnimationSet'
         Source = '00/47/unattributed_operator_00471832.cpp'
         TestSource = '00/47/unattributed_operator_00471832_test.cpp'
         PassPattern = '00471832_TEST PASS'
@@ -193361,7 +193361,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e27e0'
-        Module = 'CDefPointeeBase_Derived_004e27e0'
+        Module = 'CExperienceDef'
         Source = '00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0_test.cpp'
         PassPattern = '004e27e0_TEST PASS'
@@ -214822,7 +214822,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00455fa0'
-        Module = 'CPersistContext_TransferableSubComponent'
+        Module = 'CPersistContext_TransferableSubComponent<CTCNoiseDef>'
         Source = '00/45/CPersistContextTransferableSubComponent_vfunc0_00455fa0.cpp'
         TestSource = '00/45/CPersistContextTransferableSubComponent_vfunc0_00455fa0_test.cpp'
         PassPattern = '00455fa0_TEST PASS'
@@ -214914,14 +214914,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00455fa8'
-        Module = 'CPersistContext_TransferableSubComponent'
+        Module = 'CPersistContext_TransferableSubComponent<CTCNoiseDef>'
         Source = '00/45/CPersistContextTransferableSubComponent_vfunc1_00455fa8.cpp'
         TestSource = '00/45/CPersistContextTransferableSubComponent_vfunc1_00455fa8_test.cpp'
         PassPattern = '00455fa8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00455fb4'
-        Module = 'CPersistContext_TransferableSubComponent'
+        Module = 'CPersistContext_TransferableSubComponent<CTCNoiseDef>'
         Source = '00/45/CPersistContextTransferableSubComponent_vfunc2_00455fb4.cpp'
         TestSource = '00/45/CPersistContextTransferableSubComponent_vfunc2_00455fb4_test.cpp'
         PassPattern = '00455fb4_TEST PASS'

@@ -1,0 +1,71 @@
+orphan check: 65 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13855 live self addresses added)
+orphan check: 65 symbols lose their last address
+orphan check: 13827 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @MemberB28_dtor@4
+orphan check: preprocessor cache 13621 hits, 1259 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 13769 hits (1053 of them thin rows read from their unit), 58 compiled ($S/orphan_cache)
+  ??0CMapLongComboMultiplierData@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMapLongDefString@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMapStatIncreasePerHitType@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_004df7ff@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_005dd2e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CPrerequisiteMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAnimationSet@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00471865@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00471865_Derived_00471832@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct_2@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_32ByteStruct@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_40ByteStruct@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyScalarDestructor_0045ce22@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAnimatingObjectDef_scalar_deleting_destructor@@YIPAXPAVCAnimatingObjectDef@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAppearanceModifierDef_dtor@CAppearanceModifierDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CAppearanceModifierDef_scalar_deleting_destructor@CAppearanceModifierDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CDateAndTime@@YIPAV0@PAV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CExperienceDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CExperienceDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CExperienceDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroExperienceDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroSuitDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroSuitDef_scalar_deleting_destructor@@YIPAXPAVCHeroSuitDef@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMember_dtor_00461f3b@@YIXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMember_dtor_004dd159@@YIXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CQuestCardDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSmashableDef_Copy@@YIXPAVCSmashableDef@@PAXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingBuildingDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingBuildingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CWeaponDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@SubMember@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackBufferToTexture_InitSurface1@ListNodeOwner_004dd0ee@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackBufferToTexture_InitSurface2@ListNodeOwner_004dd12f@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CActionUseDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CSmashableDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTavernGameDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HHQ_vtbl@@3HA: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd0ee@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd12f@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd233@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd25d@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CActionUseDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CSmashableDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTavernGameDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_04@ListNodeOwner_004dd233@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_05@ListNodeOwner_004dd25d@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CActionUseDef_Transfer@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd0ee@map_T_004df7d3@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd12f@map_T_004df7ff@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd233@map_T_004eb953@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd25d@map_T_004eb971@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004df7d3@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004df7ff@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004eb953@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004eb971@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_0@CPersistContext_TransferableSubComponent@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_1@CPersistContext_TransferableSubComponent@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_2@CPersistContext_TransferableSubComponent@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  @MemberB28_dtor@4: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,1 @@
+00458017.obj : error LNK2005: "public: __thiscall CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef(void)" (??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ) already defined in 00457f73.obj

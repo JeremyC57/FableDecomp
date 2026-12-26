@@ -1,19 +1,30 @@
 #include <cstdio>
-#include <cstring>
-// Behaviour of 0x00455FA8 (chunk 901 piece): reads only bit 2 of the owner's +0x24 byte
-struct CTransferableOwner_Retail { unsigned char _pad_0x00[0x24]; bool m_bit0 : 1; bool m_bit1 : 1; bool m_bit2 : 1; };
-struct CPersistContext_TransferableSubComponent {
-    virtual void vfunc_0() {}
-    virtual bool vfunc_1();
-    CTransferableOwner_Retail* m_pOwner;
+#include "engine/CPersistContext_TransferableSubComponent.h"
+// Behaviour test for 00455fa8: CPersistContext_TransferableSubComponent<T>::AreDefaultValsApplied of the shared header on a model component, called through the interface
+class CPersistContext { public: int calls; };
+struct Component {
+    int transferred;
+    unsigned char Setup : 1;
+    unsigned char Template : 1;
+    unsigned char DefaultValsApplied : 1;
+    unsigned char Rest : 5;
+    void Transfer(CPersistContext& context) { ++transferred; ++context.calls; }
+    bool AreDefaultValsApplied() const { return DefaultValsApplied; }
+    void SetDefaultValsApplied(bool value) { DefaultValsApplied = value; }
 };
-bool CPersistContext_TransferableSubComponent::vfunc_1() { return m_pOwner->m_bit2; }
 int main()
 {
-    CTransferableOwner_Retail owner; std::memset(&owner, 0, sizeof owner);
-    CPersistContext_TransferableSubComponent c; c.m_pOwner = &owner;
-    owner.m_bit0 = true; owner.m_bit1 = true;
-    bool a = c.vfunc_1(); owner.m_bit2 = true; bool b = c.vfunc_1();
-    if (a || !b) { std::printf("00455fa8_TEST FAIL\n"); return 1; }
-    std::printf("00455fa8_TEST PASS\n"); return 0;
+    Component c; c.transferred = 0; c.Setup = 1; c.Template = 0; c.DefaultValsApplied = 0; c.Rest = 0;
+    Component other = c;
+    CPersistContext_TransferableSubComponent<Component> wrapper(c);
+    CPersistContext_TransferableSubComponentGenericType& item = wrapper;
+    int ok = 1;
+    c.Template = 1;
+    if (item.AreDefaultValsApplied()) ok = 0;
+    c.DefaultValsApplied = 1; c.Setup = 0; c.Template = 0;
+    if (!item.AreDefaultValsApplied()) ok = 0;
+    if (c.transferred != 0) ok = 0;
+    if (!ok) { std::printf("00455fa8_TEST FAIL\n"); return 1; }
+    std::printf("00455fa8_TEST PASS\n");
+    return 0;
 }

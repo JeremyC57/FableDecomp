@@ -1,0 +1,4 @@
+# leaf ??_GCThingBuildingDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CEngineGraphic@@QAE@XZ
+EQ	EQ	00454b4c	a,b,c	pickany	19	19	y	y	??1CThingBaseDef@@UAE@XZ
+EQ	EQ	00454b5f	b,c	strong	41	41	n	n	??0CThingBuildingDef@@QAE@XZ

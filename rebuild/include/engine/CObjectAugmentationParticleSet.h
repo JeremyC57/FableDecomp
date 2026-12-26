@@ -6,7 +6,12 @@
 class CObjectAugmentationParticleSet{
 public:
  CObjectAugmentationParticleSet(const CObjectAugmentationParticleSet & p0);
+#ifdef FABLE_RETAIL_COBJECTAUGMENTATIONPARTICLESET_INLINE_CTOR
+ // Opt-in (row 0x004E2612 CWeaponDef::CWeaponDef, which has it expanded): the default constructor; FableWin.pdb 0x01BA52BF.
+ CObjectAugmentationParticleSet() : PeriodSecs(0.0f) {}
+#else
  CObjectAugmentationParticleSet();
+#endif
  float PeriodSecs;
  long ParticleEffect;
  long ParticleEffectToBlendTo;
@@ -17,5 +22,5 @@ public:
  ~CObjectAugmentationParticleSet();
  CObjectAugmentationParticleSet & operator=(const CObjectAugmentationParticleSet & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CObjectAugmentationParticleSet)==44);
+FABLE_STATIC_ASSERT_AT(20, sizeof(CObjectAugmentationParticleSet)==44);
 #endif

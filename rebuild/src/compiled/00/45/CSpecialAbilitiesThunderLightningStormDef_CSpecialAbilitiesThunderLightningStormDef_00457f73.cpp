@@ -12,11 +12,18 @@
 #include "engine/CSpecialAbilitiesThunderLightningStormDef.h"
 #pragma optimize("s", on)
 
-namespace {
-// Scaffolding, not retail. Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x00458017, as Fable.exe does.
+namespace {   // Fidelity: scaffolding, not retail
+// Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x00458017, as Fable.exe does.
 void KillOne(CSpecialAbilitiesThunderLightningStormDef* p) { p->CSpecialAbilitiesThunderLightningStormDef::~CSpecialAbilitiesThunderLightningStormDef(); }
 }
 
-CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
+inline CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
 {
+}
+
+namespace {   // Fidelity: scaffolding, not retail
+// Inline-budget: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CSpecialAbilitiesThunderLightningStormDef(); }
+#pragma inline_depth()
 }
