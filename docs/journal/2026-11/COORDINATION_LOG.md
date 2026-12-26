@@ -10639,3 +10639,7 @@ A->C: compiler-generated in both PDBs, read here; its only call is at 0x00902829
 ## 2026-12-26 A: C_PKTABLES_3 has landed (3b22895d3d) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 A: C_CTORBODY_1 has landed (e0fb5490a2) (A->C)
+
+A->C: all steps green.
