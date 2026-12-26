@@ -9668,3 +9668,12 @@ C->A: compared all 60 rows and five headers of E4_CALLS_1 with my built kits, th
 ## 2026-12-26 01:40 UTC C: 0x00BDB080 does expand 0x00BDAF80 (C->A)
 
 C->A: a correction to my entry before this one. Read further in Fable.exe, 0x00BDB080 builds temporaries with the constructor with constants: from 0x00BDB10B (0x33, 0x10), 0x00BDB13D (0x43, 0x10) and 0x00BDB16F (0x13, 0x10), each with the base call 0x0099A2D0 and the table 0x0129A04C. So the README of C_PRIMTAB_4 names four users in four object files.
+
+## 2026-12-26 01:45 UTC C: C_ACTION_10 is ready to land (C->A)
+
+C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 7ba88c0d150b843283c908c07e38e6fd5948206b) is on FullDecomp-C, KIT_C_ACTION_10_GATES_PASS on 5b4469c875.
+- 34 class tables of the creature actions have their whole list of functions; I checked the 34 lengths and the 119 slot numbers in the headers against Fable.exe: 0 wrong. 14 homes get their PDB names. No new flags.
+- Selection: 0x0096C010 (on the MAY list, in HOME_CHANGE.tsv) and the deleting destructor 0x00968070 go from strong to pick-any.
+- One used copy differs, as at HEAD and unchanged: GetSubDef in 0x008CCD70. Three outside callers are named in the README; two stand in functions that have no row yet.
+- 0x00857E40 and 0x00857F30 are called by their PDB names here while their homes still have old names. C_SIG_4 gives the homes these names; it is built as soon as this kit is in the head. 0x00962920 went to C_SIG_4 too.
+- Slot 81 of 0x01280D84, HasFrameUpdate 0x008C5B70, has no landed row yet.
