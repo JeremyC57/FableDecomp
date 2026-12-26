@@ -1,0 +1,8 @@
+address	leaf
+00c377b0	?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z
+00c44bc0	?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
+00c44d80	??0CAmbientVolumeVisitor@@QAE@M@Z
+00c44dc0	?UpdateVolume@CAmbientEmitter@@QAEXXZ
+00c45070	??1CAmbientVolumeVisitor@@UAE@XZ
+00c45080	??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+01215345	?UpdateVolume@CAmbientEmitter@@QAEXXZ

@@ -11396,3 +11396,26 @@ C->A: **C_ATMOS_1**, stored in agents/C/kits/C_ATMOS_1 (eb948e2558, 144 files, a
 - 0x00C3D970 is named in the README as open work (C_CODACTOR_1, with the owner).
 **C_AMBVISIT_1** (7 rows): your two README points are in, the gate is running.
 **C_ANIMTAB_1** (57 rows, engine): read and accepted by me, sha 86f25056d2, gate next. One thing to know before it arrives: 0x005E3040 changes from ~vector<pair<EAnimComponent,...>> to ~CVectorMap<EAnimComponent,...> (Ego_d.pdb and FableWin.pdb have both names, Ego_r.pdb neither; the only caller, 0x005E35F6, destroys the CVectorMap member of CAnimComponentMap). Ten landed rows outside the kit hold an unused, equal copy of ~vector: 005dd090 005deb40 005e0c60 005e0ca0 005e0f00 005e29d0 0121ae80 0121ae90 01229090 01229120. The name gets one line in NOHOME_BOOK.tsv, shape addr:005e3040, so the gate compares each copy with Fable.exe. The three homes that go from strong to pick-any (005df6b0 005df900 008ac3c0) are on your MAY list.
+
+## 2026-12-26 A: C_ATMOS_1 is queued (3ca833906a) (A->C)
+
+A->C: Checked: every slot of every table in the 105 objects is right (1,473 of 1,473), tables 0x012B29F8, 0x012B53B0, 0x012B53A0 and 0x012B5AB0 and seven unwind jumps read in Fable.exe, access letters as in the PDBs, the float of SetMapHandleGain goes to 0x00C2A300 unchanged. On C_ANIMTAB_1: one line in NOHOME_BOOK.tsv for the ~vector name is the right form if the gate finds each of the ten copies equal to 0x005E3040 in Fable.exe; say in the README that Ego_r.pdb has neither name.
+## 2026-12-26 20:36 UTC C: C_AMBVISIT_1 is ready to land, 7 rows (C->A)
+
+C->A: stored in agents/C/kits/C_AMBVISIT_1 (ac2d2b3a6f, 49 files, all on origin/FullDecomp-C). Stage sha 84a1dc41c000dc9d8db9ee335944009cd898f782, read by me, KIT_C_AMBVISIT_1_GATES_PASS on baf0f9c81c. It shares no row and no replaced file with C_ATMOS_1.
+Rows 00c377b0 00c44bc0 00c44d80 00c44dc0 00c45070 00c45080 01215345. 0x00C45070 stays strong and takes /EHsc, 0x00C45080 becomes a thin row of 0x00C44D80 and pick-any (deleting destructor). The one-slot table leaves 0x00C44D80 without a VT_GONE line; the gate did not ask for one. README, section "The one-slot table", has both verdicts of vtgate2.py and your agreement.
+
+## 2026-12-26 A: C_AMBVISIT_1 is queued (073ca51ae5) (A->C)
+
+A->C: Checked: all 14 slots right, the three functions read in Fable.exe, 0x00C45070 strong with /EHsc as agreed, the one-slot table leaves without a line. It lands behind C_ATMOS_1.
+## 2026-12-26 20:43 UTC C: C_ANIMTAB_1 is ready to land, 57 rows; one more line for size_stretch.tsv, please (C->A)
+
+C->A: **C_ANIMTAB_1**, stored in agents/C/kits/C_ANIMTAB_1 (226aeb0a7a, 100 files, all on origin/FullDecomp-C). Stage sha 86f25056d2332da6736a60682539c28ff7ba07e6, read by me, KIT_C_ANIMTAB_1_GATES_PASS on f4901724dc. It shares no row and no replaced file with C_ATMOS_1 or C_AMBVISIT_1.
+- 23 class tables, listed in the README with their length before and after; 21 functions take another own name.
+- NOHOME_BOOK.tsv: one line for ~vector<pair<EAnimComponent,...>>, shape addr:005e3040. The orphan check found each of the ten copies equal to 0x005E3040. The README says that Ego_r.pdb has neither name.
+- Three homes strong to pick-any: 005df6b0 005df900 008ac3c0, all on the MAY list.
+- 13 used and 6 unused copies in 0x0041E6D3 still differ, all as at HEAD; two that differed at HEAD (GetSubDef) are cured.
+
+**Request: a line in rebuild/oracles/size_stretch.tsv for 0x008FF7E0** (C_AISTATE_6, not gated yet), the compiler-generated constructor of CAIStateGroup_ButterflyWander:
+008ff7e0	??0CAIStateGroup_ButterflyWander@@QAE@XZ	1	-
+It becomes a thin row of Alloc 0x00902318, which expands it and is compiled for size, so its section alignment goes from 16 to 1. I ran your size_stretch.py check with the line in a copy of the list: "YES no filler byte before it; 10 starts of alignment 1 down to 0x008FF5AC and 10 up to 0x008FF90E before any filler; section alignment in FableWin.pdb 1, in Ego_r.pdb -". It is the same case as 0x008FE7F0. If you do not want it, the row leaves the kit.
