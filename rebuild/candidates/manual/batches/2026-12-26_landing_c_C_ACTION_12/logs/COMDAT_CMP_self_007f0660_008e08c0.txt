@@ -1,0 +1,10 @@
+selection	2	2	same
+size	77	77	same
+value	0	0	same
+bytes	b16eddff5e4b4e9ea03926dd1ec9451c62a8c0f2	b16eddff5e4b4e9ea03926dd1ec9451c62a8c0f2	same
+relocs	4	4	same
+  reloc	+a	type 20	??2@YAPAXI@Z
+  reloc	+1b	type 20	??0CCombatActionBase@@QAE@ABV0@@Z
+  reloc	+21	type 6	??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@
+  reloc	+40	type 6	??_7CCombatAction_GenericStrikeResponseKnockdownRecover@@6B@
+IDENTICAL

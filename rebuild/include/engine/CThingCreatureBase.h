@@ -220,6 +220,11 @@ public:float GetDazedHealthThreshold()const;                              // 0x0
 public:
  void SetHealth(float health){Health=health;}
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISABLETORECOVERFROMSTUNNED
+public:
+ // Opt-in (row 0x008DE650): Ego_r.pdb / FableWin.pdb ?IsAbleToRecoverFromStunned@CThingCreatureBase@@QBE_NXZ. Declaration only.
+ bool IsAbleToRecoverFromStunned() const;   // 0x00664C60
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
 public:
  // Retail opt-in (Codex pass19): both PDB names; native00662000.

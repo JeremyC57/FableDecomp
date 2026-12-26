@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00667450   RELOCATION_MATCH PASS   ReactToGenericStrike
+007f05e0   MATCH            PASS   GetAnimationTransitionInTime
+0066a5b0   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToExplosion
+0066a7b0   RELOCATION_MATCH PASS   Clone
+
+WINS: 4
+  00667450 RELOCATION_MATCH CThingCreatureBase::?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+  007f05e0 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ
+  0066a5b0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+  0066a7b0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ
+addr       parity           behav  name
+0066a650   MATCH            PASS   IsUsingAnimationMovement
+007f0630   MATCH            PASS   IsPreventingQuickAccessItemUsage
+0066a670   RELOCATION_MATCH PASS   ~CCombatAction_GenericResponseToExplosion
+0066a7e0   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToExplosion
+
+WINS: 4
+  0066a650 MATCH CCombatAction_GenericResponseToExplosion::?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+  007f0630 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
+  0066a670 RELOCATION_MATCH _global::??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
+  0066a7e0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z
+addr       parity           behav  name
+0066a660   MATCH            PASS   IsOverrideableByActionOfSamePriority
+007f0640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0066a730   WARN STANDIN_LEAF ??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z (catalog CCombatAction_GenericResponseToExplosion::`scalar_deleting_destructor'; names another function)
+0066a730   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  0066a660 MATCH CCombatAction_GenericResponseToExplosion::?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
+  007f0640 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::??_GCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z
+  0066a730 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z

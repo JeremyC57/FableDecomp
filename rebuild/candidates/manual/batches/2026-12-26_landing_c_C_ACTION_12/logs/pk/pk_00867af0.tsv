@@ -1,0 +1,4 @@
+# leaf ??0CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@QAE@AAVCThingCreatureBase@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	007f05e0	b,c	pickany	3	3	n	y	?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ
+EQ	EQ	007f06b0	b,c	pickany	30	30	n	y	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z

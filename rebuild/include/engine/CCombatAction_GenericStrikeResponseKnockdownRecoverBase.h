@@ -15,6 +15,17 @@
 class CCombatAction_GenericStrikeResponseKnockdownRecoverBase:public CCombatActionBase {
 public:
     virtual void Initialise();
+#ifdef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVER_ALL_SLOTS
+    // Opt-in: the other own virtual functions (Ego_r.pdb and FableWin.pdb, class table 0x01271BAC) and the constructor. No layout change.
+    virtual void FinishAction();                               // slot 4 0x00866E80
+    virtual void FrameUpdate();                                // slot 56 0x00866D80
+    virtual long GetAnimationTransitionInTime() const { return 0; }   // slot 8 0x007F05E0
+    virtual bool IsActionReadyForInterruption() const;         // slot 27 0x00865DD0
+    virtual bool IsToEvadeAllHits() const;                     // slot 45 0x00865B30
+    virtual bool IsOverrideableByActionOfSamePriority() const; // slot 24 0x00865B40
+    virtual void OnAnimationLoaded();                          // slot 68 0x00865D40
+    CCombatAction_GenericStrikeResponseKnockdownRecoverBase(CThingCreatureBase& creature, bool flip);   // 0x00867AF0
+#endif
 private:
     bool CanBeHit;
     bool Flip;

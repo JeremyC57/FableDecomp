@@ -1,0 +1,22 @@
+orphan check: 18 symbols to census (--symbols)
+orphan check: 3068 landed candidate objects
+orphan check: preprocessor cache 3033 hits, 63 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3068 hits (28 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAction_GenericStrikeResponseKnockdownRecover@@QAE@AAVCThingCreatureBase@@_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecover@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingAsConscious@CGameScriptInterface@@UBEXABVCScriptThing@@_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared

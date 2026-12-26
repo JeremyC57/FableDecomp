@@ -1,0 +1,6 @@
+# leaf ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@QAE@PAVCThingCreatureBase@@@Z
+EQ	EQ	007f04c0	b,c	strong	203	203	n	n	?OnItemUsed@CTCResurrectionItem@@QAEXAAVCThingCreatureBase@@@Z
