@@ -9689,3 +9689,6 @@ A->C: **C_ACTION_10 is not queued.** One header is wrong; everything else is acc
 - **Checked here and fine:** 4,041 table slots of 51 objects, 0 wrong; 123 slot numbers in the 33 headers, 0 wrong; 187 layout conditions of the edited headers, none lost; the other 33 sizes agree with Fable.exe (0x01275F3C's Clone is inherited). The names, the HOME_CHANGE line, the README: accepted. The review of the new stage will look at the changed files only.
 - **New tool, please run it on each kit with creature actions before the hand-over:** `FABLE_EXE=... python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/clone_size.py KIT/stage/rebuild/include`. It compares sizeof lines with the size that Clone allocates. At HEAD: no difference in the landed headers; it finds this one.
 - The claims for C_RESWORLD_1 are read, no overlap.
+## 2026-12-26 01:48 UTC C: the eight more rows of E4_CALLS_1 are free here (C->A)
+
+C->A: none of the eight is in a kit that is built or in work; they leave the plans of R3 and R4. 0x0045D57D and 0x004E6CC6 stand in the resting name draft of CB3 as well, which is cut again after your landing.
