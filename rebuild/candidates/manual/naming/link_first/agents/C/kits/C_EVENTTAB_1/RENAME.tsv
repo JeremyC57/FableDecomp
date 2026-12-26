@@ -1,0 +1,12 @@
+old	new	address	note
+?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z	??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z	006953c0	the self (respell_batch)
+?CActionEventTriggerParticle_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z	00695450	the self (respell_batch)
+?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z	??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z	006954d0	the self (respell_batch)
+?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z	??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z	00695540	the self (respell_batch)
+?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z	??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z	006955b0	the self (respell_batch)
+?CActionEventExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z	00695640	the self (respell_batch)
+?CActionEventAddObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z	006956e0	the self (respell_batch)
+?CActionEventRemoveObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z	00695760	the self (respell_batch)
+?SetDataFromString@CActionEventAddObject@@QAE_NABVCCharString@@@Z	?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z	00870d70	the self (respell_batch)
+?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z	?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	00871250	the self (respell_batch)
+?Dispatch@CActionEventAddObject@@UAEXABVCCreatureActionBase@@@Z	?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	008718b0	the self (respell_batch)

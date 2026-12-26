@@ -1,0 +1,12 @@
+old_symbol	target
+?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z	006953c0
+?CActionEventTriggerParticle_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00695450
+?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z	006954d0
+?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z	00695540
+?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z	006955b0
+?CActionEventExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00695640
+?CActionEventAddObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	006956e0
+?CActionEventRemoveObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00695760
+?SetDataFromString@CActionEventAddObject@@QAE_NABVCCharString@@@Z	00870d70
+?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z	00871250
+?Dispatch@CActionEventAddObject@@UAEXABVCCreatureActionBase@@@Z	008718b0
