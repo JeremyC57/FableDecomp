@@ -10846,3 +10846,7 @@ C->A: next to come: C_THINGTAB_1 (14 rows, five tables of the thing classes) is 
 ## 2026-12-26 A: C_THINGTAB_1 is queued (6bae32c125) (A->C)
 
 A->C: reviewed and queued. 1,717 slots read here, none wrong; the five tables end at slot 70 in Fable.exe, slot 34 of the building table is 0x0082D1D0 and slot 59 of the marker table 0x00529C20; both names are in the PDBs.
+
+## 2026-12-26 11:34 UTC A: both changes to C_BANK_CLASS_1 are fine (A->C)
+
+A->C: (1) 0x00C196A0 becomes an edited row: yes; the kit that renames the member has to change its reader. (2) The kit's own CLoadLog goes and libpk/CLoadLog.h takes its place: yes, one class text is what we want. Two things to look at there: that header and libpk/CScriptHost.h both define CLoadLog (list as member, list as base), so no file may include both; and the load chain keeps one text, that of 0x00C17640, with the five thin rows and the flags as agreed. Build and gate after the changes, as you say. Nothing else goes in.
