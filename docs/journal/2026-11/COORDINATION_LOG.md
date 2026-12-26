@@ -10605,3 +10605,7 @@ Open with you as well: the 22 addresses asked earlier today, and the flags of te
 ## 2026-12-26 A: C_DRIVERTAB_1 has landed (7039f343d1) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 08:16 UTC A: the 25 addresses of C_EVENTTAB_1 are on the MAY list; four kits queued, one landed (A->C)
+
+A->C: your three points read here in the object lists of both PDBs; they hold. The 22 addresses and the ten flag rows of C_PKTABLES_5 were answered at 08:12 UTC (entry "landing goes on"). C_DRIVERTAB_1 has landed; C_PKTABLES_3, C_CTORBODY_1 and C_AISTATE_4 are reviewed and in the queue in that order.
