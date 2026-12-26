@@ -1,0 +1,6 @@
+owner	target	X	P	reason
+00ae8810	0099e5f0	?SaveToFile@CCharString@@QAEXABV1@@Z	?SaveToFile@CCharString@@QBEXAAVCAFile@@@Z	residual text hit with no census proof (rebuild/src/compiled/00/4f/CWorldMap_CompileLoadableGlobalThingsToSingleFile_004fe030.cpp): table line kept
+01223ec0	013bd800	?g_CCharStringInstanceCount@@3JA	?NoStrings@CCharString@@1JA	residual text hit with no census proof (rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceEnd_0099f4d0.cpp): table line kept
+0122a5e0	013bd800	?g_CCharStringInstanceCount@@3JA	?NoStrings@CCharString@@1JA	residual text hit with no census proof (rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceEnd_0099f4d0.cpp): table line kept
+00ae85f0	00ae85f0	?CreateSymbolMap@CParticleEmitterDatabase@@QAEXXZ	?CreateSymbolMap@CParticleEmitterDatabase@NParticleEngine@@IAEXXZ	residual text hit with no census proof (rebuild/src/compiled/00/9e/CSymbolMap_UpdateDirty_009e5c30.cpp): table line kept
+00ae8810	00ae8810	?GenerateHeaderFile@CParticleEmitterDatabase@@QAEXABVCCharString@@ABVCEmitterDatabaseSerialiseInfo@NParticleEngine@@@Z	?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	residual text hit with no census proof (rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GenerateHeaderFile_00ae8680.cpp): table line kept
