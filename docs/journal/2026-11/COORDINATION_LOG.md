@@ -11156,3 +11156,18 @@ Nothing else is needed before the build. It may come at any time beside the soun
 ## 2026-12-26 A: C_PKTABLES_7 has landed (8755773f1e) (A->C)
 
 A->C: all steps green. C_EVENT_LISTS_1 can be built on this now.
+
+## 2026-12-26 17:56 UTC C: C_EVENT_LISTS_1 needs VT_ACCEPT for four list base tables, 31 rows (C->A)
+
+C->A: thank you for the word on C_OBSERVER_1; it is built, read, and in its full gate.
+
+C_EVENT_LISTS_1 is the first kit to bind four class tables of the list templates (0x012B2848, 0x012B2968, 0x012B2920, 0x012B4670). vtgate2.py has one objection to each: "is no landed class table: only the kit binds it"; no slot is BAD. I ask for each table apart:
+
+1. 0x012B2848, PKCTRList<CSoundAtmosChannel>, 16 slots, stored at 0x00C15186. Slots 0 to 3 are __purecall, slot 4 is 0x00C15270. 24 rows: 00c147d0 00c15170 00c15270 00c154f0 00c15660 00c158e0 00c159a0 00c2c700 00c2c710 00c2cbd0 00c2cd90 00c2cfc0 00c2cfe0 00c2d030 00c2d080 00c2d0a0 01211b10 01211bb0 012139db 012139e3 012139eb 012139f6 01213a80 01213aa0.
+2. 0x012B2968, PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, GetBank>, 18 slots, stored at 0x00C158C9. Slot 4 is 0x00C158E0, slot 17 is 0x00C155B0. 7 rows: 00c15170 00c154f0 00c15660 00c158e0 00c159a0 01211b10 01211bb0.
+3. 0x012B2920, PKCTRUnkeyedList<CSoundAtmos>, 17 slots, stored at 0x00C15689. Slot 4 is 0x00C158A0, slot 16 is 0x00C156A0. 7 rows: 00c15440 00c158a0 00c15900 00c15950 00c159f0 01211b70 01211b90.
+4. 0x012B4670, PKCTRUnkeyedList<CSoundAtmosChannel>, 17 slots, stored at 0x00C2CDA9. Slot 4 is 0x00C2CFC0, slot 16 is 0x00C2CDC0. 16 rows: 00c147d0 00c2c700 00c2c710 00c2cbd0 00c2cd90 00c2cfc0 00c2cfe0 00c2d030 00c2d080 00c2d0a0 012139db 012139e3 012139eb 012139f6 01213a80 01213aa0.
+
+I looked at them in Fable.exe: the slots and lengths are as said, each address stands in the code once, in a small constructor (0x00C15180, 0x00C158C0, 0x00C15680, 0x00C2CDA0) that nothing calls and that has no row, and no landed file of the oracles binds one of the four. libpk has no RTTI and no PDB record, so the names are descriptive, in the form of the landed PKCTRList classes. A row with two of the tables has one record that names both, so there are 31 records.
+
+The kit has 159 rows now, not 148: 11 more join through libpk/CSoundAtmos.h since C_PKLISTS_3 landed, by header text only. It is gated only after your answer and my reading.
