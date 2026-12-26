@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	?BytesToSamples@CSoundFormat@@QAEKK@Z	00c2d800	00c2d920	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c2d920)
+delete	?Count@CSub_00c1e280@@QAEJXZ	00c2d920	00c1e280	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c1e280)
+delete	?DecodeSoundData_00c34630@@YIJPAUCSoundFormat@@PAX1K@Z	00c34630	00c1e300	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c1e300,00c26090)
+delete	?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9f0	00c1e280	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c1e280)
+delete	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	00c2d920	00c1e300	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c1e300,00c26090,00c2d920)
+delete	?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9c0	00c1e280	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c1e280,00c1e300)
+delete	?SamplesToBytes@CSoundFormat@@QAEKK@Z	00c2d820	00c2d920	respell_batch C_DRIVERTAB_1: every binder of this spelling is respelt (00c2d920)
+add	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	00c1e280	00c1e280	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e280
+add	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	00c2d920	00c1e280	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e280
+add	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	00c1e300	00c1e300	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e300
+add	?DecodeAdpcmToPcm@@YIJPAUCAudioFormat@@PBXPAXK@Z	00c34630	00c1e300	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e300
+add	?GetNumChannels@CDriver@@UAEHXZ	00c1e4d0	00c1e4d0	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e4d0
+add	?GetApproxDurationInSecs@CDriver@@UAEMXZ	00c1e500	00c1e500	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e500
+add	?GetSampleRate@CDriver@@UAEHXZ	00c1e570	00c1e570	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c1e570
+add	?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z	00c31230	00c31230	respell_batch C_DRIVERTAB_1: the PDB spelling, bound by 00c31230

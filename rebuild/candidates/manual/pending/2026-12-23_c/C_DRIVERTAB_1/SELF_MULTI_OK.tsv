@@ -1,0 +1,7 @@
+symbol	address	reason
+?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	01212600	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E280.
+?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	00c1e280	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E280.
+?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	01212612	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E300.
+?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	00c1e300	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E300.
+?GetApproxDurationInSecs@CDriver@@UAEMXZ	01212624	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E500.
+?GetApproxDurationInSecs@CDriver@@UAEMXZ	00c1e500	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E500.
