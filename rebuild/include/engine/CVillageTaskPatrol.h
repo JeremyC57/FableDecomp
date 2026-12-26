@@ -56,7 +56,9 @@ public:
 #else
     void SetTaskAsLocked();
 #endif
+#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
     virtual ~CVillageTaskPatrol();
+#endif
     CVillageTaskPatrol & operator=(const CVillageTaskPatrol &);
 };
 FABLE_STATIC_ASSERT_AT(47, sizeof(CVillageTaskPatrol)==0x1c);

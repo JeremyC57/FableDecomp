@@ -1,0 +1,3 @@
+SELECTION_CHANGE 006582df NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCVillageTaskBase@@UAEPAXI@Z
+SELECTION_CHANGE 0065edba NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CVillageTaskHorn@@QAE@AAVCThing@@@Z
+SELECTION_CHANGE summary: 27 rows measured, 25 unchanged, 2 changed, 0 not measured

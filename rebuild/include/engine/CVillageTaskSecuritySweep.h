@@ -55,7 +55,9 @@ public:
     void SetInvalid();
     bool IsCreatureMoreAppropriateForTask(const CThing &) const;
     bool IsBetterThan(const CVillageTaskSecuritySweep *,const CThing &) const;
+#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
     virtual ~CVillageTaskSecuritySweep();
+#endif
     CVillageTaskSecuritySweep & operator=(const CVillageTaskSecuritySweep &);
 };
 FABLE_STATIC_ASSERT_AT(44, sizeof(CVillageTaskSecuritySweep)==0x34);

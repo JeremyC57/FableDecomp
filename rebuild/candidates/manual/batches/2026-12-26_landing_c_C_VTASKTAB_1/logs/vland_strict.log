@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0065be6c   WARN RELOC_NAME: ?push_back@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z -> 00660539 labelled 'UpdateHornTasks_LuaClosure'
+0065be6c   RELOCATION_MATCH PASS   UpdateHornTasks
+0065edba   RELOCATION_MATCH PASS   CVillageTaskHorn
+
+WINS: 2
+  0065be6c RELOCATION_MATCH CTCVillage::?UpdateHornTasks@CTCVillage@@AAEXXZ
+  0065edba RELOCATION_MATCH CVillageTaskHorn::??0CVillageTaskHorn@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+0065ed8e   RELOCATION_MATCH PASS   IsAnyCreatureAssignedToTask
+0065edf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0065ed8e RELOCATION_MATCH CVillageTaskTorch::?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ
+  0065edf0 RELOCATION_MATCH CVillageTaskHorn::??_GCVillageTaskHorn@@UAEPAXI@Z
+addr       parity           behav  name
+0065edac   RELOCATION_MATCH PASS   IsTaskAvailable
+0065ee0c   RELOCATION_MATCH PASS   ~CVillageTaskHorn
+
+WINS: 2
+  0065edac RELOCATION_MATCH CVillageTaskTorch::?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ
+  0065ee0c RELOCATION_MATCH CVillageTaskHorn::??1CVillageTaskHorn@@UAE@XZ

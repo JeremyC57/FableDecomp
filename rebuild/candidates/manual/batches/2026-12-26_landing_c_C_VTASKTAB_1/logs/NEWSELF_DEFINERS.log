@@ -1,0 +1,30 @@
+orphan check: 26 symbols to census (--symbols)
+orphan check: 669 landed candidate objects
+orphan check: preprocessor cache 653 hits, 43 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 669 hits (27 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CVillageTaskHorn@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVillageTaskPickCrops@@QAE@AAVCThingObject@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CVillageTaskSecuritySweep@@QAE@ABVC3DVector@@M0M@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CVillageTaskTorch@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CVillageTaskCarryCrate@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CVillageTaskHorn@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVillageTaskPatrol@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVillageTaskPickCrops@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVillageTaskTorch@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageTaskBase@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCVillageTaskCarryCrate@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCVillageTaskHorn@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageTaskPatrol@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageTaskPickCrops@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageTaskSecuritySweep@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageTaskTorch@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateHornTasks@CTCVillage@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13726 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 1124 landed candidate objects
+orphan check: preprocessor cache 98 hits, 1204 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1121 hits (178 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??0CVillageTask@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskHorn@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskPickCrops@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskSecuritySweep@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignCreatureToTask@CVillageTaskTorch@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CVillageTaskBase_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsTaskAvailable@CVillageTaskTorch_Methods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_CVillageTaskBase_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared

@@ -1011,8 +1011,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0065ac0e
 ?RemoveCrimeIfApologisable@CTCVillage@@QAEXJ@Z	0065c1fc	0065ce56
 ?FableUmove_construct_0065e5a4@@YGXPAUFableUmoveElem_0065e5a4@@PAD@Z	0065d9ee	0065e5a4
-??0CVillageTask@@QAE@XZ	0099a380	0065ee66
-??_7CIntelligentPointerConstThing@@6B@	01237f1c	0065ee66
+??_7CIntelligentPointerConstThing@@6B@	01237f1c	007c21a0
 ??_7CVillageTaskPatrol@@6B@	0125a900	0065ee66
 ??_7CVillageTaskCarryCrate@@6B@	0125a950	0065ef94
 ?Construct@CVector_0065f4e2@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z	0065e6b8	0065f4e2
@@ -37537,7 +37536,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CThingMapManager_dtor@@YIXPAUCThingMapManager@@@Z	0051a0a0	0051a080
 ?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
-?CVillageTaskBase_Destruct@@YIXPAX@Z	0099a430	006582df
 ??1CWorldMap@@UAE@XZ	00506940	0051d1e0
 ?CancelMove@CTCBattleCharge@@QAEXXZ	007a7d10	0072b420
 ?CancelMove@CTCDrainLife@@QAEXXZ	007c3000	0072b420
@@ -38042,7 +38040,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013caa30@@3UAutoTinyThunkTarget@@A	013caa30	0122a870
 ?g_AutoTinyThunkObject_013d27e4@@3UAutoTinyThunkTarget@@A	013d27e4	0122aa60
 ?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A	013d2834	0122aaa0
-?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df
 ?g_FloatOne@@3MA	0122ded8	008ca950
 ?g_FramesPerSecond@@3JA	01375550	006d8580
 ?g_KeyRedefinerFlag@NUISystem@@3EA	013b864f	00557960
@@ -48325,3 +48322,19 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z	00bdb5a0	00bdb5a0
 ??_GCTriangleStripifierBase@@UAEPAXI@Z	00b7a8b0	00b7a8b0
 ??_GCTriangleStripifier2@@UAEPAXI@Z	00b7ae00	00b7ae00
+??_GCVillageTaskBase@@UAEPAXI@Z	006582df	006582df
+??_GCVillageTaskSecuritySweep@@UAEPAXI@Z	0065dd4a	0065dd4a
+??_GCVillageTaskTorch@@UAEPAXI@Z	0065ed3d	0065ed3d
+?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ	0065ed8e	0065ed8e
+?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ	0065edac	0065edac
+??_GCVillageTaskHorn@@UAEPAXI@Z	0065edf0	0065edf0
+??_GCVillageTaskPatrol@@UAEPAXI@Z	0065eea0	0065eea0
+?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ	0065eef1	0065eef1
+??_GCVillageTaskPickCrops@@UAEPAXI@Z	0065ef35	0065ef35
+?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ	0065ef86	0065ef86
+??_GCVillageTaskCarryCrate@@UAEPAXI@Z	0065efd8	0065efd8
+?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z	00860560	00860560
+?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z	00860750	00860750
+?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z	00860c00	00860c00
+?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z	00860e20	00860e20
+?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ	00860fc0	00860fc0

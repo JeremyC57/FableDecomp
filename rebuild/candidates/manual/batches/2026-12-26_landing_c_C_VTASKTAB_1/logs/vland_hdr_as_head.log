@@ -1,0 +1,58 @@
+addr       parity           behav  name
+006582df   WARN STANDIN_LEAF ??_GCVillageTaskBase@@UAEPAXI@Z (catalog CVillageTaskBase::`scalar_deleting_destructor'; names another function)
+006582df   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0065ed08   RELOCATION_MATCH PASS   CVillageTaskTorch
+0065edba   RELOCATION_MATCH PASS   CVillageTaskHorn
+0065ee66   RELOCATION_MATCH PASS   CVillageTaskPatrol
+0065eef1   RELOCATION_MATCH PASS   IsTaskAvailable
+0065ef51   RELOCATION_MATCH PASS   ~CVillageTaskPickCrops
+0065eff4   RELOCATION_MATCH PASS   ~CVillageTaskCarryCrate
+00860c00   RELOCATION_MATCH PASS   AssignCreatureToTask
+
+WINS: 8
+  006582df RELOCATION_MATCH CVillageTaskBase::??_GCVillageTaskBase@@UAEPAXI@Z
+  0065ed08 RELOCATION_MATCH CVillageTaskTorch::??0CVillageTaskTorch@@QAE@AAVCThing@@@Z
+  0065edba RELOCATION_MATCH CVillageTaskHorn::??0CVillageTaskHorn@@QAE@AAVCThing@@@Z
+  0065ee66 RELOCATION_MATCH CVillageTaskPatrol::??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z
+  0065eef1 RELOCATION_MATCH CVillageTaskPatrol::?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ
+  0065ef51 RELOCATION_MATCH CVillageTaskPickCrops::??1CVillageTaskPickCrops@@UAE@XZ
+  0065eff4 RELOCATION_MATCH CVillageTaskCarryCrate::??1CVillageTaskCarryCrate@@UAE@XZ
+  00860c00 RELOCATION_MATCH CVillageTaskPickCrops::?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z
+addr       parity           behav  name
+0065dce8   RELOCATION_MATCH PASS   CVillageTaskSecuritySweep
+0065ed3d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065edf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065eea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065eeff   RELOCATION_MATCH PASS   CVillageTaskPickCrops
+0065ef86   RELOCATION_MATCH PASS   IsTaskAvailable
+00860560   RELOCATION_MATCH PASS   AssignCreatureToTask
+00860e20   RELOCATION_MATCH PASS   AssignCreatureToTask
+
+WINS: 8
+  0065dce8 RELOCATION_MATCH CVillageTaskSecuritySweep::??0CVillageTaskSecuritySweep@@QAE@ABVC3DVector@@M0M@Z
+  0065ed3d RELOCATION_MATCH CVillageTaskTorch::??_GCVillageTaskTorch@@UAEPAXI@Z
+  0065edf0 RELOCATION_MATCH CVillageTaskHorn::??_GCVillageTaskHorn@@UAEPAXI@Z
+  0065eea0 RELOCATION_MATCH CVillageTaskPatrol::??_GCVillageTaskPatrol@@UAEPAXI@Z
+  0065eeff RELOCATION_MATCH CVillageTaskPickCrops::??0CVillageTaskPickCrops@@QAE@AAVCThingObject@@@Z
+  0065ef86 RELOCATION_MATCH CVillageTaskPickCrops::?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ
+  00860560 RELOCATION_MATCH CVillageTaskTorch::?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z
+  00860e20 RELOCATION_MATCH CVillageTaskSecuritySweep::?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z
+addr       parity           behav  name
+0065dd4a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065ed59   RELOCATION_MATCH PASS   ~CVillageTaskTorch
+0065ee0c   RELOCATION_MATCH PASS   ~CVillageTaskHorn
+0065eebc   RELOCATION_MATCH PASS   ~CVillageTaskPatrol
+0065ef35   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065efd8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00860750   RELOCATION_MATCH PASS   AssignCreatureToTask
+00860fc0   RELOCATION_MATCH PASS   IsTaskAvailable
+
+WINS: 8
+  0065dd4a RELOCATION_MATCH CVillageTaskSecuritySweep::??_GCVillageTaskSecuritySweep@@UAEPAXI@Z
+  0065ed59 RELOCATION_MATCH CVillageTaskTorch::??1CVillageTaskTorch@@UAE@XZ
+  0065ee0c RELOCATION_MATCH CVillageTaskHorn::??1CVillageTaskHorn@@UAE@XZ
+  0065eebc RELOCATION_MATCH CVillageTaskPatrol::??1CVillageTaskPatrol@@UAE@XZ
+  0065ef35 RELOCATION_MATCH CVillageTaskPickCrops::??_GCVillageTaskPickCrops@@UAEPAXI@Z
+  0065efd8 RELOCATION_MATCH CVillageTaskCarryCrate::??_GCVillageTaskCarryCrate@@UAEPAXI@Z
+  00860750 RELOCATION_MATCH CVillageTaskHorn::?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z
+  00860fc0 RELOCATION_MATCH CVillageTaskSecuritySweep::?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ

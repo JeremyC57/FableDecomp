@@ -18,7 +18,9 @@ class CVillageTaskTorch : public CVillageTaskBase {
 public:
     CVillageTaskTorch(CThing&);
     CVillageTaskTorch(const CVillageTaskTorch&);
+#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
     virtual ~CVillageTaskTorch();
+#endif
     virtual void AssignCreatureToTask(const CThing&);
 #ifdef FABLE_RETAIL_CVILLAGETASKTORCH_ASSIGNMENT_PASS33
     // Inferred: FableWin marks the const virtual member inline. The same
@@ -30,7 +32,11 @@ public:
 #else
     virtual bool IsCreatureAssignedToTask(const CThing&) const;
 #endif
+#ifdef FABLE_RETAIL_CVILLAGETASKTORCH_VIRTUAL_ISANY   // slot 9 of 0x0125A8AC; virtual in the PDBs
+    virtual bool IsAnyCreatureAssignedToTask() const;
+#else
     bool IsAnyCreatureAssignedToTask() const;
+#endif
     virtual EVillageTaskType GetTaskType() const;
     virtual bool IsValid() const;
     virtual bool IsTaskAvailable() const;

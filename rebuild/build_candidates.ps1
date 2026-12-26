@@ -18613,6 +18613,7 @@ $catalog = @(
         Module = 'CVillageTaskHorn'
         Source = '00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp'
         TestSource = '00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS10'
         PassPattern = 'AUTO_TINY_0065edf0_TEST PASS'
     }
     [pscustomobject]@{
@@ -323823,6 +323824,7 @@ $catalog = @(
         Module = 'CVillageTaskHorn'
         Source = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp'
         TestSource = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS10'
         PassPattern = '0065ee0c_TEST PASS'
     }
     [pscustomobject]@{
@@ -346130,6 +346132,7 @@ $catalog = @(
         Module = 'CVillageTaskHorn'
         Source = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba.cpp'
         TestSource = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS10'
         PassPattern = '0065edba_TEST PASS'
     }
     [pscustomobject]@{
@@ -363702,7 +363705,7 @@ $catalog = @(
         Module = 'CVillageTaskSecuritySweep'
         Source = '00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp'
         TestSource = '00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0065dce8_TEST PASS'
     }
     [pscustomobject]@{

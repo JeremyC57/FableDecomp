@@ -45,7 +45,9 @@ public:
 #else
     CThingObject * GetCrop();
 #endif
+#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
     virtual ~CVillageTaskPickCrops();
+#endif
     CVillageTaskPickCrops & operator=(const CVillageTaskPickCrops &);
 };
 FABLE_STATIC_ASSERT_AT(38, sizeof(CVillageTaskPickCrops)==0x18);
