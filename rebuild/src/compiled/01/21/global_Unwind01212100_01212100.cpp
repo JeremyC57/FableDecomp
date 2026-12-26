@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x01212100 of CObjectMap_00c196a0::Find (parent @ 0x00C196A0): VC7.1 emits the
+// EH unwind funclet @ 0x01212100 of PKCEventTriggers::Find (parent @ 0x00C196A0): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

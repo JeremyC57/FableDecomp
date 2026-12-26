@@ -8,8 +8,8 @@ class CStreamSoundBank;
 // DestructorC26550 is NONvirtual; slot0 C26740 returns the id address, not a deleting dtor.
 class CPooledResource {
 public:
-#ifdef FABLE_RETAIL_LIBPK_LIST_KEYS
- virtual const unsigned long& GetIndexSlot() const;               // the key of CPooledResourceList, as the list compares it (unsigned); same slot
+#if defined(FABLE_RETAIL_LIBPK_LIST_KEYS) || defined(FABLE_RETAIL_CPOOLEDRESOURCE_TABLE)
+ virtual const unsigned long& GetIndexSlot() const;               // 0x00C26740: the key of CPooledResourceList, as the list compares it (unsigned); same slot
 #else
  virtual long* GetIndexSlot();
 #endif
@@ -21,6 +21,11 @@ public:
  virtual void SetPositionParameters(CSoundEventManager*,float,float);
  virtual void ApplyPan(CSoundEventManager*,float);
  virtual bool GetPositionFlag(CSoundEventManager*);
+#ifdef FABLE_RETAIL_CPOOLEDRESOURCE_TABLE             // opt-in (kit C_PKTABLES_4): slots 9 to 11, as in CSoundControl (libpk/CSoundControl.h)
+ virtual float GetPosition(CSoundEventManager*,long*);                // 0x00C266B0
+ virtual long GetPlaybackKind(CSoundEventManager*);                   // 0x00C266D0
+ virtual bool QueryPlaying(CSoundEventManager*);                      // 0x00C26610
+#endif
  long m_handle,m_id,m_padding;
  unsigned long m_size,m_offset,m_tail,m_key;
  CStreamSoundBank* m_pBank;

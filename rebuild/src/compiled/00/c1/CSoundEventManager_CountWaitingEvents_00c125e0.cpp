@@ -1,5 +1,5 @@
-// CSoundEventManager::CountWaitingEvents() -- EH-framed: under the module lock (critical section @ 0x0143BB14), counts the events of the pool at +0x5c (count at +0x60, element accessor @ 0x00C13620) that are active (@ 0x00C20840) and waiting (@ 0x00C20EF0, state 2..4); the counter lives in the frame
-// Leaf: ?CountWaitingEvents@CSoundEventManager@@QAEKXZ
+// CSoundEventManager::GetWaitingEventCount() -- EH-framed: under the module lock (critical section @ 0x0143BB14), counts the events of the pool at +0x5c (count at +0x60, element accessor @ 0x00C13620) that are active (@ 0x00C20840) and waiting (@ 0x00C20EF0, state 2..4); the counter lives in the frame
+// Leaf: ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C125E0, oracle length 148 bytes. Built under /EHsc.
@@ -13,33 +13,33 @@
 // Label correction: the old row named the class CInventory_00c125e0 and the method CountSelectedBindings (callees
 //   "IsBound"/"IsSelected") while its `// Leaf:` named the manifest's propagated "GetTexturesInUse", which matched no
 //   symbol (the grade fell back to the largest function); the catalog's "CVtable_012b2748::vfunc_30" is the slot.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?CountWaitingEvents@CSoundEventManager@@QAEKXZ. It is slot 30 of the table 0x012B2748, and the slot has this name in the
+//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
+#define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
+#define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
+#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
+#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
+#include "engine/LHA_CEventPlayOptions.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CPooledResource.h"
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct CSoundEvent {                        // 0xb4 bytes
-    long IsActive();                        // 0x00C20840
-    long IsWaiting();                       // 0x00C20EF0 (state 2..4)
-};
-
-struct CSoundEventPool {                    // +0x5c: PKCFrallocStatic<CSoundEvent>
-    long m_0;
-    unsigned long m_count;                  // +4 (= +0x60)
-    CSoundEvent* Get(unsigned long index);  // 0x00C13620
-};
-
-struct CSoundEventManager {
-    unsigned char _pad[0x5c];               // vtable 0x012B2748, the event set at +0x2c
-    CSoundEventPool m_events;               // +0x5c
-    unsigned long CountWaitingEvents();
-};
-
-unsigned long CSoundEventManager::CountWaitingEvents()
+unsigned int CSoundEventManager::GetWaitingEventCount()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    unsigned long count = 0;
-    for (unsigned long i = 0; i < m_events.m_count; ++i) {
-        CSoundEvent* event = m_events.Get(i);
+    unsigned int count = 0;
+    for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
+        CSoundEvent* event = m_events.Events.Get(i);
         if (event->IsActive() && event->IsWaiting())
             ++count;
     }

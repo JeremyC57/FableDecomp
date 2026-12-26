@@ -9,16 +9,12 @@
 // base destructor stores the base vtable inline. The manifest label is propagated; the
 // method is LHA::CEventTriggers::GetEventTriggers of the PDBs, the class name is descriptive.
 // The object that GetScope answers is a CItemDispatcher: 0x00C0A6D0 constructs it, at +0x3C of the owner (0x00C094F9) and at +0x0C of a bank (0x00C0EE27).
-//   Its two lists take the visitors through slot 10, ForEach. CNamedSet, the return type of GetScope, is an older name of the same object (open naming work).
+//   Its two lists take the visitors through slot 10, ForEach. GetScope returns it.
 #include "libpk/CItemList.h"       // CItemDispatcher and its two lists
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
-#include "libpk/CObjectMap.h"
 #include "libpk/CEventTriggerVisitors.h"
-
-class PKCEventTriggers { public:   // LHA::CEventTriggers of the PDB; this table 0x012B2F98
-    virtual int GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback);
-};
+#include "libpk/PKCEventTriggers.h"   // the class, table 0x012B2F98, slot 5
 
 CTextEventTriggerVisitor::~CTextEventTriggerVisitor()  // 0x00C19F00
 {
@@ -31,7 +27,7 @@ CNumericEventTriggerVisitor::~CNumericEventTriggerVisitor()  // 0x00C19F10
 int PKCEventTriggers::GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CItemDispatcher* triggers = reinterpret_cast<CItemDispatcher*>(reinterpret_cast<CObjectMap*>(this)->GetScope(bank));
+    CItemDispatcher* triggers = GetScope(bank);
     CTextEventTriggerVisitor textVisitor(&callback);
     CNumericEventTriggerVisitor numericVisitor(&callback);
     triggers->m_names.ForEach(&textVisitor);

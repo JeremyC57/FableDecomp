@@ -119,21 +119,72 @@ FABLE_STATIC_ASSERT_AT(71, sizeof(CSoundEventManager)==0x890);
 // R-NFB21-1), FABLE_RETAIL_CFADER_CTOR_DTOR (the +0x7D8 fader) and, to destroy the +0x7BC resources, FABLE_RETAIL_CAUDIORESOURCES_DTOR.
 // Only slot 0 of the 37-slot table 0x012B2748 is declared (later slots: F-NFB20-2); the owner, helper and timer classes are
 // forward-declared, each row completes the ones it uses. Descriptive member names (libpk has no PDB or RTTI).
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+#include "engine/LHA_CEngine.h"
+#include "engine/LHA_CEventPlayOptions.h"
+#include "engine/LHA_CBank.h"
+namespace LHA { class CEventParamsCallback; class CCaptureOutput; class CET; class CReverbParameters; }
+#endif
 #include "libpk/CSoundEventSet.h"
 #include "libpk/CFader.h"
 #include "libpk/CAudioResources.h"
 #include "engine/C3DVector.h"
 struct CSoundSystem;                                     // the owner (libpk/CSoundSystem.h; nfb22)
 struct CSteeringWorldEntry;
-struct CVtable_012b4030;                                 // +0x7B4 helper: ctor 0x00C26E90, implicit dtor (worker queue +0xC, 0x00C14560)
-struct CVtable_012b401c;                                 // +0x7B8 helper: ctor 0x00C26A30, implicit dtor (worker queue +0xC, 0x00C14630)
+struct CStreamCompletionQueue;                                 // +0x7B4 helper: ctor 0x00C26E90, implicit dtor (worker queue +0xC, 0x00C14560)
+struct CStreamLoadQueue;                                 // +0x7B8 helper: ctor 0x00C26A30, implicit dtor (worker queue +0xC, 0x00C14630)
 class CTimerHost;                                        // +0x7C4: ctor 0x00C25B10 (0x18 bytes), dtor 0x00C25C20
 struct CSoundEventManager {                              // vtable 0x012B2748
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE   // opt-in (kit C_PKTABLES_4): the whole table, as in the branch above
+ virtual void SetHeadroomBits(unsigned int);                                          // +0   0x00C10B30
+ virtual void SetCodaMonitorAllowedPostStopTailDurationMS(unsigned int);              // +4   0x00C10B00
+ virtual void EnableHRTFHemisphereMirroring(bool);                                    // +8   0x00C10A90
+ virtual void SetEventParamsCallback(LHA::CEventParamsCallback*);                     // +12  0x00C10C80
+ virtual int GetSampleRate();                                                         // +16  0x00C10BA0
+ virtual int SetCaptureOutputCallback(LHA::CCaptureOutput*);                          // +20  0x00C10C10
+ virtual void SetInterruptBehaviourIncorporatesPriority(bool);                        // +24  0x00C11200
+ virtual void SetPlatform2DGain(float);                                               // +28  0x00C11120
+ virtual float GetPlatform2DGain();                                                   // +32  0x00C11150
+ virtual int SetOutputConfig(LHA::CEngine::EOutputConfigs);                           // +36  0x00C10D40
+ virtual LHA::CEngine::EOutputConfigs GetOutputConfig();                              // +40  0x00C10DB0
+ virtual int SetRolloffCurve(float);                                                  // +44  0x00C10DD0
+ virtual void SetListenerSpatialData(const LHA::CVector&,const LHA::CVector&,const LHA::CVector&); // +48 0x00C10FE0
+ virtual void SetListenerPos(const LHA::CVector&);                                    // +52  0x00C110A0
+ // VC7.1 lays the overloads of one name out in reverse declaration order, so each group is declared last slot first.
+ virtual int PlayEvent(const LHA::CET&,const LHA::CEventPlayOptions&);                // +64  0x00C133D0
+ virtual int PlayEvent(LHA::CDriver*,float,const LHA::CEventPlayOptions&);            // +60  0x00C12D50
+ virtual int PlayEvent(LHA::CBank&,unsigned int,unsigned int,const LHA::CEventPlayOptions&); // +56 0x00C12E50
+ virtual int FindEvent(unsigned int,LHA::CDriver*);                                   // +72  0x00C119D0
+ virtual int FindEvent(unsigned int,const LHA::CET&);                                 // +68  0x00C11AC0
+ virtual void StopAllEvents();                                                        // +76  0x00C123B0
+ virtual void StopEmitterEvents(unsigned int);                                        // +80  0x00C12520
+ virtual void StopEventsWithUserData(unsigned int);                                   // +84  0x00C12460
+ virtual void EventStop(unsigned int);                                                // +88  0x00C11330
+ virtual void EventRelease(unsigned int);                                             // +92  0x00C114B0
+ virtual void EventSetPan(unsigned int,float);                                        // +96  0x00C115D0
+ virtual void EventSetGain(unsigned int,float);                                       // +100 0x00C113B0
+ virtual void EventSetPitch(unsigned int,float);                                      // +104 0x00C11430
+ virtual void EventSet3DPos(unsigned int,const LHA::CVector&);                        // +108 0x00C11520
+ virtual float EventGetPosition(unsigned int,int&);                                   // +112 0x00C11650
+ virtual int EventGetState(unsigned int);                                             // +116 0x00C11C00
+ virtual unsigned int GetWaitingEventCount();                                         // +120 0x00C125E0
+ virtual unsigned int GetPlayingEventCount();                                         // +124 0x00C12680
+ virtual void SetReverbTailWaitTimeMS(float);                                         // +128 0x00C11710
+ virtual void SetReverbFadeUpTimeMS(float);                                           // +132 0x00C11780
+ virtual void SetReverbFadeDownTimeMS(float);                                         // +136 0x00C117F0
+ virtual bool SetReverbParameters(const LHA::CReverbParameters&);                     // +140 0x00C11860
+ virtual void SetReverbLevel(float,float);                                            // +144 0x00C118E0
+#else
  virtual void SetHeadroomBits(unsigned int);             // slot 0 (0x00C10B30), LHA::CEngine slot 0 (R-NFB20-1)
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_UPDATEPLAYBACKS
  void UpdatePlaybacks();                                              // 0x00C11F50 (row 0x00C1C110)
 #endif
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+ CSoundEventManager(CSoundSystem*,long,long,long,float,float,CSteeringWorldEntry*);      // 0x00C11D00: the three sizes of the event set are whole numbers (0x00C222D0)
+#else
  CSoundEventManager(CSoundSystem*,float,float,float,float,float,CSteeringWorldEntry*);   // 0x00C11D00
+#endif
  ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
  void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
  CSoundSystem* Owner;                                    // +0x004 (rate float at its +0x70)
@@ -142,8 +193,8 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  C3DVector ListenerTop;                                  // +0x020 (0,0,1)
  CSoundEventSet m_events;                                // +0x02C
  unsigned char Unrecovered7b0[4];                        // +0x7B0 (not stored by the ctor)
- CVtable_012b4030* HelperA;                              // +0x7B4
- CVtable_012b401c* HelperB;                              // +0x7B8
+ CStreamCompletionQueue* HelperA;                              // +0x7B4
+ CStreamLoadQueue* HelperB;                              // +0x7B8
  CAudioResources* Resources;                             // +0x7BC, constructed in 00C11D00
  float Gain;                                             // +0x7C0 (1.0)
  CTimerHost* Timer;                                      // +0x7C4 (50 Hz, the resources as its target)
@@ -195,28 +246,10 @@ namespace LHA { class CEventPlayOptions; }
 #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
 struct CDriver;
 namespace LHA { class CET; }
-#include "libpk/CObjectMap.h"   // CObjectMap::Find 0x00C196A0, CNamedEntry
-struct CSoundDriverList {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual long IsValid(unsigned long) = 0;
-    virtual unsigned long GetCount() = 0;
-    virtual void Slot6() = 0;
-    virtual CDriver* GetItem(unsigned long) = 0;
-};
-class CNamedEntry { public:        // what CObjectMap::Find returns
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual CSoundDriverList* GetList() = 0;
-};
+#include "libpk/PKCEventTriggers.h"   // PKCEventTriggers::Find 0x00C196A0, CNamedEntry, CSoundDriverList
 struct CSoundSystem {
     unsigned char Unrecovered00[0x68];
-    CObjectMap* EventMap;                    // +0x68
+    PKCEventTriggers* EventMap;                   // +0x68
 };
 //
 //
@@ -288,8 +321,13 @@ struct CSoundEventManager {
  virtual long FindPlayingSelectedResource(const void*,const void*); // C11AC0, ret8.
  virtual long FindPlayingSample(const void*,void*); // C119D0, ret8, keyed sample lookup.
  virtual void StopAllEvents(); // C123B0, event and pooled-resource walks.
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES   // opt-in (kit C_PKTABLES_4): the names of LHA::CEngine for the slots whose rows still had others
+ virtual void StopEmitterEvents(unsigned int);              // slot 20, 0x00C12520
+ virtual void StopEventsWithUserData(unsigned int);         // slot 21, 0x00C12460
+#else
  virtual void StopEventsWithField24(void*); // C12520, pointer identity filter.
  virtual void StopEventsWithField10(void*); // C12460, pointer identity filter.
+#endif
  virtual void ResetEvent(long); // C11330 forwards event slot1, then world update.
  virtual void ResetEventPlayback(long); // C114B0 forwards event slot4.
  virtual void SetEventPan(long,float); // C115D0 forwards event slot7.
@@ -300,7 +338,15 @@ struct CSoundEventManager {
  virtual void SetEventGain(long,float); // C113B0 forwards event slot2.
 #endif
  virtual void SetEventPlaybackParameter(long,float); // C11430 forwards event slot3.
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+ virtual void EventSet3DPos(unsigned int,const LHA::CVector&); // slot 27, 0x00C11520
+ virtual float EventGetPosition(unsigned int,int&);         // slot 28, 0x00C11650
+ virtual int EventGetState(unsigned int);                   // slot 29, 0x00C11C00
+ virtual unsigned int GetWaitingEventCount();               // slot 30, 0x00C125E0
+ virtual unsigned int GetPlayingEventCount();               // slot 31, 0x00C12680
+#else
  virtual void SetEventPosition(long,const C3DVector&); // C11520 forwards slots8 and5.
+#endif
 #endif
 #if defined(FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23) || defined(FABLE_RETAIL_STREAMED_TYPED_MANAGER_PASS23)
  unsigned char Unrecovered04[4];
@@ -314,6 +360,10 @@ struct CSoundEventManager {
 #endif
 #endif
  CSoundEventSet m_events;
+#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES) && defined(FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL)
+ unsigned long GetNumEvents() { return m_events.Events.m_count; }
+ CSoundEvent* GetEvent(unsigned long index) { return m_events.Events.Get(index); }
+#endif
 #if defined(FABLE_RETAIL_POSITIONAL_AUDIO_RESOURCES)
  unsigned char Unrecovered7b0[8];
  long StreamOwner;

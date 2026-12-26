@@ -1,5 +1,5 @@
-// PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
-// Leaf: ??1PKCWorkerQueue_00c14560@
+// CStreamRequestWorker::~CStreamRequestWorker() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
+// Leaf: ??1CStreamRequestWorker@@QAE@XZ
 // DEF62 insn (2026-12-09, RN62-1 best-guess rule): element respelt to the landed descriptive libpk name PKCStreamRequest, the element
 //   of this queue chain (_Insert_n 0x00C14080): its worker thread pops vector<PKCStreamRequest*> (PKCStreamWorkerThread::ProcessNextRequest 0x00C26F80, erase 0x00C27020; ctor 0x00C27070) and 0x00C26EC0 PostRequest pushes a PKCStreamRequest* through 0x00C27130.
 //   The queue ctor hands this +0x18 vector to that thread at +0x1c. No PDB / RTTI / string names it (descriptive_names.tsv).
@@ -24,71 +24,17 @@
 //   <new> does): a plain declaration adds an EH state-0 store before the vector's inline _Tidy and moves the zero
 //   register ahead of the lock (the state 2 then stored as an immediate).
 // Label correction: the catalog's `DetailCache_Cleanup` is propagated; descriptive names.
-#include "libpk/PKCProtectionInstance.h"
-void __cdecl operator delete(void* block) throw();   // 0x00BFE9BC (nothrow, as VC7.1 <new> declares it)
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??1PKCWorkerQueue_00c14560@@QAE@XZ. It is the destructor of the worker whose constructor is 0x00C27070; the class comes from
+//   libpk/CStreamQueues.h, with the critical section as its base (a local class with local copies of the section, the vector and the thread before).
+#define FABLE_RETAIL_CSTREAMQUEUES_WORKER_MEMBERS
+#define FABLE_RETAIL_DINKUMWARE_VECTOR_INSERT
+#define FABLE_RETAIL_PKCTHREAD_JOIN
+#include "libpk/CStreamQueues.h"
 
-struct PKCCriticalSection_00c14560 {               // 0x18 bytes: a CRITICAL_SECTION
-    unsigned char m_section[0x18];
-    PKCCriticalSection_00c14560();                  // 0x00C1C810
-    ~PKCCriticalSection_00c14560();                 // 0x00C1C820
-};
-
-
-#include "libpk/PKCSemaphore.h"
-
-struct PKCThread_00c14560 {                        // polymorphic worker thread
-    virtual ~PKCThread_00c14560();                  // slot 0: the deleting destructor
-    void Join();                               // 0x00C2A2A0
-};
-
-struct PKCStreamRequest;
-
-namespace std {
-template<class _Ty> class allocator {
-public:
-    void deallocate(_Ty* _Ptr, unsigned int) { operator delete(_Ptr); }
-};
-
-template<class _Ty, class _Ax = allocator<_Ty> > class vector {
-public:
-    typedef _Ty* iterator;
-    ~vector() { _Tidy(); }
-    unsigned int size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
-    iterator begin() { return (_Myfirst); }
-    iterator end() { return (_Mylast); }
-    iterator insert(iterator _Where, const _Ty& _Val)
-    {
-        unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-        _Insert_n(_Where, (unsigned int)1, _Val);
-        return (begin() + _Off);
-    }
-    void _Insert_n(iterator _Where, unsigned int _Count, const _Ty& _Val);   // 0x00C14080
-    void _Tidy()
-    {
-        if (_Myfirst != 0)
-            this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
-        _Myfirst = 0, _Mylast = 0, _Myend = 0;
-    }
-    _Ax _Alval;                                // +0x00 (an empty allocator padded to a word)
-    _Ty* _Myfirst;                             // +0x04
-    _Ty* _Mylast;                              // +0x08
-    _Ty* _Myend;                               // +0x0c
-};
-}
-
-class PKCWorkerQueue_00c14560 {
-public:
-    ~PKCWorkerQueue_00c14560();
-    PKCCriticalSection_00c14560              m_section;     // +0x00
-    std::vector<PKCStreamRequest*>        m_requests;    // +0x18
-    PKCSemaphore                    m_semaphore;   // +0x28
-    PKCThread_00c14560*                      m_pThread;     // +0x2c
-};
-
-PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560()
+CStreamRequestWorker::~CStreamRequestWorker()
 {
     {
-        PKCProtectionInstance lock((PKCCriticalSection*)&m_section);
+        PKCProtectionInstance lock(this);
         m_requests.insert(m_requests.end(), 0);
         m_semaphore.Release();
     }

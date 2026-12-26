@@ -1,0 +1,10 @@
+00c19e40	??0CEventTriggers@LHA@@QAE@XZ	listed: unbooked, unreached
+00c21ba0,01212a58	??0CVirtualPlayer@@QAE@XZ	listed: unbooked, unreached
+00c26a30	??0CStreamLoadHandler@@QAE@PAUCSoundEventManager@@@Z	listed: unbooked, unreached
+00c26a30	??0PKCRequestHandler@@QAE@XZ	listed: unbooked, unreached
+00c26cd0,01213300	?size@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00c26cd0,01213300	?insert@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@ABQAU3@@Z	listed: unbooked, unreached
+00c26e90	??0CStreamCompletionHandler@@QAE@PAUCSoundEventManager@@@Z	listed: unbooked, unreached
+00c26e90	??0PKCStreamRequestHandler@@QAE@XZ	listed: unbooked, unreached
+00c27130,012133a0	?size@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00c27130,012133a0	?insert@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@ABQAU3@@Z	listed: unbooked, unreached

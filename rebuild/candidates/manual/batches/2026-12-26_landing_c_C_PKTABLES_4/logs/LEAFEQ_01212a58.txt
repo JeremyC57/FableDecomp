@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L390 in HEAD, $L1365 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0COcclusion_00c21ba0@@QAE@XZ -> ??0CQuadHolder@@QAE@XZ
+LEAFEQ_EH map line used: ??0CSoundEvent@@QAE@XZ -> ??0CSoundEvent@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CListener_00c21ba0@@6B@ -> ??_7CVirtualPlayer@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CSoundEvent@@QAE@XZ -> __ehhandler$??0CSoundEvent@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 123 bytes, 2 tied and 0 named sections, 57 bytes, 14 relocations, 4 map lines used)

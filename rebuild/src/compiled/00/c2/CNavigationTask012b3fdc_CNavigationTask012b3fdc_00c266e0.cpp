@@ -12,6 +12,7 @@
 //   tail fields), then the two shorts -- the member order of libpk/CPooledResource.h and the inline CPKVoiceParams constructor.
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE      // all twelve slots of 0x012B3FDC (kit C_PKTABLES_4; nine before)
 #include "libpk/CPooledResource.h"
 
 CPooledResource::CPooledResource()

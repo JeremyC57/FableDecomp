@@ -16,6 +16,19 @@ public:
 #else
     ~vector() { _Tidy(); }
 #endif
+#ifdef FABLE_RETAIL_DINKUMWARE_VECTOR_INSERT     // opt-in (kit C_PKTABLES_4): insert of one element, over the called _Insert_n
+    typedef _Ty* iterator;
+    unsigned int size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
+    iterator begin() { return (_Myfirst); }
+    iterator end() { return (_Mylast); }
+    iterator insert(iterator _Where, const _Ty& _Val)
+    {
+        unsigned int _Off = size() == 0 ? 0 : _Where - begin();
+        _Insert_n(_Where, (unsigned int)1, _Val);
+        return (begin() + _Off);
+    }
+    void _Insert_n(iterator _Where, unsigned int _Count, const _Ty& _Val);   // 0x00C14270 (PKCRequest*), 0x00C14080 (PKCStreamRequest*)
+#endif
     void _Tidy()
     {
         if (_Myfirst != 0)

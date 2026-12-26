@@ -1,0 +1,4 @@
+00c26cd0 no-home debt copy changed: ?insert@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@ABQAU3@@Z
+00c27130 no-home debt copy changed: ?insert@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@ABQAU3@@Z
+01213300 no-home debt copy changed: ?insert@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@ABQAU3@@Z
+012133a0 no-home debt copy changed: ?insert@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@ABQAU3@@Z

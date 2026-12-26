@@ -6,18 +6,9 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26C10, oracle length 187 bytes. Built under /EHsc.
 // Table (kit C_PKTABLES_1): 0x012B4010 has two slots, the deleting destructor and ProcessNextRequest; the row had a local class with one slot that is not
 //   there. The thread classes come from libpk/PKCThread.h now. Descriptive names: libpk has no PDB and no RTTI.
-#include "libpk/PKCProtectionInstance.h"
+#define FABLE_RETAIL_CSTREAMQUEUES_WORKER_MEMBERS
 #define FABLE_RETAIL_DINKUMWARE_VECTOR_DTOR_DECL
-#include "libpk/DinkumwareVector.h"
-#define FABLE_RETAIL_PKCTHREAD_CONSTRUCTORS
-#include "libpk/PKCThread.h"
-
-struct CRequestWorker : PKCCriticalSection {
-    std::vector<PKCRequest*> m_requests;                     // +0x18
-    PKCSemaphore m_semaphore;                                // +0x28
-    PKCWorkerThread* m_pThread;                              // +0x2C
-    CRequestWorker(PKCRequestHandler* handler);
-};
+#include "libpk/CStreamQueues.h"
 
 CRequestWorker::CRequestWorker(PKCRequestHandler* handler)
     : PKCCriticalSection(), m_requests(), m_semaphore(0, 30000), m_pThread(0)

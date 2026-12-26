@@ -1,0 +1,4 @@
+# leaf ?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z  source_a=yes  
+EQ	EQ	00c196a0	b,c	strong	186	186	n	n	?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3796
+EQ	EQ	01212108	a2	static	10	-	n	n	__ehhandler$?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z

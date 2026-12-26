@@ -1,0 +1,4 @@
+SELECTION_CHANGE 00c14720 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamLoadQueue@@QAEPAXI@Z
+SELECTION_CHANGE 00c14740 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamCompletionQueue@@QAEPAXI@Z
+SELECTION_CHANGE 0121154e not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 156 rows measured, 154 unchanged, 2 changed, 1 not measured

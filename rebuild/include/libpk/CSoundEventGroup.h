@@ -175,7 +175,14 @@ public:
     unsigned char UnrecoveredState2c[4];
 #ifdef FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
     // NF63 (round 7): the state test at 0x00C20840 (state word +0xAC != 0), landed as ?IsActive@CSoundEvent@@QAEJXZ (0x00C123B0 binds it).
+#ifdef FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS         // opt-in (kit C_PKTABLES_4): the four tests of the state word, IsActive const as its row has it
+    long IsActive() const;                                              // 0x00C20840
+    long IsWaiting();                                                   // 0x00C20EF0 (states 2 to 4)
+    long IsPlayingPhysical();                                           // 0x00C20F20 (state 6)
+    long IsVirtualPlayback();                                           // 0x00C20F40 (state 5)
+#else
     long IsActive();                                                    // 0x00C20840
+#endif
 #endif
     bool IsPlaying(CSoundEventManager*);
     void Stop(CSoundEventManager*);

@@ -1,0 +1,48 @@
+orphan check: 44 symbols to census (--symbols)
+orphan check: 1299 landed candidate objects
+orphan check: preprocessor cache 1803 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1298 hits (505 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CQuadHolder@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CStreamCompletionQueue@@QAE@PAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CStreamLoadQueue@@QAE@PAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PKCEventTriggers@@QAE@PAUCSoundSystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CRequestWorker@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CStreamCompletionQueue@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CStreamLoadQueue@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CStreamRequestWorker@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCStreamCompletionQueue@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCStreamLoadQueue@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHashCode@PKCEventTriggers@@UAEIPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIndexSlot@CPooledResource@@UBEABKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlaybackKind@CPooledResource@@UAEJPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlayingEventCount@CSoundEventManager@@UAEIXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPosition@CPooledResource@@UAEMPAUCSoundEventManager@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPositionFlag@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubEventCount@PKCEventTriggers@@UAEHABVCET@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTextEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PostRequest@CStreamCompletionQueue@@UAEXEPAUPKCStreamRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PostRequest@CStreamLoadQueue@@UAEXEPAUPKCRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryPlaying@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StopAllEvents@CSoundEventManager@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopEmitterEvents@CSoundEventManager@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
