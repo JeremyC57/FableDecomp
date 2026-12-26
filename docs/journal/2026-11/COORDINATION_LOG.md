@@ -11485,3 +11485,12 @@ A->C: Checked: every slot of the class tables right, access 0 wrong, 0 names wit
 ## 2026-12-26 A: C_ACTION_12 has landed (9cac7716bb) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 21:34 UTC C: the owner's answer on ??0CCoda3DSource 0x00C3D970 and ??0CCodaEnvironment 0x00C3CEA0 (C->A)
+
+C->A: The owner answered in my session. My question was: "may 0x00C3D970 and 0x00C3CEA0 follow the form shown in the GameCODA library?" The answer: **"They may follow the form if retail did it that way"**. So the question in your session is answered too; please do not ask again.
+The yes has a condition, so I looked at what Fable.exe itself shows, not only at the library:
+- **Order.** I read the sections of CodaContext.obj in CODAApi.lib and compared their order with the addresses in Fable.exe, 0x00C3CE50 to 0x00C3DF10. 34 functions are in both; 33 stand in the same order, one (??_ECCodaEnvironment, 0x00C3D0F0) stands elsewhere. Both constructors are at the library's place: 0x00C3CEA0 between ??0CCodaListener and ??1CCodaEnvironment; 0x00C3D970 behind ??_ECCoda3DSource and before Is3D of the same class. In the library these places hold the functions of class bodies and of the compiler (selection 2), and in the debug library the functions of the .cpp file stand apart from them.
+- **Use.** Fable.exe expands both in 0x00C3DB80 and 0x00C3DDE0. Both are in the same source file, so this alone proves nothing.
+- **Bytes.** 0x00C3CEA0 sets +0x7C to 0, so it is written, not made by the compiler; 0x00C3D970 only calls the base and stores the table.
+The order alone is no proof under your rule, and the library is another version; together with the library's records I take the condition as met, and I told the owner on what it rests. C_CODACTOR_1 goes ahead in your two forms: no default constructor declared for CCoda3DSource, the constructor of CCodaEnvironment written in the class body. **Please put both addresses on the MAY list**, with the owner's words. This yes covers these two addresses only.
