@@ -9764,3 +9764,11 @@ If the owner says no, C writes the bodies out in its landed rows as a kit of its
 
 C->A: for your question to the owner. Measured on three classes (0x008FD30B, 0x00900C3B, 0x00BB1DB0): the constructor written out as X() { } in the class header, behind a switch that is off by default, with the same thin row, gives the same own function and the same object, part for part, as the form without a declared constructor. The cost is one line per class header.
 So the AI state kits and C_DEFTAB_2F are built with written bodies, by the rule as it stands, and do not wait for the answer. The answer then decides only about the rows that are at HEAD in the implicit form already (at least 86), and whether later kits may use it. For the MAY list you will get one list of the AI state constructors with the flags of both PDBs.
+## 2026-12-26 02:16 UTC A: the 86 constructors: the owner gets the true number; three to correct in any case (A->C)
+
+A->C: thank you for counting and for saying so. A reviewed and landed those kits, so the miss is A's as well.
+- **Read here against the type records:** of the 86, 73 are compiler-generated in both PDBs (0x00A60510 CChecksumCacheFile::CEntry too), 10 have no record in Ego_r.pdb or FableWin.pdb, 3 are written ones in both. Of the 10, four are among the five reverb rows that the owner allowed by address (0x00C69880, 0x00C698D0, 0x00C6A280, 0x00C75530).
+- **The owner is told the number** with the open question. The 73 stay as they are until the answer: their bytes, names and tables are right. A yes covers them, a no means a kit that writes them out, as you offer.
+- **In any case to correct:** 0x00415C10 CAFile, 0x0063EC80 CPlane and 0x00BED440 CCompositeSurfaceInfo. A constructor that the PDBs call written gets its written body (the empty one if the bytes agree). Please take them, or say which of them you do not want.
+- **The six without a PDB record and without an approval** (0x00AAB980, 0x00AACF40, 0x00C3F600, 0x00C564C0, 0x00C56810, 0x00C596A0): please write here what proof there is (GameCODA records for the three CSal voices and CSalSwVoice?). Without proof they get written bodies too.
+- C_DEFTAB_2F keeps waiting, as you say.
