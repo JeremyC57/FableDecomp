@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	004317b0	agree_unverified	->	agree_pdb	1	??_GCUIMiscThingsDef@NUISystem@@UAEPAXI@Z
+MOVE	004317d0	split_fixable	->	agree_pdb	1	??1CUIMiscThingsDef@NUISystem@@UAE@XZ
+MOVE	0044c0c0	split_fixable	->	agree_pdb	1	??0CSubDefClassBase@@QAE@XZ
+MOVE	0045470e	rtti_identified	->	agree_pdb	1	??_GCTargetingDef@@UAEPAXI@Z
+MOVE	0045569c	rtti_identified	->	agree_pdb	1	??_GCInventoryCategoryDef@@UAEPAXI@Z
+MOVE	0045585a	rtti_identified	->	agree_pdb	1	??_GCMessageEventDef@@UAEPAXI@Z
+MOVE	00456eed	rtti_identified	->	agree_pdb	1	??_GCCombatDialogueDef@@UAEPAXI@Z
+MOVE	00457a67	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesGhostSwordDef@@UAEPAXI@Z
+MOVE	00457f57	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesDrunkennessDef@@UAEPAXI@Z
+MOVE	00459407	rtti_identified	->	agree_pdb	1	??_GCCreatureAbilityDef@@UAEPAXI@Z
+MOVE	004595e3	rtti_identified	->	agree_pdb	1	??_GCPlayerDef@@UAEPAXI@Z
+MOVE	004596d2	rtti_identified	->	agree_pdb	1	??_GCPlayerMovementDef@@UAEPAXI@Z
+MOVE	00459767	rtti_identified	->	agree_pdb	1	??_GCEngineThemeGroupDef@@UAEPAXI@Z
+MOVE	00459a53	rtti_identified	->	agree_pdb	1	??_GCEngineThemeDef@@UAEPAXI@Z
+MOVE	004e2db2	split_fixable	->	agree_pdb	1	?Alloc@CTavernGameCardBaseDef@@SIPAVCDefClassBase@@XZ
+MOVE	004e38b2	rtti_identified	->	agree_pdb	1	??_GCMazeBattleDef@@UAEPAXI@Z
+MOVE	004e39b2	rtti_identified	->	agree_pdb	1	??_GCWaspQueenBattleDef@@UAEPAXI@Z
+MOVE	004e3aae	rtti_identified	->	agree_pdb	1	??_GCJackOfBladesBattleDef@@UAEPAXI@Z
+MOVE	004e3b50	rtti_identified	->	agree_pdb	1	??_GCScorpionKingBattleDef@@UAEPAXI@Z
+MOVE	004e4552	rtti_identified	->	agree_pdb	1	??_GCClockDef@@UAEPAXI@Z
+MOVE	004e5eec	rtti_identified	->	agree_pdb	1	??_GCTrapDef@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,3 @@
+00456eed.obj ??_7CCombatDialogueDef@@6B@ retail 01233ebc slots 25 OK notes 0
+  0 OK 00456eed ??_ECCombatDialogueDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

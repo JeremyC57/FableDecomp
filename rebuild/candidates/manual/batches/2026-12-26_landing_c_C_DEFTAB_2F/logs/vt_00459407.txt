@@ -1,0 +1,3 @@
+00459407.obj ??_7CCreatureAbilityDef@@6B@ retail 01234f24 slots 25 OK notes 0
+  0 OK 00459407 ??_ECCreatureAbilityDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

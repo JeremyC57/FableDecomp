@@ -43,7 +43,9 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
     // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
     // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
 public:
+#ifndef FABLE_RETAIL_CTRAPDEF_IMPLICIT_CTOR
     CTrapDef();
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(31, offsetof(CTrapDef, TrapDamage) == 0x44);

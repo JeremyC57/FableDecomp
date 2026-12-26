@@ -51,7 +51,9 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
     //   ?Transfer@CFlammableDef@@UAEXAAVCPersistContext@@@Z 0x004E599D (Ego_r.pdb + FableWin.pdb)
     //   ?Copy@CFlammableDef@@UAEXPBVCDefClassBase@@@Z 0x004E5834 (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_CFLAMMABLEDEF_IMPLICIT_CTOR
     CFlammableDef();
+#endif
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
 #endif

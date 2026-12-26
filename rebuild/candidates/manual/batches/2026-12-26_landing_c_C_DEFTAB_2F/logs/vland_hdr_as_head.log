@@ -1,0 +1,166 @@
+addr       parity           behav  name
+004340d0   RELOCATION_MATCH PASS   CEngineVideoOptionsDef
+0044c37e   RELOCATION_MATCH PASS   CBonusItemDef
+0044c5d3   RELOCATION_MATCH PASS   CDragonActionNapalmDef
+0044c641   RELOCATION_MATCH PASS   CBriarRoseDef
+0044f607   RELOCATION_MATCH PASS   CThingMultiArrowShotDef
+00454eff   RELOCATION_MATCH PASS   CThingSwitchDef
+00455cd1   RELOCATION_MATCH PASS   CMaterialDef
+004579f7   RELOCATION_MATCH PASS   CSpecialAbilitiesGhostSwordDef
+0045956c   RELOCATION_MATCH PASS   CPlayerDef
+004d3291   RELOCATION_MATCH PASS   CWifeDef
+004d340c   RELOCATION_MATCH PASS   CSpotLightDef
+004d3826   RELOCATION_MATCH PASS   CChestDef
+004d4578   RELOCATION_MATCH PASS   CHighlightItemDef
+004d4ffd   RELOCATION_MATCH PASS   CGuardDef
+004d5392   RELOCATION_MATCH PASS   CThingDrainLifeShotDef
+004d5c31   RELOCATION_MATCH PASS   CWallMountEffectsDef
+004d5dfe   RELOCATION_MATCH PASS   CAICreatureWillPowerIndicatorDef
+004d648d   RELOCATION_MATCH PASS   CWillResponseDef
+004d665e   RELOCATION_MATCH PASS   CLightningOrbDef
+004d8072   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e2db2   RELOCATION_MATCH PASS   Alloc
+004e3828   MATCH            PASS   GetSizeofClass
+004e3aca   RELOCATION_MATCH PASS   CScorpionKingBattleDef
+004e444b   MATCH            PASS   Copy
+004e448d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e448d   RELOCATION_MATCH PASS   Transfer
+00434220   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 26
+  004340d0 RELOCATION_MATCH CEngineVideoOptionsDef::??0CEngineVideoOptionsDef@@QAE@XZ
+  0044c37e RELOCATION_MATCH CBonusItemDef::??0CBonusItemDef@@QAE@XZ
+  0044c5d3 RELOCATION_MATCH CDragonActionNapalmDef::??0CDragonActionNapalmDef@@QAE@XZ
+  0044c641 RELOCATION_MATCH CBriarRoseDef::??0CBriarRoseDef@@QAE@XZ
+  0044f607 RELOCATION_MATCH CThingMultiArrowShotDef::??0CThingMultiArrowShotDef@@QAE@XZ
+  00454eff RELOCATION_MATCH CThingSwitchDef::??0CThingSwitchDef@@QAE@XZ
+  00455cd1 RELOCATION_MATCH CMaterialDef::??0CMaterialDef@@QAE@XZ
+  004579f7 RELOCATION_MATCH CSpecialAbilitiesGhostSwordDef::??0CSpecialAbilitiesGhostSwordDef@@QAE@XZ
+  0045956c RELOCATION_MATCH CPlayerDef::??0CPlayerDef@@QAE@XZ
+  004d3291 RELOCATION_MATCH CWifeDef::??0CWifeDef@@QAE@XZ
+  004d340c RELOCATION_MATCH CSpotLightDef::??0CSpotLightDef@@QAE@XZ
+  004d3826 RELOCATION_MATCH CChestDef::??0CChestDef@@QAE@XZ
+  004d4578 RELOCATION_MATCH CHighlightItemDef::??0CHighlightItemDef@@QAE@XZ
+  004d4ffd RELOCATION_MATCH CGuardDef::??0CGuardDef@@QAE@XZ
+  004d5392 RELOCATION_MATCH CThingDrainLifeShotDef::??0CThingDrainLifeShotDef@@QAE@XZ
+  004d5c31 RELOCATION_MATCH CWallMountEffectsDef::??0CWallMountEffectsDef@@QAE@XZ
+  004d5dfe RELOCATION_MATCH CAICreatureWillPowerIndicatorDef::??0CAICreatureWillPowerIndicatorDef@@QAE@XZ
+  004d648d RELOCATION_MATCH CWillResponseDef::??0CWillResponseDef@@QAE@XZ
+  004d665e RELOCATION_MATCH CLightningOrbDef::??0CLightningOrbDef@@QAE@XZ
+  004d8072 RELOCATION_MATCH CChestDef::??_GCChestDef@@UAEPAXI@Z
+  004e2db2 RELOCATION_MATCH CTavernGameCardBaseDef::?Alloc@CTavernGameCardBaseDef@@SIPAVCDefClassBase@@XZ
+  004e3828 MATCH CClockDef::?GetSizeofClass@CClockDef@@UAEKXZ
+  004e3aca RELOCATION_MATCH CScorpionKingBattleDef::??0CScorpionKingBattleDef@@QAE@XZ
+  004e444b MATCH CClockDef::?Copy@CClockDef@@UAEXPBVCDefClassBase@@@Z
+  004e448d RELOCATION_MATCH CClockDef::?Transfer@CClockDef@@UAEXAAVCPersistContext@@@Z
+  00434220 RELOCATION_MATCH CEngineVideoOptionsDef::??_GCEngineVideoOptionsDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044c146   RELOCATION_MATCH PASS   CPhysicsDef
+0044c394   RELOCATION_MATCH PASS   CHeroTitleDef
+0044c5ff   RELOCATION_MATCH PASS   CAugmentationDef
+0044c657   RELOCATION_MATCH PASS   CSnowTrollDef
+004538cb   RELOCATION_MATCH PASS   CTargetingDef
+004556b8   RELOCATION_MATCH PASS   CMessageEventDef
+00456802   RELOCATION_MATCH PASS   CCameraManagerSetDef
+00457a67   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004595ff   RELOCATION_MATCH PASS   CPlayerMovementDef
+004d330a   RELOCATION_MATCH PASS   CDoorDef
+004d35cc   RELOCATION_MATCH PASS   CPerceivedThingDef
+004d38b7   RELOCATION_MATCH PASS   CExplodingObjectDef
+004d462a   RELOCATION_MATCH PASS   CHeroCentreDef
+004d50a0   RELOCATION_MATCH PASS   CCrateStackDef
+004d59c8   RELOCATION_MATCH PASS   CTavernGameCoinGolfDef
+004d5c77   RELOCATION_MATCH PASS   CFishDef
+004d5f95   RELOCATION_MATCH PASS   CFishingRodDef
+004d64e6   RELOCATION_MATCH PASS   CBettingDef
+004d669a   RELOCATION_MATCH PASS   CHasNameDef
+004e284b   RELOCATION_MATCH PASS   CFlammableDef
+004e2dcb   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e398c   RELOCATION_MATCH PASS   CWaspQueenBattleDef
+004e3b6c   RELOCATION_MATCH PASS   CTrollBattleDef
+004e4450   RELOCATION_MATCH PASS   operator=
+004e4552   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+004e4552   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e1195   RELOCATION_MATCH PASS   CTavernGameCardBaseDef
+
+WINS: 26
+  0044c146 RELOCATION_MATCH CPhysicsDef::??0CPhysicsDef@@QAE@XZ
+  0044c394 RELOCATION_MATCH CHeroTitleDef::??0CHeroTitleDef@@QAE@XZ
+  0044c5ff RELOCATION_MATCH CAugmentationDef::??0CAugmentationDef@@QAE@XZ
+  0044c657 RELOCATION_MATCH CSnowTrollDef::??0CSnowTrollDef@@QAE@XZ
+  004538cb RELOCATION_MATCH CTargetingDef::??0CTargetingDef@@QAE@XZ
+  004556b8 RELOCATION_MATCH CMessageEventDef::??0CMessageEventDef@@QAE@XZ
+  00456802 RELOCATION_MATCH CCameraManagerSetDef::??0CCameraManagerSetDef@@QAE@XZ
+  00457a67 RELOCATION_MATCH CSpecialAbilitiesGhostSwordDef::??_GCSpecialAbilitiesGhostSwordDef@@UAEPAXI@Z
+  004595ff RELOCATION_MATCH CPlayerMovementDef::??0CPlayerMovementDef@@QAE@XZ
+  004d330a RELOCATION_MATCH CDoorDef::??0CDoorDef@@QAE@XZ
+  004d35cc RELOCATION_MATCH CPerceivedThingDef::??0CPerceivedThingDef@@QAE@XZ
+  004d38b7 RELOCATION_MATCH CExplodingObjectDef::??0CExplodingObjectDef@@QAE@XZ
+  004d462a RELOCATION_MATCH CHeroCentreDef::??0CHeroCentreDef@@QAE@XZ
+  004d50a0 RELOCATION_MATCH CCrateStackDef::??0CCrateStackDef@@QAE@XZ
+  004d59c8 RELOCATION_MATCH CTavernGameCoinGolfDef::??0CTavernGameCoinGolfDef@@QAE@XZ
+  004d5c77 RELOCATION_MATCH CFishDef::??0CFishDef@@QAE@XZ
+  004d5f95 RELOCATION_MATCH CFishingRodDef::??0CFishingRodDef@@QAE@XZ
+  004d64e6 RELOCATION_MATCH CBettingDef::??0CBettingDef@@QAE@XZ
+  004d669a RELOCATION_MATCH CHasNameDef::??0CHasNameDef@@QAE@XZ
+  004e284b RELOCATION_MATCH CFlammableDef::??0CFlammableDef@@QAE@XZ
+  004e2dcb RELOCATION_MATCH CTavernGameCardBaseDef::??_GCTavernGameCardBaseDef@@UAEPAXI@Z
+  004e398c RELOCATION_MATCH CWaspQueenBattleDef::??0CWaspQueenBattleDef@@QAE@XZ
+  004e3b6c RELOCATION_MATCH CTrollBattleDef::??0CTrollBattleDef@@QAE@XZ
+  004e4450 RELOCATION_MATCH CClockDef::??4CClockDef@@QAEAAV0@ABV0@@Z
+  004e4552 RELOCATION_MATCH CClockDef::??_GCClockDef@@UAEPAXI@Z
+  004e1195 RELOCATION_MATCH CTavernGameCardBaseDef::??0CTavernGameCardBaseDef@@QAE@XZ
+addr       parity           behav  name
+0044c32d   RELOCATION_MATCH PASS   CCreatureStatsDef
+0044c5bd   RELOCATION_MATCH PASS   CDragonActionSwoopDef
+0044c62b   RELOCATION_MATCH PASS   CJackDragonDef
+0044c683   RELOCATION_MATCH PASS   CSummonerDef
+0045470e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045585a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00456de3   RELOCATION_MATCH PASS   CCombatDialogueDef
+004588fb   RELOCATION_MATCH PASS   CLightningDef
+00459783   RELOCATION_MATCH PASS   CEngineThemeDef
+004d33b0   RELOCATION_MATCH PASS   CKickableDef
+004d3642   RELOCATION_MATCH PASS   CStealthDef
+004d3926   RELOCATION_MATCH PASS   CLookDef
+004d488b   RELOCATION_MATCH PASS   CShipDef
+004d5116   RELOCATION_MATCH PASS   COverheadDisplayDef
+004d5b03   RELOCATION_MATCH PASS   CDecapitationDef
+004d5dd5   RELOCATION_MATCH PASS   CKrakenTentacleDef
+004d618e   RELOCATION_MATCH PASS   CSummonDef
+004d65ef   RELOCATION_MATCH PASS   COracleMinigameDef
+004d79f9   RELOCATION_MATCH PASS   CCarryableDef
+004e2869   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e380e   RELOCATION_MATCH PASS   CClockDef
+004e39ce   RELOCATION_MATCH PASS   CJackOfBladesBattleDef
+004e3e2a   RELOCATION_MATCH PASS   CTrapDef
+004e4477   RELOCATION_MATCH PASS   Alloc
+004e5eec   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+004e5eec   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 25
+  0044c32d RELOCATION_MATCH CCreatureStatsDef::??0CCreatureStatsDef@@QAE@XZ
+  0044c5bd RELOCATION_MATCH CDragonActionSwoopDef::??0CDragonActionSwoopDef@@QAE@XZ
+  0044c62b RELOCATION_MATCH CJackDragonDef::??0CJackDragonDef@@QAE@XZ
+  0044c683 RELOCATION_MATCH CSummonerDef::??0CSummonerDef@@QAE@XZ
+  0045470e RELOCATION_MATCH CTargetingDef::??_GCTargetingDef@@UAEPAXI@Z
+  0045585a RELOCATION_MATCH CMessageEventDef::??_GCMessageEventDef@@UAEPAXI@Z
+  00456de3 RELOCATION_MATCH CCombatDialogueDef::??0CCombatDialogueDef@@QAE@XZ
+  004588fb RELOCATION_MATCH CLightningDef::??0CLightningDef@@QAE@XZ
+  00459783 RELOCATION_MATCH CEngineThemeDef::??0CEngineThemeDef@@QAE@XZ
+  004d33b0 RELOCATION_MATCH CKickableDef::??0CKickableDef@@QAE@XZ
+  004d3642 RELOCATION_MATCH CStealthDef::??0CStealthDef@@QAE@XZ
+  004d3926 RELOCATION_MATCH CLookDef::??0CLookDef@@QAE@XZ
+  004d488b RELOCATION_MATCH CShipDef::??0CShipDef@@QAE@XZ
+  004d5116 RELOCATION_MATCH COverheadDisplayDef::??0COverheadDisplayDef@@QAE@XZ
+  004d5b03 RELOCATION_MATCH CDecapitationDef::??0CDecapitationDef@@QAE@XZ
+  004d5dd5 RELOCATION_MATCH CKrakenTentacleDef::??0CKrakenTentacleDef@@QAE@XZ
+  004d618e RELOCATION_MATCH CSummonDef::??0CSummonDef@@QAE@XZ
+  004d65ef RELOCATION_MATCH COracleMinigameDef::??0COracleMinigameDef@@QAE@XZ
+  004d79f9 RELOCATION_MATCH CCarryableDef::??0CCarryableDef@@QAE@XZ
+  004e2869 RELOCATION_MATCH CFlammableDef::??_GCFlammableDef@@UAEPAXI@Z
+  004e380e RELOCATION_MATCH CClockDef::??0CClockDef@@QAE@XZ
+  004e39ce RELOCATION_MATCH CJackOfBladesBattleDef::??0CJackOfBladesBattleDef@@QAE@XZ
+  004e3e2a RELOCATION_MATCH CTrapDef::??0CTrapDef@@QAE@XZ
+  004e4477 RELOCATION_MATCH CClockDef::?Alloc@CClockDef@@SIPAVCDefClassBase@@XZ
+  004e5eec RELOCATION_MATCH CTrapDef::??_GCTrapDef@@UAEPAXI@Z

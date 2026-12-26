@@ -35,8 +35,10 @@ public: static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString
 public: static CCharString FABLE_FASTCALL StatGetTypeName();
 #endif
 public: virtual void Transfer(CPersistContext&);
+#ifndef FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_IMPLICIT_CTOR
 public: CTavernGameCardBaseDef(const CTavernGameCardBaseDef&);
 public: CTavernGameCardBaseDef();
+#endif
 public: virtual ~CTavernGameCardBaseDef();
 public: CTavernGameCardBaseDef& operator=(const CTavernGameCardBaseDef&);
     ETavernGameControlType ControlType;                          // +0x28 ETavernGameControlType

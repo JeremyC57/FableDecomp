@@ -53,7 +53,9 @@ public:
     //   ?Transfer@CMaterialDef@@UAEXAAVCPersistContext@@@Z 0x0046923D (Ego_r.pdb + FableWin.pdb)
     //   ?Copy@CMaterialDef@@UAEXPBVCDefClassBase@@@Z 0x0045C10D (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_CMATERIALDEF_IMPLICIT_CTOR
     CMaterialDef();
+#endif
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
 #endif

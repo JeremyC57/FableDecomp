@@ -9,6 +9,9 @@
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
 #define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+#define FABLE_RETAIL_STLP_CHAR_LONG_ERASE_OWNER_PASS26    // _M_erase of map<CCharString, long> as 0x0043020A
+#include "fable_compiler.h"
+#include "fable_string.h"
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 // Fidelity: scaffolding, not retail. STLport's bodies of the two tree constructors of map<CCharString, long>, compiled for size as their
 //   homes 0x00430022 and 0x0043019F are; the function below still expands them.
@@ -23,9 +26,7 @@ template<> inline SStringLongTree::_Rb_tree(const less<CCharString>& c, const al
     : _Rb_tree_base<SStringLongValue, allocator<SStringLongValue> >(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
 }
 #pragma optimize("", on)
-// The original factory makes the implicit destructor available to the compiler.
-// PDB exact factory plus native00432c40: new sizeof0x260, constructor004304e0.
-CDefClassBase* __fastcall NUISystem::CUIMiscThingsDef::Alloc()
-{
-    return new CUIMiscThingsDef;
+namespace {   // Fidelity: scaffolding, not retail
+// Never called: destroys an object, which makes the compiler write the implicit destructor above it in this file.
+void KillOne(NUISystem::CUIMiscThingsDef* p) { p->NUISystem::CUIMiscThingsDef::~CUIMiscThingsDef(); }
 }

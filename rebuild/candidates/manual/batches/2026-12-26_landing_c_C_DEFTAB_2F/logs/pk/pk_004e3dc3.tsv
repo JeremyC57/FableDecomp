@@ -1,0 +1,7 @@
+# leaf ?Alloc@CFlammableDef@@SIPAVCDefClassBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	004e284b	a,b,c	pickany	26	26	y	y	??0CFlammableDef@@QAE@XZ
+EQ	EQ	004e2869	c	pickany	44	44	n	y	??_GCFlammableDef@@UAEPAXI@Z

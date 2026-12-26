@@ -1,0 +1,5 @@
+004d3826.obj ??_7CChestDef@@6B@ retail 0123acdc slots 25 OK notes 0
+  0 OK 004d8072 ??_ECChestDef@@UAEPAXI@Z ??_G bytes EQ (44)
+004d3826.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

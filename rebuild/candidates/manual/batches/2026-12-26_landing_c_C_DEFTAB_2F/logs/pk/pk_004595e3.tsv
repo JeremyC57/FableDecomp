@@ -1,0 +1,4 @@
+# leaf ??_GCPlayerDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+EQ	EQ	0045956c	c	pickany	18	18	n	n	??0CPlayerDef@@QAE@XZ
+EQ	EQ	004628a7	b	strong	36	36	n	n	?Alloc@CPlayerDef@@SIPAVCDefClassBase@@XZ

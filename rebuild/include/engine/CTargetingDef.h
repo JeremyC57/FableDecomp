@@ -84,7 +84,9 @@ public:
     //   ?Transfer@CTargetingDef@@UAEXAAVCPersistContext@@@Z 0x0045D923 (Ego_r.pdb + FableWin.pdb)
     //   ?Copy@CTargetingDef@@UAEXPBVCDefClassBase@@@Z 0x0045D724 (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_CTARGETINGDEF_IMPLICIT_CTOR
     CTargetingDef();
+#endif
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
 #endif

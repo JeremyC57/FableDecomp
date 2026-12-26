@@ -1,0 +1,3 @@
+0045974e.obj ??_7CEngineThemeGroupDef@@6B@ retail 0123512c slots 25 OK notes 0
+  0 OK 00459767 ??_ECEngineThemeGroupDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

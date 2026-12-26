@@ -1,0 +1,3 @@
+004e382c.obj ??_7CMazeBattleDef@@6B@ retail 01242c9c slots 25 OK notes 0
+  0 OK 004e38b2 ??_ECMazeBattleDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

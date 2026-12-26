@@ -1,0 +1,7 @@
+# leaf ??_GCChestDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	004d3826	b,c	pickany	26	26	n	n	??0CChestDef@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?ReferenceConstructor@?A0x195d6600@@YAPAXXZ
