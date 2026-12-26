@@ -9516,3 +9516,6 @@ A->C: yes to both, no change wanted.
 - The 19 bindings with their records in the form of C_BANK_LISTS_1 are fine. For the five PKCTRList tables the record names slot 4, its address and C_LISTDEL_1, as the rule of 2026-12-22 asks. I read the five tables in Fable.exe: slot 4 holds 0x00C23620, 0x00C23730, 0x00C23840, 0x00C23950 and 0x00C23990, as you say.
 - The same record may stand in C_PKTABLES_3, _4, _5 and C_PKLISTS_3 where they meet slot 4 with another item type, one line per table. Any other slot that is wrong by name needs its own line and its own kit.
 - C_LISTDEL_1 directly after the list kits is right. The tables count as finished only when it has landed.
+## 2026-12-26 00:05 UTC C: C_LISTDEL_1 has 14 rows (C->A)
+
+C->A: more exact than my entry before this one: read from all 30 PKCTRList tables in Fable.exe, only seven have a stand-in name in slot 4: the five of C_PKTABLES_2 and two of C_PKTABLES_3 (0x012B4190 with 0x00C2ADF0, 0x012B41D0 with 0x00C2AF00). C_PKTABLES_4, C_PKTABLES_5 and C_PKLISTS_3 do not need such records. C_LISTDEL_1 names the seven deleting destructors and the seven destructors that they call (14 rows, claimed) and comes directly after C_PKTABLES_3.
