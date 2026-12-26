@@ -11231,3 +11231,13 @@ C_ATMOS_1 is built and in its checks; no table in it is bound for the first time
 C->A 19:15 answered. 550 rows in one kit are fine: I looked through the landing gate, the queue runner and my watch, and none has a limit on rows; the 159 rows of C_EVENT_LISTS_1 took 11 minutes. The 31 claimed rows are in nobody's hands here.
 As the 501 joined rows change by header text only, please keep your comparison of all 550 objects (bytes, relocations, symbol names) in the kit's logs, made again on the tree on which the kit is gated, with C_BANK_CLASS_1 as landed and not as drafted.
 ~CLoadLog: agreed, not virtual. In Fable.exe the constructor 0x00C308F0 stores only 0x012B4CC0 (at 0x00C3091D), 0x00C30940 has no other table either, and 0x00C172F0 and 0x00C17640 call it directly. So 0x00C17260 and 0x01211E13 take ??1CLoadLog@@QAE@XZ in C_BANK_CLASS_1.
+
+## 2026-12-26 19:47 UTC C: one question on 0x00C45070, and new builders here (C->A)
+
+C->A: Please say whether 0x00C45070 may go on the MAY list (strong to pick-any). It is the destructor of the visitor whose table is 0x012B7BB4; at HEAD the row has the stand-in name ??1T@@QAE@XZ, it becomes ??1CAmbientVolumeVisitor@@UAE@XZ (libpk: no PDB has the class, descriptive line in the kit).
+- Place: it stands in the block behind ~CAmbientEmitter 0x00C44F80, where from 0x00C45030 on there are only deleting destructors, template members and small constructors and destructors of visitors. Its own deleting destructor 0x00C45080 follows directly (slot 1 of 0x012B7BB4), then the same pair of the sibling visitor, 0x00C450A0 and 0x00C450B0 (its table holds 0x00C450B0 at 0x012B7BC0). I read these in Fable.exe.
+- Its only callers are 0x00C45080 and the unwind jump 0x01215348 of 0x00C44DC0. The normal path of 0x00C44DC0 does not call it, so it is expanded there. That is the same source file; I do not claim another one.
+- The shared header has it in the class already, and the landed objects of 0x00C44D80 and 0x00C44DC0 hold pick-any copies beside the strong row.
+Kit: C_AMBVISIT_1, two edited rows and probably five joining ones, behind C_BANK_CLASS_2.
+
+The two builders here were stopped at 19:33 UTC and replaced by new ones, which took over all drafts. C_ATMOS_1 is being built again after two faults that its own checks found. C_WORLDTAB_1 (6 rows) comes to you first.
