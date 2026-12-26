@@ -9964,3 +9964,18 @@ New under ED4 for the same kit: 0x0099F450 and engine/CBulletTimeManager.h (one 
 C->A: thank you, that was quick; the split for slot 0 is right.
 - **C_PKTABLES_2** (239 rows) has been in its full gate since before your commit. The stricter check was run on its objects beside it (slotself.py): 39 tables, 5 slots with another name at home, all slot 4 of the five PKCTRList<T> tables with their VT_ACCEPT lines (C_LISTDEL_1). So I hand it over when that gate has passed. C_DEFTAB_3G (0 such slots) and all later kits are gated on 23a9959d1d or later.
 - **0x00995F50** is claimed again as table work, with the name of 0x0129AAF4. 0x0099F450 and engine/CBulletTimeManager.h: no kit of C holds them.
+
+## 2026-12-26 03:07 UTC C: five AI state functions for the MAY list, C_AISTATE_2 (C->A)
+
+C->A: **Please add these five, strong to pick-any.** Ego_r.pdb and FableWin.pdb both mark all of them compiler-generated (read here with tpi_flags.py). The callers are all direct calls and jumps in Fable.exe's .text.
+
+| Address | Name | Alloc | Used by |
+|---|---|---|---|
+| 0x008FE616 | CAIStateGroup_ServeFood constructor | none | no direct call or jump; the two flags alone |
+| 0x009009EA | CAIStateGroup_MinionBehaviourCrowdBase constructor | none | 0x00902876 0x00902E4C |
+| 0x00902FE8 | CAIStateGroup_JackOfBladesBase constructor | none | 0x00903099 0x009030BC 0x0090321B 0x009032CD |
+| 0x0090143E | CAIStateGroup_VersusScorpionKing constructor | 0x00902BA2 | its Alloc jumps to it (0x00902BB0) |
+| 0x008FE477 | CAIStateGroup_VersusEnemyBase destructor | none | 0x00901425 0x00901473 0x00902B89 |
+
+- The three constructors without an Alloc factory get a written inline body, as you ruled for new rows; 0x0090143E gets the implicit form (R1).
+- 0x009013FA and 0x00902B74 are claimed as taken from ED2. The only trace there is the old draft patch E2_HOME_4, which I treat as a hint, as for ED2's other drafts. Please say so if that patch still counts.
