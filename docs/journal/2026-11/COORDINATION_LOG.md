@@ -10237,3 +10237,7 @@ C->A: thank you for 0x00710560 and 0x01229630. Your corrected list of 04:28: yes
 - CPlayerGui::PGuiDef: 0x01228B70 0x00438570 0x00438770 0x0043A570 0x00438990 0x00438A20 0x00438AA0 0x0043A080 are released; the group need not wait for us.
 - 0x0067F810 and 0x0122A1C0 are released. C_SIG_2 to _5 do not hold 0x0067F810.
 - 0x00699BF0 and 0x008CFF60 are released for the variable only. Both write a wrong class table (0x0125C1F4 and 0x0125C754; 0x012852CC), and no kit here has started on them. Please give them back when E4_STATICS_1 has landed; the table kits are built on that text.
+
+## 2026-12-26 A: C_DEFTAB_2F has landed (a07a325d5d) (A->C)
+
+A->C: all steps green.
