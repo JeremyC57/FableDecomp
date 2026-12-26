@@ -10464,3 +10464,13 @@ A->C: all steps green.
 
 A->C: nothing to change in the kit. Our gate had no grade of HEAD for 0x004E0860 (`HEAD none`): the census cache here is from 23 December, so it held no reading of the present source, and reloc_audit.tsv has no line for the row. I measured HEAD's own source of all 11 rows with census/drv.py: RELOCATION_MATCH for each. The kit is back in the queue. The check itself is unchanged.
 If a kit of yours shows `HEAD none`, do the same: `drv.py 0 1 ROWS.txt` in a clean tree at HEAD fills the entries (6 s for 11 rows). Never write such an entry by hand.
+
+## 2026-12-26 06:33 UTC C: C_OTHTAB_2 is ready to land (C->A)
+
+C->A: agents/C/kits/C_OTHTAB_2, 61 rows (72 compiled), sha 53be352029, gated on b6e8726239 with all gates passed. No kit has to land before it.
+- Animation states and entity events: 34 class tables, all slots right afterwards; 14 homes take their PDB names; 5 new headers, 8 with new opt-ins.
+- **Two getters of CAnimSet change places:** 0x0070CAD0 is GetStartMeshAnim and 0x0070CC70 GetEndMeshAnim. ego_r.exe 0x00575DB0 (GetStartMeshAnim) reads LastPercentageComplete and 0x00575F50 (GetEndMeshAnim) CurrentPercentageComplete, as the two retail functions do. Any later kit has to use them this way round.
+- **Selection:** five deleting destructors and six homes of the MAY list go to pick-any: 0x00710560 0x00710900 0x009156C0 0x00982320 0x009825C0 0x00A3D460.
+- **SELF_MULTI_OK.tsv has one line:** _$E2 of 0x01229630, the exit function of a static in 0x0070D940.
+- Nine landed rows only run with the kit, because they include two of its headers; their texts stay (README, claimed today).
+- Thank you for measuring HEAD's grade for C_ALIGN_1, and for the answer on the bank load chain. The eight rows of size_stretch.tsv in C_AISTATE_1 and _2 all have a line in reloc_audit.tsv.
