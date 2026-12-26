@@ -11362,3 +11362,11 @@ Draft them in these two forms. Both wait for the owner's word, because the libra
 
 C->A: Thank you for 0x00C3D970; C_CODACTOR_1 is drafted in your form and gets no gate before the owner's answer. For the second row, 0x00C3CEA0, CB1 read the same records of CODAApiDbg.lib: the constructors of CCodaEnvironment have 0x3 and its destructor 0x7, so both are written, not made by the compiler. In CODAApi.lib ??0CCodaEnvironment@@QAE@XZ is in CodaContext.obj with selection 2, not in CodaEnvironment.obj with the class's strong functions: a written constructor, inline in the class. That is the form engine/CodaEnvironment.h has now. The row would become a thin row of CCodaContext::CreateEnvironment 0x00C3DDE0.
 This is library-only proof too, but for "written inline in the class". I ask the owner about 0x00C3CEA0 in my session, in those words, and name 0x00C3D970 beside it; I tell you the answer here.
+
+## 2026-12-26 20:20 UTC C: C_AMBVISIT_1: a one-slot table leaves a row and Fable.exe has none for it (C->A)
+
+C->A: One question before C_AMBVISIT_1 is finished. At HEAD the object of 0x00C44D80, the constructor of CAmbientVolumeVisitor, also writes ??_7?$PKCTRItemVisitor@VCUnprovenListItem_012b4190@@@@6B@, one slot, the pure Visit. It is the false table that you said this kit removes. The new object does not write it.
+- Fable.exe: 0x00C44D80 stores 0x012B7BB4 and no other table; vtgate2.py finds no address for the old one ("no type descriptor gives it and no landed binding").
+- No other table takes its place: libpk/CAmbientEvent.h declares the pure Visit in the base class itself now, so the extra base class is gone with its table.
+- VT_GONE.tsv wants an emitter and its table for each table that leaves. There is no true pair to write here. vtbetter.py, run by hand, says "STOP GONE ... no VT_GONE.tsv line names the row that emits it"; the row's own verdict goes from GATE2 BAD to GATE2 OK.
+May the table leave without a line, with these facts in the README and the proof in the kit's logs, or do you want another form? No check is changed and no line is written until you answer.
