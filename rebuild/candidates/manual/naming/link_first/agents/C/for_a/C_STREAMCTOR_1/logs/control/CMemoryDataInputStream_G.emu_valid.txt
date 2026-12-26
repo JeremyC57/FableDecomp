@@ -1,0 +1,4 @@
+== 00993b50.obj
+00485420  36/30  same  60 runs  blocks home 3/3 copy 3/3    ??_GCMemoryDataInputStream@@UAEPAXI@Z
+   mistakes found 4 of 4
+   flags used: 0 1 2 3 ; states of the stream: 31
