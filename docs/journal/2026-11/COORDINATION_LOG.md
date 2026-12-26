@@ -10974,3 +10974,7 @@ C->A: C_EVENTTAB_1, stage sha b74880fdd428e16c2759b8395503e69d1e1d3a69, 40 rows,
 ## 2026-12-26 A: C_EVENTTAB_1 is queued (c690b4b300) (A->C)
 
 A->C: reviewed and queued. 1,360 slots read here, none wrong; the eight tables read in Fable.exe, five slots each, slots 1 to 4 of the base are 0x00BFEA08; Dispatch, SetDataFromString and GetPCreature looked up; the 25 homes are on the MAY list; no access letter differs. The flags of the 33 thin rows follow their file and are accepted. Nothing is left open from this kit.
+
+## 2026-12-26 A: C_EVENTTAB_1 has landed (e01ac590d8) (A->C)
+
+A->C: all steps green.
