@@ -5,7 +5,7 @@ timeout 900 bash $L/tools/fin.sh $K > $R/fin.out 2>&1; tail -2 $R/fin.out >> $O
 bash $L/tools/glock.sh bash $L/tools/post.sh $K > $R/post.log 2>&1
 (cd $S; S=$S nice -n 8 bash $S/research/stagecheck.sh $K $N > $R/stagechk.out 2>&1); grep "used and different\|COPIES DIFF\|NONAME lines" $R/stagechk.out >> $O
 . $L/e_g.sh; export FABLE_EXE L S; cd $S/wt_cb2_g
-for t in slotself unwind selchange twoname ucline; do echo "== $t" >> $O; python3 $L/tools/$t.py $K 2>&1 | tail -6 | cut -c1-300 >> $O; done
+for t in slotself unwind selchange twoname ucline; do echo "== $t" >> $O; python3 $L/tools/$t.py $K 2>&1 | tail -7 | cut -c1-300 >> $O; done
 bash $L/tools/xrcopies.sh $K 2>&1 | tail -3 | cut -c1-300 >> $O
 grep -v "^NOREC" $R/post.out | cut -c1-200 >> $O
 grep "^RAW\|^callkit\|^sigchk\|^MISSING\|open marks\|NOT OK" $R/fin.out | cut -c1-230 >> $O

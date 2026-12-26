@@ -7,7 +7,7 @@ I[1]=I[1].replace('`CMeshData(const CMeshData*)`','`CMeshData(const CPhysicsMesh
 | 0x0084B690 | `CEvent_0084b690::~CEvent_0084b690` | the destructor of `NEntityEvents::CEventExpressionPerformedTo` |
 | 0x0084B010 | constructor with `void*` and a local counted pointer | the PDB form with `CThingCreatureBase*` and `const CDefPointer<const CExpressionDef>&` |'''
 ITEMS=[I[1],I[2],'''**The resource unit.** Fable.exe has `CResource`, `CResourceList` and `CResourceBank` in one unit (0x009FBEC0 to 0x009FC750). The file of 0x009FC690 holds their destructors and three constructors, which expand each other; 0x009FBEC0 (`CResource::CResource`, function 1 of lib_resource_bank.obj in Ego_r.pdb and FableWin.pdb, written out in the source file), 0x009FC550, 0x009FC570, 0x009FC5C0, 0x009FC5F0, 0x009FC700 and 0x009FC750 are thin rows of it.''',
-'''**The render manager core.** The constructor 0x00A0AFE0 has the constructor 0x00A0A8F0 of `CSystemFont` expanded, so its file holds that one and the destructor 0x00A0B060 too. 0x00A0A8F0, 0x00A0B060 and the deleting destructor 0x00A0B590 are thin rows of it.''',
+'''**The render manager core.** The constructor 0x00A0AFE0 has the constructor 0x00A0A8F0 of `CSystemFont` expanded, so its file holds that one and the destructor 0x00A0B060 too. 0x00A0A8F0, 0x00A0B060 and the deleting destructor 0x00A0B590 are thin rows of it. Both PDBs mark the constructor of `CSystemFont` compiler-generated: the switch `FABLE_RETAIL_CSYSTEMFONT_IMPLICIT_CTOR` leaves its declaration out of the shared header, and the written empty body is gone.''',
 I[3],'''**Three more homes that become pick-any** (all on the MAY list).
 
 - 0x0084B010, the constructor of `CEventExpressionPerformedTo`: a function of the class body. In Ego_r.pdb (creature_action.obj) it stands among the class-body functions of the event classes, and Fable.exe has the same order (0x0084AE00 to 0x0084B150).
@@ -24,7 +24,7 @@ I[3],'''**Three more homes that become pick-any** (all on the MAY list).
 OPEN='''0x00A1CBF0 keeps its landed name `CNavigatorAStar::Create` with pointer parameters; both PDBs have `(CNavigatorManager&, const CNavigatorExternalInterface&)` and `CNavigatorAStar*` as the result. Its only caller is 0x006CC6B0; home and caller follow together in a name kit. The variable 0x013D283C (`g_NumMicrothreads`) keeps a descriptive name.'''
 V='the class with its whole virtual list, as the class table in Fable.exe'
 WHAT={'FABLE_RETAIL_CACOMPRESSOR_WORKSPACE_CTOR':'the declaration of the constructor 0x00A3AE70','FABLE_RETAIL_CAIBRAIN_LIFETIME':'the declaration of `OnKill` 0x0088B6F0, and the members `PBrainDef` and `UpdateZones` with their types; no layout change',
-'FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE':'the declaration of `EnumerateScene` 0x00B93290','FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_BODY':'the empty body of the constructor 0x00B31D80; both PDBs mark it as compiler-generated, the class has no `Alloc` factory','FABLE_RETAIL_VT_CENGINESCENEENUMERATOR':V,'FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO':V,
+'FABLE_RETAIL_CSYSTEMFONT_IMPLICIT_CTOR':'leaves the declaration of the constructor 0x00A0A8F0 out; both PDBs mark it as compiler-generated','FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE':'the declaration of `EnumerateScene` 0x00B93290','FABLE_RETAIL_VT_CENGINESCENEENUMERATOR':V,'FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO':V,
 'FABLE_RETAIL_CFAILEDALLOCATIONHANDLER_DTOR_INLINE':'the empty destructor in the class; Fable.exe expands it','FABLE_RETAIL_CJOYSTICK_TYPED_MEMBERS':'the members with their types (Ego_r.pdb); no layout change','FABLE_RETAIL_VT_CJOYSTICK':V,'FABLE_RETAIL_VT_CJOYSTICKDX':V,
 'FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_IMPLICIT_DTOR':'the destructor is left to the compiler; 0x00A62F90 calls the base\'s','FABLE_RETAIL_VT_CNAVIGATORASTAR':V,'FABLE_RETAIL_CNAVIGATORFLYER_CREATE':'`Create` 0x00A18F70 in the PDBs\' form, with the protected constructor in the class','FABLE_RETAIL_VT_CNAVIGATORMANAGER':V,
 'FABLE_RETAIL_VT_CNAVIGATORMANAGER_MEMBERS':'the members with their types and the constructor 0x00A15670','FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_ACCESS':'the private class `CMeshData` can be named by the helper that makes the compiler write its functions','FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_CTOR_BODY':'the body of the constructor 0x00A2AA80 in the class',
@@ -45,8 +45,20 @@ WHAT['FABLE_RETAIL_CEVENTTALKEDTO_GETTERS']='the inline function that returns th
 WHAT['FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS']='the classes `CKnockedThingUnconscious` and `CKilledThing`'
 ITEMS=ITEMS+["""**Two more new shared headers.** engine/CInputManagerDX.h (used by 0x00AB5FC0) and engine/MicroThread_MicroThreadInfo.h (used by 0x009D8640) hold the bases, the virtual functions, the members and their access from Ego_r.pdb and FableWin.pdb with the offsets of Fable.exe. The destructor of `MicroThreadInfo` is protected in both PDBs and `DeleteMicroThread` deletes an object of the class, so the header makes that function a friend; a PDB does not record friends. `DInput` is protected too; 0x00AB5FC0 reads it through `GetDInput`, whose name is in FableWin.pdb."""]
 
-ITEMS=ITEMS+['**0x00B31D80 `CEngineSceneEnumerator::CEngineSceneEnumerator`.** Ego_r.pdb and FableWin.pdb mark the constructor as compiler-generated and nothing in Fable.exe calls it: 0x00BACA20 (Engine_Scene_Primitive_Stats.obj) and 0x00B320A0 with 0x00B36C00 (Engine_Primitive_Renderer.obj) expand it. The class has no `Alloc` factory, so the empty body is written in the shared header. The row is a thin row of 0x00B320A0, whose object holds it byte for byte.']
+ITEMS=ITEMS+['**0x00B31D80 `CEngineSceneEnumerator::CEngineSceneEnumerator`.** Ego_r.pdb and FableWin.pdb mark the constructor as compiler-generated and nothing in Fable.exe calls it: 0x00BACA20 (Engine_Scene_Primitive_Stats.obj) and 0x00B320A0 with 0x00B36C00 (Engine_Primitive_Renderer.obj) expand it. So the class declares none (the rule for all classes of 2026-12-26). The row is a thin row of 0x00B320A0, whose object holds it byte for byte.']
 
 ITEMS=ITEMS+['**0x0069E790 joins.** The object of the destructor 0x00699BF0 writes the class table 0x0125C754 of `CGameCameraManager` and with it the deleting destructor. Its home 0x0069E790 had the made-up name `ScalarDeletingDestructor` and a local class; it is a thin row of the constructor 0x0069AE80 now, whose object writes the same table and has no differing copy, under the name `??_GCGameCameraManager@@UAEPAXI@Z`.']
 
 ITEMS=ITEMS+['**Copies.** 0x008D1890, 0x008D1B80, 0x008D1DD0 and 0x008D21B0 ask for the event component with `HasTC` and `GetTC(TCI_ENTITY_EVENTS)`; the template form compiles to the same bytes but leaves an unused copy that differs from its home 0x005D86E5. 0x0083AD90 has the destructor from the shared header and a small helper of ours; as a thin row of 0x00839940 it would have taken over eleven unused copies that differ. 0x00A445D0 sets the switch for the compiler-generated destructor of `CASuspendableProcess`, so its deleting destructor calls 0x0099A300 as Fable.exe does.']
+ITEMS=list(ITEMS)+["""**Rows that join without a change of their own.** They are landed thin rows; their compiled text changes because the file that they include changes. Their own text, names and tests stay.
+
+| Row | Joined through the text of |
+|---|---|
+| 0x009A75A0 | 0x009A7440 |
+| 0x00A224D0 | 0x00A1CB40 |
+| 0x00A2B610 | 0x00A2B630 |
+| 0x00A44A20 | 0x00A445D0 |
+| 0x00A66AE0 | 0x00A66930 |
+| 0x00A6C000 | 0x00A6A440 |
+| 0x00B31DC0 | 0x00B31D80 |
+| 0x00B36C20 | 0x00B320A0 |"""]

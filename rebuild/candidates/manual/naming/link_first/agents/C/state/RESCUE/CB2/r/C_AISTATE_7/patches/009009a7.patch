@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp
-index b50e9ba..7868132 100644
+index b50e9ba..19e62c4 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupBehaviourBase_CAIStateGroupBehaviourBase_009009a7.cpp
 @@ -1,31 +1,6 @@
@@ -36,6 +36,6 @@ index b50e9ba..7868132 100644
 -{
 -}
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x009009A7, 36 bytes, thiscall, `ret`. One caller: the constructor of CAIStateGroup_MinionBehaviourSad 0x00902825.
-+// Identity: RTTI .?AVCAIStateGroupBehaviourBase@@ of the class table; Ego_r.pdb and FableWin.pdb mark the constructor as compiler-generated. The class has no Alloc factory: its empty body is written in the class.
++// Identity: RTTI .?AVCAIStateGroupBehaviourBase@@ of the class table; Ego_r.pdb and FableWin.pdb mark the constructor as compiler-generated. So the class declares none.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"

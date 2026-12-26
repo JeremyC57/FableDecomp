@@ -47,6 +47,6 @@
 
 bool CAIStateGroup_MinionSitAtSchool::IsStateGroupStillValid() const
 {
-    const CTCVillageMember* member;
-    return GetCreature().PeekTC(TCI_VILLAGE_MEMBER, &member) && member->GetPVillage();
+    CTCVillageMember* member;
+    return GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member) && member->GetPVillage();
 }

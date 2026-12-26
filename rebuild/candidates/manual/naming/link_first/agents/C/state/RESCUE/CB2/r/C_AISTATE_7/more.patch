@@ -1,19 +1,8 @@
 diff --git a/rebuild/include/engine/CAIStateGroupBehaviourBase.h b/rebuild/include/engine/CAIStateGroupBehaviourBase.h
-index b9565ae..38c3535 100644
+index b9565ae..ecf35a8 100644
 --- a/rebuild/include/engine/CAIStateGroupBehaviourBase.h
 +++ b/rebuild/include/engine/CAIStateGroupBehaviourBase.h
-@@ -9,6 +9,10 @@ enum EReactionSpeechType;
- // Raw PDB full original class; native target14, perception1c, size34.
- class CAIStateGroupBehaviourBase : public CAIStateGroupBase {
- public:
-+#ifdef FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_WRITTEN_CTOR
-+    // Opt-in, off by default: 0x009009A7. Compiler-generated in both PDBs; the class has no Alloc factory, so its empty body is written here.
-+    CAIStateGroupBehaviourBase() { }
-+#endif
-     virtual void Initialise(CAIBrain&,CThingAICreature&,long,EScriptAIPriority,const CCharString&);
-     virtual bool IsRunnable();
-     virtual void OnActivate();
-@@ -41,6 +45,12 @@ protected:
+@@ -41,6 +41,12 @@ protected:
  protected:
      bool UpdateFocusAttentionOnThingEmote();                             // 0x00957B80
  #endif
@@ -244,6 +233,20 @@ index 0000000..c7a9bd7
 +};
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionSitAtSchool) == 0x3c);
 +#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONSITATSCHOOL_H
+diff --git a/rebuild/include/engine/CAIStateGroup_SellToBuyer.h b/rebuild/include/engine/CAIStateGroup_SellToBuyer.h
+index 0196b39..492b46a 100644
+--- a/rebuild/include/engine/CAIStateGroup_SellToBuyer.h
++++ b/rebuild/include/engine/CAIStateGroup_SellToBuyer.h
+@@ -31,7 +31,9 @@ private:
+     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
+     // R1: compiler-generated in Ego_r + FableWin
++#ifndef FABLE_RETAIL_CAISTATEGROUP_SELLTOBUYER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009002A5), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_SellToBuyer();                                          // 0x009002A5
+ #endif
++#endif
+ };
+ #endif
 diff --git a/b/rebuild/include/engine/CAIStateGroup_SleepOnFloor.h b/rebuild/include/engine/CAIStateGroup_SleepOnFloor.h
 new file mode 100644
 index 0000000..84f679c

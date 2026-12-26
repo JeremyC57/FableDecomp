@@ -16,6 +16,7 @@ if [ "$3" = build ]; then
   bash $L/r/acc.sh $K > $R/access.txt 2>&1; grep -q 'wrong 0$' $R/access.txt || [ -f $R/access.ok ] || { echo "GO STOP access"; tail -5 $R/access.txt | cut -c1-250; exit 1; }   # main, 2026-12-25
   bash $L/r/sd7.sh $K > $R/sd7.out 2>&1; tail -1 $R/sd7.out; grep -q "^SD7 $K clashes 0 1$" $R/sd7.out || { echo "GO STOP sd7: a pick-any copy of a strong home (step 6b)"; grep ^CLASH $R/sd7.out; exit 1; }   # C_IPTR_1, 2026-12-25 20:07
   python3 $T/alignchk.py $K > $R/alignchk.txt 2>&1; grep -v "^NOT READ" $R/alignchk.txt; grep -q "to look at 0$" $R/alignchk.txt || [ -f $R/align.ok ] || { echo "GO STOP alignchk: the alignment of an own function changes without need"; exit 1; }   # C_ACTION_11 0x008CF8F0, 2026-12-25 21:02
+  python3 $L/tools/flagline.py $K > $R/flagline.txt || { echo "GO STOP flagline: a // Flags: line differs from the catalog flags"; cat $R/flagline.txt | cut -c1-200; exit 1; }   # CB1's check, main 2026-12-26
   python3 $T/joins.py $K > $R/joins.txt 2>&1; cut -c1-400 $R/joins.txt; grep -q "joining from outside 0 " $R/joins.txt || { echo "GO STOP joins: rows outside the list that include a changed file of the kit; they need a claim"; exit 1; }   # C_STREAMTAB_1, 2026-12-26
   python3 $T/pairhome.py $K > $R/pairhome.txt 2>&1; tail -1 $R/pairhome.txt; grep -q "right name: 0$" $R/pairhome.txt || { echo "GO STOP pairhome: a call loses the right name of its target"; exit 1; }   # C_IPTR_1, 2026-12-25 19:30
   [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
@@ -25,6 +26,9 @@ if [ "$3" = build ]; then
   grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
   ! grep -q "^unused" $R/outclash.txt || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
+  python3 $T/lostlines.py $K > $R/lostlines.txt 2>&1; cut -c1-200 $R/lostlines.txt   # to read: a landing after the draft that the kit's header would take back (CSystemManager.h, 2026-12-26 23:0x)
+  python3 $T/pairbind.py $K > $R/pairbind.txt 2>&1; grep "STOP" $R/pairbind.txt | cut -c1-260; grep -q " 0 stops$" $R/pairbind.txt || { echo "GO STOP pairbind: a call gets a name that is bound to another address"; exit 1; }   # C_AISTATE_7, 2026-12-26 22:37
+  python3 $T/selchange.py $K > $R/selchange.log 2>&1; grep "^HOMECHANGE" $R/selchange.log | cut -c1-400; grep -q "^HOMECHANGE $K .*-> OK$" $R/selchange.log || { echo "GO STOP selchange: HOME_CHANGE.tsv and the measured changes differ"; exit 1; }   # main, 2026-12-26 22:40
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; [ ! -f $R/anon.txt ] || sed -i "s/?A0x@/?A0x$(cat $R/anon.txt)@/g" $R/b_pairs.tsv;   # A, 2026-12-25: table lines carry the hash of Fable.exe's RTTI
   cp $R/patch.final $R/b.patch
   [ ! -f $R/anon.txt ] || python3 $L/tools/anonleaf.py $R/b.patch $(cat $R/anon.txt)

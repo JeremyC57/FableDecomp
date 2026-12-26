@@ -4,7 +4,7 @@
 // Identity: stores own vtable 0x0128B8BC (RTTI .?AVCAIStateGroup_EnemyCreatureBase@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0123E7D8 = RTTI .?AV?$CIntelligentPointer@VCThingCreatureBase@@@@; Ego_r.pdb / FableWin.pdb
 //   ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ.
 // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
-// Class (account C, 2026-12-26): on engine/CAIStateGroup_EnemyCreatureBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
+// Class (account C, 2026-12-26): on engine/CAIStateGroup_EnemyCreatureBase.h; both PDBs mark the constructor compiler-generated, so the class declares none.
 #pragma optimize("s",on)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 class CThingCreatureBase;
@@ -16,13 +16,10 @@ class CThingCreatureBase;
 #define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_PURE_ISCOMBATSTATEGROUP
 #define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_RTTI_DECLS
 #define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_OVERRIDES
-#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_CTOR_INLINE
 #include "engine/CAIStateGroup_EnemyCreatureBase.h"
 
 namespace {
 // Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 class __declspec(novtable) CAIStateGroup_EnemyCreatureBaseScaffold : public CAIStateGroup_EnemyCreatureBase { public: CAIStateGroup_EnemyCreatureBaseScaffold(); };
-#pragma inline_depth(0)
 CAIStateGroup_EnemyCreatureBaseScaffold::CAIStateGroup_EnemyCreatureBaseScaffold() { }
-#pragma inline_depth()
 }

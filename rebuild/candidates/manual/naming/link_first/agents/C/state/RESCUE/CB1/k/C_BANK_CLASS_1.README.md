@@ -75,6 +75,7 @@ The seven slot names are the interface's. libpk itself has no PDB and no RTTI, s
 - **The load chain.** 0x00C16CE0 was RunProcessor in its row and RunBankProcessor in its callers; 0x00C174A0 was LoadBankFile in its row and LoadBankByFormat in 0x00C17640. Each has the callers' name now. The text of the chain stood in six rows, and each defined OpenBankFile 0x00C17640 as a strong function. It stands in the row of 0x00C17640 alone now; 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400 and 0x00C174A0 are thin rows of it. The five are file-local, each is called only from inside the chain, and VC7.1 gives them private calling conventions, so they need one file. All five are `static` in the text, as they were in their own rows at HEAD (0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0); OpenBankFile has external linkage and stays strong. The three unwind rows 0x01211E57, 0x01211E62 and 0x01211E6D still had the parent's older name LoadLookupTableBank; they follow the parent.
 - **0x00C08940** was `CEventQueue_00c08940::Process`; the bank's DeleteMe and 0x00C08A00 called it by two more names. It is CSoundSystem::DeleteBank. 0x00C08A00 was `CEventQueue_00c08a00::ProcessAll`; the destructor 0x00C09380 calls it. It is DeleteAllBanks.
 - **PKCAutoFile**, the holder of an open file: its destructor 0x00C31D90 was `CChangingStateComponent::AddChildDynamically`, and GetChecked 0x00C31DB0 returned `void*` in its row and `CAudioFile*` for its callers.
+  - **0x00C31D90 has a new test.** The old one defined two classes of its own, `CChild` and `CChangingStateComponent`, and a copy of the function under the old name `AddChildDynamically`. It checked that an empty pointer makes no call and that an object gets a call through slot 3. It never ran the row's code, and it no longer fits because the function is a destructor of another class: slot 3 of the held object is CAudioFile::Close. The new test includes the row's own source and a file class derived from libpk/CAudioFile.h. It checks that destroying a holder without a file calls nothing, that destroying a holder with a file calls Close exactly once and none of the other three functions of the file, and that the destructor neither deletes the file nor clears the pointer. The pass text is `00c31d90_TEST PASS` (`ADDCHILD_OK` at HEAD).
 - **0x00C2E0C0**, the constructor of the bank processor, had one spelling in its row and another in libpk/CBankProcessor.h.
 - **The samples.** The classes of table 0x012B32A0 (CStreamedSample, the sample that stays in the file) and 0x012B33C0 (CBufferedSample, the one in memory that an event asked for) are complete in libpk/CCustomDriver.h, beside CSample and CMemorySample. Seven of their slots were `GetIntMember` / `ReturnZero` placeholders; 0x00C1D8C0, 0x00C1D950 and 0x00C1D820 were members of CScriptModuleTimer.
 - **0x00C0DF20** (row outside the kit) is `CString::operator<<(const void*)`, which formats with "%p"; engine/CString.h declared it for `const unsigned short*`.
@@ -93,6 +94,8 @@ The class with table 0x012B1AA0 was `CRequest_00c09110`. It is `PKSerialiseCWrit
 | edx | the file name of LHA::CSystem::ExtractMetaData | converted from wide characters by 0x00C16760 | const unsigned short* |
 | stack | the member at +0x80, which SetBankParsingBufferSize(unsigned int) sets | not read | unsigned int |
 | stack | the local writer (table 0x012B1B40, its base 0x012B1AA0) | goes to 0x00C17260 and from there to 0x00C17820 | PKSerialiseCWriter* |
+
+**Tests of this part.** Most edited rows keep the test they have at HEAD, which runs a copy of the code with classes of its own. The rows whose tests changed are in the stage. CATALOG_EDITS.tsv changes four pass texts. 0x00C31D90 has the new test described above. For 0x00C0F4B0, 0x00C0FFA0 and 0x00C1DD30 only the wrong class name in front goes (`CLandscapeBackgroundPatch_00c0f4b0_TEST PASS` becomes `00c0f4b0_TEST PASS`); their tests are unchanged and print the longer text, which contains the new one.
 
 ## Two slips in retail, kept
 
@@ -235,9 +238,9 @@ The bank's constructor 0x00C0EDF0 adds itself to the list, its destructor 0x00C0
 
 **One file.** 0x00C0A660 holds the constructor, the destructors 0x00C0A160 and 0x00C09DB0 and the deleting destructors 0x00C0A470 and 0x00C0A530; the last four rows are thin rows of it. 0x00C0A470, 0x00C0A530 and 0x00C09DB0 take its flags: without /EHsc the two deleting destructors have the destructor expanded, with it they call it, as in Fable.exe.
 
-**Tests.** At HEAD the tests of these rows printed a line or ran a copy of the code. Now they run the row's own code; the pass text of each is the one of HEAD.
+**Tests.** At HEAD the tests of the 21 functions printed a line or ran a copy of the code. Now they run the row's own code, with the pass text of HEAD. The four unwind rows of this part (0x01210CE0, 0x01210D00, 0x01210D20, 0x01210DA0) keep their tests from HEAD, which run a copy.
 
-0x00C09E20 and 0x00C0A510, the constructors of the two lower classes, have no row.
+0x00C09E20 and 0x00C0A510, the constructors of the two lower classes, have no row (see Open work).
 
 The 4 unwind rows of this part change one line each as well:
 
@@ -394,7 +397,7 @@ Off by default: `FABLE_RETAIL_CAUDIOFORMAT_CTOR` (libpk/CAudioFormat.h), `FABLE_
 
 Headers that another kit of account C changes too, with the order: engine/PKSerialiseCParser.h (after C_BANKREC_1), libpk/CBankProcessor.h (after C_BANKREC_1), libpk/CItem.h (after C_PKTABLES_5), libpk/CDriverGroup.h (after C_PKLISTS_3), libpk/CSoundEventManager.h (after C_PKTABLES_4, C_PKTABLES_7), libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1, C_ATMOS_1), engine/CString.h (after C_PKTABLES_7), libpk/CSoundAtmos.h (after C_EVENT_LISTS_1), libpk/CAudioFormat.h (after C_DRIVERTAB_1), libpk/PKCBinaryDataWriterStream.h (after C_PKTABLES_7).
 
-**Two tables of interface classes get a name.** The constructors of the kit hold the tables of two base classes that no row bound: `LHA::CCustomDrivers` 0x012B2AA8 (two pure slots, stored at 0x00C16612 by its constructor 0x00C16610, which has no row; in the object of 0x00C165A0 and its unwind row 0x01211CE4) and `LHA::CDriver` 0x012B33DC (five pure slots, stored at 0x00C1E252 by its constructor 0x00C1E250, which has no row; in the object of 0x00C1E5A0). TABLE_CHANGES.tsv binds both, and VT_ACCEPT.tsv has the record for the three rows: no landed row binds the address, there is no type descriptor, and every slot was read and is equal.
+**Four tables of base classes get a name.** Two belong to interface classes. The constructors of the kit hold them, and no row bound them: `LHA::CCustomDrivers` 0x012B2AA8 (two pure slots, stored at 0x00C16612 by its constructor 0x00C16610, which has no row; in the object of 0x00C165A0 and its unwind row 0x01211CE4) and `LHA::CDriver` 0x012B33DC (five pure slots, stored at 0x00C1E252 by its constructor 0x00C1E250, which has no row; in the object of 0x00C1E5A0). The other two belong to the list of the banks: `PKCTRList<CStreamSoundBank>` 0x012B1C00 (16 slots, the first four pure; stored at 0x00C09E28 by its constructor 0x00C09E20) and `PKCTRUnkeyedList<CStreamSoundBank>` 0x012B1DE0 (17 slots; stored at 0x00C0A51B by its constructor 0x00C0A510). Only a constructor or destructor that writes a table can bind it, and these two constructors have no row. The list's own constructor and destructors write both tables on the way, as do the unwind rows that include that code, so 20 rows hold the first and 19 the second. TABLE_CHANGES.tsv binds all four. Every slot was compared with Fable.exe, and behind each table the next one starts. @@VTACC@@
 
 **0x00C0F010** (the deleting destructor of `CDriverVisitor`) makes the compiler write the table by a helper that calls the destructor. A first form with a derived class of its own would have left the table of that class in the object, which Fable.exe does not have.
 
@@ -466,6 +469,7 @@ These rows include the file that emits their function, and have no code of their
 - C_BANK_CLASS_2 follows directly, with no kit between that uses these headers or the switch. After it the typedef, the switch and libpk/CScriptHost.h are gone and the old name stands nowhere under rebuild/src, include, tests and oracles; it changes no name and no byte.
 - 0x00C267E0, a row outside the kit, calls 0x00C0E7E0 and 0x00C0E870 by other names (OPEN_CALLERS.tsv).
 - 0x00C098E0, the constructor of PKCAutoDelete<CStreamSoundBank> (11 bytes), has no row; nothing in Fable.exe refers to it.
+- 0x00C09E20 and 0x00C0A510, the constructors of PKCTRList<CStreamSoundBank> and PKCTRUnkeyedList<CStreamSoundBank>, have no row. They store the tables 0x012B1C00 and 0x012B1DE0, which this kit binds by hand for that reason.
 - The file manager at +0x5C of the sound system is still declared as `CProcessor_00c09110*`; it is a PKCFileManager (0x00C08D40 and 0x00C09110 cast it, as 0x00C08D40 did at HEAD). That goes with the kit of the sound system's start-up, together with its two derived classes.
 
 **Not checked.** The game was not run.

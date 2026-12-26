@@ -14,4 +14,5 @@ for a in sorted(os.listdir(sys.argv[1])) if os.path.isdir(sys.argv[1]) else []:
     if c.split()!=n.split(): o.append('\t'.join([a,'CompilerFlags',c,n]))
 open(sys.argv[2],'w').write('\n'.join(o)+'\n'); print('flag edits',len(o)-1)
 P
+[ -n "$PTSPEC" ] && awk -F'\t' '$2=="=pattern"{print $1"\tPassPattern\t"$3"\t"$4}' $PTSPEC >> $Q/CATALOG_EDITS.tsv   # changed pass texts of the kit's spec.tsv
 cp $L/v12/$N/all.lst $Q/rows.txt; S=$R nice -n 19 python3 tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/kit_tests.py $K "$@"; echo PTKEND $N

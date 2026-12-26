@@ -32,7 +32,8 @@
 #define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
-#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
 #define FABLE_RETAIL_CTCVILLAGE
 #define FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
 #include "fable_compiler.h"
@@ -58,6 +59,6 @@ bool CAIStateGroup_MinionSitAtSchool::IsRunnable()
     CTCVillageMember* member;
     return GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member)
         && member->GetPVillage() != 0
-        && member->GetPVillage()->IsTimeToGoToSchool(&GetCreature(), GetWorld(), true)
+        && member->GetPVillage()->IsTimeToGoToSchool(&GetCreature(), PeekWorld(), true)
         && CAIStateGroup_MinionSitOnSeatBase::IsRunnable();
 }

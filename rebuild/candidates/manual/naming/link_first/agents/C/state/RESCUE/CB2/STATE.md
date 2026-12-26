@@ -329,3 +329,36 @@ RESUMED 10:31: job C_R3PLAIN_1, _3, then R4_NAMES_01 03 07 08 02 (BUILDER_BRIEF_
 06:15 009002a5 cure works (28 EQ), in _7 (74 rows, queued); _1 now 80 rows (009025b1 + SellToBuyer.h dropped too); _1's rd.py lines 16-17 still name 009002A5: fix when due
 06:50 PRIMTAB_4 built+clean but comment of 00b29720 said one PDB (it is two) -> rebuild queued; after shaseq run r/C_PRIMTAB_4/final.py
 07:10 STREAMTAB_1 stop = 4 outside calls of the mesh savers (names of homes unchanged): prekit.ok 4 + OPEN line; queue PRIMTAB_4, STREAMTAB_1, AISTATE_6, AISTATE_7; VTASKTAB_1 building
+07:25 ACTION_12 folders deleted; head 0e6debc643; AISTATE_6 CThingCreatureBase.h rebased
+07:35 AISTATE_1 rd.py counts fixed (47 ctors, 4 headers); compare its HOME_CHANGE with selchange when due
+07:50 OTHTAB_1 117 rows (8 joined, HEAD text); rd.py needs their table
+08:00 disk: 30 pairs caches + obj of landed kits deleted (0.8 GB); w_/run_ C_ACTION_12 gone
+21:42 PRIMTAB_4 sha 0f05bbc528 sent; STREAMTAB_1 44 rows (009945b0 to claim), VT_ACCEPT question
+21:47 PRIMTAB_4 gate started (yes at 0f05bbc528). STREAMTAB_1: no VT_ACCEPT before A's word, out of queue. AISTATE_7: README needs R1 table for 009002a5
+21:48 VTASKTAB_1 accepted a305b251a1; gate chained behind PRIMTAB_4 (gatenext.sh)
+21:52 PRIMTAB_4 PASSED 51fde49450 (stored keep/). STREAMTAB_1: A holds it; do harmless_copy line, then drop 3 ctors, facts for ctor file later
+21:56 AISTATE_6 stop tracker -> 009005ec added (53 rows, claim asked); STREAMTAB_1 without 3 ctors 41 rows building; full draft in tmp/streamctor
+21:56 VTASKTAB_1 PASSED 51fde49450, stored
+21:58 STREAMCTOR_1 trial folder: split file = own functions EQ, ??_GCMemory.. EQ, but pick-any copies of 00993af0(QAE name) 00993b20 00993b50 00994570 00994b40 00995e70 beside strong homes, ??_GCDataStream/??_GCDataInputStream 30 v 36; forceinline does not remove copies
+21:59 point 2 facts sent; w_/run_ of PRIMTAB_4, VTASKTAB_1 deleted; STREAMTAB_1 building, then AISTATE_6 (53)
+22:00 vt6 of OTHTAB_1/AISTATE_3: 7 STOP are only missing emitter objects; landed emitters 0099a2e0 00a01c50 0099a310 read GATE2 OK (r/C_EMIT). STREAMCTOR_1: A asks the owner, no more trials, keep the folder
+22:07 STREAMTAB_1 build stopped at 5 behaviour tests (stand-ins missing for the joined file; pass pattern of 009945b0): 6 tests in et/, all PASS with new text; GO again after AISTATE_6. AISTATE_6 building at d9ee8f7793
+22:09 THINGTAB_2 rd.py: slots 34/42 proof and ForceAnim items added; waits for AISTATE_6 landing (rerun hdr.py, hdr2.py)
+22:28 AISTATE_6 sha 2687de09ad sent, waits for yes; swlist.py now compares with origin/FullDecomp-C; STREAMTAB_1 in pre6
+22:37 AISTATE_6 PASSED f92ea8ae0f, stored
+22:41 STREAMTAB_1 sha e44311ef75 NOT sent: HOME_CHANGE.tsv was missing (00996d80, 009c7060; not on MAY list, asked) and stale comment in 009c7060; both fixed, GO again after AISTATE_7. selchange.py now reads HOME_CHANGE.tsv
+22:41 main: owner answers 22:37 (b7c97d3f28): default ctors without Alloc -> declare none if both PDBs compgen + row equal; list to main (address, flags, form, MAY) for OTHTAB_1, AISTATE_7,_3,_1,_2,_5. STREAMCTOR_1 after STREAMTAB_1 lands: 3 ctors + all rows of the file, DIFFCOPY_REF/OK, VT_ACCEPT, Cures tried; draft to main BEFORE gate (A computes hash, slot_copy.tsv)
+22:42 main: run the HOMECHANGE check (selchange.py) over EVERY waiting kit before its build (put into go.sh)
+22:43 tools/ctorform.py + ctorpp.py: 10 declared compgen ctors to convert: 00a0a8f0 00b31d80 (OTHTAB_1), 009009a7 (_7, building now with old form -> rebuild), 008fd255 (_3), 008ff720 0090035d 00900720 (_1), 008fe616 009009ea 009013fa (_2); also CBase of NHeroStatModifierEvent
+22:44 10 ctors converted to implicit form, all EQUAL (tmp/ctorconv.py, backups tmp/ctorconv_bak); new headers with IMPLICIT_CTOR switch: CSystemFont.h (OTHTAB_1), CAIStateGroupBase.h (_3) -> claims to ask. To do: rd.py texts, HOME_CHANGE rules, copychk+vt6 per kit. AISTATE_7 BK STOP
+22:47 main: head 50c3bcd9bc; 00996d80+009c7060 on MAY list; AISTATE_6 landed 06a86203c5; THINGTAB_2 free (hdr.py, hdr2.py on head); AISTATE_7: headcmp before sha. go.sh has pairbind + selchange checks; _7 fixes: 0090fd20 PeekWorld, 0090fcd0 GetTC non-const
+22:48 constructor list sent to main; asked: MAY 00a0a8f0, claims CSystemFont.h + CAIStateGroupBase.h; queue: STREAMTAB_1 building, then AISTATE_7
+22:49 main: CSystemFont.h + CAIStateGroupBase.h claimed; 00a0a8f0 with A (OTHTAB_1 may build, not gate); hdreq.py on CAIStateGroupBase.h before _3 builds. THINGTAB_2 headers renewed on head, trialall all4 running. My message had a wrong sum: dropped lines are 15 (1+1+5+8), and LookUp should read LowerBound
+22:51 main: 00a0a8f0 on MAY (head 1ec865474c); OTHTAB_1 may be gated after reading. THINGTAB_2: 19 rows EQUAL on head (4 thin via parents), README text done; copychk/vt6/hdreqd running (tmp/prething.log). _3 hdreqd: outside 0 of 1659 rows
+22:55 OTHTAB_1: its CSystemManager.h would have taken back C_WORLDTAB_1's GetMeshBankManager; put back (tools/lostlines.py); CPhysicsMeshInfo.h assert -> _AT(39). THINGTAB_2 ready+queued. hdreqd for all kits: tmp/hdreqd3.log
+23:02 STREAMTAB_1 PRE6 OK 22:59; hdreqd outside 0 in all kits; AISTATE_7 building; shaseq STREAMTAB_1 running
+23:04 STREAMTAB_1 sha 61d63a047b sent to main (41 rows); wait for yes. AISTATE_7 building, then THINGTAB_2
+23:05 STREAMTAB_1 accepted 61d63a047b, GATE after reading the 8 callkit groups; README: name the 4 stand-ins + open work 00A3AB90, say result of the 8 groups
+23:07 callkit groups read (tools/callsites.py, r/C_CALL8): only 0086b210 WriteLong as at HEAD; README has both lines; asked main whether that holds the gate
+23:07 claims asked: _3 008fecec 0090010e; _1 11 rows; _2 5 rows; all 3 rows of _3/_5 EQ in new parents. 008fe105 already C's
+23:08 main: yes, gate STREAMTAB_1 61d63a047b started; 0086b210 to the name kits

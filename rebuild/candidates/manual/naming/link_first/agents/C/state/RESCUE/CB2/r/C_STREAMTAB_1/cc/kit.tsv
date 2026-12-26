@@ -12,15 +12,13 @@
 00994430	??1CFileDataOutputStream@@UAE@XZ
 009944a0	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
 00994570	?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z
+009945b0	?GetPosition@CMemoryDataOutputStream@@UBEKXZ
 00994700	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z
 00994780	??1CFileDataInputStream@@UAE@XZ
-00994930	??0CMemoryDataInputStream@@QAE@PBXK@Z
 00994b40	?GetLength@CMemoryDataOutputStream@@QBEKXZ
 00995dc0	??0CCompressedMemoryDataInputStream@@QAE@XZ
 00995df0	??1CCompressedMemoryDataInputStream@@UAE@XZ
 00995e70	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ
-00995ee0	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z
-00995f50	??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z
 00996990	??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z
 00996a40	?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z
 00996af0	??0CMemoryDataOutputStream@@QAE@XZ

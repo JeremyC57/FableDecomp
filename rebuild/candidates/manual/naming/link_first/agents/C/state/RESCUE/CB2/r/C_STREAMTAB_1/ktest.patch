@@ -1,68 +1,4 @@
-diff --git a/rebuild/include/engine/CCompressedMemoryDataInputStream.h b/rebuild/include/engine/CCompressedMemoryDataInputStream.h
-index f06ca08..cbe4c45 100644
---- a/rebuild/include/engine/CCompressedMemoryDataInputStream.h
-+++ b/rebuild/include/engine/CCompressedMemoryDataInputStream.h
-@@ -14,6 +14,11 @@ public:
-     //   implicit members (an unguarded out-of-line virtual destructor would make every constructing TU bind a homeless ??1).
-  CCompressedMemoryDataInputStream();                                    // 0x00995DC0
-  virtual ~CCompressedMemoryDataInputStream();                           // 0x00995DF0
-+#endif
-+#ifdef FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_OPENMEMORYSOURCE
-+ // Opt-in (lib_data_stream.cpp, 0x00993B50): Ego_r.pdb + FableWin.pdb, both public.
-+ CCompressedMemoryDataInputStream(const void* source, unsigned long source_size, long buffer_size);   // 0x00996990
-+ void OpenMemorySource(const void* source, unsigned long source_size, long buffer_size);              // 0x00996A40
- #endif
-  virtual void SetPosition(unsigned long pos);
- private:
-diff --git a/rebuild/include/engine/CCompressorZlib.h b/rebuild/include/engine/CCompressorZlib.h
-index 3d4eee8..84c7a46 100644
---- a/rebuild/include/engine/CCompressorZlib.h
-+++ b/rebuild/include/engine/CCompressorZlib.h
-@@ -36,6 +36,15 @@ public:
-     // Retail opt-in (Codex pass17): both PDBs, native00a3a840 takes bool reference.
-     unsigned long DecompressStream(void*,unsigned long,bool&);
- #endif
-+#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
-+    // Opt-in (rows 0x009967E0, 0x00A3A7F0, 0x00A3A8C0, 0x00A3ACC0): Ego_r.pdb + FableWin.pdb. Declarations only.
-+    unsigned long CompressStream(void* dst, unsigned long dst_size);                       // 0x00A3A7F0
-+    unsigned long FinishCompressStream(void* dst, unsigned long dst_size, bool& finished); // 0x00A3A8C0
-+    void FinishCompressStream();                                                           // 0x00A3A930
-+private:
-+    void SetupStream(z_stream_s& stream, const void* src, unsigned long src_size, void* dst, unsigned long dst_size);   // expanded in 0x00A3ACC0
-+public:
-+#endif
- #ifdef FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
-     // Opt-in (hand3c2, row 0x009C3C20 CFileInstaller::ProcessActiveFileForDecompression): the stream-input members the row calls,
-     // spellings and parameter names from Ego_d.pdb: ?HasStreamInput@CCompressorZlib@@QBE_NXZ (retail 0x00A3A7E0),
-diff --git a/rebuild/include/engine/CDataInputStream.h b/rebuild/include/engine/CDataInputStream.h
-index 9e9becc..1c4ec5b 100644
---- a/rebuild/include/engine/CDataInputStream.h
-+++ b/rebuild/include/engine/CDataInputStream.h
-@@ -20,6 +20,10 @@ class C2DVector;
- class CDataInputStream : public CDataStream {
- public:
-     CDataInputStream();
-+#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_OPENSTREAM
-+    // Opt-in (lib_data_stream.cpp, 0x00993B50): Ego_r.pdb + FableWin.pdb ?OpenStream@CDataInputStream@@QAEXPBEJJ@Z; expanded at every call in Fable.exe.
-+    void OpenStream(const unsigned char* source, long size, long chunk_bytes_remaining);
-+#endif
- #ifdef FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
-     // Opt-in (kit N1_DIS, row 0x00993B50): Ego_r / FableWin ??0CDataInputStream@@QAE@PBEJJ@Z, lib_data_stream.obj (a memory source,
-     //   its size and the first chunk's byte count). Declaration only.
-diff --git a/rebuild/include/engine/CMemoryDataInputStream.h b/rebuild/include/engine/CMemoryDataInputStream.h
-index 8016ab2..e37e6ac 100644
---- a/rebuild/include/engine/CMemoryDataInputStream.h
-+++ b/rebuild/include/engine/CMemoryDataInputStream.h
-@@ -16,6 +16,9 @@ public:
-     CMemoryDataInputStream(const CCharString&);
- #endif
-     void OpenMemorySource(const void*,unsigned long);
-+#ifdef FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_OPENSTRINGSOURCE
-+    void OpenStringSource(const CCharString&);   // both PDBs; expanded in 0x00995F50, no copy in Fable.exe
-+#endif
- #ifdef FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_READCONSTDATA_FORCEINLINE
-     // Per-TU opt-in (agent FIX4, row 0x00BF3B60 CEngineLandscapePatch::LoadForegroundPatch): FableWin.pdb
-     // ?ReadConstData@CMemoryDataInputStream@@QAEPBEJ@Z (no Fable.exe out-of-line copy) is expanded in place at 0x00BF3D00..0x00BF3D45,
+
 diff --git a/rebuild/src/compiled/00/52/CCompressorZlib_CCompressorZlib_0052ada0.cpp b/rebuild/src/compiled/00/52/CCompressorZlib_CCompressorZlib_0052ada0.cpp
 index dcf5cc5..45cfe32 100644
 --- a/rebuild/src/compiled/00/52/CCompressorZlib_CCompressorZlib_0052ada0.cpp
@@ -106,6 +42,700 @@ index dcf5cc5..45cfe32 100644
  
  namespace {
  // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+
+
+
+
+diff --git a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
+index 2fc6217..948a5f7 100644
+--- a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
+@@ -34,8 +34,12 @@
+ //   0x00993B20 out of line from 8 other objects. Likewise ReadString inlines procs 14 / 92 / 93 / 94 only because they live in this TU: retail calls
+ //   the memory stream's ctor, dtor and PeekData out of line from other objects (36 dtor callers, 44 PeekData callers).
+ //   CDataOutputStream's destructor is implicit (engine/CDataOutputStream.h FABLE_RETAIL_CDATAOUTPUTSTREAM_CTOR): Ego_r has no
+-//   ??1CDataOutputStream, and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. The unit also emits its unreferenced
+-//   pick-any ??1CDataOutputStream@@UAE@XZ (25 B): retail keeps none (every use is inlined), so it is no row.
++//   ??1CDataOutputStream, and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. Its one out-of-line body, 0x00996D80 (25 B, name in
++//   FableWin.pdb and Ego_d.pdb), is a thin row of this file too.
++//   Further functions of the same source file (kit C_STREAMTAB_1), in proc order: the constructors, destructors and deleting destructors of
++//   CFileDataOutputStream (0x00994400, 0x00994430, 0x00996F30) and CFileDataInputStream (0x00994700, 0x00994780, 0x009971A0),
++//   CMemoryDataInputStream::OpenMemorySource 0x00994570, CMemoryDataOutputStream::GetLength 0x00994B40 and
++//   CCompressedMemoryDataInputStream (0x00996990, 0x00996A40).
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
+ #define FABLE_RETAIL_CDATASTREAM_CTOR
+@@ -52,9 +56,18 @@
+ #define FABLE_RETAIL_CDATAINPUTSTREAM_READSTRING
+ #define FABLE_RETAIL_CDATAINPUTSTREAM_COPYTO
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM_OPENSTREAM
++#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_OPENMEMORYSOURCE
++#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CFILEDATAINPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
+ #include "engine/CCompressorZlib.h"
+ #include "engine/CCompressedMemoryDataInputStream.h"
+ #include "engine/CMemoryDataOutputStream.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CFileDataInputStream.h"
++#include "engine/CFileDataOutputStream.h"
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CAFILE
+ #define FABLE_RETAIL_CAFILE_NOVTABLE
+@@ -84,6 +97,16 @@ CDataInputStream::CDataInputStream(const unsigned char* source, long size, long
+ {
+ }
+ 
++// proc 11: expanded at every call, Fable.exe keeps no copy.
++inline void CDataInputStream::OpenStream(const unsigned char* source, long size, long chunk_bytes_remaining)
++{
++    StreamPos = 0;
++    SourceChunkStreamPos = 0;
++    CurrentSourcePtr = source;
++    StreamSize = size;
++    SourceChunkBytesRemaining = chunk_bytes_remaining;
++}
++
+ // 0x00993E00 (proc 14): CDataStream() inlined (its dead vtable store dropped), the own vtable, then NewLine through CCharString(const char*,
+ //   long = -1) on the "\r\n" literal 0x012397F8.
+ CDataOutputStream::CDataOutputStream()
+@@ -97,6 +120,17 @@ void CDataOutputStream::WriteUBYTE(unsigned char value)
+     Write(&value, 1);
+ }
+ 
++// 0x00994400 (proc 41): CDataOutputStream() inlined.
++CFileDataOutputStream::CFileDataOutputStream(CAFile& file)
++    : File(&file)
++{
++}
++
++// 0x00994430 (proc 42)
++CFileDataOutputStream::~CFileDataOutputStream()
++{
++}
++
+ // 0x009944A0: CDataOutputStream() inlined, the own vtable 0x0129A710, then the members in declaration order. File and BufferSize are stored
+ //   before the allocation; the position of the file (CAFile::GetPosition, virtual slot 7) is asked once.
+ CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile& file, long bufferSize)
+@@ -110,6 +144,37 @@ CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile& file, long
+     FilePos = FileSize;
+ }
+ 
++// 0x00994570 (proc 51)
++void CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size)
++{
++    OpenStream(static_cast<const unsigned char*>(source), size, size);
++    StreamSource = static_cast<const unsigned char*>(source);
++}
++
++// 0x00994700 (proc 58): the buffer is filled at the first read; the stream starts at the position of the file.
++CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize)
++    : File(&file)
++{
++    if (bufferSize > 0) {
++        Buffer = new unsigned char[bufferSize];
++        BufferSize = bufferSize;
++        OpenStream(Buffer, file.GetLength(), 0);
++        SetPosition(file.GetPosition());
++    }
++}
++
++// 0x00994780 (proc 59)
++CFileDataInputStream::~CFileDataInputStream()
++{
++    Close();
++}
++
++// 0x00994B40 (proc 69)
++unsigned long CMemoryDataOutputStream::GetLength() const
++{
++    return Data.size();
++}
++
+ // 0x00995DC0: the two scalars are stored before the vtable store; the scoped pointer's null store sinks below it (a member object).
+ CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream()
+     : Buffer(0), BufferSize(0)
+@@ -143,6 +208,33 @@ const void* CMemoryDataOutputStream::PeekData() const
+     return Data.GetAsCArray();
+ }
+ 
++// 0x00996990 (proc 98)
++CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(const void* source, unsigned long source_size, long buffer_size)
++{
++    Compressor.reset(new CCompressorZlib);
++    Compressor->SetStreamInput(source, source_size);
++    Buffer = new unsigned char[buffer_size];
++    BufferSize = buffer_size;
++    OpenStream(0, -1, 0);
++}
++
++// 0x00996A40 (proc 99)
++void CCompressedMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long source_size, long buffer_size)
++{
++    if (!Compressor.get())
++        Compressor.reset(new CCompressorZlib);
++    if (Buffer && BufferSize != buffer_size) {
++        delete[] Buffer;
++        Buffer = 0;
++    }
++    if (!Buffer) {
++        Buffer = new unsigned char[buffer_size];
++        BufferSize = buffer_size;
++    }
++    Compressor->SetStreamInput(source, source_size);
++    OpenStream(0, -1, 0);
++}
++
+ // 0x00996BE0 (proc 111): the stack memory stream built and destroyed inline (procs 14 / 92 / 93), CopyTo 0x009964E0 (Ego_r proc 105
+ //   ?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z; the row-local model bound it as ReadWithChunking), the terminating zero
+ //   through the inlined WriteUBYTE (its by-value byte homed in the dead `length` slot), the inlined PeekData, and the result built as a
+
+
+diff --git a/rebuild/src/compiled/00/99/CDataOutputStream_WriteSLONG_00993eb0.cpp b/rebuild/src/compiled/00/99/CDataOutputStream_WriteSLONG_00993eb0.cpp
+index d595e62..1f21731 100644
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WriteSLONG_00993eb0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WriteSLONG_00993eb0.cpp
+@@ -1,23 +1,4 @@
+-// CDataOutputStream::WriteSLONG(long value) -- the signed 32-bit writer; hands the value's 4 bytes to the stream's virtual Write
++// CDataOutputStream::WriteSLONG(long value) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00993EB0, 15 bytes.
+ // Leaf: ?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00993EB0, 15 bytes: `mov eax,[ecx]; push 4; lea edx,[esp+8]; push edx; call [eax+0x10]; ret 4`.
+-// Identity (sweep2, FINDINGS chunk 474): the name sets hold `?WriteSLONG@CDataOutputStream@@QAEXJ@Z`; the retail block
+-//   0x993E30..0x993EF0 is the CDataOutputStream fixed-size writers in declaration order (WriteEBOOL 0x993E30, three 1-byte writers 0x993E50/60/70 (CBYTE/UBYTE/SBYTE), WriteUWORD 0x993E80, WriteSWORD 0x993E90, WriteULONG 0x993EA0, WriteSLONG 0x993EB0, WriteUHUGE 0x993EC0, WriteSHUGE 0x993ED0, WriteFloat 0x993EE0, WriteDouble 0x993EF0);
+-//   the argument width (4 bytes) plus the callers fix this one. The earlier landed source was a generic stand-in.
+-// Vtable (CFileDataOutputStream 0x0129A6F8 / CMemoryDataOutputStream 0x0129A788, name sets): slot 0 dtor, 1 SetPosition,
+-//   2 GetPosition, 3 Close, 4 Write(const void*, long) at +0x10.
+-class CDataOutputStream {
+-public:
+-    virtual ~CDataOutputStream();
+-    virtual void SetPosition(unsigned long position) = 0;
+-    virtual unsigned long GetPosition() const = 0;
+-    virtual void Close() = 0;
+-    virtual void Write(const void* data, long size) = 0;   // slot 4 (+0x10)
+-
+-    void WriteSLONG(long value);
+-};
+-
+-void CDataOutputStream::WriteSLONG(long value)
+-{
+-    Write(&value, sizeof(value));
+-}
++// TU: lib_data_stream.cpp, written in the file of 0x009967E0, which expands it at two calls.
++#include "../src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp"
+diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp
+index 7361d59..a68875d 100644
+--- a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp
+@@ -1,35 +1,4 @@
+-// CFileDataOutputStream::CFileDataOutputStream(CAFile& file) -- the CDataOutputStream base (CBase, its vtable, the "\r\n" line ending at +4), the file at +8, this class's vtable
++// CFileDataOutputStream::CFileDataOutputStream(CAFile& file) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994400, 45 bytes.
+ // Leaf: ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z
+-// Naming wave 26 (c693 queue): Ego_r.pdb + FableWin.pdb ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z -- the file by reference (the same
+-//   pointer push); the member is the PDB's File (engine/CFileDataOutputStream.h +0x08). Was CFileDataOutputStream(void*) on m_pFile.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00994400, length 45 bytes.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString(const char*, long) @ 0x0099EBF0 (the literal @ 0x012397F8, -1). Vtables 0x0129A6E0 = CDataOutputStream,
+-// 0x0129A6F8 = CFileDataOutputStream (rtti-vtables.tsv). Shape: the base's vtable store is scheduled between the two pushes and the string constructor, the
+-// derived vtable after the file store; `this` is returned, `ret 4`.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const char* text, long length);    // 0x0099EBF0
+-};
+-
+-class CDataOutputStream : public CBaseClassNonCopyable { public:                 // vtable 0x0129A6E0
+-    CCharString m_lineEnding;                      // +0x04
+-    CDataOutputStream() : CBaseClassNonCopyable(), m_lineEnding("\r\n", -1) { }
+-};
+-
+-class CAFile;
+-class CFileDataOutputStream : public CDataOutputStream { public:   // vtable 0x0129A6F8
+-    CAFile* File;                                  // +0x08
+-    CFileDataOutputStream(CAFile& file);
+-};
+-
+-CFileDataOutputStream::CFileDataOutputStream(CAFile& file)
+-    : CDataOutputStream()
+-    , File(&file)
+-{
+-}
+\ No newline at end of file
++// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
+index ac5d2b4..5d0e6cc 100644
+--- a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
+@@ -1,54 +1,4 @@
+-// CFileDataOutputStream::~CFileDataOutputStream() -- the file output stream's destructor: the CDataOutputStream new-line string, then the CDataStream root
++// CFileDataOutputStream::~CFileDataOutputStream() -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994430, 31 bytes.
+ // Leaf: ??1CFileDataOutputStream@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00994430, 31 bytes, thiscall.
+-// Identity: the first store is vtable 0x0129A6F8, which rtti-vtables.tsv gives to CFileDataOutputStream, before any
+-//   teardown; the second store, after the derived body, is 0x0129A69C = CDataStream (the inlined base destructor), so
+-//   this is CFileDataOutputStream's own destructor. Ego_r.pdb: CDataOutputStream {vptr, CCharString NewLine +4},
+-//   CFileDataOutputStream {.., CAFile* File +8}; name set ??1CFileDataOutputStream@@UAE@XZ, ??1CDataOutputStream@@UAE@XZ,
+-//   ??1CDataStream@@UAE@XZ. Callees: ~CCharString 0x0099EAE0 (NewLine), ~CBaseClassNonCopyable 0x0099A300 (tail jump).
+-// Label: landed as CFileDataInputStream::~CFileDataInputStream with fastcall stand-ins; the catalog already says
+-//   CFileDataOutputStream::~CFileDataOutputStream. CDataOutputStream stores no vtable of its own here, so it is modelled
+-//   `__declspec(novtable)` (as the landed def-base models do).
+-class CCharString {
+-public:
+-    ~CCharString();                                   // 0x0099EAE0
+-    void* PStringData;
+-};
+-
+-class CAFile;
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    CBaseClassNonCopyable();
+-    virtual ~CBaseClassNonCopyable();                 // 0x0099A300
+-};
+-
+-class CDataStream : public CBaseClassNonCopyable {
+-public:
+-    virtual ~CDataStream() { }
+-    virtual void SetPosition(unsigned long) = 0;
+-    virtual unsigned long GetPosition() const = 0;
+-    virtual void Close() = 0;
+-
+-};
+-
+-class __declspec(novtable) CDataOutputStream : public CDataStream {
+-public:
+-    virtual ~CDataOutputStream() { }
+-    CCharString NewLine;                              // +0x04
+-};
+-
+-class CFileDataOutputStream : public CDataOutputStream {
+-public:
+-    virtual ~CFileDataOutputStream();
+-    virtual void SetPosition(unsigned long);
+-    virtual unsigned long GetPosition() const;
+-    virtual void Close();
+-    virtual void Write(const void*, long);
+-
+-    CAFile* File;                                     // +0x08
+-};
+-
+-CFileDataOutputStream::~CFileDataOutputStream()
+-{
+-}
++// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+
+diff --git a/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp b/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp
+index 58546a4..068b1a5 100644
+--- a/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp
++++ b/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp
+@@ -1,27 +1,4 @@
+-// CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size) -- points the stream at an in-memory buffer as one chunk
+-// Retail: Fable.exe @ 0x00994570, 31 bytes, `ret 8`; Ego_r.pdb ?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z. Resets the
+-// stream position (+0x04) and chunk stream position (+0x10) to 0, sets the current source pointer (+0x0c) and StreamSource
+-// (+0x18) to the buffer, and the stream size (+0x08) and chunk bytes remaining (+0x14) to size. Ego_r.pdb CDataInputStream
+-// names these StreamPos, StreamSize, CurrentSourcePtr, SourceChunkStreamPos, SourceChunkBytesRemaining.
+-// Layout: engine/CMemoryDataInputStream.h (its retail-only long names for the CDataInputStream base members).
+-//
+-// Body ported onto the shared headers from the Codex pass 33 unit rows/00589402/respell/00994570 (naming pass, 2026-12-14). The comments above are the landed
+-// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+-// Flags: /O2 /Oy /W3
++// CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994570, 31 bytes.
+ // Leaf: ?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z
+-#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+-#define FABLE_RETAIL_CDATAINPUTSTREAM_MEMORY_SOURCE_PASS33
+-#define FABLE_RETAIL_CDATAINPUTSTREAM
+-#include "engine/CDataInputStream.h"
+-
+-#include "engine/CMemoryDataInputStream.h"
+-
+-void CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size)
+-{
+-    StreamPos = 0;
+-    SourceChunkStreamPos = 0;
+-    CurrentSourcePtr = static_cast<const unsigned char*>(source);
+-    StreamSize = size;
+-    SourceChunkBytesRemaining = size;
+-    StreamSource = static_cast<const unsigned char*>(source);
+-}
++// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+diff --git a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp
+index 8f66524..a3282c3 100644
+--- a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp
++++ b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp
+@@ -1,4 +1,12 @@
+-int __fastcall CMemoryDataOutputStream_GetPosition(const unsigned char* stream)
++// public: virtual unsigned long __thiscall CMemoryDataOutputStream::GetPosition(void) const
++// Leaf: ?GetPosition@CMemoryDataOutputStream@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009945B0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
++#include "engine/CMemoryDataOutputStream.h"
++
++unsigned long CMemoryDataOutputStream::GetPosition() const
+ {
+-    return *reinterpret_cast<const int*>(stream + 20);
+-}
+\ No newline at end of file
++    return CurrentPosition;
++}
+diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp
+index 9cf45b5..3f934d0 100644
+--- a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp
+@@ -1,87 +1,4 @@
+-// CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize) -- buffered input stream over a file
+-// Retail 0x00994700, 113 bytes (Ego_r.pdb ??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z, `ret 8`). The
+-// CBaseClassNonCopyable root constructor (0x0099A2F0, out of line) runs first, the inlined CDataInputStream
+-// constructor zeroes the five stream words (+0x04..+0x14), the CFileDataInputStream vtable (0x0129A728) and
+-// File (+0x18) follow. With a non-zero buffer size the buffer is allocated through operator new[] (the
+-// MSVCR71 thunk 0x00BFEB22), the stream window is reset over it with the file's length (CAFile vtable slot 9)
+-// and the stream is positioned at the file's current position (slot 7) through CDataInputStream::SetPosition
+-// (0x00993BC0, called directly: a virtual call on `this` in a constructor resolves statically).
+-// Shape: CDataInputStream is a `__declspec(novtable)` intermediate base with an inline zeroing constructor (its
+-// own vtable store disappears, the zero stores precede the derived vtable store); the window reset is an inline
+-// CDataInputStream member whose statements follow retail's store order (CurrentSourcePtr re-read from Buffer
+-// after the virtual call, then StreamPos, SourceChunkStreamPos, StreamSize, SourceChunkBytesRemaining).
+-// Model: engine/CFileDataInputStream.h is a data-only struct (File +0x18, Buffer +0x1C, BufferSize +0x20 --
+-// the same offsets as here); a constructor needs the class hierarchy itself, hence the local model.
+-// Leaf: ??0CFileDataInputStream
+-// Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-
+-void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22 (MSVCR71 import thunk)
+-void __cdecl operator delete[](void* block);              // 0x00BFEB1C
+-
+-class CAFile
+-{
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06();
+-    virtual long GetPosition() const;                     // slot 7
+-    virtual void v08();
+-    virtual long GetLength() const;                       // slot 9
+-};
+-
+-class CBaseClassNonCopyable
+-{
+-public:
+-    protected: CBaseClassNonCopyable(); public:                              // 0x0099A2F0
+-    protected:
+-    virtual ~CBaseClassNonCopyable();
+-    public:
+-};
+-
+-class __declspec(novtable) CDataInputStream : public CBaseClassNonCopyable
+-{
+-public:
+-    unsigned long StreamPos;                              // +0x04
+-    long StreamSize;                                      // +0x08
+-    const unsigned char* CurrentSourcePtr;                // +0x0c
+-    unsigned long SourceChunkStreamPos;                   // +0x10
+-    long SourceChunkBytesRemaining;                       // +0x14
+-
+-    CDataInputStream()
+-        : StreamPos(0), StreamSize(0), CurrentSourcePtr(0), SourceChunkStreamPos(0), SourceChunkBytesRemaining(0)
+-    {
+-    }
+-    void ResetSource(const unsigned char* source, long size)
+-    {
+-        CurrentSourcePtr = source;
+-        StreamPos = 0;
+-        SourceChunkStreamPos = 0;
+-        StreamSize = size;
+-        SourceChunkBytesRemaining = 0;
+-    }
+-    virtual void SetPosition(unsigned long position);     // 0x00993BC0
+-};
+-
+-class CFileDataInputStream : public CDataInputStream
+-{
+-public:
+-    CAFile* File;                                         // +0x18
+-    unsigned char* Buffer;                                // +0x1c
+-    long BufferSize;                                      // +0x20
+-
+-    CFileDataInputStream(CAFile& file, unsigned long bufferSize);
+-    virtual ~CFileDataInputStream();
+-};
+-
+-CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize)
+-    : File(&file)
+-{
+-    if (bufferSize > 0)
+-    {
+-        Buffer = new unsigned char[bufferSize];
+-        BufferSize = bufferSize;
+-        ResetSource(Buffer, file.GetLength());
+-        SetPosition(file.GetPosition());
+-    }
+-}
++// CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994700, 113 bytes.
++// Leaf: ??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z
++// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
+index e6450ef..e303a10 100644
+--- a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
+@@ -1,64 +1,4 @@
+-// CFileDataInputStream::~CFileDataInputStream() -- closes the file, then unwinds to CDataStream/CBaseClass
++// CFileDataInputStream::~CFileDataInputStream() -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994780, 28 bytes.
+ // Leaf: ??1CFileDataInputStream@@UAE@XZ
+-// Retail: Fable.exe @ 0x00994780, 28 bytes. Stores the CFileDataInputStream vptr (0x0129A728), calls Close() directly
+-// (slot 3, 0x00994300), stores the CDataStream vptr (0x0129A69C; the intermediate CDataInputStream has an implicit dtor,
+-// so no store of its own), then tail-jumps to the out-of-line ~CBaseClassNonCopyable (0x0099A300; its body stores the CBaseClass
+-// vptr 0x01231710 and returns).
+-// Callee identity (advisor t03 audit, kit t06, 2026-12-15): retail RTTI gives CDataStream : CBaseClassNonCopyable : CBaseClass
+-// (rtti_bases over Fable.exe; CFileDataInputStream -> CDataInputStream -> CDataStream -> CBaseClassNonCopyable -> CBaseClass), and the
+-// landed row 0x0099A300 is ??1CBaseClassNonCopyable@@MAE@XZ while ~CBaseClass is 0x0099A2E0 (Ego_r orders ??1CBaseClass, then
+-// ??0 / ??1CBaseClassNonCopyable). The local CDataStream derived from CBaseClass, so the tail call bound ~CBaseClass to 0x0099A300
+-// (relocation-masked). Now it derives from the shared engine/CBaseClassNonCopyable.h: bytes unchanged, the tail call is respelt.
+-// Layout: engine/CFileDataInputStream.h / CDataInputStream.h are flat data-only headers; the destructor needs the
+-// polymorphic hierarchy (rtti-vtables.tsv), so the classes are modelled locally with the PDB data members.
+-class CAFile;
+-#include "engine/CBaseClassNonCopyable.h"             // ~CBaseClassNonCopyable 0x0099A300 (CBaseClass: ~CBaseClass 0x0099A2E0)
+-// Types that the virtual functions below name (declarations only)
+-class CCharString;
+-class CWideString;
+-class CDataStream : public CBaseClassNonCopyable {
+-public:
+-    virtual ~CDataStream() {}
+-    virtual void SetPosition(unsigned long) = 0;
+-    virtual unsigned long GetPosition() const = 0;
+-    virtual void Close() = 0;
+-    
+-};
+-class CDataInputStream : public CDataStream {
+-public:
+-    virtual void SetPosition(unsigned long);
+-    virtual unsigned long GetPosition() const;
+-    virtual void Close();
+-    virtual void ReadCompressed(void*, long);
+-    virtual void ReadZlibCompressed(void*, long);
+-    virtual CCharString ReadNullTerminatedString();
+-    virtual CWideString ReadNullTerminatedWString();
+-private:
+-    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
+-    virtual bool NeedsBufferedRead(long);
+-    virtual void InternalReadUnbuffered(unsigned char*, long);
+-public:
+-    unsigned long  StreamPos;                            // +0x04
+-    long           StreamSize;                           // +0x08
+-    unsigned char* CurrentSourcePtr;                     // +0x0c
+-    unsigned long  SourceChunkStreamPos;                 // +0x10
+-    long           SourceChunkBytesRemaining;            // +0x14
+-};
+-class CFileDataInputStream : public CDataInputStream {
+-public:
+-    CAFile*        File;                                 // +0x18
+-    unsigned char* Buffer;                               // +0x1c
+-    long           BufferSize;                           // +0x20
+-    virtual ~CFileDataInputStream();
+-    virtual void Close();
+-private:
+-    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
+-    virtual bool NeedsBufferedRead(long);
+-    virtual void InternalReadUnbuffered(unsigned char*, long);
+-public:
+-    
+-};
+-CFileDataInputStream::~CFileDataInputStream()
+-{
+-    Close();
+-}
+\ No newline at end of file
++// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+diff --git a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp
+index 841d395..e46e147 100644
+--- a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp
++++ b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp
+@@ -1,28 +1,4 @@
+-// CMemoryDataOutputStream::GetLength() const -- the number of bytes written: Data.Size - Data.Start of the CArray<char> buffer
++// CMemoryDataOutputStream::GetLength() const -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994B40, 7 bytes.
+ // Leaf: ?GetLength@CMemoryDataOutputStream@@QBEKXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00994B40, 7 bytes: mov eax, [ecx+0xc] ; sub eax, [ecx+8] ; ret.
+-// Identity (DECISIONS_W17_RESOLVED 0x00994B40, chunk c681): the data-stream block, Ego_r.pdb ?GetLength@CMemoryDataOutputStream@@QBEKXZ;
+-//   the CMemoryDataOutputStream callers (0x004FBDE0, 0x00523B40, 0x006F92A0, 0x009B08C0, 0x009D4F90, 0x00A382E0, 0x00AAD150,
+-//   0x00AC3B00, 0x00ADFDC0 ...) bind it. Layout: Ego_r CMemoryDataOutputStream {CDataOutputStream base 8, CArray<char> Data +0x8
+-//   (Start +0x8, Size +0xc, ...), CurrentPosition +0x18}.
+-// Naming wave 18: landed as CCreatureActionBase::GetFramesRemaining (a shape label); respelled on the PDB member (name-only: the
+-//   bytes are unchanged; the body is an ICF-shared shape, this address is the stream's).
+-class CDataOutputStream { public:
+-    virtual ~CDataOutputStream();                    // slot 0 (vtable +0)
+-    unsigned char _pad04[4];                         // +0x04
+-};
+-template <class T> class CArray { public:
+-    T*            Start;                             // +0x00
+-    unsigned long Size;                              // +0x04
+-    unsigned char _pad08[4];                         // +0x08
+-};
+-class CMemoryDataOutputStream : public CDataOutputStream { public:
+-    CArray<char>  Data;                              // +0x08
+-    unsigned long CurrentPosition;                   // +0x18
+-    unsigned long GetLength() const;
+-};
+-
+-unsigned long CMemoryDataOutputStream::GetLength() const
+-{
+-    return Data.Size - (unsigned long)Data.Start;
+-}
++// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+diff --git a/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp b/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp
+index 398d553..2118928 100644
+--- a/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp
+@@ -9,41 +9,14 @@
+ // uninitialised local (an out-of-range read leaves it as it was) passed by value as a whole dword; the string is a named
+ // local copied into the hidden result at the end (no NRVO) and then destroyed. CCharString is modelled locally because
+ // fable_string.h inlines the copy constructor that retail calls.
+-#include "fable_compiler.h"
+-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#include "fable_string.h"
+ #include "engine/CDataInputStream.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+ 
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString();                                  // 0x0099E4B0
+-    CCharString(const CCharString& other);          // 0x0099EC30
+-    ~CCharString();                                 // 0x0099EAE0
+-    const CCharString& operator+=(char c);                // 0x0099F180
+-};
+-
+-struct CDataInputStreamReader : CDataInputStream {   // the engine layout plus the retail member functions
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(StreamPos + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    CCharString ReadNullTerminatedString();
+-};
+-
+-CCharString CDataInputStreamReader::ReadNullTerminatedString()
++CCharString CDataInputStream::ReadNullTerminatedString()
+ {
+     CCharString text;
+     for (;;) {
+
+
+
+diff --git a/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp b/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
+index d7204ef..587bdca 100644
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
+@@ -10,47 +10,30 @@
+ // the byte buffer is the retail CArray with the GetData idiom (its own address when empty).
+ // Shape: the compressed size is written through the `bufferSize` PARAMETER (its home slot: the parameter is reassigned after the
+ // three-way clamp has chosen the chunk size, so the clamp itself stays in edi); `finished` is a frame byte cleared before the do/while.
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-
+-class CACompressor { public:                                        // landed 0x00A3AEA0 (vtable 0x0129B424)
+-    virtual ~CACompressor();
+-    unsigned char _body[0x1c - 4];
+-    CACompressor(long workspaceSize);                        // 0x00A3AEA0
+-};
+-class CCompressorZlib : public CACompressor { public:                      // vtable 0x01245974, retail 0x58 bytes
+-    unsigned char _zlib[0x58 - 0x1c];
+-    static long GetWorkspaceSize();                          // 0x00A3A7D0
+-    private: void Initialise(); public:                                             // 0x00A3AA10; NF299: PDB name, was Init
+-    void SetStreamInput(const void* source, unsigned long sourceSize);   // 0x00A3AB90 (Ego_r + FableWin PBXK)
+-    long CompressStream(unsigned char* dest, long destSize); // 0x00A3A7F0
+-    long FinishCompressStream(unsigned char* dest, long destSize, bool* finished);   // 0x00A3A8C0
+-    virtual ~CCompressorZlib();                              // 0x00A3ACC0
+-    CCompressorZlib() : CACompressor(GetWorkspaceSize()) { Initialise(); }
+-public:
+-    bool HasStreamInput() const;   // 0x00A3A7E0
+-};
+-// NF93 (q11297): the local CByteArray model replaced by engine/CArray.h: CArray<unsigned char> (FableWin ??0?$CArray@E@@QAE@I@Z 0x00514E20,
+-//   out of line; Ego_d types these buffers CArray<unsigned char>), the null-tested release, GetAsCArray (the start, or its own address).
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
++#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM_ZLIB
+ #include "engine/CArray.h"
++#include "engine/CCompressorZlib.h"
++#include "engine/CDataOutputStream.h"
+ 
+-class CDataOutputStream { public:
+-    virtual void v0();
+-    virtual void SetPosition(long position);                 // slot 1 (+4)
+-    virtual long GetPosition();                              // slot 2 (+8)
+-    virtual void v3();
+-    virtual void WriteData(const void* data, unsigned long size);   // slot 4 (+0x10)
+-    FABLE_FORCEINLINE void WriteLong(long value) { WriteData(&value, 4); }
+-    void WriteZlibCompressed(const void* data, long size, long bufferSize);
+-};
++// 0x00993EB0, of the same source file: expanded at both calls.
++void CDataOutputStream::WriteSLONG(long value)
++{
++    Write(&value, 4);
++}
+ 
+ void CDataOutputStream::WriteZlibCompressed(const void* data, long size, long bufferSize)
+ {
+     if (size > 0) {
+         long sizePosition = GetPosition();
+-        WriteLong(0);
++        WriteSLONG(0);
+         if (bufferSize < 1024)
+             bufferSize = 1024;
+         else if (bufferSize > size + 1024)
+@@ -61,16 +44,16 @@ void CDataOutputStream::WriteZlibCompressed(const void* data, long size, long bu
+         long dataPosition = GetPosition();
+         while (compressor.HasStreamInput()) {
+             long written = compressor.CompressStream(buffer.GetAsCArray(), bufferSize);
+-            WriteData(buffer.GetAsCArray(), written);
++            Write(buffer.GetAsCArray(), written);
+         }
+         bool finished = false;
+         do {
+-            long written = compressor.FinishCompressStream(buffer.GetAsCArray(), bufferSize, &finished);
+-            WriteData(buffer.GetAsCArray(), written);
++            long written = compressor.FinishCompressStream(buffer.GetAsCArray(), bufferSize, finished);
++            Write(buffer.GetAsCArray(), written);
+         } while (!finished);
+         long endPosition = GetPosition();
+         SetPosition(sizePosition);
+-        WriteLong(endPosition - dataPosition);
++        WriteSLONG(endPosition - dataPosition);
+         SetPosition(endPosition);
+     }
+ }
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00996990.cpp b/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00996990.cpp
 index a5ec4d0..ddfcfb2 100644
 --- a/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00996990.cpp
@@ -298,661 +928,58 @@ index e3bef7f..e67ba9f 100644
 +// Leaf: ?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z
 +// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
 +#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
-index 2fc6217..9533608 100644
---- a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
-+++ b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
-@@ -34,8 +34,13 @@
- //   0x00993B20 out of line from 8 other objects. Likewise ReadString inlines procs 14 / 92 / 93 / 94 only because they live in this TU: retail calls
- //   the memory stream's ctor, dtor and PeekData out of line from other objects (36 dtor callers, 44 PeekData callers).
- //   CDataOutputStream's destructor is implicit (engine/CDataOutputStream.h FABLE_RETAIL_CDATAOUTPUTSTREAM_CTOR): Ego_r has no
--//   ??1CDataOutputStream, and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. The unit also emits its unreferenced
--//   pick-any ??1CDataOutputStream@@UAE@XZ (25 B): retail keeps none (every use is inlined), so it is no row.
-+//   ??1CDataOutputStream, and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. Its one out-of-line body, 0x00996D80 (25 B, name in
-+//   FableWin.pdb and Ego_d.pdb), is a thin row of this file too.
-+//   Further functions of the same source file (kit C_STREAMTAB_1), in proc order: the constructors, destructors and deleting destructors of
-+//   CFileDataOutputStream (0x00994400, 0x00994430, 0x00996F30) and CFileDataInputStream (0x00994700, 0x00994780, 0x009971A0),
-+//   CMemoryDataInputStream::OpenMemorySource 0x00994570, CMemoryDataOutputStream::GetLength 0x00994B40,
-+//   the three constructors of CMemoryDataInputStream (0x00994930, 0x00995F50, 0x00995EE0) and
-+//   CCompressedMemoryDataInputStream (0x00996990, 0x00996A40).
- #define FABLE_RETAIL_CDATAINPUTSTREAM
- #define FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
- #define FABLE_RETAIL_CDATASTREAM_CTOR
-@@ -52,9 +57,21 @@
- #define FABLE_RETAIL_CDATAINPUTSTREAM_READSTRING
- #define FABLE_RETAIL_CDATAINPUTSTREAM_COPYTO
- #define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CDATAINPUTSTREAM_OPENSTREAM
-+#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_OPENMEMORYSOURCE
-+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
-+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
-+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_CHARSTRING
-+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_OPENSTRINGSOURCE
-+#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
-+#define FABLE_RETAIL_CFILEDATAINPUTSTREAM
-+#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
- #include "engine/CCompressorZlib.h"
- #include "engine/CCompressedMemoryDataInputStream.h"
- #include "engine/CMemoryDataOutputStream.h"
-+#include "engine/CMemoryDataInputStream.h"
-+#include "engine/CFileDataInputStream.h"
-+#include "engine/CFileDataOutputStream.h"
- #define FABLE_RETAIL_CWIDESTRING
- #define FABLE_RETAIL_CAFILE
- #define FABLE_RETAIL_CAFILE_NOVTABLE
-@@ -84,6 +101,16 @@ CDataInputStream::CDataInputStream(const unsigned char* source, long size, long
- {
- }
- 
-+// proc 11: expanded at every call, Fable.exe keeps no copy.
-+inline void CDataInputStream::OpenStream(const unsigned char* source, long size, long chunk_bytes_remaining)
-+{
-+    StreamPos = 0;
-+    SourceChunkStreamPos = 0;
-+    CurrentSourcePtr = source;
-+    StreamSize = size;
-+    SourceChunkBytesRemaining = chunk_bytes_remaining;
-+}
-+
- // 0x00993E00 (proc 14): CDataStream() inlined (its dead vtable store dropped), the own vtable, then NewLine through CCharString(const char*,
- //   long = -1) on the "\r\n" literal 0x012397F8.
- CDataOutputStream::CDataOutputStream()
-@@ -97,6 +124,17 @@ void CDataOutputStream::WriteUBYTE(unsigned char value)
-     Write(&value, 1);
- }
- 
-+// 0x00994400 (proc 41): CDataOutputStream() inlined.
-+CFileDataOutputStream::CFileDataOutputStream(CAFile& file)
-+    : File(&file)
-+{
-+}
-+
-+// 0x00994430 (proc 42)
-+CFileDataOutputStream::~CFileDataOutputStream()
-+{
-+}
-+
- // 0x009944A0: CDataOutputStream() inlined, the own vtable 0x0129A710, then the members in declaration order. File and BufferSize are stored
- //   before the allocation; the position of the file (CAFile::GetPosition, virtual slot 7) is asked once.
- CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile& file, long bufferSize)
-@@ -110,6 +148,43 @@ CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile& file, long
-     FilePos = FileSize;
- }
- 
-+// 0x00994570 (proc 51)
-+void CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size)
-+{
-+    OpenStream(static_cast<const unsigned char*>(source), size, size);
-+    StreamSource = static_cast<const unsigned char*>(source);
-+}
-+
-+// 0x00994700 (proc 58): the buffer is filled at the first read; the stream starts at the position of the file.
-+CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize)
-+    : File(&file)
-+{
-+    if (bufferSize > 0) {
-+        Buffer = new unsigned char[bufferSize];
-+        BufferSize = bufferSize;
-+        OpenStream(Buffer, file.GetLength(), 0);
-+        SetPosition(file.GetPosition());
-+    }
-+}
-+
-+// 0x00994780 (proc 59)
-+CFileDataInputStream::~CFileDataInputStream()
-+{
-+    Close();
-+}
-+
-+// 0x00994930 (proc 63)
-+CMemoryDataInputStream::CMemoryDataInputStream(const void* source, unsigned long size)
-+    : CDataInputStream(static_cast<const unsigned char*>(source), size, size), StreamSource(static_cast<const unsigned char*>(source))
-+{
-+}
-+
-+// 0x00994B40 (proc 69)
-+unsigned long CMemoryDataOutputStream::GetLength() const
-+{
-+    return Data.size();
-+}
-+
- // 0x00995DC0: the two scalars are stored before the vtable store; the scoped pointer's null store sinks below it (a member object).
- CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream()
-     : Buffer(0), BufferSize(0)
-@@ -125,6 +200,18 @@ CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream()
-         delete[] Buffer;
- }
- 
-+// proc 89: expanded in 0x00995F50, Fable.exe keeps no copy.
-+inline void CMemoryDataInputStream::OpenStringSource(const CCharString& text)
-+{
-+    OpenMemorySource(text.GetAsCharArray(), text.GetLength());
-+}
-+
-+// 0x00995F50 (proc 90)
-+CMemoryDataInputStream::CMemoryDataInputStream(const CCharString& text)
-+{
-+    OpenStringSource(text);
-+}
-+
- // 0x00996AF0 (proc 92): CDataOutputStream() inlined, the own vtable, then the empty CArray<char> Data and CurrentPosition zeroed.
- CMemoryDataOutputStream::CMemoryDataOutputStream()
-     : CurrentPosition(0)
-@@ -143,6 +230,40 @@ const void* CMemoryDataOutputStream::PeekData() const
-     return Data.GetAsCArray();
- }
- 
-+// 0x00995EE0 (proc 97)
-+CMemoryDataInputStream::CMemoryDataInputStream(const CMemoryDataOutputStream& stream)
-+    : CDataInputStream(static_cast<const unsigned char*>(stream.PeekData()), stream.GetLength(), stream.GetLength()),
-+      StreamSource(static_cast<const unsigned char*>(stream.PeekData()))
-+{
-+}
-+
-+// 0x00996990 (proc 98)
-+CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(const void* source, unsigned long source_size, long buffer_size)
-+{
-+    Compressor.reset(new CCompressorZlib);
-+    Compressor->SetStreamInput(source, source_size);
-+    Buffer = new unsigned char[buffer_size];
-+    BufferSize = buffer_size;
-+    OpenStream(0, -1, 0);
-+}
-+
-+// 0x00996A40 (proc 99)
-+void CCompressedMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long source_size, long buffer_size)
-+{
-+    if (!Compressor.get())
-+        Compressor.reset(new CCompressorZlib);
-+    if (Buffer && BufferSize != buffer_size) {
-+        delete[] Buffer;
-+        Buffer = 0;
-+    }
-+    if (!Buffer) {
-+        Buffer = new unsigned char[buffer_size];
-+        BufferSize = buffer_size;
-+    }
-+    Compressor->SetStreamInput(source, source_size);
-+    OpenStream(0, -1, 0);
-+}
-+
- // 0x00996BE0 (proc 111): the stack memory stream built and destroyed inline (procs 14 / 92 / 93), CopyTo 0x009964E0 (Ego_r proc 105
- //   ?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z; the row-local model bound it as ReadWithChunking), the terminating zero
- //   through the inlined WriteUBYTE (its by-value byte homed in the dead `length` slot), the inlined PeekData, and the result built as a
-diff --git a/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp b/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp
-index 398d553..4fe76b4 100644
---- a/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp
-+++ b/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedString_00994c80.cpp
-@@ -1,5 +1,5 @@
- // CDataInputStream::ReadNullTerminatedString() -- read bytes one at a time until a zero byte, appending each to a string, and return the string by value
--// Leaf: ReadNullTerminatedString
-+// Leaf: ?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00994C80, length 149 bytes (`ret 4`: the hidden result pointer).
- // Callees: CCharString::CCharString() @ 0x0099E4B0, CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long)
- // @ 0x00993CA0 (landed) when the current chunk is empty, CCharString::operator+=(char) @ 0x0099F180 (the manifest's
-@@ -9,41 +9,14 @@
- // uninitialised local (an out-of-range read leaves it as it was) passed by value as a whole dword; the string is a named
- // local copied into the hidden result at the end (no NRVO) and then destroyed. CCharString is modelled locally because
- // fable_string.h inlines the copy constructor that retail calls.
--#include "fable_compiler.h"
--#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
-+#define FABLE_RETAIL_CDATAINPUTSTREAM
-+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
-+#include "fable_string.h"
- #include "engine/CDataInputStream.h"
--extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
--#pragma intrinsic(memcpy)
- 
--class CCharString {
--public:
--    void* PStringData;
--    CCharString();                                  // 0x0099E4B0
--    CCharString(const CCharString& other);          // 0x0099EC30
--    ~CCharString();                                 // 0x0099EAE0
--    const CCharString& operator+=(char c);                // 0x0099F180
--};
--
--struct CDataInputStreamReader : CDataInputStream {   // the engine layout plus the retail member functions
--    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
--    FABLE_FORCEINLINE void Read(void* buffer, long size)
--    {
--        __int64 newPosition = (__int64)(StreamPos + size);
--        if (!IsValidPosition(newPosition))
--            return;
--        if (SourceChunkBytesRemaining >= size) {
--            memcpy(buffer, CurrentSourcePtr, size);
--            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
--            SourceChunkBytesRemaining -= size;
--            StreamPos += size;
--        }
--        else
--            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
--    }
--    CCharString ReadNullTerminatedString();
--};
--
--CCharString CDataInputStreamReader::ReadNullTerminatedString()
-+CCharString CDataInputStream::ReadNullTerminatedString()
- {
-     CCharString text;
-     for (;;) {
-diff --git a/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp b/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
-index d7204ef..3894743 100644
---- a/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
-+++ b/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
-@@ -10,47 +10,30 @@
- // the byte buffer is the retail CArray with the GetData idiom (its own address when empty).
- // Shape: the compressed size is written through the `bufferSize` PARAMETER (its home slot: the parameter is reassigned after the
- // three-way clamp has chosen the chunk size, so the clamp itself stays in edi); `finished` is a frame byte cleared before the do/while.
--#include "fable_compiler.h"
--extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
--
--class CACompressor { public:                                        // landed 0x00A3AEA0 (vtable 0x0129B424)
--    virtual ~CACompressor();
--    unsigned char _body[0x1c - 4];
--    CACompressor(long workspaceSize);                        // 0x00A3AEA0
--};
--class CCompressorZlib : public CACompressor { public:                      // vtable 0x01245974, retail 0x58 bytes
--    unsigned char _zlib[0x58 - 0x1c];
--    static long GetWorkspaceSize();                          // 0x00A3A7D0
--    private: void Initialise(); public:                                             // 0x00A3AA10; NF299: PDB name, was Init
--    void SetStreamInput(const void* source, unsigned long sourceSize);   // 0x00A3AB90 (Ego_r + FableWin PBXK)
--    long CompressStream(unsigned char* dest, long destSize); // 0x00A3A7F0
--    long FinishCompressStream(unsigned char* dest, long destSize, bool* finished);   // 0x00A3A8C0
--    virtual ~CCompressorZlib();                              // 0x00A3ACC0
--    CCompressorZlib() : CACompressor(GetWorkspaceSize()) { Initialise(); }
--public:
--    bool HasStreamInput() const;   // 0x00A3A7E0
--};
--// NF93 (q11297): the local CByteArray model replaced by engine/CArray.h: CArray<unsigned char> (FableWin ??0?$CArray@E@@QAE@I@Z 0x00514E20,
--//   out of line; Ego_d types these buffers CArray<unsigned char>), the null-tested release, GetAsCArray (the start, or its own address).
- #define FABLE_RETAIL_CARRAY
- #define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CACOMPRESSOR
-+#define FABLE_RETAIL_CCOMPRESSORZLIB
-+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
-+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
-+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
-+#define FABLE_RETAIL_CDATAOUTPUTSTREAM_ZLIB
- #include "engine/CArray.h"
-+#include "engine/CCompressorZlib.h"
-+#include "engine/CDataOutputStream.h"
- 
--class CDataOutputStream { public:
--    virtual void v0();
--    virtual void SetPosition(long position);                 // slot 1 (+4)
--    virtual long GetPosition();                              // slot 2 (+8)
--    virtual void v3();
--    virtual void WriteData(const void* data, unsigned long size);   // slot 4 (+0x10)
--    FABLE_FORCEINLINE void WriteLong(long value) { WriteData(&value, 4); }
--    void WriteZlibCompressed(const void* data, long size, long bufferSize);
--};
-+// 0x00993EB0, of the same source file: expanded at both calls.
-+inline void CDataOutputStream::WriteSLONG(long value)
-+{
-+    Write(&value, 4);
-+}
- 
- void CDataOutputStream::WriteZlibCompressed(const void* data, long size, long bufferSize)
- {
-     if (size > 0) {
-         long sizePosition = GetPosition();
--        WriteLong(0);
-+        WriteSLONG(0);
-         if (bufferSize < 1024)
-             bufferSize = 1024;
-         else if (bufferSize > size + 1024)
-@@ -61,16 +44,16 @@ void CDataOutputStream::WriteZlibCompressed(const void* data, long size, long bu
-         long dataPosition = GetPosition();
-         while (compressor.HasStreamInput()) {
-             long written = compressor.CompressStream(buffer.GetAsCArray(), bufferSize);
--            WriteData(buffer.GetAsCArray(), written);
-+            Write(buffer.GetAsCArray(), written);
-         }
-         bool finished = false;
-         do {
--            long written = compressor.FinishCompressStream(buffer.GetAsCArray(), bufferSize, &finished);
--            WriteData(buffer.GetAsCArray(), written);
-+            long written = compressor.FinishCompressStream(buffer.GetAsCArray(), bufferSize, finished);
-+            Write(buffer.GetAsCArray(), written);
-         } while (!finished);
-         long endPosition = GetPosition();
-         SetPosition(sizePosition);
--        WriteLong(endPosition - dataPosition);
-+        WriteSLONG(endPosition - dataPosition);
-         SetPosition(endPosition);
-     }
- }
-\ No newline at end of file
-diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp
-index 9cf45b5..f18607c 100644
---- a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp
-+++ b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp
-@@ -1,87 +1,4 @@
--// CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize) -- buffered input stream over a file
--// Retail 0x00994700, 113 bytes (Ego_r.pdb ??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z, `ret 8`). The
--// CBaseClassNonCopyable root constructor (0x0099A2F0, out of line) runs first, the inlined CDataInputStream
--// constructor zeroes the five stream words (+0x04..+0x14), the CFileDataInputStream vtable (0x0129A728) and
--// File (+0x18) follow. With a non-zero buffer size the buffer is allocated through operator new[] (the
--// MSVCR71 thunk 0x00BFEB22), the stream window is reset over it with the file's length (CAFile vtable slot 9)
--// and the stream is positioned at the file's current position (slot 7) through CDataInputStream::SetPosition
--// (0x00993BC0, called directly: a virtual call on `this` in a constructor resolves statically).
--// Shape: CDataInputStream is a `__declspec(novtable)` intermediate base with an inline zeroing constructor (its
--// own vtable store disappears, the zero stores precede the derived vtable store); the window reset is an inline
--// CDataInputStream member whose statements follow retail's store order (CurrentSourcePtr re-read from Buffer
--// after the virtual call, then StreamPos, SourceChunkStreamPos, StreamSize, SourceChunkBytesRemaining).
--// Model: engine/CFileDataInputStream.h is a data-only struct (File +0x18, Buffer +0x1C, BufferSize +0x20 --
--// the same offsets as here); a constructor needs the class hierarchy itself, hence the local model.
-+// CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994700, 113 bytes.
- // Leaf: ??0CFileDataInputStream
--// Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
--// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
--//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
--
--void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22 (MSVCR71 import thunk)
--void __cdecl operator delete[](void* block);              // 0x00BFEB1C
--
--class CAFile
--{
--public:
--    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
--    virtual void v04(); virtual void v05(); virtual void v06();
--    virtual long GetPosition() const;                     // slot 7
--    virtual void v08();
--    virtual long GetLength() const;                       // slot 9
--};
--
--class CBaseClassNonCopyable
--{
--public:
--    protected: CBaseClassNonCopyable(); public:                              // 0x0099A2F0
--    protected:
--    virtual ~CBaseClassNonCopyable();
--    public:
--};
--
--class __declspec(novtable) CDataInputStream : public CBaseClassNonCopyable
--{
--public:
--    unsigned long StreamPos;                              // +0x04
--    long StreamSize;                                      // +0x08
--    const unsigned char* CurrentSourcePtr;                // +0x0c
--    unsigned long SourceChunkStreamPos;                   // +0x10
--    long SourceChunkBytesRemaining;                       // +0x14
--
--    CDataInputStream()
--        : StreamPos(0), StreamSize(0), CurrentSourcePtr(0), SourceChunkStreamPos(0), SourceChunkBytesRemaining(0)
--    {
--    }
--    void ResetSource(const unsigned char* source, long size)
--    {
--        CurrentSourcePtr = source;
--        StreamPos = 0;
--        SourceChunkStreamPos = 0;
--        StreamSize = size;
--        SourceChunkBytesRemaining = 0;
--    }
--    virtual void SetPosition(unsigned long position);     // 0x00993BC0
--};
--
--class CFileDataInputStream : public CDataInputStream
--{
--public:
--    CAFile* File;                                         // +0x18
--    unsigned char* Buffer;                                // +0x1c
--    long BufferSize;                                      // +0x20
--
--    CFileDataInputStream(CAFile& file, unsigned long bufferSize);
--    virtual ~CFileDataInputStream();
--};
--
--CFileDataInputStream::CFileDataInputStream(CAFile& file, unsigned long bufferSize)
--    : File(&file)
--{
--    if (bufferSize > 0)
--    {
--        Buffer = new unsigned char[bufferSize];
--        BufferSize = bufferSize;
--        ResetSource(Buffer, file.GetLength());
--        SetPosition(file.GetPosition());
--    }
--}
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
-index e6450ef..e303a10 100644
---- a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
-+++ b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
-@@ -1,64 +1,4 @@
--// CFileDataInputStream::~CFileDataInputStream() -- closes the file, then unwinds to CDataStream/CBaseClass
-+// CFileDataInputStream::~CFileDataInputStream() -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994780, 28 bytes.
- // Leaf: ??1CFileDataInputStream@@UAE@XZ
--// Retail: Fable.exe @ 0x00994780, 28 bytes. Stores the CFileDataInputStream vptr (0x0129A728), calls Close() directly
--// (slot 3, 0x00994300), stores the CDataStream vptr (0x0129A69C; the intermediate CDataInputStream has an implicit dtor,
--// so no store of its own), then tail-jumps to the out-of-line ~CBaseClassNonCopyable (0x0099A300; its body stores the CBaseClass
--// vptr 0x01231710 and returns).
--// Callee identity (advisor t03 audit, kit t06, 2026-12-15): retail RTTI gives CDataStream : CBaseClassNonCopyable : CBaseClass
--// (rtti_bases over Fable.exe; CFileDataInputStream -> CDataInputStream -> CDataStream -> CBaseClassNonCopyable -> CBaseClass), and the
--// landed row 0x0099A300 is ??1CBaseClassNonCopyable@@MAE@XZ while ~CBaseClass is 0x0099A2E0 (Ego_r orders ??1CBaseClass, then
--// ??0 / ??1CBaseClassNonCopyable). The local CDataStream derived from CBaseClass, so the tail call bound ~CBaseClass to 0x0099A300
--// (relocation-masked). Now it derives from the shared engine/CBaseClassNonCopyable.h: bytes unchanged, the tail call is respelt.
--// Layout: engine/CFileDataInputStream.h / CDataInputStream.h are flat data-only headers; the destructor needs the
--// polymorphic hierarchy (rtti-vtables.tsv), so the classes are modelled locally with the PDB data members.
--class CAFile;
--#include "engine/CBaseClassNonCopyable.h"             // ~CBaseClassNonCopyable 0x0099A300 (CBaseClass: ~CBaseClass 0x0099A2E0)
--// Types that the virtual functions below name (declarations only)
--class CCharString;
--class CWideString;
--class CDataStream : public CBaseClassNonCopyable {
--public:
--    virtual ~CDataStream() {}
--    virtual void SetPosition(unsigned long) = 0;
--    virtual unsigned long GetPosition() const = 0;
--    virtual void Close() = 0;
--    
--};
--class CDataInputStream : public CDataStream {
--public:
--    virtual void SetPosition(unsigned long);
--    virtual unsigned long GetPosition() const;
--    virtual void Close();
--    virtual void ReadCompressed(void*, long);
--    virtual void ReadZlibCompressed(void*, long);
--    virtual CCharString ReadNullTerminatedString();
--    virtual CWideString ReadNullTerminatedWString();
--private:
--    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
--    virtual bool NeedsBufferedRead(long);
--    virtual void InternalReadUnbuffered(unsigned char*, long);
--public:
--    unsigned long  StreamPos;                            // +0x04
--    long           StreamSize;                           // +0x08
--    unsigned char* CurrentSourcePtr;                     // +0x0c
--    unsigned long  SourceChunkStreamPos;                 // +0x10
--    long           SourceChunkBytesRemaining;            // +0x14
--};
--class CFileDataInputStream : public CDataInputStream {
--public:
--    CAFile*        File;                                 // +0x18
--    unsigned char* Buffer;                               // +0x1c
--    long           BufferSize;                           // +0x20
--    virtual ~CFileDataInputStream();
--    virtual void Close();
--private:
--    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
--    virtual bool NeedsBufferedRead(long);
--    virtual void InternalReadUnbuffered(unsigned char*, long);
--public:
--    
--};
--CFileDataInputStream::~CFileDataInputStream()
--{
--    Close();
--}
-\ No newline at end of file
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp
-index be7f95a..7e27b60 100644
---- a/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp
-+++ b/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp
-@@ -1,43 +1,4 @@
--// CFileDataInputStream::`scalar deleting destructor'(unsigned int) -- stores the CFileDataInputStream vtable, closes the stream, the inlined CDataStream destructor stores its vtable, then CBaseClassNonCopyable::~CBaseClassNonCopyable and a free on bit 0
-+// CFileDataInputStream::`scalar deleting destructor'(unsigned int), slot 0 of the class table 0x0129A728 -- Retail: Fable.exe (TLC, VC7.1) function @ 0x009971A0, 49 bytes.
- // Leaf: ??_GCFileDataInputStream@@UAEPAXI@Z
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x009971A0, length 49 bytes (vtable 0x0129A728 slot 0).
--// Callees: CFileDataInputStream::Close @ 0x00994300 (virtual, called directly from the destructor),
--// CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300, operator delete @ 0x00BFE9BC.
--// The catalog label "CThingTrackNode::vector_deleting_destructor" is propagated: the only reference is
--// slot 0 of the CFileDataInputStream vtable 0x0129A728.
--// Layout: engine/CFileDataInputStream.h is a flat struct (vptr, opaque +0x04..+0x17, File +0x18,
--// Buffer +0x1c, BufferSize +0x20); the class is modelled locally as a polymorphic CDataStream over
--// the same offsets. Shape: the destructor body calls the virtual Close(), which VC7.1 binds
--// statically inside a destructor; the intermediate CDataStream's inline destructor stores its
--// vtable (0x0129A69C) before the root base's out-of-line destructor.
--#include "fable_compiler.h"
--class CAFile;
--
--class CBaseClassNonCopyable {
--protected:                                      // root polymorphic base
--    CBaseClassNonCopyable();
--    virtual ~CBaseClassNonCopyable();                              // 0x0099A300
--};
--
--struct CDataStream : CBaseClassNonCopyable {                       // vtable 0x0129A69C
--protected:
--    CDataStream();                                       // 0x00993AF0: Ego_r / FableWin ??0CDataStream@@IAE@XZ (protected,
--                                                         //   out of line; kit N1_DISF: declared, so no QAE copy is emitted here)
--public:
--    virtual ~CDataStream() { }
--};
--
--class CFileDataInputStream : public CDataStream { public:        // vtable 0x0129A728
--    unsigned char  _pad_0x04[0x14];                // +0x04
--    CAFile*        File;                           // +0x18
--    unsigned char* Buffer;                         // +0x1c
--    long           BufferSize;                     // +0x20
--    CFileDataInputStream() : File(0), Buffer(0), BufferSize(0) { }
--    virtual void Close();                          // 0x00994300
--    FABLE_FORCEINLINE virtual ~CFileDataInputStream() { Close(); }
--};
--
--CFileDataInputStream* Create_CFileDataInputStream()
--{
--    return new CFileDataInputStream;
--}
-\ No newline at end of file
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp
-index 7361d59..a68875d 100644
---- a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp
-+++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp
-@@ -1,35 +1,4 @@
--// CFileDataOutputStream::CFileDataOutputStream(CAFile& file) -- the CDataOutputStream base (CBase, its vtable, the "\r\n" line ending at +4), the file at +8, this class's vtable
-+// CFileDataOutputStream::CFileDataOutputStream(CAFile& file) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994400, 45 bytes.
- // Leaf: ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z
--// Naming wave 26 (c693 queue): Ego_r.pdb + FableWin.pdb ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z -- the file by reference (the same
--//   pointer push); the member is the PDB's File (engine/CFileDataOutputStream.h +0x08). Was CFileDataOutputStream(void*) on m_pFile.
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00994400, length 45 bytes.
--// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString(const char*, long) @ 0x0099EBF0 (the literal @ 0x012397F8, -1). Vtables 0x0129A6E0 = CDataOutputStream,
--// 0x0129A6F8 = CFileDataOutputStream (rtti-vtables.tsv). Shape: the base's vtable store is scheduled between the two pushes and the string constructor, the
--// derived vtable after the file store; `this` is returned, `ret 4`.
+
+
+
+diff --git a/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp b/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp
+index 6b8681a..17ae30d 100644
+--- a/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp
++++ b/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp
+@@ -1,36 +1,4 @@
+-// CNamedDataStream::~CNamedDataStream() -- destructor of an abstract CDataStream-derived stream with a name.
+-// Leaf: ??1CNamedDataStream@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00996D80, length 25 bytes.
+-// Manifest label "~CAIStateGroup_HoverWanderAroundThing" is propagated; the vtable stored, 0x0129A69C, is
+-// CDataStream (rtti-vtables.tsv). Callees: CCharString::~CCharString @ 0x0099EAE0 for the stream name at +4,
+-// CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (tail-jumped).
+-//
+-// Shape: the member destructor runs first, THEN the CDataStream vtable is installed, then CBase's destructor
+-// is tail-called. A vtable store after the member destructors and right before the base tail call is an
+-// inlined empty intermediate-base destructor (CDataStream's), and the most-derived class stores no vtable of
+-// its own only when it is abstract (`__declspec(novtable)`) -- so the body belongs to an abstract class
+-// deriving from CDataStream that adds the name at +4; it is named descriptively (its own vtable never
+-// appears in the body). The destructor is NON-virtual here (with another virtual keeping the class
+-// polymorphic) so that the plain `??1` body is the symbol the lander grades, not a `??_G`.
 -class CBaseClassNonCopyable {
 -protected:
--    virtual ~CBaseClassNonCopyable();   // 0x0099A300
--    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                                   // 0x0099A300
 -};
 -
 -class CCharString { public:
 -    void* m_pData;
--    CCharString(const char* text, long length);    // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
 -};
 -
--class CDataOutputStream : public CBaseClassNonCopyable { public:                 // vtable 0x0129A6E0
--    CCharString m_lineEnding;                      // +0x04
--    CDataOutputStream() : CBaseClassNonCopyable(), m_lineEnding("\r\n", -1) { }
+-struct CDataStream : CBaseClassNonCopyable {                    // vtable 0x0129A69C
+-    ~CDataStream() { }                          // empty, inlined: only its vtable store survives
 -};
 -
--class CAFile;
--class CFileDataOutputStream : public CDataOutputStream { public:   // vtable 0x0129A6F8
--    CAFile* File;                                  // +0x08
--    CFileDataOutputStream(CAFile& file);
+-struct __declspec(novtable) CNamedDataStream : CDataStream {
+-    CCharString m_name;                         // +0x04
+-    ~CNamedDataStream();
 -};
 -
--CFileDataOutputStream::CFileDataOutputStream(CAFile& file)
--    : CDataOutputStream()
--    , File(&file)
+-CNamedDataStream::~CNamedDataStream()
 -{
 -}
 \ No newline at end of file
++// CDataOutputStream::~CDataOutputStream(), written by the compiler -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00996D80, 25 bytes.
++// Leaf: ??1CDataOutputStream@@UAE@XZ
 +// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
 +#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
-index ac5d2b4..5d0e6cc 100644
---- a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
-+++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
-@@ -1,54 +1,4 @@
--// CFileDataOutputStream::~CFileDataOutputStream() -- the file output stream's destructor: the CDataOutputStream new-line string, then the CDataStream root
-+// CFileDataOutputStream::~CFileDataOutputStream() -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994430, 31 bytes.
- // Leaf: ??1CFileDataOutputStream@@UAE@XZ
--// Retail: Fable.exe (TLC, VC7.1) @ 0x00994430, 31 bytes, thiscall.
--// Identity: the first store is vtable 0x0129A6F8, which rtti-vtables.tsv gives to CFileDataOutputStream, before any
--//   teardown; the second store, after the derived body, is 0x0129A69C = CDataStream (the inlined base destructor), so
--//   this is CFileDataOutputStream's own destructor. Ego_r.pdb: CDataOutputStream {vptr, CCharString NewLine +4},
--//   CFileDataOutputStream {.., CAFile* File +8}; name set ??1CFileDataOutputStream@@UAE@XZ, ??1CDataOutputStream@@UAE@XZ,
--//   ??1CDataStream@@UAE@XZ. Callees: ~CCharString 0x0099EAE0 (NewLine), ~CBaseClassNonCopyable 0x0099A300 (tail jump).
--// Label: landed as CFileDataInputStream::~CFileDataInputStream with fastcall stand-ins; the catalog already says
--//   CFileDataOutputStream::~CFileDataOutputStream. CDataOutputStream stores no vtable of its own here, so it is modelled
--//   `__declspec(novtable)` (as the landed def-base models do).
--class CCharString {
--public:
--    ~CCharString();                                   // 0x0099EAE0
--    void* PStringData;
--};
--
--class CAFile;
--
--class CBaseClassNonCopyable {
--protected:
--    CBaseClassNonCopyable();
--    virtual ~CBaseClassNonCopyable();                 // 0x0099A300
--};
--
--class CDataStream : public CBaseClassNonCopyable {
--public:
--    virtual ~CDataStream() { }
--    virtual void SetPosition(unsigned long) = 0;
--    virtual unsigned long GetPosition() const = 0;
--    virtual void Close() = 0;
--
--};
--
--class __declspec(novtable) CDataOutputStream : public CDataStream {
--public:
--    virtual ~CDataOutputStream() { }
--    CCharString NewLine;                              // +0x04
--};
--
--class CFileDataOutputStream : public CDataOutputStream {
--public:
--    virtual ~CFileDataOutputStream();
--    virtual void SetPosition(unsigned long);
--    virtual unsigned long GetPosition() const;
--    virtual void Close();
--    virtual void Write(const void*, long);
--
--    CAFile* File;                                     // +0x08
--};
--
--CFileDataOutputStream::~CFileDataOutputStream()
--{
--}
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+
+
+
 diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_scalardeletingdestructor_00996f30.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_scalardeletingdestructor_00996f30.cpp
 index ed46160..a1b4196 100644
 --- a/rebuild/src/compiled/00/99/CFileDataOutputStream_scalardeletingdestructor_00996f30.cpp
@@ -1009,300 +1036,65 @@ index ed46160..a1b4196 100644
 \ No newline at end of file
 +// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
 +#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00994930.cpp b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00994930.cpp
-index d6a7056..4059c7a 100644
---- a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00994930.cpp
-+++ b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00994930.cpp
-@@ -1,31 +1,4 @@
--// CMemoryDataInputStream::CMemoryDataInputStream(const void* data, unsigned long size) -- the CBaseClassNonCopyable base (0x0099A2F0), then the stream members: the size at +8 and +0x14, the data at +0xc and +0x18, the position (+4) and flags (+0x10) cleared, this class's vtable (0x0123675C)
-+// CMemoryDataInputStream::CMemoryDataInputStream(const void* source, unsigned long size) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994930, 48 bytes.
- // Leaf: ??0CMemoryDataInputStream@@QAE@PBXK@Z
--// NF131 (2026-11-20, q6182): own parameter list respelled in place to the PDB (const void*, unsigned long): Ego_r.pdb 0x00AFCA20 + FableWin.pdb
--//   0x030849C0 ??0CMemoryDataInputStream@@QAE@PBXK@Z (also engine/CMemoryDataInputStream.h); was ??0CMemoryDataInputStream@@QAE@PBEJ@Z.
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00994930, length 48 bytes.
--// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Shape: the five state stores precede this class's vtable store (a second, non-polymorphic base with an inline constructor), the data copy at +0x18 follows it, `ret 8`.
--// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
--//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
--struct CBaseClassNonCopyable {
--    virtual void v00();
--    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
--};
--
--struct SMemoryStreamState_00994930 {              // a second, non-polymorphic base: its stores precede the derived vtable store
--    long                 m_position;               // +0x04
--    long                 m_size;                   // +0x08
--    const unsigned char* m_pData;                  // +0x0c
--    long                 m_flags;                  // +0x10
--    long                 m_sizeCopy;               // +0x14
--    SMemoryStreamState_00994930(const unsigned char* data, long size) : m_position(0), m_size(size), m_pData(data), m_flags(0), m_sizeCopy(size) { }
--};
--
--class CMemoryDataInputStream : public CBaseClassNonCopyable, public SMemoryStreamState_00994930 { public:   // vtable 0x0123675C
--    const unsigned char* m_pDataCopy;              // +0x18
--    CMemoryDataInputStream(const void* data, unsigned long size);
--};
--
--CMemoryDataInputStream::CMemoryDataInputStream(const void* data, unsigned long size)
--    : CBaseClassNonCopyable(), SMemoryStreamState_00994930((const unsigned char*)data, size), m_pDataCopy((const unsigned char*)data)
--{
--}
-\ No newline at end of file
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995ee0.cpp b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995ee0.cpp
-index 1257f7b..56bb99b 100644
---- a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995ee0.cpp
-+++ b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995ee0.cpp
-@@ -1,57 +1,4 @@
--// CMemoryDataInputStream::CMemoryDataInputStream(const CMemoryDataOutputStream&) -- input stream reading the bytes an output stream has written so far
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00995EE0, 112 bytes (padding included).
--// Shape: retail evaluates GetData() and size() twice BEFORE the CBaseClassNonCopyable call (0x0099A2F0):
--// the data pointer is parked in the dead argument slot, the two sizes in ebx/ebp. That is the argument
--// list of ONE inline intermediate base constructor (data, size, sizeCopy) over CBaseClassNonCopyable and
--// the non-polymorphic stream-state base (stores after the call, before the vtable store 0x0123675C);
--// the intermediate base is `__declspec(novtable)` so only the derived vtable is stored. StreamSource is
--// a body assignment that recomputes GetData() after the vtable store. The source is the output stream's
--// CArray<char> Data (+8, STLport {start, finish, end_of_storage}): GetData() is
--// `size() ? start : (char*)this` (24e select), size() is finish - start. (With the two bases listed
--// directly in the derived init list the arguments are evaluated after the first base call.)
--// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
--//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
--struct CBaseClassNonCopyable {
--    virtual void v00();
--    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
--};
--
--struct CArrayChar {                                // CArray<char> (STLport vector<char>)
--    char* m_start;
--    char* m_finish;
--    char* m_endOfStorage;
--    long size() const { return m_finish - m_start; }
--    const char* GetData() const { return size() ? m_start : (const char*)this; }
--};
--
--class CMemoryDataOutputStream { public:
--    virtual void v00();
--    unsigned char _pad_0x04[0x4];                  // +0x04
--    CArrayChar Data;                               // +0x08
--    unsigned long CurrentPosition;                 // +0x18
--};
--
--struct SMemoryStreamState {                        // second, non-polymorphic base
--    long        m_position;                        // +0x04
--    long        m_size;                            // +0x08
--    const char* m_pData;                           // +0x0c
--    long        m_flags;                           // +0x10
--    long        m_sizeCopy;                        // +0x14
--    SMemoryStreamState(const char* data, long size, long sizeCopy) : m_position(0), m_size(size), m_pData(data), m_flags(0), m_sizeCopy(sizeCopy) { }
--};
--
--struct __declspec(novtable) CMemoryDataInputStreamBase : CBaseClassNonCopyable, SMemoryStreamState {
--    CMemoryDataInputStreamBase(const char* data, long size, long sizeCopy)
--        : CBaseClassNonCopyable(), SMemoryStreamState(data, size, sizeCopy) { }
--};
--
--class CMemoryDataInputStream : public CMemoryDataInputStreamBase { public:   // vtable 0x0123675C
--    const char* StreamSource;                      // +0x18
--    CMemoryDataInputStream(const CMemoryDataOutputStream& output);
--};
--
--CMemoryDataInputStream::CMemoryDataInputStream(const CMemoryDataOutputStream& output)
--    : CMemoryDataInputStreamBase(output.Data.GetData(), output.Data.size(), output.Data.size())
--{
--    StreamSource = output.Data.GetData();
--}
-\ No newline at end of file
-+// CMemoryDataInputStream::CMemoryDataInputStream(const CMemoryDataOutputStream& stream) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00995EE0, 110 bytes.
-+// Leaf: ??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp
-index d98074c..3640cf9 100644
---- a/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp
-+++ b/rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp
-@@ -1,49 +1,4 @@
--// CMemoryDataInputStream::CMemoryDataInputStream(const CCharString& text) -- the CBaseClassNonCopyable base (0x0099A2F0), the stream state zeroed (+4..+0x14), this class's vtable (0x0123675C), then the source set from the string: its chars (the empty literal 0x0129AAF4 for a null string) at +0xc / +0x18, the position (+4) and flags (+0x10) cleared, its length at +8 / +0x14
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00995F50, length 96 bytes.
--// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Shape: the zeroing state is a second, non-polymorphic base; the two accessors are inlined with their own null tests (length first: the arguments of the inline setter are evaluated right to left), `ret 4`.
--// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
--//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp
+index be7f95a..7e27b60 100644
+--- a/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp
+@@ -1,43 +1,4 @@
+-// CFileDataInputStream::`scalar deleting destructor'(unsigned int) -- stores the CFileDataInputStream vtable, closes the stream, the inlined CDataStream destructor stores its vtable, then CBaseClassNonCopyable::~CBaseClassNonCopyable and a free on bit 0
++// CFileDataInputStream::`scalar deleting destructor'(unsigned int), slot 0 of the class table 0x0129A728 -- Retail: Fable.exe (TLC, VC7.1) function @ 0x009971A0, 49 bytes.
+ // Leaf: ??_GCFileDataInputStream@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009971A0, length 49 bytes (vtable 0x0129A728 slot 0).
+-// Callees: CFileDataInputStream::Close @ 0x00994300 (virtual, called directly from the destructor),
+-// CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300, operator delete @ 0x00BFE9BC.
+-// The catalog label "CThingTrackNode::vector_deleting_destructor" is propagated: the only reference is
+-// slot 0 of the CFileDataInputStream vtable 0x0129A728.
+-// Layout: engine/CFileDataInputStream.h is a flat struct (vptr, opaque +0x04..+0x17, File +0x18,
+-// Buffer +0x1c, BufferSize +0x20); the class is modelled locally as a polymorphic CDataStream over
+-// the same offsets. Shape: the destructor body calls the virtual Close(), which VC7.1 binds
+-// statically inside a destructor; the intermediate CDataStream's inline destructor stores its
+-// vtable (0x0129A69C) before the root base's out-of-line destructor.
 -#include "fable_compiler.h"
--struct CBaseClassNonCopyable {
--    virtual void v00();
--    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
--};
--class CCharStringData { public:
--    const char*   m_pChars;                        // +0x00
--    unsigned long m_length;                        // +0x04
--};
--extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: ""
--class CCharString { public:
--    CCharStringData* m_pStringData;
--    unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
--    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
--};
+-class CAFile;
 -
--struct SMemoryStreamState_00995f50 {              // a second, non-polymorphic base
--    long                 m_position;               // +0x04
--    long                 m_size;                   // +0x08
--    const char*          m_pData;                  // +0x0c
--    long                 m_flags;                  // +0x10
--    long                 m_sizeCopy;               // +0x14
--    SMemoryStreamState_00995f50() : m_position(0), m_size(0), m_pData(0), m_flags(0), m_sizeCopy(0) { }
--};
--
--class CMemoryDataInputStream : public CBaseClassNonCopyable, public SMemoryStreamState_00995f50 { public:   // vtable 0x0123675C
--    const char* m_pDataCopy;                       // +0x18
--    CMemoryDataInputStream(const CCharString& text);
--    FABLE_FORCEINLINE void SetSource(const char* data, unsigned long length)
--    {
--        m_pData = data;
--        m_pDataCopy = data;
--        m_position = 0;
--        m_flags = 0;
--        m_size = length;
--        m_sizeCopy = length;
--    }
--};
--
--CMemoryDataInputStream::CMemoryDataInputStream(const CCharString& text)
--    : CBaseClassNonCopyable(), SMemoryStreamState_00995f50()
--{
--    SetSource(text.GetChars(), text.GetLength());
--}
-\ No newline at end of file
-+// CMemoryDataInputStream::CMemoryDataInputStream(const CCharString& text) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00995F50, 85 bytes.
-+// Leaf: ??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp b/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp
-index 58546a4..068b1a5 100644
---- a/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp
-+++ b/rebuild/src/compiled/00/99/CMemoryDataInputStream_OpenMemorySource_00994570.cpp
-@@ -1,27 +1,4 @@
--// CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size) -- points the stream at an in-memory buffer as one chunk
--// Retail: Fable.exe @ 0x00994570, 31 bytes, `ret 8`; Ego_r.pdb ?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z. Resets the
--// stream position (+0x04) and chunk stream position (+0x10) to 0, sets the current source pointer (+0x0c) and StreamSource
--// (+0x18) to the buffer, and the stream size (+0x08) and chunk bytes remaining (+0x14) to size. Ego_r.pdb CDataInputStream
--// names these StreamPos, StreamSize, CurrentSourcePtr, SourceChunkStreamPos, SourceChunkBytesRemaining.
--// Layout: engine/CMemoryDataInputStream.h (its retail-only long names for the CDataInputStream base members).
--//
--// Body ported onto the shared headers from the Codex pass 33 unit rows/00589402/respell/00994570 (naming pass, 2026-12-14). The comments above are the landed
--// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
--// Flags: /O2 /Oy /W3
-+// CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size) -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994570, 31 bytes.
- // Leaf: ?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z
--#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
--#define FABLE_RETAIL_CDATAINPUTSTREAM_MEMORY_SOURCE_PASS33
--#define FABLE_RETAIL_CDATAINPUTSTREAM
--#include "engine/CDataInputStream.h"
--
--#include "engine/CMemoryDataInputStream.h"
--
--void CMemoryDataInputStream::OpenMemorySource(const void* source, unsigned long size)
--{
--    StreamPos = 0;
--    SourceChunkStreamPos = 0;
--    CurrentSourcePtr = static_cast<const unsigned char*>(source);
--    StreamSize = size;
--    SourceChunkBytesRemaining = size;
--    StreamSource = static_cast<const unsigned char*>(source);
--}
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp
-index 841d395..e46e147 100644
---- a/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp
-+++ b/rebuild/src/compiled/00/99/CMemoryDataOutputStream_GetLength_00994b40.cpp
-@@ -1,28 +1,4 @@
--// CMemoryDataOutputStream::GetLength() const -- the number of bytes written: Data.Size - Data.Start of the CArray<char> buffer
-+// CMemoryDataOutputStream::GetLength() const -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00994B40, 7 bytes.
- // Leaf: ?GetLength@CMemoryDataOutputStream@@QBEKXZ
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00994B40, 7 bytes: mov eax, [ecx+0xc] ; sub eax, [ecx+8] ; ret.
--// Identity (DECISIONS_W17_RESOLVED 0x00994B40, chunk c681): the data-stream block, Ego_r.pdb ?GetLength@CMemoryDataOutputStream@@QBEKXZ;
--//   the CMemoryDataOutputStream callers (0x004FBDE0, 0x00523B40, 0x006F92A0, 0x009B08C0, 0x009D4F90, 0x00A382E0, 0x00AAD150,
--//   0x00AC3B00, 0x00ADFDC0 ...) bind it. Layout: Ego_r CMemoryDataOutputStream {CDataOutputStream base 8, CArray<char> Data +0x8
--//   (Start +0x8, Size +0xc, ...), CurrentPosition +0x18}.
--// Naming wave 18: landed as CCreatureActionBase::GetFramesRemaining (a shape label); respelled on the PDB member (name-only: the
--//   bytes are unchanged; the body is an ICF-shared shape, this address is the stream's).
--class CDataOutputStream { public:
--    virtual ~CDataOutputStream();                    // slot 0 (vtable +0)
--    unsigned char _pad04[4];                         // +0x04
--};
--template <class T> class CArray { public:
--    T*            Start;                             // +0x00
--    unsigned long Size;                              // +0x04
--    unsigned char _pad08[4];                         // +0x08
--};
--class CMemoryDataOutputStream : public CDataOutputStream { public:
--    CArray<char>  Data;                              // +0x08
--    unsigned long CurrentPosition;                   // +0x18
--    unsigned long GetLength() const;
--};
--
--unsigned long CMemoryDataOutputStream::GetLength() const
--{
--    return Data.Size - (unsigned long)Data.Start;
--}
-+// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
-+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
-diff --git a/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp b/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp
-index 6b8681a..17ae30d 100644
---- a/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp
-+++ b/rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp
-@@ -1,36 +1,4 @@
--// CNamedDataStream::~CNamedDataStream() -- destructor of an abstract CDataStream-derived stream with a name.
--// Leaf: ??1CNamedDataStream@
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00996D80, length 25 bytes.
--// Manifest label "~CAIStateGroup_HoverWanderAroundThing" is propagated; the vtable stored, 0x0129A69C, is
--// CDataStream (rtti-vtables.tsv). Callees: CCharString::~CCharString @ 0x0099EAE0 for the stream name at +4,
--// CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (tail-jumped).
--//
--// Shape: the member destructor runs first, THEN the CDataStream vtable is installed, then CBase's destructor
--// is tail-called. A vtable store after the member destructors and right before the base tail call is an
--// inlined empty intermediate-base destructor (CDataStream's), and the most-derived class stores no vtable of
--// its own only when it is abstract (`__declspec(novtable)`) -- so the body belongs to an abstract class
--// deriving from CDataStream that adds the name at +4; it is named descriptively (its own vtable never
--// appears in the body). The destructor is NON-virtual here (with another virtual keeping the class
--// polymorphic) so that the plain `??1` body is the symbol the lander grades, not a `??_G`.
 -class CBaseClassNonCopyable {
+-protected:                                      // root polymorphic base
+-    CBaseClassNonCopyable();
+-    virtual ~CBaseClassNonCopyable();                              // 0x0099A300
+-};
+-
+-struct CDataStream : CBaseClassNonCopyable {                       // vtable 0x0129A69C
 -protected:
--    virtual ~CBaseClassNonCopyable();                                   // 0x0099A300
+-    CDataStream();                                       // 0x00993AF0: Ego_r / FableWin ??0CDataStream@@IAE@XZ (protected,
+-                                                         //   out of line; kit N1_DISF: declared, so no QAE copy is emitted here)
+-public:
+-    virtual ~CDataStream() { }
 -};
 -
--class CCharString { public:
--    void* m_pData;
--    ~CCharString();                             // 0x0099EAE0
+-class CFileDataInputStream : public CDataStream { public:        // vtable 0x0129A728
+-    unsigned char  _pad_0x04[0x14];                // +0x04
+-    CAFile*        File;                           // +0x18
+-    unsigned char* Buffer;                         // +0x1c
+-    long           BufferSize;                     // +0x20
+-    CFileDataInputStream() : File(0), Buffer(0), BufferSize(0) { }
+-    virtual void Close();                          // 0x00994300
+-    FABLE_FORCEINLINE virtual ~CFileDataInputStream() { Close(); }
 -};
 -
--struct CDataStream : CBaseClassNonCopyable {                    // vtable 0x0129A69C
--    ~CDataStream() { }                          // empty, inlined: only its vtable store survives
--};
--
--struct __declspec(novtable) CNamedDataStream : CDataStream {
--    CCharString m_name;                         // +0x04
--    ~CNamedDataStream();
--};
--
--CNamedDataStream::~CNamedDataStream()
+-CFileDataInputStream* Create_CFileDataInputStream()
 -{
+-    return new CFileDataInputStream;
 -}
 \ No newline at end of file
-+// CDataOutputStream::~CDataOutputStream(), written by the compiler -- Retail: Fable.exe (TLC, VC7.1) function @ 0x00996D80, 25 bytes.
-+// Leaf: ??1CDataOutputStream@@UAE@XZ
 +// TU: lib_data_stream.cpp, written in the file of 0x00993B50.
 +#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+
+
+
 diff --git a/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp b/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp
-index 47d4d45..9c72e7e 100644
+index 47d4d45..1368cb9 100644
 --- a/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp
 +++ b/rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp
-@@ -1,5 +1,5 @@
- // CCompressorZlib::CCompressorZlib(const CCompressorZlib&) -- memberwise copy: the CACompressor base (vtable, workspace pointer/size, compression flag, the owned-workspace vector copied out of line), own vtable, the z_stream block copied as 14 dwords, the three state flags
--// Leaf: ??0CCompressorZlib_Retail@@QAE@ABU0@@Z
-+// Leaf: ??0CCompressorZlib@@QAE@ABV0@@Z
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C7060, length 92 bytes.
- // Callees: std::vector<unsigned char>::vector(const vector&) @ 0x005290E0 (OwnWorkspace; the manifest
- // calls it "Vector_CopyAssignFrom"). Vtables: 0x0129B424 = CACompressor (the inlined base copy
 @@ -10,48 +10,13 @@
  // `_Retail` models carry the constructors the flat headers cannot. Both copy constructors are compiler-generated (memberwise): the base's is inlined,
  // the derived one is spelled out so its `??0` is emitted; the z_stream is a POD struct, which VC7.1
@@ -1361,6 +1153,114 @@ index 47d4d45..9c72e7e 100644
 +namespace {
 +void CopyOne(void* place, const CCompressorZlib& other) { new (place) CCompressorZlib(other); }   // Fidelity: scaffolding, not retail; it makes the compiler write its copy constructor
 +}
+diff --git a/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp b/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
+index bbf3854..cfae91d 100644
+--- a/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
++++ b/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
+@@ -7,35 +7,17 @@
+ // 12 bytes in the shipped binary): z_stream at +0x1c (next_out +0x28, avail_out +0x2c), ZlibInitialised
+ // +0x54, Compressing +0x55. The two flags are set from one `mov al,1`; the bytes produced are
+ // destSize - avail_out, with destSize kept in edi across the call.
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
+ #include "engine/CCompressorZlib.h"
+ 
+-struct z_stream_s {                                             // zlib 1.2.1 stream (56 bytes)
+-    unsigned char* next_in;  unsigned int avail_in;  unsigned long total_in;
+-    unsigned char* next_out; unsigned int avail_out; unsigned long total_out;
+-    char* msg; void* state;
+-    void* (__cdecl* zalloc)(void*, unsigned int, unsigned int);
+-    void  (__cdecl* zfree)(void*, void*);
+-    void* opaque; int data_type; unsigned long adler; unsigned long reserved;
+-};
+-
+ extern "C" int __cdecl z_deflateInit_(z_stream_s* strm, int level, const char* version, int stream_size);   // 0x00C021C0
+ extern "C" int __cdecl z_deflate(z_stream_s* strm, int flush);                                            // 0x00C006A0
+ #define ZLIB_VERSION "1.2.1"
+ #define deflateInit(strm, level) z_deflateInit_((strm), (level), ZLIB_VERSION, sizeof(z_stream_s))
+ 
+-struct CCompressorZlib_Retail {
+-    virtual void v00();
+-    unsigned char _base[0x18];                                  // +0x04..+0x1b CACompressor (workspace, flag, 12-byte vector)
+-    z_stream_s    Stream;                                       // +0x1c
+-    bool          ZlibInitialised;                              // +0x54
+-    bool          Compressing;                                  // +0x55
+-    bool          ErrorFlag;                                    // +0x56
+-    unsigned long CompressStream(void* dest, unsigned long destSize);
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == 0x58);
+-
+-unsigned long CCompressorZlib_Retail::CompressStream(void* dest, unsigned long destSize)
++unsigned long CCompressorZlib::CompressStream(void* dest, unsigned long destSize)
+ {
+     if (!ZlibInitialised) {
+         deflateInit(&Stream, 9);
+diff --git a/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp b/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
+index 46484c6..4b87056 100644
+--- a/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
++++ b/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
+@@ -7,17 +7,11 @@
+ // ZlibInitialised +0x54, Compressing +0x55, ErrorFlag +0x56.
+ // Shape: `finished` is stored twice on the end path: once right after deflate (VC reuses al == 1 from
+ // the compared result) and again after the teardown; the teardown clears both flags.
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
+ #include "engine/CCompressorZlib.h"
+ 
+-struct z_stream_s {                                             // zlib 1.2.1 stream (56 bytes)
+-    unsigned char* next_in;  unsigned int avail_in;  unsigned long total_in;
+-    unsigned char* next_out; unsigned int avail_out; unsigned long total_out;
+-    char* msg; void* state;
+-    void* (__cdecl* zalloc)(void*, unsigned int, unsigned int);
+-    void  (__cdecl* zfree)(void*, void*);
+-    void* opaque; int data_type; unsigned long adler; unsigned long reserved;
+-};
+-
+ #define ZLIB_VERSION "1.2.1"
+ #define Z_OK 0
+ #define Z_STREAM_END 1
+@@ -26,33 +20,21 @@ struct z_stream_s {                                             // zlib 1.2.1 st
+ extern "C" int __cdecl z_deflate(z_stream_s* strm, int flush);                                       // 0x00C006A0
+ extern "C" int __cdecl z_deflateEnd(z_stream_s* strm);                                               // 0x00C00AE0
+ 
+-struct CCompressorZlib_Retail {
+-    virtual void v00();
+-    unsigned char _base[0x18];                                  // +0x04..+0x1b CACompressor (workspace, flag, 12-byte vector)
+-    z_stream_s    Stream;                                       // +0x1c
+-    bool          ZlibInitialised;                              // +0x54
+-    bool          Compressing;                                  // +0x55
+-    bool          ErrorFlag;                                    // +0x56
+-    unsigned long FinishCompressStream(void* dest, unsigned long destSize, bool* finished);
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == sizeof(CCompressorZlib)); // engine header: retail STLport 4.6 layout
+-
+-unsigned long CCompressorZlib_Retail::FinishCompressStream(void* dest, unsigned long destSize, bool* finished)
++unsigned long CCompressorZlib::FinishCompressStream(void* dest, unsigned long destSize, bool& finished)
+ {
+     Stream.next_out = (unsigned char*)dest;
+     Stream.avail_out = destSize;
+     int result = z_deflate(&Stream, Z_FINISH);
+     if (result == Z_STREAM_END) {
+-        *finished = true;
++        finished = true;
+         z_deflateEnd(&Stream);
+         ZlibInitialised = false;
+         Compressing = false;
+-        *finished = true;
++        finished = true;
+         return destSize - Stream.avail_out;
+     }
+     if (result != Z_OK)
+         ErrorFlag = true;
+-    *finished = false;
++    finished = false;
+     return destSize - Stream.avail_out;
+ }
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/a3/CCompressorZlib_CCompressorZlib_00a3acc0.cpp b/rebuild/src/compiled/00/a3/CCompressorZlib_CCompressorZlib_00a3acc0.cpp
 index e7ab477..db30f8a 100644
 --- a/rebuild/src/compiled/00/a3/CCompressorZlib_CCompressorZlib_00a3acc0.cpp
@@ -1473,125 +1373,364 @@ index e7ab477..db30f8a 100644
  void CCompressorZlib::SetupStream(z_stream_s& stream, const void* input, unsigned long inputSize, void* output, unsigned long outputSize)
  {
      stream.next_in = (unsigned char*)input;
-diff --git a/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp b/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
-index bbf3854..b14b9a5 100644
---- a/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
-+++ b/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
-@@ -1,5 +1,5 @@
- // CCompressorZlib::CompressStream(void* dest, unsigned long destSize) -- lazily deflateInit the stream at level 9, point the output at the caller's buffer, run deflate() with no flush and return the bytes produced
--// Leaf: ?CompressStream@CCompressorZlib_Retail@@QAEKPAXK@Z
-+// Leaf: ?CompressStream@CCompressorZlib@@QAEKPAXK@Z
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3A7F0, length 80 bytes.
- // Callees: z_deflateInit_ @ 0x00C021C0 (the deflateInit(strm, level) macro: version string "1.2.1" at
- // 0x0129CFE0, sizeof(z_stream) = 56), z_deflate @ 0x00C006A0 (flush = Z_NO_FLUSH); both __cdecl with the
-@@ -7,35 +7,17 @@
- // 12 bytes in the shipped binary): z_stream at +0x1c (next_out +0x28, avail_out +0x2c), ZlibInitialised
- // +0x54, Compressing +0x55. The two flags are set from one `mov al,1`; the bytes produced are
- // destSize - avail_out, with destSize kept in edi across the call.
-+#define FABLE_RETAIL_CACOMPRESSOR
-+#define FABLE_RETAIL_CCOMPRESSORZLIB
-+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
- #include "engine/CCompressorZlib.h"
- 
--struct z_stream_s {                                             // zlib 1.2.1 stream (56 bytes)
--    unsigned char* next_in;  unsigned int avail_in;  unsigned long total_in;
--    unsigned char* next_out; unsigned int avail_out; unsigned long total_out;
--    char* msg; void* state;
--    void* (__cdecl* zalloc)(void*, unsigned int, unsigned int);
--    void  (__cdecl* zfree)(void*, void*);
--    void* opaque; int data_type; unsigned long adler; unsigned long reserved;
+diff --git a/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp b/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp
+index 06f6c14..00151f7 100644
+--- a/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp
++++ b/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp
+@@ -40,6 +40,22 @@ void CCompressedMemoryDataInputStream::InternalReadNextSourceChunk(const unsigne
+ void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
+ bool CCompressedMemoryDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
+ void CCompressedMemoryDataInputStream::SetPosition(unsigned long) { ++g_others; }
++void CFileDataInputStream::Close() { ++g_others; }
++void CFileDataInputStream::InternalReadNextSourceChunk(const unsigned char*&, long&) { ++g_others; }
++bool CFileDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
++void CFileDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
++void CFileDataOutputStream::SetPosition(unsigned long) { ++g_others; }
++unsigned long CFileDataOutputStream::GetPosition() const { return ++g_others; }
++void CFileDataOutputStream::Close() { ++g_others; }
++void CFileDataOutputStream::Write(const void*, long) { ++g_others; }
++void CCompressorZlib::Compress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::CompressAsImage(const void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::SetStreamInput(const void*, unsigned long) { ++g_others; }
++void CACompressor::CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::SetQuality(float) { ++g_others; }
+ struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
+     virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
+     virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
+diff --git a/rebuild/tests/00/99/CDataOutputStream_WriteSLONG_00993eb0_test.cpp b/rebuild/tests/00/99/CDataOutputStream_WriteSLONG_00993eb0_test.cpp
+index bbdd68a..aa30aa6 100644
+--- a/rebuild/tests/00/99/CDataOutputStream_WriteSLONG_00993eb0_test.cpp
++++ b/rebuild/tests/00/99/CDataOutputStream_WriteSLONG_00993eb0_test.cpp
+@@ -1,34 +1,59 @@
+-// Behaviour test for 0x00993EB0 CDataOutputStream::WriteSLONG: the value's bytes reach the virtual Write unchanged.
++// Behaviour test for 0x00993EB0 CDataOutputStream::WriteSLONG; runs the row's own code: the value's bytes reach the virtual Write unchanged, in one call.
++#include "../src/compiled/00/99/CDataOutputStream_WriteSLONG_00993eb0.cpp"      // the row's own code
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-class CDataOutputStream {
+-public:
+-    virtual ~CDataOutputStream();
+-    virtual void SetPosition(unsigned long position) = 0;
+-    virtual unsigned long GetPosition() const = 0;
+-    virtual void Close() = 0;
+-    virtual void Write(const void* data, long size) = 0;
+-    void WriteSLONG(long value);
 -};
--
- extern "C" int __cdecl z_deflateInit_(z_stream_s* strm, int level, const char* version, int stream_size);   // 0x00C021C0
- extern "C" int __cdecl z_deflate(z_stream_s* strm, int flush);                                            // 0x00C006A0
- #define ZLIB_VERSION "1.2.1"
- #define deflateInit(strm, level) z_deflateInit_((strm), (level), ZLIB_VERSION, sizeof(z_stream_s))
- 
--struct CCompressorZlib_Retail {
--    virtual void v00();
--    unsigned char _base[0x18];                                  // +0x04..+0x1b CACompressor (workspace, flag, 12-byte vector)
--    z_stream_s    Stream;                                       // +0x1c
--    bool          ZlibInitialised;                              // +0x54
--    bool          Compressing;                                  // +0x55
--    bool          ErrorFlag;                                    // +0x56
--    unsigned long CompressStream(void* dest, unsigned long destSize);
--};
--
--FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == 0x58);
--
--unsigned long CCompressorZlib_Retail::CompressStream(void* dest, unsigned long destSize)
-+unsigned long CCompressorZlib::CompressStream(void* dest, unsigned long destSize)
+-CDataOutputStream::~CDataOutputStream() { }
++// Stand-ins for the functions that the unit calls outside. The compressor copies its input in chunks and ends with two bytes 'Z'.
++static const unsigned char* g_source; static unsigned long g_left; static int g_finishes, g_others; static unsigned long g_chunk;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CCharString::CCharString(const char*, long) { }
++CCharString::~CCharString() { }
++CArray<unsigned char>::CArray(unsigned int count) { *reinterpret_cast<void**>(this) = std::calloc(count, 1); reinterpret_cast<char**>(this)[1] = reinterpret_cast<char**>(this)[2] = *reinterpret_cast<char**>(this) + count; }
++CACompressor::CACompressor(long) { }
++CACompressor::~CACompressor() { }
++void CACompressor::CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::SetQuality(float) { ++g_others; }
++CCompressorZlib::~CCompressorZlib() { }
++void CCompressorZlib::Initialise() { g_source = 0; g_left = 0; g_finishes = 0; }
++unsigned long __fastcall CCompressorZlib::GetRequiredWorkspaceSize() { return 0; }
++void CCompressorZlib::CompressAsImage(const void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Compress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::SetStreamInput(const void* source, unsigned long size) { g_source = static_cast<const unsigned char*>(source); g_left = size; }
++bool CCompressorZlib::HasStreamInput() const { return g_left > 0; }
++unsigned long CCompressorZlib::CompressStream(void* dest, unsigned long size)
++{
++    unsigned long n = g_left < size ? g_left : size;
++    g_chunk = size; std::memcpy(dest, g_source, n); g_source += n; g_left -= n;
++    return n;
++}
++unsigned long CCompressorZlib::FinishCompressStream(void* dest, unsigned long, bool& finished)
++{
++    if (++g_finishes < 3) { *static_cast<char*>(dest) = 'Z'; finished = false; return 1; }
++    finished = true;
++    return 0;
++}
+ class CTestStream : public CDataOutputStream {
+ public:
+-    unsigned char Buffer[16];
+-    long Size;
+-    long Calls;
+-    CTestStream() : Size(0), Calls(0) { std::memset(Buffer, 0xCC, sizeof(Buffer)); }
+-    virtual void SetPosition(unsigned long) { }
+-    virtual unsigned long GetPosition() const { return (unsigned long)Size; }
+-    virtual void Close() { }
+-    virtual void Write(const void* data, long size) { ++Calls; Size = size; std::memcpy(Buffer, data, size); }
++    unsigned char Out[4096]; unsigned long Position; int Calls;
++    CTestStream() : Position(0), Calls(0) { std::memset(Out, 0xCC, sizeof(Out)); }
++    virtual void SetPosition(unsigned long position) { Position = position; }
++    virtual unsigned long GetPosition() const { return Position; }
++    virtual void Close() { ++g_others; }
++    virtual void Write(const void* data, long size) { ++Calls; std::memcpy(Out + Position, data, size); Position += size; }
+ };
+ int main()
  {
-     if (!ZlibInitialised) {
-         deflateInit(&Stream, 9);
-diff --git a/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp b/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
-index 46484c6..80ac384 100644
---- a/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
-+++ b/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
-@@ -1,5 +1,5 @@
- // CCompressorZlib::FinishCompressStream(void* dest, unsigned long destSize, bool* finished) -- deflate with Z_FINISH into the caller's buffer; at the stream end tear the deflate state down, otherwise flag errors; return the bytes produced
--// Leaf: ?FinishCompressStream@CCompressorZlib_Retail@@QAEKPAXKPA_N@Z
-+// Leaf: ?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3A8C0, 107 bytes (112 with padding).
- // Callees: z_deflate 0x00C006A0 (flush = Z_FINISH), z_deflateEnd 0x00C00AE0.
- // Retail layout (as the landed CompressStream 0x00A3A7F0): engine/CCompressorZlib.h minus 4 bytes (the
-@@ -7,17 +7,11 @@
- // ZlibInitialised +0x54, Compressing +0x55, ErrorFlag +0x56.
- // Shape: `finished` is stored twice on the end path: once right after deflate (VC reuses al == 1 from
- // the compared result) and again after the teardown; the teardown clears both flags.
-+#define FABLE_RETAIL_CACOMPRESSOR
-+#define FABLE_RETAIL_CCOMPRESSORZLIB
-+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
- #include "engine/CCompressorZlib.h"
- 
--struct z_stream_s {                                             // zlib 1.2.1 stream (56 bytes)
--    unsigned char* next_in;  unsigned int avail_in;  unsigned long total_in;
--    unsigned char* next_out; unsigned int avail_out; unsigned long total_out;
--    char* msg; void* state;
--    void* (__cdecl* zalloc)(void*, unsigned int, unsigned int);
--    void  (__cdecl* zfree)(void*, void*);
--    void* opaque; int data_type; unsigned long adler; unsigned long reserved;
--};
--
- #define ZLIB_VERSION "1.2.1"
- #define Z_OK 0
- #define Z_STREAM_END 1
-@@ -26,33 +20,21 @@ struct z_stream_s {                                             // zlib 1.2.1 st
- extern "C" int __cdecl z_deflate(z_stream_s* strm, int flush);                                       // 0x00C006A0
- extern "C" int __cdecl z_deflateEnd(z_stream_s* strm);                                               // 0x00C00AE0
- 
--struct CCompressorZlib_Retail {
--    virtual void v00();
--    unsigned char _base[0x18];                                  // +0x04..+0x1b CACompressor (workspace, flag, 12-byte vector)
--    z_stream_s    Stream;                                       // +0x1c
--    bool          ZlibInitialised;                              // +0x54
--    bool          Compressing;                                  // +0x55
--    bool          ErrorFlag;                                    // +0x56
--    unsigned long FinishCompressStream(void* dest, unsigned long destSize, bool* finished);
--};
--
--FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == sizeof(CCompressorZlib)); // engine header: retail STLport 4.6 layout
--
--unsigned long CCompressorZlib_Retail::FinishCompressStream(void* dest, unsigned long destSize, bool* finished)
-+unsigned long CCompressorZlib::FinishCompressStream(void* dest, unsigned long destSize, bool& finished)
- {
-     Stream.next_out = (unsigned char*)dest;
-     Stream.avail_out = destSize;
-     int result = z_deflate(&Stream, Z_FINISH);
-     if (result == Z_STREAM_END) {
--        *finished = true;
-+        finished = true;
-         z_deflateEnd(&Stream);
-         ZlibInitialised = false;
-         Compressing = false;
--        *finished = true;
-+        finished = true;
-         return destSize - Stream.avail_out;
+     static const unsigned char expect[] = { 0xFD,0xFF,0xFF,0xFF };
+     CTestStream s;
+     s.WriteSLONG(-3L);
+-    if (s.Calls != 1 || s.Size != (long)sizeof(expect) || std::memcmp(s.Buffer, expect, sizeof(expect)) != 0 || s.Buffer[sizeof(expect)] != 0xCC) {
+-        std::printf("00993eb0_TEST FAIL calls=%ld size=%ld\n", s.Calls, s.Size);
++    if (s.Calls != 1 || s.Position != sizeof(expect) || std::memcmp(s.Out, expect, sizeof(expect)) != 0 || s.Out[sizeof(expect)] != 0xCC || g_others != 0) {
++        std::printf("00993eb0_TEST FAIL\n");
+         return 1;
      }
-     if (result != Z_OK)
-         ErrorFlag = true;
--    *finished = false;
-+    finished = false;
-     return destSize - Stream.avail_out;
- }
+     std::printf("00993eb0_TEST PASS\n");
+diff --git a/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp b/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
+index 12275c7..13ee3ff 100644
+--- a/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
++++ b/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
+@@ -41,6 +41,22 @@ void CCompressedMemoryDataInputStream::InternalReadNextSourceChunk(const unsigne
+ void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
+ bool CCompressedMemoryDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
+ void CCompressedMemoryDataInputStream::SetPosition(unsigned long) { ++g_others; }
++void CFileDataInputStream::Close() { ++g_others; }
++void CFileDataInputStream::InternalReadNextSourceChunk(const unsigned char*&, long&) { ++g_others; }
++bool CFileDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
++void CFileDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
++void CFileDataOutputStream::SetPosition(unsigned long) { ++g_others; }
++unsigned long CFileDataOutputStream::GetPosition() const { return ++g_others; }
++void CFileDataOutputStream::Close() { ++g_others; }
++void CFileDataOutputStream::Write(const void*, long) { ++g_others; }
++void CCompressorZlib::Compress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::CompressAsImage(const void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::SetStreamInput(const void*, unsigned long) { ++g_others; }
++void CACompressor::CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::SetQuality(float) { ++g_others; }
+ struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
+     virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
+     virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
+diff --git a/rebuild/tests/00/99/CMemoryDataOutputStream_GetPosition_009945b0_test.cpp b/rebuild/tests/00/99/CMemoryDataOutputStream_GetPosition_009945b0_test.cpp
+index ed3dbac..4652830 100644
+--- a/rebuild/tests/00/99/CMemoryDataOutputStream_GetPosition_009945b0_test.cpp
++++ b/rebuild/tests/00/99/CMemoryDataOutputStream_GetPosition_009945b0_test.cpp
+@@ -1,13 +1,11 @@
+ #include <cstdio>
+-int __fastcall CMemoryDataOutputStream_GetPosition(const unsigned char* stream)
+-{
+-    return *reinterpret_cast<const int*>(stream + 20);
+-}
++#include "../src/compiled/00/99/CMemoryDataOutputStream_GetPosition_009945b0.cpp"
++// Behaviour test for CMemoryDataOutputStream::GetPosition() const (0x009945B0): returns CurrentPosition, +0x14 of the shared class.
+ int main()
+ {
+-    unsigned char object[24] = {0};
+-    *reinterpret_cast<int*>(object + 20) = 0x12345678;
+-    if (CMemoryDataOutputStream_GetPosition(object) == 0x12345678) { std::printf("AUTO_TINY_009945b0_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_009945b0_TEST FAIL\n");
+-    return 1;
+-}
 \ No newline at end of file
++    unsigned long object[6] = {1, 2, 3, 4, 5, 0x12345678};
++    const CMemoryDataOutputStream* stream = reinterpret_cast<const CMemoryDataOutputStream*>(object);
++    if (sizeof(object) != sizeof(CMemoryDataOutputStream) || stream->CMemoryDataOutputStream::GetPosition() != 0x12345678) { std::printf("AUTO_TINY_009945b0_TEST FAIL\n"); return 1; }
++    std::printf("AUTO_TINY_009945b0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/99/CDataOutputStream_WriteZlibCompressed_009967e0_test.cpp b/rebuild/tests/00/99/CDataOutputStream_WriteZlibCompressed_009967e0_test.cpp
+index d472654..6f64f21 100644
+--- a/rebuild/tests/00/99/CDataOutputStream_WriteZlibCompressed_009967e0_test.cpp
++++ b/rebuild/tests/00/99/CDataOutputStream_WriteZlibCompressed_009967e0_test.cpp
+@@ -1,53 +1,60 @@
+-// behaviour test for 009967e0 CDataOutputStream::WriteZlibCompressed (host g++/VC): a fake compressor that copies the input in chunks
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-class CCompressorZlib { public:
+-    const unsigned char* src; long left; int finishCalls;
+-    CCompressorZlib() : src(0), left(0), finishCalls(0) {}
+-    void SetStreamInput(const void* s, long n) { src = (const unsigned char*)s; left = n; }
+-    bool HasMoreInput() { return left > 0; }
+-    long CompressStream(unsigned char* dest, long destSize) { long n = left < destSize ? left : destSize; memcpy(dest, src, n); src += n; left -= n; return n; }
+-    long FinishCompressStream(unsigned char* dest, long destSize, bool* finished) { ++finishCalls; if (finishCalls < 3) { dest[0] = 'Z'; *finished = false; return 1; } *finished = true; return 0; }
++// Behaviour test for 0x009967E0 CDataOutputStream::WriteZlibCompressed; runs the row's own code with a stand-in compressor.
++#include "../src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp"      // the row's own code
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++// Stand-ins for the functions that the unit calls outside. The compressor copies its input in chunks and ends with two bytes 'Z'.
++static const unsigned char* g_source; static unsigned long g_left; static int g_finishes, g_others; static unsigned long g_chunk;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CCharString::CCharString(const char*, long) { }
++CCharString::~CCharString() { }
++CArray<unsigned char>::CArray(unsigned int count) { *reinterpret_cast<void**>(this) = std::calloc(count, 1); reinterpret_cast<char**>(this)[1] = reinterpret_cast<char**>(this)[2] = *reinterpret_cast<char**>(this) + count; }
++CACompressor::CACompressor(long) { }
++CACompressor::~CACompressor() { }
++void CACompressor::CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::SetQuality(float) { ++g_others; }
++CCompressorZlib::~CCompressorZlib() { }
++void CCompressorZlib::Initialise() { g_source = 0; g_left = 0; g_finishes = 0; }
++unsigned long __fastcall CCompressorZlib::GetRequiredWorkspaceSize() { return 0; }
++void CCompressorZlib::CompressAsImage(const void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Compress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::SetStreamInput(const void* source, unsigned long size) { g_source = static_cast<const unsigned char*>(source); g_left = size; }
++bool CCompressorZlib::HasStreamInput() const { return g_left > 0; }
++unsigned long CCompressorZlib::CompressStream(void* dest, unsigned long size)
++{
++    unsigned long n = g_left < size ? g_left : size;
++    g_chunk = size; std::memcpy(dest, g_source, n); g_source += n; g_left -= n;
++    return n;
++}
++unsigned long CCompressorZlib::FinishCompressStream(void* dest, unsigned long, bool& finished)
++{
++    if (++g_finishes < 3) { *static_cast<char*>(dest) = 'Z'; finished = false; return 1; }
++    finished = true;
++    return 0;
++}
++class CTestStream : public CDataOutputStream {
++public:
++    unsigned char Out[4096]; unsigned long Position; int Calls;
++    CTestStream() : Position(0), Calls(0) { std::memset(Out, 0xCC, sizeof(Out)); }
++    virtual void SetPosition(unsigned long position) { Position = position; }
++    virtual unsigned long GetPosition() const { return Position; }
++    virtual void Close() { ++g_others; }
++    virtual void Write(const void* data, long size) { ++Calls; std::memcpy(Out + Position, data, size); Position += size; }
+ };
+-struct CByteArray { unsigned char* b; unsigned char* e; unsigned char* c; CByteArray(unsigned long n) { b = (unsigned char*)calloc(n, 1); e = b + n; c = e; } ~CByteArray() { free(b); }
+-    unsigned char* GetData() { return e - b != 0 ? b : (unsigned char*)this; } };
+-class CDataOutputStream { public:
+-    unsigned char out[4096]; long pos; long lastChunk;
+-    CDataOutputStream() : pos(0), lastChunk(0) { memset(out, 0, sizeof out); }
+-    void SetPosition(long p) { pos = p; }
+-    long GetPosition() { return pos; }
+-    void WriteData(const void* d, unsigned long n) { memcpy(out + pos, d, n); pos += n; }
+-    void WriteLong(long value) { WriteData(&value, 4); }
+-    void WriteZlibCompressed(const void* data, long size, long bufferSize) {
+-        if (size > 0) {
+-            long sizePosition = GetPosition();
+-            WriteLong(0);
+-            if (bufferSize < 1024) bufferSize = 1024;
+-            else if (bufferSize > size + 1024) bufferSize = size + 1024;
+-            lastChunk = bufferSize;
+-            CByteArray buffer(bufferSize);
+-            CCompressorZlib compressor;
+-            compressor.SetStreamInput(data, size);
+-            long dataPosition = GetPosition();
+-            while (compressor.HasMoreInput()) { long written = compressor.CompressStream(buffer.GetData(), bufferSize); WriteData(buffer.GetData(), written); }
+-            bool finished = false;
+-            do { long written = compressor.FinishCompressStream(buffer.GetData(), bufferSize, &finished); WriteData(buffer.GetData(), written); } while (!finished);
+-            long endPosition = GetPosition();
+-            SetPosition(sizePosition);
+-            WriteLong(endPosition - dataPosition);
+-            SetPosition(endPosition);
+-        }
+-    }
+-};
+-int main() {
+-    CDataOutputStream s;
+-    unsigned char payload[2000]; for (int i = 0; i < 2000; ++i) payload[i] = (unsigned char)i;
+-    s.WriteZlibCompressed(payload, 2000, 10);              // clamp up to 1024
+-    long written; memcpy(&written, s.out, 4);
+-    bool ok = written == 2002 && s.pos == 2006 && memcmp(s.out + 4, payload, 2000) == 0 && s.out[2004] == 'Z' && s.out[2005] == 'Z' && s.lastChunk == 1024;
+-    CDataOutputStream t; t.WriteZlibCompressed(payload, 100, 100000); ok = ok && t.lastChunk == 1124 && t.pos == 106;
+-    CDataOutputStream u; u.WriteZlibCompressed(payload, 0, 5); ok = ok && u.pos == 0;
+-    printf(ok ? "009967e0_TEST PASS\n" : "009967e0_TEST FAIL\n");
++int main()
++{
++    static unsigned char payload[2000]; for (int i = 0; i < 2000; ++i) payload[i] = (unsigned char)i;
++    CTestStream s; s.WriteZlibCompressed(payload, 2000, 10);              // the buffer grows to 1024
++    long written; std::memcpy(&written, s.Out, 4);
++    bool ok = written == 2002 && s.Position == 2006 && std::memcmp(s.Out + 4, payload, 2000) == 0 && s.Out[2004] == 'Z' && s.Out[2005] == 'Z' && g_chunk == 1024;
++    CTestStream t; t.WriteZlibCompressed(payload, 100, 100000); ok = ok && g_chunk == 1124 && t.Position == 106;      // and shrinks to size + 1024
++    CTestStream u; u.WriteZlibCompressed(payload, 0, 5); ok = ok && u.Position == 0 && u.Calls == 0 && g_others == 0;
++    std::printf(ok ? "009967e0_TEST PASS\n" : "009967e0_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp b/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp
+index f0cc7ca..928c0ed 100644
+--- a/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp
++++ b/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp
+@@ -41,6 +41,22 @@ void CCompressedMemoryDataInputStream::InternalReadNextSourceChunk(const unsigne
+ void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
+ bool CCompressedMemoryDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
+ void CCompressedMemoryDataInputStream::SetPosition(unsigned long) { ++g_others; }
++void CFileDataInputStream::Close() { ++g_others; }
++void CFileDataInputStream::InternalReadNextSourceChunk(const unsigned char*&, long&) { ++g_others; }
++bool CFileDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
++void CFileDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
++void CFileDataOutputStream::SetPosition(unsigned long) { ++g_others; }
++unsigned long CFileDataOutputStream::GetPosition() const { return ++g_others; }
++void CFileDataOutputStream::Close() { ++g_others; }
++void CFileDataOutputStream::Write(const void*, long) { ++g_others; }
++void CCompressorZlib::Compress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::CompressAsImage(const void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::SetStreamInput(const void*, unsigned long) { ++g_others; }
++void CACompressor::CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::SetQuality(float) { ++g_others; }
+ struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
+     virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
+     virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
+diff --git a/rebuild/include/engine/CCompressedMemoryDataInputStream.h b/rebuild/include/engine/CCompressedMemoryDataInputStream.h
+index f06ca08..cbe4c45 100644
+--- a/rebuild/include/engine/CCompressedMemoryDataInputStream.h
++++ b/rebuild/include/engine/CCompressedMemoryDataInputStream.h
+@@ -14,6 +14,11 @@ public:
+     //   implicit members (an unguarded out-of-line virtual destructor would make every constructing TU bind a homeless ??1).
+  CCompressedMemoryDataInputStream();                                    // 0x00995DC0
+  virtual ~CCompressedMemoryDataInputStream();                           // 0x00995DF0
++#endif
++#ifdef FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_OPENMEMORYSOURCE
++ // Opt-in (lib_data_stream.cpp, 0x00993B50): Ego_r.pdb + FableWin.pdb, both public.
++ CCompressedMemoryDataInputStream(const void* source, unsigned long source_size, long buffer_size);   // 0x00996990
++ void OpenMemorySource(const void* source, unsigned long source_size, long buffer_size);              // 0x00996A40
+ #endif
+  virtual void SetPosition(unsigned long pos);
+ private:
+diff --git a/rebuild/include/engine/CCompressorZlib.h b/rebuild/include/engine/CCompressorZlib.h
+index 3d4eee8..84c7a46 100644
+--- a/rebuild/include/engine/CCompressorZlib.h
++++ b/rebuild/include/engine/CCompressorZlib.h
+@@ -36,6 +36,15 @@ public:
+     // Retail opt-in (Codex pass17): both PDBs, native00a3a840 takes bool reference.
+     unsigned long DecompressStream(void*,unsigned long,bool&);
+ #endif
++#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_OUTPUT
++    // Opt-in (rows 0x009967E0, 0x00A3A7F0, 0x00A3A8C0, 0x00A3ACC0): Ego_r.pdb + FableWin.pdb. Declarations only.
++    unsigned long CompressStream(void* dst, unsigned long dst_size);                       // 0x00A3A7F0
++    unsigned long FinishCompressStream(void* dst, unsigned long dst_size, bool& finished); // 0x00A3A8C0
++    void FinishCompressStream();                                                           // 0x00A3A930
++private:
++    void SetupStream(z_stream_s& stream, const void* src, unsigned long src_size, void* dst, unsigned long dst_size);   // expanded in 0x00A3ACC0
++public:
++#endif
+ #ifdef FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
+     // Opt-in (hand3c2, row 0x009C3C20 CFileInstaller::ProcessActiveFileForDecompression): the stream-input members the row calls,
+     // spellings and parameter names from Ego_d.pdb: ?HasStreamInput@CCompressorZlib@@QBE_NXZ (retail 0x00A3A7E0),
+diff --git a/rebuild/include/engine/CDataInputStream.h b/rebuild/include/engine/CDataInputStream.h
+index 9e9becc..1c4ec5b 100644
+--- a/rebuild/include/engine/CDataInputStream.h
++++ b/rebuild/include/engine/CDataInputStream.h
+@@ -20,6 +20,10 @@ class C2DVector;
+ class CDataInputStream : public CDataStream {
+ public:
+     CDataInputStream();
++#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_OPENSTREAM
++    // Opt-in (lib_data_stream.cpp, 0x00993B50): Ego_r.pdb + FableWin.pdb ?OpenStream@CDataInputStream@@QAEXPBEJJ@Z; expanded at every call in Fable.exe.
++    void OpenStream(const unsigned char* source, long size, long chunk_bytes_remaining);
++#endif
+ #ifdef FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
+     // Opt-in (kit N1_DIS, row 0x00993B50): Ego_r / FableWin ??0CDataInputStream@@QAE@PBEJJ@Z, lib_data_stream.obj (a memory source,
+     //   its size and the first chunk's byte count). Declaration only.

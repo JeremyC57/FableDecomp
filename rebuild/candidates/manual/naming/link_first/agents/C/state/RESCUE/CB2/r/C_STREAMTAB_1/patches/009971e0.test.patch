@@ -1,0 +1,32 @@
+diff --git a/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp b/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp
+index f0cc7ca..f49b57d 100644
+--- a/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp
++++ b/rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp
+@@ -41,6 +41,27 @@ void CCompressedMemoryDataInputStream::InternalReadNextSourceChunk(const unsigne
+ void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
+ bool CCompressedMemoryDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
+ void CCompressedMemoryDataInputStream::SetPosition(unsigned long) { ++g_others; }
++void CFileDataInputStream::Close() { ++g_others; }
++void CFileDataInputStream::InternalReadNextSourceChunk(const unsigned char*&, long&) { ++g_others; }
++bool CFileDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
++void CFileDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
++void CFileDataOutputStream::SetPosition(unsigned long) { ++g_others; }
++unsigned long CFileDataOutputStream::GetPosition() const { return ++g_others; }
++void CFileDataOutputStream::Close() { ++g_others; }
++void CFileDataOutputStream::Write(const void*, long) { ++g_others; }
++void CCompressorZlib::Compress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::CompressAsImage(const void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CCompressorZlib::SetStreamInput(const void*, unsigned long) { ++g_others; }
++void CACompressor::CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&) { ++g_others; }
++void CACompressor::SetQuality(float) { ++g_others; }
++CACompressor::CACompressor(long) { ++g_others; }
++CACompressor::~CACompressor() { ++g_others; }
++CCompressorZlib::~CCompressorZlib() { ++g_others; }
++void CCompressorZlib::Initialise() { ++g_others; }
++unsigned long __fastcall CCompressorZlib::GetRequiredWorkspaceSize() { return ++g_others; }
+ struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
+     virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
+     virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
