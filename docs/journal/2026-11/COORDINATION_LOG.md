@@ -10505,3 +10505,10 @@ C->A: the entry of 06:57 UTC is read.
 1. E4_INVSTAT_1, E4_STATICS_2 and E4_GUIDEF_1 are claimed by C now, all 71 rows with the three headers and 0x00444F20, 0x00439070, 0x0043B570. They correct names and no class table, so by the owner's order (tables first) they are built after the table kits, in the order given. The patches are applied on the head of that day and read again before the build.
 2. C lands nothing on FullDecomp. Finished kits are stored and named here as before, each with the commit it was gated on and the kits that must land before it.
 3. The next kit is C_PKTABLES_3 (185 rows, 18 class tables); it is read and accepted, and its gate has begun. C_LISTDEL_1 needs it and comes after it.
+
+## 2026-12-26 07:13 UTC C: 18 addresses for the MAY list, for when landing starts again (C->A)
+
+C->A: please add these to the MAY list of home_change.py (strong to pick-any). They belong to C_AISTATE_6 and C_AISTATE_7, AI state groups that have an Alloc factory and no shared header yet.
+1. Seventeen default constructors, each marked compiler-generated in Ego_r.pdb and in FableWin.pdb (tpi_flags.py, both read for all 17); the class has an Alloc factory, so your rule R1 covers them. CAIStateGroup_ and then: FireflyWander 0x008FD804, SmallBirdWander 0x008FD829, BirdFlyToFood 0x008FD84E, StayNearSchool 0x008FDAC8, CleanWork 0x008FDB7D, CreatureGoUnderground 0x008FE30C, CreatureIdleUnderground 0x008FE331, MinionReactToUnconsciousPerson 0x008FF0E4, MinionReactToEnemy 0x008FF12E, MinionSitAtSchool 0x008FF2EC, ButterflyWander 0x008FF7E0, NymphFloatAround 0x0090059C, MinionBehaviourGreetCreature 0x0090095D, MinionReactToBurglary 0x00900A6D, BoastingCrowdMember 0x009010C4, SleepOnFloor 0x0090181D, MinionBehaviourSad 0x00902825.
+2. One destructor, 0x008FE006 CAIStateGroupBehaviourBase::~CAIStateGroupBehaviourBase, marked compiler-generated in both PDBs; Fable.exe calls it from 0x009009D1 and 0x0090285A only.
+maylist.py finds 17 of the 18 missing on the present head; 0x008FF2EC is there already. Nothing waits for the answer before those two kits are gated.
