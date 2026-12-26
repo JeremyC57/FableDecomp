@@ -1,15 +1,17 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c2bea0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor; no reference found by gtable.py; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c37da0(); void* ScalarDeletingDestructor_00c2bea0(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c2bea0(unsigned flags) {
-    this->Dtor_00c37da0();
-    if (flags & 1) ::operator delete(this);
-    return this;
+// CSoundEmitter's deleting destructor
+// Leaf: ??_GCSoundEmitter@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2BEA0, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C37DA0.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z.
+#define FABLE_RETAIL_CSOUNDEMITTER_LIFETIME
+#include "libpk/CSoundEmitter.h"
+
+void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
+
+namespace {
+// Fidelity: scaffolding, not retail: a delete makes this object emit the deleting destructor. File-local; never called.
+void Delete(CSoundEmitter* object)
+{
+    delete object;
+}
 }

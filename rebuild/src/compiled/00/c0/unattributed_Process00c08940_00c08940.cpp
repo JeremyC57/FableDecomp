@@ -6,6 +6,7 @@
 // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; push edi ; mov edi,ecx ; push offset g_lock ; lea ecx,[esp+0Ch] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[edi+64h] ; test ecx,ecx ; mov esi,[event] ; mov dword ptr [esp+18h],0 ; je skip ; push esi ; call COptional::Handle ; skip: mov ecx,[edi+38h] ; push esi ; call CHandler::Handle ; push esi ; lea ecx,[edi+3Ch] ; call CItemDispatcher::ReleaseBank ; mov ecx,[esi+4] ; test ecx,ecx ; je del ; mov eax,[ecx] ; call [eax+0Ch] ; mov dword ptr [esi+4],0 ; del: mov edx,[esi] ; push 1 ; mov ecx,esi ; call [edx+18h] ; lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~PKCProtectionInstance ; ...
 // The item processor called by the drain loop landed at 0x00C08A00. The manifest label is
 // propagated; the class is named by address.
+#include "libpk/CSoundAtmos.h"      // the atmosphere system at +0x64 (kit C_ATMOS_1, 2026-12-23; was COptionalHandler_00c08940, a model of this row)
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
 #include "libpk/PKCProtectionInstance.h"
@@ -26,22 +27,20 @@ struct CEvent_00c08940 {
     CPayload_00c08940* m_pPayload;         // +4
 };
 
-struct COptionalHandler_00c08940 { void Handle(CEvent_00c08940* event); };   // 0x00C14AD0
-
 struct CEventQueue_00c08940 {
     unsigned char _pad[0x38];
     CSoundEventManager* m_pEventManager;   // +0x38
     CItemDispatcher m_items;               // +0x3c
     unsigned char _pad5c[8];
-    COptionalHandler_00c08940* m_pOptional;   // +0x64
+    PKCDeferredBank* m_pAtmosSystem;       // +0x64
     void Process(CEvent_00c08940* event);
 };
 
 void CEventQueue_00c08940::Process(CEvent_00c08940* event)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    if (m_pOptional)
-        m_pOptional->Handle(event);
+    if (m_pAtmosSystem)
+        m_pAtmosSystem->DeleteBankChannels(reinterpret_cast<LHA::CBank*>(event));
     m_pEventManager->ReleaseBank((CStreamSoundBank*)event);
     m_items.ReleaseBank((CStreamSoundBank*)event);     // 0x00C104F0
     if (event->m_pPayload) {

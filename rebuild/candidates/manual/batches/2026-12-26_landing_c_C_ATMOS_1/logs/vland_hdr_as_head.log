@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00c14a50   WARN STANDIN_LEAF ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z (catalog PKCDeferredBank::DeleteData; names another function)
+00c14a50   RELOCATION_MATCH PASS   DeleteData
+00c2a300   MATCH            PASS   SetEntryValue
+00c2a640   RELOCATION_MATCH PASS   ReleaseOwnerEntries
+00c2aa90   WARN STANDIN_LEAF ??_GCGridCursor@@QAEPAXI@Z (catalog CGridCursor::`scalar_deleting_destructor'; names another function)
+00c2aa90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0121199a   RELOCATION_MATCH PASS   Unwind@0121199a
+0121476a   RELOCATION_MATCH PASS   Unwind@0121476a
+
+WINS: 6
+  00c14a50 RELOCATION_MATCH PKCDeferredBank::?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z
+  00c2a300 MATCH CResourceRegistry::?SetEntryValue@CResourceRegistry@@QAEXKM@Z
+  00c2a640 RELOCATION_MATCH CResourceRegistry::?ReleaseOwnerEntries@CResourceRegistry@@QAEXPAX@Z
+  00c2aa90 RELOCATION_MATCH CGridCursor::??_GCGridCursor@@QAEPAXI@Z
+  0121199a RELOCATION_MATCH _global::Unwind@0121199a
+  0121476a RELOCATION_MATCH _global::Unwind@0121476a
+addr       parity           behav  name
+00c14c40   RELOCATION_MATCH PASS   NewAtmos
+00c2a320   MATCH            PASS   HasEntry
+00c2a6d0   RELOCATION_MATCH PASS   ReleaseByKey
+00c38470   RELOCATION_MATCH PASS   ~CSoundAtmosChannel
+01211c18   RELOCATION_MATCH PASS   Unwind@01211c18
+
+WINS: 5
+  00c14c40 RELOCATION_MATCH PKCDeferredBank::?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ
+  00c2a320 MATCH CResourceRegistry::?HasEntry@CResourceRegistry@@QAE_NK@Z
+  00c2a6d0 RELOCATION_MATCH CResourceRegistry::?ReleaseByKey@CResourceRegistry@@QAEXK@Z
+  00c38470 RELOCATION_MATCH CSoundAtmosChannel::??1CSoundAtmosChannel@@UAE@XZ
+  01211c18 RELOCATION_MATCH _global::Unwind@01211c18
+addr       parity           behav  name
+00c15c70   WARN SHARED_HEADER_AVAILABLE CInstanceManager (libpk/CInstanceManager.h)
+00c15c70   RELOCATION_MATCH PASS   Update_00c15c70
+00c2a5c0   RELOCATION_MATCH PASS   ReleaseEntry
+00c2aa70   WARN STANDIN_LEAF ??_GCResourceWorld@@QAEPAXI@Z (catalog CResourceWorld::`scalar_deleting_destructor'; names another function)
+00c2aa70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c38680   WARN STANDIN_LEAF ??_GCSoundAtmosChannel@@UAEPAXI@Z (catalog CSoundAtmosChannel::`scalar_deleting_destructor'; names another function)
+00c38680   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01214762   RELOCATION_MATCH PASS   Unwind@01214762
+
+WINS: 5
+  00c15c70 RELOCATION_MATCH _unattributed::?Update@CSoundPlayer@@QAEXXZ
+  00c2a5c0 RELOCATION_MATCH CResourceRegistry::?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z
+  00c2aa70 RELOCATION_MATCH CResourceWorld::??_GCResourceWorld@@QAEPAXI@Z
+  00c38680 RELOCATION_MATCH CSoundAtmosChannel::??_GCSoundAtmosChannel@@UAEPAXI@Z
+  01214762 RELOCATION_MATCH _global::Unwind@01214762

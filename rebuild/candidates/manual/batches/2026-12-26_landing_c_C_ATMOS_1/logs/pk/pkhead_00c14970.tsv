@@ -1,0 +1,3 @@
+# leaf ?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L337
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z

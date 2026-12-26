@@ -1,16 +1,12 @@
-// CCombatActionBase::Clone() -- EH-framed `new CCombatActionBase(*this)` (0x44 bytes through the global operator new @ 0x00BFEA1A, copy constructor @ 0x00C2CBD0); null when the allocation fails
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14C40, oracle length 93 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; push 44h ; mov esi,ecx ; call operator new ; add esp,4 ; mov [esp+4],eax ; test eax,eax ; mov dword ptr [esp+10h],0 ; je null ; push esi ; mov ecx,eax ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; pop esi ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret ; null: mov ecx,[esp+8] ; xor eax,eax ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// The block is kept in the frame because the copy constructor may throw (EH state 0; the funclet
-// frees it through operator delete); the null path has its own epilogue. The class comes from the
-// manifest label; the copy constructor is out of line.
-namespace N_00c2cbd0 { struct CCombatActionBase {
-    unsigned char _body[0x44];
-    CCombatActionBase(const CCombatActionBase& other);   // 0x00C2CBD0
-    CCombatActionBase* Clone();
-}; } using N_00c2cbd0::CCombatActionBase;
+// PKCDeferredBank::NewAtmos() -- a new atmosphere of this system, without channels; the atmosphere adds itself to the list
+// Leaf: ?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14C40, 93 bytes.
+// Identity: slot 14 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?Clone@CCombatActionBase@N_00c2cbd0@@QAEPAU12@XZ.
+#include "libpk/CSoundAtmos.h"
 
-CCombatActionBase* CCombatActionBase::Clone()
+LHA::CAtmos* PKCDeferredBank::NewAtmos()
 {
-    return new CCombatActionBase(*this);
+    return new CSoundAtmos(this);
 }

@@ -1,0 +1,28 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 1783 landed candidate objects
+orphan check: preprocessor cache 2485 hits, 49 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1764 hits (751 of them thin rows read from their unit), 19 compiled ($S/orphan_cache)
+  ??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundAtmosChannel@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCGridCursor@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCResourceWorld@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundAtmosChannel@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundEmitter@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GPKCDeferredBank@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteBankChannels@PKCDeferredBank@@QAEXPAVCBank@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteMe@CSoundAtmosChannel@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteMe@PKCDeferredBank@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreezeMaps@PKCDeferredBank@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAmbientMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGeneralMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMixerConfiguration@CSoundAtmosChannel@@UAEPAVCMixerConfiguration@LHA@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSFXMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?MuteMaps@PKCDeferredBank@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEntryValue@CResourceRegistry@@QAEXKM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGain@CSoundAtmosChannel@@UAEXMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z: 0 landed objects define or reference it, 0 not cleared

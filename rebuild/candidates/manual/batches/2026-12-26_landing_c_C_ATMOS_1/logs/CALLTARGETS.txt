@@ -1,0 +1,3 @@
+stand-in 00c14e40 -> 00c2d0c0 ??0CAtmosLimits@@QAE@JJ@Z | home self ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z
+stand-in 00c196a0 -> 00c101d0 ?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z | home self ?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z
+CALLTARGETS C_ATMOS_1: 345 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 53 funclet rows left out

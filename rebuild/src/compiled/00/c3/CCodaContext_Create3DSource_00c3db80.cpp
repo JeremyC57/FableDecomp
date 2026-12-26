@@ -5,6 +5,13 @@
 #define FABLE_RETAIL_CCODACONTEXT_PROCESS
 #define FABLE_RETAIL_CCODACONTEXT_SETERROR
 #define FABLE_RETAIL_CCODACONTEXT_CREATE3D
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODASOURCE_EAX
+#define FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
+#define FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN
+#define FABLE_RETAIL_CCODA3DSOURCE_FILTERS
+#define FABLE_RETAIL_CCODA3DSOURCE_ALLOCATEVOICE   // the nine slots of the class table 0x012B5AB0
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE   // CCodaObjectBase::operator new[] / delete[]
 #include "engine/CCodaContext.h"
 #include "engine/CCoda3DSource.h"
 #include "engine/CodaCaps.h"
@@ -28,4 +35,9 @@ CCoda3DSource* CCodaContext::Create3DSource(unsigned int ffCaps)
  if(m_nMax3DSources>0)m_3DSources.RemoveFree();
  m_3DSources.Add(pSource);
  return pSource;
+}
+// Slot 0 of the class table is the vector form of the deleting destructor (0x00C3D910). VC7.1 writes it only in a file that makes an array of the class.
+// Retail's file does: CCodaContext::Create 0x00C3DFD0 makes one.
+namespace {   // Fidelity: scaffolding, not retail: never called, makes the compiler write that form.
+CCoda3DSource* NewArray(unsigned int count) { return new CCoda3DSource[count]; }
 }

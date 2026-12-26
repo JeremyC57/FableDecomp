@@ -1,17 +1,14 @@
-// Leaf: ?ForwardToMember_00c14c30@T@@QAEXXZ
-// Name: ForwardToMember_00c14c30 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ForwardToMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
-#pragma pack(push,1)
-struct Sub { void Run_00c088d0(); };
-struct T {
-    char pad[0x4];
-    Sub* sub;
-    void ForwardToMember_00c14c30();
-};
-#pragma pack(pop)
-void T::ForwardToMember_00c14c30() { this->sub->Run_00c088d0(); }
+// PKCDeferredBank::DeleteMe() -- the sound system deletes its atmosphere system, this object
+// Leaf: ?DeleteMe@PKCDeferredBank@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14C30, 8 bytes.
+// Identity: slot 10 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ForwardToMember_00c14c30@T@@QAEXXZ.
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
+#include "libpk/CSoundAtmos.h"
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystem.h"
+
+void PKCDeferredBank::DeleteMe()
+{
+    m_pSoundSystem->DeleteAtmosSystem();
+}

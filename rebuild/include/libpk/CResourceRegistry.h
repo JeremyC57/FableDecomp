@@ -20,6 +20,9 @@ public:
     bool HasEntry(unsigned long handle);                                // 0x00C2A320
     void ReleaseByKey(unsigned long handle);                            // 0x00C2A6D0
     void ReleaseOwnerEntries(void* owner);                              // 0x00C2A640
+#ifdef FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
+    void ReleaseEntry(CResourceWorld* entry);                           // opt-in (row 0x00C2A5C0)
+#endif
     PKCDeferredBank* m_pSystem;                                         // +0x00
     bool m_bDirty;                                                      // +0x04 look at every map again
     CGridCursorList m_cursors;                                          // +0x08
@@ -45,7 +48,7 @@ public:
     CEmitterSourceIndex m_bySource;                                     // +0x04
     CEmitterKeyIndex m_byKey;                                           // +0x34
 };
-FABLE_STATIC_ASSERT(offsetof(CResourceRegistry, m_blendTime) == 0xc8);
-FABLE_STATIC_ASSERT(sizeof(CResourceRegistry) == 0xd4);
-FABLE_STATIC_ASSERT(sizeof(CInstanceRegistry) == 0x64);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CResourceRegistry, m_blendTime) == 0xc8);
+FABLE_STATIC_ASSERT_AT(49, sizeof(CResourceRegistry) == 0xd4);
+FABLE_STATIC_ASSERT_AT(50, sizeof(CInstanceRegistry) == 0x64);
 #endif // FABLE_LIBPK_CRESOURCEREGISTRY_H

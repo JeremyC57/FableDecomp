@@ -134,7 +134,7 @@ struct CSoundSystem : LHA::CSystem {
     void FrameUpdate();
     void WaitForSprite();
     void ProcessAll();
-    void ReleaseDevice();
+    void DeleteAtmosSystem();                                        // 0x00C088D0 (descriptive, libpk has no PDB)
     void Update();
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
     void TimerUpdate();                                              // 0x00C092D0 (descriptive, libpk has no PDB)

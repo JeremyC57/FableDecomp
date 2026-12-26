@@ -1,15 +1,17 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CGridCursor's deleting destructor
+// Leaf: ??_GCGridCursor@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AA90, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C37130.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+#include "libpk/CGridCursor.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c37130(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
+void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
 
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail: a delete makes this object emit the deleting destructor. File-local; never called.
+void Delete(CGridCursor* object)
 {
-    CLandscapeBackgroundPatch_dtor_00c37130(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    delete object;
+}
 }
