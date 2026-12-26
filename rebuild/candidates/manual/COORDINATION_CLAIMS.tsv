@@ -5758,3 +5758,5 @@ date	account	item	kind	status	note
 2026-12-26	A	004ce1b0	naming	claimed	E4_STATICS_2 (editor ED4): AttitudeSymbols
 2026-12-26	A	008cffe0	naming	released	ED4 named the wrong address, the user of SThingNullName is 0x008CFF60
 2026-12-26	A	0055bb40	naming	claimed	E4_STATICS_1 (editor ED4): CHoverable::GAlreadyHovered; released by C, log 26 Dec 04:27
+2026-12-26	C	01228b70,00438570,00438770,0043a570,00438990,00438a20,00438aa0,0043a080,0067f810,0122a1c0	naming	released	given to A for ED4 (CPlayerGui::PGuiDef as one group; E4_STATICS_1)
+2026-12-26	C	00699bf0,008cff60	naming	released	given to A for ED4 (E4_STATICS_1), variable name only; come back to C for the wrong class tables once that kit has landed
