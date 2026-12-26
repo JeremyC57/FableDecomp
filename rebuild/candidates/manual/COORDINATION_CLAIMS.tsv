@@ -5859,3 +5859,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00c3d970	naming	claimed	constructor of CCoda3DSource, writes the table 0x012B5AB0 with 1 slot of 9; small table kit of CB1 behind C_AMBVISIT_1; neighbours follow with their own line
 2026-12-26	C	00c3cea0	naming	claimed	constructor of CCodaEnvironment, writes the table 0x012B5A84 under a stand-in name; kit C_CODACTOR_1 with 00c3d970
 2026-12-26	C	00993eb0	naming	claimed	WriteSLONG, thin row of 0x009967E0 (one source file, lib_data_stream.obj in both PDBs); joins C_STREAMTAB_1
+2026-12-26	C	rebuild/include/engine/CIsHornTaskWithThisHorn.h	naming	claimed	switch for a declared operator(), off by default; kit C_VTASKTAB_1
