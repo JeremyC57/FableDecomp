@@ -5,3 +5,4 @@
 009c7060	??0CCompressorZlib@@QAE@ABV0@@Z
 00a3a7f0	?CompressStream@CCompressorZlib@@QAEKPAXK@Z
 00a3a8c0	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+009945b0	?GetPosition@CMemoryDataOutputStream@@UBEKXZ

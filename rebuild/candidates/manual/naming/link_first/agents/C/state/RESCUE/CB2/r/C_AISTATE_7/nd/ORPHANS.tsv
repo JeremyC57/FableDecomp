@@ -13,6 +13,8 @@ symbol	row	use	verdict
 ?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
 ?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
 ?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
+?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
+?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
 ?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
 ?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
 ?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN

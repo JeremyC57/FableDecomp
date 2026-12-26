@@ -9,11 +9,8 @@
 #define FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
 #define FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
 #define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CSYSTEMFONT_IMPLICIT_CTOR
 #include "engine/CRenderManagerCore.h"
-
-CSystemFont::CSystemFont()                                // 0x00A0A8F0
-{
-}
 
 CRenderManagerCore::CRenderManagerCore(CDisplayManager& displayManager, unsigned long initFlags)
     : CRenderStateManager(initFlags)

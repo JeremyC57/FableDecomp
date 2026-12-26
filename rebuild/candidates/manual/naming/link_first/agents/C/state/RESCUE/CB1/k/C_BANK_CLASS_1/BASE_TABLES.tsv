@@ -1,2 +1,4 @@
 ??_7CCustomDrivers@LHA@@6B@	012b2aa8	00c165a0	the class table of the interface LHA::CCustomDrivers, two pure slots; stored at 0x00C16612 by its constructor 0x00C16610, which has no row
 ??_7CDriver@LHA@@6B@	012b33dc	00c1e5a0	the class table of the interface LHA::CDriver, five pure slots; stored at 0x00C1E252 by its constructor 0x00C1E250, which has no row
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@	012b1c00	00c09db0	the class table of the list class PKCTRList<CStreamSoundBank>; stored at 0x00C09E28 by its constructor 0x00C09E20, which has no row
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@	012b1de0	00c09db0	the class table of the list class PKCTRUnkeyedList<CStreamSoundBank>; stored at 0x00C0A51B by its constructor 0x00C0A510, which has no row

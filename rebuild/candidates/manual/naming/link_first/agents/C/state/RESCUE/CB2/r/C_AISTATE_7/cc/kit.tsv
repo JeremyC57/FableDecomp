@@ -18,6 +18,7 @@
 008ff2fe	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
 008ffe18	?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ
 008ffe3c	??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z
+009002a5	??0CAIStateGroup_SellToBuyer@@QAE@XZ
 0090095d	??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ
 00900981	??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z
 009009a7	??0CAIStateGroupBehaviourBase@@QAE@XZ
@@ -31,6 +32,7 @@
 009020f6	?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ
 0090210c	?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ
 009021a4	?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ
+009025b1	?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ
 0090280f	?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ
 00902825	??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ
 00902849	?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ
@@ -71,4 +73,3 @@
 0096f050	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
 0096f180	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ
 0096f240	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ
-009002a5	??0CAIStateGroup_SellToBuyer@@QAE@XZ

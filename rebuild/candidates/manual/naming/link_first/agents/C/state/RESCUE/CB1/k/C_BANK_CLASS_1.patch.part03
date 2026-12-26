@@ -1463,10 +1463,10 @@ index 27bedf191e..250248bf85 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211dc1_01211dc1.cpp b/rebuild/src/compiled/01/21/global_Unwind01211dc1_01211dc1.cpp
-index c8bec760a6..125f638ae1 100644
+index c8bec760a6..9249a65a7e 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211dc1_01211dc1.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211dc1_01211dc1.cpp
-@@ -1,7 +1,7 @@
+@@ -1,11 +1,11 @@
  // EH unwind funclet @ 0x01211DC1 of ProcessBankEntry (parent @ 0x00C16D90): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
@@ -1475,48 +1475,60 @@ index c8bec760a6..125f638ae1 100644
  // Parent evidence: retail FuncInfo 0x0136B18C lists 0x01211DC1 in its unwind map; its __ehhandler thunk
  // 0x01211DC9 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C16D90.
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211DC1, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-// Flags: /O2 /Oy /W3 /EHsc
++// Flags: /O2 /Oy /W3 /EHsc /GS
+ #include "../src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211de8_01211de8.cpp b/rebuild/src/compiled/01/21/global_Unwind01211de8_01211de8.cpp
-index 070060e011..8039204457 100644
+index 070060e011..9934c8a258 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211de8_01211de8.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211de8_01211de8.cpp
-@@ -1,7 +1,7 @@
+@@ -1,8 +1,8 @@
  // EH funclet @ 0x01211DE8 of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
  // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
 -// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
 -// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+-// Flags: /EHsc
 +// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the local CSegmentFile (0x00C2DBE0).
 +// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
++// Flags: /EHsc /GS
  // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 43-byte `$L` block. Proof
  //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
+ //        ending at the `__ehhandler$` thunk (`mov eax,FuncInfo ; jmp __CxxFrameHandler`) that follows this funclet in retail;
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp b/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
-index ddb84d1af4..21a78cd7db 100644
+index ddb84d1af4..33b76ef46a 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
-@@ -1,7 +1,7 @@
+@@ -1,8 +1,8 @@
  // EH funclet @ 0x01211DF3 of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
  // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
 -// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
 -// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+-// Flags: /EHsc
 +// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
 +// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
++// Flags: /EHsc /GS
  // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0xb of the parent's 43-byte `$L` block. Proof
  //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
+ //        ending at the `__ehhandler$` thunk (`mov eax,FuncInfo ; jmp __CxxFrameHandler`) that follows this funclet in retail;
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
-index 0446fbda3b..1b00e5cb0a 100644
+index 0446fbda3b..b2379ede67 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211dfe_01211dfe.cpp
-@@ -1,7 +1,7 @@
+@@ -1,8 +1,8 @@
  // EH funclet @ 0x01211DFE of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
  // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
 -// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
 -// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+-// Flags: /EHsc
 +// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
 +// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
++// Flags: /EHsc /GS
  // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x16 of the parent's 43-byte `$L` block. Proof
  //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
+ //        ending at the `__ehhandler$` thunk (`mov eax,FuncInfo ; jmp __CxxFrameHandler`) that follows this funclet in retail;
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
 index 93ece9ec7e..279244738d 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211e13_01211e13.cpp
@@ -1551,10 +1563,10 @@ index 6605b6852b..94f116da33 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
-index 3361aee1bb..4eaee630cb 100644
+index 3361aee1bb..bdf32d9657 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211e45_01211e45.cpp
-@@ -1,7 +1,7 @@
+@@ -1,11 +1,11 @@
  // EH unwind funclet @ 0x01211E45 of ReadMetadataBank (parent @ 0x00C17400): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
@@ -1563,6 +1575,12 @@ index 3361aee1bb..4eaee630cb 100644
  // Parent evidence: retail FuncInfo 0x0136B258 lists 0x01211E45 in its unwind map; its __ehhandler thunk
  // 0x01211E4D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C17400.
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211E45, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-// Flags: /O2 /Oy /W3 /EHsc
++// Flags: /O2 /Oy /W3 /EHsc /GS
+ #include "../src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp b/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
 index 626156883d..ee7d065ecf 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211e57_01211e57.cpp
@@ -2462,12 +2480,3 @@ index f9f12c0a66..39eebb0ef5 100644
 +    for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i)
 +        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
  }
-+void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
-+long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
-+void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
-+template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
-+template <class T> void PKCTRList<T>::MorphToTree() { m_pImpl->MorphToTree(this); }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }

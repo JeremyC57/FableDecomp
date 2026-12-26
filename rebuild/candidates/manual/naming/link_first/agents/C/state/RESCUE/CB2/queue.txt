@@ -1,4 +1,2 @@
-GO C_PRIMTAB_4 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
-GO C_STREAMTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
-GO C_AISTATE_6 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
-GO C_AISTATE_7 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_THINGTAB_2 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_OTHTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3

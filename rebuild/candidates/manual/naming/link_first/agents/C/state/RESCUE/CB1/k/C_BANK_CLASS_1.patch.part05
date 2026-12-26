@@ -1,3 +1,17 @@
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
 +void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
 +void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
 +template <class T> void PKCTRList<T>::MorphToArray() { }
@@ -2525,29 +2539,3 @@ index 58e63b6a01..8803edb438 100644
 - CBankProcessor processor(data,bank,log);
 - processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
 - processor.m_pNumberTriggers=settings->NumberTriggers;
-- processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
-- processor.m_bNamedTriggers=settings->NamedTriggers;
-- processor.m_option76=settings->Option76;
-- processor.m_option74=settings->Option74;
-- processor.m_option75=settings->Option75;
-- if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
-- processor.Load();
--}
--static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CScriptHost* bank)
--{
-- CBankData data;
-- ReadBankData(file,&data,settings->Chunk,log);
-- if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
--}
--// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
--CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
--static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CScriptHost* bank,const SBankRequest* settings)
--{
-- CBankDataOwner data(ReadMetadataData(file));
-- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
-- RunBankProcessor(bank,data.GetChecked(),log,settings);
--}
--static void __stdcall LoadBankByFormat(PKCFileManager* owner,CLoadLog* log,CScriptHost* bank,const unsigned short* path,const SBankRequest* settings)
--{
-- PKCAutoFile file(owner->Open(path));
-- if(!file.m_pFile){log->AddError()<<"Could not open "<<path;return;}

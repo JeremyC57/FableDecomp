@@ -19,7 +19,7 @@ new=dict(l.rstrip('\n').split('\t')[:2] for l in open(R+'new_names.tsv') if '\t'
 def leaf(f):
     try: m=re.search(r'Leaf:\s*(\S+)',open(f,encoding='latin-1').read()); return m[1] if m else None
     except OSError: return None
-W={0:'plain',1:'strong',2:'pick-any'}; ch=[]; nm=0; miss=[]
+W={0:'plain',1:'strong',2:'pick-any'}; ch=[]; same=[]; nm=0; miss=[]
 for a in open(R+'in.txt').read().split():
     p=subprocess.run(['python3',L+'r/thinp.py',K,a],capture_output=True,text=True).stdout.strip()
     n=R+'e/%s.obj'%(p or a); h=R+'cmp/%s.head.obj'%a
@@ -34,8 +34,14 @@ for a in open(R+'in.txt').read().split():
     if s0 not in H and s1 in H: s0=s1
     if s0 not in H or s1 not in N: miss.append(a+(':head' if s0 not in H else ':new')); continue
     nm+=1
+    same.append('%s %s'%(a,W.get(N[s1],N[s1]))) if H[s0]==N[s1] else None
     if H[s0]!=N[s1]: ch.append((a,W.get(H[s0],H[s0]),W.get(N[s1],N[s1]),'deleting destructor' if s1.startswith(('??_G','??_E')) else ('template member' if '@?$' in s1.split('@@')[0] or s1.startswith(('??1?$','??0?$')) else 'OTHER'),s1))
 for c in ch: print(*c)
+_f=[x for x in (S+'lanes/CB2/extra/'+K+'/HOME_CHANGE.tsv',) if os.path.exists(x)]; _hc={l[:8] for x in _f for l in open(x) if l[:2]=='00'}   # 2026-12-26: the README cites the file, so it has to hold the lines
+_need={c[0] for c in ch if c[3]=='OTHER' and c[1]=='strong'}
+_nm={m[:8] for m in miss}; _x=sorted(_hc-{c[0] for c in ch}-_nm)
+print('HOMECHANGE',K,'without a line',sorted(_need-_hc),'line without a change',_x,'line of a row not measured yet',sorted(_hc&_nm),'-> OK' if not _need-_hc and not _x else '-> STOP')
+print('SAME',*same,sep=';')
 print('measured',nm,'changed',len(ch),'not measured',miss)
 g={}
 for c in ch: g.setdefault((c[1],c[2]),[]).append(c)

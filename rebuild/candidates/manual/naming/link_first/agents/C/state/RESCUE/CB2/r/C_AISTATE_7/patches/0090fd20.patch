@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
-index ba31955..a1874ba 100644
+index ba31955..dfc5fca 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_IsRunnable_0090fd20.cpp
-@@ -13,105 +13,51 @@
+@@ -13,105 +13,52 @@
  // first: right-to-left) so it rides in esi across the world call (three callee-saved registers).
  // Layout local (the engine header flattens the base).
  // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
@@ -34,7 +34,8 @@ index ba31955..a1874ba 100644
 +#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
 +#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
 +#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
 +#define FABLE_RETAIL_CTCVILLAGE
 +#define FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
 +#include "fable_compiler.h"
@@ -145,7 +146,7 @@ index ba31955..a1874ba 100644
 +    CTCVillageMember* member;
 +    return GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member)
 +        && member->GetPVillage() != 0
-+        && member->GetPVillage()->IsTimeToGoToSchool(&GetCreature(), GetWorld(), true)
++        && member->GetPVillage()->IsTimeToGoToSchool(&GetCreature(), PeekWorld(), true)
          && CAIStateGroup_MinionSitOnSeatBase::IsRunnable();
 -}
 \ No newline at end of file

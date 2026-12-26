@@ -104,5 +104,13 @@
 00b320a0	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ
 00b36c00	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
 00b900a0	?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
+009a75a0	??_GCSystemManager@@UAEPAXI@Z
+00a224d0	??_GCNavigatorAStar@@UAEPAXI@Z
+00a2b610	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
+00a44a20	??_GCASuspendableProcess@@UAEPAXI@Z
+00a66ae0	??_GCKeyboard@@UAEPAXI@Z
+00a6c000	??_GCTextureManager@@UAEPAXI@Z
+00b31dc0	??_GCEngineSceneEnumerator@@UAEPAXI@Z
+00b36c20	??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z
 009fc5f0	??0CResourceBank@@QAE@XZ
 00811470	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z

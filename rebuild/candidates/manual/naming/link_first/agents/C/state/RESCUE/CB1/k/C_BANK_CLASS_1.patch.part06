@@ -1,3 +1,29 @@
+- processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
+- processor.m_bNamedTriggers=settings->NamedTriggers;
+- processor.m_option76=settings->Option76;
+- processor.m_option74=settings->Option74;
+- processor.m_option75=settings->Option75;
+- if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
+- processor.Load();
+-}
+-static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CScriptHost* bank)
+-{
+- CBankData data;
+- ReadBankData(file,&data,settings->Chunk,log);
+- if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
+-}
+-// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
+-CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
+-static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CScriptHost* bank,const SBankRequest* settings)
+-{
+- CBankDataOwner data(ReadMetadataData(file));
+- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
+- RunBankProcessor(bank,data.GetChecked(),log,settings);
+-}
+-static void __stdcall LoadBankByFormat(PKCFileManager* owner,CLoadLog* log,CScriptHost* bank,const unsigned short* path,const SBankRequest* settings)
+-{
+- PKCAutoFile file(owner->Open(path));
+- if(!file.m_pFile){log->AddError()<<"Could not open "<<path;return;}
 - char name[256];WideToMultiByte(path,name,256);
 - CString filename(name);CString extension=filename.Right(4);
 - if(extension.CompareNoCase(".lug")==0)ProcessBankEntry(settings,file.GetChecked(),log,bank);
@@ -611,6 +637,55 @@ index 8f96fea619..d219c6e25c 100644
  void CDispatcherA_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("first"); g_a[3] = this; g_a[4] = channel; }  void CDispatcherB_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("second"); g_a[5] = this; g_a[6] = channel; }
  static int Check()
  {
+diff --git a/rebuild/tests/00/c3/CChangingStateComponent_AddChildDynamically_00c31d90_test.cpp b/rebuild/tests/00/c3/CChangingStateComponent_AddChildDynamically_00c31d90_test.cpp
+index 4f6cfdaae9..22fc9128e2 100644
+--- a/rebuild/tests/00/c3/CChangingStateComponent_AddChildDynamically_00c31d90_test.cpp
++++ b/rebuild/tests/00/c3/CChangingStateComponent_AddChildDynamically_00c31d90_test.cpp
+@@ -1,13 +1,31 @@
+-#include "rebuild_abi.h"
++// Behaviour test for 00c31d90: PKCAutoFile::~PKCAutoFile -- closes the held file once; does nothing without a file; neither clears the pointer nor deletes the file
+ #include <cstdio>
+-static int g_called=0;
+-struct CChild { virtual void v0(){} virtual void v1(){} virtual void v2(){} virtual void addChild(){ g_called=1; } };
+-struct CChangingStateComponent { CChild *first; void AddChildDynamically(); };
+-void CChangingStateComponent::AddChildDynamically(){ CChild *c=first; if(c) c->addChild(); }
+-int main(){
+-    CChangingStateComponent h; h.first=0; h.AddChildDynamically();
+-    if(g_called){std::printf("BADNULL\n");return 1;}
+-    CChild ch; h.first=&ch; h.AddChildDynamically();
+-    if(!g_called){std::printf("BADCALL\n");return 1;}
+-    std::printf("ADDCHILD_OK\n"); return 0;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/c3/CChangingStateComponent_AddChildDynamically_00c31d90.cpp"   // the row's own code
++
++static int g_closed = 0, g_other = 0, g_deleted = 0;
++CAudioFile::~CAudioFile() { ++g_deleted; }
++class CTestFile : public CAudioFile {
++public:
++    virtual bool GetSize(unsigned long*) { ++g_other; return false; }
++    virtual bool Read(unsigned long, long, void*, void*, void*, void*) { ++g_other; return false; }
++    virtual unsigned long GetUnitSize() { ++g_other; return 0; }
++    virtual void Close() { ++g_closed; }
++};
++PKCAutoFile::PKCAutoFile(CAudioFile* file) : m_pFile(file) { }
++
++int main()
++{
++    CTestFile file;
++    bool ok;
++    { PKCAutoFile none(0); }
++    ok = g_closed == 0;
++    { PKCAutoFile holder(&file); ok = ok && g_closed == 0; }
++    ok = ok && g_closed == 1;
++    PKCAutoFile kept(&file);
++    kept.PKCAutoFile::~PKCAutoFile();
++    ok = ok && g_closed == 2 && kept.m_pFile == &file && g_other == 0 && g_deleted == 0;
++    kept.m_pFile = 0;   // kept is destroyed again at the end of main
++    if (!ok) { std::printf("00c31d90_TEST FAIL\n"); return 1; }
++    std::printf("00c31d90_TEST PASS\n");
++    return 0;
++}
 diff --git a/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp b/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp
 index 6c441a8040..768814e050 100644
 --- a/rebuild/tests/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp
