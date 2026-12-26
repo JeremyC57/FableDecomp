@@ -1,0 +1,5 @@
+address	name	Ego_r.pdb	FableWin.pdb	Alloc row	other places that store the class table in Fable.exe	MAY list
+008fe65c	??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ	compiler-generated	compiler-generated	00901a49	0x00901A49 ['0x901a61']	missing
+00901a18	??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ	compiler-generated	compiler-generated	00902cb8	0x00902CB8 ['0x902cd0']	missing
+00902873	??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ	compiler-generated	compiler-generated	00902e3b	0x00902E3B ['0x902e53']	missing
+009030b9	??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ	compiler-generated	compiler-generated	009032bc	0x009032BC ['0x9032d4']	missing

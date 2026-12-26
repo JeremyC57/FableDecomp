@@ -34,3 +34,6 @@ main, 2026-12-26 00:46 UTC: 00b239c0 and 00b990b0 (nv/nn/union.rows) are in A's 
 main, 2026-12-26 00:59 UTC: 00bc14e0 (C_NONAME_4) gets one #define line in CB2's table kit C_SHADERTAB_1, which lands first; cut again then.
 main, 2026-12-26 01:24 UTC: E4_VARS_1 has landed (974c7c2a27); 00b239c0 and 00b990b0 are free again.
 main, 2026-12-26 01:40 UTC: rows of A's kit E4_CALLS_1 (see the claims file) leave your lists: 18 of nv/nn/union.rows. Cut again after it has landed; check with $S/research/e4chk.sh E4_CALLS_1.
+2026-12-26T02:35Z E4_VARS_2 (A/ED4) changes these rows, take them out of your drafts and plans: 004b7980 00995f50 00998250 006e28a0 006e28d0 006e7820 and 004c0560 00665860 006e2dc0 0070d940 00830150 0083b3e0 0095b020 0098ec40 0098ec70 0098ec90 0098f350 00991450 009ce050 00a36140 00a36350 00b6dc40 00be06b0 00cd5170. The rows that stay with C (00404720 009eb2c0 004a6e30 004be170 004be2c0) use the PDB variable names of A's log entry of 26 Dec 02:28.
+2026-12-26T02:47Z 0070fe30 goes to A (E4_VARS_2) as well.
+- ED4 (A) took 26 Dec: rows of /tmp/claude-0/s/912842151751/scratchpad/research/ed4q.txt incl. engine/CEngineInternalPrimitiveBase.h switch; leave them out of name kits

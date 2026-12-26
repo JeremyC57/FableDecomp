@@ -1,0 +1,108 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h b/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h
+index 6657859..aa9d255 100644
+--- a/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h
++++ b/rebuild/include/engine/CAIStateGroup_JackOfBladesBase.h
+@@ -16,6 +16,11 @@
+ class CThingCreatureBase;
+ // Original Ego_r full base/fields; native STLport vector12 replaces donor16.
+ class CAIStateGroup_JackOfBladesBase:public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE_CTOR_INLINE
++public:
++    // Opt-in (account C, 2026-12-26; row 0x00902FE8), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
++    CAIStateGroup_JackOfBladesBase() { }
++#endif
+ #ifdef FABLE_RETAIL_JACK_SETUPARENA_PASS23
+ public:
+  virtual void Initialise(CAIBrain&,CThingAICreature&,long,EScriptAIPriority,const CCharString&);
+diff --git a/rebuild/include/engine/CAIStateGroup_MinionBehaviourCrowdBase.h b/rebuild/include/engine/CAIStateGroup_MinionBehaviourCrowdBase.h
+index c6fd150..ef64ec2 100644
+--- a/rebuild/include/engine/CAIStateGroup_MinionBehaviourCrowdBase.h
++++ b/rebuild/include/engine/CAIStateGroup_MinionBehaviourCrowdBase.h
+@@ -16,7 +16,9 @@ class CVillageTaskCrowd;
+ class CMessageEvent;
+ class CAIStateGroup_MinionBehaviourCrowdBase : public CAIStateGroupBase {
+ public:
+-#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONBEHAVIOURCROWDBASE_R1_IMPLICIT_CTOR   // agent BEH9 (row 0x00902E3B Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONBEHAVIOURCROWDBASE_CTOR_INLINE   // opt-in (account C, 2026-12-26; row 0x009009EA), off by default: no Alloc factory, so the body is written
++    CAIStateGroup_MinionBehaviourCrowdBase() { }
++#elif !defined(FABLE_RETAIL_CAISTATEGROUP_MINIONBEHAVIOURCROWDBASE_R1_IMPLICIT_CTOR)   // agent BEH9 (row 0x00902E3B Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
+     CAIStateGroup_MinionBehaviourCrowdBase();
+ #endif
+     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority,
+diff --git a/rebuild/include/engine/CAIStateGroup_ServeFood.h b/rebuild/include/engine/CAIStateGroup_ServeFood.h
+index 2fe0a48..5e72bb7 100644
+--- a/rebuild/include/engine/CAIStateGroup_ServeFood.h
++++ b/rebuild/include/engine/CAIStateGroup_ServeFood.h
+@@ -23,6 +23,11 @@ class CThingBuilding;
+ class CWorld;
+ #pragma pack(push, 1)
+ class CAIStateGroup_ServeFood : public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_CTOR_INLINE
++public:
++    // Opt-in (account C, 2026-12-26; row 0x008FE616), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
++    CAIStateGroup_ServeFood() { }
++#endif
+ protected:
+     virtual void OnReplace();                                             // slot 10 0x009239C0 ?OnReplace@CAIStateGroup_ServeFood@@MAEXXZ
+     virtual bool IsRunnable();                                            // slot 11 0x00923070 ?IsRunnable@CAIStateGroup_ServeFood@@MAE_NXZ
+diff --git a/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h b/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h
+index b82dde7..ff6f539 100644
+--- a/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h
++++ b/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h
+@@ -16,6 +16,11 @@
+ // layout below stays the default.
+ class CThingCreatureBase;
+ class CAIStateGroup_VersusEnemyBase : public CAIStateGroupBase {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_CTOR_INLINE
++public:
++    // Opt-in (account C, 2026-12-26; row 0x009013FA), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
++    CAIStateGroup_VersusEnemyBase() { }
++#endif
+ protected:
+ #ifdef FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29
+     virtual bool IsStillRunnable();
+diff --git a/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h b/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
+index 87ff124..d0f40ba 100644
+--- a/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
++++ b/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
+@@ -50,8 +50,10 @@ private:
+     // default constructor 0x0090143E ??0CAIStateGroup_VersusScorpionKing@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+     // ?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902BA2): both PDBs mark the constructor compiler-generated, so the class declares none
+     // R1: compiler-generated in Ego_r + FableWin
+     CAIStateGroup_VersusScorpionKing();                                   // 0x0090143E
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
+ };
+diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+new file mode 100644
+index 0000000..ef88941
+--- /dev/null
++++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+@@ -0,0 +1,24 @@
++// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
++// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
++// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
++// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
++// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
++// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
++#error define FABLE_SPEED_DELETING_DTOR_ITEM first
++#endif
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
++class FABLE_SPEED_DELETING_DTOR_ITEM;
++#endif
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
++FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
++#undef FABLE_SPEED_DELETING_DTOR_ITEM
++#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED

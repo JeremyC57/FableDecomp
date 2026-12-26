@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_Alloc_00902d95.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_Alloc_00902d95.cpp
+index f69dae6..7f72d00 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_Alloc_00902d95.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_Alloc_00902d95.cpp
+@@ -17,6 +17,10 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEAT_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITOUTSIDE_VIRTUAL_MODEL
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_MinionSitOutside.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionSitOutside::Alloc()

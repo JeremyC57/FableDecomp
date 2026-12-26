@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00415c10	C_CTORBODY_1	self	self	hand_port	??0CAFile@@QAE@XZ	00415c10	
+0063ec80	C_CTORBODY_1	self	self	hand_port	??0CPlane@@QAE@XZ	0063ec80	
+00aab980	C_CTORBODY_1	self	self	hand_port	??0CASoundEmitter@@QAE@XZ	00aab980	
+00aac530	C_CTORBODY_1	self	self	hand_port	??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z	00aac530	
+00aacf40	C_CTORBODY_1	self	self	hand_port	??0CASoundReceiver@@QAE@XZ	00aacf40	
+00aad020	C_CTORBODY_1	self	self	hand_port	??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z	00aad020	
+00becba0	C_CTORBODY_1	self	self	hand_port	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	00becba0	
+00bed440	C_CTORBODY_1	self	self	hand_port	??0CCompositeSurfaceInfo@@QAE@XZ	00bed440	
+00c3f600	C_CTORBODY_1	self	self	hand_port	??0CSalSwVoice@@QAE@XZ	00c3f600	
+00c3f760	C_CTORBODY_1	self	self	hand_port	??0CSalSw2DVoice@@QAE@XZ	00c3f760	
+00c564c0	C_CTORBODY_1	self	self	hand_port	??0CSalOpenAL3DVoice@@QAE@XZ	00c564c0	
+00c56810	C_CTORBODY_1	self	self	hand_port	??0CSalOpenAL2DVoice@@QAE@XZ	00c56810	
+00c56860	C_CTORBODY_1	self	self	hand_port	?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	00c56860	
+00c56cd0	C_CTORBODY_1	self	self	hand_port	?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	00c56cd0	
+00c596a0	C_CTORBODY_1	self	self	hand_port	??0CSalVoice@@QAE@XZ	00c596a0	
+00c59ba0	C_CTORBODY_1	self	self	hand_port	??0CSalBaseVoice@@QAE@XZ	00c59ba0	
+01215220	C_CTORBODY_1	self	self	hand_port	??0CSalSw2DVoice@@QAE@XZ	01215220	
+01216270	C_CTORBODY_1	self	self	hand_port	?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	01216270	
+01216290	C_CTORBODY_1	self	self	hand_port	?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	01216290	

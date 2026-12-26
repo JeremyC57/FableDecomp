@@ -1,0 +1,6 @@
+0098de90	?Dtor@CShaderRenderManager@@QAEXXZ	??1CShaderRenderManager@@UAE@XZ	0098abf0
+00a5d510	??0CVertexShader@@QAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z	??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z	00a63020
+00a63020	??_7CVertexShaderConstructorView@@6B@	??_7CVertexShader@@6B@	0129b3d0
+00b7ee60	?Dtor@CEngineWaterRenderer@@QAEXXZ	??1CEngineWaterRenderer@@UAE@XZ	00b71880
+00bdaec0	?Override_00bdaf60@CMulti_00bdaf60@@UAEXXZ	??_ECEngineLandscapeMemoryManager@@UAEPAXI@Z	00bdaf60
+00bdaf60	?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z	??1CEngineLandscapeMemoryManager@@UAE@XZ	00bd9ed0

@@ -1,6 +1,6 @@
 # C_EVENT_LISTS_1: the lists, the atmosphere class and the visitors of the atmosphere system write whole class tables
 
-Account C link-first kit, 98 rows. 76 are edited. 22 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 133 rows. 95 are edited. 38 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -10,6 +10,8 @@ The atmosphere system of the audio library (libpk) keeps the sound atmospheres o
 - **`CSoundAtmosList`** (0x012B29B0, 17 slots), at +0x10 of the system, holds the atmospheres. It has no key.
 - **`CSoundAtmosBankChannelList`** (0x012B28D8, 18 slots), at +0x40 of the system, holds the channels of all atmospheres by the bank of their driver group.
 - **`CSoundAtmosChannelList`** (0x012B46B8, 17 slots), at +0x08 of an atmosphere, holds the channels of that atmosphere. It has no key.
+- **`CFlagOverride`** (0x012B4630) implements `LHA::CMixerConfiguration` (0x012B2828): `SetGainFaderSend`, `SetPitchFaderSend` and the destructor.
+- **`LHA::CAtmos`** (0x012B463C) has seven pure slots and a destructor.
 - **Three visitors** carry the update of each frame: `CAtmosUpdateVisitor` (0x012B283C, on `CAtmosVisitor` 0x012B2834) goes over the atmospheres, `CAtmosChannelUpdateVisitor` (0x012B4664) over the channels of one atmosphere.
 
 ## The class tables
@@ -18,9 +20,9 @@ Each table was read from Fable.exe, slot by slot; it ends before the first word 
 
 | Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
 |---|---|---|---|---|---|
-| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C15150 0x00C15160 0x00C15170 0x00C15270 0x00C15290 0x00C15380 0x00C15440 0x00C154F0 0x00C15660 0x00C158A0 0x00C158E0 0x00C15900 0x00C15950 0x00C159A0 0x00C159F0 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2CFE0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
+| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C147D0 0x00C15150 0x00C15160 0x00C15170 0x00C15270 0x00C15290 0x00C15380 0x00C15440 0x00C154F0 0x00C15660 0x00C158A0 0x00C158E0 0x00C15900 0x00C15950 0x00C159A0 0x00C159F0 0x00C2C700 0x00C2C710 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2CFE0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
 | `CVtable_012b1c90` | 0x012B1C90 | 2 | 1,2 | 2 | 0x00C153A0 0x00C153F0 0x00C15420 0x00C15450 0x00C154A0 0x00C154D0 |
-| `LHA::CMixerConfiguration` | 0x012B2828 | 3 | 1,3 | 3 | 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
+| `LHA::CMixerConfiguration` | 0x012B2828 | 3 | 1,3 | 3 | 0x00C147B0 0x00C147D0 0x00C2C6B0 0x00C2C6E0 0x00C2C700 0x00C2C710 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
 | `CAtmosVisitor` | 0x012B2834 | 2 | 1 | 2 | 0x00C14D80 0x00C15100 0x00C15110 0x00C15130 |
 | `CAtmosUpdateVisitor` | 0x012B283C | 2 | 1 | 2 | 0x00C14D80 0x00C15100 0x00C15110 |
 | `PKCTRList<CSoundAtmos>` | 0x012B2888 | 16 | not on the list | 16 | 0x00C15290 0x00C15380 0x00C15440 0x00C158A0 0x00C15900 0x00C15950 0x00C159F0 |
@@ -30,12 +32,13 @@ Each table was read from Fable.exe, slot by slot; it ends before the first word 
 | `PKCTRUnkeyedList<CSoundAtmos>` | 0x012B2920 | 17 | not on the list | 17 | 0x00C15440 0x00C158A0 0x00C15900 0x00C15950 0x00C159F0 |
 | `PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>` | 0x012B2968 | 18 | not on the list | 18 | 0x00C15170 0x00C154F0 0x00C15660 0x00C158E0 0x00C159A0 |
 | `CSoundAtmosList` | 0x012B29B0 | 17 | 1 | 17 | 0x00C15440 0x00C158A0 0x00C15900 0x00C15950 0x00C159F0 |
-| `LHA::CAtmos` | 0x012B463C | 8 | 1 | 8 | 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
+| `CFlagOverride` | 0x012B4630 | 3 | 1 | 3 | 0x00C147B0 0x00C2C6B0 0x00C2C6E0 |
+| `LHA::CAtmos` | 0x012B463C | 8 | 1 | 8 | 0x00C147D0 0x00C2C700 0x00C2C710 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
 | `CVtable_012b465c` | 0x012B465C | 2 | 1,2 | 2 | 0x00C2CB80 0x00C2CD40 0x00C2CD50 |
 | `CAtmosChannelUpdateVisitor` | 0x012B4664 | 2 | 1 | 2 | 0x00C2CB80 0x00C2CD40 0x00C2CD50 |
-| `PKCTRUnkeyedList<CSoundAtmosChannel>` | 0x012B4670 | 17 | not on the list | 17 | 0x00C2CBD0 0x00C2CD90 0x00C2CFC0 0x00C2CFE0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
-| `CSoundAtmosChannelList` | 0x012B46B8 | 17 | 12,17 | 17 | 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2CFE0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
-| `CSoundAtmos` | 0x012B46FC | 8 | not on the list | 8 | 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
+| `PKCTRUnkeyedList<CSoundAtmosChannel>` | 0x012B4670 | 17 | not on the list | 17 | 0x00C147D0 0x00C2C700 0x00C2C710 0x00C2CBD0 0x00C2CD90 0x00C2CFC0 0x00C2CFE0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
+| `CSoundAtmosChannelList` | 0x012B46B8 | 17 | 12,17 | 17 | 0x00C147D0 0x00C2C700 0x00C2C710 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2CFE0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
+| `CSoundAtmos` | 0x012B46FC | 8 | not on the list | 8 | 0x00C147D0 0x00C2C700 0x00C2C710 0x00C2CBD0 0x00C2CC60 0x00C2CD90 0x00C2CFC0 0x00C2D030 0x00C2D080 0x00C2D0A0 |
 
 The deleting destructor's slot holds a `??_E` name in our objects and the deleting destructor in Fable.exe: VC7.1 writes the table that way and the linker takes the `??_G` function for it.
 
@@ -53,6 +56,7 @@ Slots:
 - `PKCTRUnkeyedList<CSoundAtmos>` 0x012B2920: 0 0x00C15710, 1 0x00C15730, 2 0x00C15740, 3 0x00C157F0, 4 0x00C158A0, 5 0x00C152B0, 6 0x00C152C0, 7 0x00C152D0, 8 0x00C152F0, 9 0x00C15310, 10 0x00C15450, 11 0x00C15330, 12 0x00C15340, 13 0x00C15350, 14 0x00C15360, 15 0x00C15370, 16 0x00C156A0
 - `PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>` 0x012B2968: 0 0x00C155D0, 1 0x00C155F0, 2 0x00C15620, 3 0x00C15640, 4 0x00C158E0, 5 0x00C151A0, 6 0x00C151B0, 7 0x00C151C0, 8 0x00C151E0, 9 0x00C15200, 10 0x00C153A0, 11 0x00C15220, 12 0x00C15230, 13 0x00C15240, 14 0x00C15250, 15 0x00C15260, 16 0x00C15540, 17 0x00C155B0
 - `CSoundAtmosList` 0x012B29B0: 0 0x00C15710, 1 0x00C15730, 2 0x00C15740, 3 0x00C157F0, 4 0x00C159F0, 5 0x00C152B0, 6 0x00C152C0, 7 0x00C152D0, 8 0x00C152F0, 9 0x00C15310, 10 0x00C15450, 11 0x00C15330, 12 0x00C15340, 13 0x00C15350, 14 0x00C15360, 15 0x00C15370, 16 0x00C156A0
+- `CFlagOverride` 0x012B4630: 0 0x00C2C590, 1 0x00C2C600, 2 0x00C2C6E0
 - `LHA::CAtmos` 0x012B463C: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00BFEA08, 5 0x00BFEA08, 6 0x00BFEA08, 7 0x00C2C710
 - `CVtable_012b465c` 0x012B465C: 0 0x00BFEA08, 1 0x00C2CD70
 - `CAtmosChannelUpdateVisitor` 0x012B4664: 0 0x00C2C740, 1 0x00C2CD50
@@ -64,16 +68,15 @@ Slots:
 
 - 0x012B1AB0: 0x00C473F0
 - 0x012B1C90: 0x00C0A100
-- 0x012B2828: 0x00C2C6B0
-- 0x012B463C: 0x00C2C710
 - 0x012B465C: 0x00C2CD70
 
-The system itself, its constructor 0x00C14E40 and destructor 0x00C14F90 with the table 0x012B29F8, the channel class and the interfaces are rows of C_ATMOS_1, which lands directly after this kit.
+The system itself, its constructor 0x00C14E40 and destructor 0x00C14F90 with the table 0x012B29F8, and the channel class with 0x012B53B0 and 0x012B53A0 are rows of C_ATMOS_1, which lands directly after this kit.
 
 ## What changes in the code
 
-- **One header for the family.** All 98 rows work on libpk/CSoundAtmos.h. The three lists stand there on the templates `PKCTRUnkeyedList` and `PKCTRMultiKeyedList` with their real container, so VC7.1 writes their tables and those of the bases.
+- **One header for the family.** All rows work on libpk/CSoundAtmos.h. The three lists stand there on the templates `PKCTRUnkeyedList` and `PKCTRMultiKeyedList` with their real container, so VC7.1 writes their tables and those of the bases.
 - **Which of two equal functions is whose.** ~PKCTRList, ~PKCTRUnkeyedList and ~PKCTRMultiKeyedList have the same seven bytes. The deleting destructor that calls each, and the class table that holds that deleting destructor, tell them apart: 0x00C15150 from 0x00C15270 (table 0x012B2848), 0x00C15170 from 0x00C158E0 (0x012B2968), 0x00C15440 from 0x00C158A0 (0x012B2920), 0x00C2CD90 from 0x00C2CFC0 (0x012B4670).
+- **The slots of the atmosphere.** 0x00C2C750, 0x00C2C7E0, 0x00C2CAD0, 0x00C2C970, 0x00C2C9D0, 0x00C2C730 and 0x00C2CA40 are slots 0 to 6 of 0x012B46FC, under the names of `LHA::CAtmos`; at HEAD they stood on classes of the combat system. `AddToMapSystem` 0x00C2CA40 calls `CResourceRegistry::AddEntry` 0x00C2A490 and `Play` 0x00C2CAD0 calls `CInstanceRegistry::CreateInstance` 0x00C2BB10; these two stood on the game classes `CTCPropertyContainer` and `CTCMapwho` and are in the kit too.
 - **The two error functions** of a list without a key, 0x00C15740 and 0x00C157F0 (and 0x00C2CE60, 0x00C2CF10 for the channel list), were "NScript" functions at HEAD. They are `IsKeyEqual` and `IsKeyLess` of `PKCTRUnkeyedList`: slots 2 and 3 of their tables, and their text says that a key object cannot be resolved.
 - **The visitors.** `PKCDeferredBank::UpdateAtmospheres` 0x00C14D80 and `CSoundAtmos::UpdateChannels` 0x00C2CB80 build a visitor and send it over the list. Both were "activators" at HEAD. The three visitor classes stand in the new header libpk/CAtmosVisitors.h. 0x00C2CB80's visitor derives from `CVtable_012b465c` of libpk/CAllocateVisitor.h, the class that the landed visitors of the same table use.
 
@@ -91,12 +94,111 @@ HOME_CHANGE.tsv has nine lines (A's lists of 2026-12-23 and 2026-12-26 01:32 UTC
 | 0x00C15740 0x00C157F0 | `PKCTRUnkeyedList<CSoundAtmos>::IsKeyEqual`, `IsKeyLess` | members of a class template; they load the file name `...\libpk\PKCTRList.h` (0x012B1D14), and nothing calls them: the only references are slots 2 and 3 of 0x012B2920 and 0x012B29B0 |
 | 0x00C2CE60 0x00C2CF10 | the same of `PKCTRUnkeyedList<CSoundAtmosChannel>` | the same text; slots 2 and 3 of 0x012B4670 and 0x012B46B8 |
 
+## The tests
+
+84 tests change. "HEAD" says what the test was before:
+
+- **A**, 24 rows: it had no check; it created an object at most and printed the pass text.
+- **B**, 54 rows: it held a copy of the function on classes of its own and checked that copy, not the row.
+- **C**, 6 rows: it ran the code of the row already.
+
+A new test includes the row's file and calls the row's function; the functions that one calls are recorders in the test. What the old test asked of the function is asked again, now of the row itself. The pass text is the one in the catalog.
+
+| Row | HEAD | What the test checks now |
+|---|---|---|
+| 0x00C08B80 | C | as before; only a small class PKCDeferredBank is added, which the shared header no longer gives to this test |
+| 0x00C147B0 | A | through its slot the destructor runs, and the object is freed only when it is deleted |
+| 0x00C147D0 | A | the destructor leaves another class table behind and touches nothing else |
+| 0x00C15150 | A | PKCTRList<CSoundAtmosChannel>: the destructor leaves another class table behind and touches nothing else |
+| 0x00C15160 | A | PKCTRList<CSoundAtmos>: the destructor leaves another class table behind and touches nothing else |
+| 0x00C15170 | A | the destructor leaves another class table behind and touches nothing else |
+| 0x00C151A0 | A | PKCTRList<CSoundAtmosChannel>::MorphToArray makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C151B0 | A | PKCTRList<CSoundAtmosChannel>::MorphToTree makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C151C0 | A | PKCTRList<CSoundAtmosChannel>::Find makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C151E0 | A | PKCTRList<CSoundAtmosChannel>::Remove makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15200 | A | PKCTRList<CSoundAtmosChannel>::Add makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15220 | B | PKCTRList<CSoundAtmosChannel>::GetFirst makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15230 | B | PKCTRList<CSoundAtmosChannel>::GetLast makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15240 | B | PKCTRList<CSoundAtmosChannel>::GetItemByIndex makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15250 | B | PKCTRList<CSoundAtmosChannel>::Reserve makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15260 | B | PKCTRList<CSoundAtmosChannel>::GetCount makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15270 | A | PKCTRList<CSoundAtmosChannel>: through slot 4 the destructor runs, and the object is freed only when it is deleted |
+| 0x00C15290 | B | PKCTRList<CSoundAtmos>: the constructor keeps the container it is given at +4 and calls nothing on it |
+| 0x00C152B0 | C | PKCTRList<CSoundAtmos>::MorphToArray makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C152C0 | C | PKCTRList<CSoundAtmos>::MorphToTree makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C152D0 | C | PKCTRList<CSoundAtmos>::Find makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C152F0 | C | PKCTRList<CSoundAtmos>::Remove makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15310 | C | PKCTRList<CSoundAtmos>::Add makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15330 | B | PKCTRList<CSoundAtmos>::GetFirst makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15340 | B | PKCTRList<CSoundAtmos>::GetLast makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15350 | B | PKCTRList<CSoundAtmos>::GetItemByIndex makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15360 | B | PKCTRList<CSoundAtmos>::Reserve makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15370 | B | PKCTRList<CSoundAtmos>::GetCount makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back |
+| 0x00C15380 | B | PKCTRList<CSoundAtmos>: through slot 4 the destructor runs, and the object is freed only when it is deleted |
+| 0x00C153A0 | B | PKCTRList<CSoundAtmosChannel>: ForEach sends an adapter through the container, and the caller's visitor gets the item itself |
+| 0x00C153F0 | B | PKCTRList<CSoundAtmosChannel>: the adapter's destructor leaves the table of its base behind and touches nothing else |
+| 0x00C15400 | B | PKCTRList<CSoundAtmosChannel>: the adapter hands the visitor the item, not the container's entry |
+| 0x00C15420 | B | PKCTRList<CSoundAtmosChannel>: through slot 1 the adapter's destructor runs, and the block is freed only when it is deleted |
+| 0x00C15440 | A | the destructor leaves another class table behind and touches nothing else |
+| 0x00C15450 | B | PKCTRList<CSoundAtmos>: ForEach sends an adapter through the container, and the caller's visitor gets the item itself |
+| 0x00C154A0 | B | PKCTRList<CSoundAtmos>: the adapter's destructor leaves the table of its base behind and touches nothing else |
+| 0x00C154B0 | B | PKCTRList<CSoundAtmos>: the adapter hands the visitor the item, not the container's entry |
+| 0x00C154D0 | B | PKCTRList<CSoundAtmos>: through slot 1 the adapter's destructor runs, and the block is freed only when it is deleted |
+| 0x00C154F0 | B | the destructor destroys the tree at +8 and frees nothing |
+| 0x00C15540 | B | TransferAllFrom reserves room for both counts, moves every channel over in order and leaves the source empty |
+| 0x00C155B0 | A | the container is asked with the list and the address of the key, and its answer comes back |
+| 0x00C155D0 | A | two channels are equal only when they are one object, also when they play one bank |
+| 0x00C155F0 | B | channels are in the order of their banks, unsigned, and those of one bank in the order of their addresses |
+| 0x00C15620 | B | the key is a pointer to a bank; it matches the channels of that bank |
+| 0x00C15640 | B | the key is below a channel when its bank is, as unsigned numbers |
+| 0x00C15660 | A | through slot 4 the list is destroyed, and it is freed only when it is deleted |
+| 0x00C156A0 | B | TransferAllFrom reserves room for both counts, moves every item over in order and leaves the source empty |
+| 0x00C15710 | A | two entries are equal only when they are one object |
+| 0x00C15730 | A | the order is that of the addresses, as unsigned numbers |
+| 0x00C15740 | B | asking an unkeyed list for a key gives 0 after the message with file and line 39 and one debugger break; the message goes to the hook when there is one |
+| 0x00C157F0 | B | asking an unkeyed list for a key gives 0 after the message with file and line 44 and one debugger break; the message goes to the hook when there is one |
+| 0x00C158A0 | A | through slot 4 the destructor runs, and the object is freed only when it is deleted |
+| 0x00C158E0 | B | through slot 4 the destructor runs, and the object is freed only when it is deleted |
+| 0x00C15900 | B | the base gets the container at +8, which is built with the allocator |
+| 0x00C15950 | B | the destructor destroys the tree at +8 and frees nothing |
+| 0x00C159A0 | B | the base gets the container at +8, which is built with the allocator |
+| 0x00C159F0 | B | through slot 4 the list is destroyed, and it is freed only when it is deleted |
+| 0x00C2C590 | B | SetGainFaderSend hands the fader, the state and its own two words to SetMaskBit16, under the lock |
+| 0x00C2C600 | B | SetPitchFaderSend hands the fader, the state and its own two words to SetMaskBit8, under the lock |
+| 0x00C2C6B0 | B | the constructor clears the four words at +4 to +0xa and nothing behind them |
+| 0x00C2C6E0 | B | through its slot the destructor runs, and the object is freed only when it is deleted |
+| 0x00C2C700 | A | the destructor leaves another class table behind and touches nothing else |
+| 0x00C2C710 | A | through its slot the destructor runs, and the object is freed only when it is deleted |
+| 0x00C2C730 | A | the mixer settings are the member at +0x38 |
+| 0x00C2C750 | B | DeleteMe asks the system, under the lock, to delete this atmosphere |
+| 0x00C2C7E0 | B | no bank or an unknown group gives 0 and makes nothing; a known one gives a new channel that both parts of the system hear of, under the lock |
+| 0x00C2C8F0 | B | both parts of the system hear of the channel before it is destroyed and freed, all under the lock |
+| 0x00C2C970 | B | the count is that of the atmosphere's own channel list, read under the lock |
+| 0x00C2C9D0 | B | the channel comes from the atmosphere's own list by its index, under the lock |
+| 0x00C2CA40 | B | the map system gets the atmosphere, the id, the last value and then the other four in order; its answer comes back |
+| 0x00C2CAD0 | B | each call takes the next handle of the event manager and passes a copy of the position; the answer comes back |
+| 0x00C2CBD0 | B | a new atmosphere knows its system, has a list without channels and mixer settings, and is in the system's list; the steps, their order and the system read last; with exceptions also the unwinding |
+| 0x00C2CC60 | B | the destructor deletes every channel that is left, takes the atmosphere out of the system's list and destroys its own list |
+| 0x00C2CD90 | A | the destructor leaves another class table behind and touches nothing else |
+| 0x00C2CDC0 | B | TransferAllFrom reserves room for both counts, moves every channel over in order and leaves the source empty |
+| 0x00C2CE30 | A | two entries are equal only when they are one object |
+| 0x00C2CE50 | A | the order is that of the addresses, as unsigned numbers |
+| 0x00C2CE60 | B | asking an unkeyed list for a key gives 0 after the message with file and line 39 and one debugger break; the message goes to the hook when there is one |
+| 0x00C2CF10 | B | asking an unkeyed list for a key gives 0 after the message with file and line 44 and one debugger break; the message goes to the hook when there is one |
+| 0x00C2CFC0 | B | through slot 4 the destructor runs, and the object is freed only when it is deleted |
+| 0x00C2CFE0 | B | the base gets the container at +8, which is built with the allocator |
+| 0x00C2D030 | B | the destructor destroys the tree at +8 and frees nothing |
+| 0x00C2D080 | B | through slot 4 the list is destroyed, and it is freed only when it is deleted |
+| 0x00C2D0A0 | B | through slot 7 the destructor runs, and the object is freed only when it is deleted |
+
+
 ## Names
 
 `LHA::CAtmos` and `LHA::CMixerConfiguration` and the names of their slots come from the class records of FableWin.pdb and Ego_r.pdb. libpk itself has no PDB record and no RTTI, so the names of its own classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. `CSoundAtmos` follows the pattern of the library, where `CSoundSystem` implements `LHA::CSystem`; the game's own `CSoundAtmosLH` is another class. The class name `PKCDeferredBank` for the system stays, by the owner's decision of 2026-11-01. No address has two names, and no name stands on two addresses.
 
 Renamed functions of the kit:
 
+- 0x00C147B0 `LHA::CMixerConfiguration::`scalar_deleting_destructor'` (at HEAD `??_GCVtable_012b2828@@UAEPAXI@Z`)
 - 0x00C14D70 `CAtmosUpdateVisitor::Visit` (at HEAD `?sub_00c14d70@CClass_00c14d70@@UAEXPAUCObject_00c2cb80@@@Z`)
 - 0x00C14D80 `PKCDeferredBank::UpdateAtmospheres` (at HEAD `?OnActivate@CActivator_00c14d80@@QAEXXZ`)
 - 0x00C15100 `CAtmosUpdateVisitor::~CAtmosUpdateVisitor` (at HEAD `??1T@@QAE@XZ`)
@@ -156,7 +258,22 @@ Renamed functions of the kit:
 - 0x00C15950 `CSoundAtmosList::~CSoundAtmosList` (at HEAD `??1CVtable_012b29b0@@QAE@XZ`)
 - 0x00C159A0 `CSoundAtmosBankChannelList::CSoundAtmosBankChannelList` (at HEAD `??0CVtable_012b28d8@@QAE@PAX@Z`)
 - 0x00C159F0 `CSoundAtmosList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2A490 `CResourceRegistry::AddProperty` (at HEAD `?AddProperty@CTCPropertyContainer_00c2a490@@QAEJPAXJJ0000@Z`)
+- 0x00C2BB10 `CInstanceRegistry::CreateInstance` (at HEAD `?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z`)
+- 0x00C2C590 `CFlagOverride::SetGainFaderSend` (at HEAD `?GetLeafDataFromWindow@CTCCameraPointFixedPoint_00c2c590@@QAEXPAX_N@Z`)
+- 0x00C2C600 `CFlagOverride::SetPitchFaderSend` (at HEAD `?GetLeafDataFromWindow@CTCCameraPointFixedPoint_00c2c600@@QAEXPAX_N@Z`)
+- 0x00C2C6E0 `CFlagOverride::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2C700 `LHA::CAtmos::~CAtmos` (at HEAD `??1CScriptRoot@@UAE@XZ`)
+- 0x00C2C710 `LHA::CAtmos::`scalar_deleting_destructor'` (at HEAD `??_GCVtable_012b463c@@UAEPAXI@Z`)
+- 0x00C2C730 `CSoundAtmos::GetMixerConfiguration` (at HEAD `?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ`)
 - 0x00C2C740 `CAtmosChannelUpdateVisitor::Visit` (at HEAD `?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z`)
+- 0x00C2C750 `CSoundAtmos::DeleteMe` (at HEAD `?Register@CParticleProgram_00c2c750@@QAEXXZ`)
+- 0x00C2C7E0 `CSoundAtmos::NewChannel` (at HEAD `?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z`)
+- 0x00C2C8F0 `CSoundAtmos::DeleteChannel` (at HEAD `?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z`)
+- 0x00C2C970 `CSoundAtmos::GetChannelCount` (at HEAD `?Query@CHTE_Executioner_00c2c970@@QAEJXZ`)
+- 0x00C2C9D0 `CSoundAtmos::GetChannel` (at HEAD `?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z`)
+- 0x00C2CA40 `CSoundAtmos::AddToMapSystem` (at HEAD `?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z`)
+- 0x00C2CAD0 `CSoundAtmos::Play` (at HEAD `?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z`)
 - 0x00C2CB80 `CSoundAtmos::UpdateChannels` (at HEAD `?OnActivate@CActivator_00c2cb80@@QAEXXZ`)
 - 0x00C2CBD0 `CSoundAtmos::CSoundAtmos` (at HEAD `??0CEventScript@@QAE@PAUCScriptOwner@@@Z`)
 - 0x00C2CC60 `CSoundAtmos::~CSoundAtmos` (at HEAD `??1CEventScript@@UAE@XZ`)
@@ -178,6 +295,8 @@ Renamed functions of the kit:
 
 New: libpk/CAtmosVisitors.h (the three visitors).
 
+Changed: libpk/CSoundSystemOwner.h without a switch. Its own two-member model of `PKCDeferredBank` goes, because the same class stands whole in libpk/CSoundAtmos.h and one file cannot include both (0x00C2CAD0 needs both headers). The header had no layout check for that model; the whole class has one (`sizeof` 0xA4, the size of the old model too). 168 landed rows include the header, directly or through other headers of libpk; one of them, 0x00C08B80, is edited by this kit, and the objects of the other 167 are the same before and after (`objcmp.py`: sections, bytes and relocation targets). The line numbers stay.
+
 Changed: libpk/CSoundAtmos.h without a switch. It is included by the rows of this family and by libpk/CSoundEmitter.h only: the lists stand on the list templates, the channel class stands before the lists, the system gets its constructor, its destructor and all 18 slots, and the two registries move to libpk/CResourceRegistry.h, which C_PKTABLES_3 lands. A new switch, FABLE_RETAIL_FLAG_OVERRIDE_DESTRUCTOR_INLINE, is off by default. libpk/LHA_CChannel.h gets FABLE_RETAIL_LHA_CCHANNEL_MIXER, off by default: the result type of slot 2 as in the class records of both PDBs. Every row that includes one of the two is in the check of the includers.
 
 The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2 and C_PKTABLES_3, which land before it.
@@ -186,15 +305,15 @@ The new headers stood in a local commit for the build only (`add` lines in FILES
 
 ## Compiler flags
 
-11 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C15100, 0x00C15110, 0x00C15170, 0x00C15440, 0x00C15660, 0x00C158A0, 0x00C158E0, 0x00C159F0, 0x00C2CD40, 0x00C2CD50, 0x00C2CFC0.
+15 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C147B0, 0x00C15100, 0x00C15110, 0x00C15170, 0x00C15440, 0x00C15660, 0x00C158A0, 0x00C158E0, 0x00C159F0, 0x00C2C6B0, 0x00C2C6E0, 0x00C2C710, 0x00C2CD40, 0x00C2CD50, 0x00C2CFC0.
 
-Eleven rows get the flags /O2 /Oy /W3 /EHsc of the file they include (CATALOG_EDITS.tsv; A's yes of 2026-12-26 01:32 UTC). None has a frame of its own; the ties are read in Fable.exe: 0x00C15100, 0x00C15170, 0x00C15440 and 0x00C2CD40 are called from unwind code; 0x00C15110, 0x00C158E0, 0x00C158A0 and 0x00C2CD50 call these four; 0x00C15660 and 0x00C159F0 call 0x00C154F0 and 0x00C15950, which have a frame; 0x00C2CFC0 calls 0x00C2CD90, which has the flag at HEAD.
+Fifteen rows get the flags /O2 /Oy /W3 /EHsc of the file they include (CATALOG_EDITS.tsv; A's yes of 2026-12-26, 01:32 and 01:58 UTC). None has a frame of its own; the ties are read in Fable.exe: 0x00C15100, 0x00C15170, 0x00C15440 and 0x00C2CD40 are called from unwind code; 0x00C15110, 0x00C158E0, 0x00C158A0 and 0x00C2CD50 call these four; 0x00C15660 and 0x00C159F0 call 0x00C154F0 and 0x00C15950, which have a frame; 0x00C2CFC0 calls 0x00C2CD90, which has the flag at HEAD. 0x00C2C6B0 is called by 0x00C14E40, 0x00C2CBD0 and 0x00C38570, all with a frame; 0x00C2C6E0 calls 0x00C147D0, which has the flag at HEAD. 0x00C147B0 and 0x00C2C710 are thin rows of files with the flag: their own bytes are the same with and without it, so they prove nothing by themselves; the tables of their classes, 0x012B2828 and 0x012B463C, are stored in functions of the same file group.
 
 The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
-OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit. All are rows of C_ATMOS_1, which lands directly after it and gives them the right names. All of these names stood there at HEAD.
+OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit. All are rows of C_ATMOS_1, which lands directly after it and gives them the right names; these names stood there at HEAD. One line goes the other way: 0x00C2C7E0 calls the constructor of the channel, 0x00C38570, by the name that C_ATMOS_1 gives it, so for one landing that address has two names. Its class writes the tables 0x012B53B0 and 0x012B53A0 and would have brought eleven more rows.
 
 ## Thin rows
 
@@ -203,8 +322,9 @@ These rows include the file that emits their function, and have no code of their
 - 0x00C15100, 0x00C15110 of 0x00C14D80
 - 0x00C15440, 0x00C158A0, 0x00C15950, 0x00C159F0 of 0x00C15900
 - 0x00C15170, 0x00C154F0, 0x00C15660, 0x00C158E0 of 0x00C159A0
+- 0x00C147B0, 0x00C2C6E0 of 0x00C2C6B0
 - 0x00C2CD40, 0x00C2CD50 of 0x00C2CB80
-- 0x00C2CD90, 0x00C2CFC0, 0x00C2D030, 0x00C2D080, 0x00C2D0A0 of 0x00C2CBD0
+- 0x00C147D0, 0x00C2C700, 0x00C2C710, 0x00C2CD90, 0x00C2CFC0, 0x00C2D030, 0x00C2D080, 0x00C2D0A0 of 0x00C2CBD0
 
 ## Proof
 
@@ -227,11 +347,12 @@ These rows include the file that emits their function, and have no code of their
 **LEFT.tsv.** @@LEFTX@@
 
 **Open work.** - 0x00C15180, 21 bytes, the constructor of `PKCTRList<CSoundAtmosChannel>` (it stores the table 0x012B2848), has no row and no manifest entry.
+- 0x00C2C7E0 and 0x00C2C8F0 call 0x00C2A7F0, 0x00C2BCF0, 0x00C2A840 and 0x00C2BD40 by stand-in names, as at HEAD.
 - 0x012B465C, the table of the base of the channel visitor, keeps its class name with an address, `CVtable_012b465c`, as the landed visitors have it.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the lists, the atmosphere class and the visitors of the atmosphere system write whole class tables, 98 rows
-- Body: 98 rows, 76 of them edited. The three lists of the atmosphere system, the class CSoundAtmos and the visitors that update them each frame stand on shared classes of libpk, so VC7.1 writes all slots of their class tables. The interface names come from both PDBs, the names of the library classes are descriptive. 11 rows get the /EHsc flag of the file they include. Lands before C_ATMOS_1.
+- Queue subject: land: the lists, the atmosphere class and the visitors of the atmosphere system write whole class tables, 133 rows
+- Body: 133 rows, 95 of them edited. The three lists of the atmosphere system, the class CSoundAtmos and the visitors that update them each frame stand on shared classes of libpk, so VC7.1 writes all slots of their class tables. The interface names come from both PDBs, the names of the library classes are descriptive. 15 rows get the /EHsc flag of the file they include. Lands before C_ATMOS_1.

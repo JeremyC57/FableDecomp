@@ -1,0 +1,17 @@
+008fda2e	009002ef	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z		
+008ff2d0	00902180	??_GCAIStateGroup_MinionSitAtInn@@UAEPAXI@Z		
+008ff744	0090295a	??_GCAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z		
+0090002f	00902532	??_GCAIStateGroup_LightHomeCandle@@UAEPAXI@Z		
+00900060	00902532	??_GCAIStateGroup_LightWorkCandle@@UAEPAXI@Z		
+00900384	00902620	??_GCAIStateGroup_TrollBase@@UAEPAXI@Z		
+009003b6	00902620	??_GCAIStateGroup_EarthTroll@@UAEPAXI@Z		
+00900744	009026e7	??_GCAIStateGroup_MazeBase@@UAEPAXI@Z		
+00900c19	0090295a	??_GCAIStateGroup_HoverWander@@UAEPAXI@Z		
+00900c54	0090297e	??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z		
+00900c8f	009029a2	??_GCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z		
+00900d06	009029c6	??_GCAIStateGroup_HoverKeepInArea@@UAEPAXI@Z		
+00900d41	009029ea	??_GCAIStateGroup_HoverAttackArea@@UAEPAXI@Z		
+00900d7c	00902a0e	??_GCAIStateGroup_HoverHornetQueenTakeDamage@@UAEPAXI@Z		
+00902140	00902d71	??_GCAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z		
+009021dd	00902d95	??_GCAIStateGroup_MinionSitOutside@@UAEPAXI@Z		
+00902604	00902ddd	??_GCAIStateGroup_RockTroll@@UAEPAXI@Z		

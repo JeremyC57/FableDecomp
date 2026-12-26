@@ -1,7 +1,0 @@
-00b18760	?CPSCAttractor_dtor@@YIXPAUCPSCAttractor@@@Z	??1CPSCAttractor@NParticleEngine@@UAE@XZ	00b18780
-00b1ae90	?CPSCLight_dtor@@YIXPAUCPSCLight@@@Z	??1CPSCLight@NParticleEngine@@UAE@XZ	00b1aeb0
-00b1af40	_ForwardTarget_00b202c0	?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b202c0
-00b1b030	?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z	?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@AAVC3DVector@@MM@Z	00b21940
-00b1b490	?CPSCSpline_dtor@@YIXPAUCPSCSpline@@@Z	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	00b0a060
-00b230c0	?CPSCSplineBase_dtor@@YIXPAUCPSCSplineBase@@@Z	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	00b0a060
-00b2ee00	?Dtor@CCompositeSurfaceCache@@QAEXXZ	??1CCompositeSurfaceCache@@UAE@XZ	00b2b910

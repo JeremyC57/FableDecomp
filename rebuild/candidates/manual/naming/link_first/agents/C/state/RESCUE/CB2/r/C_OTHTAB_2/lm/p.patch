@@ -1,0 +1,3118 @@
+diff --git a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_CEventDied_00669300.cpp b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_CEventDied_00669300.cpp
+index b69bba9..a840540 100644
+--- a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_CEventDied_00669300.cpp
++++ b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_CEventDied_00669300.cpp
+@@ -1,42 +1,25 @@
+ // NEntityEvents::CEventDied::CEventDied(CThing* killedBy, CThing* deadBody) -- a death event: who killed the creature and its dead body; the event starts at world frame 0 and both intelligent pointers are pointed at the arguments
+ // Leaf: ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00669300, 80 bytes (+ int3 padding), thiscall, `ret 8`.
+ // Identity (proven): NEntityEvents::CEventDied::CEventDied(CThing*, CThing*); evidence: it stores vtable 0x0125AAF4 whose RTTI is
+ //   .?AVCEventDied@NEntityEvents@@ : CEventBase@NEntityEvents; Ego_r.pdb ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z; Ego_r.pdb NEntityEvents::CEventDied is 24 bytes
+ //   with CIntelligentPointer<CThing> PKilledBy +0x08 and PDeadBody +0x10, set from the first and second argument; callers: CThingCreatureBase::OnDie 0x00663F50, CTCDivineWrath::FrameUpdate 0x0078FD60 (x2) and its CTCUnholyPower counterpart 0x00795300 (x2).
+-// Label: the manifest's "CEventDied" is propagated (family J108: five byte-identical two-pointer event constructors; retail has
+-//   no identical-code folding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (Ego_r.pdb ??0CBaseIntelligentPointer@@QAE@XZ),
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90 (each twice). Vtables: CEventDied 0x0125AAF4,
+ //   CIntelligentPointer<CThing> 0x01238C6C (one slot: its deleting destructor).
+ // Shape: the agent951 G038 model (0x0084B080): CEventBase's inline constructor stores WorldFrame = 0 (its vptr store is dead);
+ //   each member's inline (T*) constructor runs the out-of-line base constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the event classes have no engine headers and the intelligent-pointer chain needs its real vtables.
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
++class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CEVENTDIED_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventDied.h"
+ namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventDied : public CEventBase {   // Ego_r.pdb 24 bytes
+-public:
+-    CEventDied(CThing* killedBy, CThing* deadBody);
+-    CIntelligentPointer<CThing> PKilledBy;                  // +0x08
+-    CIntelligentPointer<CThing> PDeadBody;                  // +0x10
+-};
+-
+ CEventDied::CEventDied(CThing* killedBy, CThing* deadBody)
+     : PKilledBy(killedBy), PDeadBody(deadBody)
+ {
+ }
+-}   // namespace NEntityEvents
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
+index 79b38a4..9b81525 100644
+--- a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
++++ b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
+@@ -1,45 +1,22 @@
+ // NEntityEvents::CEventDied::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CEventDied inlined (PDeadBody then PKilledBy, then CEventBase's inline destructor) and operator delete when bit 0 of flags is set; returns this
+ // Leaf: ??_GCEventDied@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00669360, 47 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable slot 0.
+ // Identity (proven): NEntityEvents::CEventDied::`scalar deleting destructor'; evidence: slot 0 of vtable 0x0125AAF4 (RTTI
+ //   .?AVCEventDied@NEntityEvents@@ : CEventBase@NEntityEvents), the vtable the J108 constructor 0x00669300 stores.
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family J109: deleting destructors of byte-identical shape; retail has no
+-//   identical-code folding).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer() 0x00A01C10 (Ego_r.pdb ??1CBaseIntelligentPointer@@UAE@XZ;
+ //   each CIntelligentPointer<CThing> member's implicit destructor is its base's, called directly), operator delete 0x00BFE9BC.
+ // Shape: no vtable store for CEventDied (its destructor is implicit: VC7.1 resets the vptr only in user-written destructors);
+ //   the members are destroyed in reverse order, then CEventBase's user-written inline destructor stores 0x0124F2C4 (RTTI
+ //   .?AVCEventBase@NEntityEvents@@). The deleting destructor is emitted with the vtable in a TU that constructs the class:
+ //   MakeOne is that construction (a modelling device; the constructor is J108's).
+-// Model: local, as J108 (no engine headers for the event classes).
+-#define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventDied : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x0125AAF4
+-public:
+-    CEventDied(CThing* a, CThing* b) : PKilledBy(a), PDeadBody(b) { }   // J108 (0x00669300)
+-    CIntelligentPointer<CThing> PKilledBy;                  // +0x08
+-    CIntelligentPointer<CThing> PDeadBody;                  // +0x10
+-};
+-}   // namespace NEntityEvents
+-// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#define FABLE_RETAIL_CEVENTDIED_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventDied.h"
+ namespace {
+-void* MakeOne(CThing* a, CThing* b)
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventDied& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventDied(a, b);
++    return new NEntityEvents::CEventDied(event);
+ }
+ }
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp b/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
+index 258dd16..7be1cf3 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
+@@ -42,16 +42,7 @@ protected:
+ public:
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+-namespace NEntityEvents {
+-class CEventBase { public: CEventBase() : Unknown(0) { } virtual void v00(); long Unknown; };
+-}
+-namespace NEntityEvents {
+-class CEventCutSceneAnimEvent : public CEventBase { public:     // RTTI .?AVCEventCutSceneAnimEvent@NEntityEvents@@ (vtable 0x0125C1CC); Ego_r.pdb, 0x0c bytes
+-    CCharString EventName;                                                // +0x08
+-    CEventCutSceneAnimEvent(const CCharString& name) : EventName(name) { }   // Ego_r.pdb ??0CEventCutSceneAnimEvent@NEntityEvents@@QAE@ABVCCharString@@@Z
+-    virtual void v00();
+-};
+-}
++#include "engine/NEntityEvents_CEventCutSceneAnimEvent.h"
+ class CTCEntityEvents : public CTCBase { public:
+     void AddEvent(NEntityEvents::CEventBase* event);                  // 0x008113C0
+ };
+diff --git a/rebuild/src/compiled/00/69/NEntityEventsCEventCutSceneAnimEvent_scalardeletingdestructor_006957e0.cpp b/rebuild/src/compiled/00/69/NEntityEventsCEventCutSceneAnimEvent_scalardeletingdestructor_006957e0.cpp
+index 991c3bf..0c33c85 100644
+--- a/rebuild/src/compiled/00/69/NEntityEventsCEventCutSceneAnimEvent_scalardeletingdestructor_006957e0.cpp
++++ b/rebuild/src/compiled/00/69/NEntityEventsCEventCutSceneAnimEvent_scalardeletingdestructor_006957e0.cpp
+@@ -4,33 +4,15 @@
+ // Identity (proven): NEntityEvents::CEventCutSceneAnimEvent::`scalar deleting destructor'; evidence: it is slot 0 of vtable 0x0125C1CC (RTTI .?AVCEventCutSceneAnimEvent@NEntityEvents@@,
+ //   bases .?AVCEventBase@NEntityEvents@@(+0)), it destroys EventName at +0x8 (Ego_r.pdb CCharString EventName +0x8) and stores the
+ //   NEntityEvents::CEventBase vtable 0x0124F2C4 (RTTI .?AVCEventBase@NEntityEvents@@).
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family H085: six deleting destructors of classes whose only non-trivial
+-//   member is one object at +8 / +0x94; retail has no identical-code folding, so each address is its own class's ??_G).
+ // Callees: CCharString::~CCharString 0x0099EAE0 on EventName, operator delete 0x00BFE9BC.
+ // Shape: NEntityEvents::CEventCutSceneAnimEvent has no user-declared destructor (no own vtable store); NEntityEvents::CEventBase's `virtual ~CEventBase() { }` is inline
+ //   and stores its vtable; the vtable (and so this ??_G) is emitted by the construction helper below. Local classes, Review at landing.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class CCharString {                                        // 4 bytes: shared string block
+-public:
+-    void* PStringData;
+-    CCharString();
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-namespace NEntityEvents {
+-class CEventBase {                                         // vtable 0x0124F2C4
+-public:
+-    virtual ~CEventBase() { }
+-    long EventType;                                         // +0x04
+-};
+-class CEventCutSceneAnimEvent : public CEventBase {
+-public:
+-    CCharString EventName;                    // +0x08
+-};
+-}
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-void* MakeOne_006957e0()
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/NEntityEvents_CEventCutSceneAnimEvent.h"
++namespace {
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventCutSceneAnimEvent& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventCutSceneAnimEvent;
+-}
+\ No newline at end of file
++    return new NEntityEvents::CEventCutSceneAnimEvent(event);
++}
++}
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp b/rebuild/src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp
+index 597970f..7d1b07e 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp
+@@ -29,18 +29,12 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase { public:
+-    virtual void v00();
+-    long m_data;                                // +0x04
+-    CEventBase() : m_data(0) {}
+-};
+-}
+-namespace NEntityEvents {
+-class CEventItemUsed : public NEntityEvents::CEventBase { public:            // 0x10 bytes, vtable 0x0125C820
+-    CIntelligentPointer<CThing> User;              // +0x08
+-    CEventItemUsed(CThing* user) : User(user) {}
+-};
++#define FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventTriggered.h"
++// The constructor 0x006A0750 is a function of this unit: PerformAction has it expanded, and the linker keeps the one definition.
++NEntityEvents::CEventItemUsed::CEventItemUsed(CThing& thing)
++    : UsedBy(&thing)
++{
+ }
+ class CTCEntityEvents { public:
+     void AddEvent(NEntityEvents::CEventBase* event);           // 0x008113C0
+@@ -74,7 +68,7 @@ void CCreatureAction_UseObject::PerformAction()
+     CThing* used = ((CThing*)PUsedThing.GetPItem());
+     if (used->HasTC(TCI_ENTITY_EVENTS)) {
+         CTCEntityEvents* events = ((CTCEntityEvents*)&used->GetTC(TCI_ENTITY_EVENTS));
+-        events->AddEvent(new NEntityEvents::CEventItemUsed(((CThing*)PCreature.GetPItem())));
++        events->AddEvent(new NEntityEvents::CEventItemUsed(*((CThing*)PCreature.GetPItem())));
+     }
+     else
+         ((CThing*)PUsedThing.GetPItem());
+diff --git a/rebuild/src/compiled/00/6a/NEntityEventsCEventItemUsed_CEventItemUsed_006a0750.cpp b/rebuild/src/compiled/00/6a/NEntityEventsCEventItemUsed_CEventItemUsed_006a0750.cpp
+index a68dceb..c12a119 100644
+--- a/rebuild/src/compiled/00/6a/NEntityEventsCEventItemUsed_CEventItemUsed_006a0750.cpp
++++ b/rebuild/src/compiled/00/6a/NEntityEventsCEventItemUsed_CEventItemUsed_006a0750.cpp
+@@ -11,29 +11,4 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventItemUsed : public CEventBase {
+-public:
+-    CEventItemUsed(CThing& thing);
+-    CIntelligentPointer<CThing> UsedBy;            // +0x08
+-};
+-
+-CEventItemUsed::CEventItemUsed(CThing& thing)
+-    : UsedBy(&thing)
+-{
+-}
+-}
+\ No newline at end of file
++#include "../src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp"
+diff --git a/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp b/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp
+index 85a1226..ff22d4c 100644
+--- a/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp
++++ b/rebuild/src/compiled/00/70/CAnimSet_GetMeshAnim_0070c900.cpp
+@@ -1,93 +1,6 @@
+-// 0070c900 CAnimSet::GetMeshAnim
++// CAnimSet::GetMeshAnim(float) const -- the animation state of one set: the single state, or a transition between its first two animations
+ // Leaf: ?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z
+-// Flags:
+-// Layout: CAnimSet has no engine header. PDB struct_layouts_egor.tsv:23385-23408
+-// plus native offsets prove Anims+4, InternalAlphas+0x10, percentages+0x1c/+0x20;
+-// two 16-byte donor vectors become two 12-byte retail STLport vectors.
+-// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of C3DAnimationStateBase prove; the pick-any copies this unit emits now equal their homes.
+-#define CIVCountedPointeeBase CIVCountedPointeeBaseLayout
+-#include "engine/CIVCountedPointeeBase.h"
+-#undef CIVCountedPointeeBase
+-#define C3DAnimationState C3DAnimationStateLayout
+-#include "engine/C3DAnimationState.h"
+-#undef C3DAnimationState
+-#define C3DAnimationTransitionState C3DAnimationTransitionStateLayout
+-#include "engine/C3DAnimationTransitionState.h"
+-#undef C3DAnimationTransitionState
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase() { }
+-    virtual void Delete() const;
+-    mutable unsigned long IVRefCount;
+-    CIVCountedPointeeBase():IVRefCount(1) { }
+-    void AddRef() const { ++IVRefCount; }
+-    long Release() const { long count=--IVRefCount;if(!count) Delete();return count; }
+-};
+-template<class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer(T* p):Object(p) { }
+-    CIVCountedPointer(const CIVCountedPointer& p):Object(p.Object) { if(Object) Object->AddRef(); }
+-    template<class U> CIVCountedPointer(const CIVCountedPointer<U>& p):Object(p.Object) { if(Object) Object->AddRef(); }
+-    ~CIVCountedPointer() { if(Object) { Object->Release();Object=0; } }
+-};
+-class C3DAnimationStateBase : public CIVCountedPointeeBase {
+-public:
+-    enum EType { };
+-    virtual EType GetType() const=0;
+-};
+-class C3DAnimationState : public C3DAnimationStateBase {
+-public:
+-    long AnimationIndex;
+-    float AnimationTime;
+-    C3DAnimationState(unsigned long index,float time):AnimationIndex(index),AnimationTime(time) { }
+-    virtual EType GetType() const;
+-};
+-class C3DAnimationTransitionState : public C3DAnimationStateBase {
+-public:
+-    CIVCountedPointer<C3DAnimationStateBase> StartState,EndState;
+-    float Progress;
+-    C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>&,const CIVCountedPointer<C3DAnimationStateBase>&,float);
+-    virtual EType GetType() const;
+-};
+-namespace std {
+-template<class T> class allocator { };
+-template<class V,class T,class A> class _STLP_alloc_proxy : public A { public:V _M_data; };
+-template<class T,class A> class _Vector_base {
+-public:
+-    T* _M_start;T* _M_finish;
+-    _STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-};
+-template<class T,class A=allocator<T> > class vector : public _Vector_base<T,A> {
+-public:
+-    unsigned int size() const { return this->_M_finish-this->_M_start; }
+-    const T* begin() const { return this->_M_start; }
+-    const T& operator[](unsigned int n) const { return *(begin()+n); }
+-};
+-}
+-
+-class CTransitionBlendAlpha { public:float CurrentAlpha,LastAlpha; };
+-enum EAnimUpdateMode { };
+-class CAnimSet {
+-public:
+-    EAnimUpdateMode UpdateMode;
+-    std::vector<short> Anims;
+-    std::vector<CTransitionBlendAlpha> InternalAlphas;
+-    float CurrentPercentageComplete,LastPercentageComplete;
+-    CIVCountedPointer<C3DAnimationStateBase> GetMeshAnim(float) const;
+-private:
+-    float GetInterpolatedTime(float,long) const;
+-    float GetInterpolatedInternalAlpha(float fraction,long index) const {
+-        float from=InternalAlphas[index].LastAlpha;
+-        float to=InternalAlphas[index].CurrentAlpha;
+-        return (to-from)*fraction+from;
+-    }
+-};
+-CIVCountedPointer<C3DAnimationStateBase> CAnimSet::GetMeshAnim(float fraction) const
+-{
+-    CIVCountedPointer<C3DAnimationState> start(new C3DAnimationState(Anims[0],GetInterpolatedTime(fraction,0)));
+-    if(Anims.size()==1) return start;
+-    CIVCountedPointer<C3DAnimationState> end(new C3DAnimationState(Anims[1],GetInterpolatedTime(fraction,1)));
+-    CIVCountedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start,end,GetInterpolatedInternalAlpha(fraction,1)));
+-    return transition;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0070C900, 455 bytes, thiscall. Name: Ego_r.pdb and FableWin.pdb, both in animate_thing.obj.
++// Unit (account C, 2026-12-26): Option S thin row of 0x0070D940 CAnimateThing::CalcInterpolatedMeshAnim, its only caller, which stands in the same source file in both PDBs
++//   and needs the body. That file defines the function; this row has no code of its own.
++#include "../src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp"
+diff --git a/rebuild/src/compiled/00/70/CAnimSet_GetLastMeshAnim_0070cad0.cpp b/rebuild/src/compiled/00/70/CAnimSet_GetLastMeshAnim_0070cad0.cpp
+index bfb78e1..da5417f 100644
+--- a/rebuild/src/compiled/00/70/CAnimSet_GetLastMeshAnim_0070cad0.cpp
++++ b/rebuild/src/compiled/00/70/CAnimSet_GetLastMeshAnim_0070cad0.cpp
+@@ -1,102 +1,33 @@
+-// `operator[]` (`InternalAlphas[1].LastAlpha`), a call-shaped temporary that takes the dead `this` register esi (the
+-// b29 lever); (2) the CIVCountedPointer dtor nulls the pointer INSIDE the null test (`if (Object) { Release(); Object = 0; }`),
+-// which makes retail's null branch skip the zero store of the argument temporaries.
+-// CAnimSet::GetLastMeshAnim() const -- build the counted animation state for the set at its last completion (one anim, or a transition of two)
+-// Layout: no engine/CAnimSet.h; retail STLport vector is 12 bytes so InternalAlphas sits at +0x10 and later members 8 below the PDB.
+-// Callees: C3DAnimationTransitionState ctor @ 0x00A3BE70 (landed); C3DAnimationState vtable 0x01249F50 (inline ctor).
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1
+-    unsigned long IVRefCount;              // +4
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    void DecRef() { --IVRefCount; }
+-    unsigned long GetRefCount() const { return IVRefCount; }
+-    void Release()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Delete();
+-    }
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    template<class T> CIVCountedPointer(const T& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-template<class T> struct CIVTypedPointer {
+-    T* Object;
+-    CIVTypedPointer(T* object) : Object(object) { }
+-    template<class U> CIVTypedPointer(const CIVTypedPointer<U>& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVTypedPointer()
+-    {
+-        if (Object && --Object->IVRefCount == 0)
+-            Object->Delete();
+-    }
+-};
+-
+-class C3DAnimationStateBase : public CIVCountedPointeeBase { public:
+-    C3DAnimationStateBase() { }
+-};
+-
+-class C3DAnimationState : public C3DAnimationStateBase { public:     // vtable 0x01249F50
+-    long  AnimationIndex;                  // +8
+-    float AnimationTime;                   // +0xc
+-    C3DAnimationState(long index, float time) : AnimationIndex(index), AnimationTime(time) { }
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
+-};
+-
+-class C3DAnimationTransitionState : public C3DAnimationStateBase { public:
+-    CIVCountedPointer StartState;
+-    CIVCountedPointer EndState;
+-    float Progress;
+-    C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress);   // 0x00A3BE70
+-};
+-
+-struct CShortVector {
+-    short* _M_start; short* _M_finish; short* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-};
+-class CTransitionBlendAlpha { public: float CurrentAlpha; float LastAlpha; };
+-struct CAlphaVector {
+-    CTransitionBlendAlpha* _M_start; CTransitionBlendAlpha* _M_finish; CTransitionBlendAlpha* _M_end_of_storage;
+-    const CTransitionBlendAlpha* begin() const { return _M_start; }
+-    const CTransitionBlendAlpha& operator[](unsigned long n) const { return begin()[n]; }
+-};
+-
+-class CAnimSet
+-{
+-public:
+-    long UpdateMode;
+-    CShortVector Anims;
+-    CAlphaVector InternalAlphas;
+-    float CurrentPercentageComplete;
+-    float LastPercentageComplete;
+-    CIVTypedPointer<C3DAnimationStateBase> GetLastMeshAnim() const;
+-};
+-
+-CIVTypedPointer<C3DAnimationStateBase> CAnimSet::GetLastMeshAnim() const
++// CAnimSet::GetStartMeshAnim() const -- the counted animation state of the set at its last completion: one animation, or a transition between two
++// Leaf: ?GetStartMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0070CAD0, 405 bytes, thiscall with a hidden result pointer, `ret 4`. No caller in Fable.exe.
++// Name: Ego_r.pdb (0x00575DB0) and FableWin.pdb (0x01E9A680). Of the pair, GetStartMeshAnim reads LastPercentageComplete and LastAlpha, GetEndMeshAnim
++//   the two current values; 0x0070CC70 GetEndMeshAnim is the other one.
++// Callees: operator new 0x00BFEA1A, C3DAnimationTransitionState::C3DAnimationTransitionState 0x00A3BE70; class table of C3DAnimationState 0x01249F50.
++// Layout: engine/CAnimSet.h (Anims +0x04, InternalAlphas +0x10, percentages +0x1C / +0x20), engine/CIVCountedPointer.h, engine/C3DAnimationState.h.
++// Shape: the pointer release stores its zero inside the null test (FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER), so the null branch skips it for the
++//   two argument temporaries; `InternalAlphas[1]` is the vector's operator[], whose temporary takes the dead `this` register.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA_INDEX_CTOR
++#define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE
++#define FABLE_RETAIL_CANIMSET_MESHANIM
++#define FABLE_RETAIL_CANIMSET_START_END_MESH_PASS33
++#include "engine/C3DAnimationTransitionState.h"
++#include "engine/CAnimSet.h"
++
++CIVCountedPointer<C3DAnimationStateBase> CAnimSet::GetStartMeshAnim() const
+ {
+-    CIVTypedPointer<C3DAnimationState> start(new C3DAnimationState(Anims._M_start[0], LastPercentageComplete));
++    CIVCountedPointer<C3DAnimationState> start(new C3DAnimationState(Anims[0], LastPercentageComplete));
+     if (Anims.size() == 1)
+         return start;
+-    CIVTypedPointer<C3DAnimationState> end(new C3DAnimationState(Anims._M_start[1], LastPercentageComplete));
+-    CIVTypedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start, end, InternalAlphas[1].LastAlpha));
++    CIVCountedPointer<C3DAnimationState> end(new C3DAnimationState(Anims[1], LastPercentageComplete));
++    CIVCountedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start, end, InternalAlphas[1].LastAlpha));
+     return transition;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/70/CAnimSet_GetStartMeshAnim_0070cc70.cpp b/rebuild/src/compiled/00/70/CAnimSet_GetStartMeshAnim_0070cc70.cpp
+index aeeb2e3..624b8d1 100644
+--- a/rebuild/src/compiled/00/70/CAnimSet_GetStartMeshAnim_0070cc70.cpp
++++ b/rebuild/src/compiled/00/70/CAnimSet_GetStartMeshAnim_0070cc70.cpp
+@@ -1,102 +1,33 @@
+-// `operator[]` (`InternalAlphas[1].CurrentAlpha`), a call-shaped temporary that takes the dead `this` register esi (the
+-// b29 lever); (2) the CIVCountedPointer dtor nulls the pointer INSIDE the null test (`if (Object) { Release(); Object = 0; }`),
+-// which makes retail's null branch skip the zero store of the argument temporaries.
+-// CAnimSet::GetStartMeshAnim() const -- build the counted animation state for the set at its current completion (one anim, or a transition of two)
+-// Layout: no engine/CAnimSet.h; retail STLport vector is 12 bytes so InternalAlphas sits at +0x10 and later members 8 below the PDB.
+-// Callees: C3DAnimationTransitionState ctor @ 0x00A3BE70 (landed); C3DAnimationState vtable 0x01249F50 (inline ctor).
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1
+-    unsigned long IVRefCount;              // +4
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    void DecRef() { --IVRefCount; }
+-    unsigned long GetRefCount() const { return IVRefCount; }
+-    void Release()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Delete();
+-    }
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    template<class T> CIVCountedPointer(const T& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-template<class T> struct CIVTypedPointer {
+-    T* Object;
+-    CIVTypedPointer(T* object) : Object(object) { }
+-    template<class U> CIVTypedPointer(const CIVTypedPointer<U>& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVTypedPointer()
+-    {
+-        if (Object && --Object->IVRefCount == 0)
+-            Object->Delete();
+-    }
+-};
+-
+-class C3DAnimationStateBase : public CIVCountedPointeeBase { public:
+-    C3DAnimationStateBase() { }
+-};
+-
+-class C3DAnimationState : public C3DAnimationStateBase { public:     // vtable 0x01249F50
+-    long  AnimationIndex;                  // +8
+-    float AnimationTime;                   // +0xc
+-    C3DAnimationState(long index, float time) : AnimationIndex(index), AnimationTime(time) { }
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
+-};
+-
+-class C3DAnimationTransitionState : public C3DAnimationStateBase { public:
+-    CIVCountedPointer StartState;
+-    CIVCountedPointer EndState;
+-    float Progress;
+-    C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress);   // 0x00A3BE70
+-};
+-
+-struct CShortVector {
+-    short* _M_start; short* _M_finish; short* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-};
+-class CTransitionBlendAlpha { public: float CurrentAlpha; float LastAlpha; };
+-struct CAlphaVector {
+-    CTransitionBlendAlpha* _M_start; CTransitionBlendAlpha* _M_finish; CTransitionBlendAlpha* _M_end_of_storage;
+-    const CTransitionBlendAlpha* begin() const { return _M_start; }
+-    const CTransitionBlendAlpha& operator[](unsigned long n) const { return begin()[n]; }
+-};
+-
+-class CAnimSet
+-{
+-public:
+-    long UpdateMode;
+-    CShortVector Anims;
+-    CAlphaVector InternalAlphas;
+-    float CurrentPercentageComplete;
+-    float LastPercentageComplete;
+-    CIVTypedPointer<C3DAnimationStateBase> GetStartMeshAnim() const;
+-};
+-
+-CIVTypedPointer<C3DAnimationStateBase> CAnimSet::GetStartMeshAnim() const
++// CAnimSet::GetEndMeshAnim() const -- the counted animation state of the set at its current completion: one animation, or a transition between two
++// Leaf: ?GetEndMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0070CC70, 405 bytes, thiscall with a hidden result pointer, `ret 4`. No caller in Fable.exe.
++// Name: Ego_r.pdb (0x00575F50) and FableWin.pdb (0x01E9AA50). Of the pair, GetStartMeshAnim reads LastPercentageComplete and LastAlpha, GetEndMeshAnim
++//   the two current values; 0x0070CAD0 GetStartMeshAnim is the other one.
++// Callees: operator new 0x00BFEA1A, C3DAnimationTransitionState::C3DAnimationTransitionState 0x00A3BE70; class table of C3DAnimationState 0x01249F50.
++// Layout: engine/CAnimSet.h (Anims +0x04, InternalAlphas +0x10, percentages +0x1C / +0x20), engine/CIVCountedPointer.h, engine/C3DAnimationState.h.
++// Shape: the pointer release stores its zero inside the null test (FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER), so the null branch skips it for the
++//   two argument temporaries; `InternalAlphas[1]` is the vector's operator[], whose temporary takes the dead `this` register.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA_INDEX_CTOR
++#define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE
++#define FABLE_RETAIL_CANIMSET_MESHANIM
++#define FABLE_RETAIL_CANIMSET_START_END_MESH_PASS33
++#include "engine/C3DAnimationTransitionState.h"
++#include "engine/CAnimSet.h"
++
++CIVCountedPointer<C3DAnimationStateBase> CAnimSet::GetEndMeshAnim() const
+ {
+-    CIVTypedPointer<C3DAnimationState> start(new C3DAnimationState(Anims._M_start[0], CurrentPercentageComplete));
++    CIVCountedPointer<C3DAnimationState> start(new C3DAnimationState(Anims[0], CurrentPercentageComplete));
+     if (Anims.size() == 1)
+         return start;
+-    CIVTypedPointer<C3DAnimationState> end(new C3DAnimationState(Anims._M_start[1], CurrentPercentageComplete));
+-    CIVTypedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start, end, InternalAlphas[1].CurrentAlpha));
++    CIVCountedPointer<C3DAnimationState> end(new C3DAnimationState(Anims[1], CurrentPercentageComplete));
++    CIVCountedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start, end, InternalAlphas[1].CurrentAlpha));
+     return transition;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp b/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
+index 97e4518..afb60bc 100644
+--- a/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
+@@ -40,7 +40,7 @@
+ //   0x00710B00 / _M_insert_overflow 0x00711080, STLport __stable_sort_aux 0x00711B80 (__fastcall, empty comparator),
+ //   CAnimateThing::GetMeshBank (inline, out of line 0x0070C0D0), CMeshDataBank::PeekAnimation 0x00A242C0 (x4), C3DAnimationInfo::IsLoaded 0x00A23F50 / TouchAnimation 0x00A26A50 (x2 each),
+ //   CAnimSet::GetInterpolatedTime 0x0070C800 (x2), malloc / free / atexit.
+-// Globals: CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
++// Globals: g_primitiveDrawDistanceScale 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
+ //   CMainGameComponent::PMainGameComponent 0x013B86A0, DELTA_NOTIONAL_ZERO 0x0129BA3C, 1.0f / 24.0f literals.
+ // Headers: engine/CAnimateThing.h (CALCCACHEDANIMS, PROGRESSFROMALPHA), CAnimSet.h (MESHANIM), C3DAnimationTransitionState.h
+ //   (SETTERS), C3DAnimationStateAlpha.h (INDEX_CTOR), C3DAnimationBlendState.h (ADDCOMBINATIONBLEND), CAnimateThing_GetMeshBank.h
+@@ -95,7 +95,6 @@
+ #define FABLE_RETAIL_C3DANIMATIONINFO
+ #define FABLE_RETAIL_C3DANIMATIONINFO_ISLOADED
+ #define FABLE_RETAIL_CANIMSET_MESHANIM
+-#define FABLE_RETAIL_CANIMSET_GETMESHANIM_INLINE_BODY
+ #define FABLE_RETAIL_CANIMATETHING_CALCCACHEDANIMS
+ #define FABLE_RETAIL_CANIMATETHING_PROGRESSFROMALPHA
+ #define FABLE_RETAIL_CANIMATETHING_GETMESHBANK
+@@ -133,19 +132,28 @@
+ #include "engine/CAnimSetItPriorityLessThan.h"
+ #include "engine/CAnimateThing_GetMeshBank.h"
+ 
+-#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+-#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
++extern float g_primitiveDrawDistanceScale;                          // 0x013B8774
+ extern bool g_AnimationLOD;                                         // 0x01380BDA (name descriptive)
+ namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x013756F7 (name from ONE source: Ego_d.pdb publics
+                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
+                                                                     //   bound NGlobalConsole::DrawProximityFadeOutMeshes / CombatParticleEffects -- an open doubt, see NOTES)
+ typedef std::list<CAnimSet>::const_iterator CAnimSetIt;
+ 
++// CAnimSet::GetMeshAnim 0x0070C900 (row 0x0070C900, a thin row of this file): both PDBs have it in animate_thing.obj beside this function, and the caller needs its body.
++CIVCountedPointer<C3DAnimationStateBase> CAnimSet::GetMeshAnim(float fraction) const
++{
++    CIVCountedPointer<C3DAnimationState> start(new C3DAnimationState(Anims[0],GetInterpolatedTime(fraction,0)));
++    if(Anims.size()==1) return start;
++    CIVCountedPointer<C3DAnimationState> end(new C3DAnimationState(Anims[1],GetInterpolatedTime(fraction,1)));
++    CIVCountedPointer<C3DAnimationTransitionState> transition(new C3DAnimationTransitionState(start,end,GetInterpolatedInternalAlpha(fraction,1)));
++    return transition;
++}
++
+ C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAnimation& anim, const CDelayedAnimation& delayed, float alpha) const
+ {
+     bool beyond_lod = false;
+     if (ParentThing.HasTC(TCI_PHYSICS)) {
+-        float distance = (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f) * 24.0f;
++        float distance = (g_primitiveDrawDistanceScale + 1.0f) * 24.0f;
+         beyond_lod = g_AnimationLOD && !GFWorld3DDistanceSmallerThan(CMainGameComponent::Get()->GetWorld().GetGameLODCentre(), ParentThing.GetPos(), distance);
+     }
+     C3DAnimationBlendState state;
+diff --git a/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp b/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp
+index 5e78d98..e0502f1 100644
+--- a/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp
++++ b/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp
+@@ -1,15 +1,6 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00710900(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00710900(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// C3DAnimationTransitionState's deleting destructor: slot 0 of the class table 0x01265144.
++// Leaf: ??_GC3DAnimationTransitionState@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007108E0, length 30 bytes (+ int3 padding).
++// Evidence: Ego_r.pdb 0x005791F0; it calls ~C3DAnimationTransitionState 0x00710900.
++// Thin row: the function stands in the unit of 0x00A3BE70, which writes the class table; no code of its own here.
++#include "../src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp"
+diff --git a/rebuild/src/compiled/00/71/CHitLocation_CHitLocation_00710900.cpp b/rebuild/src/compiled/00/71/CHitLocation_CHitLocation_00710900.cpp
+index 72bc9bd..9bebe26 100644
+--- a/rebuild/src/compiled/00/71/CHitLocation_CHitLocation_00710900.cpp
++++ b/rebuild/src/compiled/00/71/CHitLocation_CHitLocation_00710900.cpp
+@@ -1,32 +1,13 @@
+-// CHitLocation::~CHitLocation() -- release the two counted pointers at +0xc and +8 (the count at the pointee's +4 decremented, virtual slot 1 at zero, the word cleared), then the inlined CIVCountedPointeeBase destructor stores its vtable (0x012354D0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00710900, length 59 bytes.
+-// Shape: `this` in esi, the two releases with `mov dword ptr [esi+N],0`, the base vtable last.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);               // slot 0
+-    virtual void Delete();                         // slot 1
+-    unsigned long IVRefCount;                      // +4
+-    ~CIVCountedPointeeBase() { }                   // inlined: the vtable store
+-};
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    void Release()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-            Object = 0;
+-        }
+-    }
+-    ~CIVCountedPointer() { Release(); }
+-};
++// C3DAnimationTransitionState::~C3DAnimationTransitionState() -- release EndState (+0x0C) and StartState (+0x08), then the CIVCountedPointeeBase part stores its class table 0x012354D0
++// Leaf: ??1C3DAnimationTransitionState@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00710900, length 59 bytes. Its one caller is the deleting destructor 0x007108E0, slot 0 of the class table 0x01265144.
++// Evidence: FableWin.pdb 0x01E96070 has the name; Ego_r.pdb and FableWin.pdb record the destructor as compiler-made.
++// Shape: the implicit destructor, so no store of its own class table; the two releases with `mov dword ptr [esi+N],0`.
++#define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE
++#include "engine/C3DAnimationTransitionState.h"
+ 
+-struct __declspec(novtable) CHitLocation : CIVCountedPointeeBase {   // vtable 0x012354D0 is the base's: no vtable of its own
+-    CIVCountedPointer m_pointer8;                  // +0x08
+-    CIVCountedPointer m_pointerc;                  // +0x0c
+-    ~CHitLocation();
+-};
+-
+-CHitLocation::~CHitLocation()
++// Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit destructor.
++void DestroyOne(C3DAnimationTransitionState* state)   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
+ {
+-}
+\ No newline at end of file
++    state->C3DAnimationTransitionState::~C3DAnimationTransitionState();
++}
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
+index e383787..c87152d 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
+@@ -1,45 +1,22 @@
+ // Leaf: ??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z
+-// NEntityEvents::CEventHitThing::CEventHitThing(void*, void* thing, bool a, bool b, bool c, void*, bool d, bool e) -- the event base (type 0), this class's vtable, the intelligent pointer at +8 set to the thing, five flag bytes at +0x10..+0x14 from the third, fourth, fifth, seventh and eighth arguments
++// NEntityEvents::CEventHitThing::CEventHitThing(const CThing&, CThing& thing, bool a, bool b, bool c, const CThing*, bool d, bool e) -- the event base (type 0), this class's vtable, the intelligent pointer at +8 set to the thing, five flag bytes at +0x10..+0x14 from the third, fourth, fifth, seventh and eighth arguments
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008110A0, length 85 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +8; the CIntelligentPointer vtable 0x01238C6C stored between
+ // them). Vtable 0x01272390 = NEntityEvents::CEventHitThing (rtti-vtables.tsv). Shape: the five bytes are loaded into cl/dl/al in pairs and stored in order; the
+ // first and sixth arguments are unused; `ret 20h`.
+-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
+-    virtual void v00();
+-    long m_eventType;                              // +0x04
+-    CEventBase_NEntityEvents() : m_eventType(0) { }
+-};
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++#include "engine/CThing.h"
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CEVENTHITTHING_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventHitThing.h"
+ 
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                                 // +0x04
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+-
+-class CThing;
+-namespace NEntityEvents {
+-class CEventHitThing : public CEventBase_NEntityEvents { public: // vtable 0x01272390
+-    CIntelligentPointer m_thing;                   // +0x08
+-    bool                m_a;                       // +0x10
+-    bool                m_b;                       // +0x11
+-    bool                m_c;                       // +0x12
+-    bool                m_d;                       // +0x13
+-    bool                m_e;                       // +0x14
+-    virtual void v00();
+-    CEventHitThing(const CThing& unused1, CThing& thing, bool a, bool b, bool c, const CThing* unused6, bool d, bool e);
+-};
+-}
+-
+-// Naming (N3 S1_SIG4): Ego_r + FableWin ??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z.
+-NEntityEvents::CEventHitThing::CEventHitThing(const CThing& unused1, CThing& thing, bool a, bool b, bool c, const CThing* unused6, bool d, bool e)
+-    : CEventBase_NEntityEvents()
+-    , m_thing(&thing)
+-    , m_a(a), m_b(b), m_c(c), m_d(d), m_e(e)
++// Ego_r + FableWin ??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z; the first and the sixth argument are not used.
++NEntityEvents::CEventHitThing::CEventHitThing(const CThing&, CThing& thing, bool hit_enemy, bool used_melee_weapon, bool used_ranged_weapon,
++    const CThing*, bool flourish, bool decapitate)
++    : PThingHit(&thing), HitEnemy(hit_enemy), UsedMeleeWeapon(used_melee_weapon), UsedRangedWeapon(used_ranged_weapon), Flourish(flourish),
++      Decapitate(decapitate)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp
+index 6980bc8..bf51e69 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp
+@@ -1,99 +1,61 @@
+-// NEntityEvents::CEventHitBase::CEventHitBase(const CHitParameters& params) -- a hit event: own a copy of the hit
+-// Grade: RELOCATION_MATCH -- the two early exits are `break`s out of a `do { ... } while (0)` block: VC7.1 then cross-jumps them into the one epilogue after the inner `pop esi` like retail (the early-return and nested-if forms both emitted a second pop edi / mov eax,ebp / ret 4 tail)
+-// parameters and, for a damage-attribute-4 hit by a live thing carrying TC 0x77 with a live weapon, record that weapon
+-// Leaf: ??0CEventHitBase
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811760, length 199 bytes (padded to 208), `ret 4`.
+-// Callees: operator new @ 0x00BFEA1A, CHitParameters::CHitParameters(const CHitParameters&) @ 0x00812170 (0x60 bytes),
+-// CCountedPointer<CHitParameters>::Reset(CHitParameters*) @ 0x00812280 (labelled for another instantiation),
+-// CHitParameters damage-map test for attribute 4 @ 0x008688C0 (labelled CVertexGroupBlock::HasGroup), CBaseIntelligent
+-// Pointer::GetPItem @ 0x00A01B50, the TC map lower bound copy @ 0x004365B0, TC 0x77's weapon getter @ 0x007BEFF0 (its
+-// intelligent pointer at +0x30; labelled _Cons_val), CHitParameters::SetWeapon(CThing*) @ 0x00868CE0.
+-// Vtable 0x01272344 (NEntityEvents::CEventHitBase). Layout (PDB, retail agrees): CEventBase WorldFrame +4, PHitParams
+-// +8 (CCountedPointer {Data, Info}); CHitParameters PThingHitting +0x58; CThing TC bitset +0x20 (TC 0x77 = +0x2C bit
+-// 23), TC map +0x44, dead bit +0x91.
+-// Shape: the inline CEventBase ctor zeroes its member before the vtable store; the counted pointer is default
+-// constructed (zeros after the vtable) and then reset with the new copy; GetTC(k) keeps the component in esi for both
+-// weapon reads.
+-
++// 
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
++#define FABLE_RETAIL_CHITPARAMETERS_VECTOR_MEMBERS
++#define FABLE_RETAIL_CHITPARAMETERS_DAMAGEMAP
++#define FABLE_RETAIL_CHITPARAMETERS_AUGMENTATIONS
++#define FABLE_RETAIL_CHITPARAMETERS_COPY_CTOR
++#define FABLE_RETAIL_CHITPARAMETERS_SETWEAPON
++#define FABLE_RETAIL_CHITPARAMETERS_CTOR
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
++#define FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_INLINE_DTOR
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_CTOR
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH
+ #include "fable_compiler.h"
+-extern void* operator new(unsigned int size);       // 0x00BFEA1A
+-
+-#include "engine/ETCInterfaceType.h"
+-class CTCBase;
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];       // +0x20
+-    CThingComponentMap m_interfaces; // +0x44
+-    unsigned char _pad54[0x91-0x54];
+-    unsigned char m_dead : 1;             // +0x91 bit 0
+-    unsigned char m_91_1 : 7;
+-    unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+-        const CThingComponentMap* map = &m_interfaces;
+-        CThingComponentMap::const_iterator it = map->LowerBound(type);
+-        if (it == map->end() || interfaceType < it->first)
+-            it = map->end();
+-        return (T*)it->second;
+-    }
+-};
+-
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    void* __vftable;
+-    void* Info;
+-    CBaseObject* GetPItem() const;                  // 0x00A01B50
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-struct CTCWeaponHolder_77 {                         // TC 0x77
+-    CThing* GetPWeapon();                           // 0x007BEFF0
+-};
+-
+-class CHitParameters {
+-public:
+-    unsigned char _pad00[0x58];
+-    CIntelligentPointer<CThing> PThingHitting;      // +0x58
+-    CHitParameters(const CHitParameters& other);    // 0x00812170
+-    bool IsShotStrike() const;               // 0x008688C0
+-    void SetWeapon(CThing& weapon);                 // 0x00868CE0 ?SetWeapon@CHitParameters@@QAEXAAVCThing@@@Z (Ego_r.pdb / FableWin.pdb; NF28: reference, was CThing*)
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase {
+-public:
+-    virtual void v00();
+-    long WorldFrame;                                // +0x04
+-    CEventBase() : WorldFrame(0) {}
+-};
+-class CEventHitBase : public CEventBase {
+-public:
+-    CCountedPointer<CHitParameters> PHitParams;     // +0x08
+-    virtual void v00();
+-    CEventHitBase(const CHitParameters& params);
+-};
+-}
+-
+-NEntityEvents::CEventHitBase::CEventHitBase(const CHitParameters& params)
++#include <stddef.h>
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CMaterialDef.h"
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CHitParameters.h"
++#pragma optimize("s", on)   // 0x0057A502, the deleting destructor of CEventBase, ends in `pop ecx`
++#include "engine/NEntityEvents_CEventHitBase.h"
++#pragma optimize("", on)
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
++
++NEntityEvents::CEventHitBase::CEventHitBase(const CHitParameters& hit_params)
+ {
+-    PHitParams.Reset(new CHitParameters(params));
++    PHitParams.Reset(new CHitParameters(hit_params));
+     do {
+         if (!PHitParams->IsShotStrike())
+             break;
+-        CThing* hitter = PHitParams->PThingHitting.GetPItem();
+-        if (!hitter || hitter->m_dead || !hitter->HasTC(0x77))
++        const CThing* shot_thing = PHitParams->GetPWeapon();   // +0x58; a hit by a shot names the shot as the weapon
++        if (!shot_thing || shot_thing->IsDead() || !shot_thing->HasTC(TCI_SHOT_DEFINITION))
+             break;
+-        CTCWeaponHolder_77* holder = hitter->GetTC<CTCWeaponHolder_77>(0x77);
+-        CThing* weapon = holder->GetPWeapon();
+-        if (weapon && !weapon->m_dead)
+-            PHitParams->SetWeapon(*holder->GetPWeapon());
++        NThingShot::CTCShotDefinitionBase& shot = (NThingShot::CTCShotDefinitionBase&)shot_thing->GetTC(TCI_SHOT_DEFINITION);
++        CThing* weapon = shot.GetPWeapon();
++        if (weapon && !weapon->IsDead())
++            PHitParams->SetWeapon(*shot.GetPWeapon());
+     } while (0);
+-}
+\ No newline at end of file
++}
++
++// 0x00811BE0, in the unit of the constructor: the deleting destructor 0x00811C30 has it expanded.
++NEntityEvents::CEventHitBase::~CEventHitBase()
++{
++}
+diff --git a/rebuild/src/compiled/00/81/CEventHitBase_CEventHitBase_00811be0.cpp b/rebuild/src/compiled/00/81/CEventHitBase_CEventHitBase_00811be0.cpp
+index fb664da..23c2e95 100644
+--- a/rebuild/src/compiled/00/81/CEventHitBase_CEventHitBase_00811be0.cpp
++++ b/rebuild/src/compiled/00/81/CEventHitBase_CEventHitBase_00811be0.cpp
+@@ -1,43 +1,5 @@
+ // CEventHitBase::~CEventHitBase() -- this class's vtable (0x01272344), the counted pointer at +0x8 released (the count block's references decremented, the object destroyed through the block's function and the block freed at zero; object and block then cleared), then the CEventBase base's inline destructor stores its vtable (0x0124F2C4)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00811BE0, length 80 bytes.
+-// Leaf: ??1CEventHitBase@NEntityEvents@@QAE@XZ
+-// Shape: a non-virtual destructor in a polymorphic class, `this` in esi, the counted pointer's destructor inlined, `ret`.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct CHitObject_00811be0;
+-struct SCountBlock_00811be0 {                           // the shared count block of a CCountedPointer
+-    long m_references;                             // +0x00
+-    void (__fastcall* m_pfnDestroy)(CHitObject_00811be0*);       // +0x04
+-    CHitObject_00811be0* m_pObject;                              // +0x08
+-};
+-struct CCountedPointer_00811be0 {                       // {object, count block}
+-    CHitObject_00811be0*           m_pObject;                    // +0x00
+-    SCountBlock_00811be0* m_pCount;                     // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_00811be0()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-namespace NEntityEvents {
+-class CEventBase { public:                                  // vtable 0x0124F2C4
+-    virtual void v00();
+-    ~CEventBase() { }                                // inline: the vtable store
+-};
+-class CEventHitBase : public CEventBase { public:                        // vtable 0x01272344
+-    long          WorldFrame;                             // +0x04
+-    CCountedPointer_00811be0 m_pointer;             // +0x8
+-    ~CEventHitBase();
+-};
+-
+-}
+-NEntityEvents::CEventHitBase::~CEventHitBase()
+-{
+-}
+\ No newline at end of file
++// Leaf: ??1CEventHitBase@NEntityEvents@@UAE@XZ
++// Shape: the user-written virtual destructor (both PDBs), empty body, `this` in esi, the counted pointer's destructor inlined, `ret`.
++#include "../src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp"
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_scalardeletingdestructor_00811c30.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_scalardeletingdestructor_00811c30.cpp
+index 0648387..92f4795 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_scalardeletingdestructor_00811c30.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_scalardeletingdestructor_00811c30.cpp
+@@ -5,46 +5,4 @@
+ // scheduled after the flag test; the base vtable store before the `je`. Both the pointer release and the virtual destructor are `__forceinline`: left to the
+ // heuristics the release stays out of line and the deleting destructor shrinks to `call ??1 ; delete`. The chunk label "CEventHitBy" names a derived class; the stored vtable is CEventHitBase's.
+ // Leaf: ??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock_00811c30 {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-
+-struct CCountedPointer_00811c30 {                     // 8 bytes: the object and its count block
+-    void*                m_pObject;                // +0x00
+-    SCountBlock_00811c30*    m_pCount;                // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_00811c30()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-namespace NEntityEvents {
+-class CEventBase { public:                                // vtable 0x0124F2C4
+-    virtual ~CEventBase() { }
+-    long m_eventType;                              // +0x04
+-};
+-
+-class CEventHitBase : public CEventBase { public:                // vtable 0x01272344
+-    CCountedPointer_00811c30 m_hitInfo;            // +0x08
+-    FABLE_FORCEINLINE virtual ~CEventHitBase() { }
+-};
+-}
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-void* MakeOne_00811c30()
+-{
+-    return new NEntityEvents::CEventHitBase;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp"
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_scalardeletingdestructor_00812320.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_scalardeletingdestructor_00812320.cpp
+index 9eeb753..6b3e102 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_scalardeletingdestructor_00812320.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_scalardeletingdestructor_00812320.cpp
+@@ -1,14 +1,4 @@
+-struct CEventHitBySpecialAbility {
+-    void* vftable;
+-};
+-
+-void __fastcall CEventHitBySpecialAbility_dtor(CEventHitBySpecialAbility* event);
+-void operator delete(void*);
+-
+-void* __fastcall CEventHitBySpecialAbility_scalar_deleting_destructor(CEventHitBySpecialAbility* event, int edx_unused, unsigned int flags)
+-{
+-    CEventHitBySpecialAbility_dtor(event);
+-    if (flags & 1)
+-        operator delete(event);
+-    return event;
+-}
+\ No newline at end of file
++// Leaf: ??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventHitBySpecialAbility::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012723F0 (FableWin.pdb ??_E). The
++// destructor of the class is the compiler's own: the function calls ~CEventHitBase 0x00811BE0 directly, then operator delete 0x00BFE9BC.
++#include "../src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830.cpp"
+diff --git a/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp b/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp
+index 37da2af..ad4b16d 100644
+--- a/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp
++++ b/rebuild/src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp
+@@ -1,25 +1,29 @@
+-// CEventHitBy::CEventHitBy(CHitParameters*) -- base CEventHitBase(argument) then this class's vtable
++// NEntityEvents::CEventHitBy::CEventHitBy(const CHitParameters&) -- base CEventHitBase(hit_params) then this class's vtable
++// Leaf: ??0CEventHitBy@NEntityEvents@@QAE@ABVCHitParameters@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0083AF30, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CEventHitBase::CEventHitBase ; mov dword ptr [esi],offset CEventHitBy::`vftable' ; mov eax,esi ; pop esi ; ret 4
++// Retail bytes:  mov eax,[esp+4] ; push esi ; push eax ; mov esi,ecx ; call CEventHitBase::CEventHitBase ; mov dword ptr [esi],offset CEventHitBy::`vftable' ; mov eax,esi ; pop esi ; ret 4
+ // One-argument constructor of a polymorphic class that only forwards the argument to its base
+ // constructor @ 0x00811760; the compiler then stores this class's vtable (0x01272FA8, named
+ // through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.
+-class CHitParameters;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_CTOR
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBY_TYPE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/NEntityEvents_CEventHitBy.h"
+ 
+-struct CEventHitBase {
+-    virtual void v00();
+-    CEventHitBase(CHitParameters* argument);            // 0x00811760
+-};
+-
+-struct CEventHitBy : CEventHitBase {
+-    virtual void v00();
+-    CEventHitBy(CHitParameters* argument);
+-};
+-
+-CEventHitBy::CEventHitBy(CHitParameters* argument)
+-    : CEventHitBase(argument)
++NEntityEvents::CEventHitBy::CEventHitBy(const CHitParameters& hit_params)
++    : CEventHitBase(hit_params)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp b/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp
+index a704794..166934a 100644
+--- a/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp
++++ b/rebuild/src/compiled/00/83/NEntityEventsCEventHitBy_scalardeletingdestructor_0083b0f0.cpp
+@@ -1,8 +1,4 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEventHitBy { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEventHitBy::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventHitBy::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01272FA8. The destructor of the class is the
++// compiler's own (no class table is stored): the function calls ~CEventHitBase 0x00811BE0 directly, then operator delete 0x00BFE9BC.
++#include "../src/compiled/00/83/CEventHitBy_CEventHitBy_0083af30.cpp"
+diff --git a/rebuild/src/compiled/00/83/NEntityEventsCEventTriggered_CEventTriggered_0083cf20.cpp b/rebuild/src/compiled/00/83/NEntityEventsCEventTriggered_CEventTriggered_0083cf20.cpp
+index 1b15410..e92b6a6 100644
+--- a/rebuild/src/compiled/00/83/NEntityEventsCEventTriggered_CEventTriggered_0083cf20.cpp
++++ b/rebuild/src/compiled/00/83/NEntityEventsCEventTriggered_CEventTriggered_0083cf20.cpp
+@@ -1,6 +1,5 @@
+ // NEntityEvents::CEventTriggered::CEventTriggered(CThing&) -- the event starts at world frame 0 and its TriggeredBy intelligent pointer is pointed at the argument
+ // Leaf: ??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0083CF20, 52 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: NEntityEvents::CEventTriggered::CEventTriggered(CThing&) -- proven; evidence: it stores vtable 0x01273014 whose RTTI is
+ //   .?AVCEventTriggered@NEntityEvents@@ : CEventBase@NEntityEvents; FableWin.pdb name set holds ??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z;
+@@ -11,29 +10,17 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventTriggered.h"
+ namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventTriggered : public CEventBase {
+-public:
+-    CEventTriggered(CThing& thing);
+-    CIntelligentPointer<CThing> TriggeredBy;            // +0x08
+-};
+-
+ CEventTriggered::CEventTriggered(CThing& thing)
+     : TriggeredBy(&thing)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp b/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
+index 73cd7dd..9ef94f7 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
+@@ -48,9 +48,6 @@ class CTCBase;
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CSoundPair.h"
+ #include "engine/CCreatureAction_OpenChest.h"
+-struct CIntelligentThingPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -68,18 +65,11 @@ struct CTCInterface8 {                          // the creature's interface-8 co
+     VF10(0) VF10(1) VF10(2) VF(30) VF(31) VF(32) VF(33)
+     virtual void Stop(long mode);               // slot 34 (+0x88)
+ };
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase { public:
+-    virtual void v00();
+-    long m_data;                                // +0x04
+-    CEventBase() : m_data(0) {}
+-};
+-}
+-namespace NEntityEvents {
+-struct CEventOpenedChest : NEntityEvents::CEventBase {         // 0x10 bytes, vtable 0x01274258
+-    CIntelligentThingPointer Chest;             // +0x08
+-    CEventOpenedChest(CThing* chest) : Chest(chest) {}
+-};
++#include "engine/NEntityEvents_CEventOpenedChest.h"
++// The constructor 0x0084B080 is a function of this unit: PerformAction has it expanded, and the linker keeps the one definition.
++NEntityEvents::CEventOpenedChest::CEventOpenedChest(CThing& chest)
++    : PChest(&chest)
++{
+ }
+ class CTCEntityEvents { public:
+     void AddEvent(NEntityEvents::CEventBase* event);           // 0x008113C0
+@@ -107,6 +97,6 @@ void CCreatureAction_OpenChest::PerformAction()
+             if (creature->HasTC(TCI_ENTITY_EVENTS))
+                 events = ((CTCEntityEvents*)&creature->GetTC(TCI_ENTITY_EVENTS));
+         }
+-        events->AddEvent(new NEntityEvents::CEventOpenedChest(((CThing*)PChest.GetPItem())));
++        events->AddEvent(new NEntityEvents::CEventOpenedChest(*((CThing*)PChest.GetPItem())));
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventReceivedMoney_CEventReceivedMoney_0084ae00.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventReceivedMoney_CEventReceivedMoney_0084ae00.cpp
+index cade5d0..837b10f 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventReceivedMoney_CEventReceivedMoney_0084ae00.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventReceivedMoney_CEventReceivedMoney_0084ae00.cpp
+@@ -5,37 +5,15 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AE00, length 59 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +8; the CIntelligentPointer vtable 0x01238C6C stored between
+ // them). Vtable 0x01274210 = NEntityEvents::CEventReceivedMoney (rtti-vtables.tsv). Shape: the base's type word precedes the vtable; `ret 8`.
+-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
+-    virtual void v00();
+-    long m_eventType;                              // +0x04
+-    CEventBase_NEntityEvents() : m_eventType(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                                 // +0x04
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+-
+-class CThing;
+-namespace NEntityEvents {
+-class CEventReceivedMoney : public CEventBase_NEntityEvents { public:   // vtable 0x01274210
+-    CIntelligentPointer m_giver;                   // +0x08
+-    long                m_amount;                  // +0x10
+-    virtual void v00();
+-    CEventReceivedMoney(CThing& giver, long amount);
+-};
+-}
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++#include "engine/CThing.h"
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/NEntityEvents_CEventReceivedMoney.h"
+ 
+ NEntityEvents::CEventReceivedMoney::CEventReceivedMoney(CThing& giver, long amount)
+-    : CEventBase_NEntityEvents()
+-    , m_giver(&giver)
+-    , m_amount(amount)
++    : ThingGivingItem(&giver), Amount(amount)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedTo_CEventTalkedTo_0084af90.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedTo_CEventTalkedTo_0084af90.cpp
+index bfa7ba1..a87ec6e 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedTo_CEventTalkedTo_0084af90.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedTo_CEventTalkedTo_0084af90.cpp
+@@ -1,6 +1,5 @@
+ // NEntityEvents::CEventTalkedTo::CEventTalkedTo(CThing&) -- the event starts at world frame 0 and its TalkedToBy intelligent pointer is pointed at the argument
+ // Leaf: ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AF90, 52 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: NEntityEvents::CEventTalkedTo::CEventTalkedTo(CThing&) -- proven; evidence: it stores vtable 0x01274228 whose RTTI is
+ //   .?AVCEventTalkedTo@NEntityEvents@@ : CEventBase@NEntityEvents; FableWin.pdb name set holds ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z;
+@@ -11,29 +10,16 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#include "engine/NEntityEvents_CEventTalkedTo.h"
+ namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventTalkedTo : public CEventBase {
+-public:
+-    CEventTalkedTo(CThing& thing);
+-    CIntelligentPointer<CThing> TalkedToBy;            // +0x08
+-};
+-
+ CEventTalkedTo::CEventTalkedTo(CThing& thing)
+     : TalkedToBy(&thing)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
+index 31bba62..5179b20 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
+@@ -11,29 +11,4 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventOpenedChest : public CEventBase {
+-public:
+-    CEventOpenedChest(CThing& thing);
+-    CIntelligentPointer<CThing> PChest;            // +0x08
+-};
+-
+-CEventOpenedChest::CEventOpenedChest(CThing& thing)
+-    : PChest(&thing)
+-{
+-}
+-}
+\ No newline at end of file
++#include "../src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp"
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_CEventTalkedToAnyone_0084b100.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_CEventTalkedToAnyone_0084b100.cpp
+index 29190fe..d823c94 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_CEventTalkedToAnyone_0084b100.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_CEventTalkedToAnyone_0084b100.cpp
+@@ -1,6 +1,5 @@
+ // NEntityEvents::CEventTalkedToAnyone::CEventTalkedToAnyone(CThing&) -- the event starts at world frame 0 and its PThingTalkedTo intelligent pointer is pointed at the argument
+ // Leaf: ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B100, 52 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: NEntityEvents::CEventTalkedToAnyone::CEventTalkedToAnyone(CThing&) -- proven; evidence: it stores vtable 0x01274270 whose RTTI is
+ //   .?AVCEventTalkedToAnyone@NEntityEvents@@ : CEventBase@NEntityEvents; FableWin.pdb name set holds ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z;
+@@ -11,29 +10,16 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#include "engine/NEntityEvents_CEventTalkedToAnyone.h"
+ namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventTalkedToAnyone : public CEventBase {
+-public:
+-    CEventTalkedToAnyone(CThing& thing);
+-    CIntelligentPointer<CThing> PThingTalkedTo;            // +0x08
+-};
+-
+ CEventTalkedToAnyone::CEventTalkedToAnyone(CThing& thing)
+     : PThingTalkedTo(&thing)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_scalardeletingdestructor_0084b150.cpp b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_scalardeletingdestructor_0084b150.cpp
+index 8f1d74e..6836f15 100644
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_scalardeletingdestructor_0084b150.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_scalardeletingdestructor_0084b150.cpp
+@@ -1,34 +1,19 @@
+ // NEntityEvents::CEventTalkedToAnyone::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated destructor (PThingTalkedTo destroyed, then the inline NEntityEvents::CEventBase destructor's vtable store) and the flag-tested operator delete
+ // Leaf: ??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B150, 39 bytes (+ int3 padding), thiscall `ret 4`, returns this.
+ // Identity (proven): NEntityEvents::CEventTalkedToAnyone::`scalar deleting destructor'; evidence: it is slot 0 of vtable 0x01274270 (RTTI .?AVCEventTalkedToAnyone@NEntityEvents@@,
+ //   bases .?AVCEventBase@NEntityEvents@@(+0)), it destroys PThingTalkedTo at +0x8 (Ego_r.pdb CIntelligentPointer<CThing> PThingTalkedTo +0x8) and stores the
+ //   NEntityEvents::CEventBase vtable 0x0124F2C4 (RTTI .?AVCEventBase@NEntityEvents@@).
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family H085: six deleting destructors of classes whose only non-trivial
+-//   member is one object at +8 / +0x94; retail has no identical-code folding, so each address is its own class's ??_G).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 on PThingTalkedTo (the implicit ~CIntelligentPointer<CThing> inline), operator delete 0x00BFE9BC.
+ // Shape: NEntityEvents::CEventTalkedToAnyone has no user-declared destructor (no own vtable store); NEntityEvents::CEventBase's `virtual ~CEventBase() { }` is inline
+ //   and stores its vtable; the vtable (and so this ??_G) is emitted by the construction helper below. Local classes, Review at landing.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThing;
+-namespace NEntityEvents {
+-class CEventBase {                                         // vtable 0x0124F2C4
+-public:
+-    virtual ~CEventBase() { }
+-    long EventType;                                         // +0x04
+-};
+-class CEventTalkedToAnyone : public CEventBase {
+-public:
+-    CIntelligentPointer<CThing> PThingTalkedTo; // +0x08
+-};
+-}
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-void* MakeOne_0084b150()
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#include "engine/NEntityEvents_CEventTalkedToAnyone.h"
++namespace {
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventTalkedToAnyone& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventTalkedToAnyone;
+-}
+\ No newline at end of file
++    return new NEntityEvents::CEventTalkedToAnyone(event);
++}
++}
+diff --git a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+index ff79f2e..f9c2b61 100644
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+@@ -92,6 +92,8 @@
+ #define FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+ #define FABLE_RETAIL_CANIMATIONSET_ANIMS
+ #define FABLE_RETAIL_CANIMFILTER
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // the deleting destructors 0x0041CCE4 and 0x00429A45 are built for size
++#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY
+ #define FABLE_RETAIL_CKICKABLEDEF
+ #define FABLE_RETAIL_CTCENTITYEVENTS
+ #define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+@@ -132,6 +134,7 @@
+ #include "engine/CKickableDef.h"
+ #include "engine/CThingShotDef.h"
+ #include "engine/CHitParameters.h"
++#define FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE
+ #include "engine/NEntityEvents_CEventKicked.h"
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CTCAnimatingObject.h"
+diff --git a/rebuild/src/compiled/00/87/NEntityEventsCEventKillLocked_CEventKillLocked_0087fed0.cpp b/rebuild/src/compiled/00/87/NEntityEventsCEventKillLocked_CEventKillLocked_0087fed0.cpp
+index 65d6abe..0b0bcdb 100644
+--- a/rebuild/src/compiled/00/87/NEntityEventsCEventKillLocked_CEventKillLocked_0087fed0.cpp
++++ b/rebuild/src/compiled/00/87/NEntityEventsCEventKillLocked_CEventKillLocked_0087fed0.cpp
+@@ -1,6 +1,5 @@
+ // NEntityEvents::CEventKillLocked::CEventKillLocked(const CThing*) -- the event starts at world frame 0 and its PKiller intelligent pointer is pointed at the argument
+ // Leaf: ??0CEventKillLocked@NEntityEvents@@QAE@PBVCThing@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087FED0, 52 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: NEntityEvents::CEventKillLocked::CEventKillLocked(const CThing*) -- proven; evidence: it stores vtable 0x01277CA8 whose RTTI is
+ //   .?AVCEventKillLocked@NEntityEvents@@ : CEventBase@NEntityEvents; FableWin.pdb name set holds ??0CEventKillLocked@NEntityEvents@@QAE@PBVCThing@@@Z;
+@@ -11,29 +10,17 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CEVENTKILLLOCKED_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventKillLocked.h"
+ namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventKillLocked : public CEventBase {
+-public:
+-    CEventKillLocked(const CThing* thing);
+-    CIntelligentPointer<const CThing> PKiller;            // +0x08
+-};
+-
+ CEventKillLocked::CEventKillLocked(const CThing* thing)
+     : PKiller(thing)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_CEventHeroHasBeenSpottedPickpocketing_008ab7b0.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_CEventHeroHasBeenSpottedPickpocketing_008ab7b0.cpp
+index 3cd1535..0554c40 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_CEventHeroHasBeenSpottedPickpocketing_008ab7b0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_CEventHeroHasBeenSpottedPickpocketing_008ab7b0.cpp
+@@ -1,42 +1,24 @@
+ // NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::CEventHeroHasBeenSpottedPickpocketing(CThing* target, CThing* spotter) -- a spotted-pickpocketing event: the target and the spotter; the event starts at world frame 0 and both intelligent pointers are pointed at the arguments
+ // Leaf: ??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AB7B0, 80 bytes (+ int3 padding), thiscall, `ret 8`.
+ // Identity (proven): NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::CEventHeroHasBeenSpottedPickpocketing(CThing*, CThing*); evidence: it stores vtable 0x012781B0 whose RTTI is
+ //   .?AVCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@ : CEventBase@NEntityEvents; Ego_r.pdb ??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z; Ego_r.pdb NEntityEvents::CEventHeroHasBeenSpottedPickpocketing is 24 bytes
+ //   with CIntelligentPointer<CThing> PTarget +0x08 and PSpotter +0x10, set from the first and second argument; callers: CGameScriptInterface::SendEntityEvent 0x008957C0.
+-// Label: the manifest's "CEventDied" is propagated (family J108: five byte-identical two-pointer event constructors; retail has
+-//   no identical-code folding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (Ego_r.pdb ??0CBaseIntelligentPointer@@QAE@XZ),
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90 (each twice). Vtables: CEventHeroHasBeenSpottedPickpocketing 0x012781B0,
+ //   CIntelligentPointer<CThing> 0x01238C6C (one slot: its deleting destructor).
+ // Shape: the agent951 G038 model (0x0084B080): CEventBase's inline constructor stores WorldFrame = 0 (its vptr store is dead);
+ //   each member's inline (T*) constructor runs the out-of-line base constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the event classes have no engine headers and the intelligent-pointer chain needs its real vtables.
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
++class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#include "engine/NEntityEvents_CEventHeroHasBeenSpottedPickpocketing.h"
+ namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventHeroHasBeenSpottedPickpocketing : public CEventBase {   // Ego_r.pdb 24 bytes
+-public:
+-    CEventHeroHasBeenSpottedPickpocketing(CThing* target, CThing* spotter);
+-    CIntelligentPointer<CThing> PTarget;                  // +0x08
+-    CIntelligentPointer<CThing> PSpotter;                  // +0x10
+-};
+-
+ CEventHeroHasBeenSpottedPickpocketing::CEventHeroHasBeenSpottedPickpocketing(CThing* target, CThing* spotter)
+     : PTarget(target), PSpotter(spotter)
+ {
+ }
+-}   // namespace NEntityEvents
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
+index 7eb1265..929c41f 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
+@@ -1,45 +1,21 @@
+ // NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CEventHeroHasBeenSpottedPickpocketing inlined (PSpotter then PTarget, then CEventBase's inline destructor) and operator delete when bit 0 of flags is set; returns this
+ // Leaf: ??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AB810, 47 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable slot 0.
+ // Identity (proven): NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::`scalar deleting destructor'; evidence: slot 0 of vtable 0x012781B0 (RTTI
+ //   .?AVCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@ : CEventBase@NEntityEvents), the vtable the J108 constructor 0x008AB7B0 stores.
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family J109: deleting destructors of byte-identical shape; retail has no
+-//   identical-code folding).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer() 0x00A01C10 (Ego_r.pdb ??1CBaseIntelligentPointer@@UAE@XZ;
+ //   each CIntelligentPointer<CThing> member's implicit destructor is its base's, called directly), operator delete 0x00BFE9BC.
+ // Shape: no vtable store for CEventHeroHasBeenSpottedPickpocketing (its destructor is implicit: VC7.1 resets the vptr only in user-written destructors);
+ //   the members are destroyed in reverse order, then CEventBase's user-written inline destructor stores 0x0124F2C4 (RTTI
+ //   .?AVCEventBase@NEntityEvents@@). The deleting destructor is emitted with the vtable in a TU that constructs the class:
+ //   MakeOne is that construction (a modelling device; the constructor is J108's).
+-// Model: local, as J108 (no engine headers for the event classes).
+-#define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventHeroHasBeenSpottedPickpocketing : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x012781B0
+-public:
+-    CEventHeroHasBeenSpottedPickpocketing(CThing* a, CThing* b) : PTarget(a), PSpotter(b) { }   // J108 (0x008AB7B0)
+-    CIntelligentPointer<CThing> PTarget;                  // +0x08
+-    CIntelligentPointer<CThing> PSpotter;                  // +0x10
+-};
+-}   // namespace NEntityEvents
+-// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#include "engine/NEntityEvents_CEventHeroHasBeenSpottedPickpocketing.h"
+ namespace {
+-void* MakeOne(CThing* a, CThing* b)
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventHeroHasBeenSpottedPickpocketing& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventHeroHasBeenSpottedPickpocketing(a, b);
++    return new NEntityEvents::CEventHeroHasBeenSpottedPickpocketing(event);
+ }
+ }
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_CEventHeroHasBeenSpottedPickingLock_008ab840.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_CEventHeroHasBeenSpottedPickingLock_008ab840.cpp
+index 07d60dc..9a9a159 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_CEventHeroHasBeenSpottedPickingLock_008ab840.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_CEventHeroHasBeenSpottedPickingLock_008ab840.cpp
+@@ -1,42 +1,24 @@
+ // NEntityEvents::CEventHeroHasBeenSpottedPickingLock::CEventHeroHasBeenSpottedPickingLock(CThing* target, CThing* spotter) -- a spotted-lock-picking event: the target and the spotter; the event starts at world frame 0 and both intelligent pointers are pointed at the arguments
+ // Leaf: ??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AB840, 80 bytes (+ int3 padding), thiscall, `ret 8`.
+ // Identity (proven): NEntityEvents::CEventHeroHasBeenSpottedPickingLock::CEventHeroHasBeenSpottedPickingLock(CThing*, CThing*); evidence: it stores vtable 0x012781C8 whose RTTI is
+ //   .?AVCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@ : CEventBase@NEntityEvents; Ego_r.pdb ??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z; Ego_r.pdb NEntityEvents::CEventHeroHasBeenSpottedPickingLock is 24 bytes
+ //   with CIntelligentPointer<CThing> PTarget +0x08 and PSpotter +0x10, set from the first and second argument; callers: CGameScriptInterface::SendEntityEvent 0x008957C0.
+-// Label: the manifest's "CEventDied" is propagated (family J108: five byte-identical two-pointer event constructors; retail has
+-//   no identical-code folding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (Ego_r.pdb ??0CBaseIntelligentPointer@@QAE@XZ),
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90 (each twice). Vtables: CEventHeroHasBeenSpottedPickingLock 0x012781C8,
+ //   CIntelligentPointer<CThing> 0x01238C6C (one slot: its deleting destructor).
+ // Shape: the agent951 G038 model (0x0084B080): CEventBase's inline constructor stores WorldFrame = 0 (its vptr store is dead);
+ //   each member's inline (T*) constructor runs the out-of-line base constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the event classes have no engine headers and the intelligent-pointer chain needs its real vtables.
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
++class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#include "engine/NEntityEvents_CEventHeroHasBeenSpottedPickingLock.h"
+ namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventHeroHasBeenSpottedPickingLock : public CEventBase {   // Ego_r.pdb 24 bytes
+-public:
+-    CEventHeroHasBeenSpottedPickingLock(CThing* target, CThing* spotter);
+-    CIntelligentPointer<CThing> PTarget;                  // +0x08
+-    CIntelligentPointer<CThing> PSpotter;                  // +0x10
+-};
+-
+ CEventHeroHasBeenSpottedPickingLock::CEventHeroHasBeenSpottedPickingLock(CThing* target, CThing* spotter)
+     : PTarget(target), PSpotter(spotter)
+ {
+ }
+-}   // namespace NEntityEvents
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
+index 52be431..fb4a7ea 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
+@@ -1,45 +1,21 @@
+ // NEntityEvents::CEventHeroHasBeenSpottedPickingLock::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CEventHeroHasBeenSpottedPickingLock inlined (PSpotter then PTarget, then CEventBase's inline destructor) and operator delete when bit 0 of flags is set; returns this
+ // Leaf: ??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AB8A0, 47 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable slot 0.
+ // Identity (proven): NEntityEvents::CEventHeroHasBeenSpottedPickingLock::`scalar deleting destructor'; evidence: slot 0 of vtable 0x012781C8 (RTTI
+ //   .?AVCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@ : CEventBase@NEntityEvents), the vtable the J108 constructor 0x008AB840 stores.
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family J109: deleting destructors of byte-identical shape; retail has no
+-//   identical-code folding).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer() 0x00A01C10 (Ego_r.pdb ??1CBaseIntelligentPointer@@UAE@XZ;
+ //   each CIntelligentPointer<CThing> member's implicit destructor is its base's, called directly), operator delete 0x00BFE9BC.
+ // Shape: no vtable store for CEventHeroHasBeenSpottedPickingLock (its destructor is implicit: VC7.1 resets the vptr only in user-written destructors);
+ //   the members are destroyed in reverse order, then CEventBase's user-written inline destructor stores 0x0124F2C4 (RTTI
+ //   .?AVCEventBase@NEntityEvents@@). The deleting destructor is emitted with the vtable in a TU that constructs the class:
+ //   MakeOne is that construction (a modelling device; the constructor is J108's).
+-// Model: local, as J108 (no engine headers for the event classes).
+-#define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventHeroHasBeenSpottedPickingLock : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x012781C8
+-public:
+-    CEventHeroHasBeenSpottedPickingLock(CThing* a, CThing* b) : PTarget(a), PSpotter(b) { }   // J108 (0x008AB840)
+-    CIntelligentPointer<CThing> PTarget;                  // +0x08
+-    CIntelligentPointer<CThing> PSpotter;                  // +0x10
+-};
+-}   // namespace NEntityEvents
+-// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#include "engine/NEntityEvents_CEventHeroHasBeenSpottedPickingLock.h"
+ namespace {
+-void* MakeOne(CThing* a, CThing* b)
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventHeroHasBeenSpottedPickingLock& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventHeroHasBeenSpottedPickingLock(a, b);
++    return new NEntityEvents::CEventHeroHasBeenSpottedPickingLock(event);
+ }
+ }
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_CEventHeroHasBeenSpottedStealing_008ab8d0.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_CEventHeroHasBeenSpottedStealing_008ab8d0.cpp
+index 1e6bdca..9af28f6 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_CEventHeroHasBeenSpottedStealing_008ab8d0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_CEventHeroHasBeenSpottedStealing_008ab8d0.cpp
+@@ -1,42 +1,25 @@
+ // NEntityEvents::CEventHeroHasBeenSpottedStealing::CEventHeroHasBeenSpottedStealing(CThing* target, CThing* spotter) -- a spotted-stealing event: the target and the spotter; the event starts at world frame 0 and both intelligent pointers are pointed at the arguments
+ // Leaf: ??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AB8D0, 80 bytes (+ int3 padding), thiscall, `ret 8`.
+ // Identity (proven): NEntityEvents::CEventHeroHasBeenSpottedStealing::CEventHeroHasBeenSpottedStealing(CThing*, CThing*); evidence: it stores vtable 0x012781E0 whose RTTI is
+ //   .?AVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ : CEventBase@NEntityEvents; Ego_r.pdb ??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z; Ego_r.pdb NEntityEvents::CEventHeroHasBeenSpottedStealing is 24 bytes
+ //   with CIntelligentPointer<CThing> PTarget +0x08 and PSpotter +0x10, set from the first and second argument; callers: CGameScriptInterface::SendEntityEvent 0x008957C0.
+-// Label: the manifest's "CEventDied" is propagated (family J108: five byte-identical two-pointer event constructors; retail has
+-//   no identical-code folding).
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (Ego_r.pdb ??0CBaseIntelligentPointer@@QAE@XZ),
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90 (each twice). Vtables: CEventHeroHasBeenSpottedStealing 0x012781E0,
+ //   CIntelligentPointer<CThing> 0x01238C6C (one slot: its deleting destructor).
+ // Shape: the agent951 G038 model (0x0084B080): CEventBase's inline constructor stores WorldFrame = 0 (its vptr store is dead);
+ //   each member's inline (T*) constructor runs the out-of-line base constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the event classes have no engine headers and the intelligent-pointer chain needs its real vtables.
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
++class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CEVENTHEROHASBEENSPOTTEDSTEALING_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventHeroHasBeenSpottedStealing.h"
+ namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventHeroHasBeenSpottedStealing : public CEventBase {   // Ego_r.pdb 24 bytes
+-public:
+-    CEventHeroHasBeenSpottedStealing(CThing* target, CThing* spotter);
+-    CIntelligentPointer<CThing> PTarget;                  // +0x08
+-    CIntelligentPointer<CThing> PSpotter;                  // +0x10
+-};
+-
+ CEventHeroHasBeenSpottedStealing::CEventHeroHasBeenSpottedStealing(CThing* target, CThing* spotter)
+     : PTarget(target), PSpotter(spotter)
+ {
+ }
+-}   // namespace NEntityEvents
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
+index f895f4f..a64ef9a 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
+@@ -1,45 +1,22 @@
+ // NEntityEvents::CEventHeroHasBeenSpottedStealing::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CEventHeroHasBeenSpottedStealing inlined (PSpotter then PTarget, then CEventBase's inline destructor) and operator delete when bit 0 of flags is set; returns this
+ // Leaf: ??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AB930, 47 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable slot 0.
+ // Identity (proven): NEntityEvents::CEventHeroHasBeenSpottedStealing::`scalar deleting destructor'; evidence: slot 0 of vtable 0x012781E0 (RTTI
+ //   .?AVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ : CEventBase@NEntityEvents), the vtable the J108 constructor 0x008AB8D0 stores.
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family J109: deleting destructors of byte-identical shape; retail has no
+-//   identical-code folding).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer() 0x00A01C10 (Ego_r.pdb ??1CBaseIntelligentPointer@@UAE@XZ;
+ //   each CIntelligentPointer<CThing> member's implicit destructor is its base's, called directly), operator delete 0x00BFE9BC.
+ // Shape: no vtable store for CEventHeroHasBeenSpottedStealing (its destructor is implicit: VC7.1 resets the vptr only in user-written destructors);
+ //   the members are destroyed in reverse order, then CEventBase's user-written inline destructor stores 0x0124F2C4 (RTTI
+ //   .?AVCEventBase@NEntityEvents@@). The deleting destructor is emitted with the vtable in a TU that constructs the class:
+ //   MakeOne is that construction (a modelling device; the constructor is J108's).
+-// Model: local, as J108 (no engine headers for the event classes).
+-#define FABLE_RETAIL_CCLASS
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+-public:
+-    CEventBase() : WorldFrame(0) { }
+-    virtual ~CEventBase() { }
+-    long WorldFrame;                                        // +0x04
+-};
+-class CEventHeroHasBeenSpottedStealing : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x012781E0
+-public:
+-    CEventHeroHasBeenSpottedStealing(CThing* a, CThing* b) : PTarget(a), PSpotter(b) { }   // J108 (0x008AB8D0)
+-    CIntelligentPointer<CThing> PTarget;                  // +0x08
+-    CIntelligentPointer<CThing> PSpotter;                  // +0x10
+-};
+-}   // namespace NEntityEvents
+-// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#define FABLE_RETAIL_CEVENTHEROHASBEENSPOTTEDSTEALING_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventHeroHasBeenSpottedStealing.h"
+ namespace {
+-void* MakeOne(CThing* a, CThing* b)
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventHeroHasBeenSpottedStealing& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventHeroHasBeenSpottedStealing(a, b);
++    return new NEntityEvents::CEventHeroHasBeenSpottedStealing(event);
+ }
+ }
+diff --git a/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_CEventFiredShot_008bfe20.cpp b/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_CEventFiredShot_008bfe20.cpp
+index 0daa00f..7c9204c 100644
+--- a/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_CEventFiredShot_008bfe20.cpp
++++ b/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_CEventFiredShot_008bfe20.cpp
+@@ -1,6 +1,5 @@
+ // NEntityEvents::CEventFiredShot::CEventFiredShot(CThing&) -- the event starts at world frame 0 and its PTarget intelligent pointer is pointed at the argument
+ // Leaf: ??0CEventFiredShot@NEntityEvents@@QAE@AAVCThing@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BFE20, 52 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: NEntityEvents::CEventFiredShot::CEventFiredShot(CThing&) -- proven; evidence: it stores vtable 0x0127F2C0 whose RTTI is
+ //   .?AVCEventFiredShot@NEntityEvents@@ : CEventBase@NEntityEvents; FableWin.pdb name set holds ??0CEventFiredShot@NEntityEvents@@QAE@AAVCThing@@@Z;
+@@ -11,29 +10,17 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/CBaseObject.h"
+ #include "engine/CThing.h"
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CEVENTFIREDSHOT_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventFiredShot.h"
+ namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventFiredShot : public CEventBase {
+-public:
+-    CEventFiredShot(CThing& thing);
+-    CIntelligentPointer<CThing> PTarget;            // +0x08
+-};
+-
+ CEventFiredShot::CEventFiredShot(CThing& thing)
+     : PTarget(&thing)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_scalardeletingdestructor_008bfe80.cpp b/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_scalardeletingdestructor_008bfe80.cpp
+index 0edee6b..fc08772 100644
+--- a/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_scalardeletingdestructor_008bfe80.cpp
++++ b/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_scalardeletingdestructor_008bfe80.cpp
+@@ -1,34 +1,20 @@
+ // NEntityEvents::CEventFiredShot::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated destructor (PTarget destroyed, then the inline NEntityEvents::CEventBase destructor's vtable store) and the flag-tested operator delete
+ // Leaf: ??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BFE80, 39 bytes (+ int3 padding), thiscall `ret 4`, returns this.
+ // Identity (proven): NEntityEvents::CEventFiredShot::`scalar deleting destructor'; evidence: it is slot 0 of vtable 0x0127F2C0 (RTTI .?AVCEventFiredShot@NEntityEvents@@,
+ //   bases .?AVCEventBase@NEntityEvents@@(+0)), it destroys PTarget at +0x8 (Ego_r.pdb CIntelligentPointer<CThing> PTarget +0x8) and stores the
+ //   NEntityEvents::CEventBase vtable 0x0124F2C4 (RTTI .?AVCEventBase@NEntityEvents@@).
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family H085: six deleting destructors of classes whose only non-trivial
+-//   member is one object at +8 / +0x94; retail has no identical-code folding, so each address is its own class's ??_G).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 on PTarget (the implicit ~CIntelligentPointer<CThing> inline), operator delete 0x00BFE9BC.
+ // Shape: NEntityEvents::CEventFiredShot has no user-declared destructor (no own vtable store); NEntityEvents::CEventBase's `virtual ~CEventBase() { }` is inline
+ //   and stores its vtable; the vtable (and so this ??_G) is emitted by the construction helper below. Local classes, Review at landing.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThing;
+-namespace NEntityEvents {
+-class CEventBase {                                         // vtable 0x0124F2C4
+-public:
+-    virtual ~CEventBase() { }
+-    long EventType;                                         // +0x04
+-};
+-class CEventFiredShot : public CEventBase {
+-public:
+-    CIntelligentPointer<CThing> PTarget;      // +0x08
+-};
+-}
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-void* MakeOne_008bfe80()
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#define FABLE_RETAIL_CEVENTFIREDSHOT_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventFiredShot.h"
++namespace {
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventFiredShot& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventFiredShot;
+-}
+\ No newline at end of file
++    return new NEntityEvents::CEventFiredShot(event);
++}
++}
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp b/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
+index 7e0ea93..dfb4ba5 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
+@@ -9,9 +9,9 @@
+ // bytes), CBaseIntelligentPointer ctor/SetPItem @ 0x00A01B10/0x00A01B90, CTCEntityEvents::AddEvent(CEventBase*)
+ // @ 0x008113C0 (also called with null when the allocation fails).
+ // Shape: the mother is a named local (one GetPItem, inlined alive test); the component used unconditionally (miss
+-// path reads the never-written slot into ebp); the event constructor is __forceinline (a plain inline one stays
+-// an out-of-line call inside the new-expression) and the +0x180 pointer goes through an inline accessor: the novtable NEntityEvents::CEventBase
+-// type word (+4 = 0) before the event vtable (0x0128FA80), then the CIntelligentPointer<const CThing> at +8
++// path reads the never-written slot into ebp); the event constructor is expanded in the
++// new-expression, and the +0x180 pointer goes through an inline accessor: the word WorldFrame of NEntityEvents::CEventBase
++// (+4 = 0) before the event vtable (0x0128FA80), then the CIntelligentPointer<const CThing> at +8
+ // (vtable 0x01237F1C) set to the child.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+ #include "fable_compiler.h"
+@@ -32,7 +32,7 @@ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
++struct CIntelligentPointerThing : CBaseIntelligentPointer {   // a set intelligent pointer to a thing; no class table of it is written here
+     virtual void v00();
+     CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+@@ -130,26 +130,8 @@ class CWorld { public:
+ struct CAIStateGroupBaseW : CAIStateGroupBase {
+ };
+ 
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase { public:   // vtable never stored by a derived constructor
+-    virtual void v00();
+-    long m_eventType;                           // +0x04
+-    CEventBase() : m_eventType(0) { }
+-};
+-}
+-
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-
+-namespace NEntityEvents {
+-class CEventChildHurtGoToMother : public NEntityEvents::CEventBase { public:   // vtable 0x0128FA80
+-    CIntelligentPointerConstThing m_child;      // +0x08
+-    virtual void v00();
+-    FABLE_FORCEINLINE CEventChildHurtGoToMother(CThing* child) : NEntityEvents::CEventBase(), m_child(child) { }
+-};
+-}
++#define FABLE_RETAIL_CEVENTCHILDHURTGOTOMOTHER_CTOR_FORCEINLINE
++#include "engine/NEntityEvents_CEventChildHurtGoToMother.h"
+ 
+ class CTCEntityEvents { public:                        // interface 0x42
+     void AddEvent(NEntityEvents::CEventBase* event);   // 0x008113C0
+diff --git a/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_CEventChildHurtGoToMother_009156c0.cpp b/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_CEventChildHurtGoToMother_009156c0.cpp
+index b978fcc..009a0e6 100644
+--- a/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_CEventChildHurtGoToMother_009156c0.cpp
++++ b/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_CEventChildHurtGoToMother_009156c0.cpp
+@@ -1,6 +1,5 @@
+ // NEntityEvents::CEventChildHurtGoToMother::CEventChildHurtGoToMother(const CThing*) -- the event starts at world frame 0 and its PChild intelligent pointer is pointed at the argument
+ // Leaf: ??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009156C0, 52 bytes (+ int3 padding), thiscall, `ret 4`.
+ // Identity: NEntityEvents::CEventChildHurtGoToMother::CEventChildHurtGoToMother(const CThing*) -- proven; evidence: it stores vtable 0x0128FA80 whose RTTI is
+ //   .?AVCEventChildHurtGoToMother@NEntityEvents@@ : CEventBase@NEntityEvents; FableWin.pdb name set holds ??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z;
+@@ -11,29 +10,4 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventChildHurtGoToMother : public CEventBase {
+-public:
+-    CEventChildHurtGoToMother(const CThing* thing);
+-    CIntelligentPointer<const CThing> PChild;            // +0x08
+-};
+-
+-CEventChildHurtGoToMother::CEventChildHurtGoToMother(const CThing* thing)
+-    : PChild(thing)
+-{
+-}
+-}
+\ No newline at end of file
++#include "../src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp"
+diff --git a/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_scalardeletingdestructor_00915720.cpp b/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_scalardeletingdestructor_00915720.cpp
+index 2b527f9..b73f2a4 100644
+--- a/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_scalardeletingdestructor_00915720.cpp
++++ b/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_scalardeletingdestructor_00915720.cpp
+@@ -1,34 +1,19 @@
+ // NEntityEvents::CEventChildHurtGoToMother::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated destructor (PChild destroyed, then the inline NEntityEvents::CEventBase destructor's vtable store) and the flag-tested operator delete
+ // Leaf: ??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00915720, 39 bytes (+ int3 padding), thiscall `ret 4`, returns this.
+ // Identity (proven): NEntityEvents::CEventChildHurtGoToMother::`scalar deleting destructor'; evidence: it is slot 0 of vtable 0x0128FA80 (RTTI .?AVCEventChildHurtGoToMother@NEntityEvents@@,
+ //   bases .?AVCEventBase@NEntityEvents@@(+0)), it destroys PChild at +0x8 (Ego_r.pdb CIntelligentPointer<CThing const> PChild +0x8) and stores the
+ //   NEntityEvents::CEventBase vtable 0x0124F2C4 (RTTI .?AVCEventBase@NEntityEvents@@).
+-// Label: the manifest's "`scalar_deleting_destructor'" is propagated (family H085: six deleting destructors of classes whose only non-trivial
+-//   member is one object at +8 / +0x94; retail has no identical-code folding, so each address is its own class's ??_G).
+ // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 on PChild (the implicit ~CIntelligentPointer<const CThing> inline), operator delete 0x00BFE9BC.
+ // Shape: NEntityEvents::CEventChildHurtGoToMother has no user-declared destructor (no own vtable store); NEntityEvents::CEventBase's `virtual ~CEventBase() { }` is inline
+ //   and stores its vtable; the vtable (and so this ??_G) is emitted by the construction helper below. Local classes, Review at landing.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThing;
+-namespace NEntityEvents {
+-class CEventBase {                                         // vtable 0x0124F2C4
+-public:
+-    virtual ~CEventBase() { }
+-    long EventType;                                         // +0x04
+-};
+-class CEventChildHurtGoToMother : public CEventBase {
+-public:
+-    CIntelligentPointer<const CThing> PChild; // +0x08
+-};
+-}
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-void* MakeOne_00915720()
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
++#include "engine/NEntityEvents_CEventChildHurtGoToMother.h"
++namespace {
++// The compiler writes the class table and the deleting destructor in it where an object is made.
++void* MakeOne(const NEntityEvents::CEventChildHurtGoToMother& event)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
+ {
+-    return new NEntityEvents::CEventChildHurtGoToMother;
+-}
+\ No newline at end of file
++    return new NEntityEvents::CEventChildHurtGoToMother(event);
++}
++}
+diff --git a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
+index 58a482e..20ea984 100644
+--- a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
++++ b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
+@@ -1,74 +1,47 @@
+-// NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(void* villager, const CIVCountedPointer& data, long a) -- the event base (type 0), this class's vtable, a cleared byte at +8, the intelligent pointer at +9 (the class is byte-packed) set to the villager, the counted data copied at +0x14, a cleared byte at +0x18, the sentinel 0x7fffffff at +0x1c, `a` at +0x20
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00982320, length 88 bytes.
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +9; the CIntelligentPointer vtable 0x0123E7E0 stored between
+-// them). Vtable 0x012995A8 = NEntityEvents::CEventVillagerInteraction (rtti-vtables.tsv). Shape: `lea edi,[esi+9]`: the intelligent pointer sits at an odd offset
+-// (`#pragma pack(1)`), the counted copy is the inline add-ref, the trailing stores are immediates; `ret 0Ch`. The chunk label "CEventExpressionPerformedTo" is
+-// propagated.
+-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
+-    virtual void v00();
+-    long m_eventType;                              // +0x04
+-    CEventBase_NEntityEvents() : m_eventType(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                                 // +0x04
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);               // slot 0
+-    virtual void Delete();                         // slot 1
+-    unsigned long IVRefCount;                      // +0x04
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-        }
+-    }
+-};
+-
+-#pragma pack(push, 1)
+-namespace NEntityEvents {
+-class CEventVillagerInteraction : public CEventBase_NEntityEvents { public:   // vtable 0x012995A8; byte-packed
+-    unsigned char       m_flag;                    // +0x08
+-    CIntelligentPointer m_villager;                // +0x09 .. +0x11
+-    unsigned char       _pad11[3];                 // +0x11 .. +0x14 (not initialised)
+-    CIVCountedPointer   m_data;                    // +0x14
+-    unsigned char       m_state;                   // +0x18
+-    unsigned char       _pad19[3];                 // +0x19 .. +0x1c (not initialised)
+-    long                m_sentinel;                // +0x1c
+-    long                m_a;                       // +0x20
+-    virtual void v00();
+-    CEventVillagerInteraction(void* villager, const CIVCountedPointer& data, long a);
+-};
++// NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(CThingAICreature*, const CDefPointer<const CVillagerInteractionsDef>&, long)
++// Leaf: ??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z
++// Name: FableWin.pdb (one PDB).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00982320, 90 bytes, thiscall, `ret 0Ch`.
++// Identity: stores the class table 0x012995A8 of NEntityEvents::CEventVillagerInteraction (rtti-vtables.tsv).
++// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, SetPItem 0x00A01B90.
++// Model: engine/NEntityEvents_CEventVillagerInteraction.h, whose constructor stands in the class. The object also holds the class table with its deleting destructor
++// 0x009825A0 and the compiler's destructor 0x009825C0; the rows of both include this file.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // the deleting destructor 0x004D6931 of CIntelligentPointer<CThingAICreature> has the size form
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
++#define FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_INLINE_DTOR
++#define FABLE_RETAIL_CEVENTVILLAGERINTERACTION_IMPLICIT_DTOR
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefString.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingAICreature.h"
++#include "engine/NEntityEvents_EEventType.h"
++#include "engine/CHitParameters.h"
++#pragma optimize("s", on)   // the deleting destructor 0x0057A502 of CEventBase ends in `pop ecx`
++#include "engine/NEntityEvents_CEventHitBase.h"
++#pragma optimize("", on)
++#include "engine/CVillagerInteractionsDef.h"
++#pragma auto_inline(off)   // the deleting destructor 0x009825A0 calls the destructor 0x009825C0 in Fable.exe
++#include "engine/NEntityEvents_CEventVillagerInteraction.h"
++#pragma auto_inline(on)
++// Not retail: two functions that are never called. They make VC7.1 write the constructor and the destructor out of line.
++namespace {
++#pragma inline_depth(0)
++void* ReferenceConstructor(CThingAICreature* other, const CDefPointer<const CVillagerInteractionsDef>& def, long frame) { return new NEntityEvents::CEventVillagerInteraction(other, def, frame); }   // Fidelity: scaffolding, not retail; makes the compiler write the function
++void DestroyOne(NEntityEvents::CEventVillagerInteraction& event) { event.NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
++#pragma inline_depth(8)
+ }
+-#pragma pack(pop)
+-
+-NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(void* villager, const CIVCountedPointer& data, long a)
+-    : CEventBase_NEntityEvents()
+-    , m_flag(0)
+-    , m_villager(villager)
+-    , m_data(data)
+-    , m_state(0)
+-    , m_sentinel(0x7fffffff)
+-    , m_a(a)
+-{
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_scalardeletingdestructor_009825a0.cpp b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_scalardeletingdestructor_009825a0.cpp
+index 56e7e34..9c5faf9 100644
+--- a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_scalardeletingdestructor_009825a0.cpp
++++ b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_scalardeletingdestructor_009825a0.cpp
+@@ -1,14 +1,4 @@
+-struct CEventVillagerInteraction {
+-    void* vftable;
+-};
+-
+-void __fastcall CEventVillagerInteraction_dtor(CEventVillagerInteraction* event);
+-void operator delete(void*);
+-
+-void* __fastcall CEventVillagerInteraction_scalar_deleting_destructor(CEventVillagerInteraction* event, int edx_unused, unsigned int flags)
+-{
+-    CEventVillagerInteraction_dtor(event);
+-    if (flags & 1)
+-        operator delete(event);
+-    return event;
+-}
+\ No newline at end of file
++// Leaf: ??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventVillagerInteraction::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012995A8: calls the destructor
++// 0x009825C0, then operator delete 0x00BFE9BC.
++#include "../src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp"
+diff --git a/rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp b/rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp
+index a4b0b6c..b2a0891 100644
+--- a/rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp
++++ b/rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp
+@@ -1,55 +1,9 @@
+-// CEvent_009825c0::~CEvent_009825c0() -- releases the counted pointee at +0x14, destroys the (byte-packed) intelligent pointer at +9, then the inlined NEntityEvents::CEventBase destructor restores its vtable (0x0124F2C4)
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009825C0, length 43 bytes.
+-// Callees: CIVCountedPointeeBase slot 1 (Delete) at zero count; CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10.
+-// Same shape as 0x0084B690 (the manifest label is propagated), but this event is byte-packed:
+-// the CBaseIntelligentPointer sits at +9 behind a one-byte member (`lea ecx,[esi+9]`), three
+-// more bytes follow it and the CIVCountedPointer is at +0x14. The real layout therefore needs
+-// `#pragma pack(1)`; the members are named descriptively. The most-derived class is novtable
+-// (no vtable store of its own); members are destroyed in reverse order, then the inline empty
+-// base destructor writes the base vtable.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1
+-    unsigned long IVRefCount;              // +4
+-};
+-
+-#pragma pack(push, 1)
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    ~CIVCountedPointer()
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old) {
+-            if (--old->IVRefCount == 0)
+-                old->Delete();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-namespace NEntityEvents {
+-class CEventBase { public:                        // vtable 0x0124F2C4
+-    virtual void v00();
+-    long m_eventType;                      // +4
+-    ~CEventBase() { }
+-};
+-}
+-
+-struct __declspec(novtable) CEvent_009825c0 : NEntityEvents::CEventBase {
+-    unsigned char m_flag;                  // +8
+-    CBaseIntelligentPointer m_target;      // +9 (packed)
+-    unsigned char m_kind[3];               // +0x11
+-    CIVCountedPointer m_data;              // +0x14
+-    ~CEvent_009825c0();
+-};
+-#pragma pack(pop)
+-
+-CEvent_009825c0::~CEvent_009825c0()
+-{
+-}
+\ No newline at end of file
++// NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction(): the destructor that the compiler writes for NEntityEvents::CEventVillagerInteraction
++// Leaf: ??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009825C0, 43 bytes, thiscall.
++// Name: FableWin.pdb. The class table that the constructor stores proves the class.
++// Home: pick-any, because the original compiler wrote it (owner, 2026-12-19): both PDBs' type records flag the destructor as compiler-generated; the bytes store no class table
++//   of the class itself; the implicit form matches; the name is the PDB's.
++// The compiler writes this function itself: it is a copy in the object of 0x00982320, equal to Fable.exe here in bytes and calls.
++//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
++#include "../src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp"
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp b/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
+index 0dd1d26..6928697 100644
+--- a/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
+@@ -1,38 +1,16 @@
+-// C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress)
++// C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>& start, const CIVCountedPointer<C3DAnimationStateBase>& end, float progress)
++// Leaf: ??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3BE70, length 57 bytes. No callees.
+ // Layout from engine/C3DAnimationTransitionState.h (0x14 bytes): vptr, +4 IVRefCount (the
+ // CIVCountedPointeeBase root, see engine/CIVCountedPointeeBase.h), StartState_Object +8,
+ // EndState_Object +0xc, Progress +0x10. The root constructor sets the count to 1 before the
+ // derived vtable store (its own vtable store is dead and dropped); the two counted pointers are
+ // copy-constructed (store + addref) and the float is copied as a dword. ret 0xc.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1
+-    unsigned long IVRefCount;              // +4
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-};
++#define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // declares the destructor 0x00710900, which the deleting destructor 0x007108E0 calls
++#include "engine/C3DAnimationTransitionState.h"
+ 
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-};
+-
+-class C3DAnimationStateBase : public CIVCountedPointeeBase { public:
+-    C3DAnimationStateBase() { }
+-};
+-
+-class C3DAnimationTransitionState : public C3DAnimationStateBase { public:   // vtable 0x01265144
+-    CIVCountedPointer StartState;          // +8
+-    CIVCountedPointer EndState;            // +0xc
+-    float Progress;                        // +0x10
+-    C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress);
+-};
+-
+-C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress)
++C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>& start, const CIVCountedPointer<C3DAnimationStateBase>& end, float progress)
+     : StartState(start), EndState(end), Progress(progress)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_CreateInterpolate_00a3bf10.cpp b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_CreateInterpolate_00a3bf10.cpp
+index 83dda12..f046906 100644
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_CreateInterpolate_00a3bf10.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_CreateInterpolate_00a3bf10.cpp
+@@ -28,6 +28,7 @@
+ #define FABLE_RETAIL_C3DANIMATIONSTATE_DEFAULT
+ #define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE
+ #define FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE_INTERPOLATE
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // declares the destructor 0x00710900, which the deleting destructor 0x007108E0 calls
+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_CREATEINTERPOLATE
+ #include "fable_compiler.h"
+ #include "rebuild_abi.h"
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp
+index 24a71ca..7d7ffc3 100644
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp
+@@ -9,64 +9,25 @@
+ // (+8/+0xC) as dwords. The pointer assignment releases the old pointee (`dec [p+4] ; jne ; call [vt+4]`),
+ // clears the member, then stores the new pointer (no add-ref: the copy carried the count). The release is an
+ // inline member of the pointee so the pointer stays in ecx (`if (--m_p->count == 0)` re-reads the member).
+-#include <stddef.h>
+-
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1 (+4)
+-    unsigned long IVRefCount;              // +4
+-    void Release() { if (--IVRefCount == 0) Delete(); }
+-};
+-
+-class C3DAnimationStateBase : public CIVCountedPointeeBase { public:
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void Validate();               // slot 5 (+0x14)
+-};
+-
+-class C3DAnimationState : public C3DAnimationStateBase { public:      // 0x10 bytes (engine/C3DAnimationState.h)
+-    long AnimationIndex;                   // +0x08
+-    float AnimationTime;                   // +0x0C
+-};
+-
+-template <class T>
+-class CIVCountedPointer { public:
+-    T* m_pObject;
+-    T* operator->() const { return m_pObject; }
+-    CIVCountedPointer& operator=(T* object)
+-    {
+-        if (m_pObject) {
+-            m_pObject->Release();
+-            m_pObject = 0;
+-        }
+-        m_pObject = object;
+-        return *this;
+-    }
+-};
+-
+-class C3DAnimationStateAlpha;
+-#include "engine/CArray.h"
+-
+-struct CSharedData {
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
+-    unsigned long IVRefCount;                                 // +4
+-    CIVCountedPointer<C3DAnimationStateBase> BaseAnimation;   // +8
+-    CArray<C3DAnimationStateAlpha> CombinationBlends;         // +0xc
+-};
+-
+-class C3DAnimationBlendState { public:
+-    virtual void v00();
+-    CSharedData* Data;                     // +4 CIVCountedPointer<CSharedData>
+-private:
+-    void MakeOwnCopyOfData();              // 0x00A3C1A0
+-public:
+-    void SetBaseAnimation(const C3DAnimationState& state);
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/CIVCountedPointer.h"
++#include "engine/C3DAnimationState.h"
++#include "engine/C3DAnimationBlendState.h"
+ 
+ void C3DAnimationBlendState::SetBaseAnimation(const C3DAnimationState& state)
+ {
+     MakeOwnCopyOfData();
+-    Data->BaseAnimation = new C3DAnimationState(state);
+-}
+\ No newline at end of file
++    Data->BaseAnimation.Reset(new C3DAnimationState(state));
++}
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetInterpolate_00a3c3b0.cpp b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetInterpolate_00a3c3b0.cpp
+index 8323444..8d38e85 100644
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetInterpolate_00a3c3b0.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetInterpolate_00a3c3b0.cpp
+@@ -17,6 +17,7 @@
+ #define FABLE_RETAIL_C3DANIMATIONSTATE_DEFAULT
+ #define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
+ #define FABLE_RETAIL_C3DANIMATIONSTATEALPHA_CTOR
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_CREATEINTERPOLATE
+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
+diff --git a/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cb90.cpp b/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cb90.cpp
+index f825e16..78cde8e 100644
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cb90.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cb90.cpp
+@@ -10,6 +10,16 @@
+ //   return cur;` -- placement-new null test, then the implicit copy constructor: base vtable, mid vtable, the three
+ //   dwords, the most-derived vtable, AlphaWeight.
+ 
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+ 
+ // Local polymorphic model (engine/C3DAnimationStateAlpha.h flattens the vptr into a data member, which cannot produce
+@@ -17,28 +27,6 @@ inline void* operator new(unsigned int, void* p) { return p; }   // placement ne
+ // {vptr, IVRefCount} (8 bytes), C3DAnimationState adds AnimationIndex +0x08 / AnimationTime +0x0C, and
+ // C3DAnimationStateAlpha adds AlphaWeight +0x10 (0x14 bytes). Copy constructor and assignment are implicit: the copy
+ // stores the three vtables 0x012354D0 / 0x01249F50 / 0x01265128 in base-to-derived order, the assignment skips them.
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase();                       // slot 0
+-    unsigned long IVRefCount;                               // +0x04
+-};
+-
+-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
+-public:
+-    virtual ~C3DAnimationState();
+-    virtual long GetType() const;
+-    virtual void Validate();
+-    long  AnimationIndex;                                   // +0x08
+-    float AnimationTime;                                    // +0x0C
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
+-public:
+-    virtual long GetType() const;                           // 0x0070FE20
+-    virtual void Validate();                                // 0x00A3BE20
+-    float AlphaWeight;                                      // +0x10
+-};
+-
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+diff --git a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp
+index 1105284..8ea2090 100644
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp
+@@ -8,6 +8,16 @@
+ // Shape: STLport _uninitialized.h `for (; n > 0; --n, ++cur) _Construct(&*cur, x); return cur;` (unsigned size_t:
+ //   `test edx,edx ; jbe`), placement-new null test, implicit copy constructor (three vtable stores).
+ 
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+ 
+ // Local polymorphic model (engine/C3DAnimationStateAlpha.h flattens the vptr into a data member, which cannot produce
+@@ -15,28 +25,6 @@ inline void* operator new(unsigned int, void* p) { return p; }   // placement ne
+ // {vptr, IVRefCount} (8 bytes), C3DAnimationState adds AnimationIndex +0x08 / AnimationTime +0x0C, and
+ // C3DAnimationStateAlpha adds AlphaWeight +0x10 (0x14 bytes). Copy constructor and assignment are implicit: the copy
+ // stores the three vtables 0x012354D0 / 0x01249F50 / 0x01265128 in base-to-derived order, the assignment skips them.
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase();                       // slot 0
+-    unsigned long IVRefCount;                               // +0x04
+-};
+-
+-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
+-public:
+-    virtual ~C3DAnimationState();
+-    virtual long GetType() const;
+-    virtual void Validate();
+-    long  AnimationIndex;                                   // +0x08
+-    float AnimationTime;                                    // +0x0C
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
+-public:
+-    virtual long GetType() const;                           // 0x0070FE20
+-    virtual void Validate();                                // 0x00A3BE20
+-    float AlphaWeight;                                      // +0x10
+-};
+-
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+diff --git a/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cc30.cpp b/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cc30.cpp
+index ca4bae0..a6d2eb3 100644
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cc30.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cc30.cpp
+@@ -8,6 +8,16 @@
+ // Shape: STLport 4.6 non-POD __uninitialized_copy: placement-new null test, the implicit copy constructor with the
+ //   three vtable stores (base, mid, derived) interleaved with the dword copies.
+ 
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+ 
+ // Local polymorphic model (engine/C3DAnimationStateAlpha.h flattens the vptr into a data member, which cannot produce
+@@ -15,28 +25,6 @@ inline void* operator new(unsigned int, void* p) { return p; }   // placement ne
+ // {vptr, IVRefCount} (8 bytes), C3DAnimationState adds AnimationIndex +0x08 / AnimationTime +0x0C, and
+ // C3DAnimationStateAlpha adds AlphaWeight +0x10 (0x14 bytes). Copy constructor and assignment are implicit: the copy
+ // stores the three vtables 0x012354D0 / 0x01249F50 / 0x01265128 in base-to-derived order, the assignment skips them.
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase();                       // slot 0
+-    unsigned long IVRefCount;                               // +0x04
+-};
+-
+-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
+-public:
+-    virtual ~C3DAnimationState();
+-    virtual long GetType() const;
+-    virtual void Validate();
+-    long  AnimationIndex;                                   // +0x08
+-    float AnimationTime;                                    // +0x0C
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
+-public:
+-    virtual long GetType() const;                           // 0x0070FE20
+-    virtual void Validate();                                // 0x00A3BE20
+-    float AlphaWeight;                                      // +0x10
+-};
+-
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+diff --git a/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a3d060.cpp b/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a3d060.cpp
+index 0306c6d..25eb0e7 100644
+--- a/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a3d060.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a3d060.cpp
+@@ -18,32 +18,20 @@
+ //   same-TU noinline bodies (retail holds them in this TU): declared only, VC7.1 keeps a second frame word and puts the
+ //   tag on the fill_len slot; with the bodies visible new_start is homed in the dead fill_len slot and every tag shares
+ //   the atend slot, as retail. At landing the retail COMDATs of those helpers win.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
+ #include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase() { }                    // slot 0 (inline: ??_G stores only this vtable)
+-    unsigned long IVRefCount;                               // +0x04
+-};
+-
+-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
+-public:
+-    virtual long GetType() const;
+-    virtual void Validate();
+-    long  AnimationIndex;                                   // +0x08
+-    float AnimationTime;                                    // +0x0C
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
+-public:
+-    virtual long GetType() const;                           // 0x0070FE20
+-    virtual void Validate();                                // 0x00A3BE20
+-    float AlphaWeight;                                      // +0x10
+-};
+-
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+diff --git a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a3d190.cpp b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a3d190.cpp
+index 486fa28..be3e431 100644
+--- a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a3d190.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a3d190.cpp
+@@ -16,29 +16,18 @@
+ // Shape: STLport 4.6 vector.c verbatim; x_copy is built inline (one vtable store) and destroyed by the inline empty
+ //   destructor chain (no call); the four helpers get same-TU noinline bodies (retail holds them in this TU), which
+ //   lets VC7.1 tail-duplicate fill + epilogue into both branches as retail. At landing the retail COMDATs win.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase() { }                    // slot 0 (inline: ??_G stores only this vtable)
+-    unsigned long IVRefCount;                               // +0x04
+-};
+-
+-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
+-public:
+-    virtual long GetType() const;
+-    virtual void Validate();
+-    long  AnimationIndex;                                   // +0x08
+-    float AnimationTime;                                    // +0x0C
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
+-public:
+-    virtual long GetType() const;                           // 0x0070FE20
+-    virtual void Validate();                                // 0x00A3BE20
+-    float AlphaWeight;                                      // +0x10
+-};
+-
+ namespace std {
+ struct __false_type { __false_type() { } };
+ struct input_iterator_tag { };
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_scalardeletingdestructor_00a3d440.cpp b/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_scalardeletingdestructor_00a3d440.cpp
+index e2cd37d..79029c5 100644
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_scalardeletingdestructor_00a3d440.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_scalardeletingdestructor_00a3d440.cpp
+@@ -1,14 +1,6 @@
+-struct CSharedData {
+-    void* vftable;
+-};
+-
+-void __fastcall CSharedData_dtor(CSharedData* shared);
+-void operator delete(void*);
+-
+-void* __fastcall CSharedData_scalar_deleting_destructor(CSharedData* shared, int edx_unused, unsigned int flags)
+-{
+-    CSharedData_dtor(shared);
+-    if (flags & 1)
+-        operator delete(shared);
+-    return shared;
+-}
+\ No newline at end of file
++// C3DAnimationBlendState::CSharedData's deleting destructor: slot 0 of the class table 0x0129D1F8.
++// Leaf: ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3D440, length 30 bytes (+ int3 padding).
++// Evidence: Ego_r.pdb 0x00B97B40 (FableWin.pdb has the vector form 0x031FFD90); it calls ~CSharedData 0x00A3D460.
++// Thin row: the function stands in the unit of the destructor 0x00A3D460, whose object writes the class table; no code of its own here.
++#include "../src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d460.cpp"
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d460.cpp b/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d460.cpp
+index 63c70a7..6b4ca78 100644
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d460.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d460.cpp
+@@ -3,94 +3,25 @@
+ // (slot 0 of vtable 0x0129D1F8 = C3DAnimationBlendState::CSharedData per rtti-vtables.tsv).
+ // Callees: operator delete @ 0x00BFE9BC (counted block), free @ 0x00BFEA14 (vector storage), element virtual dtor (slot 0, flag 0),
+ // owner virtual slot 1 (release at zero count); base vtable 0x012354D0 restored at the end.
+-// Shape: no own vtable store at entry = `__declspec(novtable)` on the derived class (the base's store stays). The counted
+-// block holds {count, member-function deleter, object}: `mov ecx,[eax+8] ; call [eax+4]` is `(obj->*pfn)()` and the
+-// class must be complete or VC emits the 16-byte general member-pointer call. Every member dtor is `__forceinline`;
+-// the vector uses an STLport-style `_Destroy(first, last)` helper (end kept in ebx); the owner release is a local copy.
+-// Leaf: ??1CSharedData
++// Shape: the implicit destructor (compiler-made in Ego_r.pdb and FableWin.pdb), so no store of its own class table; the order is SkeletalMorph, CombinationBlends, BaseAnimation, base.
++// Leaf: ??1CSharedData@C3DAnimationBlendState@@UAE@XZ
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA_ACCESS
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH_POINTER_SIZE_BODY
+ #include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
++#include "rebuild_abi.h"
++#include "engine/C3DAnimationBlendState.h"
+ 
+-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual ~CIVCountedPointeeBase() {}
+-    long m_references;                             // +4
+-};
+-
+-struct CIVObject {
+-    virtual void v00();
+-    virtual void Release();                        // slot 1
+-    long m_references;                             // +4
+-};
+-
+-struct CIVPointer {
+-    CIVObject* m_p;
+-    FABLE_FORCEINLINE ~CIVPointer()
+-    {
+-        CIVObject* p = m_p;
+-        if (p) {
+-            if (--p->m_references == 0)
+-                p->Release();
+-            m_p = 0;
+-        }
+-    }
+-};
+-
+-struct CBlendEntry {                               // 0x14-byte polymorphic element
+-    virtual ~CBlendEntry();
+-    unsigned char _body[0x10];
+-};
+-
+-struct CBlendEntryVector {                         // STLport vector<CBlendEntry>
+-    CBlendEntry* _M_start;
+-    CBlendEntry* _M_finish;
+-    CBlendEntry* _M_end_of_storage;
+-    static void _Destroy(CBlendEntry* first, CBlendEntry* last)
+-    {
+-        for (; first != last; ++first)
+-            first->~CBlendEntry();
+-    }
+-    FABLE_FORCEINLINE ~CBlendEntryVector()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-struct CDeletable { long m_unused; };
+-struct SCountedBlock {
+-    long        m_count;
+-    void (CDeletable::*m_pDestroy)();
+-    CDeletable* m_pObject;
+-};
+-
+-struct CCountedPointerData {
+-    void*          Data;
+-    SCountedBlock* Info;
+-    FABLE_FORCEINLINE ~CCountedPointerData()
+-    {
+-        if (Info) {
+-            --Info->m_count;
+-            if (Info->m_count == 0) {
+-                (Info->m_pObject->*Info->m_pDestroy)();
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-
+-namespace C3DAnimationBlendState {
+-struct __declspec(novtable) CSharedData : CIVCountedPointeeBase {       // vtable 0x0129D1F8
+-    CIVPointer          m_pOwner;                  // +0x08
+-    CBlendEntryVector   m_entries;                 // +0x0c
+-    CCountedPointerData m_pData;                   // +0x18
+-    virtual ~CSharedData();
+-};
+-}
+-
+-C3DAnimationBlendState::CSharedData::~CSharedData()
++// Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit destructor.
++void* CreateOne()   // Fidelity: scaffolding, not retail; a use of the constructor, so that the compiler writes the class table, the deleting destructor 0x00A3D440 and the destructor
+ {
+-}
+\ No newline at end of file
++    return new C3DAnimationBlendState::CSharedData;
++}
+diff --git a/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp b/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
+index afb14ea..c95ae3f 100644
+--- a/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
++++ b/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
+@@ -15,31 +15,19 @@
+ //   code (the two-argument resize is only declared).
+ // Label correction: catalogued as `vector<EWeaponClass>::_Umove<EWeaponClass*>` (propagated); the body is
+ //   vector<C3DAnimationStateAlpha>::resize(n).
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase() { }                            // slot 0 (??_G)
+-    unsigned long IVRefCount;                                       // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-};
+-
+-class C3DAnimationStateBase : public CIVCountedPointeeBase {
+-public:
+-    C3DAnimationStateBase() { }
+-};
+-
+-class C3DAnimationState : public C3DAnimationStateBase {
+-public:
+-    long  AnimationIndex;                                           // +0x08
+-    float AnimationTime;                                            // +0x0C
+-    C3DAnimationState() : AnimationIndex(-1) { }
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {          // vtable 0x01265128
+-public:
+-    float AlphaWeight;                                              // +0x10
+-    C3DAnimationStateAlpha() : AlphaWeight(1.0f) { }
+-};
+ 
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#define FABLE_RETAIL_C3DANIMATIONSTATE_DEFAULT
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA_CTOR
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ namespace std {
+ template <class _Tp> class allocator {
+ public:
+diff --git a/rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp b/rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp
+index c96778e..e57f1c9 100644
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp
+@@ -19,7 +19,9 @@
+ // Shape: an empty user-written virtual destructor (VC resets the vptr first); the CCharString-keyed maps' element loops
+ //   are inlined (__forceinline __destroy_aux), the C3DMeshVolume ones and the nested CArray destructor are out of line
+ //   (explicit specialisation declarations of the real retail symbols).
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "fable_compiler.h"
++#include "rebuild_abi.h"
+ extern "C" void __cdecl free(void*);                       // 0x00BFEA14
+ void __cdecl operator delete(void* p);                     // 0x00BFE9BC
+ 
+@@ -111,11 +113,7 @@ public:
+     bool                     Dirty;                        // +0x0D
+ };
+ 
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase() { }
+-    unsigned long IVRefCount;                              // +0x04
+-};
++#include "engine/CIVCountedPointeeBase.h"
+ 
+ class CPhysicsMesh : public CIVCountedPointeeBase {
+ public:
+diff --git a/rebuild/src/compiled/00/a9/C3DAnimationManager_AddLipSyncAnimation_00a9f0d0.cpp b/rebuild/src/compiled/00/a9/C3DAnimationManager_AddLipSyncAnimation_00a9f0d0.cpp
+index 561c6ed..cef7067 100644
+--- a/rebuild/src/compiled/00/a9/C3DAnimationManager_AddLipSyncAnimation_00a9f0d0.cpp
++++ b/rebuild/src/compiled/00/a9/C3DAnimationManager_AddLipSyncAnimation_00a9f0d0.cpp
+@@ -15,6 +15,17 @@
+ // Leaf: ?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z
+ // Naming (NF540, 2026-11-30): the AddCombinationBlend callee is respelled to its Ego_r.pdb const-reference form (unit 00a3c310).
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA_INDEX_CTOR
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);         // 0x0099EC30
+@@ -33,25 +44,6 @@ class CLipSyncFrameData { public:
+     CArray<CLipSyncPhoneme> Phonemes;              // +0
+ };
+ 
+-class CIVCountedPointeeBase { public:
+-    unsigned long IVRefCount;                      // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) {}
+-    virtual ~CIVCountedPointeeBase() {}
+-};
+-class C3DAnimationStateBase : public CIVCountedPointeeBase { public:
+-    virtual long GetType() const;
+-};
+-class C3DAnimationState : public C3DAnimationStateBase { public:
+-    long AnimationIndex;                           // +0x08
+-    float AnimationTime;                           // +0x0c
+-    C3DAnimationState(long index, float time) : AnimationIndex(index), AnimationTime(time) {}
+-};
+-class C3DAnimationStateAlpha : public C3DAnimationState { public:
+-    float AlphaWeight;                             // +0x10
+-    C3DAnimationStateAlpha(long index, float time, float alpha) : C3DAnimationState(index, time), AlphaWeight(alpha) {}
+-    virtual long GetType() const;
+-};
+-
+ class C3DAnimationBlendState { public:
+     void AddCombinationBlend(const C3DAnimationStateAlpha& state);   // 0x00A3C310 (Ego_r.pdb: const reference; NF540)
+ };
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_CEnginePrimitiveSimulationInfo_00b81e00.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_CEnginePrimitiveSimulationInfo_00b81e00.cpp
+index f7f9d74..22388c1 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_CEnginePrimitiveSimulationInfo_00b81e00.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_CEnginePrimitiveSimulationInfo_00b81e00.cpp
+@@ -10,26 +10,20 @@
+ //   (the 12-byte STLport vector; Ego_r.pdb's 16-byte one makes the PDB size 24, retail is 20).
+ // Shape: the base's inline constructor sets the count to 1; its own vptr store is dead and dropped, leaving the derived
+ //   one; the STLport _Vector_base constructor zeroes start/finish/end-of-storage.
+-class CIVCountedPointeeBase {
+-public:
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-    virtual ~CIVCountedPointeeBase() { }
+-    virtual void Delete() const;
+-    mutable unsigned long IVRefCount;                // +0x04
+-};
+-
+-#include "engine/CArray.h"
+-
+-#include "engine/CCountedPointer.h"
+-class CEngineSimulationBase;
+-
+-class CEnginePrimitiveSimulationInfo : public CIVCountedPointeeBase {
+-public:
+-    CEnginePrimitiveSimulationInfo();
+-    virtual ~CEnginePrimitiveSimulationInfo();
+-    CArray<CCountedPointer<CEngineSimulationBase> > Simulations;   // +0x08
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // the deleting destructor 0x00B84070 calls ~vector 0x00B83DF0
++#define FABLE_RETAIL_CENGINEPRIMITIVESIMULATIONINFO_CTOR_DECL
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CEnginePrimitiveSimulationInfo.h"
+ 
+ CEnginePrimitiveSimulationInfo::CEnginePrimitiveSimulationInfo()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// With one expanded use VC7.1 expands the implicit destructor in the deleting destructor 0x00B84070 of the class table too, as Fable.exe has it.
++void KillOne(CEnginePrimitiveSimulationInfo* info) { info->CEnginePrimitiveSimulationInfo::~CEnginePrimitiveSimulationInfo(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
++}
+diff --git a/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp b/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp
+index f691011..82f48cc 100644
+--- a/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp
++++ b/rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp
+@@ -1,36 +1,7 @@
+-// CIVCountedPointeeBase_Derived_00b84070::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00B83DF0), the CIVCountedPointeeBase vtable stored by the inlined base destructor, flag-tested delete
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B84070, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CIVCountedPointeeBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CIVCountedPointeeBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00B83DF0 runs, the inlined base destructor stores the base vtable
+-// (0x012354D0, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-struct CListMember_00b83df0 {
+-    void* m_head;
+-    ~CListMember_00b83df0();            // 0x00B83DF0
+-};
+-
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CIVCountedPointeeBase_Derived_00b84070 : CIVCountedPointeeBase {
+-    CListMember_00b83df0 m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CIVCountedPointeeBase_Derived_00b84070* Create_CIVCountedPointeeBase_Derived_00b84070()
+-{
+-    return new CIVCountedPointeeBase_Derived_00b84070;
+-}
+-
+-void Destroy_CIVCountedPointeeBase_Derived_00b84070(CIVCountedPointeeBase_Derived_00b84070* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CEnginePrimitiveSimulationInfo's deleting destructor: slot 0 of the class table 0x012A398C.
++// Leaf: ??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B84070, length 39 bytes (+ int3 padding).
++// Evidence: Ego_d.pdb has this name, Ego_r.pdb 0x00A2B320 and FableWin.pdb 0x02D7C6E0 the vector form; the table's type record names the class.
++//   The implicit destructor is expanded in it: ~vector 0x00B83DF0 of Simulations (+0x08), then the class table 0x012354D0 of CIVCountedPointeeBase.
++// Thin row: the function stands in the unit of 0x00B81E00, which writes the class table; no code of its own here.
++#include "../src/compiled/00/b8/CEnginePrimitiveSimulationInfo_CEnginePrimitiveSimulationInfo_00b81e00.cpp"

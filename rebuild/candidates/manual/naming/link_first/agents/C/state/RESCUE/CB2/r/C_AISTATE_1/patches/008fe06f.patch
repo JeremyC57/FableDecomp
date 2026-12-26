@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToNoise_CAIStateGroupMinionReactToNoise_008fe06f.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToNoise_CAIStateGroupMinionReactToNoise_008fe06f.cpp
+index bf8ec33..e04a3bf 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToNoise_CAIStateGroupMinionReactToNoise_008fe06f.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToNoise_CAIStateGroupMinionReactToNoise_008fe06f.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_MinionReactToNoise::CAIStateGroup_MinionReactToNoise() -- base CAIStateGroupBase() then this class's vtable
++// Leaf: ??0CAIStateGroup_MinionReactToNoise@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE06F, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,17 +9,6 @@
+ // constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x0128A104
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_MinionReactToNoise : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_MinionReactToNoise();
+-};
+-
+-CAIStateGroup_MinionReactToNoise::CAIStateGroup_MinionReactToNoise()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MinionReactToNoise::Alloc 0x00900B01 writes it, together with
++//   the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToNoise_Alloc_00900b01.cpp"

@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp b/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp
-index e368d99..c897b63 100644
+index e368d99..e3655c2 100644
 --- a/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp
 +++ b/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp
-@@ -1,30 +1,21 @@
+@@ -1,30 +1,8 @@
 -// CVertexShaderData::CVertexShaderData(IUnknown* shader, IUnknown* declaration, long handle, long unused4, long unused5) -- CBase, the shader object, own vtable, the declaration and handle, reference count 1
 -// Leaf: ??0CVertexShaderData@
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A62FC0, length 48 bytes.
@@ -16,20 +16,7 @@ index e368d99..c897b63 100644
 -    virtual ~CBaseClassNonCopyable();   // 0x0099A300
 -    CBaseClassNonCopyable();                                  // 0x0099A2F0
 -};
-+// CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout) -- keep the two Direct3D objects and the element list with one reference
-+// Leaf: ??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A62FC0, 48 bytes.
-+// Name: Ego_r.pdb 0x00BCEDD0, FableWin.pdb. The landed row named the first two parameters the other way round (IUnknown* shader, IUnknown* declaration);
-+// Ego_r.pdb's members are VertexDeclaration +4, VertexShader +8, FormatDecl +0xC, ReferenceCount +0x10. The two names are not read.
-+// Class: engine/CVertexShader.h. Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Class table 0x0129DA50, slot 0 = 0x00A630D0.
-+#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADERDATA
-+#define FABLE_RETAIL_CVERTEXSHADERDATA_CTOR_DECL
-+#define FABLE_RETAIL_CVERTEXSHADERDATA_DTOR_BODY
-+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
-+#include "fable_compiler.h"
-+#include "engine/CVertexShader.h"
- 
+-
 -struct __declspec(novtable) CVertexShaderDataBase : CBaseClassNonCopyable {   // the word stored before the derived vtable
 -    void* m_pShader;                          // +0x04
 -    CVertexShaderDataBase(void* shader) : CBaseClassNonCopyable(), m_pShader(shader) { }
@@ -44,12 +31,14 @@ index e368d99..c897b63 100644
 -
 -CVertexShaderData::CVertexShaderData(void* shader, void* declaration, long handle, long unused4, long unused5)
 -    : CVertexShaderDataBase(shader), m_pDeclaration(declaration), m_handle(handle), m_refCount(1)
-+CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout)
-+    : VertexDeclaration(declaration)
-+    , VertexShader(shader)
-+    , FormatDecl(const_cast<_D3DVERTEXELEMENT9*>(format))
-+    , ReferenceCount(1)
- {
+-{
 -}
 \ No newline at end of file
-+}
++// CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout) -- keep the two Direct3D objects and the element list with one reference
++// Leaf: ??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A62FC0, 48 bytes.
++// Name: Ego_r.pdb 0x00BCEDD0, FableWin.pdb. The landed row named the first two parameters the other way round (IUnknown* shader, IUnknown* declaration);
++// Ego_r.pdb's members are VertexDeclaration +4, VertexShader +8, FormatDecl +0xC, ReferenceCount +0x10. The two names are not read.
++// Class: engine/CVertexShader.h. Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Class table 0x0129DA50, slot 0 = 0x00A630D0.
++// Unit (account C, 2026-12-26): the file of the constructor of CVertexShader 0x00A63020, where retail expands this one, included below with no code of its own (Option S).
++#include "../src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp"

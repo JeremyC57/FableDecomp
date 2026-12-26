@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+index ff79f2e..f9c2b61 100644
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+@@ -92,6 +92,8 @@
+ #define FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+ #define FABLE_RETAIL_CANIMATIONSET_ANIMS
+ #define FABLE_RETAIL_CANIMFILTER
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // the deleting destructors 0x0041CCE4 and 0x00429A45 are built for size
++#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY
+ #define FABLE_RETAIL_CKICKABLEDEF
+ #define FABLE_RETAIL_CTCENTITYEVENTS
+ #define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+@@ -132,6 +134,7 @@
+ #include "engine/CKickableDef.h"
+ #include "engine/CThingShotDef.h"
+ #include "engine/CHitParameters.h"
++#define FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE
+ #include "engine/NEntityEvents_CEventKicked.h"
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CTCAnimatingObject.h"

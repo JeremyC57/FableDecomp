@@ -28,7 +28,6 @@
 //   flat records (vptr as data), so these two are modelled locally; the vertex shader is that of engine/CVertexShader.h.
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
-#define FABLE_RETAIL_CVERTEXSHADER_CTOR_INLINE
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CCountedPointer.h"

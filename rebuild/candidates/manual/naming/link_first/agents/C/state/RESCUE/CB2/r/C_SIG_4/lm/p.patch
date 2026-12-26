@@ -139,7 +139,7 @@ index 63b5550..f20284f 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693dc0.cpp b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693dc0.cpp
-index 1518e9a..daa7b3f 100644
+index 1518e9a..8644010 100644
 --- a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693dc0.cpp
 +++ b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693dc0.cpp
 @@ -1,7 +1,7 @@
@@ -151,7 +151,7 @@ index 1518e9a..daa7b3f 100644
  // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
  #define CCreatureActionBase CCreatureActionBase_PDB
  #include "engine/CCreatureActionBase.h"
-@@ -14,20 +14,9 @@ class CThing;
+@@ -14,20 +14,10 @@ class CThing;
  class CThingCreatureBase;
  #define FABLE_RETAIL_BASE_OBJECT
  #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
@@ -170,12 +170,13 @@ index 1518e9a..daa7b3f 100644
 - CIntelligentPointer_CThingCreatureBase(CThingCreatureBase* p) {SetPItem(p);}
 -};
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // the deleting destructor of the CThingCreatureBase pointer built for size, as at its home 0x004D6915
 +// The typed pointers of the shared header: one-slot class tables CThing 0x01238C6C -> 0x004A9710, CThingCreatureBase 0x0123E7D8 -> 0x004D6915.
 +#include "engine/CIntelligentPointer.h"
  class CAnimationEntry { public:
   long BankIndex; unsigned long AnimName,GroupName; void* Components;
   CAnimationEntry(long,long,long,long); //0x005DED00
-@@ -60,7 +49,6 @@ struct CCutSceneEventMap {
+@@ -60,7 +50,6 @@ struct CCutSceneEventMap {
    Count=0; Head->Color=0; Head->Parent=0; Head->Left=Head; Head->Right=Head;
   }
  };
@@ -183,7 +184,7 @@ index 1518e9a..daa7b3f 100644
  class CCreatureActionBase : public CBaseObject { public:
      virtual ~CCreatureActionBase(); // native slot0 0062ED20
      virtual void EditUpdate(float elapsed); // native slot2 00692DB0
-@@ -131,9 +119,9 @@ class CCreatureActionBase : public CBaseObject { public:
+@@ -131,9 +120,9 @@ class CCreatureActionBase : public CBaseObject { public:
      virtual bool CanAnimationTransitionOut() const; // native slot67 006928B0
      virtual void OnAnimationLoaded(); // native slot68 00692830
      virtual bool WaitForMeshToLoad() const; // native slot69 00692840
@@ -195,7 +196,7 @@ index 1518e9a..daa7b3f 100644
   CSoundPair Sounds;
   unsigned long PlayingSoundID;
   float RunningTimeSeconds,LastRunningTimeSeconds;
-@@ -145,9 +133,14 @@ class CCreatureActionBase : public CBaseObject { public:
+@@ -145,9 +134,14 @@ class CCreatureActionBase : public CBaseObject { public:
   CAnimationEntryPointer PAnimEntry,PPreceedingPAnimEntry;
   CActionVector<CActionEventPointer> ActionEvents;
   CCutSceneEventMap CutSceneEvents;
@@ -212,7 +213,7 @@ index 1518e9a..daa7b3f 100644
  };
  FABLE_STATIC_ASSERT(sizeof(CCreatureActionBase)==0xA8);
  FABLE_STATIC_ASSERT(offsetof(CCreatureActionBase,CutSceneEvents)==0x90);
-@@ -157,6 +150,6 @@ CCreatureActionBase::CCreatureActionBase(long group,long priority)
+@@ -157,6 +151,6 @@ CCreatureActionBase::CCreatureActionBase(long group,long priority)
   AddedActionAnim(false),Finished(false),PerformedAction(false),Initialised(false),NextMovementPosWorldFrame(0)
  {
   PAnimEntry.Reset(new CAnimationEntry(0,0,0,2));
@@ -222,6 +223,195 @@ index 1518e9a..daa7b3f 100644
 + ++StaticCurrentActionID;
  }
 \ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp b/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
+index 665e538..9c783f4 100644
+--- a/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
++++ b/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
+@@ -1,113 +1,42 @@
+ // Leaf: ??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+ // CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 240, GetSoundPair(owner, null name)), animation "RISE_UP", target flag set
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074DAC0, length 128 bytes. Vtable 0x01268C9C.
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair(CThingCreatureBase*, const CCharString&) @ 0x008561A0
+-// (`__fastcall`, CSoundPair returned through the hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long,
++// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCombatActionBase::GetSoundPair(const CThingCreatureBase&, const CCharString&) @ 0x008561A0
++// (`__fastcall`, CSoundPair returned through the hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long,
+ // const CSoundPair&) @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0, CCombatActionBase::SetCombatAnimation @ 0x008574D0.
+ // Shape: the landed ScorpionChargeStrike shape (0x008C4F50) with a null sound name (`push -1 ; push 0`: the 0 converts implicitly
+ // through the defaulted length) and action code 240 (0xF0); the name is a scoped named local; the flag byte at +0x114 is a body
+ // assignment after the name (1 here; the one-argument overload 0x008BD880 stores 0). The thing argument is loaded after the
+ // sound-pair call (`mov ecx,[esp+1Ch]`), as in the landed two-argument family.
++// Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table has retail's 81 slots.
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_VT_CCREATUREACTIONBASE
+ #define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CCreatureActionBase.h"
+-class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+-class CThingCreatureBase;
+-class CThing;
+-
+-class CSoundPair { public:                         // a user constructor makes the 8-byte result return through the hidden pointer
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CCombatActionBase : public CCreatureActionBase {
+-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+-public:
+-    virtual void FrameUpdate();
+-    virtual void UpdateActionRunningTime();
+-    virtual float GetFrameUpdateTime() const;
+-    virtual void PerformAction();
+-    virtual void Initialise();
+-    virtual long GetAnimationIndex() const;
+-    virtual float GetTotalTimeSeconds() const;
+-    virtual long GetAnimationTransitionInTime() const;
+-    virtual long GetAnimDelayTime() const;
+-    virtual bool AllowsCombinationAnims() const;
+-    virtual bool IsActionReadyForInterruption() const;
+-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+-    virtual unsigned long GetAnimExtraFlags() const;
+-    virtual void OnBlowBlocked(bool);
+-    virtual C3DVector GetNextPos() const;
+-    virtual bool IsStrikeAction() const;
+-    virtual bool IsStrikeEvent(long) const;
+-    virtual bool IsStrikeEventActive() const;
+-    virtual bool IsStrikeEventFinishedBeingActive() const;
+-    virtual bool IsToUseRotationInAnimation() const;
+-    virtual bool IsToAlignWithGroundNormal() const;
+-    virtual bool IsToFaceTarget() const;
+-    virtual bool IsToFaceTargetAtStart() const;
+-    virtual C3DVector GetActionMovementVector() const;
+-    virtual bool IsToPerformActionOnStrike() const;
+-    virtual bool IsToHitProneThings() const;
+-    virtual float GetIsToFaceTargetCone() const;
+-    virtual float GetIsToFaceTargetMinDist() const;
+-    virtual CCharString GetStrikeEventHelperName() const;
+-    virtual float GetDamageMultiplier() const;
+-protected:
+-    virtual CCreatureActionBase *Clone() const;
+-    virtual void UpdateActionMoveToPos();
+-    virtual bool IsVitalStrike() const;
+-    virtual bool IsKnockdownStrike() const;
+-    virtual bool IsBlockCounter() const;
+-    virtual bool IsMeleeFlourish() const;
+-    virtual bool IsDecapitatingAttack() const;
+-    virtual bool IsBlockable() const;
+-    virtual bool IsUsingAnimationMovement() const;
+-    virtual bool IsMovementUsingPhysics() const;
+-    virtual void InitialiseActionMovement();
+-    virtual void FinishAction();
+-    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+-    virtual bool IsActionWithStrikeEventHelperName() const;
+-    virtual void OnAnimationLoaded();
+-public:
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+- public:                  // retail sizeof 0x114
+-    // NF123 (2026-11-20, q6403): Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+-    //   (protected static __fastcall, 0x008561A0; engine/CCombatActionBase.h SOUNDCTOR); was a free GetSoundPair(CThingCreatureBase*, ...).
+-protected:
+-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+-public:
+-    unsigned char _body[0x6c];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+-};
+-class CCreatureAction_RiseUp : public CCombatActionBase {
+-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+-public:
+-    virtual CCreatureActionBase *Clone() const;
+-    virtual void Initialise();
+-    virtual void FinishAction();
+-    virtual void PerformAction();
+-    virtual bool IsKnockdownStrike() const;
+-    virtual bool IsBlockable() const;
+-    virtual bool IsToEvadeAllHits() const;
+-    virtual bool IsToFaceTargetAtStart() const;
+-    virtual long GetAnimationTransitionInTime() const;
+-    virtual bool IsOverrideableByActionOfSamePriority() const;
+- public:   // vtable 0x01268C9C
+-    bool m_hasTarget;                       // +0x114 (descriptive: 1 here, 0 from the one-argument overload)
+-    CCreatureAction_RiseUp(CThingCreatureBase& owner, CThing& thing);
+-};
+-
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_RiseUp.h"
+ CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 240, GetSoundPair(owner, 0))
++    : CCombatActionBase(owner, thing, 240, GetSoundPair(owner, 0))
+ {
+     {
+         CCharString name("RISE_UP", -1);
+         SetCombatAnimation(name);
+     }
+-    m_hasTarget = true;
+-}
+\ No newline at end of file
++    FaceTarget = true;
++}
+diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp
+index 8d0b4b8..776830e 100644
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_Initialise_00857520.cpp
+@@ -5,10 +5,10 @@
+ //   (Ego_r.pdb / FableWin.pdb const member, DECISIONS_W27 D4) over the STLport vector<const CAnimationEntry*>. Was CThing::..(const CAnimationEntryVector&) (QAE); PCreature is the Ego_r
+ //   CIntelligentPointer<CThingCreatureBase>.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00857520, 145 bytes of code (virtual slot 12).
+-// Callees: the combat-state reset @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
++// Callees: ResetStrikeState @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
+ //          is propagated), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice through one
+ //          `lea ebx,[esi+8]`), CThingCreatureBase::GetAppropriateCombatAnimationFromList(const vector&) @ 0x00666B50,
+-//          CCreatureActionBase::SetAnimation(const CAnimationEntry*, float, float) @ 0x00693030,
++//          CCreatureActionBase::SetAnimation(const CAnimationEntry&, float, float) @ 0x00693030,
+ //          CCreatureActionBase::Initialise @ 0x00694D10 (direct base call), virtual IsStrikeAction (slot 15, +0x3c),
+ //          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface for type 0x30 = bit 16 of the bitset dword at +0x24),
+ //          CTCCombat::SetNextComboChainPos(CCombatActionBase*) @ 0x00734570.
+@@ -46,22 +46,23 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     unsigned char _pad04[4];                // +0x04
+     CIntelligentPointer<CThingCreatureBase> PCreature;   // +0x08
+     unsigned char _pad10[0xa8 - 0x10];
+-    void SetAnimation(const CAnimationEntry* entry, float blendIn, float speed);   // 0x00693030
++protected:
++    void SetAnimation(const CAnimationEntry& entry, float blendIn, float speed);   // 0x00693030
+ };
+ 
+ class CCombatActionBase : public CCreatureActionBase { public:
+     unsigned char _pada8[0xf0 - 0xa8];
+     std::vector<const CAnimationEntry*> CombatAnimations; // +0xf0
+     unsigned char _padfc[0x114 - 0xfc];
+-    void ResetCombatState();                // 0x008561C0
++    void ResetStrikeState();                // 0x008561C0
+     virtual void Initialise();
+ };
+ 
+ void CCombatActionBase::Initialise()
+ {
+-    ResetCombatState();
++    ResetStrikeState();
+     long index = PCreature.Get()->GetAppropriateCombatAnimationFromList(CombatAnimations);
+-    SetAnimation(CombatAnimations[index], -1.0f, 1.0f);
++    SetAnimation(*CombatAnimations[index], -1.0f, 1.0f);
+     CCreatureActionBase::Initialise();
+     if (IsStrikeAction()) {
+         CTCCombat* pCombat;
 diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
 index 1a16ed1..e54db6a 100644
 --- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
@@ -1050,7 +1240,7 @@ index d2b1da3..9c042dd 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/88/CCombatActionStabThing_CCombatActionStabThing_008801c0.cpp b/rebuild/src/compiled/00/88/CCombatActionStabThing_CCombatActionStabThing_008801c0.cpp
-index e064df5..8c83170 100644
+index e064df5..e4f569b 100644
 --- a/rebuild/src/compiled/00/88/CCombatActionStabThing_CCombatActionStabThing_008801c0.cpp
 +++ b/rebuild/src/compiled/00/88/CCombatActionStabThing_CCombatActionStabThing_008801c0.cpp
 @@ -1,31 +1,40 @@
@@ -1061,7 +1251,8 @@ index e064df5..8c83170 100644
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
  //
- // Retail bytes:  push esi ; push edi ; mov edi,[other] ; push edi ; mov esi,ecx ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; mov dword ptr [esi],offset CCombatAction_StabThing::`vftable' ; mov eax,[edi+0x114] ; mov [esi+0x114],eax ; mov eax,[edi+0x118] ; mov [esi+0x118],eax ; mov eax,[edi+0x11c] ; mov [esi+0x11c],eax ; pop edi ; mov eax,esi ; pop esi ; ret 4
+-// Retail bytes:  push esi ; push edi ; mov edi,[other] ; push edi ; mov esi,ecx ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; mov dword ptr [esi],offset CCombatAction_StabThing::`vftable' ; mov eax,[edi+0x114] ; mov [esi+0x114],eax ; mov eax,[edi+0x118] ; mov [esi+0x118],eax ; mov eax,[edi+0x11c] ; mov [esi+0x11c],eax ; pop edi ; mov eax,esi ; pop esi ; ret 4
++// Retail bytes:  push esi ; push edi ; mov edi,[other] ; push edi ; mov esi,ecx ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; mov dword ptr [esi],offset CCombatAction_StabThing::`vftable' ; mov eax,[edi+0x114] ; mov [esi+0x114],eax ; mov ecx,[edi+0x118] ; mov [esi+0x118],ecx ; mov edx,[edi+0x11c] ; pop edi ; mov [esi+0x11c],edx ; mov eax,esi ; pop esi ; ret 4
  // Copy constructor of a CCombatActionBase-derived class: the base copy constructor @ 0x0062F3B0 runs,
 -// this class's vtable (0x01277E84, rtti-vtables.tsv) is installed and the 3 trailing dword
 -// members are copied in declaration order; `this` is returned. Member types are not
@@ -1306,11 +1497,153 @@ index 01769ec..1b8ab68 100644
 +    else
 +        SetCombatAnimation(animationName);
 +}
+diff --git a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp
+index b08310c..ff00b1d 100644
+--- a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp
+@@ -1,108 +1,39 @@
+ // Leaf: ??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+ // CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase&, CThing&, const CCharString&) -- base CCombatActionBase(owner, target, 150, zeroed CSoundPair), FaceTarget set, TurnRate cleared, own vtable, then the animation name handed to the base setter
+-// Name: Ego_r.pdb and FableWin.pdb, ??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z (references; the base call keeps its landed declaration).
++// Name: Ego_r.pdb and FableWin.pdb, ??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z (references).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F4D00, length 96 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase @ 0x00857F30, CCombatActionBase::SetCombatAnimation @ 0x008574D0 (propagated
+ // manifest label "CTCInGameMenu::SetPDef"; every call site of the landed family passes an animation name).
+-// Vtable 0x01288544 (rtti-vtables.tsv; the manifest's class label was propagated from another body). Retail CCombatActionBase is 0x114 bytes (PDB 0x12c), so this class's
+-// members sit at +0x114.. (PDB +0x12c..) and `this` is modelled locally; member names are the Ego_r.pdb names.
++// Vtable 0x01288544 (rtti-vtables.tsv). CCombatActionBase has 0x114 bytes in Fable.exe (Ego_r.pdb 0x12c), so this class's members stand at +0x114.. (PDB +0x12c..).
+ // All zero stores are immediates here (no zero register: the compiler's cost model with one zero after the call). `ret 0Ch`: three arguments.
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_VT_CCREATUREACTIONBASE
++// Class (account C, 2026-12-26): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONFLIGHT_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONFLIGHT_TARGETCTOR
+ #include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CCreatureActionBase.h"
+-class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+-
+-class CThingCreatureBase;
+-class CThing;
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (the register-zeroed
+-    long FirstSound;                        //   stack stores before the base call: an embedded object's inline ctor)
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CCombatActionBase : public CCreatureActionBase {
+-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+-public:
+-    virtual void FrameUpdate();
+-    virtual void UpdateActionRunningTime();
+-    virtual float GetFrameUpdateTime() const;
+-    virtual void PerformAction();
+-    virtual void Initialise();
+-    virtual long GetAnimationIndex() const;
+-    virtual float GetTotalTimeSeconds() const;
+-    virtual long GetAnimationTransitionInTime() const;
+-    virtual long GetAnimDelayTime() const;
+-    virtual bool AllowsCombinationAnims() const;
+-    virtual bool IsActionReadyForInterruption() const;
+-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+-    virtual unsigned long GetAnimExtraFlags() const;
+-    virtual void OnBlowBlocked(bool);
+-    virtual C3DVector GetNextPos() const;
+-    virtual bool IsStrikeAction() const;
+-    virtual bool IsStrikeEvent(long) const;
+-    virtual bool IsStrikeEventActive() const;
+-    virtual bool IsStrikeEventFinishedBeingActive() const;
+-    virtual bool IsToUseRotationInAnimation() const;
+-    virtual bool IsToAlignWithGroundNormal() const;
+-    virtual bool IsToFaceTarget() const;
+-    virtual bool IsToFaceTargetAtStart() const;
+-    virtual C3DVector GetActionMovementVector() const;
+-    virtual bool IsToPerformActionOnStrike() const;
+-    virtual bool IsToHitProneThings() const;
+-    virtual float GetIsToFaceTargetCone() const;
+-    virtual float GetIsToFaceTargetMinDist() const;
+-    virtual CCharString GetStrikeEventHelperName() const;
+-    virtual float GetDamageMultiplier() const;
+-protected:
+-    virtual CCreatureActionBase *Clone() const;
+-    virtual void UpdateActionMoveToPos();
+-    virtual bool IsVitalStrike() const;
+-    virtual bool IsKnockdownStrike() const;
+-    virtual bool IsBlockCounter() const;
+-    virtual bool IsMeleeFlourish() const;
+-    virtual bool IsDecapitatingAttack() const;
+-    virtual bool IsBlockable() const;
+-    virtual bool IsUsingAnimationMovement() const;
+-    virtual bool IsMovementUsingPhysics() const;
+-    virtual void InitialiseActionMovement();
+-    virtual void FinishAction();
+-    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+-    virtual bool IsActionWithStrikeEventHelperName() const;
+-    virtual void OnAnimationLoaded();
+-public:
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+- public:                  // retail sizeof 0x114 (the PDB build is 0x12c: its containers are 4 bytes wider there)
+-    unsigned char _body[0x6c];
+-    CCombatActionBase(CThingCreatureBase* owner, long actionCode, const CSoundPair& sound);                     // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);     // 0x00857F30
+-public:
+-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
+-};
+-
+-class CCreatureAction_DragonFlight : public CCombatActionBase {
+-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+-public:
+-    virtual CCreatureActionBase *Clone() const;
+-    virtual long GetAnimDelayTime() const;
+-    virtual bool IsToFaceTarget() const;
+-    virtual bool IsUsingAnimationMovement() const;
+-    virtual bool IsMovementUsingPhysics() const;
+-    virtual void Initialise();
+-    virtual void FrameUpdate();
+-    virtual void PerformAction();
+- public:   // vtable 0x01288544
+-    unsigned char FaceTarget;               // +0x114 (PDB +0x12c, bool)
+-    float         TurnRate;                 // +0x118 (PDB +0x130)
+-    CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& animName);
+-};
+-
+-CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& animName)
+-    : CCombatActionBase(&owner, &target, 150, CSoundPair())
+-    , FaceTarget(1)
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_DragonFlight.h"
++CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& anim_name)
++    : CCombatActionBase(owner, target, 150, CSoundPair())
++    , FaceTarget(true)
+     , TurnRate(0)
+ {
+-    SetCombatAnimation(animName);
+-}
+\ No newline at end of file
++    SetCombatAnimation(anim_name);
++}
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
-index a69e510..3ba62b0 100644
+index a69e510..00a1211 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
-@@ -93,13 +93,13 @@ class CCreatureActionBase { public:
+@@ -93,12 +93,12 @@ class CCreatureActionBase { public:
  };
  class CCombatActionBase : public CCreatureActionBase { public:
      unsigned char _combat[0x6c];
@@ -1320,9 +1653,84 @@ index a69e510..3ba62b0 100644
  };
  class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:   // vtable 0x012960C4
      virtual void v00();
-     CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* target)
--        : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
-+        : CCombatActionBase(*owner, *target, 0x96, CSoundPair()) { }
+-    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* target)
++    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase& owner, CThing& target)
+         : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
  };
  class CCreatureAction_RiseUp : public CCombatActionBase { public:
-     long m_riseState;
+@@ -163,7 +163,7 @@ void CAIStateGroup_IceTrollIcicleAttack::Update()
+             long remaining = 2;
+             do {
+                 CThingCreatureBase* creature = GetCreature();
+-                CCreatureAction_IceTrollIcicleAttack action(creature, ((CThing*)PTarget.GetPItem()));
++                CCreatureAction_IceTrollIcicleAttack action(*creature, *((CThing*)PTarget.GetPItem()));
+                 if (GetCreature()->IsFreeToPerformAction(action)) {
+                     CBrainOutput output;
+                     SetPerformAction(output, &action);
+diff --git a/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp b/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
+index cfc1f3d..7fd69da 100644
+--- a/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
++++ b/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
++// CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00962920, oracle length 58 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,27 +8,31 @@
+ // the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
+ // constructor; then this class's vtable (0x012960C4, rtti-vtables.tsv).
+ // One of 14 bodies of this shape.
+-
+-class CThingCreatureBase;
+-class CThing;
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-};
+-
+-class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:
+-    virtual void v00();
+-    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* thing);
+-};
+-
+-CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_IceTrollIcicleAttack.h"
++#pragma inline_depth(0)
++namespace {
++void* ReferenceConstructor(CThingCreatureBase& owner, CThing& thing) { return new CCreatureAction_IceTrollIcicleAttack(owner, thing); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes it out of line
++}
++#pragma inline_depth()

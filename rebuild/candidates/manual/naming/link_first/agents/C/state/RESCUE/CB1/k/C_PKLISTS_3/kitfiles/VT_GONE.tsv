@@ -4,7 +4,6 @@ address	head_table	emitter	emitter_table
 00c44f80	??_7CRoot_00c44f80@@6B@	00c44f80	??_7CTypedListBase@@6B@
 00c44f80	??_7CContainerA_00c44f80@@6B@	00c44f80	??_7CAmbientEventList@@6B@
 00c45210	??_7T@@6B@	00c45210	??_7CTypedListBase@@6B@
-00c452c0	??_7T@@6B@	00c452c0	??_7CTypedListBase@@6B@
 00c45660	??_7CVtable_012b7ca0@@6B@	00c45660	??_7CAmbientEventList@@6B@
 00c456b0	??_7CVtable_012b7ca0@@6B@	00c456b0	??_7CAmbientEventList@@6B@
 00c456b0	??_7CBase_012b1ab0@@6B@	00c456b0	??_7CTypedListBase@@6B@

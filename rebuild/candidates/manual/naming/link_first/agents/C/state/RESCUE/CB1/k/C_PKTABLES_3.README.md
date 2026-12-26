@@ -1,6 +1,6 @@
 # C_PKTABLES_3: the lists of the atmosphere system and the sound emitter write whole class tables
 
-Account C link-first kit, 185 rows. 111 are edited. The other 74 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 187 rows. 113 are edited. 74 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -14,7 +14,7 @@ Each table was read from Fable.exe, slot by slot; it ends before the first word 
 
 | Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
 |---|---|---|---|---|---|
-| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C2A9B0 0x00C2ACD0 0x00C2ACE0 0x00C2ACF0 0x00C2B170 0x00C2B220 0x00C2B380 0x00C2B4E0 0x00C2B940 0x00C2BE10 0x00C2BFA0 0x00C2C0C0 0x00C2C170 0x00C2C4D0 0x00C2F970 0x00C302B0 0x00C30550 0x00C30940 0x00C30BD0 0x00C30E20 0x00C36590 0x00C368B0 0x00C36B00 0x00C37130 0x00C37460 0x00C37470 0x00C37DA0 0x00C38060 0x00C382B0 0x00C3AC40 0x00C3ADE0 0x00C3B040 0x00C45750 0x00C478D0 0x00C47E00 |
+| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C2A9B0 0x00C2ACD0 0x00C2ACE0 0x00C2ACF0 0x00C2B170 0x00C2B220 0x00C2B380 0x00C2B4E0 0x00C2B940 0x00C2BE10 0x00C2BFA0 0x00C2C0C0 0x00C2C170 0x00C2C4D0 0x00C2F970 0x00C302B0 0x00C30550 0x00C30940 0x00C30BD0 0x00C30E20 0x00C36590 0x00C368B0 0x00C36B00 0x00C37130 0x00C37460 0x00C37470 0x00C37DA0 0x00C38060 0x00C382B0 0x00C3AC40 0x00C3ADE0 0x00C3B040 0x00C452C0 0x00C45750 0x00C478D0 0x00C47E00 |
 | `CResourceSoundList` | 0x012B4268 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B220 0x00C2B990 |
 | `CResourceKeyIndex` | 0x012B42B0 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B380 0x00C2B9E0 |
 | `CResourceOwnerIndex` | 0x012B42F8 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B4E0 0x00C2BA30 |
@@ -65,7 +65,9 @@ Slots:
 
 0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0 0x00C44F80 0x00C46860 0x00C473F0. They are rows of C_PKLISTS_3, C_BANK_CLASS_1, C_SYSTEM_LIST_1 and C_ATMOS_1.
 
-0x012B465C is the table of an abstract visitor. 0x00C37F10 writes both slots of it; its class keeps the landed stand-in name until C_ATMOS_1 names the class with its other users.
+0x012B465C is the table of an abstract visitor. 0x00C37F10 writes both slots of it; its class keeps the landed stand-in name; C_EVENT_LISTS_1 names that as open work.
+
+**Slot 4 of two tables gets its name in C_LISTDEL_1**, which lands directly after this kit: 0x00C2ADF0 in 0x012B4190 and 0x00C2AF00 in 0x012B41D0. These rows write the right function there, but its own row still has a made-up name. VT_ACCEPT.tsv has the lines; account A agreed to them (log, 2026-12-26 00:05 UTC). The two tables do not count as finished before that. Slots 8 and 10 of the lists over `CResourceWorld` have their names since C_RESWORLD_1.
 
 ## What changes in the code
 
@@ -124,7 +126,7 @@ That they are inline functions, and not functions of one source file, shows in t
 
 ## The constructors and destructors of `CRecordList<T>`
 
-2 homes, 0x00C304F0, 0x00C30550, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other four are rows of C_PKTABLES_2.
+2 homes, 0x00C304F0, 0x00C30550, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other four were rows of C_PKTABLES_2, which has landed.
 
 ## Names
 
@@ -232,6 +234,8 @@ Renamed functions of the kit:
 - 0x00C3AFF0 `CDriverIndexList::CDriverIndexList` (at HEAD `??0CVtable_012b5578@@QAE@PAX@Z`)
 - 0x00C3B040 `CDriverIndexList::~CDriverIndexList` (at HEAD `??1CVtable_012b5578@@QAE@XZ`)
 - 0x00C3B090 `CDriverIndexList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C452C0 `PKCTRUnkeyedList<CSoundResource>::~PKCTRUnkeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C45640 `PKCTRUnkeyedList<CSoundResource>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
 - 0x00C45700 `CAmbientSoundList::CAmbientSoundList` (at HEAD `??0CVtable_012b7ce8@@QAE@PAX@Z`)
 - 0x00C45750 `CAmbientSoundList::~CAmbientSoundList` (at HEAD `??1CVtable_012b7ce8@@QAE@XZ`)
 - 0x00C457C0 `CAmbientSoundList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
@@ -243,45 +247,49 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: libpk/CLoadLog.h, libpk/CResourceRegistry.h and libpk/CSoundSystemList.h. No landed header changes. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both land before it.
+New: libpk/CLoadLog.h and libpk/CResourceRegistry.h. libpk/CAmbientSource.h gets one opt-in, FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME, off by default: the constructor, the destructor and the two lists of an ambient source. 0x00C37990 and 0x00C37B90, which build and destroy one, had local classes for it and for the emitter; they stand on the shared headers now. The constructor 0x00C47340 and the destructor 0x00C473F0 get these names as functions in C_PKLISTS_3, which was to bring the switch and uses it from here. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both have landed.
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-44 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C2ACD0, 0x00C2ACE0, 0x00C2ACF0, 0x00C2B170, 0x00C2B640, 0x00C2B660, 0x00C2B680, 0x00C2B810, 0x00C2B850, 0x00C2B890, 0x00C2B8D0, 0x00C2BA80, 0x00C2BFA0, 0x00C2C0C0, 0x00C2C2D0, 0x00C2C420, 0x00C2C460, 0x00C2C570, 0x00C2F970, 0x00C2FFF0, 0x00C303A0, 0x00C30BD0, 0x00C30DB0, 0x00C30E70, 0x00C368B0, 0x00C36A90, 0x00C36B50, 0x00C37460, 0x00C376C0, 0x00C37700, 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20, 0x00C38060, 0x00C38240, 0x00C38300, 0x00C3ADE0, 0x00C3AFD0, 0x00C3B090, 0x00C457C0, 0x00C478D0, 0x00C47CF0, 0x00C47E70.
+46 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C2ACD0, 0x00C2ACE0, 0x00C2ACF0, 0x00C2B170, 0x00C2B640, 0x00C2B660, 0x00C2B680, 0x00C2B810, 0x00C2B850, 0x00C2B890, 0x00C2B8D0, 0x00C2BA80, 0x00C2BFA0, 0x00C2C0C0, 0x00C2C2D0, 0x00C2C420, 0x00C2C460, 0x00C2C570, 0x00C2F970, 0x00C2FFF0, 0x00C303A0, 0x00C30BD0, 0x00C30DB0, 0x00C30E70, 0x00C368B0, 0x00C36A90, 0x00C36B50, 0x00C37460, 0x00C376C0, 0x00C37700, 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20, 0x00C38060, 0x00C38240, 0x00C38300, 0x00C3ADE0, 0x00C3AFD0, 0x00C3B090, 0x00C452C0, 0x00C45640, 0x00C457C0, 0x00C478D0, 0x00C47CF0, 0x00C47E70.
 
 All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
-- Thirteen destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
+- Fourteen destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
 - The deleting destructors of the list classes stand in slot 4 of the table that the file stores, 0x00C37F20 in slot 1 of 0x012B528C.
-- Thirteen deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0 0x00C47CF0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the thirteen by itself, and each is equal to Fable.exe.
+- Fourteen deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0 0x00C45640 0x00C47CF0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the fourteen by itself, and each is equal to Fable.exe.
 
-0x00C457C0 stood on the list of an editor of account A (ED1); A gave it to this kit.
+0x00C452C0, 0x00C45640 and 0x00C457C0 stood on the list of an editor of account A (ED1); A gave them to account C.
 
 The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
-OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_ATMOS_1, C_EVENT_LISTS_1, C_BANK_CLASS_1 and C_PKLISTS_3, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
+OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1 and C_PKLISTS_3, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
 
-- 0x00C2A490 (C_ATMOS_1): 0x00C364A0, 0x00C372C0
+- 0x00C14E40 (C_ATMOS_1): 0x00C2A8C0, 0x00C2BD90
+- 0x00C14F90 (C_ATMOS_1): 0x00C2A9B0, 0x00C2BE10
 - 0x00C2A5C0 (C_ATMOS_1): 0x00C36590, 0x00C37130
 - 0x00C2AA70 (C_ATMOS_1): 0x00C36590
 - 0x00C2AA90 (C_ATMOS_1): 0x00C37130
-- 0x00C2BB10 (C_ATMOS_1): 0x00C2BAF0, 0x00C37C90, 0x00C38330, 0x00C38350
 - 0x00C2BEA0 (C_ATMOS_1): 0x00C37DA0
-- 0x012137D0 (C_ATMOS_1): 0x00C38350
 - 0x00C172F0 (C_BANK_CLASS_1): 0x00C30940
 - 0x00C17640 (C_BANK_CLASS_1): 0x00C30940
 - 0x01211E30 (C_BANK_CLASS_1): 0x00C30940
 - 0x01211E82 (C_BANK_CLASS_1): 0x00C30940
-- 0x00C14E40 (C_EVENT_LISTS_1): 0x00C2A8C0, 0x00C2BD90
-- 0x00C14F90 (C_EVENT_LISTS_1): 0x00C2A9B0, 0x00C2BE10
+- 0x00C2A490 (C_EVENT_LISTS_1): 0x00C364A0, 0x00C372C0
+- 0x00C2BB10 (C_EVENT_LISTS_1): 0x00C2BAF0, 0x00C37C90, 0x00C38330, 0x00C38350
+- 0x012137D0 (C_EVENT_LISTS_1): 0x00C38350
+- 0x0121537F (C_PKLISTS_3): 0x00C452C0
 - 0x01215387 (C_PKLISTS_3): 0x00C45750
 - 0x012153C0 (C_PKLISTS_3): 0x00C45750
+- 0x012153D9 (C_PKLISTS_3): 0x00C452C0
+- 0x01215683 (C_PKLISTS_3): 0x00C478D0
 - 0x0121568B (C_PKLISTS_3): 0x00C47E00
 - 0x012156AB (C_PKLISTS_3): 0x00C47E00
+- 0x012156B6 (C_PKLISTS_3): 0x00C478D0
 
 ## Thin rows
 
@@ -300,14 +308,14 @@ These rows include the file that emits their function, and have no code of their
 - 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20 of 0x00C37C40
 - 0x00C38060, 0x00C38240, 0x00C382B0, 0x00C38300 of 0x00C38260
 - 0x00C3ADE0, 0x00C3AFD0, 0x00C3B040, 0x00C3B090 of 0x00C3AFF0
-- 0x00C45750, 0x00C457C0 of 0x00C45700
+- 0x00C452C0, 0x00C45640, 0x00C45750, 0x00C457C0 of 0x00C45700
 - 0x00C478D0, 0x00C47CF0, 0x00C47E00, 0x00C47E70 of 0x00C47DB0
 
 ## Unwind code: LEAFEQ_SITE.tsv
 
 LEAFEQ_SITE.tsv has 50 lines for 22 unwind rows of 6 functions. At HEAD each of these functions calls several different destructors in its unwind code by one made-up name. Fable.exe calls a different one at each place. A rename has one new name per old name, so the file names each place, and the gate (leafeq_site.py) reads the target of each one in Fable.exe. The unwind rows of one function all hold its whole unwind block, therefore the same places come once per row: the 50 lines are 14 places. The lines were written by a script from the jump targets in Fable.exe. The tables below show the unwind code of each function in the order of Fable.exe, with every jump of its unwind rows; the target can be read at the address of the jump. "No" in the last column: the rename itself gives the name there, or the function called has another old name.
 
-**0x00C2A8C0, CResourceRegistry::CResourceRegistry.** Name at HEAD: `??1CRoot_00c2a8c0@@QAE@XZ`, `??1CRoot_00c2a8c0@@QAE@XZ`, `??1CRoot_00c2a8c0@@QAE@XZ`, `??1CRoot_00c2a8c0@@QAE@XZ`.
+**0x00C2A8C0, CResourceRegistry::CResourceRegistry.** Name at HEAD: `??1CRoot_00c2a8c0@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -320,7 +328,7 @@ LEAFEQ_SITE.tsv has 50 lines for 22 unwind rows of 6 functions. At HEAD each of 
 | 7 | 0x0121360B | 0x00C2ACF0 | `PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::~PKCTRMultiKeyedList` | yes |
 | | the unwind rows, each with its number of lines | 0x012135CF: 3, 0x012135D7: 3, 0x012135E2: 3, 0x012135EA: 3, 0x012135F5: 3, 0x012135FD: 3, 0x01213608: 3 | | |
 
-**0x00C2A9B0, CResourceRegistry::~CResourceRegistry.** Name at HEAD: `??1CRoot_00c2a9b0@@QAE@XZ`, `??1CRoot_00c2a9b0@@QAE@XZ`, `??1CRoot_00c2a9b0@@QAE@XZ`, `??1CRoot_00c2a9b0@@QAE@XZ`.
+**0x00C2A9B0, CResourceRegistry::~CResourceRegistry.** Name at HEAD: `??1CRoot_00c2a9b0@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -333,7 +341,7 @@ LEAFEQ_SITE.tsv has 50 lines for 22 unwind rows of 6 functions. At HEAD each of 
 | 7 | 0x01213656 | 0x00C2B170 | `PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::~PKCTRKeyedList` | yes |
 | | the unwind rows, each with its number of lines | 0x0121361A: 3, 0x01213625: 3, 0x01213630: 3, 0x0121363B: 3, 0x01213643: 3, 0x0121364B: 3, 0x01213653: 3 | | |
 
-**0x00C2BD90, CInstanceRegistry::CInstanceRegistry.** Name at HEAD: `??1CRoot_00c2bd90@@QAE@XZ`, `??1CRoot_00c2bd90@@QAE@XZ`.
+**0x00C2BD90, CInstanceRegistry::CInstanceRegistry.** Name at HEAD: `??1CRoot_00c2bd90@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -342,7 +350,7 @@ LEAFEQ_SITE.tsv has 50 lines for 22 unwind rows of 6 functions. At HEAD each of 
 | 3 | 0x01213839 | 0x00C2BFA0 | `PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::~PKCTRKeyedList` | yes |
 | | the unwind rows, each with its number of lines | 0x01213823: 1, 0x0121382B: 1, 0x01213836: 1 | | |
 
-**0x00C2BE10, CInstanceRegistry::~CInstanceRegistry.** Name at HEAD: `??1CContainerBase_00c2be10@@QAE@XZ`, `??1CContainerBase_00c2be10@@QAE@XZ`.
+**0x00C2BE10, CInstanceRegistry::~CInstanceRegistry.** Name at HEAD: `??1CContainerBase_00c2be10@@QAE@XZ`.
 
 | Order | Jump at | goes to | the destructor | named in the file |
 |---|---|---|---|---|
@@ -387,11 +395,13 @@ LEAFEQ_SITE.tsv has 50 lines for 22 unwind rows of 6 functions. At HEAD each of 
 
 **LEFT.tsv.** @@LEFTX@@
 
-**Open work.** None beyond the rows named above.
+**Open work.** 0x00C26670 keeps its landed name with the made-up class `T`. At HEAD 0x00C37980 had the same name; it gets its own here, so the name stands on one address now. The table job for the class name `T` renames 0x00C26670.
+
+The tests of 0x00C37990 and 0x00C37B90 are models of the function, as at HEAD.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the lists of the atmosphere system and the sound emitter write whole class tables, 185 rows
-- Body: 185 rows, 111 of them edited. The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 44 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the lists of the atmosphere system and the sound emitter write whole class tables, 187 rows
+- Body: 187 rows, 113 of them edited. The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 46 rows get the /EHsc flag of the file they stand in.

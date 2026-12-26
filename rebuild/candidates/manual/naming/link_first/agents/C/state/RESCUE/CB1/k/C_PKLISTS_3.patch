@@ -473,29 +473,6 @@ index 0193c2d991..6c78322998 100644
 +// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
 +// Option S thin row: the unit of 0x00C45660 emits this function.
 +#include "../src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp"
-diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp
-index 0193c2d991..ef68b343dd 100644
---- a/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp
-+++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp
-@@ -1,9 +1,8 @@
--// Destructor of a polymorphic class with no members to release: MSVC still
--// Leaf: ??1T@@QAE@XZ
--// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
--// address is a data relocation. __fastcall this=ecx.
--struct T {
--    virtual void Method() {}
--    ~T();
--};
--T::~T() {}
-\ No newline at end of file
-+// PKCTRUnkeyedList<CSoundResource>::~PKCTRUnkeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
-+// Leaf: ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
-+// Flags: /EHsc
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C452C0, 7 bytes.
-+// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C45640 in slot 4 of the table 0x012B7C58.
-+// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
-+// Option S thin row: the unit of 0x00C45700 emits this function.
-+#include "../src/compiled/00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45700.cpp"
 diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp
 index 0193c2d991..b6d36c4ce2 100644
 --- a/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp
@@ -600,35 +577,6 @@ index eb3cb41ec6..c676820264 100644
 +// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z.
 +// Option S thin row: the unit of 0x00C45660 emits this function.
 +#include "../src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp"
-diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp
-index e40c398471..4c95c41a05 100644
---- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp
-+++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp
-@@ -1,15 +1,8 @@
--class CLandscapeBackgroundPatch { public:
--// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
--    void* vftable;
--};
--
--void __fastcall CLandscapeBackgroundPatch_dtor_00c452c0(CLandscapeBackgroundPatch* self);
--void operator delete(void*);
--
--void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
--{
--    CLandscapeBackgroundPatch_dtor_00c452c0(self);
--    if (flags & 1)
--        operator delete(self);
--    return self;
--}
-\ No newline at end of file
-+// PKCTRUnkeyedList<CSoundResource>'s deleting destructor
-+// Leaf: ??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z
-+// Flags: /EHsc
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45640, 30 bytes.
-+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7C58.
-+// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
-+// Option S thin row: the unit of 0x00C45700 emits this function.
-+#include "../src/compiled/00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45700.cpp"
 diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp
 index 9c7a4d1ffc..f29691fb99 100644
 --- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp

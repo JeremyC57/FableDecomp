@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
-index f4f390a..f7f1efc 100644
+index f4f390a..9cd09a8 100644
 --- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
 +++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
-@@ -1,59 +1,34 @@
+@@ -1,59 +1,44 @@
 -// CVertexShader::CVertexShader(CArray<unsigned long>*, D3DVERTEXELEMENT9*, const void*, const void*) -- create D3D shader and declaration, then shared data
 -// Retail 0x00A63020, 167 bytes. Canonical engine/CVertexShader.h establishes {vptr,Data};
 -// it is a flattened data-only record, so the native virtual constructor uses this equivalent view.
@@ -17,10 +17,12 @@ index f4f390a..f7f1efc 100644
 +// Class tables written: CVertexShader 0x0129B3D0, CShaderBase 0x0129A030, CVertexShaderData 0x0129DA50, all through engine/CVertexShader.h.
 +// Callees: GFGetSystemManager 0x009A4EC0 (PDisplayManager +0x60, D3DDevice +0x58), IDirect3DDevice9::CreateVertexShader (slot 91) and
 +// CreateVertexDeclaration (slot 86), operator new 0x00BFEA1A, CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
++// Unit: both PDBs have the constructor of CVertexShaderData 0x00A62FC0 in the same object file (lib_vertex_shader.obj), directly in front, so both stand here.
 +// The name and the constant layout reach only the constructor of CVertexShaderData, which does not use them.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CVERTEXSHADER
 +#define FABLE_RETAIL_CVERTEXSHADERDATA
++#define FABLE_RETAIL_CVERTEXSHADERDATA_CTOR_DECL
 +#define FABLE_RETAIL_CVERTEXSHADERDATA_DTOR_BODY
 +#define FABLE_RETAIL_CVERTEXSHADER_CREATE_CTOR
 +#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
@@ -76,7 +78,11 @@ index f4f390a..f7f1efc 100644
 -CVertexShaderConstructorView::CVertexShaderConstructorView(const CShaderBytecodeArray* bytecode,
 -    const D3DVertexElement* format, const void*, const void*)
 +
-+CVertexShader::CVertexShader(const CArray<unsigned long>& code, const _D3DVERTEXELEMENT9* declaration, const CCharString& name, const CCharString& constantLayout)
++CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout)
++    : VertexDeclaration(declaration)
++    , VertexShader(shader)
++    , FormatDecl(const_cast<_D3DVERTEXELEMENT9*>(format))
++    , ReferenceCount(1)
  {
 -    D3DShaderDevice* device = GFGetSystemManager()->PDisplayManager->D3DDevice;
 -    D3DVertexShader* shader;
@@ -86,6 +92,10 @@ index f4f390a..f7f1efc 100644
 -    Data = new CVertexShaderData(declaration, shader, format);
 -}
 \ No newline at end of file
++}   // 0x00A62FC0; in front of the constructor below as in Fable.exe, which expands it at 0x00A63020
++
++CVertexShader::CVertexShader(const CArray<unsigned long>& code, const _D3DVERTEXELEMENT9* declaration, const CCharString& name, const CCharString& constantLayout)
++{
 +    IDirect3DDevice9* device = GFGetSystemManager()->PDisplayManager->D3DDevice;
 +    IDirect3DVertexShader9* shader;
 +    device->CreateVertexShader(code.GetAsCArray(), &shader);

@@ -12,16 +12,19 @@
 // Shape: frame-pointer size TU (`#pragma optimize("y", off)` + `("s", on)`); a switch over cases 0..3 in source order lowers
 // to `sub eax,0 ; je ; dec ; je ...` with the default arm first and the cases laid out in reverse; the 12-byte frame holds
 // the traits object (case 2) and the 8-byte TransferableComponent wrapper {vtable, value*} (cases 0/1); `ret 0Ch`.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN
+#include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistContext.h"
 #include "engine/CPersistTraits.h"
 #include "engine/CPersistContext_TransferableComponent.h"
 #include "engine/C3DVector.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template <class T>
 void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)

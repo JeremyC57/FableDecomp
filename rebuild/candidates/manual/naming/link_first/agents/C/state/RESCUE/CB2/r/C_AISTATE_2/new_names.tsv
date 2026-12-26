@@ -1,0 +1,17 @@
+008fe477	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
+008fe616	??0CAIStateGroup_ServeFood@@QAE@XZ
+008fe65c	??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ
+009009ea	??0CAIStateGroup_MinionBehaviourCrowdBase@@QAE@XZ
+009013fa	??0CAIStateGroup_VersusEnemyBase@@QAE@XZ
+00901422	??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z
+0090143e	??0CAIStateGroup_VersusScorpionKing@@QAE@XZ
+00901466	??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z
+00901a18	??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ
+00902873	??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ
+00902b74	??0CAIStateGroup_VersusRockTroll@@QAE@XZ
+00902b86	??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z
+00902ba2	?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ
+00902e3b	?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ
+00902fe8	??0CAIStateGroup_JackOfBladesBase@@QAE@XZ
+009030b9	??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ
+009032bc	?Alloc@CAIStateGroup_JackOfBladesStage3@@SIPAVCAIStateGroupBase@@XZ

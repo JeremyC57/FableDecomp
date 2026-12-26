@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
-index 2cdfbfc..2dd0339 100644
+index 2cdfbfc..be72871 100644
 --- a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
 +++ b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
-@@ -8,30 +8,16 @@
+@@ -8,30 +8,17 @@
  // local for the null test, `dec [ecx+10h] ; jne`, the virtual delete, then the base's inline
  // destructor stores its vtable. The vertex-shader data keeps its count at +0x10 (declaration and
  // two more words before it).
@@ -13,7 +13,12 @@ index 2cdfbfc..2dd0339 100644
 -    long  m_stride;                                // +0x0c
 -    long  m_refCount;                              // +0x10
 -};
--
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
++#include "fable_compiler.h"
++#include "engine/CVertexShader.h"
+ 
 -class CShaderBase { public:                               // vtable 0x0129A030
 -    virtual void v00();
 -    ~CShaderBase() { }
@@ -24,20 +29,20 @@ index 2cdfbfc..2dd0339 100644
 -    virtual void v00();
 -    ~CVertexShader();
 -};
-+#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_DECL
-+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
-+#include "engine/CVertexShader.h"
- 
- CVertexShader::~CVertexShader()
+-
+-CVertexShader::~CVertexShader()
++#pragma inline_depth(0)
++namespace {
++void DestroyOne(CVertexShader* shader)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
  {
 -    CVertexShaderData* data = m_pData;
-+    CVertexShaderData* data = Data;
-     if (data) {
+-    if (data) {
 -        if (--data->m_refCount == 0)
-+        if (--data->ReferenceCount == 0)
-             delete data;
-     }
+-            delete data;
+-    }
 -}
 \ No newline at end of file
++    shader->CVertexShader::~CVertexShader();
 +}
++}
++#pragma inline_depth()

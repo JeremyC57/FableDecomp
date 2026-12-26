@@ -31,10 +31,10 @@ index bd546ab..b77f45b 100644
 -}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp b/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
-index 187bc1e..e50f048 100644
+index 187bc1e..c32cda3 100644
 --- a/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
 +++ b/rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp
-@@ -7,28 +7,15 @@
+@@ -7,28 +7,16 @@
  // Shape: own vtable store first (scheduled after the member load), the data pointer read ONCE into
  // a local (ecx) for the null test, the `dec [ecx+8] ; jne` and the virtual delete (a `--m_pData->...`
  // form re-reads the member), no clearing store, then the base's inline destructor stores its vtable.
@@ -43,7 +43,11 @@ index 187bc1e..e50f048 100644
 -    void* m_pShader;                               // +0x04
 -    long  m_refCount;                              // +0x08
 -};
--
++#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
++#include "fable_compiler.h"
++#include "engine/CPixelShader.h"
+ 
 -class CShaderBase { public:                               // vtable 0x0129A030
 -    virtual void v00();
 -    ~CShaderBase() { }
@@ -54,22 +58,23 @@ index 187bc1e..e50f048 100644
 -    virtual void v00();
 -    ~CPixelShader();
 -};
-+#define FABLE_RETAIL_CPIXELSHADER_DTOR_DECL
-+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
-+#include "engine/CPixelShader.h"
- 
- CPixelShader::~CPixelShader()
+-
+-CPixelShader::~CPixelShader()
++#pragma inline_depth(0)
++namespace {
++void DestroyOne(CPixelShader* shader)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
  {
 -    CPixelShaderData* data = m_pData;
-+    CPixelShaderData* data = Data;
-     if (data) {
+-    if (data) {
 -        if (--data->m_refCount == 0)
-+        if (--data->ReferenceCount == 0)
-             delete data;
-     }
+-            delete data;
+-    }
 -}
 \ No newline at end of file
++    shader->CPixelShader::~CPixelShader();
 +}
++}
++#pragma inline_depth()
 diff --git a/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp b/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
 index 46eb809..294b7f9 100644
 --- a/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
@@ -271,10 +276,10 @@ index e891b89..0063b96 100644
 +// TU: VC7.1 writes it with the class table, in the unit of the destructor 0x0098ABF0, included below with no code of its own (Option S).
 +#include "../src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp"
 diff --git a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
-index 2cdfbfc..2dd0339 100644
+index 2cdfbfc..be72871 100644
 --- a/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
 +++ b/rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp
-@@ -8,30 +8,16 @@
+@@ -8,30 +8,17 @@
  // local for the null test, `dec [ecx+10h] ; jne`, the virtual delete, then the base's inline
  // destructor stores its vtable. The vertex-shader data keeps its count at +0x10 (declaration and
  // two more words before it).
@@ -285,7 +290,12 @@ index 2cdfbfc..2dd0339 100644
 -    long  m_stride;                                // +0x0c
 -    long  m_refCount;                              // +0x10
 -};
--
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
++#include "fable_compiler.h"
++#include "engine/CVertexShader.h"
+ 
 -class CShaderBase { public:                               // vtable 0x0129A030
 -    virtual void v00();
 -    ~CShaderBase() { }
@@ -296,23 +306,23 @@ index 2cdfbfc..2dd0339 100644
 -    virtual void v00();
 -    ~CVertexShader();
 -};
-+#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_DECL
-+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
-+#include "engine/CVertexShader.h"
- 
- CVertexShader::~CVertexShader()
+-
+-CVertexShader::~CVertexShader()
++#pragma inline_depth(0)
++namespace {
++void DestroyOne(CVertexShader* shader)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
  {
 -    CVertexShaderData* data = m_pData;
-+    CVertexShaderData* data = Data;
-     if (data) {
+-    if (data) {
 -        if (--data->m_refCount == 0)
-+        if (--data->ReferenceCount == 0)
-             delete data;
-     }
+-            delete data;
+-    }
 -}
 \ No newline at end of file
++    shader->CVertexShader::~CVertexShader();
 +}
++}
++#pragma inline_depth()
 diff --git a/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp b/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
 index 2377920..98c95c2 100644
 --- a/rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp
@@ -906,10 +916,10 @@ index 54ad559..df12bb7 100644
  CVertexShader::CVertexShader()
      : Data(0)
 diff --git a/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp b/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp
-index e368d99..c897b63 100644
+index e368d99..e3655c2 100644
 --- a/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp
 +++ b/rebuild/src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp
-@@ -1,30 +1,21 @@
+@@ -1,30 +1,8 @@
 -// CVertexShaderData::CVertexShaderData(IUnknown* shader, IUnknown* declaration, long handle, long unused4, long unused5) -- CBase, the shader object, own vtable, the declaration and handle, reference count 1
 -// Leaf: ??0CVertexShaderData@
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A62FC0, length 48 bytes.
@@ -923,20 +933,7 @@ index e368d99..c897b63 100644
 -    virtual ~CBaseClassNonCopyable();   // 0x0099A300
 -    CBaseClassNonCopyable();                                  // 0x0099A2F0
 -};
-+// CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout) -- keep the two Direct3D objects and the element list with one reference
-+// Leaf: ??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A62FC0, 48 bytes.
-+// Name: Ego_r.pdb 0x00BCEDD0, FableWin.pdb. The landed row named the first two parameters the other way round (IUnknown* shader, IUnknown* declaration);
-+// Ego_r.pdb's members are VertexDeclaration +4, VertexShader +8, FormatDecl +0xC, ReferenceCount +0x10. The two names are not read.
-+// Class: engine/CVertexShader.h. Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Class table 0x0129DA50, slot 0 = 0x00A630D0.
-+#define FABLE_RETAIL_CVERTEXSHADER
-+#define FABLE_RETAIL_CVERTEXSHADERDATA
-+#define FABLE_RETAIL_CVERTEXSHADERDATA_CTOR_DECL
-+#define FABLE_RETAIL_CVERTEXSHADERDATA_DTOR_BODY
-+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
-+#include "fable_compiler.h"
-+#include "engine/CVertexShader.h"
- 
+-
 -struct __declspec(novtable) CVertexShaderDataBase : CBaseClassNonCopyable {   // the word stored before the derived vtable
 -    void* m_pShader;                          // +0x04
 -    CVertexShaderDataBase(void* shader) : CBaseClassNonCopyable(), m_pShader(shader) { }
@@ -951,20 +948,22 @@ index e368d99..c897b63 100644
 -
 -CVertexShaderData::CVertexShaderData(void* shader, void* declaration, long handle, long unused4, long unused5)
 -    : CVertexShaderDataBase(shader), m_pDeclaration(declaration), m_handle(handle), m_refCount(1)
-+CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout)
-+    : VertexDeclaration(declaration)
-+    , VertexShader(shader)
-+    , FormatDecl(const_cast<_D3DVERTEXELEMENT9*>(format))
-+    , ReferenceCount(1)
- {
+-{
 -}
 \ No newline at end of file
-+}
++// CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout) -- keep the two Direct3D objects and the element list with one reference
++// Leaf: ??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A62FC0, 48 bytes.
++// Name: Ego_r.pdb 0x00BCEDD0, FableWin.pdb. The landed row named the first two parameters the other way round (IUnknown* shader, IUnknown* declaration);
++// Ego_r.pdb's members are VertexDeclaration +4, VertexShader +8, FormatDecl +0xC, ReferenceCount +0x10. The two names are not read.
++// Class: engine/CVertexShader.h. Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Class table 0x0129DA50, slot 0 = 0x00A630D0.
++// Unit (account C, 2026-12-26): the file of the constructor of CVertexShader 0x00A63020, where retail expands this one, included below with no code of its own (Option S).
++#include "../src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp"
 diff --git a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
-index f4f390a..f7f1efc 100644
+index f4f390a..9cd09a8 100644
 --- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
 +++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
-@@ -1,59 +1,34 @@
+@@ -1,59 +1,44 @@
 -// CVertexShader::CVertexShader(CArray<unsigned long>*, D3DVERTEXELEMENT9*, const void*, const void*) -- create D3D shader and declaration, then shared data
 -// Retail 0x00A63020, 167 bytes. Canonical engine/CVertexShader.h establishes {vptr,Data};
 -// it is a flattened data-only record, so the native virtual constructor uses this equivalent view.
@@ -979,10 +978,12 @@ index f4f390a..f7f1efc 100644
 +// Class tables written: CVertexShader 0x0129B3D0, CShaderBase 0x0129A030, CVertexShaderData 0x0129DA50, all through engine/CVertexShader.h.
 +// Callees: GFGetSystemManager 0x009A4EC0 (PDisplayManager +0x60, D3DDevice +0x58), IDirect3DDevice9::CreateVertexShader (slot 91) and
 +// CreateVertexDeclaration (slot 86), operator new 0x00BFEA1A, CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
++// Unit: both PDBs have the constructor of CVertexShaderData 0x00A62FC0 in the same object file (lib_vertex_shader.obj), directly in front, so both stand here.
 +// The name and the constant layout reach only the constructor of CVertexShaderData, which does not use them.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CVERTEXSHADER
 +#define FABLE_RETAIL_CVERTEXSHADERDATA
++#define FABLE_RETAIL_CVERTEXSHADERDATA_CTOR_DECL
 +#define FABLE_RETAIL_CVERTEXSHADERDATA_DTOR_BODY
 +#define FABLE_RETAIL_CVERTEXSHADER_CREATE_CTOR
 +#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
@@ -1038,7 +1039,11 @@ index f4f390a..f7f1efc 100644
 -CVertexShaderConstructorView::CVertexShaderConstructorView(const CShaderBytecodeArray* bytecode,
 -    const D3DVertexElement* format, const void*, const void*)
 +
-+CVertexShader::CVertexShader(const CArray<unsigned long>& code, const _D3DVERTEXELEMENT9* declaration, const CCharString& name, const CCharString& constantLayout)
++CVertexShaderData::CVertexShaderData(IDirect3DVertexDeclaration9* declaration, IDirect3DVertexShader9* shader, const _D3DVERTEXELEMENT9* format, const CCharString& name, const CCharString& constantLayout)
++    : VertexDeclaration(declaration)
++    , VertexShader(shader)
++    , FormatDecl(const_cast<_D3DVERTEXELEMENT9*>(format))
++    , ReferenceCount(1)
  {
 -    D3DShaderDevice* device = GFGetSystemManager()->PDisplayManager->D3DDevice;
 -    D3DVertexShader* shader;
@@ -1048,6 +1053,10 @@ index f4f390a..f7f1efc 100644
 -    Data = new CVertexShaderData(declaration, shader, format);
 -}
 \ No newline at end of file
++}   // 0x00A62FC0; in front of the constructor below as in Fable.exe, which expands it at 0x00A63020
++
++CVertexShader::CVertexShader(const CArray<unsigned long>& code, const _D3DVERTEXELEMENT9* declaration, const CCharString& name, const CCharString& constantLayout)
++{
 +    IDirect3DDevice9* device = GFGetSystemManager()->PDisplayManager->D3DDevice;
 +    IDirect3DVertexShader9* shader;
 +    device->CreateVertexShader(code.GetAsCArray(), &shader);
@@ -1056,7 +1065,7 @@ index f4f390a..f7f1efc 100644
 +    Data = new CVertexShaderData(vertexDeclaration, shader, declaration, name, constantLayout);
 +}
 diff --git a/rebuild/src/compiled/00/a6/CVertexShaderData_scalardeletingdestructor_00a630d0.cpp b/rebuild/src/compiled/00/a6/CVertexShaderData_scalardeletingdestructor_00a630d0.cpp
-index ca347e0..9298be8 100644
+index ca347e0..ce8d11b 100644
 --- a/rebuild/src/compiled/00/a6/CVertexShaderData_scalardeletingdestructor_00a630d0.cpp
 +++ b/rebuild/src/compiled/00/a6/CVertexShaderData_scalardeletingdestructor_00a630d0.cpp
 @@ -1,37 +1,5 @@
@@ -1101,8 +1110,8 @@ index ca347e0..9298be8 100644
 +// CVertexShaderData::`scalar deleting destructor'(unsigned int)
 +// Leaf: ??_GCVertexShaderData@@EAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00A630D0, slot 0 of the class table 0x0129DA50.
-+// TU: VC7.1 writes it with the class table, in the unit of the constructor 0x00A62FC0, included below with no code of its own (Option S).
-+#include "../src/compiled/00/a6/CVertexShaderData_CVertexShaderData_00a62fc0.cpp"
++// TU: VC7.1 writes it with the class table, in the unit of the constructor 0x00A62FC0 (the file of 0x00A63020), included below with no code of its own (Option S).
++#include "../src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp"
 diff --git a/rebuild/src/compiled/00/a8/CVertexBufferWin32_CVertexBufferWin32_00a8e160.cpp b/rebuild/src/compiled/00/a8/CVertexBufferWin32_CVertexBufferWin32_00a8e160.cpp
 index 3e78ab5..dd09277 100644
 --- a/rebuild/src/compiled/00/a8/CVertexBufferWin32_CVertexBufferWin32_00a8e160.cpp
@@ -1621,6 +1630,52 @@ index 5c0fa8a..d304197 100644
  #include "fable_compiler.h"
  #define FABLE_RETAIL_CENGINEWATERRENDERER
  #define FABLE_RETAIL_CENGINEWATERRENDERER_CTOR
+diff --git a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60.cpp b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60.cpp
+index 129631e..970481f 100644
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineWaterRenderer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineWaterRenderer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineWaterRenderer::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCEngineWaterRenderer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B7EE60, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x012A3364 (RTTI .?AVCEngineWaterRenderer@@). Name: Ego_r.pdb, FableWin.pdb.
++// Unit (account C, 2026-12-26): the file of the constructor 0x00B73760, whose object emits this function (no code of its own).
++#include "../src/compiled/00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b73760.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+index 4685b21..975d216 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+@@ -198,11 +198,11 @@ CSurface::~CSurface()
+     Uninitialise();
+ }
+ 
+-CShaderBase::~CShaderBase()
++inline CShaderBase::~CShaderBase()
+ {
+ }
+ 
+-CVertexShader::~CVertexShader()
++inline CVertexShader::~CVertexShader()
+ {
+     CVertexShaderData* data = Data;
+     if (data == 0)
+@@ -211,7 +211,7 @@ CVertexShader::~CVertexShader()
+         delete data;
+ }
+ 
+-CPixelShader::~CPixelShader()
++inline CPixelShader::~CPixelShader()
+ {
+     CPixelShaderData* data = Data;
+     if (data == 0)
 diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
 index 8e016e9..68962d7 100644
 --- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
@@ -2480,42 +2535,6 @@ index 94c8ba2..69fca7f 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAF60, slot 0 of the class table 0x012A7CBC.
 +// TU: VC7.1 writes it with the class table, in the unit of 0x00BD9ED0, included below with no code of its own (Option S).
 +#include "../src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp"
-diff --git a/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp b/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp
-index 8ff16c0..b10a261 100644
---- a/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp
-+++ b/rebuild/src/compiled/00/bd/CShaderConstantRange_CShaderConstantRange_00bdaf80.cpp
-@@ -1,23 +1,14 @@
--// CShaderConstantRange::CShaderConstantRange(long first, long count) -- CBase, the first register at +4, own vtable, the count at +8
-+// CShaderConstantRange::CShaderConstantRange(long first, unsigned long count) -- CBase, the first register at +4, own vtable, the count at +8
-+// Leaf: ??0CShaderConstantRange@@QAE@JK@Z
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDAF80, length 34 bytes.
- // Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0129A04C = CShaderConstantRange (rtti-vtables.tsv); the chunk
- // label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
- // Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
- // second at +8 after it; `ret 8`.
--#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-+#define FABLE_RETAIL_CSHADERCONSTANTRANGE_IMPLICIT_COPY
-+#include "engine/CShaderConstantRange.h"
- 
--struct __declspec(novtable) CShaderConstantRangeBase : CBaseClass {
--    long m_first;                             // +0x04
--    CShaderConstantRangeBase(long first) : CBaseClass(), m_first(first) { }
--};
--
--class CShaderConstantRange : public CShaderConstantRangeBase { public:      // vtable 0x0129A04C
--    long m_count;                             // +0x08
--    virtual void v00();
--    CShaderConstantRange(long first, long count);
--};
--
--CShaderConstantRange::CShaderConstantRange(long first, long count)
--    : CShaderConstantRangeBase(first), m_count(count)
-+CShaderConstantRange::CShaderConstantRange(long offset, unsigned long count)
-+    : Offset(offset), Count(count)
- {
--}
-\ No newline at end of file
-+}
 diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp
 index 769b22e..4c9636d 100644
 --- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp
@@ -2542,38 +2561,43 @@ index 769b22e..4c9636d 100644
 +{
 +}
 diff --git a/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp b/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
-index b297b0e..e914bc9 100644
+index b297b0e..5cd4613 100644
 --- a/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
 +++ b/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
-@@ -10,17 +10,17 @@
- // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
- // inline destructor is re-emitted in every translation unit that needs it, which is why 94
- // byte-identical copies exist; this file is the copy at this address.
+@@ -1,26 +1,6 @@
+-// CMovableResource::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCMovableResource@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDF720, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CMovableResource::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CMovableResource() {}`: it
+-// restores the class's vtable (0x0129B860, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
 -class CMovableResource { public:
 -    virtual ~CMovableResource() { }
 -};
-+#define FABLE_RETAIL_CMOVABLERESOURCE
-+#include "engine/CMovableResource.h"
- 
+-
 -// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 -// unit that constructs the object; this helper is that construction, nothing more.
 -// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
 -//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
-+// Scaffolding, not retail: CMovableResource is abstract, so the unit makes an object of a derived class of its own. The implicit ??_G of that
-+// class names the base's class table, and with it VC7.1 writes the base's deleting destructor.
- namespace {
+-namespace {
 -void* MakeOne()
-+class __declspec(novtable) CAnyResource : public CMovableResource {
-+    virtual void RelocateData(long, void*, void*, long) { }
-+};
-+void* MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
- {
+-{
 -    return new CMovableResource;
-+    return new CAnyResource;
-+}
- }
+-}
 -}
 \ No newline at end of file
++// CLocalDetailPrimitiveBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDF720, 31 bytes, thiscall, `ret 4`; slot 0 of the class table 0x012A7DB0 (RTTI .?AVCLocalDetailPrimitiveBase@@). Name: FableWin.pdb (one PDB).
++// Unit (account C, 2026-12-26): the file of the constructor of CLocalDetailPrimitiveMesh 0x00BDFB50, whose object emits this function (no code of its own).
++//   It stores 0x0129B860, the class table of the base CMovableResource: the destructor has no body of its own. ??_GCMovableResource, the name of this row so far, is 0x009D5110.
++#include "../src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp"
 diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp
 index b4730fb..0a17287 100644
 --- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp

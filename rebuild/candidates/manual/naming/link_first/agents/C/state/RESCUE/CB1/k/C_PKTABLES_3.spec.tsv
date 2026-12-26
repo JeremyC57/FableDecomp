@@ -138,6 +138,10 @@
 00c3b040	CDriverIndexList	~CDriverIndexList	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors; the compiled name of the row is ??1CDriverIndexList@@UAE@XZ
 00c3b090	=flags	-	/O2 /Oy /W3 /EHsc
 00c3b090	CDriverIndexList	`scalar_deleting_destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 4 of table 0x012B5578; calls the destructor and frees the object when bit 0 is set; the compiled name of the row is ??_GCDriverIndexList@@UAEPAXI@Z
+00c452c0	=flags	-	/O2 /Oy /W3 /EHsc
+00c452c0	PKCTRUnkeyedList<CSoundResource>	~PKCTRUnkeyedList	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; nothing to release: the store of the root table 0x012B1AB0 is all that is left; the compiled name of the row is ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+00c45640	=flags	-	/O2 /Oy /W3 /EHsc
+00c45640	PKCTRUnkeyedList<CSoundResource>	`scalar_deleting_destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; calls the destructor and frees the object when bit 0 is set; the compiled name of the row is ??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z
 00c45700	CAmbientSoundList	CAmbientSoundList	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; hands the base the address of the container at +8, then builds it; the compiled name of the row is ??0CAmbientSoundList@@QAE@PAUPKCTRAllocator@@@Z
 00c45750	CAmbientSoundList	~CAmbientSoundList	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors; the compiled name of the row is ??1CAmbientSoundList@@UAE@XZ
 00c457c0	=flags	-	/O2 /Oy /W3 /EHsc

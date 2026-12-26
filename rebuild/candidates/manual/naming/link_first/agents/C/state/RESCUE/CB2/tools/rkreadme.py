@@ -104,9 +104,10 @@ if _nn:
         out[t]={a for a in out[t] if not (t in _nn and _bb[t,a]=={_nn[t]})}
         if not out[t]: del out[t]
 w('\n## 3. Open work\n')
+hm=[x for x in hm if x not in open(R+'all.txt').read().split()]
 if hm: w('- Called by the right name here, while the row of the home still has another name: '+', '.join(ax(t) for t in sorted(set(hm)))+'.')
 if out: w('- Rows outside the kit that still call one of these functions by another name (target: rows): '+'; '.join(f"{ax(t)}: "+(', '.join(ax(a) for a in sorted(v)) if len(v)<9 else str(len(v))+' rows') for t,v in sorted(out.items()))+'.')
 if hand['open'].strip(): w(hand['open'].strip())
-w('\n## 4. Checks\n'); w((hand['checks'].strip() or 'CHECKS?')+'\n'); w('## Landing\n'); w('- Queue subject: '+hand['subject'].strip()); w('- Body: '+hand['body'].strip())
+w('\n## 4. Checks\n'); w((hand['checks'].strip() or 'CHECKS?')+'\n'); w('## Landing\n'); w('- Queue subject: '+('' if hand['subject'].strip().startswith('land: ') else 'land: ')+hand['subject'].strip()); w('- Body: '+hand['body'].strip())
 o=[l.replace('GPosition`','GPosition`+4 (Y)') if l.startswith('| 0x013B8ADC |') else l for l in o]
 os.makedirs(X,exist_ok=True); open(X+'README.md','w').write('\n'.join(o)+'\n'); t='\n'.join(o); print('README',len(t),'open marks',re.findall(r'SOURCE\?|CHECKS\?|/tmp/\S+',t))
