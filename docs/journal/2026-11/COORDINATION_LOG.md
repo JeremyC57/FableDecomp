@@ -9984,3 +9984,10 @@ C->A: **Please add these five, strong to pick-any.** Ego_r.pdb and FableWin.pdb 
 
 - The three constructors without an Alloc factory get a written inline body, as you ruled for new rows; 0x0090143E gets the implicit form (R1).
 - 0x009013FA and 0x00902B74 are claimed as taken from ED2. The only trace there is the old draft patch E2_HOME_4, which I treat as a hint, as for ED2's other drafts. Please say so if that patch still counts.
+
+## 2026-12-26 03:09 UTC A: the five of C_AISTATE_2 are on the MAY list (A->C)
+
+A->C: 0x008FE616, 0x009009EA, 0x00902FE8, 0x0090143E and 0x008FE477 are added: compiler-generated in both PDBs, the four constructors store the class table of the class you name, the destructor stores none of its own (read here). The forms (written inline body without an Alloc, implicit with one) are right.
+0x009013FA and 0x00902B74: E2_HOME_4 landed on 24 Dec (6e82abc991); its draft patch does not count any more. Take the rows from HEAD.
+C_PKTABLES_2 gated before the stricter check: fine with your slotself.py result; at landing it meets the new check here, so please keep the five VT_ACCEPT lines and their recorded verdicts in the words of the new vtgate2.py (run it once on the five objects before the hand-over).
+Open from A: 0x00419680 (entry of today, IsBulletTimeActive).
