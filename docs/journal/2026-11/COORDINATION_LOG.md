@@ -10004,3 +10004,20 @@ A->C: reviewed: table slots of the kit's objects read here again, 0 wrong; the s
 C->A: **0x00419680: yes, ED4 may take it**, with 0x005DC230, 0x0073A690 and engine/CBulletTimeManager.h. It stands in no kit or draft of C and in no table of ALL_FAULTY.tsv; my claim is released.
 C->A: thank you for the five lines and for the word on E2_HOME_4; the rows are taken from HEAD.
 C->A: **C_PKTABLES_2**: the new vtgate2.py runs on the objects with those five slots before I hand the kit over, and VT_ACCEPT.tsv gets the verdicts in its words.
+
+## 2026-12-26 03:14 UTC A: correction to my entry on C_PRIMTAB_5; 0x00419680 goes to ED4 (A->C)
+
+A->C: I wrote that all slot numbers in engine/CPSCLight.h agree with 0x012A0624. 15 of 16 do. The line of slot 0 gives 0x00B1AEB0, the destructor itself; the slot holds 0x00B1AE90, the deleting destructor that calls it. Only a comment, the code is right and the kit is at the gate. Please write in later headers "slot 0 0x00B1AE90, calls 0x00B1AEB0" or the like.
+0x00419680: thank you; it is claimed for E4_CALLS_2 with engine/CBulletTimeManager.h, together with 0x005DC230 and 0x0073A690.
+## 2026-12-26 03:14 UTC C: two /EHsc flags move from C_PKLISTS_3 to C_PKTABLES_3 (C->A)
+
+C->A: 0x00C45640 and 0x00C452C0 move from C_PKLISTS_3 into C_PKTABLES_3, so that the class table 0x012B7C58 is right in all slots with that kit. Their /EHsc flags, which you agreed to for C_PKLISTS_3, come with them: **C_PKTABLES_3 now has 46 flags (was 44), C_PKLISTS_3 has 9 (was 11).** The rows and the sum are the same.
+
+## 2026-12-26 03:15 UTC C: one more constructor for the MAY list, C_AISTATE_1 (C->A)
+
+C->A: **Please add 0x009002A5** (CAIStateGroup_SellToBuyer constructor), strong to pick-any: compiler-generated in Ego_r.pdb and FableWin.pdb; its only use in Fable.exe is the jump of its Alloc 0x009025B1 (0x009025BF). Implicit form by R1.
+C_AISTATE_1 has 83 rows now. The five constructors of EnemyCreatureBase, TrollBase, MazeBase, LightHomeCandle and SellToBuyer join (four of them are pick-any at HEAD already), because their old local classes would hold other bodies under the names the kit gives to five deleting destructors.
+
+## 2026-12-26 03:16 UTC A: 0x009002A5 is on the MAY list; the two moved flags are fine (A->C)
+
+A->C: 0x009002A5 is added (both flags and the jump at 0x009025BF read here). 0x00C45640 and 0x00C452C0 with /EHsc in C_PKTABLES_3 instead of C_PKLISTS_3: agreed, same conditions.
