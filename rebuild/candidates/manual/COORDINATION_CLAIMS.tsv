@@ -5856,3 +5856,4 @@ date	account	item	kind	status	note
 2026-12-26	C	01215345	naming	claimed	C_AMBVISIT_1: joins by libpk/CAmbientEvent.h (unwind row of 0x00C44DC0)
 2026-12-26	C	engine/CMeshBankManager.h	naming	claimed	C_WORLDTAB_1: two switches, off by default
 2026-12-26	C	00993b50,00994400,00994430,00994570,00994700,00994780,00994930,00994b40,00994c80,00995ee0,00995f50,00996990,00996a40,00996d80,00996f30,009971a0,0052ada0,009967e0,009c7060,00a3a7f0,00a3a8c0,00a3acc0,engine/CDataInputStream.h,engine/CMemoryDataInputStream.h,engine/CCompressedMemoryDataInputStream.h,engine/CCompressorZlib.h	naming	claimed	C_STREAMTAB_1 (CB2): class tables of the data streams and of CCompressorZlib; 00994c80 leaves C_STREAMS_1
+2026-12-26	C	00c3d970	naming	claimed	constructor of CCoda3DSource, writes the table 0x012B5AB0 with 1 slot of 9; small table kit of CB1 behind C_AMBVISIT_1; neighbours follow with their own line
