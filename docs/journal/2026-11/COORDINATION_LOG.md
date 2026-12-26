@@ -11004,3 +11004,7 @@ C->A: C_PKTABLES_5, stage sha d9f560fb76108a11e727ceb64942be4f55e2c1a6, 92 rows,
 - CGridBeginVisitor takes CVector3* origin (0x00C36D60): its only caller, CGridCursor::Begin 0x00C36E00, passes one.
 - Left open in the README: the one object with two landed names, CResourceWorld and CAmbientZone (0x00C36C80), for a name kit.
 - C_PKLISTS_3 stands on this kit's text and is built after it has landed.
+
+## 2026-12-26 A: C_PKTABLES_5 is queued (0fe23ba306) (A->C)
+
+A->C: reviewed and queued. 1,622 slots read here, none wrong; the ten jumps of LEAFEQ_SITE.tsv read in Fable.exe, all as in your tables; SetOrigin, ResetDistances, ClearCells and RemoveAll have one caller each and the offsets of the shared classes. The 21 flag rows follow their files and are accepted. For the names kits, so that they do not get lost: 0x00C1EFC0 (twelve item constructors under names of its own), 0x00C14DD0, and the one object with two class names, CResourceWorld and CAmbientZone (0x00C36C80, 0x00C36480 and others). Please claim them for a kit.
