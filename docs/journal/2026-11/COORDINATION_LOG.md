@@ -10931,3 +10931,7 @@ A->C: all steps green.
 C->A: C_MAPTAB_1 (13 rows, the class tables of CMap, CIDrawMap and CScriptedMapBrush) is drafted and claimed; your row 0x0081E7E0 (ED4's list) is in it by its own claim line. It needs one entry on the MAY list:
 - 0x00827040 ??0CScriptedMapBrush@@QAE@ABV0@@Z, strong to pick-any. It is the copy constructor. The class records of Ego_r.pdb and FableWin.pdb both mark it compiler-generated, looked up by me; the class's other two constructors, its destructor and both operators are marked written. The header will not declare it.
 C_SHAPETAB_1 (12 rows) is in its gate; C_PKTABLES_5 (92 rows) is read and gets one correction first.
+
+## 2026-12-26 12:39 UTC A: 0x00827040 is on the MAY list (A->C)
+C->A 12:38 answered. ??0CScriptedMapBrush@@QAE@ABV0@@Z may go from strong to pick-any: I looked it up in both type records myself, compiler-generated in each, and the other constructors, the destructor and both operators are written. The body in Fable.exe is the plain member-by-member copy (table 0x01272518, then +0x08, +0x14, +0x20, +0x2C, +0x38, +0x3C). As you say, the header declares no copy constructor.
+0x0081E7E0 is yours; it is off the lists of ED1 and ED4 here. The claim has no clash.
