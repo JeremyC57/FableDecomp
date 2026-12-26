@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C37990, 82 bytes (+ int3 padding), __fastcall `ret 4`. Built under /EHsc (EH
 //   state 0 frees the block if the constructor throws; the funclet is graded separately).
 // Library: libpk audio (no PDB/RTTI); descriptive names. The entry is the landed 0x00C47340 / 0x00C473F0 class
-//   (CPredicateOwner_00c47340: host +0, key +4, two tree containers at +8 / +0x38, added to the host's registry at
+//   (CAmbientSource, libpk/CAmbientSource.h: emitter +0, key +4, two tree containers at +8 / +0x38, added to the host's registry at
 //   +0x28 by the constructor, removed by the destructor); DestroyEntry 0x00C37B90 is the inverse. Reached through the
 //   forwarders 0x00C379F0 (`mov ecx,[ecx+4] ; jmp`) and 0x00C2BAB0. The manifest's "Alloc" (CScriptDataBase*) is
 //   propagated.
@@ -17,12 +17,9 @@
 void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
 void __cdecl operator delete(void* block) throw();             // 0x00BFE9BC
 
+#define FABLE_RETAIL_CSOUNDEMITTER_LIFETIME
+#define FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
 #include "libpk/CSoundEmitter.h"
-
-class CAmbientSource { public:                   // 0x68 bytes
-    unsigned char _body[0x68];
-    CAmbientSource(CSoundEmitter* emitter, void* item);   // 0x00C47340
-};
 
 void CSoundEmitter::CreateEntry(void* item)
 {

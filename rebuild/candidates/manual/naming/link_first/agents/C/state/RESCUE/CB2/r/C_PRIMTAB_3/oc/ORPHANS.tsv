@@ -1,0 +1,7 @@
+symbol	row	use	verdict
+??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z	00b9c6f0	defines	ORPHAN
+?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00b324a0	references	ORPHAN
+?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00b396e0	references	ORPHAN
+?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00b91840	references	ORPHAN
+?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00b9c6f0	references	ORPHAN
+?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00bae160	references	ORPHAN

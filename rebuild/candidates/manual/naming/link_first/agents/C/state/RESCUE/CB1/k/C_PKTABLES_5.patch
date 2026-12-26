@@ -22,6 +22,22 @@ index 09a48b953c..64388d0e9e 100644
      void InterpolateLevel(const C3DVector& factors,float time);
  #ifdef FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
      // Opt-in (NFB11 run ambcube, row 0x00C36430): retail 0x00C36430 calls 0x00C45980 with this = &cube (+0x4C) and one float (`push ecx;
+diff --git a/rebuild/include/libpk/CAmbientEmitterVisitors.h b/rebuild/include/libpk/CAmbientEmitterVisitors.h
+index 4e986343c4..acdde63a19 100644
+--- a/rebuild/include/libpk/CAmbientEmitterVisitors.h
++++ b/rebuild/include/libpk/CAmbientEmitterVisitors.h
+@@ -16,7 +16,11 @@ struct CAmbientEmitterUpdateVisitor : public CAmbientEmitterVisitor {  // table
+ };
+ struct CEmitterClearCellsVisitor : public CAmbientEmitterVisitor {     // table 0x012B50DC
+     virtual void Visit(CAmbientEmitter* emitter);                   // 0x00C36240
++#ifdef FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL   // opt-in (kit C_PKTABLES_5): declared, for the one file that defines it
++    virtual ~CEmitterClearCellsVisitor();          // 0x00C36730
++#else
+     virtual ~CEmitterClearCellsVisitor() { }
++#endif
+ };
+ struct CEmitterAddCellVisitor : public CAmbientEmitterVisitor {        // table 0x012B50E4
+     unsigned long Index;                                     // +0x04
 diff --git a/rebuild/include/libpk/CAmbientEvent.h b/rebuild/include/libpk/CAmbientEvent.h
 --- a/rebuild/include/libpk/CAmbientEvent.h
 +++ b/rebuild/include/libpk/CAmbientEvent.h
@@ -45,6 +61,22 @@ diff --git a/rebuild/include/libpk/CAmbientEvent.h b/rebuild/include/libpk/CAmbi
  };
  class CPKVoiceHandle {
  public:
+diff --git a/rebuild/include/libpk/CEmitterVisitors.h b/rebuild/include/libpk/CEmitterVisitors.h
+index c42019cb5c..5d7336ae65 100644
+--- a/rebuild/include/libpk/CEmitterVisitors.h
++++ b/rebuild/include/libpk/CEmitterVisitors.h
+@@ -13,7 +13,11 @@ struct CEmitterVisitor {                                  // table 0x012B44A8
+ };
+ struct CEmitterDeactivateVisitor : public CEmitterVisitor {     // table 0x012B44B0
+     virtual void Invoke(void* emitter);                             // 0x00C2BAA0
++#ifdef FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL   // opt-in (kit C_PKTABLES_5): declared, for the one file that defines it
++    virtual ~CEmitterDeactivateVisitor();          // 0x00C2BEE0
++#else
+     virtual ~CEmitterDeactivateVisitor() { }
++#endif
+ };
+ struct CEmitterCreateEntryVisitor : public CEmitterVisitor {    // table 0x012B44B8
+     SEmitterSourceItem* m_pItem;                             // +0x04
 diff --git a/rebuild/include/libpk/CGridCursor.h b/rebuild/include/libpk/CGridCursor.h
 --- a/rebuild/include/libpk/CGridCursor.h
 +++ b/rebuild/include/libpk/CGridCursor.h
@@ -1503,6 +1535,24 @@ index 3f9497692d..6fabdf89d3 100644
  
  CNamedItem::CNamedItem(const CString& name, unsigned long hash)
      : CHashedItem(hash), m_name(name)
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp b/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp
+index 61984deda3..d0bec17cee 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp
+@@ -13,10 +13,10 @@
+ // byte-identical copies exist; this file is the copy at this address.
+ #include "libpk/CEmitterVisitors.h"
+ 
+-// Fidelity: scaffolding, not retail: an explicit call of the inline destructor of CEmitterDeactivateVisitor stores the base table, so this object emits that table and this row's leaf. File-local; never called.
++// Fidelity: scaffolding, not retail: an explicit call of the inline destructor of CEmitterVisitor stores its table, so this object emits that table and this row's leaf. File-local; never called.
+ namespace {
+-void EmitVisitorDestructor(CEmitterDeactivateVisitor* visitor)
++void EmitVisitorDestructor(CEmitterVisitor* visitor)
+ {
+-    visitor->CEmitterDeactivateVisitor::~CEmitterDeactivateVisitor();
++    visitor->CEmitterVisitor::~CEmitterVisitor();
+ }
+ }
 diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp
 index c35c4d9312..1b04566c8e 100644
 --- a/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp
@@ -2848,33 +2898,3 @@ diff --git a/rebuild/include/libpk/CResourceLists.h b/rebuild/include/libpk/CRes
      void FreeAllocation(void* definition);                              // 0x00C36290
      CGridCursor* m_pCursor;                                             // +0x00
  #else
-diff --git a/rebuild/include/libpk/CAmbientEmitterVisitors.h b/rebuild/include/libpk/CAmbientEmitterVisitors.h
---- a/rebuild/include/libpk/CAmbientEmitterVisitors.h
-+++ b/rebuild/include/libpk/CAmbientEmitterVisitors.h
-@@ -16,7 +16,11 @@
- };
- struct CEmitterClearCellsVisitor : public CAmbientEmitterVisitor {     // table 0x012B50DC
-     virtual void Visit(CAmbientEmitter* emitter);                   // 0x00C36240
-+#ifdef FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL   // opt-in (kit C_PKTABLES_5): declared, for the one file that defines it
-+    virtual ~CEmitterClearCellsVisitor();          // 0x00C36730
-+#else
-     virtual ~CEmitterClearCellsVisitor() { }
-+#endif
- };
- struct CEmitterAddCellVisitor : public CAmbientEmitterVisitor {        // table 0x012B50E4
-     unsigned long Index;                                     // +0x04
-diff --git a/rebuild/include/libpk/CEmitterVisitors.h b/rebuild/include/libpk/CEmitterVisitors.h
---- a/rebuild/include/libpk/CEmitterVisitors.h
-+++ b/rebuild/include/libpk/CEmitterVisitors.h
-@@ -13,7 +13,11 @@
- };
- struct CEmitterDeactivateVisitor : public CEmitterVisitor {     // table 0x012B44B0
-     virtual void Invoke(void* emitter);                             // 0x00C2BAA0
-+#ifdef FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL   // opt-in (kit C_PKTABLES_5): declared, for the one file that defines it
-+    virtual ~CEmitterDeactivateVisitor();          // 0x00C2BEE0
-+#else
-     virtual ~CEmitterDeactivateVisitor() { }
-+#endif
- };
- struct CEmitterCreateEntryVisitor : public CEmitterVisitor {    // table 0x012B44B8
-     SEmitterSourceItem* m_pItem;                             // +0x04

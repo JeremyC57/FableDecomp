@@ -36,6 +36,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c2bca0	C_PKTABLES_5	self	self	hand_port	?Update@CInstanceRegistry@@QAEXXZ	00c2bca0	
 00c2bee0	C_PKTABLES_5	self	self	hand_port	??1CEmitterDeactivateVisitor@@UAE@XZ	00c2bee0	
 00c2bef0	C_PKTABLES_5	self	self	hand_port	??_GCEmitterDeactivateVisitor@@UAEPAXI@Z	00c2bef0	
+00c2bf10	C_PKTABLES_5	self	self	hand_port	??_GCEmitterVisitor@@UAEPAXI@Z	00c2bf10	
+00c361f0	C_PKTABLES_5	self	self	hand_port	?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z	00c361f0	
 00c36240	C_PKTABLES_5	self	self	hand_port	?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z	00c36240	
 00c36390	C_PKTABLES_5	self	self	hand_port	?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	
 00c36730	C_PKTABLES_5	self	self	hand_port	??1CEmitterClearCellsVisitor@@UAE@XZ	00c36730	
@@ -53,7 +55,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c373a0	C_PKTABLES_5	self	self	hand_port	??_GCGridBeginVisitor@@UAEPAXI@Z	00c373a0	
 00c373d0	C_PKTABLES_5	self	self	hand_port	??1CGridEndVisitor@@UAE@XZ	00c373d0	
 00c373e0	C_PKTABLES_5	self	self	hand_port	??_GCGridEndVisitor@@UAEPAXI@Z	00c373e0	
-00c361f0	C_PKTABLES_5	self	self	hand_port	?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z	00c361f0	
 00c44b40	C_PKTABLES_5	self	self	hand_port	?ClearCells@CAmbientEmitter@@QAEXXZ	00c44b40	
 00c457e0	C_PKTABLES_5	self	self	hand_port	?ResetDistances@CAmbientCube@@QAEXABUCFloatPair@@@Z	00c457e0	
 00c61c50	C_PKTABLES_5	self	self	hand_port	?RemoveAll@CPKArray@@QAEXXZ	00c61c50	

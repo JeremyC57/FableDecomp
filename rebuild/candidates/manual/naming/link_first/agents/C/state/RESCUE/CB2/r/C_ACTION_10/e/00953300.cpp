@@ -2,7 +2,7 @@
 // Leaf: ??0CCreatureAction_DragonRoar@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953300, length 87 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (__fastcall, 8-byte class
-// result through a hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
+// result through a hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&)
 // @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0.
 // Shape: the landed GetSoundPair-constructor family (0x008C4F50) without a name setter: the literal converts implicitly to a
 // CCharString temporary (re-addressed with `lea`), the CSoundPair result lands in a frame temporary and is passed by

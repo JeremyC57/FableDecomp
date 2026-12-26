@@ -1,4 +1,4 @@
-// CTCScriptedControl::SetLocked(CBaseObject*, long) -- locks the scripted control onto a thing: the thing goes through a temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing> into the controller pointer at +0xc, then the locked flag (+0x18) is set and the lock argument (+0x1c) stored
+// CTCScriptedControl::SetLocked(CScriptGameResourceObjectScriptedThing&, EScriptAIPriority) -- locks the scripted control onto a thing: the thing goes through a temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing> into the controller pointer at +0xc, then the locked flag (+0x18) is set and the lock argument (+0x1c) stored
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712C20, length 82 bytes (+14 int3 padding).
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
 // ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer<CScriptGameResourceObjectScriptedThing> copy 0x0126552C.

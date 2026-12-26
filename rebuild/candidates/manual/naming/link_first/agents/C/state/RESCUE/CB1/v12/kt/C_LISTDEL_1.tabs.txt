@@ -1,0 +1,112 @@
+## 00c227b0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c227b0 obj
+00c227b0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c227c0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c227c0 obj
+00c227c0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c22e80 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c22e80 obj
+00c22e80.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c22e90 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c22e90 obj
+00c22e90.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c22ea0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c22ea0 obj
+00c22ea0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c23620 obj_old
+GATE2 OK
+## 00c23620 obj
+??_7?$PKCTRList@VCPooledResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23620.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c23730 obj_old
+GATE2 OK
+## 00c23730 obj
+??_7?$PKCTRList@VCSoundControl@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23730.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c23840 obj_old
+GATE2 OK
+## 00c23840 obj
+??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23840.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c23950 obj_old
+GATE2 OK
+## 00c23950 obj
+??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23950.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c23990 obj_old
+GATE2 OK
+## 00c23990 obj
+??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c23990.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2aca0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c2aca0 obj
+00c2aca0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c2acb0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c2acb0 obj
+00c2acb0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c2adf0 obj_old
+GATE2 OK
+## 00c2adf0 obj
+??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2adf0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2af00 obj_old
+GATE2 OK
+## 00c2af00 obj
+??_7?$PKCTRList@UCResourceWorld@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2af00.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

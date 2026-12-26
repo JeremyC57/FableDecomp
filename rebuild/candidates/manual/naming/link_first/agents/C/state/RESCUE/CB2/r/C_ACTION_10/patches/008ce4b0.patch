@@ -1,7 +1,14 @@
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeImpact_CCreatureActionBattleChargeImpact_008ce4b0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeImpact_CCreatureActionBattleChargeImpact_008ce4b0.cpp
-index 7fed7bd..a6a336a 100644
+index 7fed7bd..6fdee7d 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeImpact_CCreatureActionBattleChargeImpact_008ce4b0.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeImpact_CCreatureActionBattleChargeImpact_008ce4b0.cpp
+@@ -1,5 +1,5 @@
+ // Leaf: ??0CCreatureAction_BattleChargeImpact@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
+-// CCreatureAction_BattleChargeImpact::CCreatureAction_BattleChargeImpact(CThingCreatureBase*, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_IMPACT"
++// CCreatureAction_BattleChargeImpact::CCreatureAction_BattleChargeImpact(CThingCreatureBase&, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_IMPACT"
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CE4B0, length 182 bytes (+ int3 padding), `ret 14h` (owner + two 8-byte by-value pointers).
+ // Vtable 0x01284664 (own class); CIntelligentPointer<CThing> vtable 0x01238C6C.
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, CBaseIntelligentPointer
 @@ -8,57 +8,30 @@
  // Shape: the two members are copy-constructed from the by-value parameters (inline copy ctor: base ctor, derived vtable, the
  // source's GetPItem, SetPItem); the scoped named animation string; the by-value parameters are destroyed by the callee at the end.

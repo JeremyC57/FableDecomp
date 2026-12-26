@@ -7,7 +7,6 @@
 008e46d0	??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z
 008e49c0	??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 009082d0	??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z
-00962920	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 0096c010	??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 00976f30	??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z
 0097c760	??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z

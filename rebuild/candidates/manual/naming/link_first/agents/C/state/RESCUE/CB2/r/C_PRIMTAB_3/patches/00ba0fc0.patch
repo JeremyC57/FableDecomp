@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp
+index e567525..1d71a6c 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp
+@@ -13,6 +13,7 @@
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_IMPLICIT_DTOR
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_SUBPRIMITIVE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER

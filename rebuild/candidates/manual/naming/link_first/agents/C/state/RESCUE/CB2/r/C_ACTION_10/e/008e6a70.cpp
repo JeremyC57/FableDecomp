@@ -2,7 +2,7 @@
 // Leaf: ??0CCreatureAction_CastStrengthMultiStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6A70, length 97 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (`__fastcall`: ecx hidden result,
-// edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
+// edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&)
 // @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0.
 // Shape: the sound name is an implicit conversion temporary (built first, re-addressed with `lea`); the 8-byte CSoundPair
 // result lands in a frame temporary through the hidden pointer and goes by reference to the base; after the temporary dies

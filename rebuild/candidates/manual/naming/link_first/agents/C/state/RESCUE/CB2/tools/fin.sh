@@ -12,5 +12,6 @@ if [ -f $X/logs/edits.patch ]; then mkdir -p $L/keep/$K; cp $X/logs/edits.patch 
 (cd $S/wt_cb2_g; python3 $S/research/viewcheck.py $X | grep -v '^old' | tail -5 | cut -c1-250)   # main, 2026-12-25 18:52: REVIEW must be 0 or explained
 python3 $L/tools/slotcnt.py $(find $X/stage -name "*.h" -o -name "*.cpp") $X/README.md | cut -c1-250   # slot numbers against Fable.exe (main, 2026-12-25 19:0x)
 python3 $L/tools/cmtstale.py $(find $X/stage -name "*.h" -o -name "*.cpp" | grep -v /tests/)   # comments the kit makes wrong (main, 2026-12-25 19:4x)
+python3 $L/tools/ptrcmt.py $(find $X/stage/rebuild/src -type f); NEW="$L/r/$K/new_names.tsv" python3 $L/tools/sigcmt.py $S/wt_cb2_g - $(find $X/stage/rebuild/src -type f -name "*_[0-9a-f]*.cpp")   # pointer class beside a table address; parameter lists in title and Callees lines against the PDB names
 python3 $L/tools/retbytes.py $(find $X/stage -name "*.cpp" | grep -v /tests/) | cut -c1-300   # comments against the bytes (main, 2026-12-25 19:4x): BAD must be 0
 find $X -type f -size +390k | sed 's/^/FIN BIG /'; bash $L/tools/hashes.sh $K | tail -2; echo "FIN DONE $K $(date +%T)"

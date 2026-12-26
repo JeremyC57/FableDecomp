@@ -1,0 +1,16 @@
+0066a690	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+0066a760	??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+0066a880	?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ
+00693dc0	??0CCreatureActionBase@@IAE@JJ@Z
+00857e40	??0CCombatActionBase@@IAE@J@Z
+00857f30	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+00858030	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+0087fd20	??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+0087fdf0	??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00880080	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+008800a0	??_GCCombatAction_StabThing@@UAEPAXI@Z
+00880120	??0CCombatAction_KickThingOnGround@@QAE@ABV0@@Z
+008801c0	??0CCombatAction_StabThing@@QAE@ABV0@@Z
+008eda90	??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
+009621f0	?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
+008cbca0	??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

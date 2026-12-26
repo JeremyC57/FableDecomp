@@ -1,9 +1,9 @@
-// CCreatureAction_ScorpionTailWithdraw::CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING")), own vtable (0x01286334), then SetCombatAnimation("TAIL_PLUNGE_WITHDRAW")
+// CCreatureAction_ScorpionTailWithdraw::CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING")), own vtable (0x01286334), then SetCombatAnimation("TAIL_PLUNGE_WITHDRAW")
 // Label: the manifest row says CCreatureAction_BriarRoseShotFarInto (propagated); the stored vtable 0x01286334 is CCreatureAction_ScorpionTailWithdraw (rtti-vtables.tsv).
 // Leaf: ??0CCreatureAction_ScorpionTailWithdraw
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E45B0, length 124 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (twice), GetSoundPair @ 0x008561A0 (`__fastcall`: ecx hidden
-// result, edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
+// result, edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&)
 // @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0 (twice), CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0.
 // Shape: both names are IMPLICIT conversion temporaries (`push -1 ; push offset`, re-addressed with `lea` for the use): the
 // sound name is built before the owner load and dies after the base constructor; the vtable store is scheduled between the

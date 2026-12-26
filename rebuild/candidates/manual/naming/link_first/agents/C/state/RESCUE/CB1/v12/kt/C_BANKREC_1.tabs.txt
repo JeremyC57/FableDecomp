@@ -104,7 +104,7 @@ GATE2 OK
 ## 00c2f2b0 obj
 GATE2 OK
 ## 00c2f3b0 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2f3b0 obj
 00c2f3b0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
@@ -125,7 +125,7 @@ GATE2 OK
   END next table 012b4984 starts here, stored by the instruction at 00c2ee46
 GATE2 OK
 ## 00c2f3e0 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2f3e0 obj
 00c2f3e0.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
@@ -146,7 +146,7 @@ GATE2 OK
   END next table 012b498c starts here, stored by the instruction at 00c2ee66
 GATE2 OK
 ## 00c2f410 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
 GATE2 BAD
 ## 00c2f410 obj
 00c2f410.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
@@ -255,6 +255,10 @@ GATE2 OK
 GATE2 OK
 ## 00c31b80 obj
 GATE2 OK
+## 00c3b650 obj_old
+GATE2 OK
+## 00c3b650 obj
+GATE2 OK
 ## 00c3b690 obj_old
 GATE2 OK
 ## 00c3b690 obj
@@ -294,4 +298,117 @@ GATE2 OK
 ## 00c3baf0 obj_old
 GATE2 OK
 ## 00c3baf0 obj
+GATE2 OK
+## 01213c60 obj_old
+GATE2 OK
+## 01213c60 obj
+GATE2 OK
+## 01213c80 obj_old
+GATE2 OK
+## 01213c80 obj
+GATE2 OK
+## 01213ca0 obj_old
+GATE2 OK
+## 01213ca0 obj
+GATE2 OK
+## 01213cc0 obj_old
+GATE2 OK
+## 01213cc0 obj
+GATE2 OK
+## 01213ce0 obj_old
+??_7CUnprovenTransferVisitorBase_00C2ED90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213ce0 obj
+01213ce0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+GATE2 OK
+## 01213ceb obj_old
+??_7CUnprovenTransferVisitorBase_00C2ED90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213ceb obj
+01213ceb.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+GATE2 OK
+## 01213cf3 obj_old
+??_7CUnprovenTransferVisitorBase_00C2ED90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213cf3 obj
+01213cf3.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+GATE2 OK
+## 01213d30 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDC0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213d30 obj
+01213d30.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+GATE2 OK
+## 01213d3b obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDC0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213d3b obj
+01213d3b.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+GATE2 OK
+## 01213d43 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDC0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213d43 obj
+01213d43.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+GATE2 OK
+## 01213d80 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDF0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213d80 obj
+01213d80.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+GATE2 OK
+## 01213d8b obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDF0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213d8b obj
+01213d8b.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+GATE2 OK
+## 01213d93 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDF0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213d93 obj
+01213d93.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+GATE2 OK
+## 01214110 obj_old
+GATE2 OK
+## 01214110 obj
+GATE2 OK
+## 01214e30 obj_old
+GATE2 OK
+## 01214e30 obj
+GATE2 OK
+## 01214e42 obj_old
+GATE2 OK
+## 01214e42 obj
+GATE2 OK
+## 01214e4a obj_old
+GATE2 OK
+## 01214e4a obj
 GATE2 OK

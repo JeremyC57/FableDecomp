@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
+index 603c365..8ad8d07 100644
+--- a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
++++ b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
+@@ -16,21 +16,11 @@
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL
+-#include "engine/CEngineInternalPrimitiveSprite.h"
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_TYPE_CTOR
+ 
+ // Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has no shared header yet. The overrides are those of the
+ // retail vftable; the members are the Ego_r.pdb type record (0x9C bytes).
+-class CEngineInternalPrimitiveFlareSprite : public CEngineInternalPrimitiveSprite {
+-public:
+-    virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BCDFB0
+-private:
+-    float                     LightSourceRadius;           // +0x88
+-    float                     MinLightScale;               // +0x8c
+-    float                     FadeIn;                      // +0x90
+-    unsigned long             FlareVisibilityTestHandle;   // +0x94
+-    unsigned long             FlareVisibilityTestFrame;    // +0x98
+-};
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveFlareSprite) == 0x9c);
++#include "engine/CEngineInternalPrimitiveFlareSprite.h"
+ 
+ namespace {
+ // Fidelity: scaffolding, not retail.

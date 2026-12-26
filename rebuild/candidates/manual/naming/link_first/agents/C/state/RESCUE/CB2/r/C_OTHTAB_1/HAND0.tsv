@@ -1,0 +1,84 @@
+0046649a	??0CResource@@QAE@ABV0@@Z	??0CResource@@QAE@ABV0@@Z	0046649a
+004664e0		??_GCIVCountedPointeeBase@@UAEPAXI@Z	004664e0
+006c26b0	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	006c26b0
+006c2e90	?CLevelLoader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCLevelLoader@@UAEPAXI@Z	006c2e90
+0088bbe0		??1CAIBrain@@UAE@XZ	0088bbe0
+0088c160		??0CAIBrain@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCThingManager@@AAVCPlayerManager@@AAVCThingAICreature@@V?$CDefPointer@$$CBVCBrainDef@@@@@Z	0088c160
+0088cf00	?CAIBrain_scalar_deleting_destructor@@YIPAXPAVCAIBrain@@HI@Z	??_GCAIBrain@@UAEPAXI@Z	0088cf00
+009a5800	??1CSystemManager@@UAE@XZ	??1CSystemManager@@UAE@XZ	009a5800
+009a7440	??0CSystemManager@@QAE@XZ	??0CSystemManager@@QAE@XZ	009a7440
+009b02e0	??1CDefinitionManager@@QAE@XZ	??1CDefinitionManager@@UAE@XZ	009b02e0
+009b0470	??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	009b0470
+009b9270	?CDefinitionManager_scalar_deleting_destructor@@YIPAXPAVCDefinitionManager@@HI@Z	??_GCDefinitionManager@@UAEPAXI@Z	009b9270
+009c6f40		??_GCACompressor@@UAEPAXI@Z	009c6f40
+009d8640	?DeleteData@@YIXPAUIDataHolder@@@Z	?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z	009d8640
+009e43b0	??0CJoystick@@QAE@AAVCInputManager@@_N@Z	??0CJoystick@@QAE@AAVCInputManager@@_N@Z	009e43b0
+009e4420	??1CJoystick@@QAE@XZ	??1CJoystick@@UAE@XZ	009e4420
+009e4980	?ScalarDeletingDestructor@CJoystick@@QAEPAXI@Z	??_GCJoystick@@UAEPAXI@Z	009e4980
+009fbec0	??0CResource@@QAE@XZ	??0CResource@@QAE@XZ	009fbec0
+009fc570	??0CResourceList@@QAE@XZ	??0CResourceList@@QAE@XZ	009fc570
+009fc5c0	??1CResourceList@@QAE@XZ	??1CResourceList@@UAE@XZ	009fc5c0
+009fc5f0	??0CResourceBank@@QAE@XZ	??0CResourceBank@@QAE@XZ	009fc5f0
+009fc700		??_GCResourceList@@UAEPAXI@Z	009fc700
+00a02d20	??0CHandleBasedMemoryPool@@QAE@XZ	??0CHandleBasedMemoryPool@@QAE@XZ	00a02d20
+00a02db0		??1CHandleBasedMemoryPool@@UAE@XZ	00a02db0
+00a03aa0	??_GCHandleBasedMemoryPool@@UAEPAXI@Z	??_GCHandleBasedMemoryPool@@UAEPAXI@Z	00a03aa0
+00a0a8f0	??0CSystemFont@@QAE@XZ	??0CSystemFont@@QAE@XZ	00a0a8f0
+00a0afe0	??0CRenderManagerCore@@QAE@AAVCDisplayManager@@K@Z	??0CRenderManagerCore@@QAE@AAVCDisplayManager@@K@Z	00a0afe0
+00a0b590	??_GCRenderManagerCore@@UAEPAXI@Z	??_GCRenderManagerCore@@UAEPAXI@Z	00a0b590
+00a15670	??0CNavigatorManager@@QAE@PAX0PAUIProvider_00a15670@@@Z	??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@Z	00a15670
+00a17590	_CNavigatorManager_AddNewClassType	?AddNewClassType@CNavigatorManager@@UAEXABVCClassTypeInit@@@Z	00a17590
+00a175a0		??_GCNavigatorManager@@UAEPAXI@Z	00a175a0
+00a18f00	?MoveToNavLineOfSightProximity@CNavigatorFlyer_Methods@@QAEXXZ	?MoveToNavLineOfSightProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a18f00
+00a18f20	?CNavigatorFlyer_CalculateRouteFromTo@@YGXHHH@Z	?CalculateRouteFromTo@CNavigatorFlyer@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z	00a18f20
+00a18f70		?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	00a18f70
+00a19ac0	?CNavigatorBase_CreateLineList@@YGXH@Z	?CreateLineList@CNavigatorBase@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a19ac0
+00a19b20	?ScalarDeletingDestructor@CNavigatorFlyer@@QAEPAXI@Z	??_GCNavigatorFlyer@@UAEPAXI@Z	00a19b20
+00a1bfc0		?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a1bfc0
+00a1ca70		??0CNavigatorAStar@@AAE@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	00a1ca70
+00a1cb40	??1CNavigatorAStar@@UAE@XZ	??1CNavigatorAStar@@UAE@XZ	00a1cb40
+00a2aa80	??0CMeshData@CPhysicsMeshInfo@@QAE@K@Z	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z	00a2aa80
+00a2b630		??1CMeshData@CPhysicsMeshInfo@@UAE@XZ	00a2b630
+00a3ae70	??0CACompressor@@QAE@PAXK@Z	??0CACompressor@@QAE@PAXJ@Z	00a3ae70
+00a3aea0	??0CACompressor@@QAE@J@Z	??0CACompressor@@QAE@J@Z	00a3aea0
+00a445d0	??0CASuspendableProcess@@QAE@_NJJ@Z	??0CASuspendableProcess@@QAE@_NJM@Z	00a445d0
+00a44620	??1CSuspendableProcessMicrothread@@MAE@XZ	??1CSuspendableProcessMicrothread@@MAE@XZ	00a44620
+00a44740	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z	00a44740
+00a447d0		?Restart@CSuspendableProcessMicrothread@@UAEXXZ	00a447d0
+00a44a40		??_GCSuspendableProcessMicrothread@@MAEPAXI@Z	00a44a40
+00a4eb00	??0C3DAnimationStats@@QAE@XZ	??0C3DAnimationStats@@QAE@XZ	00a4eb00
+00a4eb50		??1C3DAnimationStats@@UAE@XZ	00a4eb50
+00a555a0		??_GC3DAnimationStats@@UAEPAXI@Z	00a555a0
+00a66ac0	?CKeyboard_SetHasInputFocus@@YGXH@Z	?SetHasInputFocus@CKeyboard@@UAEX_N@Z	00a66ac0
+00ab4700	?CMouseDX_SetPos@@YIXPAUCMouseDX@@PAXPBVC2DVector@@@Z	?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z	00ab4700
+00ab5320		??1CMouseDX@@UAE@XZ	00ab5320
+00ab5d00	??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z	??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z	00ab5d00
+00ab5fa0		??_GCMouseDX@@UAEPAXI@Z	00ab5fa0
+00ab5fc0		??1CKeyboardDX@@UAE@XZ	00ab5fc0
+00ab64e0	??0CKeyboardDX@@QAE@AAVCInputManagerDX@@_N@Z	??0CKeyboardDX@@QAE@AAVCInputManagerDX@@_N@Z	00ab64e0
+00ab6a50		??_GCKeyboardDX@@UAEPAXI@Z	00ab6a50
+00ab6a90		??1CJoystickDX@@UAE@XZ	00ab6a90
+00ab7850	??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z	??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z	00ab7850
+00ab7900	?CJoystickDX_GetJoystickDeviceNumber@@YIHXZ	?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ	00ab7900
+00ab7930	?CJoystickDX_AddRumble@@YGXHHH@Z	?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z	00ab7930
+00ab7940	?CJoystickDX_ClearAllRumbles@@YIXXZ	?ClearAllRumbles@CJoystickDX@@UAEXXZ	00ab7940
+00ab7950		??_GCJoystickDX@@UAEPAXI@Z	00ab7950
+00b31d80		??0CEngineSceneEnumerator@@QAE@XZ	00b31d80
+00b320a0	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ	00b320a0
+00b36c00	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@PAX@Z	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z	00b36c00
+00b900a0	?CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive@@YGXH@Z	?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z	00b900a0
+00a6a440		??1CTextureManager@@UAE@XZ	00a6a440
+006cc6b0	?OnCreate@CTCCreatureNavigation@@UAEXXZ	?OnCreate@CTCCreatureNavigation@@UAEXXZ	006cc6b0
+00a14b40	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	00a14b40
+00a62e20		??0CMovableResourceMemoryPool@@QAE@XZ	00a62e20
+00a62f90	?CMovableResourceMemoryPool_scalar_deleting_destructor@@YIPAXPAVCMovableResourceMemoryPool@@HI@Z	??_GCMovableResourceMemoryPool@@UAEPAXI@Z	00a62f90
+0044c6c2		??0CGameDefinitionManager@@QAE@XZ	0044c6c2
+00450be3	?CGameDefinitionManager_scalar_deleting_destructor@@YIPAXPAXHI@Z	??_GCGameDefinitionManager@@UAEPAXI@Z	00450be3
+00450bff	??1CGameDefinitionManager@@QAE@XZ	??1CGameDefinitionManager@@UAE@XZ	00450bff
+008116d0	??1CEventShownItem@@QAE@XZ	??1CEventShownItem@NEntityEvents@@UAE@XZ	008116d0
+0084aee0		??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z	0084aee0
+00812130	?CEventShownItem_scalar_deleting_destructor@@YIPAXPAUCEventShownItem@@HI@Z	??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z	00812130
+0084b690	??1CEvent_0084b690@@QAE@XZ	??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ	0084b690
+0084b670	?CEventExpressionPerformedTo_scalar_deleting_destructor@@YIPAXPAUCEventExpressionPerformedTo@@HI@Z	??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z	0084b670
+0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	0084b010
+009041a0	?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z	?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z	009041a0

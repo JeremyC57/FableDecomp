@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
+index efa8f68..fa30cad 100644
+--- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
++++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
+@@ -19,24 +19,10 @@
+ #define FABLE_RETAIL_C3DBOUNDINGBOX
+ #define FABLE_RETAIL_C3DBOUNDINGSPHERE
+ #define FABLE_RETAIL_CMATRIX3X4
+-#include "engine/CEngineInternalPrimitiveBase.h"
+-#include "engine/C3DBoundingSphere.h"
+-#include "engine/C3DBoundingBox.h"
+-#include "engine/CMatrix3x4.h"
+ 
+ // Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has only a flattened layout under engine/_quarantine, which cannot give a class table. The overrides are those of the
+ // retail vftable; the members are the Ego_r.pdb type record (0xA8 bytes).
+-class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase {
+-public:
+-    virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BB6980
+-private:
+-    C3DBoundingSphere         BSphere;                     // +0x48
+-    C3DBoundingBox            BBox;                        // +0x58
+-    CMatrix3x4                InvTransform;                // +0x70
+-    float                     Scale;                       // +0xa0
+-    unsigned long             Flags;                       // +0xa4
+-};
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeatherMask) == 0xa8);
++#include "engine/CEngineInternalPrimitiveWeatherMask.h"
+ 
+ namespace {
+ // Fidelity: scaffolding, not retail.

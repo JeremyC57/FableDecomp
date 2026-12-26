@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/4d/CCrateStackDef_CCrateStackDef_004d50a0.cpp
 +++ b/rebuild/src/compiled/00/4d/CCrateStackDef_CCrateStackDef_004d50a0.cpp
-@@ -1,33 +1,5 @@
+@@ -1,33 +1,23 @@
 +// CCrateStackDef::CCrateStackDef() -- the implicit constructor: the constructor of the base class, the members' own constructors and the class table 0x0123C86C
  // Leaf: ??0CCrateStackDef@@QAE@XZ
 -// CCrateStackDef::CCrateStackDef() -- base CSubDefClassBase() then this class's vtable
@@ -18,7 +18,17 @@
 -    virtual void v00();
 -    CSubDefClassBase();                           // 0x0044C0C0
 -};
--
++// Name: FableWin.pdb 0x01BB1394 (one PDB).
++// TU: the unit of Alloc 0x004D8A6A is compiled for size, which aligns a function to one byte. This constructor stands on a 16-byte boundary in Fable.exe, so the row writes it itself, for speed (same bytes), from the class and switches of that unit.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCRATESTACKDEF_ALLOC
++#define FABLE_RETAIL_CCRATESTACKDEF_VIRTUAL_MODEL
++#define FABLE_RETAIL_WAREHOUSE_MOVE_CRATES_PASS29
++#include "fable_string.h"
++#include "engine/CCrateStackDef.h"
+ 
 -class CCrateStackDef : public CSubDefClassBase { public:
 -    virtual void v00();                    // this class has its own vtable
 -    CCrateStackDef();
@@ -31,10 +41,14 @@
 -
 -namespace {
 -// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
--#pragma inline_depth(0)
++namespace {   // Fidelity: scaffolding, not retail
++#pragma optimize("s", on)
++// The class table is named here first, so the deleting destructor beside it is compiled for size as its home 0x004D8A8E. Never called, no code.
++inline void* CopyOne(const CCrateStackDef& def) { return new CCrateStackDef(def); }
++#pragma optimize("", on)
++// Never called: makes this object write the implicit constructor out of line.
+ #pragma inline_depth(0)
 -void* ReferenceConstructor() { return new CCrateStackDef(); }
--#pragma inline_depth()
--}
-+// Name: FableWin.pdb 0x01BB1394 (one PDB).
-+// TU: VC7.1 writes it in the unit of 0x004D8A6A, where Alloc expands it; included below with no code of its own (Option S).
-+#include "../src/compiled/00/4d/CCrateStackDef_Alloc_004d8a6a.cpp"
++void* BuildOne() { return new CCrateStackDef; }
+ #pragma inline_depth()
+ }

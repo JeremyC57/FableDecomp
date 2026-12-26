@@ -32,6 +32,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c31b60	C_BANKREC_1	self	self	hand_port	?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z	00c31b60	
 00c31b70	C_BANKREC_1	self	self	hand_port	?TransferShort@PKSerialiseCParser@@QAE_NPAG@Z	00c31b70	
 00c31b80	C_BANKREC_1	self	self	hand_port	?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z	00c31b80	
+00c3b650	C_BANKREC_1	self	self	hand_port	??1?$PKCAutoDeleteArray@K@@QAE@XZ	00c3b650	
 00c3b690	C_BANKREC_1	self	self	hand_port	??0CEventRecord@@QAE@XZ	00c3b690	
 00c3b6b0	C_BANKREC_1	self	self	hand_port	??1CEventRecord@@QAE@XZ	00c3b6b0	
 00c3b710	C_BANKREC_1	self	self	hand_port	??0CEventRecord@@QAE@ABU0@@Z	00c3b710	

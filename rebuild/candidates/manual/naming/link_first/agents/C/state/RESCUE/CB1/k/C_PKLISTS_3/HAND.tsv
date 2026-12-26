@@ -274,7 +274,6 @@ owner	old	new	target
 00c44eb0	??1CArray_00c44eb0@@QAE@XZ	??1CPKArray@@QAE@XZ	-
 00c44f80	??1CContainerA_00c44f80@@QAE@XZ	??1CAmbientEventList@@UAE@XZ	-
 00c44f80	??1CContainerB_00c44f80@@QAE@XZ	??1CAmbientSoundList@@UAE@XZ	-
-00c44f80	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ	-
 00c45660	??1CVtable_012b7ca0_Base@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ	-
 00c456b0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ	-
 00c467d0	??1CRegionList@@QAE@XZ	??1CRegionNodeList@@UAE@XZ	-
@@ -282,12 +281,10 @@ owner	old	new	target
 00c46860	??1CPKList@@UAE@XZ	??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ	-
 00c46ce0	??1CVtable_012b7df8_Base@@QAE@XZ	??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ	-
 00c46d30	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ	-
-00c47340	??1CRoot_00c47340@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ	-
 00c47340	??1CContainerA_00c47340@@QAE@XZ	??1CAmbientTriggerList@@UAE@XZ	-
 00c47340	??1CContainerB_00c47340@@QAE@XZ	??1CAmbientChannelList@@UAE@XZ	-
 00c473f0	??1CContainerA_00c473f0@@QAE@XZ	??1CAmbientTriggerList@@UAE@XZ	-
 00c473f0	??1CContainerB_00c473f0@@QAE@XZ	??1CAmbientChannelList@@UAE@XZ	-
-00c473f0	??1CRoot_00c473f0@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	-
 00c47d10	??1CVtable_012b7f88_Base@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ	-
 00c47d60	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ	-
 01215369	??1CPart8_00c44eb0@@QAE@XZ	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	00c22a00

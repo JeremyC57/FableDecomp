@@ -3,7 +3,7 @@ TN={'??_7?$PKCFrallocStatic@UCSoundEvent@@@@6B@':'PKCFrallocStatic<CSoundEvent>'
 WHY='''The audio library (libpk) has a family of typed lists. Each list class derives from `PKCTRKeyedList`, `PKCTRMultiKeyedList` or `PKCTRUnkeyedList`, these from `PKCTRList`, and that from `CTypedListBase`. At HEAD the constructors and destructors of the list classes were landed on small local classes: the class table had one slot, or twelve, in place of 17 or 18, and the class and the table had made-up names such as `CVtable_012b3860`. C_PKLISTS_1 has landed the names of the functions in the slots and the shared headers of the list classes. This kit puts the constructors, destructors and deleting destructors on those classes, so VC7.1 writes the tables itself.
 
 The root table 0x012B1AB0 (`CTypedListBase`) is stored by every list destructor: the store is what is left of the base destructors, which are inline and empty.'''
-OUTTEXT='''Rows of the audio library outside this kit still write 0x012B1AB0 with one slot. They are rows of C_PKTABLES_3, C_PKTABLES_4, C_BANK_CLASS_1 and C_ATMOS_1: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2A9B0 0x00C2BE10 0x00C2CC60 0x00C2DBE0 0x00C30550 0x00C30940 0x00C36590 0x00C37130 0x00C37DA0 0x00C3AC40 0x00C44F80 0x00C46860 0x00C473F0.'''
+OUTTEXT='''Rows of the audio library outside this kit still write 0x012B1AB0 with one slot. They are rows of C_PKTABLES_3, C_LISTDEL_1, C_PKTABLES_4, C_BANK_CLASS_1 and C_ATMOS_1: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2A9B0 0x00C2BE10 0x00C2CC60 0x00C2DBE0 0x00C30550 0x00C30940 0x00C36590 0x00C37130 0x00C37DA0 0x00C3AC40 0x00C44F80 0x00C46860 0x00C473F0, and the destructors 0x00C227B0 0x00C227C0 0x00C22E80 0x00C22E90 0x00C22EA0 0x00C2ACA0 0x00C2ACB0 of seven `PKCTRList<T>` classes.'''
 ITEMS=['''## What changes in the code
 
 - **The list classes** (0x00C25230 to 0x00C255F0, 0x00C30450, 0x00C304A0, 0x00C3B580 and their destructors) are the classes of libpk/CSoundEventLists.h, libpk/CBankRecordLists.h and libpk/CIndexNodeLists.h.
@@ -22,7 +22,7 @@ FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and t
 - 0x00C31E90 is slot 1 of 0x012B4E00, which `~IDataStream` stores.
 - 13 deleting destructors belong to the base templates: 0x00C24DA0 0x00C24F00 0x00C25050 0x00C25090 0x00C250D0 0x00C25110 0x00C25150 0x00C25190 0x00C251D0 0x00C25210 0x00C30140 0x00C30290 0x00C3B560. No function of the 14 files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the 13 by itself, and each is equal to Fable.exe.'''
 CALLERS='''OPEN_CALLERS.tsv names one landed caller that binds another name for a function of this kit: 0x00C11D00, the constructor of `CSoundEventManager`, calls 0x00C222D0 as `CSoundEventSet::CSoundEventSet(float, float, float)`. It bound that name at HEAD; C_PKTABLES_4 rebuilds the row. All other callers are rows of the kit or unwind rows of its files.'''
-OPEN='''The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD.'''
+OPEN='''The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD. The destructor of `CBankProcessor` (0x00C2E140) and its unwind code destroy the driver index with 0x00C3AC40, which they now call by its proper name `CDriverIndexMap::~CDriverIndexMap`; the landed row 0x00C3AC40 still has a made-up name and gets this one in C_PKTABLES_3, the next kit.'''
 SUBJECT='the lists and the memory stream of the audio library write whole class tables'
 BODY='The typed lists of the sound events, buffers and bank records, the pool of the sound events and the memory stream of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.'
 # MAY54 BEGIN
@@ -70,3 +70,20 @@ ITEMS=ITEMS+['''## The constructors and destructors of `CRecordList<T>`
 
 4 homes, 0x00C305E0, 0x00C30640, 0x00C306D0, 0x00C30730, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other two are rows of C_PKTABLES_3.''']
 # RECORDLIST END
+# SLOT4 BEGIN
+ITEMS=ITEMS+['''## Tables of the base templates: slot 4 of five of them is open
+
+The new objects also write the tables of the base templates, 18 in all, which no landed row binds: 13 of the keyed, multi-keyed and unkeyed lists and five of `PKCTRList<T>`. Each stands in Fable.exe and was found by a landed or new function in it: the 13 by the deleting destructor in slot 4, the five by `PKCTRList<T>::MorphToArray` in slot 5. TABLE_CHANGES.tsv binds them. VT_ACCEPT.tsv has a record for each row whose object writes one: no landed row binds the address, the library has no type descriptor, every slot was read.
+
+In the five `PKCTRList<T>` tables slot 4 holds the right function, landed under a stand-in name. **Slot 4 of these tables gets its name in C_LISTDEL_1**, the kit after C_PKTABLES_3, and until then the five do not count as finished. All other slots agree.
+
+| Table | Class | Slot 4 |
+|---|---|---|
+| 0x012B3938 | PKCTRList<CPooledResource> | 0x00C23620 |
+| 0x012B3978 | PKCTRList<CSoundControl> | 0x00C23730 |
+| 0x012B39B8 | PKCTRList<CSoundEvent> | 0x00C23840 |
+| 0x012B39F8 | PKCTRList<CCodaPlayback> | 0x00C23950 |
+| 0x012B3A38 | PKCTRList<CStreamBuffer> | 0x00C23990 |''','''## Tests that change
+
+30 tests get one line, `#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG`: 0x00C213C0, 0x00C21620 and the 28 thin rows of the file of 0x00C213C0 (0x00C20720 0x00C20750 0x00C207A0 0x00C207C0 0x00C207F0 0x00C20810 0x00C20BE0 0x00C20CB0 0x00C20DF0 0x00C20EE0 0x00C20EF0 0x00C20F20 0x00C20F40 0x00C20F60 0x00C20FD0 0x00C20FE0 0x00C20FF0 0x00C21000 0x00C21010 0x00C212F0 0x00C21310 0x00C21330 0x00C21360 0x00C216D0 0x00C21700 0x00C21750 0x00C21A20 0x00C21A50). The tests define functions that the row calls. `CSoundEvent` is a struct in the kit, so the names of these functions change, and without the line the tests do not link. They check what they checked before.''']
+# SLOT4 END

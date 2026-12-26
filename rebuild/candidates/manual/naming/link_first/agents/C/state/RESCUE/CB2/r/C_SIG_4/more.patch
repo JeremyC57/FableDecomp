@@ -1,0 +1,158 @@
+diff --git a/rebuild/include/engine/CCombatActionBase.h b/rebuild/include/engine/CCombatActionBase.h
+index fc34ee1..2da9472 100644
+--- a/rebuild/include/engine/CCombatActionBase.h
++++ b/rebuild/include/engine/CCombatActionBase.h
+@@ -403,6 +403,10 @@ CCombatActionBase(const CCombatActionBase& other);
+ #endif
+                // 0x0062F3B0
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_RESETSTRIKESTATE
++    // Opt-in (the constructors 0x00857E40, 0x00857F30, 0x00858030, FinishAction's 0x00857520), off by default: sets the strike state to its start values. Descriptive, no PDB name. Declaration only.
++public: void ResetStrikeState();                                         // 0x008561C0
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
+     // NF257 opt-in (2026-11-22, q12722, row 0x008B83C0 CCreatureAction_SummonCreatures::CCreatureAction_SummonCreatures()): Ego_r.pdb 0x00838AC0
+     // + FableWin.pdb 0x02823960 ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40 (the third branch's PRIORITYCTOR
+diff --git a/b/rebuild/include/engine/CCombatAction_FallStunned.h b/rebuild/include/engine/CCombatAction_FallStunned.h
+new file mode 100644
+index 0000000..285d797
+--- /dev/null
++++ b/rebuild/include/engine/CCombatAction_FallStunned.h
+@@ -0,0 +1,16 @@
++#ifndef FABLE_ENGINE_CCOMBATACTION_FALLSTUNNED_H
++#define FABLE_ENGINE_CCOMBATACTION_FALLSTUNNED_H
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "engine/CCombatActionBase.h"
++class CCharString;
++// Class table 0x012880E4 in Fable.exe (81 slots): the own functions carry their slot below, the others are those of CCombatActionBase.
++// Virtual functions and constructor as in Ego_r.pdb and FableWin.pdb. No member of its own (Ego_r.pdb: the class has the size of its base).
++class CCombatAction_FallStunned : public CCombatActionBase {
++public:
++    CCombatAction_FallStunned(CThingCreatureBase& owner, CThingCreatureBase* other, const CCharString& animationName);   // 0x008EDA90
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x008EDC10
++    virtual void Initialise();                    // slot 12 0x008ED950
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_FallStunned) == 0x114);
++#endif // FABLE_ENGINE_CCOMBATACTION_FALLSTUNNED_H
+diff --git a/rebuild/include/engine/CCombatAction_GenericResponseToDrain.h b/rebuild/include/engine/CCombatAction_GenericResponseToDrain.h
+index dba6b45..15c2cb2 100644
+--- a/rebuild/include/engine/CCombatAction_GenericResponseToDrain.h
++++ b/rebuild/include/engine/CCombatAction_GenericResponseToDrain.h
+@@ -5,6 +5,13 @@
+ class CCombatAction_GenericResponseToDrain : public CCombatActionBase {
+ public: CCombatAction_GenericResponseToDrain(CThingCreatureBase&,CThing&);
+     virtual CCreatureActionBase* Clone() const;
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_GENERICRESPONSETODRAIN
++    // Opt-in (account C, 2026-12-26), off by default: with these two and FABLE_RETAIL_KRAKEN_ROAR the class table 0x0125B024 has Fable.exe's 81 slots. Declarations only (FableWin.pdb).
++    virtual void Initialise();                                            // slot 12 0x008676A0
++#ifndef FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETODRAIN_RTTI_DECLS
++    virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x0066A6D0
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETODRAIN_RTTI_DECLS
+     // Opt-in (PLAN5 agent A, E3, round 20): declarations only, no layout change, off by default. Each overrides a virtual its base chain
+     // declares (engine/CCreatureActionBase.h retail branch / engine/CCombatActionBase.h MELEE_OWN_VIRTUALS): no new slot.
+diff --git a/rebuild/include/engine/CCombatAction_KickThingOnGround.h b/rebuild/include/engine/CCombatAction_KickThingOnGround.h
+index c6bfca0..cc9b7d1 100644
+--- a/rebuild/include/engine/CCombatAction_KickThingOnGround.h
++++ b/rebuild/include/engine/CCombatAction_KickThingOnGround.h
+@@ -37,6 +37,9 @@ FABLE_STATIC_ASSERT(sizeof(CCombatAction_KickThingOnGround) == 0x130);
+ class CSoundPair;
+ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VECTOR_MEMBERS
++#include "engine/C3DVector.h"
++#endif
+ class C3DVector;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+@@ -46,6 +49,10 @@ public:
+     // Opt-in (B12A, row 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee: new 0x130 + call 0x0087FD20): Ego_r.pdb
+     // ??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (the retail model above declares it too). Declaration only.
+     CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& thing);   // 0x0087FD20
++#endif
++#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_COPY_CTOR
++    // Opt-in (account C, 2026-12-26), off by default: the copy constructor (Ego_r.pdb, FableWin.pdb), out of line in Fable.exe. Declaration only.
++    CCombatAction_KickThingOnGround(const CCombatAction_KickThingOnGround& other);   // 0x00880120
+ #endif
+     virtual void PerformAction();                                         // slot 3 0x0087F3A0 ?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ
+     virtual void FinishAction();                                          // slot 4 0x0087EBD0 ?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
+@@ -55,22 +62,29 @@ public:
+     virtual bool IsToPerformActionOnStrike() const;                       // slot 76 0x00880020 ?IsToPerformActionOnStrike@CCombatAction_KickThingOnGround@@UBE_NXZ
+     virtual bool IsToHitProneThings() const;                              // slot 77 0x00880030 ?IsToHitProneThings@CCombatAction_KickThingOnGround@@UBE_NXZ
+ public:
++#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VECTOR_MEMBERS
++    C3DVector     MoveToPos;                                 // +0x114, opt-in (account C, 2026-12-26), off by default: the members in their own type (Ego_r.pdb)
++    C3DVector     Movement;                                  // +0x120
++#else
+     float         MoveToPos_X;                               // +0x114 C3DVector::X
+     float         MoveToPos_Y;                               // +0x118 C3DVector::Y
+     float         MoveToPos_Z;                               // +0x11c C3DVector::Z
+     float         Movement_X;                                // +0x120 C3DVector::X
+     float         Movement_Y;                                // +0x124 C3DVector::Y
+     float         Movement_Z;                                // +0x128 C3DVector::Z
++#endif
+     float         MaxRunningSpeed;                           // +0x12c
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(62, sizeof(CCombatAction_KickThingOnGround) == 0x130);
++#ifndef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VECTOR_MEMBERS
+ FABLE_STATIC_ASSERT_AT(63, offsetof(CCombatAction_KickThingOnGround, MoveToPos_X) == 0x114);
+ FABLE_STATIC_ASSERT_AT(64, offsetof(CCombatAction_KickThingOnGround, MoveToPos_Y) == 0x118);
+ FABLE_STATIC_ASSERT_AT(65, offsetof(CCombatAction_KickThingOnGround, MoveToPos_Z) == 0x11c);
+ FABLE_STATIC_ASSERT_AT(66, offsetof(CCombatAction_KickThingOnGround, Movement_X) == 0x120);
+ FABLE_STATIC_ASSERT_AT(67, offsetof(CCombatAction_KickThingOnGround, Movement_Y) == 0x124);
+ FABLE_STATIC_ASSERT_AT(68, offsetof(CCombatAction_KickThingOnGround, Movement_Z) == 0x128);
++#endif
+ FABLE_STATIC_ASSERT_AT(69, offsetof(CCombatAction_KickThingOnGround, MaxRunningSpeed) == 0x12c);
+ #else
+ #pragma pack(push, 1)
+diff --git a/rebuild/include/engine/CCombatAction_StabThing.h b/rebuild/include/engine/CCombatAction_StabThing.h
+index 4613475..a92332f 100644
+--- a/rebuild/include/engine/CCombatAction_StabThing.h
++++ b/rebuild/include/engine/CCombatAction_StabThing.h
+@@ -26,6 +26,10 @@ public:
+     // Opt-in (B12A, row 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee: new 0x120 + call 0x0087FDF0): Ego_r.pdb 0x00843680
+     // ??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z, out of line in retail at 0x0087FDF0. Declaration only.
+     CCombatAction_StabThing(CThingCreatureBase& creature, CThing& thing);   // 0x0087FDF0
++#endif
++#ifdef FABLE_RETAIL_CCOMBATACTION_STABTHING_COPY_CTOR
++    // Opt-in (account C, 2026-12-26), off by default: the copy constructor (Ego_r.pdb, FableWin.pdb), out of line in Fable.exe. Declaration only.
++    CCombatAction_StabThing(const CCombatAction_StabThing& other);   // 0x008801C0
+ #endif
+     virtual void PerformAction();                                         // slot 3 0x0087EE70 ?PerformAction@CCombatAction_StabThing@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00880190 ?Clone@CCombatAction_StabThing@@UBEPAVCCreatureActionBase@@XZ
+diff --git a/rebuild/include/engine/CCreatureActionBase.h b/rebuild/include/engine/CCreatureActionBase.h
+index ea326de..8bc080e 100644
+--- a/rebuild/include/engine/CCreatureActionBase.h
++++ b/rebuild/include/engine/CCreatureActionBase.h
+@@ -67,6 +67,13 @@ public:
+     // ??0CCreatureActionBase@@QAE@ABV0@@Z (public), out of line in retail at 0x0062EBC0 (landed row). Declaration only.
+     CCreatureActionBase(const CCreatureActionBase& other);              // 0x0062EBC0
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
++    // Opt-in (row 0x00857E40), off by default: Ego_r.pdb 0x0051B460 / FableWin.pdb 0x01DB5CB0 ??0CCreatureActionBase@@IAE@JJ@Z (protected), out of line in
++    // retail at 0x00693DC0. Declaration only, no layout change.
++protected:
++    CCreatureActionBase(long interruptionGroup, long interruptionPriority);   // 0x00693DC0
++public:
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
+     // Opt-in (agent BEH4, 2026-12-06, run ctorref: row 0x008546C0 CCreatureAction_SpiritAttack's by-reference constructor): Ego_r.pdb 0x0051B2E0 +
+     // FableWin.pdb 0x01DB5A50 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z (public; retail 0x00693C70, out of line,
+diff --git a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
+index 39d91bc..20fbde8 100644
+--- a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
++++ b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
+@@ -14,6 +14,10 @@ public:
+ #else
+     CCreatureAction_SummonerFlameSlice() : CCombatActionBase(150) { }
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_TARGETCTOR
++    // Off by default (account C, 2026-12-26): the constructor with a target (Ego_r.pdb, FableWin.pdb), out of line in Fable.exe. Declaration only.
++    CCreatureAction_SummonerFlameSlice(CThingCreatureBase& owner, CThing& target);   // 0x008CBCA0
++#endif
+ #ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
+     // Off by default (account C, 2026-12-25): the other virtual functions of the class (Ego_r.pdb and FableWin.pdb class record); FinishAction has its own switch below.
+     virtual CCreatureActionBase* Clone() const;

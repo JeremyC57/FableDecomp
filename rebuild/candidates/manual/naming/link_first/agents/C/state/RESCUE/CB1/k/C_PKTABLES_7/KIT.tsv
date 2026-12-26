@@ -17,6 +17,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c0b060	C_PKTABLES_7	self	self	hand_port	?GetInstantaneousGainSendFader@CAudioParamBlock@@UAEMI@Z	00c0b060	
 00c0b200	C_PKTABLES_7	self	self	hand_port	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	00c0b200	
 00c0b380	C_PKTABLES_7	self	self	hand_port	?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z	00c0b380	
+00c11180	C_PKTABLES_7	self	self	hand_port	?MarkGainChanged@CSoundEventManager@@QAEXXZ	00c11180	
+00c111c0	C_PKTABLES_7	self	self	hand_port	?MarkPitchChanged@CSoundEventManager@@QAEXXZ	00c111c0	
 00c15a70	C_PKTABLES_7	self	self	hand_port	?GetGain@CSoundPlayer@@QAEMXZ	00c15a70	
 00c15b90	C_PKTABLES_7	self	self	hand_port	?UpdateGain@CSoundPlayer@@QAEXXZ	00c15b90	
 00c15c00	C_PKTABLES_7	self	self	hand_port	?UpdatePitch@CSoundPlayer@@QAEXXZ	00c15c00	
@@ -81,6 +83,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c09ad0	C_PKTABLES_7	binder	binder	hand_port	??1PKCBinaryDataWriterStream@@UAE@XZ	00c09ae0	
 00c0b130	C_PKTABLES_7	binder	binder	hand_port	?GetPitch@CAudioParamBlock@@QBEMMG@Z	00c15c00	
 00c0b420	C_PKTABLES_7	binder	binder	hand_port	?GetGain@CAudioParamBlock@@QBEMMG@Z	00c15a70	
+00c11180	C_PKTABLES_7	binder	binder	hand_port	?MarkGainChanged@CSoundEventManager@@QAEXXZ	00c0af20,00c0b380	
+00c111c0	C_PKTABLES_7	binder	binder	hand_port	?MarkPitchChanged@CSoundEventManager@@QAEXXZ	00c0ab60	
 00c15a70	C_PKTABLES_7	binder	binder	hand_port	?GetGain@CSoundPlayer@@QAEMXZ	00c15b90,00c16050	
 00c15b90	C_PKTABLES_7	binder	binder	hand_port	?UpdateGain@CSoundPlayer@@QAEXXZ	00c0af20,00c0b380,00c15e30	
 00c15c00	C_PKTABLES_7	binder	binder	hand_port	?UpdatePitch@CSoundPlayer@@QAEXXZ	00c0ab60	

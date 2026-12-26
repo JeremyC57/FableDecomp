@@ -146,7 +146,7 @@ Renamed functions of the kit:
 
 ## Headers
 
-New: engine/CSalOutputOpenAL.h. Changed, by switches that are off by default: engine/CSalOutputMM.h (FABLE_RETAIL_CSALOUTPUTMM_WAVECALLBACK, FABLE_RETAIL_CSALOUTPUTMM_WAVEHDR) and engine/CSalPlatform.h (FABLE_RETAIL_CSALPLATFORM_CREATE_SW_OPENAL).
+New: engine/CSalOutputOpenAL.h. Changed, by switches that are off by default: engine/CSalOutputMM.h (FABLE_RETAIL_CSALOUTPUTMM_WAVECALLBACK, FABLE_RETAIL_CSALOUTPUTMM_WAVEHDR), engine/CSalMixer.h (FABLE_RETAIL_CSALMIXERLIMITER_IMPLICIT_CTOR) and engine/CSalPlatform.h (FABLE_RETAIL_CSALPLATFORM_CREATE_SW_OPENAL).
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
@@ -198,7 +198,7 @@ These rows include the file that emits their function, and have no code of their
 
 **LEFT.tsv.** @@LEFTX@@
 
-**Open work.** The kernels `ScaleAccumulate16MMX_00c5be20` and `Row00c5d150::ScaleAccumulate16` keep their landed names with an address. 0x00C5ED80, slot 9 of the kernel-streaming output, keeps its stand-in name. The enumerator `C_OUTPUTDEV_BUFFERED_DS` stands for the OpenAL device.
+**Open work.** The kernels `ScaleAccumulate16MMX_00c5be20` and `Row00c5d150::ScaleAccumulate16` keep their landed names with an address. 0x00C5ED80, slot 9 of the kernel-streaming output, keeps its stand-in name. The enumerator `C_OUTPUTDEV_BUFFERED_DS` stands for the OpenAL device. Five inline functions of `CSalOpenAL` stand strong in the row of their own address and pick-any in a row of this kit, as at HEAD and unchanged: 0x00C4D910 BufferData in 0x00C57B60, 0x00C57500 DeleteSources in 0x00C579C0, 0x00C4D870 GenBuffers in 0x00C57800, 0x00C57690 SourceQueueBuffers in 0x00C57B60, 0x00C576E0 SourceUnqueueBuffers in 0x00C57C90. The five homes are no rows of this kit; they become inline functions of the shared header in a later one.
 
 **Not checked.** The game was not run.
 

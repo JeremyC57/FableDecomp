@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp b/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp
+index cec2337..486ded5 100644
+--- a/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineSubPrimitiveText_scalardeletingdestructor_00bd9a70.cpp
+@@ -1,12 +1,7 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-extern void __fastcall AutoTinyMemberDestructor_00baa2b0(void* member);
+-extern void __fastcall AutoTinyCompositeDestructor_00bd9250(void* self);
+-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    AutoTinyMemberDestructor_00baa2b0(static_cast<unsigned char*>(self) + 336);
+-    AutoTinyCompositeDestructor_00bd9250(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitive2DMorphedAnimatedMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMorphInfo (0x00BAA2B0) for the member Morph, then ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9A70.
++// Identity: 0x00BD9A70 is slot 0 of the vftable 0x012A7ADC, which RTTI gives to CEngineInternalPrimitive2DMorphedAnimatedMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the unit of 0x00BD9710 (its factory, 0x00BD6B90) constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp"

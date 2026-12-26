@@ -21,9 +21,10 @@ index 78a319c41e..f7a7e09b12 100644
  #endif
  #endif
 diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBankProcessor.h
+index a13e1771b2..e90d8fe685 100644
 --- a/rebuild/include/libpk/CBankProcessor.h
 +++ b/rebuild/include/libpk/CBankProcessor.h
-@@ -14,7 +14,11 @@
+@@ -14,8 +14,12 @@
  #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  // Opt-in (rows 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70; use with SSAMPLEHEADER_FORMAT and BANK_PLAY_FIELDS_PASS33 for the full records):
  // the parser and the records' out-of-line constructor, destructor and serialiser. Descriptive; libpk has no PDB. Declarations only.
@@ -31,11 +32,12 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
 +#include "engine/PKSerialiseCParser.h"
 +#else
  class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);}; // 0x00C31960, 0x00C31B50
-+#endif
  #endif
++#endif
  // Actual consumed record prefixes; no guessed full serialized tails.
  #ifdef FABLE_RETAIL_SSAMPLEHEADER_FORMAT
-@@ -40,6 +44,18 @@
+ // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the rest of the 0x20-byte sample record AddSample reads (+0x08 .. +0x1C:
+@@ -40,6 +44,18 @@ struct SDriverRecord {
  #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
   SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
  #endif
@@ -54,7 +56,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
   unsigned long m_number,m_sample,unused;
   unsigned short driverGroup,group;
   unsigned priority;
-@@ -49,13 +65,19 @@
+@@ -49,13 +65,19 @@ struct SDriverRecord {
   unsigned short pitchVar;
   float minDist,maxDist;
   int frequencyDivisor;
@@ -74,7 +76,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
  #ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
   const CString& GetName() const {return m_name;}
  #endif
-@@ -84,6 +106,9 @@
+@@ -84,6 +106,9 @@ template<class T>class CBankRecordList:public PKCTRList<T>{public:
   unsigned char Unrecovered08[8];
  #endif
  };
@@ -84,7 +86,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
  struct CBankData {
  #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
   CBankData();~CBankData();
-@@ -94,6 +119,7 @@
+@@ -94,6 +119,7 @@ struct CBankData {
   bool Prepare();                                                     // 0x00C2ED50
  #endif
  CBankRecordList<SSampleHeader>m_samples;CBankRecordList<SDriverRecord>m_drivers;CBankRecordList<CEventRecord>m_events;};
@@ -92,7 +94,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
  struct SIndexNode_00c3abd0{void*m_pValue;unsigned long m_index;};
  // NativeC3ABF0 installs012b5578,impl4=&Tree8,constructs actual40BTreeC194F0.
  class CIndexMap_00c3abd0:public PKCTRList<SIndexNode_00c3abd0>{public:
-@@ -260,7 +286,9 @@
+@@ -260,7 +286,9 @@ struct CBankProcessor{
  #endif
  };
  #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
@@ -102,11 +104,48 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
  FABLE_STATIC_ASSERT_AT(109, sizeof(CSampleIndexMap)==0x30);
  FABLE_STATIC_ASSERT_AT(110, sizeof(CBankProcessor)==0x7c);
  FABLE_STATIC_ASSERT_AT(111, offsetof(CBankProcessor,m_samples)==0x3c);
+diff --git a/rebuild/include/libpk/CBankRecordLists.h b/rebuild/include/libpk/CBankRecordLists.h
+index c6a76cf16f..5ec5548108 100644
+--- a/rebuild/include/libpk/CBankRecordLists.h
++++ b/rebuild/include/libpk/CBankRecordLists.h
+@@ -62,7 +62,22 @@ template <class T> class CRecordList {
+ public:
+     CRecordList();                                          // 0x00C304F0 0x00C305E0 0x00C306D0
+     ~CRecordList();                                         // 0x00C30550 0x00C30640 0x00C30730
++#ifdef FABLE_RETAIL_CRECORDLIST_TRANSFER
++    bool Transfer(PKSerialiseCParser* archive);             // 0x00C2F7D0 0x00C2FA20 0x00C2FC70
++#endif
+     typename CRecordListClass<T>::List m_list;              // +0x00
+ };
+ 
++#ifdef FABLE_RETAIL_CBANKDATA_RECORD_LISTS
++struct CBankData {                                          // 0x30 bytes
++    CRecordList<SSampleHeader> m_samples;                   // +0x00
++    CRecordList<SDriverRecord> m_drivers;                   // +0x10
++    CRecordList<CEventRecord>  m_events;                    // +0x20
++    CBankData();                                            // 0x00C2EED0
++    ~CBankData();                                           // 0x00C2EF30
++    bool Transfer(PKSerialiseCParser& parser);              // 0x00C2EE80
++};
++FABLE_STATIC_ASSERT_AT(200, sizeof(CBankData) == 0x30);
++#endif
++
+ #endif // FABLE_LIBPK_CBANKRECORDLISTS_H
 diff --git a/rebuild/include/libpk/PKCAutoDeleteArray.h b/rebuild/include/libpk/PKCAutoDeleteArray.h
-index c486152aa4..d47e2fd08e 100644
+index c486152aa4..d5b1e21b2a 100644
 --- a/rebuild/include/libpk/PKCAutoDeleteArray.h
 +++ b/rebuild/include/libpk/PKCAutoDeleteArray.h
-@@ -11,10 +11,18 @@ public:
+@@ -2,6 +2,9 @@
+ #define FABLE_LIBPK_PKCAUTODELETEARRAY_H
+ // PKCAutoDeleteArray<T> -- libpk's owner of an array; the name comes from the file name in the trace strings, "libpk\PKCAutoDeleteArray.h"
+ // (libpk has no PDB or RTTI). Destructor of the unsigned short instance: 0x00C169A0.
++#ifdef FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
++void __cdecl operator delete[](void* block);       // 0x00BFEB1C; without it VC7.1 frees the array with the scalar form
++#endif
+ template <class T> class PKCAutoDeleteArray {
+ public:
+     PKCAutoDeleteArray() : Data(0), Count(0) { }
+@@ -11,10 +14,18 @@ public:
      ~PKCAutoDeleteArray()
      {
          if (Data) {
@@ -1422,6 +1461,37 @@ index 484af20d2d..4ac6e0484e 100644
 +#include "libpk/CBankProcessor.h"
 +#include "libpk/PKCAutoDelete.h"
 +template PKCAutoDelete<SDriverRecord>::~PKCAutoDelete();
+diff --git a/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c3b650.cpp b/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c3b650.cpp
+index 6060217a26..3d289bd00e 100644
+--- a/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c3b650.cpp
++++ b/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c3b650.cpp
+@@ -1,17 +1,9 @@
+-// CActiveFile::OnReadFinished @ 0x00c3b650
+-// void __fastcall CActiveFile::OnReadFinished(CActiveFile* this)
++// PKCAutoDeleteArray<unsigned long>::~PKCAutoDeleteArray() -- frees the array and clears the pointer
++// Leaf: ??1?$PKCAutoDeleteArray@K@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3B650, 26 bytes. Its only caller is the unwind code of CEventRecord's copy constructor 0x00C3B710, at 0x01214E50.
++// Name: descriptive: the class of libpk\PKCAutoDeleteArray.h, which the assertions of 0x00C31810 and 0x00C2EBC0 on the same object name (libpk has no PDB and no RTTI).
++// Naming (kit C_BANKREC_1): the self was ?OnReadFinished@CActiveFile@@QAEXXZ.
++#define FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
++#include "libpk/PKCAutoDeleteArray.h"
+ 
+-void operator delete[](void*);
+-
+-struct CActiveFile {
+-    void* m_buffer; // +0x00
+-    void OnReadFinished();
+-};
+-
+-void CActiveFile::OnReadFinished()
+-{
+-    if (this->m_buffer != 0) {
+-        operator delete[](this->m_buffer);
+-        this->m_buffer = 0;
+-    }
+-}
+\ No newline at end of file
++template PKCAutoDeleteArray<unsigned long>::~PKCAutoDeleteArray();
 diff --git a/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp b/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp
 index ef89827d20..8e0e5e6a96 100644
 --- a/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp
@@ -2240,6 +2310,63 @@ index d2946d7470..b04846d3f4 100644
      PKSerialiseCParser p; p.m_pReader = 0; p.m_pStream = 0;
      int r = rec.Transfer(p);
      if (r != expectRet || g_n != expectCalls) return 0;
+diff --git a/rebuild/tests/00/c3/CActiveFile_OnReadFinished_00c3b650_test.cpp b/rebuild/tests/00/c3/CActiveFile_OnReadFinished_00c3b650_test.cpp
+index 27b00f7e11..876fb01a62 100644
+--- a/rebuild/tests/00/c3/CActiveFile_OnReadFinished_00c3b650_test.cpp
++++ b/rebuild/tests/00/c3/CActiveFile_OnReadFinished_00c3b650_test.cpp
+@@ -1,39 +1,27 @@
+ #include <cstdio>
++// The row's own file: the destructor of libpk's array owner, the unsigned long instance.
++#include "../src/compiled/00/c3/CActiveFile_OnReadFinished_00c3b650.cpp"
+ 
+ static int g_freed = 0;
+ static void* g_last = 0;
+ 
+-void operator delete[](void* p) { g_freed++; g_last = p; }
+-
+-struct CActiveFile {
+-    void* m_buffer;
+-    void OnReadFinished();
+-};
+-
+-void CActiveFile::OnReadFinished()
+-{
+-    if (this->m_buffer != 0) {
+-        operator delete[](this->m_buffer);
+-        this->m_buffer = 0;
+-    }
+-}
++void __cdecl operator delete[](void* p) { g_freed++; g_last = p; }
+ 
+ int main()
+ {
+-    int dummy = 0;
+-    CActiveFile a;
+-    a.m_buffer = &dummy;
+-    a.OnReadFinished();
++    unsigned long dummy = 0;
++    PKCAutoDeleteArray<unsigned long> a;
++    a.Data = &dummy;
++    a.~PKCAutoDeleteArray<unsigned long>();
+     if (g_freed != 1) { printf("FAIL freed=%d\n", g_freed); return 1; }
+     if (g_last != &dummy) { printf("FAIL ptr\n"); return 1; }
+-    if (a.m_buffer != 0) { printf("FAIL notnull\n"); return 1; }
++    if (a.Data != 0) { printf("FAIL notnull\n"); return 1; }
+ 
+-    // null path: no free
+-    CActiveFile b;
+-    b.m_buffer = 0;
+-    b.OnReadFinished();
++    // no array: nothing is freed
++    PKCAutoDeleteArray<unsigned long> b;
++    b.~PKCAutoDeleteArray<unsigned long>();
+     if (g_freed != 1) { printf("FAIL freed2=%d\n", g_freed); return 1; }
+ 
+     printf("ONREADFINISHED_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}
 diff --git a/rebuild/tests/00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0_test.cpp b/rebuild/tests/00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0_test.cpp
 index 93c4289c25..a192142682 100644
 --- a/rebuild/tests/00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0_test.cpp
@@ -2575,29 +2702,3 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e4a_01214e4a.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/include/libpk/CBankRecordLists.h b/rebuild/include/libpk/CBankRecordLists.h
---- a/rebuild/include/libpk/CBankRecordLists.h
-+++ b/rebuild/include/libpk/CBankRecordLists.h
-@@ -62,7 +62,22 @@
- public:
-     CRecordList();                                          // 0x00C304F0 0x00C305E0 0x00C306D0
-     ~CRecordList();                                         // 0x00C30550 0x00C30640 0x00C30730
-+#ifdef FABLE_RETAIL_CRECORDLIST_TRANSFER
-+    bool Transfer(PKSerialiseCParser* archive);             // 0x00C2F7D0 0x00C2FA20 0x00C2FC70
-+#endif
-     typename CRecordListClass<T>::List m_list;              // +0x00
- };
- 
-+#ifdef FABLE_RETAIL_CBANKDATA_RECORD_LISTS
-+struct CBankData {                                          // 0x30 bytes
-+    CRecordList<SSampleHeader> m_samples;                   // +0x00
-+    CRecordList<SDriverRecord> m_drivers;                   // +0x10
-+    CRecordList<CEventRecord>  m_events;                    // +0x20
-+    CBankData();                                            // 0x00C2EED0
-+    ~CBankData();                                           // 0x00C2EF30
-+    bool Transfer(PKSerialiseCParser& parser);              // 0x00C2EE80
-+};
-+FABLE_STATIC_ASSERT_AT(200, sizeof(CBankData) == 0x30);
-+#endif
-+
- #endif // FABLE_LIBPK_CBANKRECORDLISTS_H

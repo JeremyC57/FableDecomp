@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c23620	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z	00c23620	
+00c22e80	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	00c22e80	
+00c23730	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z	00c23730	
+00c22e90	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	00c22e90	
+00c23840	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z	00c23840	
+00c22ea0	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	00c22ea0	
+00c23950	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z	00c23950	
+00c227b0	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	00c227b0	
+00c23990	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z	00c23990	
+00c227c0	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	00c227c0	
+00c2adf0	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z	00c2adf0	
+00c2aca0	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	00c2aca0	
+00c2af00	C_LISTDEL_1	self	self	hand_port	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z	00c2af00	
+00c2acb0	C_LISTDEL_1	self	self	hand_port	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	00c2acb0	
+00c227b0	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	00c23950	
+00c227c0	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	00c23990	
+00c22e80	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	00c23620	
+00c22e90	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	00c23730	
+00c22ea0	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	00c23840	
+00c2aca0	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	00c2adf0	
+00c2acb0	C_LISTDEL_1	binder	binder	hand_port	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	00c2af00	
+012b1ab0	C_LISTDEL_1	binder	binder	hand_port	??_7CTypedListBase@@6B@	00c227b0,00c227c0,00c22e80,00c22e90,00c22ea0,00c2aca0,00c2acb0	

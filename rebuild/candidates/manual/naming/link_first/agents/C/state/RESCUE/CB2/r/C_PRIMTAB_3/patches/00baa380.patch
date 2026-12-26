@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp b/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp
+index 2219b4a..74f7b76 100644
+--- a/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp
++++ b/rebuild/src/compiled/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp
+@@ -1,26 +1,7 @@
+-// Leaf: ??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z
+-// CMeshBaseWithStrip_00baa380::`scalar deleting destructor'(unsigned int) -- destroy the member at +0xac out of line, the CEngineInternalPrimitiveMeshBase member at +0 destroyed out of line, then the flag-tested operator delete
++// CEngineInternalPrimitiveMorphedStaticMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMorphInfo (0x00BAA2B0) for the member Morph, then ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAA380.
+-// Callees: the member destructor @ 0x00BAA2B0 (CEngineInternalPrimitiveMorphInfo::~CEngineInternalPrimitiveMorphInfo), the base destructor @ 0x00BEBC50 (CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase), operator delete @ 0x00BFE9BC. Shape: no vtable store (the class is
+-// non-polymorphic: the polymorphic object at +0 is a member, so VC7.1 emits the non-virtual deleting destructor); the member at +0xac is destroyed first. The chunk label
+-// "CEngineSubPrimitiveText `scalar deleting destructor'" is propagated; the class is named by address.
+-#define FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
+-#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+-#include "engine/CEngineInternalPrimitiveMorphInfo.h"
+-class CEngineInternalPrimitiveMeshBase { public:                                  // polymorphic base of 0xac bytes
+-    virtual void v00();
+-    unsigned char _pad[0xa8];
+-    virtual ~CEngineInternalPrimitiveMeshBase();                                   // 0x00BEBC50
+-};
+-
+-struct CMeshBaseWithStrip_00baa380 {                                   // non-polymorphic: the polymorphic CEngineInternalPrimitiveMeshBase is its FIRST MEMBER, not a base (no vtable store, members destroyed in reverse order)
+-    CEngineInternalPrimitiveMeshBase m_base;                                 // +0x00
+-    CEngineInternalPrimitiveMorphInfo m_member;                            // +0xac
+-    ~CMeshBaseWithStrip_00baa380() { }
+-};
+-
+-// The delete-expression that makes the compiler emit the (non-virtual) scalar deleting destructor.
+-void Destroy_00baa380(CMeshBaseWithStrip_00baa380* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// Identity: 0x00BAA380 is slot 0 of the vftable 0x012A51B4, which RTTI gives to CEngineInternalPrimitiveMorphedStaticMesh, and stands nowhere else in the image; Ego_r.pdb and FableWin.pdb give the name; Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BA7820 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp"

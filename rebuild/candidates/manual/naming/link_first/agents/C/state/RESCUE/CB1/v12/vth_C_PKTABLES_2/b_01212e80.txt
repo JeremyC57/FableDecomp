@@ -1,0 +1,7 @@
+  NEW_OK ??_7CLoadingBufferList@@6B@ 012b38f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c23280
+  GONE_OK ??_7CVtable_012b38f0@@6B@ -> ??_7CLoadingBufferList@@6B@ 012b38f0 in 00c23280
+  STOP NEW_WRONG ??_7?$PKCTRList@UCStreamBuffer@@@@6B@: ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail 012b3a38 slots 16 BAD notes 0 | BINDING_BY_KIT 012b3a38: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3a38 from the landed bindings; stored by the instruction at 00c23976 | BAD the address 012b3a38 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@: ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@ retail 012b3e80 slots 17 BAD notes 0 | BINDING_BY_KIT 012b3e80: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3e80 from the landed bindings; stored by the instruction at 00c251f9 | BAD the address 012b3e80 is no landed class tabl
+VTBETTER 01212e80 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2

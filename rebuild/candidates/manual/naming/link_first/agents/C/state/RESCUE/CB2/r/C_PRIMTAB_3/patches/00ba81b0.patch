@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp b/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp
+index aa38ef2..1fa634e 100644
+--- a/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineSubPrimitiveText_scalardeletingdestructor_00ba81b0.cpp
+@@ -1,15 +1,7 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CEngineInternalPrimitiveMeshBase {
+-public:
+-    virtual ~CEngineInternalPrimitiveMeshBase();   // 0x00BEBC50
+-};
+-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    ((CBaseClass*)(static_cast<unsigned char*>(self) + 212))->CBaseClass::~CBaseClass();
+-    ((CEngineInternalPrimitiveMeshBase*)(self))->CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase();
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitive2DStaticMesh::`scalar deleting destructor'(unsigned int) -- destroys the member Orientation (~CBaseClass 0x0099A2E0), then calls ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA81B0.
++// Identity: 0x00BA81B0 is slot 0 of the vftable 0x012A42E4, which RTTI gives to CEngineInternalPrimitive2DStaticMesh, and stands nowhere else in the image; Ego_r.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00B9E8C0 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp"

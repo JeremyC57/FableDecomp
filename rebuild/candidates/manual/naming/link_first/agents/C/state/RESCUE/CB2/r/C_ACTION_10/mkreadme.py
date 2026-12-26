@@ -37,6 +37,7 @@ def what(h,s):
     if s.endswith('INLINE_CTOR'): return 'the constructor with its body in the class'
     if s.endswith('_CTOR'): return 'declares the constructor'
     if s.endswith('_CONSTRUCTORS'): return 'declares the constructors of the class (and Clone where the class had none)'
+    if s.endswith('_BLOCKBASE_DIRECTION_MEMBER'): return 'the member MovementDirection as a C3DVector, as in Ego_r.pdb'
     if s.endswith('_IMPLICIT_DTOR'): return 'no written destructor: the compiler writes it, as in Fable.exe'
     if s.endswith('_TYPED_MEMBERS'): return 'the members with the types of Ego_r.pdb in place of byte arrays'
     if s.endswith('_CLONE_INITIALISE'): return 'declares Clone and Initialise'
@@ -79,11 +80,13 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 
 **A helper with a plain name.** 0x0096AF60 keeps the member function JumpIntoSky, the first part of DisappearJump, that the row had at HEAD. No PDB has it; the order of the blocks in Fable.exe needs a function there. It is declared in the shared header behind a switch now.
 
+**Callers outside the kit.** Two of the renamed constructors have call sites outside the kit that the check of the callers lists. 0x00855AF0 (CCreatureAction_BlockBase): the rows 0x00855B50 and 0x00855B90 call it by its new name already, since C_ACTION_3. 0x008E49C0 (CCreatureAction_SnapDragonOutOf): the second call, at 0x008F546B, stands behind the end of 0x008F5220 (528 bytes, up to 0x008F5430), in a function that has no row yet.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- The table 0x012960C4 (CCreatureAction_IceTrollIcicleAttack) stays short in 0x009621F0, which writes it too. On the shared header the function differs from Fable.exe in all four forms that were tried, so the row stays as at HEAD and is not in the kit. 0x00962920 has the whole table.
+- 0x00962920 (constructor of CCreatureAction_IceTrollIcicleAttack) and 0x009621F0, which has it expanded, are not in the kit: the new name of the constructor and the copy in 0x009621F0 have to change together, in C_SIG_4.
 - The other tables of the group ACTION are in C_ACTION_1 to C_ACTION_9, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions

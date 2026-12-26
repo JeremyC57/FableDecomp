@@ -1,7 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp
-index bd4f927..ed85753 100644
+index bd4f927..974e719 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_BalverineDropInFromSky::CCreatureAction_BalverineDropInFromSky(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 254, zeroed CSoundPair)
++// CCreatureAction_BalverineDropInFromSky::CCreatureAction_BalverineDropInFromSky(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 254, zeroed CSoundPair)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CCC10, oracle length 58 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 @@ -8,27 +8,30 @@
  // the action code 254 (0xfe) and a two-dword sound pair built zeroed on the stack by its inline
  // constructor; then this class's vtable (0x0128390C, rtti-vtables.tsv).

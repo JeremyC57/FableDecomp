@@ -8,35 +8,20 @@
 //   0x00C37DE6. The manifest's "CPredicate_And_Destructor" is propagated.
 // Callees: the registry's virtual slot 17 (+0x44, lookup by key address), the entry's non-virtual destructor
 //   0x00C473F0, operator delete 0x00BFE9BC.
-// Shape: the registry's inline Find takes the key BY VALUE and passes its address, which gives retail's self-copy of
+// Shape: an inline step takes the key BY VALUE and passes its address, which gives retail's self-copy of
 //   the argument slot (`mov eax,[esp+4] ; mov [esp+4],eax`) before the lookup; `delete entry` keeps its null test.
 void __cdecl operator delete(void* block) throw();             // 0x00BFE9BC
 
-class CAmbientSource { public:       // 0x68 bytes, not polymorphic
-    unsigned char _body[0x68];
-    ~CAmbientSource();               // 0x00C473F0
-};
+#define FABLE_RETAIL_CSOUNDEMITTER_LIFETIME
+#define FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
+#include "libpk/CSoundEmitter.h"
 
-struct CEntryRegistry_00c37b90 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void Remove(CAmbientSource* entry);     // slot 8 (+0x20)
-    virtual void Add(CAmbientSource* entry);        // slot 9 (+0x24)
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16();
-    virtual CAmbientSource* Lookup(void* const* key);   // slot 17 (+0x44)
-    CAmbientSource* Find(void* key) { return Lookup(&key); }
-};
-
-class CSoundEmitter {
-public:
-    unsigned char _pad_0x00[0x28];
-    CEntryRegistry_00c37b90 m_registry;         // +0x28
-    void DestroyEntry(void* key);
-};
+namespace {   // Fidelity: scaffolding, not retail: the key goes by value, see Shape above
+inline CAmbientSource* FindEntry(CAmbientSourceList& entries, void* key) { return entries.FindByKey(key); }
+}
 
 void CSoundEmitter::DestroyEntry(void* key)
 {
-    CAmbientSource* entry = m_registry.Find(key);
+    CAmbientSource* entry = FindEntry(m_entries, key);
     delete entry;
 }

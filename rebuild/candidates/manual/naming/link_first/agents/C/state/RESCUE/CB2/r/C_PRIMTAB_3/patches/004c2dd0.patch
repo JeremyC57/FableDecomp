@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp b/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
+index daa24a5..b9d69b0 100644
+--- a/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
++++ b/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
+@@ -1,30 +1,29 @@
+-// C3DAnimationBlendState::C3DAnimationBlendState() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
++// C3DAnimationBlendState::C3DAnimationBlendState() -- base CBaseClass(), own vtable, then Data = 0
+ // Leaf: ??0C3DAnimationBlendState@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2DD0, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset C3DAnimationBlendState::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x01239838, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x01239838, named through rtti-vtables.tsv), then Data (+0x4, the counted pointer to the
++//   shared state) = 0. Ego_r and FableWin both mark it as written by the programmer (compgen=0).
++// Inline: the PDBs (Ego_r and FableWin) have it in tc_graphic_appearance.obj, and retail has it expanded in 0x00BD92E0, which belongs to other objects;
++//   so it is an inline function of its class, from the shared header, and a pick-any COMDAT here.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_CTOR_BODY_PASS26
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_GENERATED_SPECIALS_PASS23
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#include "engine/C3DAnimationBlendState.h"
+ 
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x4
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class C3DAnimationBlendState : public CBaseClass { public:
+-    SZeroed m_data;                        // +0x4
+-    C3DAnimationBlendState();
+-};
+-
+-C3DAnimationBlendState::C3DAnimationBlendState()
+-    : CBaseClass()
+-    , m_data()
++// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
++// It is a local object because the deleting destructor 0x004C3CD0 has the destructor expanded: VC7.1 does that only after it has expanded it once.
++namespace {
++void MakeOne()
+ {
+-}
+\ No newline at end of file
++    C3DAnimationBlendState state;
++}
++}

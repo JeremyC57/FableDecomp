@@ -5,7 +5,7 @@ WHY='''Two groups of classes of the audio library (libpk). At HEAD their constru
 
 - **The items** of the event scripts: `CItem` and its nine classes. An item is kept by a number (Keyed), by a hash (Hashed) or by a name (Named), and holds one item, a row, a list or a table. Each table has nine slots.
 - **The visitors** that the grid cursor, the ambient zone and the instance registry send over their lists. Each table has two slots: `Visit` or `Invoke`, then the deleting destructor.'''
-OUTTEXT='''The rows 0x00C2BF10 and 0x00C36700 are cured by C_PKTABLES_1, which lands before this kit.'''
+OUTTEXT='''C_PKTABLES_1 (landed) cured 0x00C2BF10 and 0x00C36700. 0x00C2BF10 comes into this kit again for one line: its helper called the destructor of `CEmitterDeactivateVisitor` and so left a second copy of 0x00C2BEE0 beside the home; it now calls the destructor of `CEmitterVisitor` itself, whose table the row writes. The form is that of the landed 0x00C37EF0. The row's bytes and table do not change.'''
 ITEMS=['''## What changes in the code
 
 - **The constructors of the items** (0x00C1F720 to 0x00C1FE00, 0x00C20230) use the classes of libpk/CItem.h, which the slot functions of the items already have. They write the whole table.

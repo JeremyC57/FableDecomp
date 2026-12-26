@@ -77,6 +77,7 @@ owner	old	new	target
 00c31b70	?bil_helper@@YGXPAXH@Z	?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z	00c31b30
 00c31b80	?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z	?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z	00c31b80
 00c31b80	?bil_helper@@YGXPAXH@Z	?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z	00c31b30
+00c3b650	?OnReadFinished@CActiveFile@@QAEXXZ	??1?$PKCAutoDeleteArray@K@@QAE@XZ	00c3b650
 00c3b690	@FableRet_c3b690@4	??0CEventRecord@@QAE@XZ	00c3b690
 00c3b6b0	??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ	??1CEventRecord@@QAE@XZ	00c3b6b0
 00c3b710	??0CEventRecord@@QAE@ABU0@@Z	??0CEventRecord@@QAE@ABU0@@Z	00c3b710

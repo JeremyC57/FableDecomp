@@ -12,7 +12,7 @@
 // Data: the get-up animation names GET_UP_FROM_CHAIR_ANIM_NAME @ 0x013BB6E0 ("ST_STAND_UP_FROM_SEAT") and GET_UP_FROM_BENCH_ANIM_NAME @ 0x013BB6E8
 //   ("ST_STAND_UP_FROM_BENCH") -- descriptive names of the landed sibling OnReplace 0x009387F0.
 // Layout: Ego_r.pdb CAIStateGroup_UsesSeat (PSeat +0x14, GotSeatPos +0x1C, Sitting +0x1D, SeatPosIndex +0x20,
-//   SittingOnBench +0x30; no engine header carries the methods); CCreatureAction_GetUpFromSitting SittingMode +0x114 /
+//   SittingOnBench +0x30; engine/CAIStateGroup_UsesSeat.h); CCreatureAction_GetUpFromSitting SittingMode +0x114 /
 //   RemoveOnPerformAction +0x118 (PDB +0x12C / +0x130 over the PDB's 0x18-larger CCombatActionBase).
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):

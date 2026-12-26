@@ -88,16 +88,13 @@ index 670aaea..ace2ac7 100644
      virtual void FinishAction();                                          // slot 4 0x008CC8A0 ?FinishAction@CCreatureAction_BalverineLungeAttack@@UAEXXZ
      virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD370 ?Clone@CCreatureAction_BalverineLungeAttack@@UBEPAVCCreatureActionBase@@XZ
 diff --git a/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h b/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h
-index a9b15de..e144962 100644
+index a9b15de..fdeed98 100644
 --- a/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h
 +++ b/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h
-@@ -17,9 +17,20 @@
+@@ -17,9 +17,17 @@
  class CSoundPair;
  class CAnimationEntry;
  #include "engine/CCombatActionBase.h"
-+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
-+#include "engine/CIntelligentPointer.h"
-+#endif
 +#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
 +#include "engine/CIntelligentPointer.h"
 +#endif
@@ -112,7 +109,7 @@ index a9b15de..e144962 100644
  public:
      virtual void PerformAction();                                         // slot 3 0x008CEC30 ?PerformAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
      virtual void FinishAction();                                          // slot 4 0x008CD820 ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
-@@ -28,13 +39,23 @@ public:
+@@ -28,13 +36,23 @@ public:
      virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008CEC60 ?IsToCauseRecoil@CCreatureAction_BattleChargeImpact@@UBE_NXZ
      virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008CEC50 ?IsAbleToBeAttacked@CCreatureAction_BattleChargeImpact@@UBE_NXZ
  public:
@@ -140,16 +137,13 @@ index a9b15de..e144962 100644
  #pragma pack(push, 1)
  class CCreatureAction_BattleChargeImpact {
 diff --git a/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h b/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
-index 0bb4fcd..19ab822 100644
+index 0bb4fcd..e2e567f 100644
 --- a/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
 +++ b/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
-@@ -17,9 +17,20 @@
+@@ -17,9 +17,17 @@
  class CSoundPair;
  class CAnimationEntry;
  #include "engine/CCombatActionBase.h"
-+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
-+#include "engine/CIntelligentPointer.h"
-+#endif
 +#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
 +#include "engine/CIntelligentPointer.h"
 +#endif
@@ -164,7 +158,7 @@ index 0bb4fcd..19ab822 100644
  public:
      virtual void PerformAction();                                         // slot 3 0x008CEC70 ?PerformAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
      virtual void FinishAction();                                          // slot 4 0x008CDA30 ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
-@@ -27,13 +38,23 @@ public:
+@@ -27,13 +35,23 @@ public:
      virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008CEC90 ?IsToCauseRecoil@CCreatureAction_BattleChargeMiss@@UBE_NXZ
      virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008CEC80 ?IsAbleToBeAttacked@CCreatureAction_BattleChargeMiss@@UBE_NXZ
  public:
@@ -192,36 +186,25 @@ index 0bb4fcd..19ab822 100644
  #pragma pack(push, 1)
  class CCreatureAction_BattleChargeMiss {
 diff --git a/rebuild/include/engine/CCreatureAction_BlockBase.h b/rebuild/include/engine/CCreatureAction_BlockBase.h
-index 01a9a3d..1629609 100644
+index 28c377a..8dc1f8a 100644
 --- a/rebuild/include/engine/CCreatureAction_BlockBase.h
 +++ b/rebuild/include/engine/CCreatureAction_BlockBase.h
-@@ -17,9 +17,20 @@
+@@ -22,6 +22,9 @@
  class CSoundPair;
  class CAnimationEntry;
  #include "engine/CCombatActionBase.h"
-+#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
-+#include "engine/C3DVector.h"
-+#endif
-+#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_DIRECTION_MEMBER
 +#include "engine/C3DVector.h"
 +#endif
  class C3DVector;
  #pragma pack(push, 1)
- class CCreatureAction_BlockBase : public CCombatActionBase {
-+#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
-+public:
-+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
-+    CCreatureAction_BlockBase(CThingCreatureBase& owner, CThingCreatureBase& target, long actionCode, long blowStrength);   // 0x00855AF0
-+#endif
- public:
-     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x00855D10 ?GetAnimationTransitionInTime@CCreatureAction_BlockBase@@UBEJXZ
-     virtual void Initialise();                                            // slot 12 0x00855430 ?Initialise@CCreatureAction_BlockBase@@UAEXXZ
-@@ -30,16 +41,22 @@ public:
-     virtual bool IsToFaceTarget() const;                                  // slot 73 0x00855D00 ?IsToFaceTarget@CCreatureAction_BlockBase@@UBE_NXZ
+ #ifdef FABLE_RETAIL_VT_CCREATUREACTION_BLOCKBASE
+@@ -67,16 +70,22 @@ public:
+ #endif
  public:
      long          BlowStrength;                              // +0x114
-+#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
-+    C3DVector     MovementDirection;   // the member in its own type
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_DIRECTION_MEMBER
++    C3DVector     MovementDirection;                         // +0x118, off by default (account C, 2026-12-25): the member in its own type (Ego_r.pdb)
 +#else
      float         MovementDirection_X;                       // +0x118 C3DVector::X
      float         MovementDirection_Y;                       // +0x11c C3DVector::Y
@@ -229,21 +212,16 @@ index 01a9a3d..1629609 100644
 +#endif
  };
  #pragma pack(pop)
--FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BlockBase) == 0x124);
--FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, BlowStrength) == 0x114);
--FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, MovementDirection_X) == 0x118);
--FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, MovementDirection_Y) == 0x11c);
--FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, MovementDirection_Z) == 0x120);
-+FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_BlockBase) == 0x124);
-+FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_BlockBase, BlowStrength) == 0x114);
-+#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
-+FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_BlockBase, MovementDirection_X) == 0x118);
-+FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_BlockBase, MovementDirection_Y) == 0x11c);
-+FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_BlockBase, MovementDirection_Z) == 0x120);
+ FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_BlockBase) == 0x124);
+ FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_BlockBase, BlowStrength) == 0x114);
++#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_DIRECTION_MEMBER
+ FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_BlockBase, MovementDirection_X) == 0x118);
+ FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_BlockBase, MovementDirection_Y) == 0x11c);
+ FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_BlockBase, MovementDirection_Z) == 0x120);
 +#endif
  #else
  #pragma pack(push, 1)
- class CCreatureAction_BlockBase {
+ #ifdef FABLE_RETAIL_VT_CCREATUREACTION_BLOCKBASE
 diff --git a/rebuild/include/engine/CCreatureAction_CastAssassinRush.h b/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
 index 44abcf1..d0828b2 100644
 --- a/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
@@ -626,7 +604,7 @@ index 4b5299f..212859c 100644
  class CCreatureAction_ScorpionSummon {
 diff --git a/b/rebuild/include/engine/CCreatureAction_ScorpionTailPlunge.h b/rebuild/include/engine/CCreatureAction_ScorpionTailPlunge.h
 new file mode 100644
-index 0000000..1176640
+index 0000000..3258357
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_ScorpionTailPlunge.h
 @@ -0,0 +1,17 @@
@@ -640,10 +618,10 @@ index 0000000..1176640
 +class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase {
 +public:
 +    CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008E4640
-+    virtual CCreatureActionBase* Clone() const;
-+    virtual void FinishAction();
-+    virtual void Initialise();
-+    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x008E4F60
++    virtual void FinishAction();   // slot 4 0x008C48A0
++    virtual void Initialise();   // slot 12 0x008C3E90
++    virtual void PerformAction();   // slot 3 0x008C4810
 +};
 +FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionTailPlunge) == 0x114);
 +#endif
@@ -829,7 +807,7 @@ index 9583f0d..04ce423 100644
  class CCreatureAction_TrollGetProjectile {
 diff --git a/b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h
 new file mode 100644
-index 0000000..7798903
+index 0000000..f5f3182
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h
 @@ -0,0 +1,25 @@
@@ -848,11 +826,11 @@ index 0000000..7798903
 +        , LoopNum(loop_num)
 +    {
 +    }
-+    virtual CCreatureActionBase* Clone() const;
-+    virtual bool HasFrameUpdate() const;
-+    virtual void FinishAction();
-+    virtual void FrameUpdate();
-+    virtual void Initialise();
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x008C5E90
++    virtual bool HasFrameUpdate() const;   // slot 81 0x008C5B70
++    virtual void FinishAction();   // slot 4 0x008C5370
++    virtual void FrameUpdate();   // slot 56 0x008C3F20
++    virtual void Initialise();   // slot 12 0x008C3E50
 +protected:
 +    long LoopNum;    // +0x114
 +};

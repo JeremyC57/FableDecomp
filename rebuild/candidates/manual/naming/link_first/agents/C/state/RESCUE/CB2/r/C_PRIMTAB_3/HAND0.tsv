@@ -1,0 +1,27 @@
+00ba80f0	?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMesh@@QAEPAXI@Z	??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z	00ba80f0
+00ba81b0		??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z	00ba81b0
+00ba8210	?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEPAXI@Z	??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z	00ba8210
+00baa380	??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z	??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z	00baa380
+00bac6e0	?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedZSprite@@QAEPAXI@Z	??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z	00bac6e0
+00bd94c0	?CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveAnimatedMesh@@HI@Z	??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z	00bd94c0
+00bd96f0	?CEngineInternalPrimitive2DAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitive2DAnimatedMesh@@HI@Z	??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z	00bd96f0
+00bd9920	?CEngineInternalPrimitiveAnimatedMeshFromFile_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitiveAnimatedMeshFromFile@@HI@Z	??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z	00bd9920
+00bd9a40		??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z	00bd9a40
+00bd9a70		??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z	00bd9a70
+00bd92e0	??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	00bd92e0
+00bd94e0	??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ	??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ	00bd94e0
+00bd9710	??0CEngineInternalPrimitive2DMorphedAnimatedMesh@@QAE@XZ	??0CEngineInternalPrimitive2DMorphedAnimatedMesh@@QAE@XZ	00bd9710
+00bd9830	??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ	??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ	00bd9830
+00bd9940	??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ	??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ	00bd9940
+00bd9250		??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ	00bd9250
+00b9ab30	?CreatePrimitive@CEnginePrimitiveManagerRepeatedStaticMeshesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCAddMeshDesc@@@Z	?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b9ab30
+00baba70	?CreatePrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z	?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00baba70
+00b94d30	?AddPrimitive@CEngineScene@@QAEXPAVCEngineInternalPrimitiveBase@@K@Z	?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00b94d30
+00bacdd0	?Construct@AllocatorConsValPairMorphE@@QAEXXZ	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	00bacdd0
+00bc67d0	?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z	00bc67d0
+00b32f70	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b32f70
+00b32ff0	?CPredicate_And_Build@COuter@@QAE?AUCResult@@PAUCIsThingAlive@@@Z	?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00b32ff0
+00b98d50		?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVCMatrix3x4@@@Z	00b98d50
+00b98de0	?CollectStats@CEngineInternalPrimitiveRepeatedStaticMesh_Methods@@QAEXAAUStatMap@@HK@Z	?CollectStats@CEngineInternalPrimitiveRepeatedStaticMesh@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00b98de0
+00b99bb0	?IsInsideFrustum@@YI_NPAVCEngineInternalPrimitiveRepeatedStaticMesh@@HABVCEngineCamera@@_N@Z	?IsInsideFrustum@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NABVCEngineCamera@@_N@Z	00b99bb0
+00b9c710	?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedStaticMesh@@QAEPAXI@Z	??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z	00b9c710

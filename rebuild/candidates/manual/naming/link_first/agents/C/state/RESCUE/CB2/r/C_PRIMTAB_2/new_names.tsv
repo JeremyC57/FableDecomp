@@ -1,0 +1,12 @@
+00b81e60	??1CEngineClothSimulationMeshBase@@UAE@XZ
+00b84030	??1CEngineClothSimulationAnimatedMesh@@UAE@XZ
+00b8b600	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+00b33520	??1CEnginePrimitiveRenderer@@UAE@XZ
+00b84390	??1CEngineSubPrimitiveRenderer@@UAE@XZ
+00b86510	??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z
+00b866a0	??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z
+00bce070	??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bb6710	??_GCEngineClothRenderer@@UAEPAXI@Z
+00bc99e0	??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z
+00b80900	??0CEngineSimulationBase@@IAE@XZ
+00b84470	??0CEngineSubPrimitiveRenderer@@QAE@XZ

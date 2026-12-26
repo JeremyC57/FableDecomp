@@ -3,7 +3,7 @@
 // creature (when the villager has a village); runnable when a horn was found.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00940820, length 164 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / GetPItem @ 0x00A01B50 / dtor
-// @ 0x00A01C10 (two converting temporaries, CIntelligentPointer<CThing> vtable 0x0128B0A8), GFGetPVillageInterface
+// @ 0x00A01C10 (two converting temporaries, CIntelligentPointer<CVillageTaskHorn> vtable 0x0128B0A8), GFGetPVillageInterface
 // @ 0x007EE540 (__fastcall on the villager pointer +0x14; the manifest's IS_THING_ALIVE label is propagated),
 // CTCVillage::GetHornForCreature(CThing*) @ 0x006590D4 (manifest "_Umove<EWeaponClass*>" is propagated).
 // Shape: `PTaskThing = 0;` and `PTaskThing = horn;` are the converting temporary (inline ctor + vtable store +

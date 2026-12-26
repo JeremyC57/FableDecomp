@@ -8,7 +8,7 @@
 // miss path reads the never-written slot), GFGetPVillageInterface @ 0x007EE540 (__fastcall; the inline villager
 // accessor calls it once on the hit path with the result unused), CTCVillage::GetCropField(CThing*) @ 0x006590E4
 // (manifest "_Umove<EWeaponClass*>" propagated), CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor (the converting
-// temporary, CIntelligentPointer<CThing> vtable 0x0128B0A0) on PTaskThing +0x14.
+// temporary, CIntelligentPointer<CVillageTaskPickCrops> vtable 0x0128B0A0) on PTaskThing +0x14.
 // Shape: the villager accessor is an inline helper (component kept in esi); the village is not null-tested; the
 // creature argument is pushed before the village call (object expression evaluated after the argument).
 // No engine-header member names beyond the padding; local model.

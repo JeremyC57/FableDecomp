@@ -20,3 +20,13 @@ address	head_table	emitter	emitter_table
 00c5eef0	??_7CActionParamBase_00c5eef0@@6B@	00c5eef0	??_7CCodaObjectBase@@6B@
 00c3f030	??_7CLimitedMixBuffer@@6B@	00c3f030	??_7CSalMixerLimiter@@6B@
 00c59250	??_7CMixBuffer@@6B@	00c59250	??_7CSalMixer@@6B@
+01215180	??_7CLimitedMixBuffer@@6B@	00c3efa0	??_7CSalMixerLimiter@@6B@
+012151a0	??_7CLimitedMixBuffer@@6B@	00c3f030	??_7CSalMixerLimiter@@6B@
+012162d0	??_7CActionParamCountedPointer_00c577b0@@6B@	00c577b0	??_7CSalOutputOpenAL@@6B@
+012162d0	??_7CActionParamBase_00c577b0@@6B@	00c577b0	??_7CCodaObjectBase@@6B@
+01216310	??_7CCreatureAction_SummonerFlameSlice@@6B@	00c5d790	??_7CSalOutputMM@@6B@
+01216310	??_7CActionBase_00c5d790@@6B@	00c5d790	??_7CCodaObjectBase@@6B@
+01216318	??_7CCreatureAction_SummonerFlameSlice@@6B@	00c5d790	??_7CSalOutputMM@@6B@
+01216318	??_7CActionBase_00c5d790@@6B@	00c5d790	??_7CCodaObjectBase@@6B@
+012163b0	??_7CActionParamCountedPointer_00c5eef0@@6B@	00c5eef0	??_7CSalOutputNull@@6B@
+012163b0	??_7CActionParamBase_00c5eef0@@6B@	00c5eef0	??_7CCodaObjectBase@@6B@

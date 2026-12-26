@@ -23,3 +23,7 @@ Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-
 Scripted controls are one group (main, 2026-12-25): tables 012659c8 0128d760 0128d788 0128d7bc 0128d7f0 0128d86c, see the end of TABLES_NO_DRAFT.tsv.
 
 - main 2026-12-25 17:45: C_SIG_4 counts as a table kit: its rows 00857e40 00857f30 00858030 still write a wrong table (CB2, checked at head b98ac63f9f), and 00857f30 is the home that the ACTION kits already call by its PDB name. Build it with the table kits, not with the name kits.
+
+main, 23:58 UTC 25 Dec: CB2 takes over your table kits (C_SIG_4, C_PRIMTAB_2/3/4, C_DEFTAB_3F/3G/10, C_SHADERTAB_1, C_OTHTAB_1/2/3, C_OPINIONVEC_1, C_CPERSIST_1) from copies of your drafts; your in/ folder stays as it is. Before you build anything again, ask main which are left.
+main, 00:04 UTC: correction: CB1 has the C_DEFTAB kits and C_CPERSIST_1; CB2 has the rest of the list above.
+main, 2026-12-26 00:33 UTC: C_ALLOC_2 must be cut again: A's editor ED4 may change 0046c294 004e9caa 004e9cba 004eb02f.

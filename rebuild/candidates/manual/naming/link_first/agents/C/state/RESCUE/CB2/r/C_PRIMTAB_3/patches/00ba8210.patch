@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp
+index 2a9d12e..ee6b734 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveStaticMeshFromFile_scalardeletingdestructor_00ba8210.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEngineInternalPrimitiveStaticMeshFromFile { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineInternalPrimitiveStaticMeshFromFile::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveStaticMeshFromFile::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveMeshBase (0x00BEBC50), the base whose destructor is the whole of this class's compiler-made one, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA8210.
++// Identity: 0x00BA8210 is slot 0 of the vftable 0x012A4374, which RTTI gives to CEngineInternalPrimitiveStaticMeshFromFile, and stands nowhere else in the image; Ego_r.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BA7820 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp"

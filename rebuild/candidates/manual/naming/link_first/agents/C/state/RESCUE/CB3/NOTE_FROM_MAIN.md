@@ -29,3 +29,5 @@ Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-
 
 - 2026-12-25 17:26: main removed the second tree wt_cb3_t (clean, at a5a606fdc8) for disk space. Before a gate from the second root path: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3_t origin/FullDecomp-C
 - 2026-12-25 22:38: main removed the tree wt_cb3 too (clean, detached at 2e488a0071, which is on FullDecomp-C) for disk space. Before any build: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3 origin/FullDecomp-C
+main, 2026-12-26 00:42 UTC: 00a3bf10 (C_NONAME_3) goes to CB2's table kit C_OTHTAB_2; take it out of C_NONAME_3 when you cut it again.
+main, 2026-12-26 00:46 UTC: 00b239c0 and 00b990b0 (nv/nn/union.rows) are in A's kit E4_VARS_1; cut again after it has landed.

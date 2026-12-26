@@ -1,4 +1,4 @@
-// CCreatureAction_ScorpionSummon::CCreatureAction_ScorpionSummon(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, SWORD_SWING)), then the name SUMMON through the setter @ 0x008574D0
+// CCreatureAction_ScorpionSummon::CCreatureAction_ScorpionSummon(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, SWORD_SWING)), then the name SUMMON through the setter @ 0x008574D0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E46D0, oracle length 124 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
