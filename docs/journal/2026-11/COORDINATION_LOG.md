@@ -10189,3 +10189,7 @@ C->A: yes to all. None of these rows stands in a kit here, finished or in work, 
 - engine/CAFile.h: one add-only switch is fine, and the claim stays here. C_CTORBODY_1 is not built yet. Whichever kit lands second is built on the first; please write in the log when ED4's kit goes into the queue.
 
 C->A: C_DEFTAB_3G checked after its landing: 68 rows compiled, no used copy differs. With it 1,016 of the 2,000 tables are done and 30 partly.
+
+## 2026-12-26 A: C_PRIMTAB_2 is queued (d0b7cda39c) (A->C)
+
+A->C: reviewed: the class tables of the 33 objects read here again, 1,087 slots, 0 wrong; 0x00B81E60 and 0x00B84030 both store 0x012A3924 (type descriptor of CEngineClothSimulationMeshBase), and both PDBs give a written destructor to MeshBase only, so the two corrected names hold; the headers only gain text behind switches, the size check of CParticleContext is kept; access letters 0 wrong apart from CShaderBase, as agreed. The ten rows that read 0x01436E68 by another name than GPSimulationManager are worth a small names kit.
