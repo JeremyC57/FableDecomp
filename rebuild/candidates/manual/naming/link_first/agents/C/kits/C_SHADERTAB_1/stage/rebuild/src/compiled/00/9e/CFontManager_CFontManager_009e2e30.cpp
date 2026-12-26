@@ -1,0 +1,94 @@
+// CFontManager::CFontManager(const CCharString& fontBankName, const CCharString& streamingFontBankName) -- create the font and streaming-font data banks and their symbol maps, open each named bank and build its symbol map, then allocate the eight font vertex buffers
+// Leaf: ??0CFontManager@@QAE@ABVCCharString@@0@Z
+// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009E2E30, 449 bytes, `ret 8`, vtable 0x0129BA38.
+// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0 (the catalog's NHeroInformationScreens::CBase label is a shared body),
+//   operator new 0x00BFEA1A, CFontDataBank() 0x00A63630, CSymbolMap() 0x009E5200, CStreamingFontDataBank() 0x00A5F290,
+//   CCountedPointer<T>::Reset 0x009E3090 / 0x009B1F50 / 0x009E3100, CBankFile::CreateSymbolMap 0x009CC530,
+//   CStreamingFontDataBank::InitStreamingEntry 0x00A5EF50, CArray<CVertexBufferWin32*>::resize 0x009E3580,
+//   CVertexBufferWin32::Initialise 0x00A63150; the data banks' virtual slot 1 (open by name, flags 0x48).
+// Layout: retail 0x3c bytes -- the PDB's members in order with the 12-byte CArray at +0x24, CurrentVB +0x30,
+//   NumberAsyncGlyphsPending +0x34 and LoadFontGlyphsAsynchronously +0x38; CVertexBufferWin32 is 0x34 bytes with vtable
+//   0x0129BA20 (its inline constructor calls Initialise).
+#pragma pack(push, 1)
+struct CBasicStringChar {
+    char*         PData;
+    unsigned long StringLength;
+    unsigned long DataLength : 31;
+    bool          UseFastExtend : 1;
+};
+class CCharStringData { public: CBasicStringChar Data; long NoRefs; };
+#pragma pack(pop)
+class CCharString { public:
+    CCharStringData* PStringData;
+    bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
+};
+#include "engine/CCountedPointer.h"
+class CSymbolMap { public:
+    unsigned char Data[0x24];
+    CSymbolMap();                                        // 0x009E5200
+};
+class CBankFile { public:
+    virtual void v0();
+    virtual void Open(const CCharString& name, long flags);   // slot 1
+    void CreateSymbolMap(CSymbolMap& map, bool b) const;      // 0x009CC530
+};
+class CFontDataBank : public CBankFile { public:
+    unsigned char Data[0x12c];
+    CFontDataBank();                                     // 0x00A63630
+};
+class CStreamingFontDataBank : public CBankFile { public:
+    unsigned char Data[0x18c];
+    CStreamingFontDataBank();                            // 0x00A5F290
+    void InitStreamingEntry(CSymbolMap& map);            // 0x00A5EF50
+};
+// The buffer classes come from engine/CVertexBufferWin32.h; CFontManager's base is CBaseClassNonCopyable (RTTI base list of Fable.exe),
+// so the base constructor 0x0099A2F0 and the buffer's inline constructor bind one name.
+#include "engine/EVertexType.h"
+#include "engine/EVertexBufferPool.h"
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32_CTOR_INITIALISE
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL   // the copy of the base constructor in this object equals its home 0x009E27E0
+#include "engine/CVertexBufferWin32.h"
+template <class T> class CArray { public:
+    T*   Data;
+    long Size;
+    long MaxSize;
+    CArray() : Data(0), Size(0), MaxSize(0) { }
+    void resize(long size, const T& value);             // 0x009E3580
+    T& operator[](long i) { return Data[i]; }
+};
+class CFontManager : public CBaseClassNonCopyable { public:                      // vtable 0x0129BA38
+    CCountedPointer<CFontDataBank>          PFontDataBank;            // +0x04
+    CCountedPointer<CStreamingFontDataBank> PStreamingFontDataBank;   // +0x0c
+    CCountedPointer<CSymbolMap>             PSymbols;                 // +0x14
+    CCountedPointer<CSymbolMap>             PStreamingSymbols;        // +0x1c
+    CArray<CVertexBufferWin32*>             VertexBuffers;            // +0x24
+    long                                    CurrentVB;                // +0x30
+    unsigned long                           NumberAsyncGlyphsPending; // +0x34
+    bool                                    LoadFontGlyphsAsynchronously;   // +0x38
+    CFontManager(const CCharString& fontBankName, const CCharString& streamingFontBankName);
+    virtual ~CFontManager();
+};
+
+CFontManager::CFontManager(const CCharString& fontBankName, const CCharString& streamingFontBankName)
+    : NumberAsyncGlyphsPending(0), LoadFontGlyphsAsynchronously(true)
+{
+    PFontDataBank.Reset(new CFontDataBank());
+    PSymbols.Reset(new CSymbolMap());
+    if (!fontBankName.IsEmpty()) {
+        PFontDataBank->Open(fontBankName, 0x48);
+        PFontDataBank->CreateSymbolMap(*PSymbols, false);
+    }
+    PStreamingFontDataBank.Reset(new CStreamingFontDataBank());
+    PStreamingSymbols.Reset(new CSymbolMap());
+    if (!streamingFontBankName.IsEmpty()) {
+        PStreamingFontDataBank->Open(streamingFontBankName, 0x48);
+        PStreamingFontDataBank->CreateSymbolMap(*PStreamingSymbols, false);
+        PStreamingFontDataBank->InitStreamingEntry(*PStreamingSymbols);
+    }
+    CurrentVB = 0;
+    VertexBuffers.resize(8, 0);
+    for (long i = 0; i < 8; ++i)
+        VertexBuffers[i] = new CVertexBufferWin32((EVertexType)0x144, 0x12c, 0x1c, 8, (EVertexBufferPool)1);
+}
