@@ -2731,11 +2731,6 @@ _atexit	004012bc	009f0240
 ?WritePixelFormat@CDataOutputStream@@QAEXPAUSPixelFormat_009fd1e0@@@Z	00993f60	009fd1e0
 ??_7CGraphicInfoFrame@@6B@	0129c878	009fdb80
 ?Sizeof@CGraphicFrameData@@QBEKXZ	009fcbf0	009fdde0
-??0CBaseNative@@QAE@XZ	0099a2d0	009fe380
-??0CResourceNative@@QAE@XZ	009fbec0	009fe380
-?SetResourceSize@CResourceNative@@QAEXK@Z	009fbf20	009fe380
-?g_FrameDataVtable@@3PAPAXA	0129c89c	009fe380
-?g_ManagedTextureVtable@@3PAPAXA	0129c880	009fe380
 ?GetUnusedFrames@ResourceNative@@QBEKXZ	009fbf70	009fe8e0
 ?StopLoading@FrameData@@QAE_NXZ	009fdc20	009fe8e0
 ??1CBankFileAsync@@UAE@XZ	009d6490	009febc0
@@ -10040,7 +10035,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z	009f5d70	009f5e10
 ?InsertGrow@CRetailVector_CInputEvent@@QAEXPAVCInputEvent@@ABV2@ABUSScalarTag@@K_N@Z	009f6ac0	009f6d50
 ??0CInputEventPackage@@QAE@ABV0@@Z	009f69b0	009f6ed0
-?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z	009fc380	009fe380
 ?g_pRenderStateManager@@3PAVCRenderStateManager@@A	013cb508	00b25c00
 ?ReadAsStringUntilCharacter@CWStringParser@@QAE_NGPAVCWParsedItem@@@Z	00a0cbb0	00a0ccd0
 ?ReadNextNumber@CWStringParser@@AAE_NPAVCWParsedItem@@@Z	00a0cdd0	00a0cfc0
@@ -37919,7 +37913,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CCombatAbilityBlockLightWeaponAttackDef@@QAEXXZ	00453e51	00454a32
 ?Dtor@CCombatAbilityBlockUnarmedAttackDef@@QAEXXZ	00453e51	00454a00
 ?Dtor@CComponent@@QAEXXZ	00532d90	00535c10
-?Dtor@CCompositeSurfaceCache@@QAEXXZ	00b2b910	00b2ee00
 ?Dtor@CDataBank@@QAEXXZ	009c87c0	009cb840
 ?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0
 ?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
@@ -48158,3 +48151,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?TransferBinaryIn@?$CPersistTraits@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@@Z	00eb6830	00eb6750
 ??_7?$CPersistContext_TransferableComponent@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@@6B@	012f047c	00eb6750
 ?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EFeatAttackType@@@Z	00f2d5b0	00f2d4d0
+??0CManagedTexture@@QAE@XZ	00a00600	00a00600
+??_GCManagedTexture@@UAEPAXI@Z	00a00620	00a00620
+??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00	00b2ee00

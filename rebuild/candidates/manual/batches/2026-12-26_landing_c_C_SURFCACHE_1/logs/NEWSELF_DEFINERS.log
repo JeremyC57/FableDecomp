@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 10980 landed candidate objects
+orphan check: preprocessor cache 11528 hits, 214 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10932 hits (762 of them thin rows read from their unit), 48 compiled ($S/orphan_cache)
+  ??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z: 53 landed objects define or reference it, 53 not cleared
+  ??0CManagedTexture@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CManagedTextureOwner@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCompositeSurfaceCache@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddResource@CResourceBank@@QAEXAAVCResource@@@Z: 6 landed objects define or reference it, 6 not cleared

@@ -18099,7 +18099,7 @@ address	symbol	status	leaf_given
 009fc100	?ResetDebugStats@CResourceList@@QAEXXZ	MATCH	ResetDebugStats
 009fc160	?AddExperience@S@@QAEXJ@Z	MATCH	AddExperience
 009fc250	?ProcessLoadingQueue@CResourceList_Queue@@QAEX_NN@Z	RELOCATION_MATCH	ProcessLoadingQueue
-009fc380	?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z	MATCH	AddResource
+009fc380	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	MATCH	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
 009fc410	?Cons_val@OuterAlloc@@QAEXPAUAPair@@N@Z	RELOCATION_MATCH	ProcessLoadingQueue
 009fc430	?FrameEnd@CResourceBank_Retail@@QAEXXZ	MATCH	FrameEnd
 009fc450	?SetAsLRU@CResource_Methods@@QAEXXZ	MATCH	SetAsLRU
@@ -20766,7 +20766,7 @@ address	symbol	status	leaf_given
 00b2ec80	??0?$CSTLportVector@USHandle@@@@QAE@K@Z	RELOCATION_MATCH	??0?$CSTLportVector@
 00b2ed00	??_GCBufferOwner_00b2ed00@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00b2ed00
 00b2ed60	??_GCGraphicFrame@@QAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicFrame@@
-00b2ee00	?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00b2ee00	??_GCCompositeSurfaceCache@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCompositeSurfaceCache@@UAEPAXI@Z
 00b2eec0	?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ	RELOCATION_MATCH	UnInitialise_00b2eec0
 00b2ef70	?BuyNode@CRetailTree_00b2ef70@@QAEPAUSNode_00b2ef70@@ABUSValue_00b2ef70@@@Z	RELOCATION_MATCH	BuyNode
 00b2efb0	?__destroy_aux@std@@YIXPAVCGraphicFrame@@0ABU__false_type@1@@Z	RELOCATION_MATCH	__destroy_aux
@@ -35088,3 +35088,5 @@ address	symbol	status	leaf_given
 00cdcdd0	??$Transfer@W4EPlaceInHeroSouls@@@CPersistContext@@QAEXPBDAAW4EPlaceInHeroSouls@@ABW41@@Z	RELOCATION_MATCH	??$Transfer@W4EPlaceInHeroSouls@@@CPersistContext@@QAEXPBDAAW4EPlaceInHeroSouls@@ABW41@@Z
 00cdcf80	??$TransferVector@_N@CPersistContext@@QAEXPBDAAV?$vector@_NV?$allocator@_N@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVector@_N@CPersistContext@@QAEXPBDAAV?$vector@_NV?$allocator@_N@std@@@std@@@Z
 00f2d4d0	??$Transfer@W4EFeatAttackType@@@CPersistContext@@QAEXPBDAAW4EFeatAttackType@@ABW41@@Z	RELOCATION_MATCH	??$Transfer@W4EFeatAttackType@@@CPersistContext@@QAEXPBDAAW4EFeatAttackType@@ABW41@@Z
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	RELOCATION_MATCH	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+00b2c400	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z	RELOCATION_MATCH	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z

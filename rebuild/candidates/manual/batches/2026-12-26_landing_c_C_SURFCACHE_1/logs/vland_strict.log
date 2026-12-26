@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009fc380   MATCH            PASS   AddResource
+
+WINS: 1
+  009fc380 MATCH CResourceBank::?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
+addr       parity           behav  name
+009ffb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  009ffb80 RELOCATION_MATCH CManagedTextureOwner::??_GCManagedTextureOwner@@UAEPAXI@Z
+addr       parity           behav  name
+00a00620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00a00620 RELOCATION_MATCH CManagedTexture::??_GCManagedTexture@@UAEPAXI@Z

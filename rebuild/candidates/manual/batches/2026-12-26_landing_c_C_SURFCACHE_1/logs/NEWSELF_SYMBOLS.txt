@@ -1,0 +1,6 @@
+??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z
+??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+??0CManagedTexture@@QAE@XZ
+??0CManagedTextureOwner@@QAE@XZ
+??_GCCompositeSurfaceCache@@UAEPAXI@Z
+?AddResource@CResourceBank@@QAEXAAVCResource@@@Z

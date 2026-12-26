@@ -23,6 +23,11 @@ public:
     const CManagedTexture& operator=(const CManagedTexture& src);
 #endif
     void TouchTexture();
+#ifdef FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE
+    // Opt-in (account C, 2026-12-26, rows 0x00B2D9F0 / 0x00B2C400 / 0x00A00600): ??0CManagedTexture@@QAE@XZ (Ego_r.pdb, FableWin.pdb: written, public),
+    // expanded in 0x00B2C446, 0x00B2DB1E and 0x009FE3A2. No layout change.
+    CManagedTexture() { }                                       // 0x00A00600
+#endif
 #ifdef FABLE_RETAIL_CMANAGEDTEXTURE_GETTEXTURE
     // Retail opt-in (chunk 2004, row 0x009FED30): Ego_r.pdb ?GetTexture@CManagedTexture@@QAE?AV?$CCountedPointer@VCTexture@@@@XZ and
     // ?GetTexture@CManagedTextureData@@QAE?AV?$CCountedPointer@VCTexture@@@@XZ, inline in retail (0x009FEDB9: Data +4, the data's

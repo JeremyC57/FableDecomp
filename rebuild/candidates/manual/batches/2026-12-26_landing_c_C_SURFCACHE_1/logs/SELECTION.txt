@@ -1,0 +1,4 @@
+SELECTION_CHANGE 009ffb50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CManagedTextureOwner@@QAE@XZ
+SELECTION_CHANGE 00a00600 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CManagedTexture@@QAE@XZ
+SELECTION_CHANGE 00b2ee00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCompositeSurfaceCache@@UAEPAXI@Z
+SELECTION_CHANGE summary: 9 rows measured, 6 unchanged, 3 changed, 0 not measured

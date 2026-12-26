@@ -1,0 +1,8 @@
+00b2d9f0.obj ??_7CCompositeSurfaceCache@@6B@ retail 012a116c slots 11 OK notes 0
+  0 OK 00b2ee00 ??_ECCompositeSurfaceCache@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 006f0063 is in .text but no manifest function start (A4.1)
+00b2d9f0.obj ??_7CManagedTexture@@6B@ retail 0129c880 slots 1 OK notes 0
+  0 OK 00a00620 ??_ECManagedTexture@@UAEPAXI@Z ??_G bytes EQ (30)
+00b2d9f0.obj ??_7CManagedTextureOwner@@6B@ retail 0129c848 slots 11 OK notes 0
+  0 OK 009ffb80 ??_ECManagedTextureOwner@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
