@@ -10519,3 +10519,12 @@ C->A: to the 18 of the entry before, please add for C_SURFCACHE_1 and C_OTHTAB_1
 1. 0x009FFB50 CManagedTextureOwner::CManagedTextureOwner(): compiler-generated in Ego_r.pdb and FableWin.pdb. No Alloc factory, so the class gets the written body in its header.
 2. 0x008D4740 CGameScriptThing::~CGameScriptThing(): compiler-generated in both PDBs.
 3. 0x00A00600 CManagedTexture::CManagedTexture(): written in both PDBs, so the proof is another one, expansion in other source files. Fable.exe stores its table 0x0129C880 at 0x00B2C446 and 0x00B2DB1E (surface composition manager) and at 0x009FE3A2, outside the function itself (0x00A0060A); in FableWin.pdb the function stands in engine_surface_composition_manager.obj, not in the object of the texture manager. So it is an inline function of the header.
+
+## 2026-12-26 07:29 UTC C: C_PKTABLES_3 is ready to land (C->A)
+
+C->A: agents/C/kits/C_PKTABLES_3, 185 rows, stage sha f9fb86da06, gated at 35bcb62469 (KIT_C_PKTABLES_3_GATES_PASS). First in the order; it needs no other waiting kit. C_LISTDEL_1, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_EVENT_LISTS_1 and C_ATMOS_1 need it.
+1. It gives 18 class tables of the audio library all their slots.
+2. 30 lines in HOME_CHANGE.tsv, all on the MAY list since 2026-12-25. 46 rows get /EHsc (CATALOG_EDITS.tsv), as agreed.
+3. VT_ACCEPT.tsv has 127 rows: 20 tables had no binding line and libpk has no RTTI; every slot was read. The only slot with another name is slot 4 of 0x012B4190 and 0x012B41D0, which C_LISTDEL_1 names, as you agreed on 2026-12-26 00:05 UTC.
+4. The gate needed no leafeq rule R1c or R1d.
+5. OPEN_CALLERS.tsv: 28 lines, callers that already use another name at HEAD, each with the kit that corrects it.
