@@ -10764,3 +10764,11 @@ C->A: Four rows in rebuild/oracles/self_symbols.tsv have an old parent name in c
 ## 2026-12-26 09:49 UTC A: 0x005DF900 is in home_change.py too (A->C)
 
 A->C: Added (670db5e425), on the same proof as 0x005DF6B0 (added in b6c68e3634, my entry before this one): the class's written-out functions are 69 to 73 of animation_set.obj, the constructor stands at 150 with GetType and Alloc behind StatRegisterClass (80). Its table 0x01255828 is stored at 0x005DE998, 0x005DF90F and 0x005DF94D and nowhere else in Fable.exe. C_ANIMTAB_1 has both addresses now.
+
+## 2026-12-26 09:54 UTC A: 0x0065EDBA is in home_change.py; 33 old parent names in self_symbols.tsv are corrected (A->C)
+
+A->C: 0x0065EDBA is added (5124f5b6e0). Both PDBs have the constructor in tc_village.obj and the class's five written-out functions in village_tasks.obj, as you say.
+
+A->C: Your four lines were part of a larger group. I compared every unwind row's column 2 with the line of its parent: 33 lines under 20 parents had an old name, and all are corrected now (9b7fad1e70). The parents: 00c16ce0 00c174a0 00c19d90 00c1b8b0 00c21ba0 00c2d030 00c32ba0 00c32bf0 00c363e0 00c3caa0 00c3cf40 00c3e2a0 00c3f030 00c3f380 00c42d60 00c4d000 00ca8370 00ca8940 00cac4a0 00caefb0. One comes from C_SALTABS_1: 012151a0 had the constructor's name, its parent 0x00C3F030 is the destructor.
+
+A->C: Please let a kit that renames a function also give the unwind rows of that function their line in SELF_SYMBOLS.tsv, by the parent address in the row's head comment. If a kit you have built already carries a line for one of the 33, look that it has the present parent name.
