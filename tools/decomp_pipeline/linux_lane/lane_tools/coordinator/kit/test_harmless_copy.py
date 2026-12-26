@@ -98,6 +98,45 @@ class B_row(Base):
     def test_own_function(s): s.leaf = lambda r: r != ROW; s.no('b)')
     def test_class_table(s): s.o = unit('vt2.obj', vt=True); s.vt = 'GATE2 FAIL 1'; s.no('b) class tables')
 
+class B_slot(Base):
+    """a listed slot that holds the copy (owner, 2026-12-26)"""
+    G = '??_GC@@UAEPAXI@Z'; T = '01200000'
+    OKT = 'x.obj ??_7B@@6B@ retail 01200100 slots 1 OK notes 0\n  0 OK 00400100 ??_EB@@UAEPAXI@Z ??_G bytes EQ (30)\n'
+    HEADL = 'x.obj ??_7C@@6B@ retail 01200000 slots 2 BAD notes 1\n'; BADL = "  0 BAD 00400000 ??_EC@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only)\n"
+    def setUp(s):
+        super().setUp(); s.keep = H.slot_list; s.list = [[s.T, '0', HOME, s.G, ROW, 'a' * 40, 'why']]; H.slot_list = lambda root: s.list
+    def tearDown(s): H.slot_list = s.keep; super().tearDown()
+    def why(s, out=None, home=HOME, sym=None, unit=ROW, sha='a' * 40): return H.slot_why(s.root, (s.OKT + s.HEADL + s.BADL + '  1 OK 00400200 ?f@C@@UAEXXZ \n' if out is None else out) + 'GATE2 BAD', home, sym or s.G, unit, sha)
+    def test_listed(s): s.assertEqual(s.why(), '')
+    def test_end_line(s): s.assertEqual(s.why(s.HEADL + s.BADL + '  END next table 01200008 starts here\n'), '')
+    def test_not_listed(s): s.list = []; s.assertIn('is not in', s.why())
+    def test_each_column(s):
+        for i, x in enumerate(('01200004', '1', OTHER, '??_GD@@UAEPAXI@Z', OTHER, 'b' * 40)): s.list = [[x if k == i else y for k, y in enumerate([s.T, '0', HOME, s.G, ROW, 'a' * 40, 'why'])]]; s.assertIn('is not in', s.why(), i)
+    def test_other_hash(s): s.assertIn('is not in', s.why(sha='b' * 40))
+    def test_other_unit(s): s.assertIn('is not in', s.why(unit=OTHER))
+    def test_other_copy_in_the_slot(s): s.assertIn('not a slot with this copy', s.why(sym='??_GD@@UAEPAXI@Z'))
+    def test_other_home_in_the_slot(s): s.assertIn('not a slot with this copy', s.why(home=OTHER))
+    def test_second_wrong_slot(s): s.assertIn('2 wrong lines', s.why(s.HEADL + s.BADL + '  1 BAD 00400200 ?f@C@@UAEXXZ want ?g@C@@UAEXXZ\n'))
+    def test_second_wrong_table(s): s.assertIn('2 wrong tables', s.why(s.HEADL + s.BADL + s.HEADL.replace('01200000', '01200200') + s.BADL))
+    def test_short_table(s): s.assertIn('2 wrong lines', s.why(s.HEADL + s.BADL + '  RTTI_SLOTS the RTTI manifest lists a code slot 2, 2 emitted (our table is short)\n'))
+    def test_wrong_name(s): s.assertIn('not a slot with this copy', s.why(s.HEADL + s.BADL.replace('NOTE ??_G bytes NEQ vs the retail slot (', 'want ??_GD@@UAEPAXI@Z (')))
+    def test_second_table_without_a_line(s): s.assertIn('2 wrong tables', s.why(s.HEADL + s.BADL + s.HEADL.replace('01200000', '01200200') + '  0 OK 00400300 ?f@C@@UAEXXZ \n'))
+    def test_wrong_table_without_a_line(s): s.assertIn('0 wrong lines', s.why(s.HEADL + '  0 OK 00400300 ?f@C@@UAEXXZ \n'))
+    def test_table_too_short(s): s.assertIn('2 wrong lines', s.why(s.HEADL + s.BADL + '  RETAIL_LONGER next dword 00400400 is a manifest function start\n'))
+    def test_unread_table(s): s.assertIn('not read', s.why('x.obj ??_7D@@6B@ retail vftable not found\n' + s.HEADL + s.BADL))
+    def test_no_verdict(s): s.assertEqual(H.slot_why(s.root, s.HEADL + s.BADL, HOME, s.G, ROW, 'a' * 40), 'no verdict')
+    def test_nothing_wrong(s): s.assertIn('0 wrong tables', s.why(s.OKT))
+    def test_check_passes_it_on(s):   # check() gives the hash of the proof and the row of the source file
+        s.o = unit('vt3.obj', vt=True); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.vt = s.HEADL + s.BADL.replace('??_EC@@UAEPAXI@Z', '??_EC@@UAEPAXI@Z') + 'GATE2 BAD'; seen = []; k = H.slot_why
+        try:
+            H.slot_why = lambda *x: seen.append(x[2:]) or ''; s.assertEqual(s.run_(), ''); s.assertEqual(seen, [(HOME, SYM, ROW, s.sha)])
+            H.slot_why = lambda *x: 'nope'; s.assertIn('nope', s.no('b) class tables'))
+        finally: H.slot_why = k
+    def test_list_comes_from_head(s):
+        d = tempfile.mkdtemp(dir=TMP); g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a), cwd=d, capture_output=True, check=True); f = os.path.join(d, 'rebuild/oracles/slot_copy.tsv'); os.makedirs(os.path.dirname(f))
+        h = 'table\tslot\thome\tsymbol\tunit\tcopy_sha1\treason\n'; g('init', '-q'); open(f, 'w').write(h + 'a\tb\tc\td\te\tf\tg\n'); s.assertEqual(s.keep(d), []); g('add', '.'); g('commit', '-qm', 'x'); open(f, 'a').write('k\tk\tk\tk\tk\tk\tk\n'); g('add', '.'); s.assertEqual([q[0] for q in s.keep(d)], ['a'])
+        open(f, 'w').write('x\ty\n1\t2\n'); g('commit', '-qam', 'y'); s.assertEqual(s.keep(d), [])
+
 class C_order(Base):
     def test_strong_copy(s): s.o = unit('strong.obj', sel=1); s.no('c) the copy: the definition is not pick-any')
     def test_plain_copy(s): s.o = unit('plain.obj', sel=None); s.no('c) the copy: the definition is not pick-any')
@@ -159,6 +198,12 @@ class Callers(unittest.TestCase):
         b = open(s.B, encoding='utf-8').read(); g = open(s.G, encoding='utf-8').read()
         s.assertEqual(b.count('HARM.check('), 1); s.assertIn("print('harmless copies accepted: %d'", b); s.assertEqual(g.count('harmless_copy.py check'), 1); s.assertEqual(len(re.findall(r'pkdebt \$a \$o;.{0,150}?harmless \$a \$o;', g, re.S)), 2)
         s.assertIn('harmless copies accepted: $(cat $L/HARMLESS_used.txt', g); s.assertNotIn('Same behaviour', b + g)
+    def test_a_kit_cannot_change_the_slot_list(s):
+        g = open(s.G, encoding='utf-8').read(); l = [x for x in g.split('\n') if 'HEAD -- rebuild/oracles/slot_copy.tsv' in x]; s.assertEqual(len(l), 1); s.assertLess(g.index('\nstep 3b\n'), g.index(l[0])); s.assertLess(g.index(l[0]), g.index('\nstep 5\n'))
+        d = tempfile.mkdtemp(dir=TMP); f = os.path.join(d, 'rebuild/oracles/slot_copy.tsv'); os.makedirs(os.path.dirname(f)); open(f, 'w').write('a\n'); out = []
+        for c in (['init', '-q'], ['add', '.'], ['commit', '-qm', 'x', '--no-gpg-sign']): subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-C', d] + c, check=True, capture_output=True)
+        go = lambda: out.append(subprocess.run(['bash', '-c', 'stop() { exit 1; }\n' + l[0]], cwd=d, capture_output=True).returncode)
+        go(); open(f, 'a').write('b\n'); go(); subprocess.run(['git', '-C', d, 'add', '.'], check=True); go(); os.remove(f); go(); s.assertEqual(out, [0, 1, 1, 1])
     def test_step5_function(s):
         g = open(s.G, encoding='utf-8').read(); f = re.search(r'^harmless\(\) \{.*?^    else .*?\}\n', g, re.M | re.S)[0]; d = tempfile.mkdtemp(dir=TMP)
         for x in ('kt', 'nr', 'L/pk', 'L/lv/00/40/' + HOME): os.makedirs(os.path.join(d, x))
@@ -213,13 +258,16 @@ class Real(unittest.TestCase):
 MUTANTS = [("if len(R) != 1: return 'a) DIFF", "if len(R) < 1: return 'a) DIFF"), ("if not R[0][3].strip()", "if False"), ("if len(L) != 1: return None", "if len(L) < 1: return None"), ("if a != an or b != bn", "if a != an"), ("if a != an or b != bn", "if b != bn"),
     ("if not runs or not an or not bn", "if not an or not bn"), ("if not runs or not an or not bn", "if not runs"), ("if not y or x > y", "if x > y"), ("if len(items) != y - x or len(at) != y - x", "if len(items) != y - x"), ("if len(items) != y - x or len(at) != y - x", "if False"),
     ("(\\S.{7,})', t)", "(.*)', t)"), ("if any(int(r, 16) >= size for r in at)", "if False"), ("P[0][0] != 'NEQ' or ", ""), ("or low(P[0][2]) != home: return 'e)", "or False: return 'e)"), ("if len(P) != 1 or", "if not P or"), ("if P[0][4] != 'pickany'", "if False"),
+    ("if len(bad) != 1:", "if not bad:"), ("if len(wrong) != 1:", "if not wrong:"), ("if not m or m[2] != home or", "if not m or"), ("or m[3].replace('??_E', '??_G', 1) != sym", ""), ("if L[-1] != 'GATE2 BAD'", "if False"), ("if not m: return 'a table", "if not m: continue\n            if False: return 'a table"),
+    ("home, sym, unit, sha] not in [q[:6] for", "home, sym, unit] not in [q[:5] for"), ("m[1], home, sym, unit, sha] not in [q[:6] for", "m[1], home, sym, sha] not in [q[:4] + q[5:6] for"), ("[wrong[0][0], m[1], home, sym, unit, sha] not in [q[:6] for", "[m[1], home, sym, unit, sha] not in [q[1:6] for"),
+    ("'HEAD:rebuild/oracles/slot_copy.tsv'", "':rebuild/oracles/slot_copy.tsv'"), ("OK |  END ', l)", "OK |  END |  RTTI', l)"), ("order.read), want)", "order.read), 'x')"), ("if why: return 'b) class", "if False: return 'b) class"),
     ("if not leaf_ok(root, obj, row, pktext)", "if False"), ("if v != 'GATE2 OK'", "if False"), ("s.sel.get(sc) != 2", "s.sel.get(sc) not in (1, 2)"), ("if not s.sec[sc - 1][9] & 0x1000 or s.sel", "if s.sec[sc - 1][9] & 0x1000 and s.sel"),
     ("if not OL.wrong(", "if True or not OL.wrong("), ("if not OL.wrong(", "if OL.wrong("), ("key=s.pos.get)", "key=str)"), ("if hu == ru: return", "if False: return"), ("if not u: return", "if False: return"), ("if not s.pos: return", "if False: return"), ("if home not in s.src: return", "if False: return"),
     ("if len(code) == 1 else ''", "if code else ''"), ("OL.owner(a, s.pos, s.read)", "(a if a in s.pos else '')"), ("OL.owner(a, s.pos, s.read)", "OL.owner(a, s.pos)"), ("if (home, row) in rings: return", "if False: return"), ("rings, [(home, row)])", "rings, [])"), ("if got != want", "if False"),
     ("+ o.raw(c))", ")"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "''"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "name"), ("ANON.sub('?A0x', name)", "name"), ("            if sc > 0: add(sc)\n", "            if sc > 0: num.setdefault(sc, 0)\n"),
     ("if hk is None: return", "if False: return"), ("if not leaf_ok(root, home_obj, home", "if False and not leaf_ok(root, home_obj, home"),
     ("0x%s 0x%s: \\S.{10,}'", "0x%s 0x%s'"), ("% (row, home), t, re.M", "% (row, '.*'), t, re.M"), ("if not home_obj or not os.path.isfile(home_obj)", "if False"), ("== ['home', 'row', 'symbol', 'reason']", "is not None")]
-CALLERS = [('B', "if why: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused", "if False: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused"), ('B', "HARM.named(a.harmless, o, g[0], g[1]): keepg.append(g); continue", "HARM.named(a.harmless, o, g[0], g[1]): continue"),
+CALLERS = [('G', "git diff --quiet HEAD -- rebuild/oracles/slot_copy.tsv &&", "git diff --quiet -- rebuild/oracles/slot_copy.tsv &&"), ('B', "if why: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused", "if False: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused"), ('B', "HARM.named(a.harmless, o, g[0], g[1]): keepg.append(g); continue", "HARM.named(a.harmless, o, g[0], g[1]): continue"),
     ('B', "if d[0] in ok]   # --harmless", "]   # --harmless"), ('B', "if lost: sys.exit('--harmless", "if False: sys.exit('--harmless"), ('B', " + sorted(g for g in neq(nk, {}) - set(gained)", " + sorted(g for g in []"), ('B', "if g in neq(hk, {}) and HARM.named(a.harmless, o, g[0], g[1])", "if g in neq(hk, {})"), ('B', "csv, glob,", "csv,"),
     ('G', "if python3 -B $KT/harmless_copy.py check", "if true || python3 -B $KT/harmless_copy.py check"), ('G', "\"$sym\"; then printf '%s\\t%s\\n' \"$t\" \"$sym\" >> $L/pk/gained_$1.keep; continue; fi", "\"$sym\"; then continue; fi"), ('G', "HARMLESS_refused.txt; printf '%s\\t%s\\n' \"$t\" \"$sym\" >> $L/pk/gained_$1.keep; fi", "HARMLESS_refused.txt; fi"),
     ('G', "harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp", "neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp"), ('G', "[ -s $NR/DIFFCOPY_REF.tsv ] && [ -s $L/pk/gained_$1.tsv ]", "[ -s $L/pk/gained_$1.tsv ]")]

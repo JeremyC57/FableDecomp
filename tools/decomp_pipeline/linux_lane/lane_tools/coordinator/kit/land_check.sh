@@ -325,6 +325,8 @@ tail -1 $L/CENSUS.tsv; fi
 if [ "${LAND_PRE:-0}" != 1 ]; then   # 4 to 7b: the compile and link gates
 # (2026-12-26) the rows step 7d may give section alignment 1 at a multiple of 16 are the coordinator's list; a kit that changes it would open the next kit's way
 git diff --quiet HEAD -- rebuild/oracles/size_stretch.tsv && [ -f rebuild/oracles/size_stretch.tsv ] || stop "the kit changes rebuild/oracles/size_stretch.tsv, the coordinator's list"
+# (2026-12-26) the same for the slots of class tables that may hold a differing copy (harmless_copy.py, condition b)
+git diff --quiet HEAD -- rebuild/oracles/slot_copy.tsv && [ -f rebuild/oracles/slot_copy.tsv ] || stop "the kit changes rebuild/oracles/slot_copy.tsv, the coordinator's list"
 step 4
 # 4. regrade
 hp=$(cat $NR/HDR_AS_HEAD.txt 2>/dev/null); st=$(grep -v -x -F -f <(grep . $NR/HDR_AS_HEAD.txt 2>/dev/null || echo NONE) $L/rows.txt | tr '\n' ' ')
