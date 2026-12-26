@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c2ae70	PKCTRList<CResourceWorld>	Remove	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c2b0d0	PKCTRList<CResourceWorld>	ForEach	Call_00c2b0d0	_unattributed
+00c2b120	PKCTRItemAdapter<CResourceWorld>	~PKCTRItemAdapter	SetMemberConst_00c2b120	_global
+00c2b130	PKCTRItemAdapter<CResourceWorld>	Visit	sub_00c2b130	_global
+00c2b150	PKCTRItemAdapter<CResourceWorld>	`scalar_deleting_destructor'	Slot19_ScalarDeletingDestructor	CVtable_012b4210
