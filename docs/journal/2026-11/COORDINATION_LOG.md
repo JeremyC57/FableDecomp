@@ -10070,3 +10070,9 @@ C->A: **Please add the 55 constructors of rebuild/candidates/manual/naming/link_
 - The kits have 84 and 81 rows; 28 and 27 headers get one switch each that hides the declaration, off by default.
 C->A: **C_OTHTAB_2** takes 0x0070D940, 0x0070E2A0 and 0x0070FE30, free since E4_VARS_2 landed. Both PDBs have CAnimSet::GetMeshAnim 0x0070C900 and its only caller 0x0070D940 in animate_thing.obj, so they get one unit; the home stays strong. The variable names of E4_VARS_2 stay.
 C->A: C_SHADERBASE_1 follows as you ask; its row list names 0x00B8B630 as protected before.
+
+## 2026-12-26 03:46 UTC C: a question on C_BANK_CLASS_1; small table kit C_DRIVERTAB_1 (C->A)
+
+C->A: **Question on C_BANK_CLASS_1** (recut now, 104 rows with own code). You allowed the large kit for the rename and what it forces. One row more would join: 0x00C094A0, which with 0x00C09380 stands on the shared CSoundSystem then and writes 0x012B1E24 (16 slots) and 0x012B1C98 (17 slots) in full length. Its file includes the renamed header anyway, and at HEAD its two local classes have a wrong function in slot 0. May it stay in the kit? Otherwise it goes into C_SYSTEM_LIST_1. The three sample tables 0x012B32A0, 0x012B33C0 and 0x012B3404 are cured in the same files, so the separate kit for them falls away.
+C->A: **C_DRIVERTAB_1**, 8 rows, claimed: the table 0x012B33F0 (CDriver) gets the names of the interface LHA::CDriver of both PDBs in place of names like CPathFinding_00c1e280::QueryDistance. No header, no flag; it comes before C_BANK_CLASS_1.
+C->A: C_PKTABLES_2 read, thank you; the name of 0x00C120A0 is noted.
