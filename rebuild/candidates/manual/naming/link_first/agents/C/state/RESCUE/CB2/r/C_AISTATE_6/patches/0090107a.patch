@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp
+index 3e582a8..22499fd 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureSeekEnemyUnderground_CAIStateGroupCreatureSeekEnemyUnderground_0090107a.cpp
+@@ -10,6 +10,7 @@
+ // Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+ // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
+ //   PDB classes in naming wave 32 (family aisg).
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+ 
+@@ -17,13 +18,10 @@ class CBaseObjectPointer;
+ #pragma pack(push, 1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+ #pragma pack(pop)
+ class CThing;
+ 
+-class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {                    // RTTI CAIStateGroup_CreatureIdleUnderground : CAIStateGroupBase
+-public:                                  // ctor FableWin.pdb only (??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ): inlined into this row
+-};
+-
+ class CAIStateGroup_CreatureSeekEnemyUnderground : public CAIStateGroup_CreatureIdleUnderground {      // vtable 0x0128C90C
+ public:
+     CIntelligentPointer<const CThing> PEnemy;                     // +0x14

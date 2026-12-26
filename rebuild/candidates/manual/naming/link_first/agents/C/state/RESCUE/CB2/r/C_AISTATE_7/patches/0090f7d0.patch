@@ -1,0 +1,131 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp
+index 31e9ce5..982bd47 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtSchool_AllocChairSittingMode_0090f7d0.cpp
+@@ -17,52 +17,41 @@
+ // bitset<274> +0x20, Components CVectorMap +0x44, Dead bit 0 of +0x91 (Ego_r +0xA1 minus 0x10: bitset, CVectorMap, list).
+ // Getter identities (Ego_r.pdb donor order = retail order 0x008FCF40..0x008FD010): Terminate 0x008FCF40, PeekWorld
+ // 0x008FCFA0, GetWorld 0x008FCFC0, GetPWorldSeed 0x008FCFD0, PeekThingSearchTools 0x008FD000, IsStopping 0x008FD010.
+-#include "engine/CAIBrain.h"                           // Creature +0x18
+-class CCharStringData;
+-#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#include "engine/CThing.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
+-#include "engine/CCountedPointer.h"
+-
+-class CThingPhysical : public CThing { };
+-class CThingGameObject : public CThingPhysical { };
+-class CThingCreatureBase : public CThingGameObject {
+-public:
+-    bool IsPerformingAnyAction() const;                 // 0x006622A0
+-};
+-class CThingAICreature : public CThingCreatureBase { };
+-class CThingObject : public CThingGameObject { };
+-class CThingBuilding;
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-#include "engine/CWorld.h"                            // PThingCombatManager_ptr +0x4C, PMessageEventManager_Data +0x60
+-class CThingSearchTools;
+-class CWorld;
+-class CAIStateGroupBase : public CBaseClass {
+-public:
+-    CAIBrain*     PBrain;                               // +0x04
+-    long          ScriptAIPriority;                     // +0x08
+-    CCharString   Name;                                 // +0x0C
+-    bool          Terminated;                           // +0x10
+-    unsigned char Priority;                             // +0x11
+-    bool          Enabled;                              // +0x12
+-    void Terminate();                                   // 0x008FCF40
+-protected:
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0
+-    CWorld& GetWorld() const;    // 0x008FCFC0
+-public:
+-    protected:
+-    unsigned long* GetPWorldSeed() const;               // 0x008FCFD0
+-    public:
+-    const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000
+-    bool IsStopping() const;                            // 0x008FD010
+-};
+-long __fastcall GFROR13(unsigned long value);           // 0x00497890 (Ego_r.pdb ?GFROR13@@YIJK@Z)
+-// GFRandom (Ego_r.pdb ?GFRandom@@YIKKPAK@Z), inlined here: one LCG step of the seed, rotated, modulo the range.
++long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ inline unsigned long GFRandom(unsigned long range, unsigned long* seed)
+ {
+     *seed = *seed * 0x24A1 + 0x24DF;
+@@ -70,25 +59,14 @@ inline unsigned long GFRandom(unsigned long range, unsigned long* seed)
+     return *seed % range;
+ }
+ namespace NCreatureMode {
+-class CModeSitBase {
+-public:
++class CModeSitBase { public:
+     virtual ~CModeSitBase();
+ };
+-class CModeSitChairStudious : public CModeSitBase {     // 0x48 bytes
+-public:
++class CModeSitChairStudious : public CModeSitBase { public:     // 0x48 bytes
+     CModeSitChairStudious(CThing& thing);               // 0x00910830
+     unsigned char _pad04[0x48 - 0x04];
+ };
+ }
+-class CAIStateGroup_UsesSeat : public CAIStateGroupBase {
+-protected:
+-    virtual NCreatureMode::CModeSitBase* AllocChairSittingMode() const;   // 0x00938280
+-};
+-class CAIStateGroup_MinionSitOnSeatBase : public CAIStateGroup_UsesSeat { };
+-class CAIStateGroup_MinionSitAtSchool : public CAIStateGroup_MinionSitOnSeatBase {
+-protected:
+-    virtual NCreatureMode::CModeSitBase* AllocChairSittingMode() const;
+-};
+ 
+ NCreatureMode::CModeSitBase* CAIStateGroup_MinionSitAtSchool::AllocChairSittingMode() const
+ {
+@@ -96,11 +74,11 @@ NCreatureMode::CModeSitBase* CAIStateGroup_MinionSitAtSchool::AllocChairSittingM
+     NCreatureMode::CModeSitBase* mode = 0;
+     switch (choice) {
+     case 0:
+-        mode = new NCreatureMode::CModeSitChairStudious(*PBrain->Creature);
++        mode = new NCreatureMode::CModeSitChairStudious(GetCreature());
+         break;
+     case 1:
+         mode = CAIStateGroup_UsesSeat::AllocChairSittingMode();
+         break;
+     }
+     return mode;
+-}
+\ No newline at end of file
++}

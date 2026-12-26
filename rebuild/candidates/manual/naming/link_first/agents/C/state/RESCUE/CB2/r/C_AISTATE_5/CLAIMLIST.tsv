@@ -1,0 +1,23 @@
+class	ctor_row	Ego_r.pdb	FableWin.pdb	Alloc_row	Alloc	slot0_row	table	header	take_ed (ctor, Alloc, slot0, header)
+CAIStateGroup_ApprenticeHero	008fe862	compiler-generated	compiler-generated	00901dc5	jumps to the constructor	00901da9	0128aec4	engine/CAIStateGroup_ApprenticeHero.h	FREE
+CAIStateGroup_SkillPractice	008fe8a6	compiler-generated	compiler-generated	00901dc5	jumps to the constructor	00901de9	0128af1c	engine/CAIStateGroup_SkillPractice.h	FREE
+CAIStateGroup_MinionReactToCrime	00900b41	compiler-generated	compiler-generated	009028e3	jumps to the constructor	00900b65	0128c558	engine/CAIStateGroup_MinionReactToCrime.h	FREE
+CAIStateGroup_DeedReactionRoot	00901178	compiler-generated	compiler-generated	00902acc	jumps to the constructor	0090119c	0128c9c0	engine/CAIStateGroup_DeedReactionRoot.h	FREE
+CAIStateGroup_DeedReactionRootFromSleep	009011b8	compiler-generated	compiler-generated	00902acc	jumps to the constructor	009011ca	0128c9fc	engine/CAIStateGroup_DeedReactionRootFromSleep.h	FREE
+CAIStateGroup_CarryCrateAndFollow	00901658	compiler-generated	compiler-generated	00902bce	jumps to the constructor	0090169a	0128ccd8	engine/CAIStateGroup_CarryCrateAndFollow.h	FREE
+CAIStateGroup_WhisperRetreat	00901867	compiler-generated	compiler-generated	00902c29	jumps to the constructor	00901892	0128cdcc	engine/CAIStateGroup_WhisperRetreat.h	FREE
+CAIStateGroup_Guildmaster	009030cb	compiler-generated	compiler-generated	009032fc	jumps to the constructor	00903312	0128d444	engine/CAIStateGroup_Guildmaster.h	FREE
+CAIStateGroup_HoverHornetQueen	0090310e	compiler-generated	compiler-generated	00903351	jumps to the constructor	00903367	0128d484	engine/CAIStateGroup_HoverHornetQueen.h	FREE
+CAIStateGroup_WhisperPotionCombat	009031ba	compiler-generated	compiler-generated	00903479	jumps to the constructor	0090348f	0128d5ec	engine/CAIStateGroup_WhisperPotionCombat.h	FREE
+CAIStateGroup_HoverWanderAroundThing	00902907	compiler-generated	compiler-generated	00902e5f	jumps to the constructor	0090292e	0128d1bc	engine/CAIStateGroup_HoverWanderAroundThing.h	FREE
+CAIStateGroup_SummonerCharge	00902d2f	compiler-generated	compiler-generated	00902f17	jumps to the constructor	00902f2d	0128d2dc	engine/CAIStateGroup_SummonerCharge.h	FREE
+CAIStateGroup_SummonerLightningAttack	00902d03	compiler-generated	compiler-generated	00902ebd	jumps to the constructor	00902ed3	0128d2a0	engine/CAIStateGroup_SummonerLightningAttack.h	FREE
+CAIStateGroup_WorkInWarehouse	008ffd3a	compiler-generated	compiler-generated	009024ae	jumps to the constructor	008ffd5e	0128bc80	engine/CAIStateGroup_WorkInWarehouse.h	FREE
+CAIStateGroup_TavernServer	009016d9	compiler-generated	compiler-generated	00902be4	jumps to the constructor	00901734	0128cd14	engine/CAIStateGroup_TavernServer.h	FREE
+CAIStateGroup_TavernKeeper	00901783	compiler-generated	compiler-generated	00902bfd	jumps to the constructor	009017d6	0128cd50	engine/CAIStateGroup_TavernKeeper.h	FREE
+CAIStateGroup_MinionGuardFollowPlayer	008fd38f	compiler-generated	compiler-generated	008fed9b	jumps to the constructor	008fedbf	01288dcc	engine/CAIStateGroup_MinionGuardFollowPlayer.h	FREE
+CAIStateGroup_MinionMotherProtectFamily	008fee89	compiler-generated	compiler-generated	00901fd1	jumps to the constructor	008feead	0128b2e4	engine/CAIStateGroup_MinionMotherProtectFamily.h	FREE
+CAIStateGroup_NonVillageGuardPatrol	008ff5d6	compiler-generated	compiler-generated	00902302	jumps to the constructor	008ff5fa	0128b87c	engine/CAIStateGroup_NonVillageGuardPatrol.h	FREE
+CAIStateGroup_KidPlayHopscotch	008ffbee	compiler-generated	compiler-generated	0090243a	jumps to the constructor	008ffc12	0128bb90	engine/CAIStateGroup_KidPlayHopscotch.h	FREE
+CAIStateGroup_TellStory	008ffcf0	compiler-generated	compiler-generated	0090248a	jumps to the constructor	008ffd02	0128bc44	engine/CAIStateGroup_TellStory.h	FREE
+CAIStateGroup_StayNearFoodHall	00900129	compiler-generated	compiler-generated	0090256c	jumps to the constructor	0090014d	0128be88	engine/CAIStateGroup_StayNearFoodHall.h	FREE

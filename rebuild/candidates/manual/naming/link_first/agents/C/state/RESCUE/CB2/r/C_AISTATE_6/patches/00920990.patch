@@ -1,0 +1,92 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnActivate_00920990.cpp b/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnActivate_00920990.cpp
+index 39bd1a3..384ddc5 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnActivate_00920990.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnActivate_00920990.cpp
+@@ -11,51 +11,46 @@
+ // with the IMPLICIT assignment (`lea ecx,[esi+1Ch]` then three dword moves through ecx, edx reused for X and Y);
+ // a user memberwise operator= (inline or __forceinline) or a pointer local folds the stores into [esi+1Ch..24h].
+ // Model: local (no engine header for this class; it derives from CAIStateGroup_CreatureIdleUnderground).
+-class CThing;
+-
+-#include "engine/C3DVector.h"
+-
+-#include "engine/CThing.h"
+-struct CThingCreature : public CThing {
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_IDLE_BASE
++#define FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_OVERRIDES
++#define FABLE_RETAIL_CAISTATEGROUP_CREATURESEEKENEMYUNDERGROUND_IMPLICIT_CTOR
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
+ #include "engine/CIntelligentPointer.h"
+-
+-
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingCreature* Creature;                       // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                               // +0x04
+-    long ScriptAIPriority;                          // +0x08
+-    void* Name_PStringData;                         // +0x0c
+-    unsigned char Terminated;                       // +0x10
+-    unsigned char Priority;                         // +0x11
+-    unsigned char Enabled;                          // +0x12
+-    unsigned char _pad_0x13;
+-};
+-
+-struct CAIStateGroup_CreatureIdleUnderground : CAIStateGroupBase {
+-    virtual void OnActivate();                      // 0x009208E0
+-};
+-
+-struct CAIStateGroup_CreatureSeekEnemyUnderground : CAIStateGroup_CreatureIdleUnderground {
+-    CIntelligentPointer<const CThing> PEnemy;               // +0x14
+-    C3DVector RisePos;                   // +0x1c
+-    virtual void OnActivate();
+-};
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_CreatureSeekEnemyUnderground.h"
++#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+ 
+ void CAIStateGroup_CreatureSeekEnemyUnderground::OnActivate()
+ {
+     PEnemy = CIntelligentPointer<const CThing>(0);
+-    RisePos = PBrain->Creature->GetPos();
++    RisePos = GetCreature().GetPos();
+     CAIStateGroup_CreatureIdleUnderground::OnActivate();
+-}
+\ No newline at end of file
++}

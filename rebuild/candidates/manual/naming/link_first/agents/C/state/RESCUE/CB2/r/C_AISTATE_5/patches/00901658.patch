@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp
+index ec91e5e..cef6953 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp
+@@ -1,5 +1,5 @@
+ // CAIStateGroup_CarryCrateAndFollow::CAIStateGroup_CarryCrateAndFollow() -- base ctor, own vtable, three CIntelligentPointer<CThing> members
+-// Leaf: ??0CAIStateGroup_CarryCrateAndFollow
++// Leaf: ??0CAIStateGroup_CarryCrateAndFollow@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail 0x00901658, 0x3F bytes. Manifest label "CAIStateGroup_IceTrollSmash_Constructor" (_global) is wrong: the vtable
+ // stored at +0 is 0x0128CCD8, RTTI `.?AVCAIStateGroup_CarryCrateAndFollow@@`.
+@@ -11,33 +11,6 @@
+ // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
+ #pragma optimize("s", on)
+ 
+-class CThing;
+-
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    unsigned char _base[0x10];                  // +0x04 PBrain, ScriptAIPriority, Name, Terminated/Priority/Enabled
+-    CAIStateGroupBase();                        // 0x008FD255
+-};
+-
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-struct CAIStateGroup_CarryCrateAndFollow : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PCrate;                         // +0x14
+-    CIntelligentPointer<CThing> PPreviouslyCarriedItem;         // +0x1c
+-    CIntelligentPointer<CThing> PThingToFollow;                 // +0x24
+-    bool          GotActionPoint;                               // +0x2c
+-    long          ActionPointIndex;                             // +0x30
+-    long          PickUpActionID;                               // +0x34
+-    virtual void v00();
+-    CAIStateGroup_CarryCrateAndFollow();
+-};
+-
+-CAIStateGroup_CarryCrateAndFollow::CAIStateGroup_CarryCrateAndFollow()
+-    : CAIStateGroupBase()
+-    , PCrate()
+-    , PPreviouslyCarriedItem()
+-    , PThingToFollow()
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
++//   CAIStateGroup_CarryCrateAndFollow::Alloc 0x00902BCE writes it, together with the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_Alloc_00902bce.cpp"

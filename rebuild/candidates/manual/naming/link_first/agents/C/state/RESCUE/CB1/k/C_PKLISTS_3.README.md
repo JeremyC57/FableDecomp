@@ -38,7 +38,7 @@ Slots:
 
 None.
 
-0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0. They are rows of C_BANK_CLASS_1, C_SYSTEM_LIST_1, C_EVENT_LISTS_1 and C_ATMOS_1.
+0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0. They are rows of C_BANK_CLASS_1, C_EVENT_LISTS_1 and C_ATMOS_1.
 
 ## What changes in the code
 

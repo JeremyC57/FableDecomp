@@ -1,0 +1,8 @@
+008fd804	008ff80e	008ff832	01289578	??_GCAIStateGroup_FireflyWander@@UAEPAXI@Z	FireflyWander
+008fd829	008ff84e	008ff872	012895cc	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	SmallBirdWander
+008fd84e	008ff88e	008ff8b2	0128961c	??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z	BirdFlyToFood
+008fdb7d	008fff34	008fff58	01289aec	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	CleanWork
+008fe30c	00900ffa	0090101e	0128a5d8	??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z	CreatureGoUnderground
+008fe331	0090103a	0090105e	0128a634	??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z	CreatureIdleUnderground
+008ff7e0	00902318	008ff7f2	0128b918	??_GCAIStateGroup_ButterflyWander@@UAEPAXI@Z	ButterflyWander
+0090059c	00902686	009005d0	0128c134	?CAIStateGroup_NymphFloatAround_ScalarDeletingDestructor@@YIPAXPAXHI@Z	NymphFloatAround

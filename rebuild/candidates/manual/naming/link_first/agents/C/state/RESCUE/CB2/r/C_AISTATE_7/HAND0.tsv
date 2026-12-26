@@ -1,0 +1,16 @@
+008fdac8		??0CAIStateGroup_StayNearSchool@@QAE@XZ	008fdac8
+008fe006	@FableDestVal_008fe006@4	??1CAIStateGroupBehaviourBase@@UAE@XZ	008fe006
+008ff108	?CAIStateGroup_MinionReactToUnconsciousPerson_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z	008ff108
+008ff152	?CAIStateGroup_MinionReactToEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z	008ff152
+008ff2fe	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	008ff2fe
+00900981	?CAIStateGroup_MinionBehaviourGreetCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z	00900981
+009009ce	?CAIStateGroupBehaviourBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z	009009ce
+00900a91	?CAIStateGroup_MinionReactToBurglary_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z	00900a91
+009010e8	?CAIStateGroup_BoastingCrowdMember_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z	009010e8
+00901841	?CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z	00901841
+00902849	?CAIStateGroup_MinionBehaviourSad_GetLeafConfrontationSpeech@@YIHXZ	?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ	00902849
+0090284d	?CAIStateGroup_MinionBehaviourSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z	0090284d
+009167f0		?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ	009167f0
+00916910		?Update@CAIStateGroup_StayNearSchool@@UAEXXZ	00916910
+0095e870	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@QAEJXZ	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	0095e870
+0096f240		?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ	0096f240

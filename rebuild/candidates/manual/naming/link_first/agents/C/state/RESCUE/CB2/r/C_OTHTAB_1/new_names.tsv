@@ -83,3 +83,16 @@
 0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
 009041a0	?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
 00a62f70	?CanMoveResource@CMovableResourceMemoryPool@@MAE_NPAXJ@Z
+008cff60	??0CGameScriptThing@@AAE@AAVCWorld@@@Z
+00704a80	??0CGameScriptThingManager@@QAE@XZ
+008d0250	??0CGameScriptThing@@AAE@AAVCWorld@@ABVCThing@@@Z
+008d4740	??1CGameScriptThing@@UAE@XZ
+008d4720	??_GCGameScriptThing@@UAEPAXI@Z
+00699bf0	??1CGameCameraManager@@UAE@XZ
+00811470	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+008d0820	?IsOpenDoor@CGameScriptThing@@UBE_NXZ
+008d1890	?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+008d1b80	?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+008d1dd0	?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+008d21b0	?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+008d4690	?GetScriptCounter@CGameScriptThing@@UAEJXZ

@@ -1,0 +1,319 @@
+diff --git a/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp b/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp
+index 63daa0a..5e1d67a 100644
+--- a/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp
++++ b/rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp
+@@ -1,24 +1,8 @@
++// CManagedTextureOwner::CManagedTextureOwner() -- the base constructor, then the class table
+ // Leaf: ??0CManagedTextureOwner@@QAE@XZ
+-// CManagedTextureOwner::CManagedTextureOwner() -- base CResource() then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FFB50, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CResource::CResource ; mov dword ptr [esi],offset CManagedTextureOwner::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x009FBEC0 runs, then the compiler stores this class's vtable (0x0129C848
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CResource.h"
+-
+-class CManagedTextureOwner : public CResource { public:
+-    virtual void ReleaseTexture() = 0;
+-
+-    CManagedTextureOwner();
+-};
+-
+-CManagedTextureOwner::CManagedTextureOwner()
+-    : CResource()
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009FFB50, 18 bytes: CResource::CResource() 0x009FBEC0, then the class table 0x0129C848.
++// Both PDBs mark the constructor as compiler-generated. The class has no Alloc factory, so its empty body stands in the class (engine/CManagedTextureOwner.h,
++//   FABLE_RETAIL_CMANAGEDTEXTUREOWNER_CTOR_INLINE).
++// Thin row: the function has no code of its own here. It is a COMDAT of the object of 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache, byte for byte and with the
++//   same relocations as in Fable.exe. FableWin.pdb has the function in the same object, engine_surface_composition_manager.obj.
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp"
+diff --git a/rebuild/src/compiled/00/a0/CManagedTexture_CManagedTexture_00a00600.cpp b/rebuild/src/compiled/00/a0/CManagedTexture_CManagedTexture_00a00600.cpp
+index 9bc57d5..4ef66a1 100644
+--- a/rebuild/src/compiled/00/a0/CManagedTexture_CManagedTexture_00a00600.cpp
++++ b/rebuild/src/compiled/00/a0/CManagedTexture_CManagedTexture_00a00600.cpp
+@@ -1,33 +1,7 @@
+-// CManagedTexture::CManagedTexture() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
++// CManagedTexture::CManagedTexture() -- the base constructor, the class table, the empty surface pointer
+ // Leaf: ??0CManagedTexture@@QAE@XZ
+-// Option S owner (NF500 vtunit, R499-6): 0x00A00620 CManagedTexture::`scalar deleting destructor' (??_GCManagedTexture@@UAEPAXI@Z) is the pick-any COMDAT
+-//   this TU emits beside the vftable; it is graded as the thin row 00/a0/CManagedTexture_scalardeletingdestructor_00a00620.cpp.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00600, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CManagedTexture::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x0129C880, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x4
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class CManagedTexture : public CBaseClass { public:
+-    SZeroed m_data;                        // +0x4
+-    CManagedTexture();
+-    virtual ~CManagedTexture();                // NF500 vtunit (R499-6): declared only; ??1CManagedTexture@@UAE@XZ is its own row (0x00A69E20)
+-};
+-
+-CManagedTexture::CManagedTexture()
+-    : CBaseClass()
+-    , m_data()
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A00600, 25 bytes: CBaseClass::CBaseClass() 0x0099A2D0, the class table 0x0129C880, the dword at +4 zeroed.
++// The body stands in the class (engine/CManagedTexture.h, FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE): Fable.exe expands it at 0x00B2C446, 0x00B2DB1E and 0x009FE3A2.
++// Thin row: the function has no code of its own here. It is a COMDAT of the object of 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache, byte for byte and with the
++//   same relocations as in Fable.exe. FableWin.pdb has the function in the same object, engine_surface_composition_manager.obj.
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp"
+diff --git a/rebuild/src/compiled/00/a0/CManagedTexture_scalardeletingdestructor_00a00620.cpp b/rebuild/src/compiled/00/a0/CManagedTexture_scalardeletingdestructor_00a00620.cpp
+index 0b03a51..f4276bc 100644
+--- a/rebuild/src/compiled/00/a0/CManagedTexture_scalardeletingdestructor_00a00620.cpp
++++ b/rebuild/src/compiled/00/a0/CManagedTexture_scalardeletingdestructor_00a00620.cpp
+@@ -1,11 +1,6 @@
+-// CManagedTexture::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CManagedTexture, then operator delete
+-//   when bit 0 of flags is set; returns this
++// CManagedTexture::`scalar deleting destructor'(unsigned int) -- the deleting destructor in the only slot of the class table 0x0129C880
+ // Leaf: ??_GCManagedTexture@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A00620, 30 bytes, thiscall, `ret 4`; vftable 0x0129C880 slot 0 (its only slot).
+-// Identity (NF500 vtunit, R499-6): retail RTTI .?AVCManagedTexture@@ names the vftable (rebuild/manifest/rtti-vtables-full.tsv), the body is
+-//   the scalar form; PDB name sets: Ego_r ??_E, FableWin ??_G, Ego_d carved none (VC7.1 writes the slot as a weak ??_E defaulting to the ??_G body).
+-//   Was ?ScalarDeletingDestructor@CManagedTexture@@QAEPAXI@Z (a hand-written stand-in of the compiler's body).
+-// TU (Option S, owner 0x00A00600): VC7.1 emits ??_GCManagedTexture@@UAEPAXI@Z as a pick-any COMDAT beside the vftable in a TU whose code
+-//   stores the vptr; retail places this function right after the constructor 0x00A00600, so it is produced by that translation
+-//   unit, included below with no code of its own. Callee: ~CManagedTexture 0x00A69E20 (??1CManagedTexture@@UAE@XZ), operator delete.
+-#include "../src/compiled/00/a0/CManagedTexture_CManagedTexture_00a00600.cpp"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A00620, 30 bytes, thiscall, `ret 4`: ~CManagedTexture 0x00A69E20, then operator delete when bit 0 of the argument is set.
++// Thin row: the function has no code of its own here. It is a COMDAT of the object of 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache, byte for byte and with the
++//   same relocations as in Fable.exe. That object stores the class table. The row was a thin row of 0x00A00600, which is a thin row of the same file now.
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp
+index 77376af..12dddff 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2c400.cpp
+@@ -1,91 +1,8 @@
+-// CCompositeSurfaceCache::CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner) -- a resource-list entry for one composited surface: owner, empty current/cached morphs, null graphic frame and managed texture, zero bank index and last-used frame
++// CCompositeSurfaceCache::CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner) -- a resource-list entry for one composited surface: owner, empty current and cached morphs, null graphic frame and managed texture, zero bank index and last-used frame
+ // Leaf: ??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2C400, 91 bytes, thiscall, `ret 4`, returns this.
+-// Identity (proven): Ego_r.pdb ??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z; stores vtable
+-//   0x012A116C after CResource::CResource() 0x009FBEC0; the member at +0x50 stores vtable 0x0129C880
+-//   (RTTI .?AVCManagedTexture@@ : CBaseClass) after CBaseClass::CBaseClass() 0x0099A2D0.
+-// Layout (retail, 12-byte STLport vector, so each CEngineTextureMorph is 0x14 not the PDB 0x18): CResource 0x1C,
+-//   Owner +0x1C, CurrentMorph +0x20, CachedMorph +0x34, MipmapLevel +0x48 (left alone), GraphicFrame +0x4C,
+-//   ManagedTexture +0x50, BankFileIndex +0x58, LastUsedFrame +0x5C, TimeStamp +0x60 (left alone).
+-// Header debt: no engine header models CResource / CEngineTextureMorph / CManagedTexture with constructors.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CResourceList;
+-class CResource {
+-public:
+-    CResource();                                             // 0x009FBEC0
+-    virtual ~CResource();
+-    unsigned char  _base[0x4];                               // +0x04 (CBaseClass-side word)
+-    CResourceList* ResourceList;                             // +0x08
+-    CResource*     PrevResource;                             // +0x0c
+-    CResource*     NextResource;                             // +0x10
+-    unsigned long  ResourceSize;                             // +0x14
+-    unsigned long  LastUsedFrame;                            // +0x18
+-};
+-
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-};
+-}
+-
+-class CCompositeBlendDesc;
+-class CEngineTextureMorph {
+-public:
+-    long                                 OriginalTextureIndex;   // +0x00
+-    long                                 MorphID;                // +0x04
+-    std::vector<CCompositeBlendDesc>     Blends;                 // +0x08
+-    CEngineTextureMorph() : OriginalTextureIndex(0), MorphID(0) { }
+-};
+-class CGraphicFrameData;
+-class CGraphicFrame {
+-public:
+-    CGraphicFrameData* FrameData;
+-    CGraphicFrame() : FrameData(0) { }
+-};
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Data;
+-    CIVCountedPointer() : Data(0) { }
+-};
+-class CManagedTextureData;
+-class CManagedTexture : public CBaseClass {
+-public:
+-    CManagedTexture() { }
+-    virtual ~CManagedTexture();
+-    CIVCountedPointer<CManagedTextureData> Data;             // +0x04
+-};
+-
+-class CEngineSurfaceCompositionManager;
+-class CCompositeSurfaceCache : public CResource {
+-public:
+-    CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner);
+-    virtual ~CCompositeSurfaceCache();
+-    CEngineSurfaceCompositionManager* Owner;                 // +0x1c
+-    CEngineTextureMorph               CurrentMorph;          // +0x20
+-    CEngineTextureMorph               CachedMorph;           // +0x34
+-    unsigned long                     MipmapLevel;           // +0x48
+-    CGraphicFrame                     GraphicFrame;          // +0x4c
+-    CManagedTexture                   ManagedTexture;        // +0x50
+-    unsigned long                     BankFileIndex;         // +0x58
+-    unsigned long                     LastUsedFrame;         // +0x5c
+-    double                            TimeStamp;             // +0x60
+-};
+-
+-CCompositeSurfaceCache::CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner)
+-    : Owner(&owner), BankFileIndex(0), LastUsedFrame(0)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2C400, 91 bytes, thiscall, `ret 4`, returns this. Stores the class table 0x012A116C after CResource::CResource() 0x009FBEC0; the member at +0x50
++//   stores 0x0129C880 (CManagedTexture) after CBaseClass::CBaseClass() 0x0099A2D0.
++// Layout: engine/CCompositeSurfaceCache.h.
++// Thin row: the function has no code of its own here. It is a COMDAT of the object of 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache, byte for byte and with the
++//   same relocations as in Fable.exe. FableWin.pdb has both functions in engine_surface_composition_manager.obj, and UpdateDiskCache expands this constructor (0x00B2DAC4 to 0x00B2DB2C).
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp
+index a545435..39218d3 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp
+@@ -33,6 +33,14 @@
+ #define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE
+ #define FABLE_RETAIL_STLP_SET_FIND_TEMPLATE
+ #define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CMANAGEDTEXTURE_LOCK
++#define FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE
++#define FABLE_RETAIL_CMANAGEDTEXTUREOWNER_CTOR_INLINE
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
++#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_SETCURRENTMORPH
++#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_ISMULTIPLETEXTURES
+ #include "rebuild_abi.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+@@ -45,6 +53,7 @@
+ #include "engine/CRGBColour.h"
+ #include "engine/CEngine.h"
+ #include "engine/CEngineResourceManager.h"
++#include "engine/CCompositeSurfaceCache.h"
+ #include "fable_string.h"
+ 
+ double __fastcall GFGetTime();                                   // 0x009E1BC0 ?GFGetTime@@YINXZ
+@@ -96,50 +105,6 @@ inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) co
+     return index < GraphicList.size() ? &GraphicList[index] : 0;
+ }
+ 
+-enum ECompositeBlendType { };
+-class CCompositeBlendDesc {
+-public:
+-    unsigned long       TextureIndex;
+-    ECompositeBlendType BlendType;
+-    CRGBColour          DiffuseColour;
+-    CRGBColour          SpecularColour;
+-};
+-class CEngineTextureMorph {
+-public:
+-    CEngineTextureMorph() : OriginalTextureIndex(0), MorphID(0) { }
+-    long                             OriginalTextureIndex;
+-    long                             MorphID;
+-    std::vector<CCompositeBlendDesc> Blends;
+-};
+-class CManagedTextureData;
+-class CManagedTexture : public CBaseClass {
+-public:
+-    CManagedTexture() { }
+-    virtual ~CManagedTexture();
+-    bool Release();
+-    CIVCountedPointer<CManagedTextureData> Data;
+-};
+-class CEngineSurfaceCompositionManager;
+-class CCompositeSurfaceCache : public CManagedTextureOwner {
+-public:
+-    CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner) : Owner(owner), BankFileIndex(0), LastUsedFrame(0) { }
+-    virtual ~CCompositeSurfaceCache();                           // 0x00B2B910
+-    virtual void ReleaseTexture();
+-    void SetCurrentMorph(const CEngineTextureMorph& morph) { CurrentMorph = morph; }
+-    CEngineTextureMorph& GetCurrentMorph() { return CurrentMorph; }
+-    bool IsMultipleTextures() const { return CurrentMorph.Blends.size() > 1; }
+-private:
+-    CEngineSurfaceCompositionManager& Owner;
+-    CEngineTextureMorph CurrentMorph;
+-    CEngineTextureMorph CachedMorph;
+-    unsigned long       MipmapLevel;
+-    CGraphicFrame       GraphicFrame;
+-    CManagedTexture     ManagedTexture;
+-    unsigned long       BankFileIndex;
+-    unsigned long       LastUsedFrame;
+-    double              TimeStamp;
+-};
+-
+ namespace NEngineInternal {
+ extern CEngine* GPEngine;                                        // 0x01436EA4
+ extern CEngineResourceManager* GPResourceManager;                // 0x01436E98
+@@ -163,6 +128,12 @@ private:
+     unsigned char    _pad_0x10d6[0x10dc - 0x10d6];
+ };
+ 
++// 0x00B2C400, in the same source file as this function (FableWin.pdb: engine_surface_composition_manager.obj); expanded below
++CCompositeSurfaceCache::CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner)
++    : Owner(&owner), CurrentMorph(0, 0), CachedMorph(0, 0), BankFileIndex(0), LastUsedFrame(0)
++{
++}
++
+ void CEngineSurfaceCompositionManager::UpdateDiskCache(const CArray<CEngineTextureMorph>& all_morphs, bool use_timeout, float timeout, const std::set<long>* limit_to_textures)
+ {
+     double start_t = GFGetTime();
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+index 584d9e5..352033b 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CCompositeSurfaceCache { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CCompositeSurfaceCache::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CCompositeSurfaceCache::`scalar deleting destructor'(unsigned int) -- the deleting destructor in slot 0 of the class table 0x012A116C
++// Leaf: ??_GCCompositeSurfaceCache@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EE00, 30 bytes, thiscall, `ret 4`: ~CCompositeSurfaceCache 0x00B2B910, then operator delete when bit 0 of the argument is set.
++// It was a hand-written stand-in, ?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z; the compiler writes the function beside the class table.
++// Thin row: the function has no code of its own here. It is a COMDAT of the object of 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache, byte for byte and with the
++//   same relocations as in Fable.exe. That object stores the class table.
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp"

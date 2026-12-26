@@ -1,0 +1,340 @@
+diff --git a/rebuild/include/engine/CAIStateGroupBehaviourBase.h b/rebuild/include/engine/CAIStateGroupBehaviourBase.h
+index b9565ae..ecf35a8 100644
+--- a/rebuild/include/engine/CAIStateGroupBehaviourBase.h
++++ b/rebuild/include/engine/CAIStateGroupBehaviourBase.h
+@@ -41,6 +41,12 @@ protected:
+ protected:
+     bool UpdateFocusAttentionOnThingEmote();                             // 0x00957B80
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_GETCREATUREMODEMANAGER
++    // Opt-in (account C, 2026-12-26, rows 0x0096F020, 0x0096F030): ?GetCreatureModeManager@CAIStateGroupBehaviourBase@@IBEPAVCTCCreatureModeManager@@XZ
++    // (Ego_r.pdb, FableWin.pdb: protected, not virtual), expanded in both rows; the member it returns is private. No layout change.
++protected:
++    CTCCreatureModeManager* GetCreatureModeManager() const { return PTCCreatureMode; }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(32, sizeof(CAIStateGroupBehaviourBase)==0x34);
+ #else
+diff --git a/b/rebuild/include/engine/CAIStateGroup_BoastingCrowdMember.h b/rebuild/include/engine/CAIStateGroup_BoastingCrowdMember.h
+new file mode 100644
+index 0000000..f18c01c
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_BoastingCrowdMember.h
+@@ -0,0 +1,26 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_BOASTINGCROWDMEMBER_H
++#define FABLE_ENGINE_CAISTATEGROUP_BOASTINGCROWDMEMBER_H
++// CAIStateGroup_BoastingCrowdMember : CAIStateGroupBase. Class table 0x0128C948 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBase.h"
++class CThing;
++class CCharString;
++class CAIStateGroup_BoastingCrowdMember : public CAIStateGroupBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x00902AA0
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FE35B
++protected:
++    virtual bool IsStillValid() const;                                   // slot 5 0x0095E870
++    virtual void OnReplace();                                            // slot 10 0x0095EBF0
++    virtual bool IsRunnable();                                           // slot 11 0x0095E790
++    virtual void Update();                                               // slot 12 0x0095E900
++private:
++    CIntelligentPointer<CThing> PCrowdThing;                             // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_BoastingCrowdMember) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_BOASTINGCROWDMEMBER_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_MinionBehaviourGreetCreature.h b/rebuild/include/engine/CAIStateGroup_MinionBehaviourGreetCreature.h
+new file mode 100644
+index 0000000..7d34101
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionBehaviourGreetCreature.h
+@@ -0,0 +1,23 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURGREETCREATURE_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURGREETCREATURE_H
++// CAIStateGroup_MinionBehaviourGreetCreature : CAIStateGroupBase. Class table 0x0128C404 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBase.h"
++class CThing;
++class CCharString;
++class CAIStateGroup_MinionBehaviourGreetCreature : public CAIStateGroupBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x0090280F
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FDFE0
++    virtual bool IsRunnable();                                           // slot 11 0x009575C0
++    virtual void Update();                                               // slot 12 0x009574D0
++private:
++    CIntelligentPointer<const CThing> PTarget;                           // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionBehaviourGreetCreature) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURGREETCREATURE_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_MinionBehaviourSad.h b/rebuild/include/engine/CAIStateGroup_MinionBehaviourSad.h
+new file mode 100644
+index 0000000..0c93fe3
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionBehaviourSad.h
+@@ -0,0 +1,31 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURSAD_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURSAD_H
++// CAIStateGroup_MinionBehaviourSad : CAIStateGroupBehaviourBase. Class table 0x0128D11C (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS and FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBehaviourBase.h"
++class CThing;
++class CCharString;
++class CAIStateGroup_MinionBehaviourSad : public CAIStateGroupBehaviourBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x00902E25
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FDFF3
++    virtual void Update();                                               // slot 12 0x0096F050
++    virtual void InitLeaf();                                             // slot 14 0x0096F010
++    virtual bool IsRunnableLeaf();                                       // slot 15 0x0096F240
++    virtual void OnActivateLeaf();                                       // slot 16 0x0096F020
++    virtual void CleanupLeaf();                                          // slot 17 0x0096F030
++    virtual EReactionSpeechType GetLeafConfrontationSpeech() const;      // slot 18 0x00902849
++private:
++    bool FoundDeadSpouse();                                              // 0x0096F180
++    CIntelligentPointer<const CThing> PSadBecauseOfThing;                // +0x34
++    bool Mourning;                                                       // +0x3c
++    bool WasMourning;                                                    // +0x3d
++    float NextSpeakTime;                                                 // +0x40
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionBehaviourSad) == 0x44);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONBEHAVIOURSAD_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_MinionReactToBurglary.h b/rebuild/include/engine/CAIStateGroup_MinionReactToBurglary.h
+new file mode 100644
+index 0000000..88b61fd
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionReactToBurglary.h
+@@ -0,0 +1,23 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOBURGLARY_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOBURGLARY_H
++// CAIStateGroup_MinionReactToBurglary : CAIStateGroupBase. Class table 0x0128C4E0 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBase.h"
++class CThing;
++class CCharString;
++class CAIStateGroup_MinionReactToBurglary : public CAIStateGroupBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x009028A1
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FE036
++    virtual bool IsRunnable();                                           // slot 11 0x00957F20
++    virtual void Update();                                               // slot 12 0x00958000
++private:
++    CIntelligentPointer<const CThing> PBurglar;                          // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToBurglary) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOBURGLARY_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_MinionReactToEnemy.h b/rebuild/include/engine/CAIStateGroup_MinionReactToEnemy.h
+new file mode 100644
+index 0000000..0ea62fb
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionReactToEnemy.h
+@@ -0,0 +1,23 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOENEMY_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOENEMY_H
++// CAIStateGroup_MinionReactToEnemy : CAIStateGroupBase. Class table 0x0128B500 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBase.h"
++class CThingCreatureBase;
++class CCharString;
++class CAIStateGroup_MinionReactToEnemy : public CAIStateGroupBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x0090210C
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FD4E7
++    virtual bool IsRunnable();                                           // slot 11 0x00937F70
++    virtual void Update();                                               // slot 12 0x00937DA0
++private:
++    CIntelligentPointer<CThingCreatureBase> PEnemy;                      // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToEnemy) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOENEMY_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_MinionReactToUnconsciousPerson.h b/rebuild/include/engine/CAIStateGroup_MinionReactToUnconsciousPerson.h
+new file mode 100644
+index 0000000..f8faa26
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionReactToUnconsciousPerson.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOUNCONSCIOUSPERSON_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOUNCONSCIOUSPERSON_H
++// CAIStateGroup_MinionReactToUnconsciousPerson : CAIStateGroupBase. Class table 0x0128B4C4 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBase.h"
++class CThingCreatureBase;
++class CCharString;
++class CAIStateGroup_MinionReactToUnconsciousPerson : public CAIStateGroupBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x009020F6
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FD4D4
++    virtual bool IsRunnable();                                           // slot 11 0x00937D20
++    virtual void Update();                                               // slot 12 0x009378F0
++private:
++    CThingCreatureBase* FindUnconsciousPerson() const;                   // 0x00937C20
++    CThingCreatureBase* FindUndiscoveredUnconsciousPerson() const;       // 0x00937B10
++    CIntelligentPointer<CThingCreatureBase> PUnconsciousPerson;          // +0x14
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToUnconsciousPerson) == 0x1c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONREACTTOUNCONSCIOUSPERSON_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_MinionSitAtSchool.h b/rebuild/include/engine/CAIStateGroup_MinionSitAtSchool.h
+new file mode 100644
+index 0000000..c7a9bd7
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_MinionSitAtSchool.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONSITATSCHOOL_H
++#define FABLE_ENGINE_CAISTATEGROUP_MINIONSITATSCHOOL_H
++// CAIStateGroup_MinionSitAtSchool : CAIStateGroup_MinionSitOnSeatBase. Class table 0x0128B674 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS, FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27, FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL and _REAL_POWNER.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CAIStateGroup_MinionSitOnSeatBase.h"
++class CThing;
++namespace NCreatureMode { class CModeSitBase; }
++class CCharString;
++class CAIStateGroup_MinionSitAtSchool : public CAIStateGroup_MinionSitOnSeatBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x009021A4
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FD5A8
++protected:
++    virtual bool InitCreaturePosition();                                 // slot 3 0x0090FC50
++    virtual bool IsRunnable();                                           // slot 11 0x0090FD20
++    virtual void Update();                                               // slot 12 0x0090FDB0
++    virtual bool IsStateGroupStillValid() const;                         // slot 14 0x0090FCD0
++    virtual NCreatureMode::CModeSitBase* AllocChairSittingMode() const;  // slot 15 0x0090F7D0
++    virtual bool GetPOwnerObject(CThing** owner);                        // slot 16 0x0090F7A0
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionSitAtSchool) == 0x3c);
++#endif // FABLE_ENGINE_CAISTATEGROUP_MINIONSITATSCHOOL_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_SleepOnFloor.h b/rebuild/include/engine/CAIStateGroup_SleepOnFloor.h
+new file mode 100644
+index 0000000..84f679c
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_SleepOnFloor.h
+@@ -0,0 +1,26 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_SLEEPONFLOOR_H
++#define FABLE_ENGINE_CAISTATEGROUP_SLEEPONFLOOR_H
++// CAIStateGroup_SleepOnFloor : CAIStateGroupBase. Class table 0x0128CD8C (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Offsets: those of Fable.exe, which are Ego_r.pdb's; FableWin.pdb has every member 4 bytes later.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS; FABLE_RETAIL_CINTELLIGENTPOINTER for the pointer member.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroupBase.h"
++class CThing;
++class CCharString;
++class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x00902C13
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FE534
++    virtual void OnActivate();                                           // slot 2 0x00969A80
++    virtual void OnReplace();                                            // slot 10 0x00969AE0
++    virtual bool IsRunnable();                                           // slot 11 0x00969E70
++    virtual void Update();                                               // slot 12 0x00969CB0
++private:
++    CIntelligentPointer<CThing> PSleepPoint;                             // +0x14
++    bool Asleep;                                                         // +0x1c
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SleepOnFloor) == 0x20);
++#endif // FABLE_ENGINE_CAISTATEGROUP_SLEEPONFLOOR_H
+diff --git a/b/rebuild/include/engine/CAIStateGroup_StayNearSchool.h b/rebuild/include/engine/CAIStateGroup_StayNearSchool.h
+new file mode 100644
+index 0000000..5a82147
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_StayNearSchool.h
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
++#define FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
++// CAIStateGroup_StayNearSchool : CAIStateGroup_WorkBase<CAIStateGroupBase>. Class table 0x01289970 (Fable.exe). Base, names, access and members: Ego_r.pdb and FableWin.pdb.
++// Both PDBs mark the default constructor and the destructor as compiler-generated, so the class declares neither.
++// Needs FABLE_RETAIL_CAISTATEGROUPBASE and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CAIStateGroup_WorkBase.h"
++class CCharString;
++class CAIStateGroup_StayNearSchool : public CAIStateGroup_WorkBase<CAIStateGroupBase> {
++public:
++    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x008FFE18
++    static CCharString FABLE_FASTCALL GetName();                         // 0x008FDAB5
++    virtual bool IsRunnable();                                           // slot 11 0x009167F0
++    virtual void Update();                                               // slot 12 0x00916910
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_StayNearSchool) == 0x14);
++#endif // FABLE_ENGINE_CAISTATEGROUP_STAYNEARSCHOOL_H
+diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+new file mode 100644
+index 0000000..ef88941
+--- /dev/null
++++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
+@@ -0,0 +1,24 @@
++// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
++// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
++// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
++// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
++// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
++// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
++#error define FABLE_SPEED_DELETING_DTOR_ITEM first
++#endif
++#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
++class FABLE_SPEED_DELETING_DTOR_ITEM;
++#endif
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
++template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
++FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
++#undef FABLE_SPEED_DELETING_DTOR_ITEM
++#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
+diff --git a/rebuild/include/engine/CTCVillage.h b/rebuild/include/engine/CTCVillage.h
+index 9bb470a..85d85d8 100644
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -101,6 +101,14 @@ public:
+     bool GetTavernTimes(float& start, float& end) const;                 // 0x00658C5B
+     bool IsTimeToGoToTavern(CThingAICreature* creature, const CWorld& world, bool run, float speed);   // 0x0065AA6F
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
++    // Opt-in (account C, 2026-12-26, rows 0x0090FD20 / 0x0090FDB0): Ego_r.pdb / FableWin.pdb ?GetSchoolTimes@CTCVillage@@QBE_NAAM0@Z and
++    // ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z, out of line; ?IsTeacherTeaching@CTCVillage@@QAE_NXZ is in
++    // FableWin.pdb alone (0x02B74430), Ego_r.exe and Fable.exe expand it (0x0090FDB0 reads +0xBC). No layout change.
++    bool GetSchoolTimes(float& start, float& end) const;                 // 0x00658ACB
++    bool IsTimeToGoToSchool(CThingAICreature* creature, const CWorld& world, bool run);   // 0x0065A8EE
++    bool IsTeacherTeaching() { return TeacherTeaching; }
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_TCI
+     // Original FableWin01901440; native00488684 type34.
+     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_VILLAGE;}

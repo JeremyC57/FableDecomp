@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWorkInWarehouse_Alloc_009024ae.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWorkInWarehouse_Alloc_009024ae.cpp
+index 885848a..3b45493 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWorkInWarehouse_Alloc_009024ae.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWorkInWarehouse_Alloc_009024ae.cpp
+@@ -9,7 +9,9 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_FILTER
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+ #define FABLE_RETAIL_CAISTATEGROUP_MOVEGOODSBASE
++#define FABLE_RETAIL_CAISTATEGROUP_MOVEGOODSBASE_ALLOC_DECLS
+ #define FABLE_RETAIL_CAISTATEGROUP_WORKINWAREHOUSE_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_WORKINWAREHOUSE_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_WorkInWarehouse.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_WorkInWarehouse::Alloc()

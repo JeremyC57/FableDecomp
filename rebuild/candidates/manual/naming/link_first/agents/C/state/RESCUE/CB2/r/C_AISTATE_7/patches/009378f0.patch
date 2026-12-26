@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_Update_009378f0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_Update_009378f0.cpp
+index 70827fc..b013299 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_Update_009378f0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_Update_009378f0.cpp
+@@ -14,9 +14,9 @@
+ // @ 0x009810B0 (def and position by value), Terminate @ 0x008FCF40.
+ // Data: "STANDARD_MESSAGE_EVENT_FOUND_UNCONSCIOUS_PERSON" @ 0x01292318; 0.0027777f look speed (immediate).
+ // Layout: engine/CAIStateGroup_MinionReactToUnconsciousPerson.h flattens the base, so the model is local (PBrain +4,
+-// PPerson +0x14); the alert action is 0xa8 bytes (retail CCreatureActionBase size).
++// PUnconsciousPerson +0x14); the alert action is 0xa8 bytes (retail CCreatureActionBase size).
+ // Shape: the discovery lookup's HasTC reads the bitset word into a named local and shifts it (`mov ecx,[eax+28h] ; and
+-// cl,bl`; the shifted-byte form narrows to a byte load and swaps this/&PPerson between ebp/edi), bound to a `const bool&`
++// cl,bl`; the shifted-byte form narrows to a byte load and swaps this/&PUnconsciousPerson between ebp/edi), bound to a `const bool&`
+ // (the byte spill at +0x0b); the message def is released by hand through a pointer local (landed 0x00849140 shape) and
+ // passed by value through an add-ref copy; a named person local puts the flags push after GetPItem.
+ // NF49 (round 7): the string, the def handle, the message-event def, the manager and the AI state-group base come from the shared
+@@ -88,29 +88,26 @@
+ #include "engine/CAIBrain.h"
+ #include "engine/CCreatureAction_OrderSecuritySweep.h"
+ #include "engine/ThingAlive.h"
++#include "engine/CAIStateGroup_MinionReactToUnconsciousPerson.h"
+ class CTCDiscovery { public:                           // TCI 0x40 (no shared header)
+     unsigned char _pad[0x0c];
+     bool Discovered;                            // +0x0c
+     bool IsDiscovered() const { return Discovered; }        // FableWin.pdb ?IsDiscovered@CTCDiscovery@@QBE_NXZ (inline)
+     void SetDiscovered(bool discovered, const CThing* by); // 0x007509D0
+ };
+-struct CAIStateGroup_MinionReactToUnconsciousPerson : CAIStateGroupBase {
+-    CIntelligentPointer<CThingCreatureBase> PPerson;    // +0x14
+-    virtual void Update();
+-};
+ 
+ void CAIStateGroup_MinionReactToUnconsciousPerson::Update()
+ {
+-    if (IS_THING_ALIVE(PPerson)) {
++    if (IS_THING_ALIVE(PUnconsciousPerson)) {
+         bool reached = false;
+         if (AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED,
+-                CIntelligentPointer<const CThing>(static_cast<const CIntelligentPointer<CThingCreatureBase>&>(PPerson)),
+-                1.0f, reached, AI_MOVEMENT_RUNNING, true, false, true, true, 0.0f) == AI_ACTION_FINISHED && IS_THING_ALIVE(PPerson)) {
++                CIntelligentPointer<const CThing>(static_cast<const CIntelligentPointer<CThingCreatureBase>&>(PUnconsciousPerson)),
++                1.0f, reached, AI_MOVEMENT_RUNNING, true, false, true, true, 0.0f) == AI_ACTION_FINISHED && IS_THING_ALIVE(PUnconsciousPerson)) {
+             CTCDiscovery* discovery;
+-            if (IS_THING_ALIVE(PPerson) && PPerson->GetTC((ETCInterfaceType)0x40, &discovery) && !discovery->IsDiscovered())
++            if (IS_THING_ALIVE(PUnconsciousPerson) && PUnconsciousPerson->GetTC((ETCInterfaceType)0x40, &discovery) && !discovery->IsDiscovered())
+                 discovery->SetDiscovered(true, &GetCreature());
+             if (GetCreature().GetProperty() == 3) {
+-                if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PPerson), 11, 0.0027777f) == AI_ACTION_FINISHED) {
++                if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PUnconsciousPerson), 11, 0.0027777f) == AI_ACTION_FINISHED) {
+                     if (AIAction_PerformActionAndWait(CCreatureAction_OrderSecuritySweep(GetCreature()), false) != 2) {
+                         Terminate();
+                         return;
+@@ -126,7 +123,7 @@ void CAIStateGroup_MinionReactToUnconsciousPerson::Update()
+                     found = PeekDefinitionManager().GetDef(name, &def);
+                 }
+                 if (found) {
+-                    CThingCreatureBase* person = PPerson.Get();
++                    CThingCreatureBase* person = PUnconsciousPerson.Get();
+                     AIAction_FindAGuardAndGiveMessage(def, person->GetPos(), 0);
+                 }
+             }

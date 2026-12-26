@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnReplace_00920dc0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnReplace_00920dc0.cpp
+index ff53a35..89645f9 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnReplace_00920dc0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_OnReplace_00920dc0.cpp
+@@ -51,11 +51,8 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CCombatActionBase.h"
+ #include "engine/CCreatureAction_RiseUp.h"
++#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+ 
+-class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {
+-public:
+-    virtual void OnReplace();
+-};
+ class CAIStateGroup_CreatureSeekEnemyUnderground : public CAIStateGroup_CreatureIdleUnderground {
+ public:
+     virtual void OnReplace();

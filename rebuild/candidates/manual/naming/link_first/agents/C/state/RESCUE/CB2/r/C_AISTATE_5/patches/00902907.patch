@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_CAIStateGroupHoverWanderAroundThing_00902907.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_CAIStateGroupHoverWanderAroundThing_00902907.cpp
+index 819094e..ba73a88 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_CAIStateGroupHoverWanderAroundThing_00902907.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_CAIStateGroupHoverWanderAroundThing_00902907.cpp
+@@ -7,40 +7,12 @@
+ // Callees: CAIStateGroup_HoverMovementBase::CAIStateGroup_HoverMovementBase 0x008FF720 (??0CAIStateGroup_HoverMovementBase@@QAE@XZ), CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
+ // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_HoverWanderAroundThing::PThing +0x1c; the members before it
+ //   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
+ // History: generated in a chunk batch for a repeated body shape over the CBase_008ff720 / CMemberBase_00a01b10 stand-ins; re-authored on the
+ //   PDB classes in naming wave 32 (family aisg).
+ // NF471 (T3 nf303 0x008FD288, the r469a declaration-only form): retail's ~CAIStateGroup_EnemyCreatureBase is the implicit one, kept once at 0x008FD769
+ //   (both PDBs flag it compiler-generated; owner 0x008FF744 on engine/CAIStateGroup_EnemyCreatureBase.h). This local model's implicit copy was not retail's (the
+ //   19-byte ~CAIStateGroupBase shape: the model gives PTargetThing no destructor), so the destructor is declared here and the object
+ //   references 0x008FD769's ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ; the row's own bytes are unchanged.
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThingGameObject;
+-
+-class CAIStateGroup_EnemyCreatureBase : public CAIStateGroupBase {                    // RTTI CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();         // ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ 0x008FD769 (implicit in retail; declared here only)
+-    CAIStateGroup_EnemyCreatureBase();                         // ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-    unsigned char _unmodeled14[0x1c - 0x14];       // Ego_r.pdb: PTargetThing +0x14
+-};
+-
+-class CAIStateGroup_HoverMovementBase : public CAIStateGroup_EnemyCreatureBase {                    // RTTI CAIStateGroup_HoverMovementBase : CAIStateGroup_EnemyCreatureBase
+-public:                                  // ctor FableWin.pdb only (??0CAIStateGroup_HoverMovementBase@@QAE@XZ): inlined into this row
+-};
+-
+-class CAIStateGroup_HoverWanderAroundThing : public CAIStateGroup_HoverMovementBase {      // vtable 0x0128D1BC
+-public:
+-    CIntelligentPointer<const CThingGameObject> PThing;                     // +0x1c
+-    CAIStateGroup_HoverWanderAroundThing();
+-};
+-
+-CAIStateGroup_HoverWanderAroundThing::CAIStateGroup_HoverWanderAroundThing()
+-{
+-}
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
++//   CAIStateGroup_HoverWanderAroundThing::Alloc 0x00902E5F writes it, together with the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_Alloc_00902e5f.cpp"

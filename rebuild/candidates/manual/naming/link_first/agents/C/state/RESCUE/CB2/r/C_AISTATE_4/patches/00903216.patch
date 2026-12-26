@@ -1,12 +1,11 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216.cpp
-index 3251c9a..7b115d5 100644
+index 3251c9a..911cf3a 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216.cpp
-@@ -1,15 +1,7 @@
+@@ -1,15 +1,6 @@
  // CAIStateGroup_JackOfBladesStage1::CAIStateGroup_JackOfBladesStage1() -- construct the state group and its two tracked things.
 -// Flags: /Os
  // Leaf: ??0CAIStateGroup_JackOfBladesStage1@@QAE@XZ
-+// Flags: /Os
  // Identity: proven; own RTTI 0128D6B4 and exact PDB default ctor; original CAIStateGroup_JackOfBladesBase chain; tracked members PObstruction/PShieldThing and own template vtables; Stage1 member donor92/100->retail84/92 after two base vectors shrink8.
 -// Layout: generated state-group headers flatten CBaseClass polymorphism and tracked members, so local original inheritance and typed members retain real virtual construction. Base20 unchanged; Jack base76 after vector contraction, unaccessed base tail modeled as an external-constructor prefix. Stage1 primitives intentionally uninitialized. No CThing/creature object fields or sizes used.
 -// NF469 (r467a, ruling r469a): retail's ~CAIStateGroupBase is the implicit one, kept once at 0x008FD288 (Ego_r / FableWin flag it

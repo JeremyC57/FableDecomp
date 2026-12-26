@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp
+index 9837ef1..d2e48b7 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe006.cpp
+@@ -1,30 +1,6 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_008fe006@4
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fe006
+-// Destructor forwarder: destroys the embedded member at +0x14, then tail-jumps
+-// to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x14]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-struct FableDestMember_008fe006;
+-struct FableDestHost_008fe006
+-{
+-    char pad[0x14];
+-    FableDestMember_008fe006* member_at_14;
+-};
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fe006(FableDestHost_008fe006* self)
+-{
+-    ((CBaseIntelligentPointer*)((FableDestMember_008fe006*)&self->member_at_14))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++// CAIStateGroupBehaviourBase::~CAIStateGroupBehaviourBase() -- destroys the pointer member at +0x14 (call 0x00A01C10), then jumps to ~CAIStateGroupBase 0x008FD288
++// Leaf: ??1CAIStateGroupBehaviourBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE006, 19 bytes. Callers: the deleting destructors 0x009009CE (CAIStateGroupBehaviourBase) and 0x0090284D (CAIStateGroup_MinionBehaviourSad).
++// Identity: Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated, so the class declares none.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionBehaviourSad::Alloc 0x00902E25, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25.cpp"

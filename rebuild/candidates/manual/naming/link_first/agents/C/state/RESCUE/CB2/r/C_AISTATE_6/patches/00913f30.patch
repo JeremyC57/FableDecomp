@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_IsRunnable_00913f30.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_IsRunnable_00913f30.cpp
+index b6e0b49..d3fe282 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_IsRunnable_00913f30.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBirdFlyToFood_IsRunnable_00913f30.cpp
+@@ -20,6 +20,7 @@
+ //   CAIBrain / CAIStateGroupBase / CAIStateGroup_FlyingThingBase models dropped for their shared headers; the row's own class (no header)
+ //   now derives from engine/CAIStateGroup_FlyingThingBase.h, members in place with their Ego_r.pdb names (FoodPos +0x24,
+ //   FrameLastFoundFood +0x30).
++#define FABLE_RETAIL_CAISTATEGROUP_FLYINGTHINGBASE_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -67,6 +68,7 @@
+ #include "engine/CAIBrain.h"
+ #include "engine/CTCCreatureNavigation.h"
+ #include "engine/CAIStateGroup_FlyingThingBase.h"
++#include "engine/CAIStateGroup_BirdFlyToFood.h"
+ extern const unsigned long NAVIGATOR_TYPE_A_STAR;   // 0x0129CBA4 (NF95 q11442: FableWin public ?NAVIGATOR_TYPE_A_STAR@@3KB, value 3; was g_flyingMode)
+ 
+ long __fastcall GFROR13(unsigned long value);   // 0x00497890
+@@ -79,12 +81,6 @@ inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
+     return seed % range;
+ }
+ 
+-struct CAIStateGroup_BirdFlyToFood : CAIStateGroup_FlyingThingBase {   // no shared header: the row's own class (Ego_r.pdb layout 0x34)
+-    C3DVector FoodPos;                          // +0x24
+-    unsigned long FrameLastFoundFood;           // +0x30
+-    virtual bool IsRunnable();                  // NF59 (q10505): Ego_r.pdb 0x00960BC0 + FableWin.pdb 0x02B8C310 ?IsRunnable@CAIStateGroup_BirdFlyToFood@@UAE_NXZ
+-};
+-
+ bool CAIStateGroup_BirdFlyToFood::IsRunnable()
+ {
+     CTCCreatureNavigation* navigation;

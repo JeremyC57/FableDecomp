@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_IsRunnable_0091c0d0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_IsRunnable_0091c0d0.cpp
+index 18367ac..6205afd 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_IsRunnable_0091c0d0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_IsRunnable_0091c0d0.cpp
+@@ -28,11 +28,7 @@
+ #include "engine/CThingAICreature.h"
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIBrain.h"
+-
+-class CAIStateGroup_NymphFloatAround : public CAIStateGroupBase {
+-public:
+-    virtual bool IsRunnable();
+-};
++#include "engine/CAIStateGroup_NymphFloatAround.h"
+ 
+ bool CAIStateGroup_NymphFloatAround::IsRunnable()
+ {

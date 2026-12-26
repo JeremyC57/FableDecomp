@@ -1,0 +1,137 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToEnemy_Update_00937da0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToEnemy_Update_00937da0.cpp
+index 7409d18..c1f9fb1 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToEnemy_Update_00937da0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToEnemy_Update_00937da0.cpp
+@@ -13,81 +13,76 @@
+ // constructor, so `creature position + away` is built straight into the argument slot; the back-off is `away *= 2.4f`
+ // in place after the out-of-line Normalise; the look target converts through a template copy constructor.
+ // Layout: Ego_r.pdb CAIStateGroup_MinionReactToEnemy (PEnemy +0x14, CIntelligentPointer<CThingCreatureBase>).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+-#include "engine/C3DVector.h"
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"
+-class CThing : public CBaseObject { public:
+-    unsigned char _pad0[0x91 - 0x08];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;    // 0x004C73D0
+-};
+-class CThingPhysical : public CThing { public:
+-    const C3DVector& PeekPos() const;       // 0x006A4D00
+-};
+-class CThingCreatureBase : public CThingPhysical { public:
+-};
+-class CThingAICreature : public CThingCreatureBase { public: };
+-// NF34 name fix: Ego_r.pdb + FableWin.pdb ?IsToAttackTarget@NCreatureAI@@YI_NPAVCThingAICreature@@PBVCThingCreatureBase@@@Z.
+-namespace NCreatureAI { bool __fastcall IsToAttackTarget(CThingAICreature* creature, const CThingCreatureBase* target); }   // 0x00864D00
+-inline float GetDistanceSquaredXY(const CThing* a, const CThing* b)
+-{
+-    const C3DVector& posB = b->GetPos();
+-    const C3DVector& posA = a->GetPos();
+-    float dx = posA.X - posB.X;
+-    float dy = posA.Y - posB.Y;
+-    return dx * dx + dy * dy;
+-}
+-
+-class CBaseObject;
+-#include "engine/CIntelligentPointer.h"
+-template<class T> inline bool IsThingAlive(const CIntelligentPointer<T>& thing) { return thing.Get() != 0 && !(thing.Get()->m_flags91 & 1); }
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingAICreature* PCreature;                // +0x18
+-};
+-// NF51 (round 7): the AI state-group base comes from the shared engine/CAIStateGroupBase.h (was a local CAIStateGroupBase model
+-// with long / bool* / CThing* parameters): the callee 0x0097E890 is the protected
+-// ?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z
+-// (Ego_r.pdb / FableWin.pdb; header _MEMBERS + _AIACTIONS + _MOVETOPOSPROXIMITY) with the Ego_r enums of engine/fable_ai_action_enums.h;
+-// AIAction_LookAtThing 0x0097D6F0 is the header's protected member (_AIACTIONS, Ego_r).
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
++#define FABLE_RETAIL_NCREATUREAI_WASP_ATTACK_PASS23
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
+ #include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/ThingAlive.h"
++#include "engine/NCreatureAI.h"
++#include "engine/CAIStateGroup_MinionReactToEnemy.h"
+ 
+-struct CAIStateGroup_MinionReactToEnemy : CAIStateGroupBase {
+-    CThingAICreature* GetCreature() const { return PBrain->PCreature; }   // (the row's helper, moved here from its local base model)
+-    CIntelligentPointer<CThingCreatureBase> PEnemy;   // +0x14
+-    virtual void Update();
+-};
++inline float GetDistanceSquaredXY(const CThing& a, const CThing& b)
++{
++    const C3DVector& posB = b.GetPos();
++    const C3DVector& posA = a.GetPos();
++    float dx = posA.X - posB.X;
++    float dy = posA.Y - posB.Y;
++    return dx * dx + dy * dy;
++}
+ 
+ void CAIStateGroup_MinionReactToEnemy::Update()
+ {
+     for (;;) {
+-        if (!IsThingAlive(PEnemy))
++        if (!IS_THING_ALIVE(PEnemy))
+             break;
+-        if (!NCreatureAI::IsToAttackTarget(GetCreature(), PEnemy.Get()))
++        if (!NCreatureAI::IsToAttackTarget(&GetCreature(), PEnemy.Get()))
+             break;
+-        float distanceSquared = GetDistanceSquaredXY(GetCreature(), PEnemy.Get());
+-        if (distanceSquared < 25.0f) {
+-            C3DVector away = GetCreature()->PeekPos() - PEnemy.Get()->PeekPos();
++        float distance_squared = GetDistanceSquaredXY(GetCreature(), *PEnemy.Get());
++        if (distance_squared < 25.0f) {
++            C3DVector away = GetCreature().PeekPos() - PEnemy.Get()->PeekPos();
+             away.AccurateNormalise();
+             away *= 2.4f;
+             bool arrived;
+-            if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, GetCreature()->PeekPos() + away, 0.5f, arrived, AI_MOVEMENT_WALKING, true, false, true, 0,
+-                                            true, 0.0f) != 2)
++            if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, GetCreature().PeekPos() + away, 0.5f, arrived, AI_MOVEMENT_WALKING, true, false, true, 0,
++                                            true, 0.0f) != AI_ACTION_FINISHED)
+                 break;
+         }
+-        if (!IsThingAlive(PEnemy))
++        if (!IS_THING_ALIVE(PEnemy))
+             break;
+-        long result = AIAction_LookAtThing(ACTION_REPEAT_CALLBACK, PEnemy, 0xb, 0.0027777f);
+-        if (result != 4 && result != 2)
++        EAIActionReturn result = AIAction_LookAtThing(ACTION_REPEAT_CALLBACK, PEnemy, 11, 0.0027777f);
++        if (result != AI_ACTION_IN_PROGRESS && result != AI_ACTION_FINISHED)
+             break;
+     }
+     Terminate();
+-}
+\ No newline at end of file
++}

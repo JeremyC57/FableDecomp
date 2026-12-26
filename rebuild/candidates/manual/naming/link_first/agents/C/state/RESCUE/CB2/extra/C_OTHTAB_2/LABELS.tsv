@@ -1,3 +1,0 @@
-address	name	evidence
-0070cad0	CAnimSet::GetStartMeshAnim	Ego_r.pdb and FableWin.pdb; reads the previous percentage and alpha; Start stands before End in both PDBs, as here
-0070cc70	CAnimSet::GetEndMeshAnim	Ego_r.pdb and FableWin.pdb; reads the current percentage and alpha

@@ -1,0 +1,47 @@
+diff --git a/rebuild/include/engine/CCompositeSurfaceCache.h b/rebuild/include/engine/CCompositeSurfaceCache.h
+index 55bd4e0..0e2a945 100644
+--- a/rebuild/include/engine/CCompositeSurfaceCache.h
++++ b/rebuild/include/engine/CCompositeSurfaceCache.h
+@@ -35,6 +35,10 @@ public:
+     virtual void ReleaseTexture();                                       // 0x00B2B120
+     void UpdateResourceSize();                                           // 0x00B2AFD0
+ #endif
++#ifdef FABLE_RETAIL_CCOMPOSITESURFACECACHE_ISMULTIPLETEXTURES
++    // Opt-in (account C, 2026-12-26, row 0x00B2D9F0): FableWin.pdb ?IsMultipleTextures@CCompositeSurfaceCache@@QBE_NXZ (0x02D8C620), expanded there. No layout change.
++    bool IsMultipleTextures() const { return CurrentMorph.Blends.size() > 1; }
++#endif
+ private:
+     CEngineSurfaceCompositionManager* Owner;                 // +0x1C
+     CEngineTextureMorph               CurrentMorph;          // +0x20
+diff --git a/rebuild/include/engine/CManagedTexture.h b/rebuild/include/engine/CManagedTexture.h
+index e6ff714..e359f7f 100644
+--- a/rebuild/include/engine/CManagedTexture.h
++++ b/rebuild/include/engine/CManagedTexture.h
+@@ -23,6 +23,11 @@ public:
+     const CManagedTexture& operator=(const CManagedTexture& src);
+ #endif
+     void TouchTexture();
++#ifdef FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE
++    // Opt-in (account C, 2026-12-26, rows 0x00B2D9F0 / 0x00B2C400 / 0x00A00600): ??0CManagedTexture@@QAE@XZ (Ego_r.pdb, FableWin.pdb: written, public),
++    // expanded in 0x00B2C446, 0x00B2DB1E and 0x009FE3A2. No layout change.
++    CManagedTexture() { }                                       // 0x00A00600
++#endif
+ #ifdef FABLE_RETAIL_CMANAGEDTEXTURE_GETTEXTURE
+     // Retail opt-in (chunk 2004, row 0x009FED30): Ego_r.pdb ?GetTexture@CManagedTexture@@QAE?AV?$CCountedPointer@VCTexture@@@@XZ and
+     // ?GetTexture@CManagedTextureData@@QAE?AV?$CCountedPointer@VCTexture@@@@XZ, inline in retail (0x009FEDB9: Data +4, the data's
+diff --git a/rebuild/include/engine/CManagedTextureOwner.h b/rebuild/include/engine/CManagedTextureOwner.h
+index ab43cfe..f64697a 100644
+--- a/rebuild/include/engine/CManagedTextureOwner.h
++++ b/rebuild/include/engine/CManagedTextureOwner.h
+@@ -11,6 +11,11 @@ class CManagedTextureOwner : public CResource {
+ public:
+     virtual void ReleaseTexture() = 0;                                                                                       // slot 10 0x00BFEA08
+     // the destructor is implicit (compiler-made in the PDBs)
++#ifdef FABLE_RETAIL_CMANAGEDTEXTUREOWNER_CTOR_INLINE
++    // Opt-in (account C, 2026-12-26, rows 0x00B2D9F0 / 0x00B2C400 / 0x009FFB50): ??0CManagedTextureOwner@@QAE@XZ (Ego_r.pdb, FableWin.pdb:
++    // compiler-generated; written out here because the class has no Alloc factory). No layout change.
++    CManagedTextureOwner() { }                                                                                               // 0x009FFB50
++#endif
+ };
+ #endif
+ #endif

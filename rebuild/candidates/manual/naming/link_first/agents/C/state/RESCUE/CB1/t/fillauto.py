@@ -20,14 +20,14 @@ if re.search(r'SELECTION_CHANGE summary: .* 0 not measured',s5):
         if g['t']: w.append('%d are members of class templates (%s): the language rule makes them pick-any.'%(len(g['t']),J(g['t'])))
         if g['h']: w.append('%d stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (%s).'%(len(g['h']),J(g['h'])))
         if unw: w.append('The %d unwind rows of such a home change with it: %s.'%(len(unw),J(x[0] for x in unw)))
-        A['SELG']=' '.join(w+['No other home changes.'])
+        A['SELG']=' '.join(w+([] if w and w[0].startswith('No home changes') else ['No other home changes.']))
 m=re.search(r'KIT_TESTS \S+ (\d+) rows, 0 not PASS',kt)
 if m: A['TESTS']='%s rows have a test and pass it with the text of the kit (kit_tests.log).'%m[1]
 if re.search(r'used and different 0',ap) and re.search(r'COPIES DIFFERENT, NEW 0',ap) and re.search(r'unused copies that differ: 0',ap): A['COPIES']='usedcopies.py: 0 used copies and 0 unused copies differ from their home.'
 out=rd(L+'/s56_%s/OUTSIDE_COPIES.txt'%K); sd=rd(L+'/s56_%s/STRONGDEF.txt'%K)
 if s5 and not re.search(r'^(CLASH|OUTSIDE)',sd,re.M): A['OUTSIDE']='0 clashes, 0 copies that differ.'
 m=re.search(r'HDREQ \S+ changed (\d+) new (\d+) rows (\d+) differ in the kit (\d+) outside 0',ap)
-if m: A['INCL']='%s landed rows outside the changes include one of the %s changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).'%(m[3],m[1])
+if m: A['INCL']='%s landed rows outside the kit include %s. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).'%(m[3],'the changed header' if m[1]=='1' else 'one of the %s changed headers'%m[1])
 m=re.search(r'LOCAL_MODELS \S+ (\d+) row sources, 0 new models',ap)
 if m: A['LOCALS']='local_models.py: %s sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).'%m[1]
 mv=collections.Counter(l.split('\t')[2] for l in rd(kd+'/EXPECTED_MOVES.tsv').splitlines()[1:] if l.count('\t')>1)

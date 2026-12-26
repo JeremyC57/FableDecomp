@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp
+index ced4db1..6fc8721 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_GetName_008fd5a8.cpp
+@@ -6,21 +6,18 @@
+ // Identity (namepass 2026-10-26): static init call 0x121fc8c registers this GetName with Alloc 0x9021a4 (pushed before it); Alloc 0x9021a4 stores the vtable of CAIStateGroup_MinionSitAtSchool into the new object; literal "SG_MINION_SIT_AT_SCHOOL"; PDB name set ?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ.
+ // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
+ //   FableCharStringResult_008fd5a8::build).
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CAIStateGroup_MinionSitAtSchool
+-{
+-public:
+-    static CCharString __fastcall GetName();
+-};
++// Class (account C, 2026-12-26): engine/CAIStateGroup_MinionSitAtSchool.h; before, a local class of this name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
++#include "fable_string.h"
++#include "engine/CAIStateGroup_MinionSitAtSchool.h"
+ 
+-CCharString __fastcall CAIStateGroup_MinionSitAtSchool::GetName()
++CCharString FABLE_FASTCALL CAIStateGroup_MinionSitAtSchool::GetName()
+ {
+-    return CCharString("SG_MINION_SIT_AT_SCHOOL", -1);   // "SG_MINION_SIT_AT_SCHOOL"
++    return CCharString("SG_MINION_SIT_AT_SCHOOL", -1);
+ }

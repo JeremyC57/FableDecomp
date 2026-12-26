@@ -1,6 +1,5 @@
 symbol	row	use	verdict
 ??0CEngineParticleSimulationRenderData@@QAE@XZ	00bb2540	references	ORPHAN
-??0CEngineWaterRenderer@@QAE@ABVCEngineInit@@@Z	00b26360	references	ORPHAN
 ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@@Z	00bf8030	references	ORPHAN
 ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@@Z	00bf84c0	references	ORPHAN
 ??0CLocalDetailPrimitiveMesh@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z	00bde600	references	ORPHAN
@@ -11,4 +10,3 @@ symbol	row	use	verdict
 ??1CShaderRenderManager@@UAE@XZ	01223d00	references	ORPHAN
 ??1CShaderRenderManager@@UAE@XZ	0122a4c0	references	ORPHAN
 ?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bfaae0	references	ORPHAN
-?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b71880	references	ORPHAN

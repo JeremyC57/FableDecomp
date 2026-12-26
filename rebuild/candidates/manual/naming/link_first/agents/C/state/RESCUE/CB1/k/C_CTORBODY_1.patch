@@ -402,6 +402,7 @@ index 4c5bf398bf..c33bd658bf 100644
  
  CSalVoice* CSalOpenAL::Create2DVoice()
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp b/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
+index b888f94986..ee6504c23a 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
 @@ -1,7 +1,7 @@
@@ -414,6 +415,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp b/reb
  // mov ecx,[ebp-10h] ; jmp ??1CSalSwVoice@@UAE@XZ (0x00C3F620), the base-subobject cleanup (EH state 0).
  // Parent self (NFB27 run u2a): ??0CSalSw2DVoice@@QAE@XZ (was ??0CAIStateGroupBase@@QAE@XZ).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp b/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp
+index db6b04d563..f3c69d86dc 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp
 @@ -1,4 +1,4 @@
@@ -423,6 +425,7 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01216270_01216270.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp b/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp
+index f22457e63b..5dc59978c2 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01216290_01216290.cpp
 @@ -1,4 +1,4 @@

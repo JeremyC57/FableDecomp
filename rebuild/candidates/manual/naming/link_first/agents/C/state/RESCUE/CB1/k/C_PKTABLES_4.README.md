@@ -1,6 +1,6 @@
 # C_PKTABLES_4: the sound event manager, its event triggers and its stream queues write whole class tables
 
-Account C link-first kit, 105 rows. 52 are edited. The other 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 105 rows. 52 are edited. 53 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -126,17 +126,21 @@ Changed without a switch: libpk/CSoundEventManager.h names the two queues and th
 
 libpk/CObjectMap.h has no user after the kit. The class it declares is now the one of libpk/PKCEventTriggers.h. The header stays until it is decided whether it goes.
 
-The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5 and C_PKLISTS_3, which land before it.
+The kit needs no kit that waits: the shared headers it uses are landed (C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2).
+
+Headers that another kit of account C changes too, with the order: libpk/CSoundEventManager.h (before C_PKTABLES_7, C_BANK_CLASS_1).
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
 ## Compiler flags
 
-4 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C14700, 0x00C14710, 0x00C14720, 0x00C14740.
+4 rows get new flags in the catalog (CATALOG_EDITS.tsv):
+
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C14700, 0x00C14710, 0x00C14720, 0x00C14740
 
 Four rows get the flags /O2 /Oy /W3 /EHsc of the file they stand in, 0x00C13470: the destructors 0x00C14700 and 0x00C14710 and the deleting destructors 0x00C14720 and 0x00C14740. The unwind code of 0x00C13470 and its body delete the two queues. None of the four has an EH frame of its own.
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
@@ -171,6 +175,7 @@ These rows include the file that emits their function, and have no code of their
 
 **Open work.** - The class table 0x012B1AA0 keeps its name with an address here; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1.
 - An entry that `PKCEventTriggers::Find` returns has two landed names: `CNamedEntry` with `CSoundDriverList` here, `CItem` with `CItemTable` in libpk/CItem.h. The second pair is the one held to be right, because the entries are built by the constructors of these classes; that is naming work for a later kit.
+- 0x00C094A0 (the constructor of the sound system) and the unwind rows of its file keep local models of two classes whose tables are wrong at HEAD too: 0x012B1E24 (1 slot of 15, slot 0 is `CSoundSystem::Process` 0x00C09270, not a deleting destructor) and 0x012B1C98 (1 slot of 17, slot 0 is the list's `IsEqual` 0x00C0A220). The kit only changes the types of two members in this row. C_BANK_CLASS_1 cures both, the first with the shared class of libpk/CSoundSystemOwner.h; until then both have a line in VT_ACCEPT.tsv, and the two tables do not count as finished.
 
 **Not checked.** The game was not run.
 

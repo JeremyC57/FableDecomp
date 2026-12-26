@@ -1,6 +1,6 @@
 # C_SALTABS_1: the software mixer and its outputs write whole class tables
 
-Account C link-first kit, 87 rows. 74 are edited. The other 13 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 87 rows. 74 are edited. 13 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -57,6 +57,10 @@ None.
 ## Host-model tests
 
 Most tests of these rows are models that compile on the host and do not link the row, as at HEAD. The kit changes no test in this way: a test that linked its row still links it.
+
+## Two old bindings of 0x012B8FCC
+
+At HEAD rebuild/oracles/reloc_bindings.tsv binds two names to 0x012B8FCC: `??_7CCreatureAction_SummonerFlameSlice@@6B@` (witness 0x00C5D790) and `??_7CLockedHandler_00c5d750@@6B@` (witness 0x00C5D750). Both rows write `??_7CSalOutputMM@@6B@` now, no other row used either name for this address, and TABLE_CHANGES.tsv deletes both lines. The creature action has its own table 0x01264214 (witness 0x006F5B50); that line stays.
 
 ## Names
 
@@ -152,18 +156,21 @@ The new headers stood in a local commit for the build only (`add` lines in FILES
 
 ## Compiler flags
 
-7 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C3F090, 0x00C3F660, 0x00C3F680, 0x00C3F690, 0x00C3F7B0, 0x00C3F7D0, 0x00C3F7F0.
+7 rows get new flags in the catalog (CATALOG_EDITS.tsv):
+
+- from `none` to `/O2 /Oy /W3 /EHsc`: 0x00C3F090
+- from `none` to `/O2 /Oy /W3 /EHsc /GS`: 0x00C3F660, 0x00C3F680, 0x00C3F690, 0x00C3F7B0, 0x00C3F7D0, 0x00C3F7F0
 
 Each row takes the whole flag set of the file it is a thin row of: 0x00C3F090 /O2 /Oy /W3 /EHsc (as 0x00C3EFA0), and 0x00C3F660, 0x00C3F680, 0x00C3F690, 0x00C3F7B0, 0x00C3F7D0, 0x00C3F7F0 /O2 /Oy /W3 /EHsc /GS (as 0x00C3F9D0).
 
 - The three deleting destructors stand in slot 0 of the table that the file stores: 0x00C3F090 in 0x012B5BE0, 0x00C3F690 in 0x012B5D40, 0x00C3F7D0 in 0x012B5DE0. The two destructors 0x00C3F680 and 0x00C3F7F0 are called only by them.
 - The two constructors 0x00C3F660 and 0x00C3F7B0 are expanded in 0x00C3F9D0 (see above).
 
-The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+The own function of each of these rows is byte-equal to Fable.exe with the flags, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
 
 ## Callers
 
-@@OPENC@@
+No landed row outside the kit calls one of the renamed functions by its old name (callkit.py: 74 renamed homes, 32 call sites).
 
 ## Thin rows
 

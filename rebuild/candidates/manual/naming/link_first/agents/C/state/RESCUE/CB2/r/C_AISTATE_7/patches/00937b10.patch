@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_FindUndiscoveredUnconsciousPerson_00937b10.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_FindUndiscoveredUnconsciousPerson_00937b10.cpp
+index 6fdec81..4d976bf 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_FindUndiscoveredUnconsciousPerson_00937b10.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToUnconsciousPerson_FindUndiscoveredUnconsciousPerson_00937b10.cpp
+@@ -76,16 +76,13 @@
+ #include "engine/CAIBrain.h"
+ #include "engine/CMainGameComponent.h"
+ #include "engine/CWorld.h"
++#include "engine/CAIStateGroup_MinionReactToUnconsciousPerson.h"
+ class CThingFilter_IsUnconscious : public std::unary_function<CThing,bool> {
+ public:
+  bool operator()(const CThing&)const;                           // 0x006A73E0
+ };
+ class CThingFilter_IsAnAlly { public:CThingFilter_IsAnAlly(const CThing& thing):Thing(const_cast<CThing*>(&thing)){} CThing* Thing;bool operator()(const CThing&)const;}; // 0x006a7a40
+ class CThingFilter_HasBeenDiscovered : public std::unary_function<CThing,bool> { public:bool operator()(const CThing&)const;}; // 0x006a84b0
+-class CAIStateGroup_MinionReactToUnconsciousPerson : public CAIStateGroupBase {
+- CThingCreatureBase* FindUndiscoveredUnconsciousPerson() const;
+- CThingCreatureBase* FindUnconsciousPerson() const;
+-};
+ CThingCreatureBase* CAIStateGroup_MinionReactToUnconsciousPerson::FindUndiscoveredUnconsciousPerson() const
+ {
+  CThingCreatureBase* found=0;

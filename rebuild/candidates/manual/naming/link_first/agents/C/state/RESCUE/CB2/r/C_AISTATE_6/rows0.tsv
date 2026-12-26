@@ -1,0 +1,149 @@
+FireflyWander	008fd7f1	DEF	26	
+FireflyWander	008fd804	DEF	24	??0CAIStateGroup_FireflyWander@@QAE@XZ
+FireflyWander	008ff80e	DEF	37	
+FireflyWander	008ff832	-	13	??_GCAIStateGroup_FireflyWander@@UAEPAXI@Z
+FireflyWander	00911f20	DEF	61	?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+FireflyWander	00911f80	DEF	174	?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+FireflyWander	0121f86f	DEF	446	
+SmallBirdWander	008fd816	DEF	26	
+SmallBirdWander	008fd829	DEF	24	??0CAIStateGroup_SmallBirdWander@@QAE@XZ
+SmallBirdWander	008ff84e	DEF	27	
+SmallBirdWander	008ff872	-	8	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z
+SmallBirdWander	00913eb0	DEF	60	
+SmallBirdWander	0121f86f	DEF	446	
+BirdFlyToFood	008fd83b	DEF	26	
+BirdFlyToFood	008fd84e	DEF	24	??0CAIStateGroup_BirdFlyToFood@@QAE@XZ
+BirdFlyToFood	008fd860	DEF	32	?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+BirdFlyToFood	008ff88e	DEF	33	?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ
+BirdFlyToFood	008ff8b2	-	13	??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z
+BirdFlyToFood	00913f00	DEF	53	
+BirdFlyToFood	00913f30	DEF	116	
+BirdFlyToFood	00c48300	DEF	45	?Update@CAIStateGroup_BirdFlyToFood_00c48300@@QAEXUSQuad_00c48300@@@Z
+BirdFlyToFood	00c483a0	DEF	44	?Update@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXUSPair_00c483a0@@@Z
+BirdFlyToFood	00c48430	DEF	44	?Update@CAIStateGroup_BirdFlyToFood_00c48430@@QAEXPAX@Z
+BirdFlyToFood	00c484b0	DEF	62	?Update@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAX0PBUC3DVector_00c484b0@@0@Z
+BirdFlyToFood	00c48560	DEF	44	?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z
+BirdFlyToFood	01215972	-	8	?Update@CAIStateGroup_BirdFlyToFood_00c48300@@QAEXUSQuad_00c48300@@@Z
+BirdFlyToFood	01215984	-	8	?Update@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXUSPair_00c483a0@@@Z
+BirdFlyToFood	01215996	-	8	?Update@CAIStateGroup_BirdFlyToFood_00c48430@@QAEXPAX@Z
+BirdFlyToFood	012159a8	-	8	?Update@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAX0PBUC3DVector_00c484b0@@0@Z
+BirdFlyToFood	012159ba	-	8	?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z
+BirdFlyToFood	0121f86f	DEF	446	
+StayNearSchool	008fdab5	DEF	26	
+StayNearSchool	008fdac8	DEF	24	??0CAIStateGroup_StayNearSchool@@QAE@XZ
+StayNearSchool	008ffe18	DEF	31	
+StayNearSchool	008ffe3c	-	13	??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z
+StayNearSchool	009167f0	DEF	270	?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ
+StayNearSchool	00916910	DEF	285	?Update@CAIStateGroup_StayNearSchool@@UAEXXZ
+StayNearSchool	0121f86f	DEF	446	
+CleanWork	008fdb6a	DEF	26	
+CleanWork	008fdb7d	DEF	27	??0CAIStateGroup_CleanWork@@QAE@XZ
+CleanWork	008fff34	DEF	32	
+CleanWork	008fff58	-	9	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z
+CleanWork	009174f0	DEF	39	?IsRunnable@CAIStateGroup_CleanWork@@MAE_NXZ
+CleanWork	00917db0	DEF	105	?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ
+CleanWork	0121f86f	DEF	446	
+CreatureGoUnderground	008fe2f9	DEF	26	
+CreatureGoUnderground	008fe30c	DEF	24	??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ
+CreatureGoUnderground	00900ffa	DEF	26	?Alloc@CAIStateGroup_CreatureGoUnderground@@SIPAVCAIStateGroupBase@@XZ
+CreatureGoUnderground	0090101e	-	13	??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z
+CreatureGoUnderground	00920710	DEF	43	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ
+CreatureGoUnderground	00920730	DEF	61	
+CreatureGoUnderground	0121f86f	DEF	446	
+CreatureIdleUnderground	008fe31e	DEF	26	
+CreatureIdleUnderground	008fe331	DEF	24	??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ
+CreatureIdleUnderground	0090103a	DEF	33	
+CreatureIdleUnderground	0090105e	-	13	??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z
+CreatureIdleUnderground	0090107a	DEF	35	
+CreatureIdleUnderground	00920770	DEF	25	?Update@CAIStateGroup_CreatureIdleUnderground@@MAEXXZ
+CreatureIdleUnderground	009208e0	DEF	69	
+CreatureIdleUnderground	00920960	DEF	53	
+CreatureIdleUnderground	00920990	DEF	61	
+CreatureIdleUnderground	00920dc0	DEF	82	
+CreatureIdleUnderground	0121f86f	DEF	446	
+MinionReactToUnconsciousPerson	008fd4d4	DEF	26	
+MinionReactToUnconsciousPerson	008ff0e4	DEF	31	
+MinionReactToUnconsciousPerson	008ff108	-	18	?CAIStateGroup_MinionReactToUnconsciousPerson_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+MinionReactToUnconsciousPerson	009020f6	DEF	33	
+MinionReactToUnconsciousPerson	009378f0	DEF	136	
+MinionReactToUnconsciousPerson	00937b10	DEF	102	?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
+MinionReactToUnconsciousPerson	00937c20	DEF	101	?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
+MinionReactToUnconsciousPerson	00937d20	DEF	110	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ
+MinionReactToUnconsciousPerson	0121f86f	DEF	446	
+MinionReactToEnemy	008fd4e7	DEF	26	
+MinionReactToEnemy	008ff12e	DEF	31	
+MinionReactToEnemy	008ff152	-	18	?CAIStateGroup_MinionReactToEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+MinionReactToEnemy	0090210c	DEF	33	
+MinionReactToEnemy	00937da0	DEF	93	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ
+MinionReactToEnemy	00937f70	DEF	127	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ
+MinionReactToEnemy	0121f86f	DEF	446	
+MinionSitAtSchool	008fd5a8	DEF	26	
+MinionSitAtSchool	008ff2ec	DEF	46	
+MinionSitAtSchool	008ff2fe	-	27	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+MinionSitAtSchool	009021a4	DEF	37	
+MinionSitAtSchool	0090f7a0	DEF	53	
+MinionSitAtSchool	0090f7d0	DEF	106	
+MinionSitAtSchool	0090fc50	DEF	110	?InitCreaturePosition@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ
+MinionSitAtSchool	0090fcd0	DEF	122	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtSchool@@MBE_NXZ
+MinionSitAtSchool	0090fd20	DEF	117	?IsRunnable@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ
+MinionSitAtSchool	0090fdb0	DEF	180	?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ
+MinionSitAtSchool	0121f86f	DEF	446	
+ButterflyWander	008fd7d9	DEF	25	
+ButterflyWander	008ff7e0	DEF	24	??0CAIStateGroup_ButterflyWander@@QAE@XZ
+ButterflyWander	008ff7f2	-	13	??_GCAIStateGroup_ButterflyWander@@UAEPAXI@Z
+ButterflyWander	00902318	DEF	36	
+ButterflyWander	0093cfe0	DEF	26	
+ButterflyWander	0093d030	DEF	105	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+ButterflyWander	0121f86f	DEF	446	
+NymphFloatAround	008fde78	DEF	26	
+NymphFloatAround	0090059c	DEF	30	
+NymphFloatAround	009005d0	-	9	?CAIStateGroup_NymphFloatAround_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+NymphFloatAround	00902686	DEF	34	
+NymphFloatAround	0091c0d0	DEF	42	
+NymphFloatAround	0091c130	DEF	122	
+NymphFloatAround	0091c3d0	DEF	164	
+NymphFloatAround	0121f86f	DEF	446	
+MinionBehaviourGreetCreature	008fdfe0	DEF	26	
+MinionBehaviourGreetCreature	0090095d	DEF	31	
+MinionBehaviourGreetCreature	00900981	-	18	?CAIStateGroup_MinionBehaviourGreetCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+MinionBehaviourGreetCreature	0090280f	DEF	33	
+MinionBehaviourGreetCreature	009574d0	DEF	92	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ
+MinionBehaviourGreetCreature	009575c0	DEF	124	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ
+MinionBehaviourGreetCreature	0121f86f	DEF	446	
+MinionReactToBurglary	008fe036	DEF	26	
+MinionReactToBurglary	00900a6d	DEF	31	
+MinionReactToBurglary	00900a91	-	18	?CAIStateGroup_MinionReactToBurglary_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+MinionReactToBurglary	009028a1	DEF	33	
+MinionReactToBurglary	00957f20	DEF	136	?IsRunnable@CAIStateGroup_MinionReactToBurglary@@UAE_NXZ
+MinionReactToBurglary	00958000	DEF	81	?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ
+MinionReactToBurglary	0121f86f	DEF	446	
+BoastingCrowdMember	008fe35b	DEF	26	
+BoastingCrowdMember	009010c4	DEF	31	
+BoastingCrowdMember	009010e8	-	18	?CAIStateGroup_BoastingCrowdMember_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+BoastingCrowdMember	00902aa0	DEF	33	
+BoastingCrowdMember	0095e790	DEF	101	?IsRunnable@CAIStateGroup_BoastingCrowdMember@@MAE_NXZ
+BoastingCrowdMember	0095e870	DEF	61	
+BoastingCrowdMember	0095e900	DEF	169	?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+BoastingCrowdMember	0095ebf0	DEF	71	?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+BoastingCrowdMember	0121f86f	DEF	446	
+SleepOnFloor	008fe534	DEF	26	
+SleepOnFloor	0090181d	DEF	31	
+SleepOnFloor	00901841	-	18	?CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+SleepOnFloor	00902c13	DEF	35	
+SleepOnFloor	00969a80	DEF	47	
+SleepOnFloor	00969ae0	DEF	120	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
+SleepOnFloor	00969cb0	DEF	133	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
+SleepOnFloor	00969e70	DEF	115	
+SleepOnFloor	0121f86f	DEF	446	
+MinionBehaviourSad	008fdff3	DEF	26	
+MinionBehaviourSad	00902825	DEF	37	
+MinionBehaviourSad	00902849	-	5	?CAIStateGroup_MinionBehaviourSad_GetLeafConfrontationSpeech@@YIHXZ
+MinionBehaviourSad	0090284d	-	15	?CAIStateGroup_MinionBehaviourSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+MinionBehaviourSad	00902e25	DEF	51	
+MinionBehaviourSad	0096f010	DEF	19	?InitLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+MinionBehaviourSad	0096f020	DEF	25	?OnActivateLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+MinionBehaviourSad	0096f030	DEF	10	?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+MinionBehaviourSad	0096f050	DEF	131	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+MinionBehaviourSad	0096f180	DEF	116	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ
+MinionBehaviourSad	0096f240	DEF	19	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ
+MinionBehaviourSad	0121f86f	DEF	446	

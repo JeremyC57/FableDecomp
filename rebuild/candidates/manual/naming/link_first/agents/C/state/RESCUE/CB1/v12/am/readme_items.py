@@ -42,7 +42,9 @@ HDRTEXT='''Changed: libpk/CResourceRegistry.h gets FABLE_RETAIL_CRESOURCEREGISTR
 
 After this kit two landed headers have no user any more: libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h. They stay where they are; account A decides about them at the landing.
 
-The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_SOUNDMGR_1, C_PKTABLES_7 and C_EVENT_LISTS_1, which land before it.'''
+The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_SOUNDMGR_1, C_PKTABLES_7 and C_EVENT_LISTS_1, which land before it.
+
+Headers that another kit of account C changes too, with the order: libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1; before C_BANK_CLASS_1), libpk/CResourceRegistry.h (after C_PKTABLES_3).'''
 FLAGTEXT='''Two rows get the flags /O2 /Oy /W3 /EHsc of the file they stand in (CATALOG_EDITS.tsv; A's yes of 2026-12-26, 01:32 and 01:58 UTC). 0x00C38680 calls 0x00C38470 and 0x00C15A10 calls 0x00C14F90 (at 0x00C15A13); both callees have a frame.'''
 CALLERS='''OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit. All of these names stood there at HEAD.'''
 OPEN='''- 0x00C09380, the destructor of the sound system, still calls 0x00C088D0 by its old name `CSoundSystem::ReleaseDevice`; it is a row of C_BANK_CLASS_1.

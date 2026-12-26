@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupCreatureGoUnderground_CAIStateGroupCreatureGoUnderground_008fe30c.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupCreatureGoUnderground_CAIStateGroupCreatureGoUnderground_008fe30c.cpp
+index b31b538..d42d1e6 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupCreatureGoUnderground_CAIStateGroupCreatureGoUnderground_008fe30c.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupCreatureGoUnderground_CAIStateGroupCreatureGoUnderground_008fe30c.cpp
+@@ -1,24 +1,5 @@
+-// CAIStateGroup_CreatureGoUnderground::CAIStateGroup_CreatureGoUnderground() -- base CAIStateGroupBase() then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE30C, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CAIStateGroupBase::CAIStateGroupBase ; mov dword ptr [esi],offset CAIStateGroup_CreatureGoUnderground::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x008FD255 runs, then the compiler stores this class's vtable (0x0128A5D8
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-class CAIStateGroupBase { public:
+-    virtual void v00();
+-    CAIStateGroupBase();                           // 0x008FD255
+-};
+-
+-struct CAIStateGroup_CreatureGoUnderground : CAIStateGroupBase {
+-    virtual void v00();                    // this class has its own vtable
+-    CAIStateGroup_CreatureGoUnderground();
+-};
+-
+-CAIStateGroup_CreatureGoUnderground::CAIStateGroup_CreatureGoUnderground()
+-    : CAIStateGroupBase()
+-{
+-}
+\ No newline at end of file
++// CAIStateGroup_CreatureGoUnderground::CAIStateGroup_CreatureGoUnderground() -- default constructor, compiler-generated: the base constructor, the class table 0x0128A5D8
++// Leaf: ??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE30C; Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_CreatureGoUnderground::Alloc 0x00900FFA, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupCreatureGoUnderground_Alloc_00900ffa.cpp"

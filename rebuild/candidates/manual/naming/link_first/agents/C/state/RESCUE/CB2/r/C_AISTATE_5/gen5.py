@@ -55,8 +55,14 @@ for c,a in D1.items():
 #include "../%s"
 '''%(c,c,leaf,a.upper(),n,', '.join(q) or 'NO PDB',', '.join(cal),G0[c][0].upper(),wh(p,c),own(p))); put(a,leaf)
     HC.append('%s\tNODUPLICATES\tANY\tdestructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records), implicit in the class (home_change.py MAY list)'%a)
+for a in ('00903134','00903137','0090292b','0095aa00','0095ab30','00966930','009685c0'):   # homes of table slots whose name was a stand-in, and ClearUpBabies
+    put(a,re.search(r'^// Leaf: (\S+)',open(R+'e/%s.cpp'%a).read(),re.M)[1])
 I=sorted(set(A.values())|{l.split('\t')[0] for l in N}); open(R+'in.txt','w').write('\n'.join(I)+'\n'); open(R+'all.txt','w').write('\n'.join(I)+'\n')
 for p in sorted(set(A.values())): N.append('%s\t%s'%(p,head_leaf(p)))
+HD=[]
+for l in HC:
+    a=l.split('\t')[0]; HD.append(l)
+open(R+'HOME_CHANGE.all','w').write('\n'.join(HD)+'\n')
 open(R+'HAND0.tsv','w').write('\n'.join(H[1:])+'\n'); open(R+'new_names.tsv','w').write('\n'.join(N)+'\n')
 os.makedirs(L+'extra/C_AISTATE_5',exist_ok=True); open(L+'extra/C_AISTATE_5/HOME_CHANGE.tsv','w').write('address\tfrom\tto\trule\n'+'\n'.join(HC)+'\n')
 print('rows',len(I),'not EQ',bad,'renamed',len(H)-1)

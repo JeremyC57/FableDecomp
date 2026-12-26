@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_IsRunnable_00969e70.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_IsRunnable_00969e70.cpp
+index eb2c2fd..23f61f7 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_IsRunnable_00969e70.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_IsRunnable_00969e70.cpp
+@@ -61,6 +61,7 @@ class CTCMapwho;                                                    // engine/CT
+ #include "engine/C2DBoxF.h"
+ #include "engine/CFilter_Bind2.h"
+ #include "stlport/fable_containers.h"
++#include "engine/CAIStateGroup_SleepOnFloor.h"
+ 
+ long __fastcall GFROR13(unsigned long value);                       // 0x00497890 ?GFROR13@@YIJK@Z
+ FABLE_FORCEINLINE unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed)
+@@ -95,13 +96,6 @@ public:
+ template <class _Predicate> inline unary_negate<_Predicate> not1(const _Predicate& pred) { return unary_negate<_Predicate>(pred); }
+ }
+ 
+-class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {
+-public:
+-    virtual bool IsRunnable();
+-    CIntelligentPointer<CThing> PSleepPoint;                        // +0x14
+-    bool Asleep;                                                    // +0x1c
+-};
+-
+ bool CAIStateGroup_SleepOnFloor::IsRunnable()
+ {
+     std::vector<CThing*> sleepPoints;

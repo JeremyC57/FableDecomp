@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnActivate_00969a80.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnActivate_00969a80.cpp
+index 7526b47..7cffd9a 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnActivate_00969a80.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnActivate_00969a80.cpp
+@@ -29,14 +29,7 @@
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIBrain.h"
+ #include "engine/CTCSinglePersonOccupiable.h"
+-
+-class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {
+-public:
+-    virtual void OnActivate();
+-protected:
+-    CIntelligentPointer<CThing> PSleepPoint;                             // +0x14
+-    bool Asleep;                                                         // +0x1c
+-};
++#include "engine/CAIStateGroup_SleepOnFloor.h"
+ 
+ void CAIStateGroup_SleepOnFloor::OnActivate()
+ {

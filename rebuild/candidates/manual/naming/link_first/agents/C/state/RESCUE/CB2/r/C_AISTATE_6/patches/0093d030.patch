@@ -1,0 +1,133 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupButterflyWander_Update_0093d030.cpp b/rebuild/src/compiled/00/93/CAIStateGroupButterflyWander_Update_0093d030.cpp
+index dd51e47..f63a1ce 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupButterflyWander_Update_0093d030.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupButterflyWander_Update_0093d030.cpp
+@@ -18,65 +18,45 @@
+ // Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+ //   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+ //   creature goes by reference as the PDB declares (R489-3).
+-class CThingCreatureBase;
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_FLYINGTHINGBASE_CTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/fable_ai_action_enums.h"
+ #include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCreatureAction_PlayAnimation.h"
++#include "engine/CAIStateGroup_ButterflyWander.h"
+ 
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CCreatureActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0xa4];                     // +0x04..+0xa7
+-    virtual ~CCreatureActionBase();                        // 0x00693EF0
+-};
+-
+-class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
+-    unsigned char _anim[0x0c];                     // +0xa8..+0xb3
+-    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
+-        const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
+-};
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingCreatureBase* PCreature;                 // +0x18
+-};
+-
+-long __fastcall GFROR13(unsigned long);   // 0x00497890
+-
+-enum EAIActionReturn { };
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                              // +0x04
+-    unsigned char _pad[0x0c];                      // +0x08..+0x13
+-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
+-    protected: EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
+-    protected:
+-    unsigned long* GetPWorldSeed() const;                // 0x008FCFD0
+-    public:
+-    void Terminate();                              // 0x008FCF40
+-};
+-
+-struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase { protected: EAIActionReturn AIAction_RandomFlyToPos(C3DVector const&); public:
+-    unsigned char _pad14[0x10];
+-    C3DVector StartPos;                            // +0x24
+-protected:
+-    bool GetRandomFlightPos(const C3DVector& centre, float radius, C3DVector& out, bool flag) const;   // 0x00912700 ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z (Ego_r: protected const)
+-public:
+-};
+-
+-struct CAIStateGroup_ButterflyWander : CAIStateGroup_FlyingThingBase {
+-    virtual void Update();                          // public virtual: Ego_r + FableWin ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ (retail vftable 0x0128B918 slot 12)
+-};
++long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ 
+ void CAIStateGroup_ButterflyWander::Update()
+ {
+@@ -85,7 +65,7 @@ void CAIStateGroup_ButterflyWander::Update()
+         Terminate();
+         return;
+     }
+-    if (((long)this->AIAction_RandomFlyToPos(*(C3DVector const*)(&target))) == 2) {
++    if (AIAction_RandomFlyToPos(target) == AI_ACTION_FINISHED) {
+         unsigned long* seed = GetPWorldSeed();
+         *seed = *seed * 0x24a1 + 0x24df;
+         *seed = GFROR13(*seed);
+@@ -94,12 +74,12 @@ void CAIStateGroup_ButterflyWander::Update()
+             bool failed;
+             {
+                 CCharString animation("ST_IDLE");
+-                failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), animation, CSoundPair(),
+-                    false, true, false, 0, 0), false) != 2;
++                failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(),
++                    false, true, false, 0, 0), false) != AI_ACTION_FINISHED;
+             }
+             if (failed)
+                 break;
+         }
+     }
+     Terminate();
+-}
+\ No newline at end of file
++}

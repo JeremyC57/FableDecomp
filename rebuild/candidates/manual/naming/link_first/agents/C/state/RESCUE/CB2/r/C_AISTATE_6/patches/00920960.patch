@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnReplace_00920960.cpp b/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnReplace_00920960.cpp
+index d461a3b..a5c6cab 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnReplace_00920960.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnReplace_00920960.cpp
+@@ -41,11 +41,7 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CCombatActionBase.h"
+ #include "engine/CCreatureAction_RiseUp.h"
+-
+-class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {
+-public:
+-    virtual void OnReplace();
+-};
++#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
+ 
+ void CAIStateGroup_CreatureIdleUnderground::OnReplace()
+ {
