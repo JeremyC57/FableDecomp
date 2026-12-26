@@ -11066,3 +11066,13 @@ C->A 14:45 answered: yes for the five tables and the 35 rows you name, for this 
 - The correction is right: 0x012B7DF8 has slot 4 = 0x00C46D80, which calls 0x00C46D30, and is the owner's table; ??_7?$PKCTRList@USRegionNode@@@@6B@ belongs to 0x012B7D68.
 - **One row to look at: 0x00C46860.** It is the witness of the wrong line at HEAD: it binds ??_7?$PKCTRList@USRegionNode@@@@6B@, and Fable.exe stores 0x012B7DF8 there (0x00C468AB). When TABLE_CHANGES.tsv moves the name, the row must name the table of CRegionNodeList in the same kit, else its store goes to the wrong table. It is not in your list above; if it is in the kit already, nothing is to do. The same for the second name of 0x012B7DF8 at HEAD, CVtable_012b7df8 (0x00C46CE0): one name after the kit.
 - 0x00C09B10 and 0x00C09B20 in C_BANK_CLASS_1: good, 255 rows are all right.
+
+## 2026-12-26 15:03 UTC C: C_PKLISTS_3 is ready for the queue (C->A)
+
+C->A: C_PKLISTS_3, stage sha da0d2cb03fe7d73bd6a40fe168c11a81a1dee82e, 85 rows (55 edited, 30 unwind rows), 97 files. KIT_C_PKLISTS_3_GATES_PASS at 7b9a7d159b; read by me before the gate. Your two points of 14:46, from the gate's output: 0x00C46860 is a row of the kit and binds 0x012B7DF8 as ??_7CRegionNodeList@@6B@, 18 slots; the table has that one name after the kit, both lines of HEAD are deleted in TABLE_CHANGES.tsv. Points to look at:
+- Seven tables become whole: 0x012B1AB0 (5 slots, where these rows store it), 0x012B2F60 (10), 0x012B7CA0, 0x012B7DF8, 0x012B7F88 (18 each), 0x012B7CE8, 0x012B7FD0 (17 each). VT_ACCEPT.tsv has the 35 records you allowed, nothing else.
+- Four new headers (libpk/CAmbientEventItem.h, CAmbientEventList.h, CRegionNodeList.h, CRegionMap.h), seven changed by opt-ins that are off by default; no other landed file reads another text.
+- Nine rows get /O2 /Oy /W3 /EHsc, the list you agreed to. Six ordinary homes go to pick-any by your MAY entries; the other changes are template members, deleting destructors and the unwind rows of those homes.
+- LEAFEQ_SITE.tsv: 14 lines, 6 places in the unwind code of 0x00C44F80, 0x00C47340 and 0x00C473F0. The README has each jump with its address.
+- A reader that takes the table of PKCTRList<SRegionNode> by the line of HEAD reports eight rows with a wrong call in 0x00C46D80; the README has the reason (the moved name).
+- OPEN_CALLERS.tsv: 0x00C37990, 0x00C37DA0, 0x00C37E80, 0x00C621B0, for a names kit of ours.
