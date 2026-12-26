@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+rewitness	?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	013d2834	01224320	respell_batch C_NAVTAB_1: the witness is respelt; 1 binders remain
+delete	?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cdd50	respell_batch C_NAVTAB_1: every binder of this spelling is respelt (006cdd50)
+add	?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z	00497850	00497850	respell_batch C_NAVTAB_1: the PDB spelling, bound by 00497850
+add	?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z	00497860	00497860	respell_batch C_NAVTAB_1: the PDB spelling, bound by 00497860
+add	??_GCAProgressDisplay@@UAEPAXI@Z	00497870	00497870	respell_batch C_NAVTAB_1: the PDB spelling, bound by 00497870
+add	?IsActive@CProgressDisplay@@UBE_NXZ	0049b460	0049b460	respell_batch C_NAVTAB_1: the PDB spelling, bound by 0049b460
+add	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z	0049cdd0	0049cdd0	respell_batch C_NAVTAB_1: the PDB spelling, bound by 0049cdd0
+add	?OnInitialActivate@CTCObstacle@@UAEXXZ	004df365	004df365	respell_batch C_NAVTAB_1: the PDB spelling, bound by 004df365
+add	?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3d4	004df3d4	respell_batch C_NAVTAB_1: the PDB spelling, bound by 004df3d4
+add	?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df46e	004df46e	respell_batch C_NAVTAB_1: the PDB spelling, bound by 004df46e
+add	?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	004df47f	004df47f	respell_batch C_NAVTAB_1: the PDB spelling, bound by 004df47f
+add	??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z	004df507	004df507	respell_batch C_NAVTAB_1: the PDB spelling, bound by 004df507
+add	??_GCNavigatorExternalInterface@@UAEPAXI@Z	004df532	004df532	respell_batch C_NAVTAB_1: the PDB spelling, bound by 004df532
+add	??_GCANavQuadTreeNode@@UAEPAXI@Z	00a19c00	00a19c00	respell_batch C_NAVTAB_1: the PDB spelling, bound by 00a19c00
+add	??_GCNavQuadTreeNode@@UAEPAXI@Z	00a7d900	00a7d900	respell_batch C_NAVTAB_1: the PDB spelling, bound by 00a7d900
+add	??_GCNavNavigableLeafNode@@UAEPAXI@Z	00a80340	00a80340	respell_batch C_NAVTAB_1: the PDB spelling, bound by 00a80340

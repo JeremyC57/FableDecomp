@@ -1,0 +1,10 @@
+old	new	address	note
+?CAProgressDisplay_InitialiseTextures@@YGXHH@Z	?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z	00497850	the self (respell_batch)
+?CAProgressDisplay_SetToDisplayText@@YGXH@Z	?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z	00497860	the self (respell_batch)
+?IsActive@CProgressDisplay@@QBE_NXZ	?IsActive@CProgressDisplay@@UBE_NXZ	0049b460	the self (respell_batch)
+?CObstacleNavigatorExternalInterface_GetTerrainHeightAt@@YGMPAX@Z	?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3d4	the self (respell_batch)
+?CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed@@YGMPAX@Z	?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df46e	the self (respell_batch)
+?CObstacleNavigatorExternalInterface_GetPNavigatorObstacles@@YIHXZ	?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	004df47f	the self (respell_batch)
+?g_registeredObstacles@@3UCObstaclesList@@A	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	006cdd50	the call / reference to 0x013D2834 (respell_batch)
+?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	006ce670	the call / reference to 0x013D2834 (respell_batch)
+??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z	??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z	00a772d0	the self (respell_batch)
