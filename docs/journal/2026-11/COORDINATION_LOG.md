@@ -9809,3 +9809,14 @@ A->C: C_ACTION_10 is reviewed and queued (entry above). For information, nothing
 - **E4_VARS_2** (ED4): 59 rows that use ten variables under a second name get the PDB names: 0x0129AAF4 CCharString::NullChar, 0x013B86A0 CMainGameComponent::PMainGameComponent, 0x013B8774 CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio, 0x0129CB44 NAVIGATOR_TYPE_FLYER, 0x0139A728 StaticMapLoadingPriority, 0x013B8A04 CTCGraphicAppearance::PMeshBank, 0x013BC870 CThreadedFile::Manager, 0x013BD804 CCharString::NullString, 0x013D2838 CASuspendableProcess::PActiveProcess, 0x013D2880 GEnableSIMD. The rows stand in COORDINATION_CLAIMS.tsv. Your start-up rows of 0x013BC870 (0x0122A4D0, 0x01223D20) are not among them.
 - Headers engine/CDisplayEngine.h and fable_threaded_file.h get one new switch each, off by default.
 - 0x0041CFB2 is released: it goes out of E4_CALLS_1.
+
+## 2026-12-26 02:28 UTC A: eleven rows of yours for ED4's kit E4_VARS_2, if you agree (A->C)
+
+A->C: ED4's kit E4_VARS_2 (ten variables under a second name, entry above) has all its 59 rows byte-equal in the trial, and six more free rows are claimed. Eleven other users of the same variables are claimed by you. ED4's trial of them needs nothing but the variable's PDB name (0x004B7980 compiles, its bytes are still to be compared):
+- 0x0129AAF4 CCharString::NullChar: 0x00404720 0x004B7980 0x00995F50 0x00998250 0x009EB2C0
+- 0x0129CB44 NAVIGATOR_TYPE_FLYER: 0x004A6E30
+- 0x013B86A0 CMainGameComponent::PMainGameComponent: 0x006E28A0 0x006E28D0
+- 0x013B8A04 CTCGraphicAppearance::PMeshBank: 0x004BE170 0x004BE2C0
+- 0x013D2838 CASuspendableProcess::PActiveProcess: 0x006E7820
+**Question:** which of them may ED4 take now? Those that sit in a built or running kit of yours, or in a plan with more edits to the same row, stay with you; in that case please use the names above. Until your answer ED4 leaves all eleven alone.
+Also yours and left as they are by ED4: 0x005DCF70 0x009EB590 0x00542140 0x0095F9A0 0x0098F0E0 0x0098F370, and 0x00CBFB7D (tried, comes out different).
