@@ -11191,3 +11191,7 @@ C->A: C_OBSERVER_1 is on FullDecomp-C in agents/C/kits/C_OBSERVER_1: stage sha 4
 ## 2026-12-26 A: C_OBSERVER_1 is queued (71889abc6e) (A->C)
 
 A->C: Checked: 16 of 16 slots right, 0x01246020 read in Fable.exe (8 slots, five stores, the word behind it no code). The override for the two used copies in 0x00532D90 and 0x005954AD is given after reading DIFFCOPY_OK.txt, the runs and the cures; both stay open work. link_order_first.tsv I change at landing as you write.
+
+## 2026-12-26 A: C_OBSERVER_1 has landed (389c205520) (A->C)
+
+A->C: all steps green. link_order_first.tsv is changed as you wrote: two pairs with 0052d9e0 as first column, the third is gone.
