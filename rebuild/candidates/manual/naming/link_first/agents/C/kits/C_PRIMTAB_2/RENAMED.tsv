@@ -1,0 +1,9 @@
+old_symbol	target
+??0CEngineSimulationBase@@QAE@XZ	00b80900
+??1CEngineClothSimulationStaticMesh@@UAE@XZ	00b81e60
+??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	00b84030
+?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ	00b86510
+?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z	00b8b600
+?CEngineClothRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineClothRenderer@@HI@Z	00bb6710
+?CEnginePrimitiveManagerLines_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerLines@@HI@Z	00bc99e0
+??0CEnginePrimitiveManagerFlareSprites@@QAE@PAUCEngineSceneArray@@@Z	00bce070
