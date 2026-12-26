@@ -134,10 +134,15 @@
 #include "engine/C2DExtentsI.h"
 #include "engine/CPixelFormat.h"
 #include "engine/CTexture.h"
+#pragma optimize("t", on)                                    // ~CSurface: the copy of its deleting destructor equals 0x0041C9C0
 #include "engine/CSurface.h"
+#pragma optimize("s", on)
 namespace std { template <> unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&); }   // out of line at 0x0042D131: declared, so this unit makes no copy of its own
 
-class CObjectAugmentationsDef : public CDefClassBase { };
+class CObjectAugmentationsDef : public CDefClassBase {
+public:
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CObjectAugmentationsDef", -1); }   // ?StatGetTypeName@CObjectAugmentationsDef@@SI?AVCCharString@@XZ (inline)
+};
 
 // Ego_r.pdb CEngineGraphic is 14 bytes (BankIndex +0, AnimStep +4, RenderSizeX +8, AdditiveAlpha +0xC, Type +0xD): packed in
 // retail (natural alignment would make it 16), and the by-value temporaries GetEngineGraphic returns sit at 2-mod-4 frame
@@ -168,17 +173,11 @@ class CAnimationEntry {
 public:
     long AnimIndex;                                                  // +0x00
 };
-class CAnimFilterBase {                                              // vtable 0x0122FFCC
-public:
-    virtual bool Accept(const CAnimationEntry* entry) const;         // 0x0041CCE4
-    virtual CAnimFilterBase* Clone() const;
-    ~CAnimFilterBase() { }
-};
-class CAnimFilterNoGroup : public CAnimFilterBase {                  // vtable 0x0122FFDC
-public:
-    virtual bool Accept(const CAnimationEntry* entry) const;         // 0x0041CD13
-    virtual CAnimFilterBase* Clone() const;                          // 0x00429A2F
-};
+#define FABLE_RETAIL_CANIMFILTER
+#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/CAnimFilterNoGroup.h"
+#pragma optimize("s", on)                                    // the size bodies in the header above end with optimize("", on)
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x005F0DC5 ?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z (was ?AssignAbilityPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KPAVCComponent@NUISystem@@@Z)
@@ -186,6 +185,7 @@ public:
 enum EWeaponClass { };
 class CWeaponDef : public CDefClassBase {
 public:
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CWeaponDef", -1); }   // ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (inline)
     unsigned char _pad_0x25[0x2c - sizeof(CDefClassBase)];
     EWeaponClass Class;                                              // +0x2c
 };
@@ -209,7 +209,7 @@ template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter fir
 #pragma auto_inline(off)
 template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CObjectAugmentationsDef"));
+    const CSubDefInfo* info = GetPSubDefInfo(CObjectAugmentationsDef::StatGetTypeName());
     if (info) {
         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);
@@ -219,7 +219,7 @@ template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<c
 }
 template <> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CWeaponDef"));
+    const CSubDefInfo* info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
     if (info) {
         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);

@@ -1,0 +1,5 @@
+# leaf ?Alloc@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CAnimComponentFollowingOnAnim@@QAE@XZ

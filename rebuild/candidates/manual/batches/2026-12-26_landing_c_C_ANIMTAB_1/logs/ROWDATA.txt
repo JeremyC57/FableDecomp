@@ -1,0 +1,1 @@
+ROWDATA C_ANIMTAB_1: 57 rows read, 389 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

@@ -8,28 +8,7 @@
 // Callees: none.
 // Shape: the inlined root constructor's IVRefCount = 1 store precedes the vtable store; the bases' own vtable stores are
 // dead and dropped (as the landed sibling CAnimComponentStrikeResponseAnim() 0x005DF900).
-// Layout: Ego_r.pdb CIVCountedPointeeBase {vptr, IVRefCount +4}, CAnimComponentBase adds nothing, then ComboStage +8,
-// ComboID +0xC (16 bytes). No engine header for these classes (local model).
-class CIVCountedPointeeBase {
-public:
-    unsigned long IVRefCount;                               // +0x04
-    CIVCountedPointeeBase() : IVRefCount(1) { }
-    virtual ~CIVCountedPointeeBase() { }
-};
-
-class CAnimComponentBase : public CIVCountedPointeeBase {
-public:
-    virtual ~CAnimComponentBase() { }
-};
-
-class CAnimComponentCombatComboChain : public CAnimComponentBase {   // vtable 0x012556E8
-public:
-    long ComboStage;                                        // +0x08
-    long ComboID;                                           // +0x0C
-    CAnimComponentCombatComboChain();
-    virtual ~CAnimComponentCombatComboChain();
-};
-
-CAnimComponentCombatComboChain::CAnimComponentCombatComboChain()
-{
-}
+// The body stands in the class (engine/CAnimComponentCombatComboChain.h). FableWin.pdb has the function behind its first user
+//   CAnimationEntry::StatRegisterClass, between the functions made on demand; in Fable.exe it stands among them too, before GetType 0x005DF6C0 and Alloc 0x005DF6D0.
+// Thin row: the file of Alloc 0x005DF6D0 makes the function.
+#include "../src/compiled/00/5d/CAnimComponentCombatComboChain_Alloc_005df6d0.cpp"

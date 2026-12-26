@@ -1,0 +1,9 @@
+# leaf ?AddCombinationIdles@?A0x31ba57cb@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+NEQ	NEQ	0041cce4	b,c	pickany	31	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimFrameInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CAnimInit@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterAnyGroup@@QAE@XZ
+EQ	EQ	00834cd0	b,c	pickany	31	31	n	y	??_GCAnimFilterAnyGroup@@UAEPAXI@Z

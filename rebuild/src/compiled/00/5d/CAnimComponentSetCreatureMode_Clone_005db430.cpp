@@ -1,10 +1,17 @@
-// Leaf: ?CAnimComponentSetCreatureMode_Clone@@YIPAVCAnimComponentSetCreatureMode@@PAV1@@Z
-#include "engine/CAnimComponentSetCreatureMode.h"  // retyped onto the PDB layout; byte parity re-verified
-typedef CAnimComponentSetCreatureMode* (__fastcall* CloneCreatureModeFn)(CAnimComponentSetCreatureMode*);
-CAnimComponentSetCreatureMode* __fastcall CAnimComponentSetCreatureMode_Clone(CAnimComponentSetCreatureMode* component)
+// CAnimComponentSetCreatureMode::Clone() const -- a fresh component from the virtual Alloc, then Mode copied
+// Leaf: ?Clone@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB430, thiscall; slot 5 of the class table 0x012557B0.
+// Name: Ego_r.pdb and FableWin.pdb. The row was a free function with a made-up name.
+// Callee: Alloc, slot 4, through the class table.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_ANIMCOMPONENT
+#include "fable_string.h"
+#include "engine/CAnimComponentSetCreatureMode.h"
+
+CAnimComponentBase* CAnimComponentSetCreatureMode::Clone() const
 {
-    CloneCreatureModeFn* vtable = (CloneCreatureModeFn*)component->__vftable;
-    CAnimComponentSetCreatureMode* copy = vtable[0x10 / 4](component);
-    *(long*)copy->Mode = *(long*)component->Mode;
-    return copy;
+    CAnimComponentSetCreatureMode* component = (CAnimComponentSetCreatureMode*)Alloc();
+    component->Mode = Mode;
+    return component;
 }

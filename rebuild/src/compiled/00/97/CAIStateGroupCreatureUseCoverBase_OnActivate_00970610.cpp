@@ -25,13 +25,8 @@
 #include "engine/CAIStateGroup_CreatureUseCoverBase.h"
 
 // CCharString: the shared fable_string.h class the retail CAIStateGroupBase branch includes (ctor 0x0099EBF0, dtor 0x0099EAE0).
-class CAnimFilterBase { public:                                // vtable 0x0122FFCC
-    virtual ~CAnimFilterBase() { }
-    virtual void v01();
-    virtual void v02();
-};
-struct CAnimFilterAnyGroup : CAnimFilterBase {          // vtable 0x0127261C
-};
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/CAnimFilterAnyGroup.h"
 class CThingCreatureBase { public:
     bool HasAnim(const CCharString& name, const CAnimFilterBase& filter) const;   // 0x00662C70
 };

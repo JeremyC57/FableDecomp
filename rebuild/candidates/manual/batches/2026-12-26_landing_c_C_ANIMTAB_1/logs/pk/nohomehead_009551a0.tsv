@@ -1,0 +1,5 @@
+??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+??1CCreatureAction_ThrowShotObject@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

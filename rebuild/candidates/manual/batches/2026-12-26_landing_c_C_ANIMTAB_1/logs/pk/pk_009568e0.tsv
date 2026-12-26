@@ -1,0 +1,4 @@
+# leaf ??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	009566c0	b,c	pickany	87	87	n	n	??0CCreatureAction_ThrowShotObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceThrowShotObjectVtable@?A0xed522ad3@@YAXPAXAAVCThingCreatureBase@@AAVCThing@@@Z

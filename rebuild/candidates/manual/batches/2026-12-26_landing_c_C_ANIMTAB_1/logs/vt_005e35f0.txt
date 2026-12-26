@@ -1,0 +1,5 @@
+005e35f0.obj ??_7CAnimComponentMap@@6B@ retail 01255878 slots 2 OK notes 0
+  0 OK 005e35f0 ??_ECAnimComponentMap@@UAEPAXI@Z ??_G bytes EQ (39)
+005e35f0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

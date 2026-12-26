@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_ThrowShotObject@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_ThrowShotObject@@QAE@ABV0@@Z
+EQ	EQ	009568e0	b,c	pickany	30	30	n	y	??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+# leaf ??0CAnimationEntry@@QAE@JJJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentTransitionInTime@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentFlags@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentDelayTime@@QAE@XZ

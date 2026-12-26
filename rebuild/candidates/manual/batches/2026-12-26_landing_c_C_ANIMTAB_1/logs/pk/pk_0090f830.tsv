@@ -1,0 +1,27 @@
+# leaf ?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	b,c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	00739db0	a2,b,c	pickany	19	19	n	y	??1CAnimFilterOfGroup@@UAE@XZ
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterAnyGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+EQ	EQ	008ab320	b	pickany	53	53	n	n	??1?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+EQ	EQ	008ab3d0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCModeSitFloor@NCreatureMode@@@@QAE@XZ
+EQ	EQ	008aa810	a,a2,b	pickany	11	11	y	y	?DeleteData@?$CCountedPointer@VCModeSitFloor@NCreatureMode@@@@SIXPAX@Z
+EQ	EQ	008aa9b0	b	pickany	25	25	n	n	??$?0VCModeSitFloor@NCreatureMode@@@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV?$CCountedPointer@VCModeSitFloor@NCreatureMode@@@@@Z
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ	EQ	00415dd0	b,c	pickany	25	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+EQ	EQ	00834cd0	b,c	pickany	31	31	n	y	??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+EQ	EQ	008ab380	b	pickany	78	78	n	n	??0?$CCountedPointer@VCModeSitFloor@NCreatureMode@@@@QAE@PAVCModeSitFloor@NCreatureMode@@@Z
+EQ	EQ	00404310	b,c	pickany	46	46	n	n	?GetCRC@CCharString@@QBEKXZ
+EQ	EQ	0073e8f0	a2,b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+EQ	EQ	0073e970	c	pickany	39	39	n	y	??_GCAnimFilterOfGroup@@UAEPAXI@Z
+EQ	EQ	008ac3c0	b,c	pickany	38	38	n	n	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+EQ	EQ	00740010	b,c	pickany	40	40	n	y	??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z

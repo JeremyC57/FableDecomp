@@ -1,0 +1,4 @@
+005df900 no-home debt copy changed: ??0CAnimComponentBase@@QAE@XZ
+005e0030 no-home debt copy changed: ??0CAnimComponentBase@@QAE@XZ
+005e0030 no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@XZ
+005e35f0 no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@XZ

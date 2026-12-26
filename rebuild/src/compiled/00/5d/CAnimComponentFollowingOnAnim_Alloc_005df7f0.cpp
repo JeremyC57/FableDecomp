@@ -1,3 +1,4 @@
+// Leaf: ?Alloc@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ
 // CAnimComponentFollowingOnAnim::Alloc() -- virtual factory: a fresh default-constructed component (ref count 1), or null when the allocation fails
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005DF7F0, vtable slot 4 of CAnimComponentFollowingOnAnim (0x01255788).
 // Callees: operator new @ 0x00BFEA1A (returns null on failure: the `test eax,eax` is the `new`
@@ -7,31 +8,14 @@
 // store is dead and dropped; the intermediate CAnimComponentBase adds only virtuals.
 // Member from engine/CAnimComponentFollowingOnAnim.h (PDB name); the -1 store after the vtable is the
 // CDefString member default constructor.
-class CDefString { public: long TablePos; CDefString() : TablePos(-1) { } };
-class CPersistContext; class CCharString; class CDataInputStream; class CDataOutputStream;
-
-class CIVCountedPointeeBase { public:                  // root: vptr + intrusive ref count
-    virtual void v0();
-    long m_refCount;                            // +0x04
-    CIVCountedPointeeBase() : m_refCount(1) { }
-};
-
-class CAnimComponentBase : public CIVCountedPointeeBase { public:
-    virtual void v1();
-    virtual long GetType() const;                                                // slot 2
-    virtual bool Initialise(CPersistContext& context, const CCharString& name);  // slot 3
-    virtual CAnimComponentBase* Alloc() const;                                   // slot 4
-    virtual CAnimComponentBase* Clone() const;                                   // slot 5
-    virtual void TransferBinaryIn(CDataInputStream& stream);                     // slot 6
-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;             // slot 7
-    virtual void SetDefaultValue();                                              // slot 8
-};
-
-class CAnimComponentFollowingOnAnim : public CAnimComponentBase { public:                // vtable 0x01255788
-    CDefString NextAnimName;                    // +0x08 TablePos = -1 (CDefString default constructor, inlined)
-    CAnimComponentFollowingOnAnim() { }
-    virtual CAnimComponentBase* Alloc() const;
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_ANIMCOMPONENT
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CAnimComponentFollowingOnAnim.h"
 
 CAnimComponentBase* CAnimComponentFollowingOnAnim::Alloc() const
 {

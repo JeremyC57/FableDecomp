@@ -1,0 +1,29 @@
+moves 26 expected 26
+
+MOVE	005db1d0	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db200	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db230	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db260	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db2c0	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db320	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db350	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db400	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db430	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005db460	rtti_identified	->	agree_pdb	1	?Clone@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005dbda0	rtti_identified	->	agree_pdb	1	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	005dbe30	rtti_identified	->	agree_pdb	1	?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	005df610	rtti_identified	->	agree_pdb	1	?Alloc@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005df650	rtti_identified	->	agree_pdb	1	?Alloc@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005df6d0	rtti_identified	->	agree_pdb	1	?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005df710	rtti_identified	->	agree_pdb	1	?Alloc@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005df840	rtti_identified	->	agree_pdb	1	?Alloc@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ
+MOVE	005e3040	split_fixable	->	agree_pdb	1	??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ
+MOVE	005e35f0	rtti_identified	->	agree_pdb	1	??_GCAnimComponentMap@@UAEPAXI@Z
+MOVE	00662ef0	split_fixable	->	agree_pdb	1	?GetRandomAnimFromNameWithFilter@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z
+MOVE	0073e190	rtti_identified	->	agree_pdb	1	??_GCAnimFilterOf3Groups@@UAEPAXI@Z
+MOVE	0073e1d0	agree_descriptive	->	agree_pdb	1	??RCAnimFilterOf3Groups@@UBE_NABVCAnimationEntry@@@Z
+MOVE	008ab9d0	split_fixable	->	agree_pdb	1	??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z
+MOVE	008d7ca0	split_fixable	->	agree_pdb	1	??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	01267bbc	split_fixable	->	agree_pdb	1	
+MOVE	0127261c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

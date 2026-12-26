@@ -1,0 +1,10 @@
+??0?$CDefPointer@VCCombatDialogueDef@@@@QAE@PAVCCombatDialogueDef@@@Z
+??0CAnimFilterAnyGroup@@QAE@XZ
+??0CAnimFilterBase@@QAE@XZ
+??1?$CDefPointer@VCCombatDialogueDef@@@@QAE@XZ
+??1CAnimFilterAnyGroup@@UAE@XZ
+??1CAnimFilterBase@@UAE@XZ
+??C?$CDefPointer@VCCombatDialogueDef@@@@QBEPAVCCombatDialogueDef@@XZ
+?Brain@CUseCoverView@@QBEPAVCAIBrain@@XZ
+?CreatureHasAnim@CUseCoverView@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z
+?GetCreature@CUseCoverView@@QBEPAVCThingCreatureBase@@XZ

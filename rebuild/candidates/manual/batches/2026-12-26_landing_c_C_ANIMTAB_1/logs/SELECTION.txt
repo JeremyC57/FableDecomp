@@ -1,0 +1,4 @@
+SELECTION_CHANGE 005df6b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAnimComponentCombatComboChain@@QAE@XZ
+SELECTION_CHANGE 005df900 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAnimComponentStrikeResponseAnim@@QAE@XZ
+SELECTION_CHANGE 008ac3c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+SELECTION_CHANGE summary: 57 rows measured, 54 unchanged, 3 changed, 0 not measured

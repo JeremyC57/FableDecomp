@@ -1,0 +1,11 @@
+??0?$CCountedPointer@UCModeSitBase@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@UCModeSitBase@@@@QAE@PAUCModeSitBase@@@Z
+??0CAnimFilterBase@@QAE@XZ
+??0CAnimFilterSit@@QAE@XZ
+??0CCountBlock@@QAE@PAX@Z
+??0CModeSitListen@@QAE@PBVCAIStateGroupBase@@ABVCCharString@@@Z
+??1?$CCountedPointer@UCModeSitBase@@@@QAE@XZ
+??1CAnimFilterBase@@QAE@XZ
+??1CAnimFilterOfGroup@@QAE@XZ
+??1CAnimFilterSit@@QAE@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ

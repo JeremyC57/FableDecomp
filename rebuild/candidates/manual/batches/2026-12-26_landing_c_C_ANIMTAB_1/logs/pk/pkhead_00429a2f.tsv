@@ -1,0 +1,5 @@
+# leaf ?Clone@CAnimFilterNoGroup@@UBEPAVCAnimFilterBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NEQ	NEQ	0041cce4	b,c	pickany	28	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterNoGroup@@QAE@XZ
+NEQ	NEQ	00429a45	b,c	pickany	28	29	n	y	??_GCAnimFilterNoGroup@@UAEPAXI@Z

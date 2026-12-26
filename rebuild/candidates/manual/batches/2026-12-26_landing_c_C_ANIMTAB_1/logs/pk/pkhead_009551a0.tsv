@@ -1,0 +1,8 @@
+# leaf ?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+EQ	EQ	009566c0	b,c	pickany	87	87	n	n	??0CCreatureAction_ThrowShotObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_ThrowShotObject@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ	EQ	009568e0	b,c	pickany	30	30	n	y	??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z

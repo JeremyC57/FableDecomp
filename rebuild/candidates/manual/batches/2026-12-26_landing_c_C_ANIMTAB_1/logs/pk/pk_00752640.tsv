@@ -1,0 +1,16 @@
+# leaf ?InitialiseHeadAnims@CTCLook@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	b,c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterNoGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterNoGroup@@UAE@XZ
+EQ	EQ	00429a45	b,c	pickany	29	29	n	y	??_GCAnimFilterNoGroup@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCAppearanceDef@@@@QBEPBVCAppearanceDef@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXXZ
+EQ	EQ	00754d30	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@PAVCCPPointerInfo@@@Z
+EQ	EQ	0073cc90	a2,b,c	pickany	8	8	n	y	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$IS_THING_ALIVE@VCThingCreatureBase@@@@YA_NABQAVCThingCreatureBase@@@Z
+EQ	EQ	0073d180	a,b,c	pickany	78	78	y	y	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ
+EQ	EQ	00754f10	a,b	pickany	72	72	y	y	??4?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEAAV0@ABV0@@Z

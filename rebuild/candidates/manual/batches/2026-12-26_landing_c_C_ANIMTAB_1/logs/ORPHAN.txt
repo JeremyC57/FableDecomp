@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13736 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 42027 landed candidate objects
+orphan check: preprocessor cache 44620 hits, 684 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41864 hits (3277 of them thin rows read from their unit), 163 compiled ($S/orphan_cache)
+  ??0CCreatureAction_SitDown@@QAE@PAVCThing@@PAVCAnimationEntry@@V?$CCountedPointer@UCModeSitBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeSitBase@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAE@XZ: 10 landed objects define or reference it, 0 not cleared
+  ??1CListMember_005e3040@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAnimFilterSit@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CModeSitListen@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCIVCountedPointeeBase_Derived_005e35f0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_CAnimComponentCombatComboChain@@YAPAVCAnimComponentCombatComboChain@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_CAnimComponentCombatRecoil@@YAPAVCAnimComponentCombatRecoil@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_CAnimComponentDelayTime@@YAPAVCAnimComponentDelayTime@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_CAnimComponentSetCreatureMode@@YAPAVCAnimComponentSetCreatureMode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_CAnimComponentTransitionInTime@@YAPAVCAnimComponentTransitionInTime@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@OuterAlloc@@QAEXPAUPair@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRandomAnimFromNameWithFilter@CThing@@QAEPAVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset_Methods@@QAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

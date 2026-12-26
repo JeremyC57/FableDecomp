@@ -1,0 +1,8 @@
+# leaf ??0CAnimComponentCombatComboChain@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimComponentBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentBase@@QAE@XZ
+EQ	EQ	005df5d0	b,c	pickany	31	31	n	n	??_GCAnimComponentBase@@UAEPAXI@Z
+NEQ	NEQ	005dff30	b,c	pickany	30	31	n	y	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z

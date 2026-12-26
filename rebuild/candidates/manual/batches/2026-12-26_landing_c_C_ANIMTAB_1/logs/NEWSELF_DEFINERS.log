@@ -1,0 +1,42 @@
+orphan check: 37 symbols to census (--symbols)
+orphan check: operator ??RCAnimFilterOf3Groups@@UBE_NABVCAnimationEntry@@@Z: 18 class-token rows, 1 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 34292 landed candidate objects
+orphan check: preprocessor cache 36380 hits, 15 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34290 hits (2086 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ??0CAnimComponentCombatComboChain@@QAE@XZ: 12 landed objects define or reference it, 12 not cleared
+  ??0CAnimComponentStrikeResponseAnim@@QAE@XZ: 12 landed objects define or reference it, 12 not cleared
+  ??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z: 8 landed objects define or reference it, 8 not cleared
+  ??0CAnimationEntry@@QAE@ABV0@J@Z: 8 landed objects define or reference it, 8 not cleared
+  ??0CCreatureAction_ThrowShotObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ: 10 landed objects define or reference it, 10 not cleared
+  ??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??RCAnimFilterOf3Groups@@UBE_NABVCAnimationEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAnimComponentMap@@UAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z: 12 landed objects define or reference it, 12 not cleared
+  ??_GCAnimFilterOf3Groups@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Alloc@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Alloc@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Alloc@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Alloc@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Alloc@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ: 12 landed objects define or reference it, 12 not cleared
+  ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ: 25 landed objects define or reference it, 25 not cleared
+  ?Clone@CCreatureAction_ThrowShotObject@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared

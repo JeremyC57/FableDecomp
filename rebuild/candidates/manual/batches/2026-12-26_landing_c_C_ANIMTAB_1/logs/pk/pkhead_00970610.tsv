@@ -1,0 +1,13 @@
+# leaf ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+NEQ	NEQ	0041cce4	b,c	pickany	31	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CUseCoverView@@QBEPAVCAIBrain@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CUseCoverView@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?CreatureHasAnim@CUseCoverView@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CDefPointer@VCCombatDialogueDef@@@@QAE@PAVCCombatDialogueDef@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$CDefPointer@VCCombatDialogueDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCCombatDialogueDef@@@@QBEPAVCCombatDialogueDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterAnyGroup@@QAE@XZ
+EQ	EQ	00834cd0	b,c	pickany	31	31	n	y	??_GCAnimFilterAnyGroup@@UAEPAXI@Z

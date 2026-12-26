@@ -1,0 +1,8 @@
+selection	2	2	same
+size	28	28	same
+value	0	0	same
+bytes	c2b4c5c4ddbb222e82eca3f6510affccf0b88256	c2b4c5c4ddbb222e82eca3f6510affccf0b88256	same
+relocs	2	2	same
+  reloc	+f	type 6	??_7CAnimComponentStrikeResponseAnim@@6B@
+  reloc	+14	type 20	??0CCharString@@QAE@XZ
+IDENTICAL

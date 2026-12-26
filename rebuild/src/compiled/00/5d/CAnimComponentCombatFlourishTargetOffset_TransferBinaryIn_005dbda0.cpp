@@ -12,17 +12,16 @@
 // vector is assigned straight from the call (an unnamed temporary: the copy reads through the returned
 // pointer in eax) to the unaligned TargetOffsetVector_X/_Y (+0x09/+0x0d, pack 1) viewed as a C2DVector; a
 // named local re-reads the frame and moves `this` from edi to ebp. `this` is the PDB header layout.
-// Leaf: TransferBinaryIn
+// Leaf: ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z
 #include "fable_compiler.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_ANIMCOMPONENT
+#include "fable_string.h"
 #include "engine/CAnimComponentCombatFlourishTargetOffset.h"
 
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
-
-class C2DVector { public:
-    float X, Y;
-    C2DVector() {}                              // non-POD: returned through a hidden pointer
-};
 
 class CDataInputStream { friend class CMemoryDataInputStream;
     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
@@ -52,15 +51,10 @@ class CMemoryDataInputStream : public CDataInputStream { public:
     }
 };
 
-struct CAnimComponentCombatFlourishTargetOffset_Methods : CAnimComponentCombatFlourishTargetOffset {
-    C2DVector& TargetOffsetVector() { return *(C2DVector*)&TargetOffsetVector_X; }
-    void TransferBinaryIn(CMemoryDataInputStream& stream);
-};
-
-void CAnimComponentCombatFlourishTargetOffset_Methods::TransferBinaryIn(CMemoryDataInputStream& stream)
+void CAnimComponentCombatFlourishTargetOffset::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
     unsigned char targetOffset;
     stream.Read(&targetOffset, 1);
     TargetOffset = targetOffset != 0;
-    TargetOffsetVector() = stream.ReadC2DVector();
+    TargetOffsetVector = stream.ReadC2DVector();
 }

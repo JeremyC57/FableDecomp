@@ -1,5 +1,5 @@
 // NCreatureMode::CModeThunderLightningStorm::~CModeThunderLightningStorm() -- release the hit-thing list, the storm def, the three effect pointers and both lightning-beam emitter lists, destroy the filter, then the stand base
-// Leaf: ??1CModeThunderLightningStorm
+// Leaf: ??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00742930, 234 bytes, `ret` by tail jump to ~CModeStandBase @ 0x0073D860.
 // Callees: the element destructors through vtable slot 0 (`push 0 ; call [eax]`: the virtual destructor of each
@@ -27,23 +27,13 @@ class CThing;
 #include "engine/CIntelligentPointer.h"
 
 
-class CCharString {
-public:
-    void* PStringData;
-    ~CCharString();                                         // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "fable_string.h"
+#include "engine/CAnimFilterOfGroup.h"
 
-class CAnimFilterBase {                                     // vtable 0x0122FFCC
-public:
-    virtual void v00();
-    ~CAnimFilterBase() { }
-};
 
-class CAnimFilterOfGroup : public CAnimFilterBase {         // 12 bytes; its own vtable is not re-stored
-public:
-    CCharString   Group;                                    // +0x04
-    unsigned long GroupCRC;                                 // +0x08
-};
 
 class CDefPointeeBase {
 public:
