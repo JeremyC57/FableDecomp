@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	?CThingPhysicalSwitch_del@@YIXPAX@Z	004c73b0	00529ca0	respell_batch C_THINGTAB_1: every binder of this spelling is respelt (00529ca0)
+delete	?DeleteHelper@CThingBuilding@@QAEXXZ	004c73b0	005299a0	respell_batch C_THINGTAB_1: every binder of this spelling is respelt (005299a0)
+delete	?Destroy@CThingMarker@@QAEXXZ	00838a00	00529c30	respell_batch C_THINGTAB_1: every binder of this spelling is respelt (00529c30)
+delete	?FreeSelf@CThingMarker@@QAEXXZ	004c73b0	00529c30	respell_batch C_THINGTAB_1: every binder of this spelling is respelt (00529c30)
+delete	?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z	00529ad0	00529ab0	respell_batch C_THINGTAB_1: every binder of this spelling is respelt (00529ab0)
+delete	?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z	004c73b0	00529ab0	respell_batch C_THINGTAB_1: every binder of this spelling is respelt (00529ab0)
+add	??_GCThingBuilding@@UAEPAXI@Z	005299a0	005299a0	respell_batch C_THINGTAB_1: the PDB spelling, bound by 005299a0
+add	??_GCThingHolySite@@UAEPAXI@Z	00529ab0	00529ab0	respell_batch C_THINGTAB_1: the PDB spelling, bound by 00529ab0
+add	??1CThingHolySite@@UAE@XZ	00529ad0	00529ab0	respell_batch C_THINGTAB_1: the PDB spelling, bound by 00529ab0
+add	?ModifyHealth@CThingMarker@@UAEXM_N@Z	00529c20	00529c20	respell_batch C_THINGTAB_1: the PDB spelling, bound by 00529c20
+add	??_GCThingMarker@@UAEPAXI@Z	00529c30	00529c30	respell_batch C_THINGTAB_1: the PDB spelling, bound by 00529c30
+add	??_GCThingPhysicalSwitch@@UAEPAXI@Z	00529ca0	00529ca0	respell_batch C_THINGTAB_1: the PDB spelling, bound by 00529ca0
+add	?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z	0082d1d0	0082d1d0	respell_batch C_THINGTAB_1: the PDB spelling, bound by 0082d1d0

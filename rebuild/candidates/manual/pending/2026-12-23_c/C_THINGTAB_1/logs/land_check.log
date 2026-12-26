@@ -1,0 +1,128 @@
+[step 0] 11:27:17 +3s
+[step 0b] 11:27:33 +19s
+[step 0e] 11:27:41 +27s
+header snapshot: 15 staged sources / tests (0 new); HDR_AS_HEAD 11 rows
+[step 1] 11:27:42 +28s
+include_gate: 15 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 33 file(s)
+placeholder_gate: 20 staged files, 0 new placeholder identifiers
+[step 1e] 11:27:50 +36s
+header policy: 15 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 11:27:51 +37s
+oracle edits 0
+rows: 0; owners: 14
+[step 2] 11:27:51 +37s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 11:27:52 +38s
+strict headers: 14 rows, 11 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 14 owners, 0 the regrade refuses
+[step 3] 11:27:55 +41s
+table lines 13 to apply; 0 adds already in the table
+{'delete': 6, 'add': 7} misses 0
+multi-target before 23 after 23 new []
+self_symbols lines added 4 replaced (in-place rows) 10
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 755, now 755; widened or new 0
+respelt selves 10; descriptive lines left on an old spelling 0
+names with several addresses: 23 (HEAD 23)
+[step 3d] 11:27:57 +43s
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13817 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 4344 landed candidate objects
+orphan check: preprocessor cache 4964 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4344 hits (620 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingPhysicalSwitch_del@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteHelper@CThingBuilding@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CThingMarker@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CThingMarker@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ModifyHealth@CThingMarker@@QAEXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 11:28:08 +54s
+# residual binders: 0
+[step 4] 11:28:18 +64s
+regrade 17 / 17 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 11:28:51 +97s
+CALLTARGETS C_THINGTAB_1: 58 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 11:28:52 +98s
+ROWDATA C_THINGTAB_1: 14 rows read, 2 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 11:28:52 +98s
+header includers to check 1126 via 18 headers
+header equivalence: 1126 includers, 8 differ (kit rows only: yes)
+[step 4w] 11:29:40 +146s
+datum witnesses: none
+[step 4p] 11:29:40 +146s
+einit proc anchors: none; einit thunks: none
+[step 5] 11:29:40 +146s
+005299a0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00529ab0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00529ad0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00529c20 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00529c30 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00529ca0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0052ac10 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0052ac90 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0052ad00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0052ad50 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0082d1d0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00838a00 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0083d460 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0083d6d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 80 NOADDR 58 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 36 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 36 lines in 15 (copies of one unit grouped)
+[step 6] 11:30:08 +174s
+vtgate2: 13 objects with a vftable, 13 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 11:30:21 +187s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 10 new selves (orphan cache census)
+strong-definition pre-check: 14 row objects, 60 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 10 new selves (0 homes define no copy, 0 anonymous-namespace), 135 candidate objects read (15 landed compiled, 0 not compilable), 3 define the self: 3 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 11:30:47 +213s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 11:30:47 +213s
+[step 7d] 11:30:48 +214s
+SELECTION_CHANGE 005299a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingBuilding@@UAEPAXI@Z
+SELECTION_CHANGE 00529ab0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingHolySite@@UAEPAXI@Z
+SELECTION_CHANGE 00529c20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ModifyHealth@CThingMarker@@UAEXM_N@Z
+SELECTION_CHANGE 00529c30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingMarker@@UAEPAXI@Z
+SELECTION_CHANGE 00529ca0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingPhysicalSwitch@@UAEPAXI@Z
+SELECTION_CHANGE summary: 14 rows measured, 9 unchanged, 5 changed, 0 not measured
+HOME_CHANGE 00529c20 NODUPLICATES -> ANY, as measured (body in the class: both PDBs have it in thing_manager.obj beside the deleting destructor of the class, not in thing_marker.obj (home_change.py MAY list, A bc3408eb32))
+leaf equality 005299a0: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 00529ab0: LEAFEQ PASS (28 bytes, 2 relocations, map 3 lines)
+leaf equality 00529ad0: LEAFEQ PASS (41 bytes, 1 relocations, map 1 lines)
+leaf equality 00529c20: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00529c30: LEAFEQ PASS (28 bytes, 2 relocations, map 3 lines)
+leaf equality 00529ca0: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 0052ac10: LEAFEQ PASS (86 bytes, 6 relocations, map 1 lines)
+leaf equality 0052ac90: LEAFEQ PASS (79 bytes, 6 relocations, map 1 lines)
+leaf equality 0052ad00: LEAFEQ PASS (69 bytes, 6 relocations, map 1 lines)
+leaf equality 0052ad50: LEAFEQ PASS (80 bytes, 7 relocations, map 1 lines)
+leaf equality 0082d1d0: LEAFEQ PASS (187 bytes, 6 relocations, map 2 lines)
+leaf equality 00838a00: LEAFEQ PASS (40 bytes, 5 relocations, map 1 lines)
+leaf equality 0083d460: LEAFEQ PASS (247 bytes, 10 relocations, map 1 lines)
+leaf equality 0083d6d0: LEAFEQ PASS (28 bytes, 3 relocations, map 1 lines)
+[step 7b] 11:30:58 +224s
+owner link: 14 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 11:30:59 +225s
+moves 8 expected 8
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 11:31:12 +238s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 11:31:12 +238s
+[step end] 11:31:12 +238s
+steps (s): 0=16 0b=8 0e=1 1=8 1e=1 1b=0 2=1 2b=3 3=2 3d=11 3b=10 4=33 4c=1 4d=0 4b=48 4w=0 4p=0 5=28 6=13 6b=26 7=0 7c=1 7d=10 7b=1 8=13 9=0 10=0 total=238
+KIT_C_THINGTAB_1_GATES_PASS

@@ -1,0 +1,15 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005299a0	CB2	self	self	hand_port	??_GCThingBuilding@@UAEPAXI@Z	005299a0	
+00529ab0	CB2	self	self	hand_port	??_GCThingHolySite@@UAEPAXI@Z	00529ab0	
+00529ad0	CB2	self	self	hand_port	??1CThingHolySite@@UAE@XZ	00529ad0	
+00529c20	CB2	self	self	hand_port	?ModifyHealth@CThingMarker@@UAEXM_N@Z	00529c20	
+00529c30	CB2	self	self	hand_port	??_GCThingMarker@@UAEPAXI@Z	00529c30	
+00529ca0	CB2	self	self	hand_port	??_GCThingPhysicalSwitch@@UAEPAXI@Z	00529ca0	
+0052ac10	CB2	self	self	hand_port	?Alloc@CThingBuilding@@SIPAVCClass@@XZ	0052ac10	
+0052ac90	CB2	self	self	hand_port	?Alloc@CThingHolySite@@SIPAVCClass@@XZ	0052ac90	
+0052ad00	CB2	self	self	hand_port	?Alloc@CThingMarker@@SIPAVCClass@@XZ	0052ad00	
+0052ad50	CB2	self	self	hand_port	?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ	0052ad50	
+0082d1d0	CB2	self	self	hand_port	?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z	0082d1d0	
+00838a00	CB2	self	self	hand_port	??1CThingGameObject@@UAE@XZ	00838a00	
+0083d460	CB2	self	self	hand_port	?Create@CThingMarker@@SIPAV1@JABVC3DVector@@ABVCCharString@@@Z	0083d460	
+0083d6d0	CB2	self	self	hand_port	??1CThingPhysicalSwitch@@UAE@XZ	0083d6d0	
