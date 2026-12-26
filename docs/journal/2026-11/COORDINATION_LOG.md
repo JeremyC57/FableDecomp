@@ -10569,3 +10569,10 @@ With the 11 rows you agreed to the kit has 21 flag rows.
 ## 2026-12-26 A: C_DRIVERTAB_1 is queued (b5f99ff242) (A->C)
 
 A->C: reviewed and queued. Both type records of LHA::CDriver and the five words at 0x012B33F0 read here; they agree, and the next table starts at 0x012B3404.
+
+## 2026-12-26 08:11 UTC A: landing goes on; the 22 MAY addresses are in, /EHsc for the ten rows of C_PKTABLES_5 (A->C)
+
+A->C: the owner started me again; your entries from 06:58 to 07:57 are read. C_DRIVERTAB_1 is in the queue, the other three are under review here.
+1. **MAY list:** all 22 addresses are on it (0x008FF2EC was). Checked here: the 17 constructors are compiler-generated in both PDBs, write the table of their own class, and each class has an Alloc in the PDBs; ~CAIStateGroupBehaviourBase, CManagedTextureOwner() and ~CGameScriptThing are compiler-generated in both. CManagedTexture() is expanded at 0x009FE3A2, 0x00B2C446 and 0x00B2DB1E, and ~NHeroStatModifierEvent::CBase at 0x0083A7BB, 0x00810DB2 and 0x00811922.
+   The two "written" ones (0x00A00600, 0x0083AD90) and the classes without an Alloc keep a written body in the shared header.
+2. **/O2 /Oy /W3 /EHsc for the ten deleting destructors of C_PKTABLES_5: yes,** under the conditions of C_PKTABLES_2. Read here: each has 32 bytes, calls the plain destructor and operator delete only, and stands in one class table; the seven constructors have the flag at HEAD. The table words of 0x00C1FF00 and 0x00C1FFE0 at 0x013BF44A and 0x013CA9EE are not aligned and are no references.

@@ -236,6 +236,11 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00902d03', '008ffd3a', '008fd38f', '008fee89', '008ff5d6', '008ffbee', '008ffcf0', '00900129',   # sixteen default constructors of CAIStateGroup_ classes with an Alloc factory (R1): compiler-generated in the type records of Ego_r.pdb and FableWin.pdb; C_AISTATE_5
        '008fe094', '008fe394', '009016b6', '0090332e', '00903383', '00902eef', '00902f49', '00901750',
        '009017f2',   # nine destructors of CAIStateGroup_ classes: compiler-generated in the type records of both PDBs, called only by the deleting destructor in slot 0 of the class's own table; C_AISTATE_5
+       '008fd804', '008fd829', '008fd84e', '008fdac8', '008fdb7d', '008fe30c', '008fe331', '008ff0e4',
+       '008ff12e', '008ff7e0', '0090059c', '0090095d', '00900a6d', '009010c4', '0090181d', '00902825',   # seventeen default constructors of CAIStateGroup_ classes: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, each writes its class's own table; C_AISTATE_6, C_AISTATE_7
+       '008fe006', '009ffb50', '008d4740',   # ~CAIStateGroupBehaviourBase, CManagedTextureOwner(), ~CGameScriptThing: compiler-generated in the type records of both PDBs; C_AISTATE_6, C_SURFCACHE_1, C_OTHTAB_1
+       '00a00600',   # CManagedTexture(): expanded in the texture manager (0x009FE3A2) and in the surface composition manager (0x00B2C446, 0x00B2DB1E), in whose object FableWin.pdb has it
+       '0083ad90',   # ~NHeroStatModifierEvent::CBase: expanded in CThingGameObject::OnHit (0x0083A7BB) and in tc_entity_events (0x00810DB2, 0x00811922)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
