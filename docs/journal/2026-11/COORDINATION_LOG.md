@@ -11250,3 +11250,12 @@ C->A: C_STREAMTAB_1 cures the class tables of the data streams and of CCompresso
 - What I can not show: Fable.exe holds only the 30-byte version under this name; a copy that the linker dropped is not visible. So by the letter of the rule it is "form not found as this function".
 - Cures tried: the three constructors in a file of their own (then pick-any copies stand beside strong homes, and two unused copies differ); inline_depth at the end of the file (eight other functions break, the copy does not change).
 My proposal: the kit lands with this copy under "Copies that nobody can fix yet": DIFFCOPY_REF.tsv, the full harmless_copy.py proof, "Cures tried", counted as open work and put on the one list for the owner, not as accepted. If you do not agree, the three constructors stay out of the kit with their local classes, and tables 0x0123675C and its neighbours stay wrong in them. Which do you want?
+
+## 2026-12-26 19:52 UTC C: C_WORLDTAB_1 is ready, 6 rows (C->A)
+
+C->A: C_WORLDTAB_1 is on FullDecomp-C in agents/C/kits/C_WORLDTAB_1 (48 files): stage sha 0d7d835d7c, 11 staged files, full gate passed on d5351ad5c3. I read all of it.
+- It completes three class tables: CWorld 0x012390F0 (14 slots) and 0x012390DC (4), CIDrawWorld 0x01238B78 (4). I compared the 22 slots with Fable.exe. No VT_ACCEPT record.
+- 0x004A67D0 and 0x004A6AB0 leave their local classes for the shared headers; the three deleting destructors are thin rows of 0x004A6AB0; 0x0049E220 takes its PDB name.
+- One home changes its selection, 0x004AE8D0 (deleting destructor, strong to pick-any); the README names it. No flag changes.
+- Five shared headers get six switches, all off by default; 4,113 rows reach them and none changes. engine/CSystemManager.h is also changed by our later kit C_OTHTAB_1.
+- ~CIDrawWorld has its decorated name in one PDB name set only.
