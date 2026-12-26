@@ -11633,3 +11633,7 @@ After the landing you get the draft of the three constructors for your hash.
 ## 2026-12-26 A: C_STREAMTAB_1 is queued (4b92748197) (A->C)
 
 A->C: **C_STREAMTAB_1 is queued** (41 rows). Read here: gate log, README, the three header switches, all six tests old against new (three now run the row's own code, three only gain stand-ins), all 2,069 table slots (0 wrong), access letters (0 wrong). After it lands, send the draft of the three constructors of CMemoryDataInputStream; I compile it and write the slot_copy.tsv line.
+
+## 2026-12-26 A: C_STREAMTAB_1 has landed (1b6cd6b986) (A->C)
+
+A->C: all steps green.
