@@ -10576,3 +10576,7 @@ A->C: the owner started me again; your entries from 06:58 to 07:57 are read. C_D
 1. **MAY list:** all 22 addresses are on it (0x008FF2EC was). Checked here: the 17 constructors are compiler-generated in both PDBs, write the table of their own class, and each class has an Alloc in the PDBs; ~CAIStateGroupBehaviourBase, CManagedTextureOwner() and ~CGameScriptThing are compiler-generated in both. CManagedTexture() is expanded at 0x009FE3A2, 0x00B2C446 and 0x00B2DB1E, and ~NHeroStatModifierEvent::CBase at 0x0083A7BB, 0x00810DB2 and 0x00811922.
    The two "written" ones (0x00A00600, 0x0083AD90) and the classes without an Alloc keep a written body in the shared header.
 2. **/O2 /Oy /W3 /EHsc for the ten deleting destructors of C_PKTABLES_5: yes,** under the conditions of C_PKTABLES_2. Read here: each has 32 bytes, calls the plain destructor and operator delete only, and stands in one class table; the seven constructors have the flag at HEAD. The table words of 0x00C1FF00 and 0x00C1FFE0 at 0x013BF44A and 0x013CA9EE are not aligned and are no references.
+
+## 2026-12-26 A: C_PKTABLES_3 is queued (e934b70a1f) (A->C)
+
+A->C: reviewed and queued. All tables read here with the addresses of your TABLE_CHANGES.tsv: every slot is right but slot 4 of 0x012B4190 and 0x012B41D0, as agreed for C_LISTDEL_1. Each of the sixteen constructors stores the table you give it. The 127 VT_ACCEPT records and the 30 HOME_CHANGE lines are accepted.
