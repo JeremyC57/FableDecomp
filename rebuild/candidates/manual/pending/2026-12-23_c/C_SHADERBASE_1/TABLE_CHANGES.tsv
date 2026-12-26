@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??_GCShaderBase@@UAEPAXI@Z	00987d10	00987d10	respell_batch C_SHADERBASE_1: every binder of this spelling is respelt (00987d10)
+delete	?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0	respell_batch C_SHADERBASE_1: every binder of this spelling is respelt (00b6cab0)
+delete	?SetSize@CBridgeVertexBufferMethods@@QAEXJPAUCBridgeVertexBufferResult@@@Z	00b6cd10	00b6ccf0	respell_batch C_SHADERBASE_1: every binder of this spelling is respelt (00b6ccf0)
+add	??_GCShaderBase@@MAEPAXI@Z	00987d10	00987d10	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00987d10
+add	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009d9a30	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 009d9a30
+add	??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z	00b5a1d0	00b5a1d0	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b5a1d0
+add	??1CEngineLandscapeRenderer@@UAE@XZ	00b67920	00b67920	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b67920
+add	?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ	00b6c980	00b6c980	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b6c980
+add	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b6ca10	00b6ca10	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b6ca10
+add	??_GCEngineLandscapeRenderer@@UAEPAXI@Z	00b6cab0	00b6cab0	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b6cab0
+add	?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z	00b6ccf0	00b6ccf0	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b6ccf0
+add	?resize@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXIABVCTVertexLandscapeBackground@@@Z	00b6cd10	00b6ccf0	respell_batch C_SHADERBASE_1: the PDB spelling, bound by 00b6ccf0
+delete	??_ECShaderBase@@UAEPAXI@Z	00987d10	009d9a30	C_SHADERBASE_1: the destructor is protected in both PDBs, so the slot name has the letter M; every binder is respelt (009d9a30)
+add	??_ECShaderBase@@MAEPAXI@Z	00987d10	009d9a30	C_SHADERBASE_1: the second name of ??_GCShaderBase@@MAEPAXI@Z, bound by 009d9a30

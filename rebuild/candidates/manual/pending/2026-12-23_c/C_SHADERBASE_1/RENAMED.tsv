@@ -1,0 +1,6 @@
+old_symbol	target
+??_GCShaderBase@@UAEPAXI@Z	00987d10
+?CLandscapePatchTesselator_GetSizeOfVertex@@YIHXZ	00b6c980
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ	00b6ca10
+?ScalarDeletingDestructor@CEngineLandscapeRenderer@@QAEPAXI@Z	00b6cab0
+?SetBridgeVertexBufferSize@CLandscapePatchTesselator_Methods@@QAEXJ@Z	00b6ccf0
