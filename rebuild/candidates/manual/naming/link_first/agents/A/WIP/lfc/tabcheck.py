@@ -11,7 +11,7 @@ def rd(v,l=4):
 def names(f,m,over):
     for l in open(f,errors='replace'):
         p=l.rstrip('\n').split('\t')
-        if len(p)>1 and re.fullmatch('0[01][0-9a-f]{6}',p[0].lower()):
+        if len(p)>1 and re.fullmatch('0[01][0-9a-f]{6}',p[0].lower()) and not any(x.startswith('Unwind@') for x in p[2:]):   # an unwind row carries its parent's name, it is no home (2026-12-26)
             m.setdefault(p[1],set()).add(int(p[0],16))
 home={}; names(K+'/SELF_SYMBOLS.tsv',home,1); kitrows={x for v in home.values() for x in v}
 h2={}; names(W+'/rebuild/oracles/self_symbols.tsv',h2,1)
