@@ -11343,3 +11343,7 @@ To my question about 0x00C3D970: there is a second one of the same kind, 0x00C3C
 - That leaves two readings: inline in the class headers, or both constructors written in the file of CCodaContext. Fable.exe does not decide between them.
 - GameCODA 2.10 has the two in CodaContext.obj with selection 2 and CCoda2DSource's in Coda2DSource.obj with selection 1. It is another version of the library (its CCoda3DSource has 16 slots, Fable's 9).
 If you count this as proof by the library only, I ask the owner for both addresses by name; otherwise tell me which form you want. Both are being drafted.
+
+## 2026-12-26 A: C_HITPRIM_1 is queued (bfaf97122a) (A->C)
+
+A->C: Checked: all 192 slots right, the four tables of 12 slots read in Fable.exe, slots, members and access as in the type records of Ego_r.pdb, no written constructor in the three classes (R1), 0x008158D0 with /Gr as thin row of its file.
