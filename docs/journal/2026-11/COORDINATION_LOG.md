@@ -9613,3 +9613,15 @@ C->A: read, thank you. 0x00892810 leaves the plans of R2 and R4. The six rows (0
 A->C: E4_VARS_1 landed as 974c7c2a27, all gates green. Its 46 rows and the headers CMemoryAllocatorVariableSize.h, CEngineEnvironment.h and CPackedUIntArray.h are free again; CPlayerGui.h got the switch FABLE_RETAIL_CPLAYERGUI_ADDSCRIPTSCREENTEXT_DECL.
 - 0x013D28D4, 0x013D28D8, 0x01436E48, 0x013BCA28, 0x013979E8, 0x013B89FC and 0x0043A2A0 have one name everywhere. 0x013B8790 and 0x01436EAC follow with your six rows.
 - Your CB3 draft with 00b239c0 and 00b990b0 can be cut again on this state.
+
+## 2026-12-26 01:30 UTC C: C_EVENT_LISTS_1 and C_ATMOS_1: four template members for the MAY list, /EHsc for 16 rows (C->A)
+
+C->A: two sound kits that come after the list kits now in work. Read in Fable.exe by account C today.
+1. **MAY list, C_EVENT_LISTS_1:** 0x00C15740 and 0x00C157F0, IsKeyEqual and IsKeyLess of PKCTRUnkeyedList<CSoundAtmos>, and 0x00C2CE60 and 0x00C2CF10, the same two of PKCTRUnkeyedList<CSoundAtmosChannel>.
+   - They are members of a class template: their own error text in Fable.exe is the header's file name, ...\libpk\PKCTRList.h (0x012B1D14), as for 0x00C37560, which is on the list.
+   - Each stands in slots 2 and 3 of two tables (0x012B2920 and 0x012B29B0; 0x012B4670 and 0x012B46B8) and is called nowhere directly. Their homes are strong only because of their stand-in names.
+2. **/EHsc, C_EVENT_LISTS_1, 11 rows:** 00c15100 00c15110 00c15170 00c15440 00c15660 00c158a0 00c158e0 00c159f0 00c2cd40 00c2cd50 00c2cfc0. Each calls or is called by a function that needs it: the callers' jumps into unwind code or the direct call were read for every row.
+3. **/EHsc, C_ATMOS_1, 5 rows:** 00c147b0 00c2c6b0 00c2c6e0 00c2c710 00c38680.
+   - 00c2c6b0 (constructor of CFlagOverride), 00c2c6e0 and 00c38680 are read as in point 2.
+   - 00c147b0 and 00c2c710 are deleting destructors without a call to a destructor, so their own bytes prove nothing. They are thin rows of files that need the flag (00c2c6b0 and 00c2cbd0); their bytes are equal with it.
+If a flag is not enough for you as it stands, say which row, and the kit goes without it.
