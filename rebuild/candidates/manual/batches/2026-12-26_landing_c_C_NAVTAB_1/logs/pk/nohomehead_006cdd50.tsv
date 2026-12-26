@@ -1,0 +1,15 @@
+??$GetInterface@UCTCCreatureNavigation_Retail@@@CThingCreatureBase@@QAE_NPAPAUCTCCreatureNavigation_Retail@@J@Z
+??0_List_iterator@@QAE@ABU0@@Z
+??0_List_iterator@@QAE@PAU_List_node@@@Z
+??1CNavigatorExternalInterface@@UAE@XZ
+??8_List_iterator@@QBE_NABU0@@Z
+??9_List_iterator@@QBE_NABU0@@Z
+??D_List_iterator@@QBEAAPAUCNavigatorObstacles@@XZ
+??E_List_iterator@@QAEAAU0@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+?Find@@YA?AU_List_iterator@@U1@0ABQAUCNavigatorObstacles@@@Z
+?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAUCNavigatorObstacles@@XZ
+?HasTC@CThingCreatureBase@@QBEKJ@Z
+?begin@CObstaclesList@@QAE?AU_List_iterator@@XZ
+?end@CObstaclesList@@QAE?AU_List_iterator@@XZ
+?erase@CObstaclesList@@QAE?AU_List_iterator@@U2@@Z

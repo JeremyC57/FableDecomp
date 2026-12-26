@@ -1,0 +1,3 @@
+00a76580.obj : error LNK2005: "public: __thiscall CANavQuadTreeNode::CANavQuadTreeNode(class C2DVector const &,unsigned char,unsigned char)" (??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z) already defined in 00a76370.obj
+00a7d900.obj : error LNK2005: "public: __thiscall CNavQuadTreeNode::CNavQuadTreeNode(class C2DVector const &,unsigned char,unsigned char,class CAFile &)" (??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z) already defined in 00a76580.obj
+0049b7d0.obj : error LNK2005: "public: __thiscall CProgressDisplay::CProgressDisplay(void)" (??0CProgressDisplay@@QAE@XZ) already defined in 00499ce0.obj

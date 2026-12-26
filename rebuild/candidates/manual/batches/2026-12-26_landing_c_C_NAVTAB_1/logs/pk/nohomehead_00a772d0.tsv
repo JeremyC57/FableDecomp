@@ -1,0 +1,9 @@
+??0?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ
+??0C2DVector@@QAE@ABV0@@Z
+??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE_N1@Z
+??0CRegionIterator@@QAE@PAUSRegionNode@@@Z
+??DCRegionIterator@@QBEAAVCNavRegion@@XZ
+??ECRegionIterator@@QAEAAU0@XZ
+??FCRegionIterator@@QAEAAU0@XZ
+?advance@@YAXAAUCRegionIterator@@J@Z
+?begin@CRegionList@@QBE?AUCRegionIterator@@XZ

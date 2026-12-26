@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00497850 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z
+SELECTION_CHANGE 00497860 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z
+SELECTION_CHANGE summary: 25 rows measured, 23 unchanged, 2 changed, 0 not measured

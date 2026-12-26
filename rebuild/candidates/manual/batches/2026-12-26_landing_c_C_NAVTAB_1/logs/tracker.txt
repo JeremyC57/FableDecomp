@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00497850	rtti_identified	->	agree_pdb	1	?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z
+MOVE	00497860	rtti_identified	->	agree_pdb	1	?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z
+MOVE	0049b460	rtti_identified	->	agree_pdb	1	?IsActive@CProgressDisplay@@UBE_NXZ
+MOVE	004df3d4	rtti_identified	->	agree_pdb	1	?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+MOVE	004df46e	rtti_identified	->	agree_pdb	1	?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+MOVE	004df47f	rtti_identified	->	agree_pdb	1	?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+MOVE	00a772d0	split_fixable	->	agree_pdb	1	??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

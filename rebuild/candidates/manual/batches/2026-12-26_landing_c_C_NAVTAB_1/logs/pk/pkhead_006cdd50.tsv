@@ -1,0 +1,18 @@
+# leaf ??1CGroundNavigatorExternalInterface@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThingCreatureBase@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_iterator@@QAE@PAU_List_node@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0_List_iterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_List_iterator@@QBEAAPAUCNavigatorObstacles@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E_List_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8_List_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_List_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CObstaclesList@@QAE?AU_List_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CObstaclesList@@QAE?AU_List_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@CObstaclesList@@QAE?AU_List_iterator@@U2@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?Find@@YA?AU_List_iterator@@U1@0ABQAUCNavigatorObstacles@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CNavigatorExternalInterface@@UAE@XZ
+NEQ	NEQ	004df532	b,c	pickany	31	29	n	y	??_GCNavigatorExternalInterface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCCreatureNavigation_Retail@@@CThingCreatureBase@@QAE_NPAPAUCTCCreatureNavigation_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAUCNavigatorObstacles@@XZ
+EQ	EQ	006ce710	b,c	pickany	30	30	n	y	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	e97d8e89e7117ad9401c2b1e6c71a3a562471c80	e97d8e89e7117ad9401c2b1e6c71a3a562471c80	same
+relocs	4	4	same
+  reloc	+8	type 6	??_7CObstacleNavigatorExternalInterface@@6B@
+  reloc	+d	type 20	??1?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
+  reloc	+18	type 6	??_7CNavigatorExternalInterface@@6B@
+  reloc	+20	type 20	??3@YAXPAX@Z
+IDENTICAL

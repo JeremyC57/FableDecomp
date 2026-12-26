@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 25772 landed candidate objects
+orphan check: preprocessor cache 27450 hits, 89 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25763 hits (1767 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z: 4 landed objects define or reference it, 4 not cleared
+  ??1CNavQuadTreeNode@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??_GCNavNavigableLeafNode@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCNavQuadTreeNode@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsActive@CProgressDisplay@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCObstacle@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

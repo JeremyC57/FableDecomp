@@ -1,0 +1,5 @@
+004df365.obj ??_7CNavigatorExternalInterface@@6B@ retail 01241d74 slots 25 OK notes 0
+  23 OK 004df532 ??_ECNavigatorExternalInterface@@UAEPAXI@Z ??_G bytes EQ (29)
+004df365.obj ??_7CObstacleNavigatorExternalInterface@@6B@ retail 01241d04 slots 25 OK notes 0
+  23 OK 004df507 ??_ECObstacleNavigatorExternalInterface@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

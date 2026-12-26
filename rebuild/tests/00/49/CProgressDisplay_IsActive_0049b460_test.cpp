@@ -1,16 +1,17 @@
 #include <stdio.h>
 
-struct CProgressDisplay
+class CProgressDisplay
 {
-    unsigned char unknown00[0x79];
+public:
+    virtual bool IsActive() const;
+    unsigned char unknown04[0x75];
     unsigned char active79;
-
-    bool IsActive() const;
 };
 
 int main()
 {
-    CProgressDisplay display = {};
+    CProgressDisplay display;
+    display.active79 = 0;
     if (display.IsActive())
         return 1;
 

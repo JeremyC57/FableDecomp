@@ -1200,7 +1200,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?Helper_006cb2d0@CPair_Retail@@QAEPAXPAX0@Z	006cb2d0	006ca8b0
 ??_7CTCCreatureNavigation@@6B@	0125ec24	006cc170
 ??_7CGroundNavigatorExternalInterface@@6B@	0125ec9c	006ce670
-?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cdd50
 ??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z	006d3d00	006cefe0
 ?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	006cf810	006cf890
 ?IsOfferingSex@CTCWife@@QBE_NXZ	006ceea0	006d0590
@@ -37645,7 +37644,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60	00715710
 ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	0064b6da	00438010
 ?AdjustHeap_0073d7c0@@YIXPAUSPair@@JJU1@USLess@@@Z	0073d7c0	007423d0
-?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	013d2834	006ce670
+?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	013d2834	01224320
 ?Align@CBankFileAsync@@QBEKK@Z	009cbb90	009d5970
 ?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	0099b3c0	0099be70
 ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z	009d2160	009cfbc0
@@ -48206,3 +48205,17 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	00871250	00871250
 ?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	008718b0	008718b0
 ?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	00871a10	00871a10
+?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z	00497850	00497850
+?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z	00497860	00497860
+??_GCAProgressDisplay@@UAEPAXI@Z	00497870	00497870
+?IsActive@CProgressDisplay@@UBE_NXZ	0049b460	0049b460
+??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z	0049cdd0	0049cdd0
+?OnInitialActivate@CTCObstacle@@UAEXXZ	004df365	004df365
+?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3d4	004df3d4
+?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df46e	004df46e
+?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	004df47f	004df47f
+??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z	004df507	004df507
+??_GCNavigatorExternalInterface@@UAEPAXI@Z	004df532	004df532
+??_GCANavQuadTreeNode@@UAEPAXI@Z	00a19c00	00a19c00
+??_GCNavQuadTreeNode@@UAEPAXI@Z	00a7d900	00a7d900
+??_GCNavNavigableLeafNode@@UAEPAXI@Z	00a80340	00a80340
