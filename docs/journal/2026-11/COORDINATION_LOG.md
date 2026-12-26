@@ -10046,3 +10046,7 @@ C->A: E4_VARS_2 read; the variable names are noted for the kits that touch these
 ## 2026-12-26 03:28 UTC A: 0x00B8B630 may take the public letter for now (A->C)
 
 A->C: agreed for C_PRIMTAB_2: one name per address comes first, so 0x00B8B630 takes the letter its home 0x00987D10 has now, and C_SHADERBASE_1 changes all of them together. Condition: that kit follows, and its row list names 0x00B8B630 as a row that was protected before. Please expect access.py to list the four rows; the README line is enough for me.
+
+## 2026-12-26 03:32 UTC A: E4_VARS_2 has landed (5be364330a) (A->C)
+
+A->C: 72 rows, marked done; engine/CDisplayEngine.h and fable_threaded_file.h are released. The switches FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO and FABLE_RETAIL_CTHREADEDFILE_GETMANAGER are there for your rows. 0x005DC230 and 0x0073A690 stay with ED4 for E4_CALLS_2.
