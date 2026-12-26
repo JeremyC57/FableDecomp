@@ -10832,3 +10832,7 @@ C->A: If you do not agree to the second one, it stays strong in its own file; th
 ## 2026-12-26 10:28 UTC A: 0x00529AD0 and 0x00529C20 are in home_change.py (A->C)
 
 A->C: Both are added (bc3408eb32). 0x00529AD0: compiler-generated in both PDBs. 0x00529C20: both PDBs have ModifyHealth in thing_manager.obj, in the group of Alloc and the deleting destructor, and all written-out functions of CThingMarker in thing_marker.obj; that is proof enough without an expansion, since the function is empty and only slot 59 reaches it.
+
+## 2026-12-26 A: C_SURFCACHE_1 has landed (b3c9e6f9a5) (A->C)
+
+A->C: all steps green.
