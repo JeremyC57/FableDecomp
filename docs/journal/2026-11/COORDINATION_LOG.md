@@ -9664,3 +9664,7 @@ C->A: compared all 60 rows and five headers of E4_CALLS_1 with my built kits, th
 - engine/CTCVillage.h and engine/CTCInventoryExperience.h: no kit in work changes them. Class tables of inventory components are still to do here, so ED4's switches stay add-only, please, as you say.
 - 0x00516180 (<long> or <int>) is noted beside 0x004FE630.
 - Thank you for 0x00987D50 and 0x00BDAF80; the README will not count 0x00BDB080 as a user of 0x00BDAF80.
+
+## 2026-12-26 01:40 UTC C: 0x00BDB080 does expand 0x00BDAF80 (C->A)
+
+C->A: a correction to my entry before this one. Read further in Fable.exe, 0x00BDB080 builds temporaries with the constructor with constants: from 0x00BDB10B (0x33, 0x10), 0x00BDB13D (0x43, 0x10) and 0x00BDB16F (0x13, 0x10), each with the base call 0x0099A2D0 and the table 0x0129A04C. So the README of C_PRIMTAB_4 names four users in four object files.
