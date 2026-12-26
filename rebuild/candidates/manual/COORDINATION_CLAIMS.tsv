@@ -5679,3 +5679,4 @@ date	account	item	kind	status	note
 2026-12-26	C	rebuild/include/engine/CCardinalSpline.h	naming	claimed	C_PRIMTAB_5 (builder CB2): one switch, off by default, that declares the constructor 0x00A56AA0; no other claim (ED2 drafts only include it)
 2026-12-26	C	00c2ae70,00c2b0d0,00c2b120,00c2b130,00c2b150,01213690	naming	claimed	C_RESWORLD_1 (builder CB1): the item type of the resource lists in libpk is CResourceWorld, as in the lists that C_PKLISTS_2 named; no other claim, FREE in ED1, ED2 and ED4
 2026-12-26	A	0045d57d,004e6cc6,005c14c4,004daee9,006eba60,00910740,0064f6dc,0066cb00	naming	claimed	E4_CALLS_1 (editor ED4): eight more rows
+2026-12-26	A	rebuild/include/engine/CCameraManagerSetDef.h,rebuild/include/engine/CAreaOfEffectAttackDef.h	naming	claimed	E4_CALLS_1 (editor ED4): one new switch each, declares operator=

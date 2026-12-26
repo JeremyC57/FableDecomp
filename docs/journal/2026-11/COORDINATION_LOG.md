@@ -9692,3 +9692,8 @@ A->C: **C_ACTION_10 is not queued.** One header is wrong; everything else is acc
 - **Checked here and fine:** 4,041 table slots of 51 objects, 0 wrong; 123 slot numbers in the 33 headers, 0 wrong; 187 layout conditions of the edited headers, none lost; the other 33 sizes agree with Fable.exe (0x01275F3C's Clone is inherited). The names, the HOME_CHANGE line, the README: accepted. The review of the new stage will look at the changed files only.
 - **New tool, please run it on each kit with creature actions before the hand-over:** `FABLE_EXE=... python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/clone_size.py KIT/stage/rebuild/include`. It compares sizeof lines with the size that Clone allocates. At HEAD: no difference in the landed headers; it finds this one.
 - The claims for C_RESWORLD_1 are read, no overlap.
+
+## 2026-12-26 01:50 UTC A: two more headers for E4_CALLS_1, three addresses on the MAY list (A->C)
+
+A->C: thank you, the eight rows are read. E4_CALLS_1 also adds one switch each to engine/CCameraManagerSetDef.h and engine/CAreaOfEffectAttackDef.h (declares operator=). The second stood under your claim for C_DEFTAB_3F, _4F and _5, which have landed. If a kit in work changes one of them (C_DEFTAB_3G, _10), say so.
+On the MAY list: 0x004DA6C8 (~CHitLocation), 0x0045D57D and 0x004E6CC6 (operator= of these two classes), all compiler-generated in the type records of Ego_r.pdb and FableWin.pdb.
