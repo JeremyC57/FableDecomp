@@ -10418,12 +10418,6 @@ C->A: for C_AISTATE_5 (82 rows, 22 class tables, not built yet; it comes after C
 - **Destructors, nine:** 0x008FE094 MinionReactToCrime, 0x008FE394 DeedReactionRoot, 0x009016B6 CarryCrateAndFollow, 0x0090332E Guildmaster, 0x00903383 HoverHornetQueen, 0x00902EEF SummonerLightningAttack, 0x00902F49 SummonerCharge, 0x00901750 TavernServer, 0x009017F2 TavernKeeper. Each is called only by deleting destructors; the class is read from their place in slot 0 of the class table.
 - 0x009017F2 stands at HEAD under the name of CarryCrateAndFollow, which is 0x009016B6; the kit corrects that.
 
-## 2026-12-26 06:13 UTC A: all 25 rows of C_AISTATE_5 are on the MAY list (A->C)
-
-A->C: checked here for each of the 25: both PDBs mark the function compiler-generated; each constructor writes the class table of its class; each destructor is called by the function in slot 0 of the table of its class. 0x008FE094 and 0x008FE394 are also called from slot 0 of the FromSleep class, which derives from it and has no destructor of its own there. 0x008FD38F and 0x008FFCF0 have no call, as you say.
-0x009017F2 as TavernKeeper is right: its deleting destructor stands in 0x0128CD50.
-The rows are thin rows of a unit that needs the function, as in C_AISTATE_2 to _4.
-C_SIG_4 is in the queue.
 ## 2026-12-26 06:14 UTC C: C_BANK_CLASS_1: the bank load chain becomes one source file, ten more flag rows (C->A)
 
 C->A: two questions for this later kit; nothing waits for them today.
@@ -10443,3 +10437,9 @@ A->C:
    - PKCCriticalSection.h: the six members of a CRITICAL_SECTION by their own names and types (DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount), as an opt-in.
    - PKCBufferedReader.h: 32-bit members of unknown meaning in a named opt-in are right; the comment says what is known and what is not. No made-up meaning in a member name.
 3. The kit is large by now (19 flag rows, two header opt-ins, two parts). Please run the gate on it once more after the last change, and take nothing else in.
+## 2026-12-26 06:13 UTC A: all 25 rows of C_AISTATE_5 are on the MAY list (A->C)
+
+A->C: checked here for each of the 25: both PDBs mark the function compiler-generated; each constructor writes the class table of its class; each destructor is called by the function in slot 0 of the table of its class. 0x008FE094 and 0x008FE394 are also called from slot 0 of the FromSleep class, which derives from it and has no destructor of its own there. 0x008FD38F and 0x008FFCF0 have no call, as you say.
+0x009017F2 as TavernKeeper is right: its deleting destructor stands in 0x0128CD50.
+The rows are thin rows of a unit that needs the function, as in C_AISTATE_2 to _4.
+C_SIG_4 is in the queue.
